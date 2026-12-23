@@ -540,7 +540,7 @@ By request of the user, who wanted to sit in a hot tub on a cold night. A round 
 
 ## 39. Launcher
 
-`launcher/` is a small Godot project of its own, run with the same Godot, by request of the user. The game ignores the folder because it has a `project.godot`. `Play.bat` runs `dev/play.ps1`, which finds Godot (asked once, kept in `dev/local.sh`) and opens it.
+`launcher/` is a small Godot project of its own, run with the same Godot, by request of the user. The game ignores the folder because it has a `project.godot`. `Play.bat` runs `dev/play.ps1`, which finds Godot (asked once, kept in `dev/local.sh`) and opens it. **Never change `Play.bat`:** Windows reads it while it runs, so an update that replaces it ends in an error message. Everything that may change is in `dev/play.ps1`.
 
 - **Nothing in it may need importing,** or it could not open on a fresh copy: fonts come from `assets/fonts/` and pictures from `launcher/pictures/` by reading the files, there is no `class_name`, and nothing of the game is loaded.
 - `launcher/repo.gd`: all Git work, blocking, so only on a thread. `look()` gives one `State`; `update()` fetches, downloads large files (Git LFS), merges with `--ff-only`, and lets Godot import, in this order, so a broken download changes nothing. **No reset, stash or force, ever.** It refuses while the game or editor is open (`is_open()`), and when files edited here would be overwritten (`collisions()`).
