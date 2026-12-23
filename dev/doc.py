@@ -232,7 +232,7 @@ for d in data_dirs:
     if d + '/' not in guide:
         problems.append('TECHNICAL.md does not mention the data folder %s/' % d)
 for name in re.findall(r'`((?:[\w-]+/)+[\w-]+\.(?:gd|tscn|tres|gdshader|md|sh|py|js))`', guide):
-    if not os.path.exists(name):
+    if name != 'dev/local.sh' and not os.path.exists(name):  # that one is not shared
         problems.append('TECHNICAL.md mentions %s, which does not exist' % name)
 # The art style: no facets, no stock models. Only these may work out a flat face from the screen.
 FACETS_ALLOWED = {'materials/prism_glass.gdshader': 'a prism has crisp faces', 'trips/rug.gdshader': 'waves during a trip',

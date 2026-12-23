@@ -42,6 +42,8 @@ function Update-Game {
 	}
 	Say 'Looking for a newer version...'
 	git lfs install --local 2>&1 | Out-Null
+	# GitHub refuses larger uploads that are sent in pieces
+	git config --local http.postBuffer 157286400
 	git fetch --quiet origin main 2>&1 | Out-Null
 	if ($LASTEXITCODE -ne 0) {
 		Say 'GitHub cannot be reached. Starting the version that is here.' 'Yellow'; return
