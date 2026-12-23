@@ -124,7 +124,7 @@ The first time, GitHub asks you to sign in, because the project is private. From
 
 The settings can soften trips, flashing and swaying, or turn them off. If the game runs slowly, choose a lower preset there, or switch on upscaling: FSR 2 works on every card, DLSS on NVIDIA RTX cards.
 
-Friends can visit: with Steam running, press Esc, choose Company, open the tower and pass on the four characters. Up to four wizards fit. Everybody needs the same patch, and Steam will say you are playing "Spacewar". For now visitors only see each other; sharing what happens in the room comes next.
+Friends can visit: with Steam running, press Esc, choose Company, open the tower and pass on the four characters. Up to four wizards fit. Everybody needs the same patch, and Steam will say you are playing "Spacewar". Everybody shares one room; held things, smoke and trips are still one's own for now.
 
 ## Working on it
 

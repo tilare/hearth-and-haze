@@ -101,6 +101,7 @@ func _ready() -> void:
 	up = bool(Progress.recall(KEY, false))
 	Progress.saving.connect(func() -> void: Progress.remember(KEY, up))
 	Codex.set_state(STATE, up)
+	Party.room.share(self, {&"set": [TYPE_BOOL]})
 	_settle()
 	_interactable.interacted.connect(_on_interacted)
 	Events.focus_changed.connect(func(found: Interactable) -> void: _focused = found)
@@ -166,9 +167,9 @@ func _on_interacted() -> void:
 	_busy = true
 	_smoke_noted = false
 	if up:
-		Events.spell_requested.emit(Wand.POKE, _aim, _pop)
+		Events.spell_requested.emit(Wand.POKE, _aim, Party.room.ask.bind(self, &"set", [false]))
 		return
-	Events.spell_requested.emit(Wand.WARD, _aim, _raise)
+	Events.spell_requested.emit(Wand.WARD, _aim, Party.room.ask.bind(self, &"set", [true]))
 	_burst = 0.0
 	_spread = 0.0
 	_traced = 0.0
@@ -179,32 +180,47 @@ func _on_interacted() -> void:
 			.set_delay(Wand.TRACE_FROM).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 
 
-func _raise() -> void:
+func perform(_action: StringName, args: Array, mine: bool) -> void:
+	if up == args[0]:
+		# Somebody else was faster.
+		_busy = false
+		_settle()
+	elif up:
+		_pop(mine)
+	else:
+		_raise(mine)
+
+
+func _raise(mine: bool) -> void:
 	up = true
 	_traced = 1.0
 	_set_origin()
 	_spread_sound.play()
 	touch(_aim.global_position, 0.8)
+	_burst = 0.0
+	_spread = 0.0
 	_restart_tween()
 	_tween.tween_property(self, "_spread", 1.0, SPREAD_SECONDS).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(self, "_rim", RESTING_RIM, FADE_SECONDS)
-	_finish(true)
+	_finish(true, mine)
 
 
-func _pop() -> void:
+func _pop(mine: bool) -> void:
 	up = false
 	_set_origin()
 	_pop_sound.play()
 	_restart_tween()
 	_tween.tween_property(self, "_burst", 1.0, BURST_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 	_tween.tween_property(self, "_rim", 0.0, FADE_SECONDS)
-	_finish(false)
+	_finish(false, mine)
 
 
-func _finish(raised: bool) -> void:
+func _finish(raised: bool, mine: bool) -> void:
 	_busy = false
 	_update_prompt()
 	Codex.set_state(STATE, raised)
+	if not mine:
+		return
 	if raised:
 		Events.happened.emit(&"ward_raised")
 	else:

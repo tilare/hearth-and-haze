@@ -87,6 +87,7 @@ transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97
 script = ExtResource("3_gjeib")
 item = NodePath("Lute")
 interactable = NodePath("../../Interactable")
+only_one = true
 
 [node name="Lute" type="Node3D" parent="Visual/Home" unique_id=1422059254 instance=ExtResource("4_dm03b")]
 script = ExtResource("5_3lf8m")

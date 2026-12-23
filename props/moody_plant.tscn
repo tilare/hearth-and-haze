@@ -477,6 +477,7 @@ transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88
 script = ExtResource("12_crolb")
 item = NodePath("WateringCan")
 interactable = NodePath("../CanUse")
+only_one = true
 
 [node name="WateringCan" type="Node3D" parent="CanHome" unique_id=1308018630 instance=ExtResource("13_dp2xm")]
 script = ExtResource("14_t6t4v")

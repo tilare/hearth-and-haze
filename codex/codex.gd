@@ -180,12 +180,8 @@ func _replace(group: String, id: StringName) -> void:
 func _on_fire_changed(lit: bool) -> void:
 	var now: StringName = &"fire_lit" if lit else &"fire_out"
 	var before: StringName = &"fire_out" if lit else &"fire_lit"
-	var changed: bool = _states.has(before)
 	set_state(before, false)
 	set_state(now, true)
-	# The hearth also reports its state when the room loads.
-	if changed:
-		_happen(now)
 
 
 func _on_seated_changed(seat: Seat) -> void:
@@ -202,7 +198,6 @@ func _on_record_started(record: RecordData) -> void:
 	_record = _name("record", _file_id(record))
 	set_state(&"music", true)
 	set_state(_record, true)
-	_happen(&"record")
 
 
 func _on_record_stopped() -> void:

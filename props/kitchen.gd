@@ -41,6 +41,8 @@ const SIMMER_DB: float = -9.0
 const CUP_FILL_KEY: String = "teacup_fill"
 const CUP_LEAF_KEY: String = "teacup_leaf"
 const CABINET_KEY: String = "cabinet_open"
+## How long the spark of somebody else needs to the stove.
+const THEIR_SPARK_SECONDS: float = 1.1
 const NO_LEAF_LINE: String = "Hot water is only tea that gave up. Choose a leaf first."
 const FULL_LINE: String = "The cup is full. It is waiting for you to notice."
 const SAME_LINE: String = "It already has some. Restraint is also an ingredient."
@@ -68,6 +70,8 @@ var cabinet_open: bool = false
 var _seconds: float = 0.0
 var _heat: float = 0.0
 var _busy: bool = false
+## A tin is on its way, whoever sent it.
+var _filling: bool = false
 ## How well the stove burns, and the first flare on top, from 0 to 1.
 var _fire: float = 0.0
 var _flare: float = 0.0
@@ -116,6 +120,7 @@ func _ready() -> void:
 	_cabinet_use.interacted.connect(_use_cabinet)
 	Events.slow_changes_skipped.connect(_skip)
 	Progress.saving.connect(_remember)
+	Party.room.share(self, {&"choose": [TYPE_INT], &"poured": [], &"cabinet": [TYPE_BOOL]})
 	_recall()
 	_whistle.volume_db = SILENT_DB
 	_simmer.volume_db = SILENT_DB
@@ -221,18 +226,56 @@ func _skip() -> void:
 		_seconds = HOT_SECONDS
 
 
-## The tin takes off its cap, floats over and pours some leaf into the open kettle.
 func _choose(index: int) -> void:
 	if _busy:
 		return
+	if kettle != Kettle.COLD and teas[index] == leaf:
+		_tin_sound.play()
+		Events.remarked.emit(SAME_LINE)
+		return
+	Party.room.ask(self, &"choose", [index])
+
+
+func may(action: StringName, args: Array, _who: int) -> bool:
+	return action != &"choose" or not _filling and int(args[0]) >= 0 and int(args[0]) < teas.size()
+
+
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	match action:
+		&"choose":
+			_add_leaf(args[0], mine)
+		&"poured":
+			if kettle != Kettle.COLD:
+				_enter(Kettle.HOT)
+		&"cabinet":
+			_move_doors(args[0], mine)
+
+
+func shared_state() -> Dictionary:
+	return {"kettle": kettle, "seconds": _seconds, "leaf": teas.find(leaf)}
+
+
+func take_state(state: Dictionary) -> void:
+	var index: int = state["leaf"]
+	if index < 0 or index >= teas.size():
+		return
+	leaf = teas[index]
+	_enter(clampi(state["kettle"], Kettle.COLD, Kettle.HOT) as Kettle)
+	_seconds = state["seconds"]
+
+
+## The tin takes off its cap, floats over and pours some leaf into the open kettle.
+func _add_leaf(index: int, mine: bool) -> void:
+	_filling = true
+	while _busy:
+		# The player is pouring a cup of their own.
+		await get_tree().process_frame
 	var tea: TeaData = teas[index]
 	var brewing: bool = kettle != Kettle.COLD
 	_tin_sound.play()
-	if brewing and tea == leaf:
-		Events.remarked.emit(SAME_LINE)
-		return
 	_set_busy(true)
-	Events.remarked.emit(SWAP_LINE if brewing else "%s\n%s" % [tea.title, tea.remark])
+	if mine:
+		Events.remarked.emit(SWAP_LINE if brewing else "%s\n%s" % [tea.title, tea.remark])
 	(_leaves.process_material as ParticleProcessMaterial).color = tea.liquid.lerp(tea.tint, 0.4)
 	var tin: Node3D = _tins.get_child(index) as Node3D
 	var cap: Node3D = tin.get_node("Cap") as Node3D
@@ -252,7 +295,10 @@ func _choose(index: int) -> void:
 	await flight.finished
 	if not brewing:
 		_lighting = true
-		Events.spell_requested.emit(Wand.EMBER, _firebox, _light_stove)
+		if mine:
+			Events.spell_requested.emit(Wand.EMBER, _firebox, _light_stove)
+		else:
+			create_tween().tween_callback(_light_stove).set_delay(THEIR_SPARK_SECONDS)
 	_leaves.global_position = tin.to_global(Vector3.UP * TIN_HEIGHT)
 	_leaves.emitting = true
 	_leaf_sound.play()
@@ -281,6 +327,7 @@ func _choose(index: int) -> void:
 	tin.transform = home
 	cap.reparent(tin)
 	_tin_sound.play()
+	_filling = false
 	_set_busy(false)
 
 
@@ -343,14 +390,20 @@ func _pour() -> void:
 	_pour_sound.stop()
 	var back: Tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	back.tween_property(_pot, "transform", _pot_home, MOVE_SECONDS)
-	_enter(Kettle.HOT)
+	Party.room.ask(self, &"poured")
 	await back.finished
 	_cup_home.request()
 	_set_busy(false)
 
 
 func _use_cabinet() -> void:
-	cabinet_open = not cabinet_open
+	Party.room.ask(self, &"cabinet", [not cabinet_open])
+
+
+func _move_doors(open: bool, mine: bool) -> void:
+	if open == cabinet_open:
+		return
+	cabinet_open = open
 	_door_sound.pitch_scale = 1.0 if cabinet_open else 1.15
 	_door_sound.play()
 	var swing: Tween = create_tween().set_ease(Tween.EASE_IN_OUT if not cabinet_open else Tween.EASE_OUT)
@@ -359,7 +412,7 @@ func _use_cabinet() -> void:
 	swing.tween_property(_left_door, "rotation:y", -DOOR_ANGLE if cabinet_open else 0.0, DOOR_SECONDS)
 	swing.parallel().tween_property(_right_door, "rotation:y", DOOR_ANGLE if cabinet_open else 0.0, DOOR_SECONDS)
 	_name_cabinet()
-	if cabinet_open:
+	if cabinet_open and mine:
 		Events.remarked.emit(OPEN_LINES.pick_random())
 
 

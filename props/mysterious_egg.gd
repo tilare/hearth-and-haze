@@ -50,6 +50,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	warmth = clampf(float(Progress.recall(WARMTH_KEY, warmth)), 0.0, 1.0)
 	Progress.saving.connect(func() -> void: Progress.remember(WARMTH_KEY, warmth))
+	Party.room.share(self, {})
 	_fire = Codex.holds(&"fire_lit") or not Codex.holds(&"fire_out")
 	Events.fire_changed.connect(func(lit: bool) -> void: _fire = lit)
 	Events.slow_changes_skipped.connect(func() -> void: warmth = 1.0 if _fire else 0.0)
@@ -82,6 +83,14 @@ func _process(delta: float) -> void:
 	_shell.set_shader_parameter("stir", sin(_stir) * 1.2)
 	_light.light_energy = LIGHT * shown
 	_light.visible = shown > 0.01
+
+
+func drift() -> Dictionary:
+	return {"warmth": warmth}
+
+
+func follow(state: Dictionary) -> void:
+	warmth = clampf(state["warmth"], 0.0, 1.0)
 
 
 ## A push or two from inside.

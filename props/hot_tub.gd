@@ -126,6 +126,7 @@ func _ready() -> void:
 	lit = bool(Progress.recall(LIT_KEY, true))
 	heat = clampf(float(Progress.recall(HEAT_KEY, 1.0)), 0.0, 1.0)
 	Progress.saving.connect(_remember)
+	Party.room.share(self, {&"set": [TYPE_BOOL]})
 	for index: int in RINGS:
 		_rings.append(NO_RING)
 	_stove_use.prompt = _stove_prompt()
@@ -330,15 +331,27 @@ func _cast() -> void:
 	if _waiting:
 		return
 	_waiting = true
-	Events.spell_requested.emit(Wand.PINCH if lit else Wand.EMBER, _ember, _toggle)
+	Events.spell_requested.emit(Wand.PINCH if lit else Wand.EMBER, _ember, Party.room.ask.bind(self, &"set", [not lit]))
 
 
-func _toggle() -> void:
-	_waiting = false
-	lit = not lit
+func perform(_action: StringName, args: Array, mine: bool) -> void:
+	if mine:
+		_waiting = false
+	if lit == args[0]:
+		return
+	lit = args[0]
 	_stove_use.prompt = _stove_prompt()
 	(_light_sound if lit else _snuff_sound).play()
-	Events.remarked.emit((LIT_LINES if lit else OUT_LINES).pick_random())
+	if mine:
+		Events.remarked.emit((LIT_LINES if lit else OUT_LINES).pick_random())
+
+
+func drift() -> Dictionary:
+	return {"heat": heat}
+
+
+func follow(state: Dictionary) -> void:
+	heat = clampf(state["heat"], 0.0, 1.0)
 
 
 func _stove_prompt() -> String:

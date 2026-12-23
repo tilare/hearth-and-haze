@@ -38,7 +38,7 @@ func open_up() -> void:
 	P.open_tower(); await until(func(): return P.stage == P.Stage.HOSTING); ok(P.code.length() == 4, "open with code " + P.code); mark("code", P.code)
 func go_in(code := "") -> bool:
 	await marked("code"); await secs(.1); P.visit(code if code else FileAccess.get_file_as_string(board + "code"))
-	var there: bool = await until(func(): return (P.stage == P.Stage.VISITING and P._is_there and not P._veil.visible) or P.stage == P.Stage.ALONE, 20.0)
+	var there: bool = await until(func(): return (P.stage == P.Stage.VISITING and P.is_there and not P._veil.visible) or P.stage == P.Stage.ALONE, 20.0)
 	return there and P.stage == P.Stage.VISITING
 func alone() -> bool: return await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0)
 # Coming late, what each sees of the other, and above all: the visitor's own save stays as it was.
@@ -96,3 +96,68 @@ func t_nonsense() -> void:
 	if role == "v1":
 		ok(await go_in(), "came in"); var n: PackedFloat32Array = PackedFloat32Array(); n.resize(16); n.fill(NAN); P._be_seen.rpc(9999999, n, 0, ""); P._be_seen.rpc(9999999, PackedFloat32Array([1, 2]), 255, "../../../.."); P._dress.rpc({0: 5, "x": [1], 1: "no_such_robe"}); P._be_seen.rpc(1, PackedFloat32Array(), -1, "Player"); P._welcome.rpc_id(1, {}, {}); P._farewell.rpc_id(1, "x"); P._part.rpc_id(1, 1); P._knock.rpc_id(1, "", "", {}); await secs(1.0); mark("sent"); await marked("seen"); return
 	await open_up(); await marked("sent"); ok(P.stage == P.Stage.HOSTING and P.members.size() == 2, "still open"); var g = P.guests()[0]; ok(g.visible and g.body.state.feet.is_finite(), "still a wizard"); mark("seen")
+
+# One room for both: whoever does something, both see it, whoever comes late finds it, and what exists once is used by one.
+func N(name: String) -> Node: return me().owner.get_node("TowerRoom/Props/" + name) if me().owner.has_node("TowerRoom/Props/" + name) else me().owner.find_child(name, true, false)
+func step(name: String) -> void: mark(role + name); await marked(("v1" if role == "host" else "host") + name)
+func both(name: String, test: Callable, patience := 9.0) -> void: ok(await until(test, patience), name); await step(name.left(12).replace(" ", "_").replace(":", ""))
+func t_room() -> void:
+	var C = root.get_node("Climate"); var E = root.get_node("Events"); var host := role == "host"
+	if host:
+		N("Kitchen")._choose(1); N("RecordPlayer").play(N("RecordPlayer").records[2]); C.speed = 1.0; C.clock = .3; await secs(6.0); N("Armchair").get_node("Interactable").interact(); await secs(1.5); await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: ok(await go_in(), "came in")
+	await both("late: the kettle is on", func(): return N("Kitchen").kettle == 1 and N("Kitchen").leaf == N("Kitchen").teas[1] and N("Kitchen")._seconds > 2.0)
+	var r = N("RecordPlayer"); await both("late: music", func(): return r.playing and r.current == r.records[2] and r.get_node("%Music").get_playback_position() > 1.0)
+	var chair = N("Armchair").get_node("Interactable"); var seat = N("Armchair").find_children("*", "", true, false).filter(func(x): return x.has_method("facing_yaw"))[0]
+	if not host: ok(chair.taken and chair.shown_prompt() == "Somebody is using it", "late: the chair is taken"); chair.interact(); await secs(.5); ok(not seat.occupied, "and stays so")
+	await step("chair"); if host: me().get_up()
+	await both("free again", func(): return not chair.taken and P.room._holders.is_empty()); var fire = N("Fireplace")
+	if not host: fire.toggle()
+	await both("fire out", func(): return not fire.lit and not fire._busy and fire.intensity < .01 and K.holds(&"fire_out")); ok((Pr.count("fire_out") == 1) == (not host), "counted for whoever did it, not the other")
+	if host: fire.toggle()
+	else: await secs(.25); fire.toggle()
+	await both("both cast, one fire", func(): return fire.lit and not fire._busy and fire._interactable.enabled)
+	await secs(3.0); await both("still lit and usable", func(): return fire.lit and not fire._busy); var L = N("TableLantern"); var tub = N("HotTub"); var ward = N("ArchWard"); var kitchen = N("Kitchen")
+	if host: tub._cast()
+	else: L._cast()
+	await both("lantern lit, stove out", func(): return L.lit and not tub.lit and not L._waiting and not tub._waiting)
+	if not host: ward._on_interacted()
+	await both("the ward stands", func(): return ward.up and ward._spread > .99 and not ward._busy and K.holds(&"ward")); 
+	if host: ward._on_interacted()
+	await both("and is gone", func(): return not ward.up and not ward._busy)
+	if not host: kitchen._use_cabinet()
+	await both("cabinet", func(): return kitchen.cabinet_open)
+	if not host: kitchen._choose(0)
+	else: kitchen._choose(3)
+	await secs(5.0); await both("one leaf wins", func(): return not kitchen._busy and not kitchen._filling); mark(role + "leaf", str(kitchen.teas.find(kitchen.leaf))); await marked("hostleaf"); await marked("v1leaf"); await secs(.1); ok(FileAccess.get_file_as_string(board + "hostleaf") == FileAccess.get_file_as_string(board + "v1leaf"), "the same for both")
+	if not host: r.play(r.records[0])
+	await both("another record", func(): return r.playing and r.current == r.records[0] and not r._busy, 14.0)
+	if host: r._on_deck_used()
+	await both("silence", func(): return not r.playing and not r._busy); var plant = N("MoodyPlant"); 
+	if host: plant.water = .1
+	await both("soil follows", func(): return absf(plant.water - .1) < .02)
+	if not host: for i in 20: plant._on_watered(.1); await process_frame
+	await both("watered", func(): return plant.water > .15); var h = N("Hourglass")
+	if not host: h._interactable_use() if h.has_method("_interactable_use") else h._lean.interactable.interact(); await secs(1.0); ok(h._lean.active, "leaning over the hourglass"); mark("leaning"); await marked("tried"); h._time = C.find_time(&"night"); h._weather = C.find_weather(&"snowfall"); h._flip()
+	else: await marked("leaning"); await until(func(): return h._lean.interactable.taken); h._lean.interactable.interact(); await secs(.4); ok(not h._lean.active, "not two at the hourglass"); mark("tried")
+	await both("night and snow", func(): return C.phase.id == &"night" and C.weather.id == &"snowfall" and not C.is_sweeping() and not h._flipping, 14.0); await secs(4.5); mark(role + "clock", str(C.clock)); await marked("hostclock"); await marked("v1clock"); await secs(.1); ok(absf(float(FileAccess.get_file_as_string(board + "hostclock")) - float(FileAccess.get_file_as_string(board + "v1clock"))) < .004, "one clock")
+	if host: C.set_weather(C.find_weather(&"clear"))
+	await both("clear", func(): return C.weather.id == &"clear"); var pace: float = C._pace()
+	if not host: N("Armchair").get_node("Interactable").interact()
+	await both("half the wizards sit", func(): return absf(C._pace() - 2.5) < .01); ok(absf(pace - 1.0) < .01, "nobody sat before")
+	if not host: me().get_up()
+	await both("up", func(): return absf(C._pace() - 1.0) < .01)
+	# one lute, and both reach for it
+	var lute = N("Lute").find_children("*", "", true, false).filter(func(x): return x.has_method("is_away"))[0]; await secs(2.5); lute.request(); await secs(2.0); var mine: bool = lute.is_away(); mark(role + "lute", str(mine)); await marked("hostlute"); await marked("v1lute"); await secs(.1)
+	ok((FileAccess.get_file_as_string(board + "hostlute") == "true") != (FileAccess.get_file_as_string(board + "v1lute") == "true"), "one of them has it"); ok(lute.item.visible == mine, "the other sees an empty stand"); E.put_away_requested.emit(); await both("back", func(): return lute.item.visible and not lute.interactable.taken and not lute.is_away())
+	var jar = N("JarUniverse"); jar.tap(); await both("two stars", func(): return jar.stars == 2)
+	if not host: E.beer_finished.emit()
+	await both("a ring on the table", func(): return N("ApothecaryTable")._beers == 1); var dome = me().owner.find_child("StarDome", true, false); var tel = N("Telescope") 
+	if not host: tel._dome = dome; dome.chart.toggle(1, 2); tel._pass_on_links(); P.room.tell(tel, &"found", [str(dome.chart.figures[0].id)]); Pr.discover(dome.chart.figures[0].progress_id())
+	await both("the same sky", func(): return dome.chart.links.size() == 1 and dome.chart.is_found(0)); var rang: bool = N("BrassBell")._wave.visible; if host: E.sober_requested.emit()
+	await both("the bell", func(): return N("BrassBell")._wave.visible, 2.5); ok(not rang or not host, "it was quiet before")
+	# somebody leaves with the can in hand
+	var can = N("MoodyPlant").get_node("%CanHome")
+	if not host: can.request(); await secs(1.0); ok(can.is_away(), "the can in hand"); mark("can"); await marked("cantaken"); P.leave(); await alone(); ok(not N("Fireplace")._busy and N("Fireplace").lit and N("JarUniverse").stars == 0 and not N("TableLantern").lit, "home, where nothing happened"); mark("over"); return
+	await marked("can"); ok(await until(func(): return can.interactable.taken and not can.item.visible), "somebody has the can"); mark("cantaken"); ok(await until(func(): return P.members.size() == 1), "gone"); await secs(.2); ok(can.item.visible and not can.interactable.taken, "it floats home"); await marked("over")
+	P.leave(); ok(await alone(), "closed"); fire.toggle(); await secs(4.0); ok(not fire.lit and not fire._busy, "alone, all as ever")

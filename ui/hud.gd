@@ -161,9 +161,9 @@ func _refresh() -> void:
 		brightness = 0.0
 	_focus_tween = create_tween().set_parallel()
 	_focus_tween.tween_property(_crosshair, "modulate:a", brightness, FOCUS_SECONDS)
-	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.prompt else 0.0, FOCUS_SECONDS)
-	if _focused and _focused.prompt:
-		_prompt.text = "[%s]  %s" % [KeyNames.of_action(&"interact"), _focused.prompt]
+	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.shown_prompt() else 0.0, FOCUS_SECONDS)
+	if _focused and _focused.shown_prompt():
+		_prompt.text = "[%s]  %s" % [KeyNames.of_action(&"interact"), _focused.prompt] if not _focused.taken else _focused.shown_prompt()
 	else:
 		_focus_tween.chain().tween_callback(func() -> void: _prompt.text = "")
 		if _at_ease:

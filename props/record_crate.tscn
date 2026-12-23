@@ -159,6 +159,7 @@ transform = Transform3D(1, 0, 0, 0, 0.73994005, 0.67267287, 0, -0.67267287, 0.73
 script = ExtResource("7_s7h0d")
 interactable = NodePath("../Interactable")
 hint = "[Wheel]  Flip        [{move_left}] [{move_right}]  Change style        [{use_item}]  Play        [{put_away}]  Step back"
+only_one = true
 
 [node name="FlipSound" type="AudioStreamPlayer3D" parent="." unique_id=2131076750]
 unique_name_in_owner = true

@@ -25,7 +25,18 @@ var occupied: bool = false:
 
 
 func _ready() -> void:
-	interactable.interacted.connect(func() -> void: Events.seat_requested.emit(self))
+	interactable.interacted.connect(func() -> void: Party.room.claim(self, Events.seat_requested.emit.bind(self)))
+	Party.room.share_use(self)
+
+
+## Whether the player is using it. See SharedRoom.
+func is_used() -> bool:
+	return occupied
+
+
+## Another wizard began or stopped using it.
+func set_taken(taken: bool) -> void:
+	interactable.taken = taken
 
 
 ## Yaw that faces along the eye point's -Z.

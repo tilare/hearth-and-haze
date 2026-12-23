@@ -39,6 +39,7 @@ func _ready() -> void:
 	_glow = 1.0 if lit else 0.0
 	_interactable.interacted.connect(_cast)
 	($Bump as Bump).bumped.connect(func(_push: Vector3, _strength: float) -> void: _knocked = 1.0)
+	Party.room.share(self, {&"set": [TYPE_BOOL]})
 	_show()
 
 
@@ -56,18 +57,22 @@ func _cast() -> void:
 	if _waiting:
 		return
 	_waiting = true
-	Events.spell_requested.emit(Wand.PINCH if lit else Wand.EMBER, _flame, _toggle)
+	Events.spell_requested.emit(Wand.PINCH if lit else Wand.EMBER, _flame, Party.room.ask.bind(self, &"set", [not lit]))
 
 
-func _toggle() -> void:
-	_waiting = false
-	lit = not lit
+func perform(_action: StringName, args: Array, mine: bool) -> void:
+	if mine:
+		_waiting = false
+	if lit == args[0]:
+		return
+	lit = args[0]
 	if lit:
 		_light_sound.play()
 	else:
 		_snuff_sound.play()
 		_smoke.restart()
-	Events.remarked.emit((LIT_LINES if lit else SNUFFED_LINES).pick_random())
+	if mine:
+		Events.remarked.emit((LIT_LINES if lit else SNUFFED_LINES).pick_random())
 	_show()
 
 

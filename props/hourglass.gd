@@ -43,6 +43,7 @@ func _ready() -> void:
 	(_stream.get_child(0) as MeshInstance3D).set_instance_shader_parameter(&"kind", 2.0)
 	_show_sand(Climate.weather.sand_color)
 	_glow.light_energy = 0.0
+	Party.room.share(self, {&"turn": [TYPE_STRING, TYPE_STRING]})
 	_lean.entered.connect(_on_entered)
 	_lean.left.connect(_on_left)
 	# Scrolling down moves right through the list.
@@ -117,16 +118,35 @@ func _dialed() -> void:
 func _flip() -> void:
 	if _flipping:
 		return
-	_flipping = true
 	_lean.leave()
-	_flip_sound.play()
-	_sparkle.restart()
+	Party.room.ask(self, &"turn", [String(_time.id), String(_weather.id)])
+
+
+func may(_action: StringName, args: Array, _who: int) -> bool:
+	return Climate.times.any(func(time: TimePhase) -> bool: return time.id == args[0]) \
+			and Climate.weathers.any(func(weather: WeatherData) -> bool: return weather.id == args[1])
+
+
+func perform(_action: StringName, args: Array, mine: bool) -> void:
+	_time = Climate.find_time(StringName(str(args[0])))
+	_weather = Climate.find_weather(StringName(str(args[1])))
 	var changed: bool = _weather != Climate.weather or _time != Climate.phase
-	if not changed:
+	if not changed and mine:
 		Events.happened.emit(&"hourglass_agreed")
 	Climate.sweep_to(_time)
 	Climate.set_weather(_weather)
-	Events.remarked.emit(_weather.remark if changed else "It is already exactly like that. The hourglass is being polite about it.")
+	if mine:
+		Events.remarked.emit(_weather.remark if changed else "It is already exactly like that. The hourglass is being polite about it.")
+	_tint_to(_weather.sand_color)
+	if not _flipping:
+		_turn_over()
+
+
+func _turn_over() -> void:
+	_flipping = true
+	_lean.interactable.enabled = false
+	_flip_sound.play()
+	_sparkle.restart()
 	var glow: Tween = create_tween()
 	glow.tween_property(_glow, "light_energy", 0.45, FLIP_SECONDS * 0.5)
 	glow.tween_property(_glow, "light_energy", 0.0, 3.0)

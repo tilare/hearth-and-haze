@@ -57,6 +57,7 @@ func _ready() -> void:
 	_lean.side_pressed.connect(func(step: int) -> void: _swirl += step * 0.8)
 	_lean.looked.connect(func(motion: Vector2) -> void: _turn += motion.x * MOUSE_TURN * Settings.mouse_sensitivity)
 	_lean.confirmed.connect(tap)
+	Party.room.share(self, {&"tap": [TYPE_INT]})
 	Events.note_played.connect(func(_string: int, _from: Vector3) -> void: _pulse = 1.0)
 	($Bump as Bump).bumped.connect(func(_push: Vector3, strength: float) -> void: _swirl += 3.0 * strength)
 
@@ -84,13 +85,18 @@ func _process(delta: float) -> void:
 
 ## A click on the glass: what happens depends on how closely one was looking.
 func tap() -> void:
+	Party.room.ask(self, &"tap", [level])
+
+
+func perform(_action: StringName, args: Array, mine: bool) -> void:
 	_tap.play()
-	match level:
+	match args[0]:
 		Depth.GALAXY:
-			_add_star()
+			_add_star(mine)
 		Depth.SUN:
 			_swirl += 1.6
-			Events.lean_described.emit(SUN_LINE)
+			if mine:
+				Events.lean_described.emit(SUN_LINE)
 		Depth.WORLD:
 			if _reply_in <= 0.0:
 				_reply_in = REPLY_SECONDS
@@ -98,14 +104,17 @@ func tap() -> void:
 			_window = 0.05
 
 
-func _add_star() -> void:
+func _add_star(mine: bool) -> void:
 	if stars >= MOST_STARS:
-		Events.lean_described.emit(FULL_LINE)
+		if mine:
+			Events.lean_described.emit(FULL_LINE)
 		return
 	stars += 1
 	_newest = 0.0
 	_star_sound.pitch_scale = randf_range(0.9, 1.12)
 	_star_sound.play()
+	if not mine:
+		return
 	Events.lean_described.emit(STAR_LINES[(stars - 1) % STAR_LINES.size()])
 	Events.happened.emit(&"star_made")
 

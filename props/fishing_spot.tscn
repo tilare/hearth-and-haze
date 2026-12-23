@@ -135,6 +135,7 @@ transform = Transform3D(1, 0, 0, 0, 0.83867055, 0.54463905, 0, -0.54463905, 0.83
 script = ExtResource("6_7pj5m")
 item = NodePath("FishingRod")
 interactable = NodePath("../Interactable")
+only_one = true
 
 [node name="FishingRod" parent="RodHome" unique_id=131649064 instance=ExtResource("7_cl4wo")]
 

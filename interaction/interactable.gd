@@ -9,6 +9,7 @@ signal interacted
 const LAYER: int = 2
 ## Those with a leeway.
 const FORGIVING: StringName = &"forgiving"
+const TAKEN: String = "Somebody is using it"
 
 ## Unique name, used by the event bus and later the codex.
 @export var id: StringName
@@ -21,14 +22,22 @@ const FORGIVING: StringName = &"forgiving"
 ## things too close to aim at; the area's origin must then be at the middle of the thing.
 @export_range(0.0, 90.0, 1.0, "radians_as_degrees") var leeway: float = 0.0
 
+## Another wizard has it at the moment.
+var taken: bool = false
+
 
 func _ready() -> void:
 	if leeway > 0.0:
 		add_to_group(FORGIVING)
 
 
+## What to show to somebody who looks at it.
+func shown_prompt() -> String:
+	return TAKEN if taken else prompt
+
+
 func interact() -> void:
-	if not enabled:
+	if not enabled or taken:
 		return
 	interacted.emit()
 	Events.interacted.emit(id)

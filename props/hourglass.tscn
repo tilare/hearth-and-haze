@@ -197,6 +197,7 @@ transform = Transform3D(1, 0, 0, 0, 0.97354734, 0.22848561, 0, -0.22848561, 0.97
 script = ExtResource("10_os0hm")
 interactable = NodePath("../Interactable")
 hint = "[{move_left}] [{move_right}]  Time of day        [Wheel]  Weather        [{use_item}]  Flip the glass        [{put_away}]  Step back"
+only_one = true
 
 [node name="DialSound" type="AudioStreamPlayer3D" parent="." unique_id=1541314904]
 unique_name_in_owner = true

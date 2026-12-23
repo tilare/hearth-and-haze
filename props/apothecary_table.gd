@@ -38,8 +38,9 @@ func _ready() -> void:
 	Events.venom_given.connect(_receive_venom)
 	_show_venom(Progress.has(VENOM_KEY))
 	_joint_home.returned.connect(_on_joint_returned)
-	Events.beer_finished.connect(_on_beer_finished)
-	Events.joint_finished.connect(_on_joint_finished)
+	Party.room.share(self, {&"beer": [], &"joint": []})
+	Events.beer_finished.connect(func() -> void: Party.room.ask(self, &"beer"))
+	Events.joint_finished.connect(func() -> void: Party.room.ask(self, &"joint"))
 
 
 ## Rings, ash, and whatever was left in the mug and on the tray.
@@ -114,13 +115,21 @@ func _on_joint_returned() -> void:
 	_tray.prompt = "Roll a joint" if _joint.is_finished() else "Take the joint"
 
 
-func _on_beer_finished() -> void:
+## The traces of everybody's evening end up on the same table.
+func perform(action: StringName, _args: Array, _mine: bool) -> void:
+	if action == &"beer":
+		_leave_ring()
+	else:
+		_leave_ash()
+
+
+func _leave_ring() -> void:
 	if _beers < _rings.get_child_count():
 		(_rings.get_child(_beers) as Node3D).show()
 	_beers += 1
 
 
-func _on_joint_finished() -> void:
+func _leave_ash() -> void:
 	_ash = minf(_ash + ASH_PER_JOINT, 1.0)
 	_show_ash()
 

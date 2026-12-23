@@ -62,6 +62,7 @@ func _ready() -> void:
 	_turn_to(saved)
 	Progress.saving.connect(func() -> void: Progress.remember(AIM_KEY, _aim))
 	_eyepiece.hide()
+	Party.room.share(self, {&"aim": [TYPE_VECTOR2], &"links": [TYPE_PACKED_STRING_ARRAY], &"found": [TYPE_STRING]})
 	_lean.entered.connect(_on_entered)
 	_lean.left.connect(_on_left)
 	_lean.looked.connect(_on_looked)
@@ -107,6 +108,7 @@ func _on_entered() -> void:
 
 func _on_left() -> void:
 	_using = false
+	Party.room.tell(self, &"aim", [_aim])
 	_dome.hovered = -1
 	_dome.chosen = -1
 	_dome.hinted = -1
@@ -139,6 +141,30 @@ func _turn_to(aim: Vector2) -> void:
 	_barrel.basis = global_basis.orthonormalized().inverse() * view * Basis(Vector3.UP, PI)
 
 
+# ---- Together
+
+func _pass_on_links() -> void:
+	Party.room.tell(self, &"links", [_dome.chart.save_links()])
+
+
+## Somebody else is at the lens. The sky is the same for all.
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	var dome: StarDome = get_tree().get_first_node_in_group(StarDome.GROUP) as StarDome
+	match action:
+		&"aim":
+			if not _using:
+				_turn_to(args[0])
+		&"links":
+			dome.chart.load_links(args[0])
+			dome.refresh()
+		&"found":
+			for index: int in dome.chart.figures.size():
+				if dome.chart.figures[index].id == args[0]:
+					Progress.discover(dome.chart.figures[index].progress_id())
+					dome.celebrate(index)
+					dome.refresh()
+
+
 # ---- Joining stars
 
 func _on_clicked() -> void:
@@ -156,6 +182,7 @@ func _on_clicked() -> void:
 		_dome.chart.toggle(from, star)
 		_drew = true
 		_dome.refresh()
+		_pass_on_links()
 	_judge(star)
 
 
@@ -176,6 +203,8 @@ func _judge(star: int) -> void:
 func _find(figure: int, group: Array[int]) -> void:
 	var data: ConstellationData = _dome.chart.figures[figure]
 	_dome.chart.settle(group)
+	Party.room.tell(self, &"found", [String(data.id)])
+	_pass_on_links()
 	_dome.chosen = -1
 	_dome.hinted = -1
 	_dome.celebrate(figure)
@@ -188,6 +217,7 @@ func _wipe() -> void:
 	if _dome.chart.links.is_empty() and _dome.chosen < 0:
 		return
 	_dome.chart.links.clear()
+	_pass_on_links()
 	_dome.chosen = -1
 	_dome.hinted = -1
 	_dome.refresh()

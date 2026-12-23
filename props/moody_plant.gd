@@ -48,6 +48,8 @@ const BLOOM_LINES: Array[String] = [
 ]
 const BLOOMED_LINE: String = "The moody plant has bloomed. Do not make a fuss. Make a small fuss."
 
+const SIP_SECONDS: float = 0.25
+
 ## Moisture of the soil. Above 1 it stands in water.
 var water: float = 0.3
 ## From 0 (freshly potted) to 1 (in bloom).
@@ -62,6 +64,8 @@ var _lean: Vector3
 var _bloomed: bool = false
 var _music: bool = false
 var _drinking: float = 0.0
+## Poured, but not yet passed on to the others.
+var _poured: float = 0.0
 ## Counts down from 1 after somebody walked into it.
 var _shiver: float = 0.0
 var _petal_material: ShaderMaterial
@@ -81,6 +85,7 @@ var _soil_dry: Color
 func _ready() -> void:
 	_recall()
 	Progress.saving.connect(_remember)
+	Party.room.share(self, {&"water": [TYPE_FLOAT], &"visit": []})
 	($Interactable as Interactable).interacted.connect(_on_checked)
 	($Waterable as Waterable).watered.connect(_on_watered)
 	($Bump as Bump).bumped.connect(func(_push: Vector3, _strength: float) -> void: _shiver = 1.0)
@@ -157,20 +162,45 @@ func _skip() -> void:
 
 
 func _on_watered(seconds: float) -> void:
-	if _drinking <= 0.0:
+	_poured += seconds
+	if _poured >= SIP_SECONDS or not Party.is_connected_up():
+		Party.room.ask(self, &"water", [_poured])
+		_poured = 0.0
+
+
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	if action == &"visit":
+		fondness = minf(fondness + 0.02, 1.0)
+	else:
+		_drink(clampf(args[0], 0.0, 1.0), mine)
+
+
+func drift() -> Dictionary:
+	return {"water": water, "growth": growth, "fondness": fondness, "color": petal_color}
+
+
+func follow(state: Dictionary) -> void:
+	water = clampf(state["water"], 0.0, FULLEST)
+	growth = clampf(state["growth"], 0.0, 1.0)
+	fondness = clampf(state["fondness"], 0.0, 1.0)
+	petal_color = state["color"]
+
+
+func _drink(seconds: float, mine: bool) -> void:
+	if _drinking <= 0.0 and mine:
 		Events.happened.emit(&"plant_watered")
 	_drinking = 1.0
 	var before: float = water
 	water = minf(water + seconds * POUR_RATE, FULLEST)
 	if water < SOGGY:
 		fondness = minf(fondness + seconds * 0.06, 1.0)
-	elif before < SOGGY:
+	elif before < SOGGY and mine:
 		Events.remarked.emit(SOGGY_LINES[0])
 
 
 func _on_checked() -> void:
 	Events.remarked.emit(_mood_lines().pick_random())
-	fondness = minf(fondness + 0.02, 1.0)
+	Party.room.ask(self, &"visit")
 
 
 func _mood_lines() -> Array[String]:

@@ -16,7 +16,10 @@ signal told(text: String)
 const MOST: int = 4
 const HOST: int = 1
 ## Change this whenever the messages between the computers change.
-const PROTOCOL: int = 1
+const PROTOCOL: int = 2
+## Started with this, two windows on one computer find each other without Steam: dev/two.bat.
+const TRIAL: String = "two-windows"
+const TRIAL_PORT: int = 27183
 ## Nothing that could be mistaken for something else.
 const LETTERS: String = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 const CODE_LENGTH: int = 4
@@ -49,6 +52,10 @@ var link: PartyLink
 var version_override: String = ""
 ## In the menu while the room carries on. Whoever asks for keys every frame has to ask this too.
 var in_menu: bool = false
+## Whether the player stands in the tower the others see. Not while the room is being built.
+var is_there: bool = false
+## Keeps the room the same for all.
+var room: SharedRoom = SharedRoom.new()
 
 var _guests: Dictionary[int, Guest] = {}
 var _told_ago: float = 0.0
@@ -56,8 +63,6 @@ var _silent: Dictionary[int, float] = {}
 ## Those who came through the door and did not say yet who they are, and since when.
 var _strangers: Dictionary[int, float] = {}
 var _entering: float = 0.0
-## Whether the player stands in the tower the others see. Not while the room is being built.
-var _is_there: bool = false
 var _player: Player
 
 @onready var _veil: Veil = Veil.new()
@@ -71,6 +76,9 @@ func _notification(what: int) -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_veil)
+	room.name = "Room"
+	add_child(room)
+	room.share(Climate, Climate.ACTIONS)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_introduce)
@@ -185,7 +193,13 @@ func show_out(id: int) -> void:
 func _prepare_link() -> void:
 	if link:
 		return
-	link = SteamLink.new()
+	if OS.is_debug_build() and TRIAL in OS.get_cmdline_user_args():
+		var trial: LocalLink = LocalLink.new()
+		trial.port = TRIAL_PORT
+		trial.player_name = "Window %d" % (OS.get_process_id() % 100)
+		link = trial
+	else:
+		link = SteamLink.new()
 	add_child(link)
 	listen_to_link()
 
@@ -215,8 +229,9 @@ func _on_opened(peer: MultiplayerPeer) -> void:
 		return
 	multiplayer.multiplayer_peer = peer
 	members = {HOST: _about_me()}
-	_is_there = true
+	is_there = true
 	_set_stage(Stage.HOSTING)
+	room.begin()
 
 
 func _on_found(peer: MultiplayerPeer) -> void:
@@ -249,7 +264,8 @@ func _hang_up() -> void:
 	members.clear()
 	_strangers.clear()
 	_silent.clear()
-	_is_there = false
+	is_there = false
+	room.finish()
 	code = ""
 	_set_stage(Stage.ALONE)
 
@@ -333,7 +349,7 @@ func _knock(their_version: String, their_code: String, about: Dictionary) -> voi
 			_meet.rpc_id(other, id, member)
 	members[id] = member
 	_silent[id] = 0.0
-	_welcome.rpc_id(id, Progress.room_to_share(), members)
+	_welcome.rpc_id(id, Progress.room_to_share(), members, room.snapshot())
 	_receive_guest(id)
 	told.emit("%s comes in through the arch." % member["name"])
 	changed.emit()
@@ -345,7 +361,7 @@ func _refuse(why: String) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func _welcome(room: Dictionary, present: Dictionary) -> void:
+func _welcome(theirs: Dictionary, present: Dictionary, now: Dictionary) -> void:
 	if stage != Stage.ENTERING:
 		return
 	var met: Dictionary[int, Dictionary] = {}
@@ -356,11 +372,12 @@ func _welcome(room: Dictionary, present: Dictionary) -> void:
 	await _veil.close("Up the stairs, all two hundred of them.")
 	if stage != Stage.VISITING:
 		return
-	_change_room(room)
+	_change_room(theirs)
 	for id: int in members:
 		_receive_guest(id)
 	_silent = {HOST: 0.0}
-	_is_there = true
+	is_there = true
+	room.take(now)
 	changed.emit()
 	await _veil.open()
 	told.emit("You are in the tower of %s." % members[HOST]["name"])
@@ -418,6 +435,8 @@ func _forget(id: int) -> void:
 		if is_instance_valid(_guests[id]):
 			_guests[id].queue_free()
 		_guests.erase(id)
+	if stage == Stage.HOSTING:
+		room.release_all_of(id)
 	told.emit("%s has gone home." % called)
 	changed.emit()
 
@@ -450,7 +469,7 @@ func _notice_silence(delta: float) -> void:
 
 
 func _go_home(why: String) -> void:
-	_is_there = false
+	is_there = false
 	_set_stage(Stage.LEAVING)
 	await _veil.close(why)
 	_hang_up()
@@ -514,7 +533,7 @@ func _receive_guest(id: int) -> void:
 
 func _tell_where() -> void:
 	var player: Player = own_player()
-	if not player or not _is_there or members.size() < 2:
+	if not player or not is_there or members.size() < 2:
 		return
 	var body: Reflection = player.get_node("Reflection") as Reflection
 	var seat: String = str(_main().get_path_to(body.state.seat)) if body.state.seat else ""
@@ -555,6 +574,15 @@ func _dress(worn: Dictionary) -> void:
 	members[id]["worn"] = _checked({"worn": worn})["worn"]
 	if _guests.has(id) and is_instance_valid(_guests[id]):
 		_guests[id].introduce(members[id]["name"], members[id]["worn"])
+
+
+## How many of those who are here have sat down, from 0 to 1. `me` is whether the player has.
+func seated_share(me: bool) -> float:
+	var seated: int = 1 if me else 0
+	for guest: Guest in _guests.values():
+		if is_instance_valid(guest) and guest.body.state.seat:
+			seated += 1
+	return float(seated) / maxi(members.size(), 1)
 
 
 ## How others move the player aside who stands inside of them: a direction and how strongly.

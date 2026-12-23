@@ -47,6 +47,9 @@ var gust: float = 0.0:
 			_flame_material.set_shader_parameter("gust", gust)
 
 var _busy: bool = false
+## Whether what happens to the fire is the player's own doing.
+var _mine: bool = true
+var _change: Tween
 var _ember_heat: float = 0.0
 var _doused: float = 0.0
 var _doze: Tween
@@ -80,6 +83,7 @@ func _ready() -> void:
 	Progress.saving.connect(func() -> void: Progress.remember("fire_lit", lit))
 	_ember_heat = 1.0 if lit else 0.0
 	intensity = 1.0 if lit else 0.0
+	Party.room.share(self, {&"light": [], &"snuff": [], &"drown": [], &"doze": []})
 	_crackle.play()
 	_finish(lit)
 
@@ -100,9 +104,37 @@ func toggle() -> void:
 		return
 	_begin()
 	if lit:
-		Events.spell_requested.emit(Wand.GUST, _kindling, _blow_out)
+		Events.spell_requested.emit(Wand.GUST, _kindling, Party.room.ask.bind(self, &"snuff"))
 	else:
-		Events.spell_requested.emit(Wand.SPARK, _kindling, _catch_fire)
+		Events.spell_requested.emit(Wand.SPARK, _kindling, Party.room.ask.bind(self, &"light"))
+
+
+func perform(action: StringName, _args: Array, mine: bool) -> void:
+	if action == &"doze":
+		_fall_asleep()
+		return
+	if (action == &"light") == lit:
+		# Somebody else was faster.
+		_finish(lit)
+		return
+	_begin()
+	_mine = mine
+	match action:
+		&"light":
+			_catch_fire()
+		&"snuff":
+			_blow_out()
+		&"drown":
+			_drown()
+
+
+func shared_state() -> Dictionary:
+	return {"dozing": is_dozing()}
+
+
+func take_state(state: Dictionary) -> void:
+	if state["dozing"]:
+		_fall_asleep()
 
 
 ## Nothing else may happen to the fire until _finish().
@@ -119,7 +151,12 @@ func is_dozing() -> bool:
 
 
 func _on_melody_played(melody: MelodyData) -> void:
-	if melody.id != &"lullaby" or not lit or _busy:
+	if melody.id == &"lullaby":
+		Party.room.ask(self, &"doze")
+
+
+func _fall_asleep() -> void:
+	if not lit or _busy:
 		return
 	if _doze:
 		_doze.kill()
@@ -154,8 +191,7 @@ func _on_watered(seconds: float) -> void:
 	_doused = _doused + seconds if lit and not _busy else 0.0
 	if _doused >= DOUSE_SECONDS:
 		_doused = 0.0
-		_begin()
-		_drown()
+		Party.room.ask(self, &"drown")
 
 
 ## A small flame in the kindling, then all of it at once, then it settles.
@@ -164,19 +200,19 @@ func _catch_fire() -> void:
 	# What is left of the last smoke would hang in the new flames.
 	_smoke.hide()
 	_burst.restart()
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	var tween: Tween = _new_change()
 	tween.tween_property(self, "intensity", 0.3, 0.22).from(0.04).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "intensity", 1.28, 0.38).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "intensity", 1.0, 0.6).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_callback(_finish.bind(true))
-	tween.tween_callback(func() -> void: Events.remarked.emit(LIT_LINES.pick_random()))
+	tween.tween_callback(_report.bind(LIT_LINES))
 
 
 ## The wind lays the flames flat; they flap, almost come back, and are gone.
 func _blow_out() -> void:
 	_snuff_sound.play()
 	_burst.restart()
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	var tween: Tween = _new_change()
 	tween.tween_property(self, "gust", 1.0, GUST_SECONDS)
 	tween.parallel().tween_property(self, "intensity", 0.8, GUST_SECONDS)
 	tween.tween_property(self, "intensity", 0.38, 0.16)
@@ -187,7 +223,7 @@ func _blow_out() -> void:
 
 func _drown() -> void:
 	_douse_sound.play()
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	var tween: Tween = _new_change()
 	tween.tween_property(self, "intensity", 0.0, 0.7)
 	_end_dark(tween, SNUFFED_LINES)
 
@@ -199,7 +235,23 @@ func _end_dark(tween: Tween, lines: Array[String]) -> void:
 	tween.tween_callback(set.bind("gust", 0.0))
 	tween.tween_interval(0.15)
 	tween.tween_callback(_finish.bind(false))
-	tween.tween_callback(func() -> void: Events.remarked.emit(lines.pick_random()))
+	tween.tween_callback(_report.bind(lines))
+
+
+## The fire can only do one thing at a time.
+func _new_change() -> Tween:
+	if _change:
+		_change.kill()
+	gust = 0.0
+	_change = create_tween().set_trans(Tween.TRANS_SINE)
+	return _change
+
+
+## Remarks and the Grimoire are for whoever did it.
+func _report(lines: Array[String]) -> void:
+	if _mine:
+		Events.happened.emit(&"fire_lit" if lit else &"fire_out")
+		Events.remarked.emit(lines.pick_random())
 
 
 func _finish(now_lit: bool) -> void:

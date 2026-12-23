@@ -20,6 +20,8 @@ signal cleared
 
 ## Whether someone in a chair may lean in without getting up.
 @export var from_seat: bool = false
+## Whether using it moves something, so only one wizard can do it at a time.
+@export var only_one: bool = false
 
 var active: bool = false:
 	set(value):
@@ -34,7 +36,26 @@ var active: bool = false:
 
 
 func _ready() -> void:
-	interactable.interacted.connect(func() -> void: Events.lean_requested.emit(self))
+	interactable.interacted.connect(_ask)
+	if only_one:
+		Party.room.share_use(self)
+
+
+func _ask() -> void:
+	if only_one:
+		Party.room.claim(self, Events.lean_requested.emit.bind(self))
+	else:
+		Events.lean_requested.emit(self)
+
+
+## Whether the player is using it. See SharedRoom.
+func is_used() -> bool:
+	return active
+
+
+## Another wizard began or stopped using it.
+func set_taken(taken: bool) -> void:
+	interactable.taken = taken
 
 
 ## Sends the player back to where they stood.

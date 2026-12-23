@@ -242,6 +242,7 @@ script = ExtResource("10_mxlgp")
 interactable = NodePath("../Interactable")
 hint = "[Mouse]  Look around     [Wheel]  Zoom     [{use_item}]  Join stars     [{jump}]  Wipe the lens     [{put_away}]  Step back"
 fov = 26.0
+only_one = true
 
 [node name="Eyepiece" type="CanvasLayer" parent="." unique_id=324510117]
 unique_name_in_owner = true

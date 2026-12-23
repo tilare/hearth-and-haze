@@ -154,6 +154,9 @@ func _ask_friends() -> bool:
 
 func _go_to(host: int) -> void:
 	_searching = false
+	if host == int(_steam.call(&"getSteamID")):
+		failed.emit("That is your own tower. Steam needs a second account to visit it.")
+		return
 	var peer: MultiplayerPeer = ClassDB.instantiate(&"SteamMultiplayerPeer") as MultiplayerPeer
 	if int(peer.call(&"create_client", host, 0)) != OK:
 		failed.emit("The tower was found, but the way there is blocked.")

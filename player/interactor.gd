@@ -37,7 +37,7 @@ func _physics_process(_delta: float) -> void:
 		found = null
 	elif not found:
 		found = _nearly_looked_at()
-	var prompt: String = found.prompt if found else ""
+	var prompt: String = found.shown_prompt() if found else ""
 	# Prompts can change while looked at, e.g. when the fire goes out.
 	if found != focused or prompt != _shown_prompt:
 		focused = found

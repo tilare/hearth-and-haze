@@ -22,14 +22,25 @@ var _tween: Tween
 
 func _ready() -> void:
 	_wave.hide()
+	Party.room.share(self, {&"ring": []})
 	_interactable.interacted.connect(func() -> void: Events.sober_requested.emit())
 	# Also rings when sobering up from the debug menu.
 	Events.sober_requested.connect(_ring)
 
 
 func _ring() -> void:
-	_sound.play()
 	Events.remarked.emit(OUTLASTED_LINE if Trips.outlasts_bell() else LINES.pick_random())
+	Party.room.tell(self, &"ring")
+	_sound_out()
+
+
+## Everybody hears it, but it only sobers whoever rang it.
+func perform(_action: StringName, _args: Array, _mine: bool) -> void:
+	_sound_out()
+
+
+func _sound_out() -> void:
+	_sound.play()
 	if _tween:
 		_tween.kill()
 	_wave.show()

@@ -9,12 +9,19 @@ const ARM_PLAY: float = deg_to_rad(-27.0)
 const ARM_LIFT: float = deg_to_rad(9.0)
 ## What is on the deck the first time.
 const FIRST_TITLE: String = "The Lute of Least Resistance"
+const UNKNOWN_LINE: String = "Somebody put on \"%s\". You do not own that one, so you hear a very good silence."
 
 var records: Array[RecordData] = []
 var current: RecordData
 var playing: bool = false
 
 var _busy: bool = false
+## What the deck should be doing, as soon as it can.
+var _wanted: RecordData
+var _wants_music: bool = false
+## Whether the player asked for it, and whether to say nothing about it.
+var _mine: bool = true
+var _quietly: bool = false
 var _spin_speed: float = 0.0
 var _label_material: ShaderMaterial
 
@@ -43,6 +50,7 @@ func _ready() -> void:
 	_crate.fill(records)
 	_load_record(records[maxi(first, 0)])
 	_crate.set_current(current, false)
+	Party.room.share(self, {&"play": [TYPE_STRING], &"stop": [], &"skip": [TYPE_FLOAT]})
 	_deck.interacted.connect(_on_deck_used)
 	_crate.picked.connect(play)
 	($Bump as Bump).bumped.connect(_skip_groove)
@@ -62,35 +70,81 @@ func _process(delta: float) -> void:
 
 ## Puts a record on, changing the disc if needed.
 func play(record: RecordData) -> void:
-	if _busy or (playing and record == current):
-		return
-	_set_busy(true)
-	if playing:
-		await _stop()
-	if record != current:
-		await _swap(record)
-	await _start()
-	_set_busy(false)
+	if not _busy and not (playing and record == current):
+		Party.room.ask(self, &"play", [record.title])
 
 
 func _on_deck_used() -> void:
 	if not playing:
 		play(current)
-		return
-	if _busy:
-		return
-	_set_busy(true)
-	await _stop()
-	Events.remarked.emit("The room remembers it was already making a sound.")
-	_set_busy(false)
+	elif not _busy:
+		Party.room.ask(self, &"stop")
 
 
 ## Two things talking at once is one too many.
 func _make_way() -> void:
-	if not playing or _busy:
+	if playing and not _busy:
+		_quietly = true
+		Party.room.ask(self, &"stop")
+
+
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	if action == &"skip":
+		_jump_back(args[0])
+		return
+	_mine = mine
+	_wants_music = action == &"play"
+	if _wants_music:
+		_wanted = _find(args[0])
+		if not _wanted:
+			# Somebody's own file, which only they have.
+			_wants_music = false
+			Events.remarked.emit(UNKNOWN_LINE % args[0])
+	_catch_up()
+
+
+func shared_state() -> Dictionary:
+	return {"title": current.title, "playing": _music.playing and playing, "at": _music.get_playback_position()}
+
+
+## Somebody arrives in the middle of a record.
+func take_state(state: Dictionary) -> void:
+	var record: RecordData = _find(state["title"])
+	if not record or not state["playing"]:
+		return
+	_load_record(record)
+	_wanted = record
+	_wants_music = true
+	playing = true
+	_arm.rotation.y = ARM_PLAY
+	_music.volume_db = current.volume_db
+	_music.play(maxf(state["at"], 0.0))
+	Events.record_started.emit(current)
+	_set_busy(false)
+
+
+func _find(title: String) -> RecordData:
+	for record: RecordData in records:
+		if record.title == title:
+			return record
+	return null
+
+
+## One step after another until the deck does what was last wanted of it.
+func _catch_up() -> void:
+	if _busy:
 		return
 	_set_busy(true)
-	await _stop()
+	while playing != _wants_music or playing and current != _wanted:
+		if playing:
+			await _stop()
+			if not _wants_music and _mine and not _quietly:
+				Events.remarked.emit("The room remembers it was already making a sound.")
+			_quietly = false
+		elif current != _wanted:
+			await _swap(_wanted)
+		else:
+			await _start()
 	_set_busy(false)
 
 
@@ -107,7 +161,9 @@ func _start() -> void:
 	_music.volume_db = current.volume_db
 	_music.play()
 	Events.record_started.emit(current)
-	Events.remarked.emit("%s\n%s" % [current.title, current.remark])
+	if _mine:
+		Events.happened.emit(&"record")
+		Events.remarked.emit("%s\n%s" % [current.title, current.remark])
 
 
 func _stop() -> void:
@@ -146,6 +202,11 @@ func _load_record(record: RecordData) -> void:
 
 ## The needle jumps a groove. The record forgives, but repeats itself.
 func _skip_groove(_push: Vector3, strength: float) -> void:
+	if not _busy and _music.playing:
+		Party.room.ask(self, &"skip", [strength])
+
+
+func _jump_back(strength: float) -> void:
 	if _busy or not _music.playing:
 		return
 	_needle.play()

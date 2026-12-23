@@ -12,6 +12,12 @@ const WEATHER_SECONDS: float = 6.0
 const SETTLE_SECONDS: float = 80.0
 const MELT_SECONDS: float = 50.0
 const NIGHT: StringName = &"night"
+## For SharedRoom.
+const ACTIONS: Dictionary = {&"skip": [TYPE_FLOAT]}
+## The most that may slip by at once.
+const MOST_SKIPPED: float = 0.1
+## Further apart than this, a visitor's clock is set instead of nudged.
+const CLOCK_GAP: float = 0.004
 
 ## Position in the day, from 0 (dawn) to 1 (next dawn).
 var clock: float = 0.0
@@ -33,7 +39,10 @@ var times: Array[TimePhase] = []
 var weathers: Array[WeatherData] = []
 
 var _lounging: bool = false
+## In somebody else's tower time passes as fast as it does for them.
+var _host_pace: float = 1.0
 var _sweep: Tween
+var _sweeps_to: TimePhase
 var _air_from: WeatherData = WeatherData.new()
 var _air_mix: float = 1.0
 var _phase_fields: Array[StringName] = _blendable(TimePhase.new())
@@ -59,7 +68,7 @@ func _process(delta: float) -> void:
 	if not is_sweeping():
 		clock = fposmod(clock + days(delta), 1.0)
 	_update_phase()
-	if weather.night_only and phase.id != NIGHT and not is_sweeping():
+	if weather.night_only and phase.id != NIGHT and not is_sweeping() and not Party.is_visiting():
 		set_weather(weathers[0])
 	if _air_mix < 1.0:
 		_air_mix = minf(_air_mix + delta / WEATHER_SECONDS, 1.0)
@@ -81,7 +90,44 @@ func start_over() -> void:
 
 ## How much of a day passes in this many seconds. For anything that grows or dries.
 func days(seconds: float) -> float:
-	return seconds * speed * (LOUNGING_SPEED if _lounging else 1.0) / DAY_SECONDS
+	return seconds * _pace() / DAY_SECONDS
+
+
+## Everybody seated makes it pass as fast as one who is alone and seated.
+func _pace() -> float:
+	if Party.is_visiting():
+		return _host_pace
+	var seated: float = Party.seated_share(_lounging) if Party.in_company() else 1.0 if _lounging else 0.0
+	return speed * lerpf(1.0, LOUNGING_SPEED, seated)
+
+
+func perform(_action: StringName, args: Array, _mine: bool) -> void:
+	if not is_sweeping():
+		clock = fposmod(clock + clampf(args[0], 0.0, MOST_SKIPPED), 1.0)
+
+
+## What visitors follow.
+func drift() -> Dictionary:
+	return {"clock": clock, "sweeps_to": String(_sweeps_to.id) if is_sweeping() else "", "weather": String(weather.id),
+			"pace": _pace(), "snow": snow_cover, "wet": wetness, "leaves": leaf_litter, "indoors": indoor_litter}
+
+
+func follow(state: Dictionary) -> void:
+	_host_pace = state["pace"]
+	snow_cover = state["snow"]
+	wetness = state["wet"]
+	leaf_litter = state["leaves"]
+	indoor_litter = state["indoors"]
+	for entry: WeatherData in weathers:
+		if entry.id == state["weather"]:
+			set_weather(entry)
+	for entry: TimePhase in times:
+		if entry.id == state["sweeps_to"] and (not is_sweeping() or entry != _sweeps_to):
+			sweep_to(entry)
+	if is_sweeping() or state["sweeps_to"]:
+		return
+	var off: float = wrapf(float(state["clock"]) - clock, -0.5, 0.5)
+	clock = fposmod(clock + (off if absf(off) > CLOCK_GAP else off * 0.3), 1.0)
 
 
 ## The first launch is a clear sunset. After that, the sky is as the player left it.
@@ -109,8 +155,7 @@ func _remember() -> void:
 
 ## Lets part of a day slip by at once.
 func skip_ahead(part: float) -> void:
-	if not is_sweeping():
-		clock = fposmod(clock + part, 1.0)
+	Party.room.ask(self, &"skip", [part])
 
 
 func find_time(id: StringName) -> TimePhase:
@@ -131,6 +176,7 @@ func sweep_to(target: TimePhase) -> void:
 		return
 	if _sweep:
 		_sweep.kill()
+	_sweeps_to = target
 	var end: float = clock + fposmod(target.center - clock, 1.0)
 	_sweep = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_sweep.tween_method(func(value: float) -> void: clock = fposmod(value, 1.0), clock, end, SWEEP_SECONDS)
