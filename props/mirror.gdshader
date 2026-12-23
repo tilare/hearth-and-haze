@@ -44,14 +44,11 @@ void fragment() {
 	}
 	if (rings > 0.0) {
 		float far = length(place - vec2(0.0, 0.32));
-		vec4 each = vec4(ripple_0.w, ripple_1.w, ripple_2.w, ripple_3.w);
-		vec4 at = vec4(ripple_0.z, ripple_1.z, ripple_2.z, ripple_3.z) * 0.42;
-		for (int i = 0; i < 4; i++) {
-			float off = far - at[i];
-			float band = smoothstep(0.075, 0.0, abs(off)) * each[i] * rings;
-			shift += normalize(place - vec2(0.0, 0.3201)) * band * 0.022 * sign(off);
-			light += trip_palette(at[i] + 0.2) * band * 0.16;
-		}
+		float at = trip_ripple.z * 0.42;
+		float off = far - at;
+		float band = smoothstep(0.075, 0.0, abs(off)) * trip_ripple.w * rings;
+		shift += normalize(place - vec2(0.0, 0.3201)) * band * 0.022 * sign(off);
+		light += trip_palette(at + 0.2) * band * 0.16;
 	}
 	vec2 uv = vec2(1.0 - UV.x, UV.y) + vec2(-shift.x, -shift.y) / SIZE;
 	uv = 1.0 - abs(1.0 - abs(uv));

@@ -386,19 +386,7 @@ trip_ripples={
 "type": "float",
 "value": 0.0
 }
-ripple_0={
-"type": "vec4",
-"value": Vector4(0, 0, 0, 0)
-}
-ripple_1={
-"type": "vec4",
-"value": Vector4(0, 0, 0, 0)
-}
-ripple_2={
-"type": "vec4",
-"value": Vector4(0, 0, 0, 0)
-}
-ripple_3={
+trip_ripple={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }

@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_waving = maxf(_waving - delta, 0.0)
 	var raised: float = smoothstep(0.0, 0.6, _waving) * smoothstep(WAVE_SECONDS, WAVE_SECONDS - 0.7, _waving)
-	_arm.rotation.z = lerpf(0.5, 2.5 + 0.35 * sin(_time * 7.0), raised)
+	_arm.rotation.z = -lerpf(0.3, 2.4 + 0.35 * sin(_time * 7.0), raised)
 	# Three long blinks, slow enough for anybody's eyes.
 	var blink: float = 0.55 + 0.45 * cos(_time * 4.0) if raised > 0.0 else 0.8 + 0.1 * sin(_time * 1.7)
 	var glow: float = blink * Climate.look.village_lights

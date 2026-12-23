@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_small.res" id="made_sock_small"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
@@ -9,9 +13,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/003.res" id="round_003"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/004.res" id="round_004"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/008.res" id="round_008"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/009.res" id="round_009"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/010.res" id="round_010"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/011.res" id="round_011"]
@@ -200,29 +201,9 @@ sides = 28
 smooth_faces = false
 material = ExtResource("1_mo33c")
 
-[node name="Corbel" type="CSGCylinder3D" parent="BalconyFloor" unique_id=1605453283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -5.9)
-radius = 2.95
-height = 0.5
-sides = 20
-smooth_faces = false
-material = ExtResource("1_mo33c")
-
-[node name="Corbel2" type="CSGCylinder3D" parent="BalconyFloor" unique_id=1064179565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, -5.9)
-radius = 2.4
-height = 0.7
-sides = 20
-smooth_faces = false
-material = ExtResource("1_mo33c")
-
-[node name="Corbel3" type="CSGCylinder3D" parent="BalconyFloor" unique_id=487785073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, -5.9)
-radius = 1.7
-height = 0.8
-sides = 20
-smooth_faces = false
-material = ExtResource("1_mo33c")
+[node name="BalconyUnder" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("made_balcony_under")
 
 [node name="BalconyLimit" type="StaticBody3D" parent="." unique_id=1476374879]
 collision_layer = 8
@@ -369,7 +350,7 @@ length = 0.17
 lightness = 1.5
 
 [node name="Model" type="MeshInstance3D" parent="Sock1" unique_id=406335461]
-mesh = ExtResource("round_006")
+mesh = ExtResource("made_sock_red")
 
 [node name="Sock2" type="Node3D" parent="." unique_id=978070422]
 transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.56375, 1.89222, -6.70347)
@@ -378,7 +359,7 @@ length = 0.17
 lightness = 1.5
 
 [node name="Model" type="MeshInstance3D" parent="Sock2" unique_id=600621250]
-mesh = ExtResource("round_007")
+mesh = ExtResource("made_sock_green")
 
 [node name="Sock3" type="Node3D" parent="." unique_id=1779262172]
 transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.59562, 1.89324, -7.08021)
@@ -387,7 +368,7 @@ length = 0.09350000000000001
 lightness = 1.5
 
 [node name="Model" type="MeshInstance3D" parent="Sock3" unique_id=1238913444]
-mesh = ExtResource("round_008")
+mesh = ExtResource("made_sock_small")
 
 [node name="Planter" type="MeshInstance3D" parent="." unique_id=493300752]
 mesh = ExtResource("round_009")

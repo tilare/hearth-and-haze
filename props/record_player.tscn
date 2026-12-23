@@ -269,6 +269,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.94, -0.12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.94, 0.12)
 mesh = ExtResource("made_horn")
 
+[node name="HornMouth" type="Marker3D" parent="Visual/Horn"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.26)
+
 [node name="Sparkle" type="GPUParticles3D" parent="Visual" unique_id=1977628643]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 1.12, 0)

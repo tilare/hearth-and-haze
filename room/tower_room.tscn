@@ -1,6 +1,5 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://props/hot_tub.tscn" id="hottub_39"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
@@ -8,6 +7,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_2.res" id="made_scroll_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/books_long.res" id="made_books_long"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chandelier.res" id="made_chandelier"]
+[ext_resource type="PackedScene" path="res://props/hot_tub.tscn" id="hottub_39"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/021.res" id="round_021"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/022.res" id="round_022"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/023.res" id="round_023"]
@@ -118,6 +118,7 @@
 [ext_resource type="PackedScene" path="res://props/rocking_chair.tscn" id="91_chair"]
 [ext_resource type="PackedScene" path="res://props/table_lantern.tscn" id="92_lantern"]
 [ext_resource type="PackedScene" path="res://room/balcony.tscn" id="93_balcony"]
+[ext_resource type="PackedScene" path="res://room/tower_outside.tscn" id="outside_43"]
 [ext_resource type="PackedScene" path="res://room/furnishings.tscn" id="90_furn"]
 [ext_resource type="Material" path="res://materials/stone.tres" id="1_564vm"]
 [ext_resource type="Material" path="res://materials/stone_light.tres" id="2_pucur"]
@@ -822,7 +823,7 @@ transform = Transform3D(0.2338974, 0, 0.7650438, 0, 0.8, 0, -0.7650438, 0, 0.233
 mesh = ExtResource("made_books_long")
 
 [node name="Scroll2" parent="Decor" unique_id=454662725 type="MeshInstance3D"]
-transform = Transform3D(0.7660444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.7660444, -4.969288, 0.03, -1.14725)
+transform = Transform3D(0.121869, 0, 0.992546, 0, 1, 0, -0.992546, 0, 0.121869, -4.64, 0.03, -1.40)
 mesh = ExtResource("made_scroll_2")
 
 [node name="Props" type="Node3D" parent="." unique_id=1324637750]
@@ -1156,6 +1157,8 @@ transform = Transform3D(-0.99619, 0, 0.08716, 0, 1, 0, -0.08716, 0, -0.99619, 1.
 
 [node name="TableLantern" parent="Props" instance=ExtResource("92_lantern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0, -6.95)
+
+[node name="Outside" parent="." instance=ExtResource("outside_43")]
 
 [node name="Balcony" parent="." instance=ExtResource("93_balcony")]
 

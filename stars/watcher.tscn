@@ -1,54 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/031.res" id="round_031"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/032.res" id="round_032"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/stars__watcher/033.res" id="round_033"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/watcher_tower.res" id="made_watcher_tower"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/watcher_wizard.res" id="made_watcher_wizard"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/watcher_arm.res" id="made_watcher_arm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/watcher_glass.res" id="made_watcher_glass"]
 [ext_resource type="Script" path="res://stars/watcher.gd" id="1_7n1m4"]
-[ext_resource type="Material" path="res://materials/stone.tres" id="2_4ivr3"]
-[ext_resource type="Material" path="res://materials/stone_dark.tres" id="3_4p7qy"]
-[ext_resource type="Material" path="res://materials/window_light.tres" id="4_c7cf0"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="5_hsvds"]
-[ext_resource type="Material" path="res://materials/leaf.tres" id="6_34dao"]
-[ext_resource type="Material" path="res://materials/skin.tres" id="7_lw0e3"]
-[ext_resource type="Material" path="res://materials/bone.tres" id="8_bxkjw"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="9_acxou"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="10_3nfcp"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="11_h5xs8"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="12_s5up3"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="13_3u07o"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="14_ifsn0"]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ibjrk"]
 render_priority = 0
 shader = ExtResource("10_3nfcp")
@@ -62,215 +19,30 @@ shader_parameter/emission_energy = 4.0
 script = ExtResource("1_7n1m4")
 
 [node name="Turret" type="MeshInstance3D" parent="." unique_id=528999186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
-material_override = ExtResource("2_4ivr3")
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_watcher_tower")
 
-[node name="Platform" type="MeshInstance3D" parent="." unique_id=622965877]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.9, 0)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_001")
-
-[node name="Window" type="MeshInstance3D" parent="." unique_id=870440914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, 2)
-material_override = ExtResource("4_c7cf0")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_002")
-
-[node name="Door" type="MeshInstance3D" parent="." unique_id=419716507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.25)
-material_override = ExtResource("5_hsvds")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_003")
-
-[node name="Merlon" type="MeshInstance3D" parent="." unique_id=431549511]
-transform = Transform3D(0.9511057, 0, 0.30886552, 0, 1, 0, -0.30886552, 0, 0.9511057, 0.75672054, 9.5, 2.330209)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_004")
-
-[node name="Merlon2" type="MeshInstance3D" parent="." unique_id=618835514]
-transform = Transform3D(0.58791405, 0, 0.80892336, 0, 1, 0, -0.80892336, 0, 0.58791405, 1.9818623, 9.5, 1.4403895)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_005")
-
-[node name="Merlon3" type="MeshInstance3D" parent="." unique_id=2110983229]
-transform = Transform3D(0.0001592199, 0, 1, 0, 1, 0, -1, 0, 0.0001592199, 2.45, 9.5, 0.00039020012)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_006")
-
-[node name="Merlon4" type="MeshInstance3D" parent="." unique_id=2070480225]
-transform = Transform3D(-0.5876564, 0, 0.80911064, 0, 1, 0, -0.80911064, 0, -0.5876564, 1.982321, 9.5, -1.4397582)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_007")
-
-[node name="Merlon5" type="MeshInstance3D" parent="." unique_id=1414766993]
-transform = Transform3D(-0.95100725, 0, 0.3091685, 0, 1, 0, -0.3091685, 0, -0.95100725, 0.75746274, 9.5, -2.329968)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_008")
-
-[node name="Merlon6" type="MeshInstance3D" parent="." unique_id=1183620723]
-transform = Transform3D(-0.9511057, 0, -0.3088655, 0, 1, 0, 0.3088655, 0, -0.9511057, -0.75672054, 9.5, -2.330209)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_009")
-
-[node name="Merlon7" type="MeshInstance3D" parent="." unique_id=1265735612]
-transform = Transform3D(-0.5879143, 0, -0.80892324, 0, 1, 0, 0.80892324, 0, -0.5879143, -1.9818623, 9.5, -1.4403895)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_010")
-
-[node name="Merlon8" type="MeshInstance3D" parent="." unique_id=1964949960]
-transform = Transform3D(-0.00015925168, 0, -1, 0, 1, 0, 1, 0, -0.00015925168, -2.45, 9.5, -0.00039020012)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_011")
-
-[node name="Merlon9" type="MeshInstance3D" parent="." unique_id=440236022]
-transform = Transform3D(0.5876562, 0, -0.8091107, 0, 1, 0, 0.8091107, 0, 0.5876562, -1.982321, 9.5, 1.4397582)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_012")
-
-[node name="Merlon10" type="MeshInstance3D" parent="." unique_id=1570473261]
-transform = Transform3D(0.9510073, 0, -0.30916843, 0, 1, 0, 0.30916843, 0, 0.9510073, -0.75746274, 9.5, 2.329968)
-material_override = ExtResource("3_4p7qy")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_013")
-
-[node name="Wizard" type="Node3D" parent="." unique_id=301153590]
-transform = Transform3D(1.55, 0, 0, 0, 1.55, 0, 0, 0, 1.55, -0.7, 9.2, 0.5)
-
-[node name="Part" type="MeshInstance3D" parent="Wizard" unique_id=1466188807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-material_override = ExtResource("6_34dao")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_014")
-
-[node name="Part2" type="MeshInstance3D" parent="Wizard" unique_id=1352190324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.01)
-material_override = ExtResource("7_lw0e3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_015")
-
-[node name="Part3" type="MeshInstance3D" parent="Wizard" unique_id=1433252498]
-transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.10886485, 0, -0.2419219, 0.43663308, 0, 0.88, 0.1)
-material_override = ExtResource("8_bxkjw")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_016")
-
-[node name="Part4" type="MeshInstance3D" parent="Wizard" unique_id=613982921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
-material_override = ExtResource("6_34dao")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_017")
-
-[node name="Part5" type="MeshInstance3D" parent="Wizard" unique_id=353724031]
-transform = Transform3D(1, 0, 0, 0, 0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 1.37, -0.02)
-material_override = ExtResource("6_34dao")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_018")
-
-[node name="Part6" type="MeshInstance3D" parent="Wizard" unique_id=1944854480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
-material_override = ExtResource("9_acxou")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_019")
-
-[node name="Arm" type="MeshInstance3D" parent="Wizard" unique_id=1167028145]
-transform = Transform3D(-0.9820065, 0.07795859, -0.17200525, 0, 0.910816, 0.4128126, 0.18884742, 0.40538463, -0.8944272, -0.145, 0.68, 0.13)
-material_override = ExtResource("6_34dao")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_020")
-
-[node name="Part7" type="MeshInstance3D" parent="Wizard" unique_id=81440747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.61, 0.3)
-material_override = ExtResource("7_lw0e3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_021")
-
-[node name="Arm2" type="MeshInstance3D" parent="Wizard" unique_id=1897658968]
-transform = Transform3D(-0.9820065, -0.07795859, 0.17200525, 0, 0.910816, 0.4128126, -0.18884742, 0.40538463, -0.8944272, 0.145, 0.68, 0.13)
-material_override = ExtResource("6_34dao")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_022")
-
-[node name="Part8" type="MeshInstance3D" parent="Wizard" unique_id=1029346470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.61, 0.3)
-material_override = ExtResource("7_lw0e3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_023")
+[node name="Wizard" type="MeshInstance3D" parent="." unique_id=301153590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 9.19, 0.3)
+mesh = ExtResource("made_watcher_wizard")
 
 [node name="Arm" type="Node3D" parent="." unique_id=137272298]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10.55, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 10.52, 0.38)
 
 [node name="Sleeve" type="MeshInstance3D" parent="Arm" unique_id=1954207391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
-material_override = ExtResource("6_34dao")
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("round_024")
-
-[node name="Hand" type="MeshInstance3D" parent="Arm" unique_id=1365917264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98, 0)
-material_override = ExtResource("7_lw0e3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_025")
+mesh = ExtResource("made_watcher_arm")
 
 [node name="Lantern" type="MeshInstance3D" parent="." unique_id=1849772946]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 10.9, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 10.98, 0.9)
 material_override = SubResource("ShaderMaterial_ibjrk")
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("round_026")
-
-[node name="Pole" type="MeshInstance3D" parent="." unique_id=505827719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 9.9, 0.9)
-material_override = ExtResource("11_h5xs8")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_027")
-
-[node name="Cap" type="MeshInstance3D" parent="." unique_id=2102742480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 11.3, 0.9)
-material_override = ExtResource("11_h5xs8")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_028")
+mesh = ExtResource("made_watcher_glass")
 
 [node name="LanternLight" type="OmniLight3D" parent="." unique_id=1595942756]
 unique_name_in_owner = true
@@ -278,37 +50,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 11.4, 2)
 light_color = Color(1, 0.7529412, 0.4392157, 1)
 omni_range = 9.0
 
-[node name="Leg" type="MeshInstance3D" parent="." unique_id=1936860283]
-transform = Transform3D(1, 0, 0, 0, 0.38461548, -0.92307687, 0, 0.92307687, 0.38461548, 0.9, 9.799999, 0.95000005)
-material_override = ExtResource("12_s5up3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_029")
-
-[node name="Leg2" type="MeshInstance3D" parent="." unique_id=1318462958]
-transform = Transform3D(-0.49999997, 0.79940814, 0.3330868, 0, 0.38461548, -0.9230769, -0.86602545, -0.46153843, -0.19230773, 1.1165063, 9.799999, 0.575)
-material_override = ExtResource("12_s5up3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_030")
-
-[node name="Leg3" type="MeshInstance3D" parent="." unique_id=870271247]
-transform = Transform3D(-0.50000006, -0.7994081, -0.33308673, 0, 0.38461545, -0.9230769, 0.8660254, -0.46153852, -0.19230773, 0.6834936, 9.799999, 0.575)
-material_override = ExtResource("12_s5up3")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_031")
-
-[node name="Tube" type="MeshInstance3D" parent="." unique_id=571404252]
-transform = Transform3D(-1, 0, 0, 0, 0.95936555, -0.28216633, 0, -0.28216633, -0.95936555, 0.9, 10.5, 0.85)
-material_override = ExtResource("13_3u07o")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_032")
-
-[node name="Rim" type="MeshInstance3D" parent="." unique_id=1435627655]
-transform = Transform3D(-1, 0, 0, 0, 0.96152437, -0.27471966, 0, -0.27471966, -0.96152437, 0.9, 10.77, 1.7750001)
-material_override = ExtResource("14_ifsn0")
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("round_033")

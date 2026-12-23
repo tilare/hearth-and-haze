@@ -18,6 +18,9 @@ var _busy: bool = false
 var _spin_speed: float = 0.0
 var _label_material: ShaderMaterial
 
+## Where the music comes out; it looks along +Z.
+@onready var horn_mouth: Marker3D = %HornMouth
+
 @onready var _deck: Interactable = $Interactable
 @onready var _crate: RecordCrate = %Crate
 @onready var _crate_area: Interactable = %Crate/Interactable

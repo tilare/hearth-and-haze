@@ -84,6 +84,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | props/kitchen.gd | `_stove_caught` |
 | props/lantern_picture.gd | `playing_changed(playing: bool)`, `failed` |
 | props/record_crate.gd | `picked(record: RecordData)` |
+| trips/music_notes.gd | `beat` |
 | ui/opening.gd | `finished` |
 
 ## Save keys
@@ -248,6 +249,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Furnishings | . | room/furnishings.tscn |  |
 | RockingChair | Props | props/rocking_chair.tscn | 1.60, 0.00, -7.00 |
 | TableLantern | Props | props/table_lantern.tscn | 2.34, 0.00, -6.95 |
+| Outside | . | room/tower_outside.tscn |  |
 | Balcony | . | room/balcony.tscn |  |
 | Kitchen | Props | props/kitchen.tscn | -4.83, 0.00, 1.29 |
 | MagicLantern | Props | props/magic_lantern.tscn | 1.00, 0.00, 1.70 |
@@ -354,6 +356,8 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `armchair` | Sit in the armchair | props/armchair.tscn | Interactable |
 | `cat_lap` | Pet the cat | props/cat.tscn | LapInteractable |
 | `cat` | Pet the cat | props/cat.tscn | Interactable |
+| `chess_black` | Sit down with Black | props/chessboard.tscn | Use |
+| `chess_white` | Sit down with White | props/chessboard.tscn | Use |
 | `chessboard` | Consider the position | props/chessboard.tscn | Interactable |
 | `fireplace` | Snuff the fire | props/fireplace.tscn | Interactable |
 | `fishing_rod` | Take the fishing rod | props/fishing_spot.tscn | Interactable |
@@ -1170,7 +1174,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `awake: float`, `content: float`, `on_lap: bool`
 - Tuning: `MOVE_GAP = Vector2(80.0, 200.0)`, `RETRY_SECONDS = 4.0`, `PRIVACY = 1.3`, `LAP_AFTER = 25.0`, `CALM_HASTE = 3.0`, `LAP_PATIENCE = 25.0`, `HOP_SECONDS = 0.75`, `HOP_HEIGHT = 0.55`, `SMOKE_SIGHT = 4.5`, `PAW_REACH = 0.95`, `AWAKE_SECONDS = 6.0`, `STROKE_SECONDS = 1.35`, `REACH_SECONDS = 0.5`, `WITHDRAW_SECONDS = 0.5`, `SCRATCH_EVERY = 3`, `SCRATCH_SECONDS = 0.9`, `SCRATCH_SIZE = 0.011`, `FIRST_STROKE_AFTER = 0.4`, `STROKE_FROM = 0.225`, `STROKE_TO = -0.22`, `STROKE_SIDE = 0.035`, `ENOUGH_STROKES = 12`, `CONTENT_PER_STROKE = 0.3`, `CONTENT_SECONDS = 40.0`, `SILENT_DB = -50.0`, `PURR_DB = -16.0`
 
-**`chessboard.gd`** Chessboard < Node3D: A game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. Only to look at for now. Every piece is its own node and knows its square (metadata "square", empty when taken), so it could be played one day.
+**`chessboard.gd`** Chessboard < Node3D: A game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. Only to look at for now. Every piece is its own node and knows its square (metadata "square", empty when taken), so it could be played one day. There is a cushion on either side to sit on.
 
 **`fireplace.gd`** Fireplace < Node3D: Lit by a spark from the wand and snuffed by a gust from it, or with water. Light, sound and embers follow the flames; the window frost listens to Events.fire_changed.
 - Exports: `lit: bool = true`
@@ -1327,6 +1331,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `nudge(velocity: Vector3) -> void`
 - Tuning: `GRAVITY = 9.8`, `LARGEST_SWING = 1.1`, `AIR_PUSH = 7.0`, `TOUCH_REACH = 0.38`, `TOUCH_PUSH = 40.0`, `LANDING_REACH = 8.0`, `LANDING_SWING = 0.16`
 
+**`tower_outside.gd`** TowerOutside < Node3D: The tower as seen from balcony and terrace: masonry, roof, eaves and ivy over the plain walls of the room. From inside nobody can see it, so it is not drawn then. The frames of arch and windows stay, because they can be seen through the openings.
+- Exports: `far: Node3D`
+- Tuning: `INDOORS = 5.7`, `CEILING = 4.3`
+
 **`valley.gd`** Valley < Node3D: Slow life far below: chimney smoke, a windmill, morning mist and somebody's balloon.
 - Exports: `chimneys: Array[GPUParticles3D] = []`, `mill: Node3D`, `balloon: Node3D`, `balloon_glow: ShaderMaterial`, `smoke_material: StandardMaterial3D`, `mist: ShaderMaterial`, `water: ShaderMaterial`
 - Tuning: `SMOKE_RISE = 1.9`, `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`
@@ -1401,9 +1409,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `trip: TripData`, `interactable: Interactable`, `morsel: Node3D`, `shows_at_rest: bool = false`
 - Tuning: `FLIGHT_SECONDS = 1.1`, `REGROW_SECONDS = 6.0`
 
-**`ripples.gd`** TripRipples < Node: Makes music visible: every beat sends a ring of light out from the record player, and so does every footstep and every note of the lute. Shaders read the rings as ripple_0 to ripple_3.
-- State: `source: Node3D`
-- Tuning: `MIN_GAP = 0.7`, `BEAT_LIFE = 3.4`, `STEP_LIFE = 1.3`, `SPEED = 2.3`, `SLOTS = 4`, `LOW = Vector2(40.0, 260.0)`, `HIGH = Vector2(260.0, 4000.0)`
+**`music_notes.gd`** MusicNotes < Node3D: Music one can see: while a trip has "ripples", colored notes float out of the horn of the record player, a few on every beat and single ones in between. They drift through the room on the air, bob in time, and dissolve.
+- Methods: `count() -> int`, `send() -> void`
+- State: `horn: Node3D`
+- Tuning: `COUNT = 72`, `LIFE = Vector2(8.0, 12.0)`, `GROW = 0.7`, `FADE = 1.8`, `SIZE = Vector2(0.75, 1.55)`, `PUSH = Vector2(0.7, 1.9)`, `FAN = 0.6`, `DRAG = 0.45`, `RISE = 0.055`, `DRIFT = 0.13`, `ROOM = 4.7`, `CEILING = 3.3`, `MIN_GAP = 0.45`, `TRICKLE = 0.55`, `SILENCE = 0.0005`, `LOW = Vector2(40.0, 260.0)`, `HIGH = Vector2(260.0, 4000.0)`
+
+**`ripples.gd`** TripRipples < Node: Makes sound visible: every footstep and every note of the lute sends out a ring of light, which shaders read as trip_ripple. What a record sends out are notes, see MusicNotes.
+- Tuning: `LIFE = 1.3`, `SPEED = 2.3`
 
 **`tab_dose.gd`** TabDose < Dose: One of the Prism Tabs in the tin comes loose and leaves an empty place. The tin remembers how many are left. After the last one it is full again, and nobody has ever seen how.
 - Exports: `tabs: Node3D`
@@ -1534,6 +1546,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `stars/star.gdshader` | One star of the dome. INSTANCE_CUSTOM holds its size, twinkle, warmth and highlight. |  |
 | `stars/star_line.gdshader` | Lines between the stars of the dome. |  |
 | `trips/breakthrough.gdshader` | Where Toad Venom goes. The room tears open in the middle and gives way to places, each a function of its own: a flower made of light first, a warm light last, and between them some of these: a jeweled passage, the court of a very large toad, a net of jewels that hold each other, a deep sea with somebody in it, a procession of toads carrying towers, a garden. Everything moves slowly and nothing flashes. | cover, places, stay, palette, petals, quiet, look, lens, travel, wander, passage_steps |
+| `trips/music_note.gdshader` | A note that floats out of the record player's horn: colored glass with light in it. Its color runs slowly through the jewel tones of the trip; at the end it goes up in sparks. |  |
 | `trips/rug.gdshader` | The rug: woven bands, a star of eight petals in the middle, which can turn into water. | rim_color, color_1, color_2, color_3, color_4 |
 | `trips/trip_lens.gdshader` | The eyes' share of a trip. Everything moves slowly, and nothing flashes. | screen, tint, softness, color_shift, warp, fold, afterglow |
 | `ui/nap.gdshader` | Two eyelids, meeting a little below the middle. | closed |
@@ -1635,4 +1648,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-151 scripts, 137 scenes, 62 shaders, 61 interactables, 261 data files.
+153 scripts, 138 scenes, 63 shaders, 63 interactables, 261 data files.

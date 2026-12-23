@@ -32,7 +32,7 @@ void vertex() {
 	if (trip_flow > 0.0) {
 		vec2 place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 		float inner = 1.0 - smoothstep(RUG_RADIUS * 0.72, RUG_RADIUS * 0.95, length(VERTEX.xz));
-		float rings = ring_height(ripple_0, place) + ring_height(ripple_1, place) + ring_height(ripple_2, place) + ring_height(ripple_3, place);
+		float rings = ring_height(trip_ripple, place);
 		VERTEX.y += trip_flow * inner * (0.075 + 0.05 * swell(place, TIME) + 0.06 * rings);
 	}
 }

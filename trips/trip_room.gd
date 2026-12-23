@@ -20,11 +20,10 @@ var _was_breathing: bool = false
 @onready var _spores: GPUParticles3D = %Spores
 @onready var _stardust: GPUParticles3D = %Stardust
 @onready var _starlight: OmniLight3D = %Starlight
-@onready var _ripples: TripRipples = %Ripples
 
 
 func _ready() -> void:
-	_ripples.source = record_player
+	(%MusicNotes as MusicNotes).horn = (record_player as RecordPlayer).horn_mouth
 	for prop: Node in props.get_children():
 		if prop.has_node("Visual"):
 			_breathing.append(prop.get_node("Visual") as Node3D)

@@ -1,0 +1,58 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_n.res" id="made_tower_wall_n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_e.res" id="made_tower_wall_e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_s.res" id="made_tower_wall_s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_w.res" id="made_tower_wall_w"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_frames.res" id="made_tower_frames"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_ivy.res" id="made_tower_ivy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_eaves.res" id="made_tower_eaves"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_roof.res" id="made_tower_roof"]
+[ext_resource type="Script" path="res://room/tower_outside.gd" id="1_out"]
+
+[node name="TowerOutside" type="Node3D" node_paths=PackedStringArray("far")]
+script = ExtResource("1_out")
+far = NodePath("Far")
+
+[node name="Far" type="Node3D" parent="."]
+
+[node name="WallN" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_wall_n")
+
+[node name="WallE" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_wall_e")
+
+[node name="WallS" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_wall_s")
+
+[node name="WallW" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_wall_w")
+
+[node name="Eaves" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_eaves")
+
+[node name="Roof" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_roof")
+
+[node name="Ivy" type="MeshInstance3D" parent="Far"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_ivy")
+
+[node name="Frames" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_tower_frames")
+

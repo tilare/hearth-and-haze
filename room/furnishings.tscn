@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/boots.res" id="made_boots"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/000.res" id="round_000"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/002.res" id="round_002"]
@@ -39,9 +40,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/036.res" id="round_036"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/037.res" id="round_037"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/038.res" id="round_038"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/039.res" id="round_039"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="round_040"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/041.res" id="round_041"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="32_ursiq"]
 [ext_resource type="Script" path="res://room/sway.gd" id="39_aavr1"]
@@ -342,9 +341,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="WindowChestBody" unique_id=850532739]
 shape = SubResource("BoxShape3D_e546i")
 
-[node name="Cushions" type="MeshInstance3D" parent="." unique_id=136996978]
-mesh = ExtResource("round_039")
-
 [node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
 mesh = ExtResource("round_040")
 
@@ -361,7 +357,7 @@ outline_size = 0
 line_spacing = -14.0
 
 [node name="Boots" type="MeshInstance3D" parent="." unique_id=46980204]
-mesh = ExtResource("round_041")
+mesh = ExtResource("made_boots")
 
 [node name="Daylight" type="Node3D" parent="." unique_id=459631523 node_paths=PackedStringArray("arch", "windows")]
 script = ExtResource("45_4sdxl")

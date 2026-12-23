@@ -113,17 +113,18 @@ def chandelier():
 # ---------------- the hearth
 def hearth():
     T=Hero('hearth',group='hearth'); rng=np.random.default_rng(5); mats=['stone','stone_dark','stone','stone_light']; sd=0
-    ys=[(0,.335),(.345,.685),(.69,1.03),(1.035,1.375)]
+    ys=[(0,.335),(.345,.683),(.693,1.030),(1.040,1.375)]
     for sx in(-1,1):
         for k,(a,b) in enumerate(ys):
             W=.53 if k%2 else .49; D=.92 if k%2 else .87; x0=sx*1.0-W/2; cut=[.62,.40,.55,.45][k]*(1 if sx>0 else .9); parts=[(0,cut),(cut,1)] if k!=2 else [(0,1)]
             for i,(u,w) in enumerate(parts): sd+=1; T.put(mats[(k+i+(sx>0))%4 if k<4 else 0],stone(((w-u)*W-.008,b-a-.006,D),sd,9,.34),(x0+(u+w)/2*W,(a+b)/2,-.45+(.005 if k%2 else 0)),tint=rng.uniform(.85,1.15))
-        T.put('soot',block((.47,1.37,.84),.2),(sx*1.0,.69,-.455))
+        T.put('soot',block((.36,1.36,.74),.2),(sx*1.0,.69,-.455))      # well inside the stones, whose faces are uneven
     # the inside: bricks black with soot
     for r in range(6):
-        for c in range(6):
-            w=.27; x=-.80+c*w+(w/2 if r%2 else 0); 
-            if x<.80: sd+=1; L=min(w,.80-x); T.put('soot',stone((L-.012,.215,.10),sd,4,.45),(x+L/2,.19+r*.222,-.845),tint=1.5+.6*rng.uniform(-1,1))
+        for c in range(-1,6):
+            # from cheek to cheek and not into them
+            w=.27; x=-.765+c*w+(w/2 if r%2 else 0); L=min(x+w,.765)-max(x,-.765); x=max(x,-.765)
+            if L>.06: sd+=1; T.put('soot',stone((L-.012,.215,.10),sd,4,.45),(x+L/2,.19+r*.222,-.845),tint=1.5+.6*rng.uniform(-1,1))
     T.put('ink',block((1.6,1.4,.06),.2),(0,.70,-.90))
     # hearthstones underfoot, level on top
     for i,(x,w) in enumerate([(-.80,.80),(0,.78),(.80,.80)]): sd+=1; q=stone((w-.012,.070,.52),sd,9,.55,.45); q.v[:,1]=np.minimum(q.v[:,1],.0335); T.put('stone_light',q,(x,.0262,.24),tint=[.95,1.06,.98][i])

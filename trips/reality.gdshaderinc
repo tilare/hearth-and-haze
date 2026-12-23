@@ -4,11 +4,8 @@ global uniform float trip_breathing;
 global uniform float trip_geometry;
 global uniform float trip_flow;
 global uniform float trip_ripples;
-/// Rings of light: center x, center z, radius, strength.
-global uniform vec4 ripple_0;
-global uniform vec4 ripple_1;
-global uniform vec4 ripple_2;
-global uniform vec4 ripple_3;
+/// A ring of light around a footstep or a note: center x, center z, radius, strength.
+global uniform vec4 trip_ripple;
 
 /// Just outside the inner wall and the roof boards.
 const float ROOM_RADIUS = 5.8;
@@ -130,5 +127,5 @@ vec3 trip_ring(vec4 ring, vec3 place) {
 }
 
 vec3 trip_rings(vec3 place) {
-	return trip_ring(ripple_0, place) + trip_ring(ripple_1, place) + trip_ring(ripple_2, place) + trip_ring(ripple_3, place) * 0.6;
+	return trip_ring(trip_ripple, place) * 0.6;
 }

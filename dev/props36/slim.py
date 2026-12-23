@@ -10,7 +10,7 @@ _f=lib.meshopt_simplifyWithAttributes; _p=C.POINTER; _z=C.c_size_t   # the packa
 _f.argtypes=[_p(C.c_uint),_p(C.c_uint),_z,_p(C.c_float),_z,_z,_p(C.c_float),_z,_p(C.c_float),_z,_p(C.c_ubyte),_z,C.c_float,C.c_uint,_p(C.c_float)]; _f.restype=_z
 IN,OUT=os.path.join(D,'out'),os.path.join(D,'out_slim'); os.makedirs(OUT,exist_ok=True)
 # by the beginning of the name; the first that fits. Everything else: by its size.
-TOL=[('village_houses',.04),('valley_',.10),('balloon',.03),('mountain',.6),('pine',0),('tree_',0),('tray_buds',.00009),('tea_jar',.0003),('keg',.0004),('floor_boards',.0004),('wall_stones',.0004),('chandelier',.0006),('hearth',.0004),('orb_waves',.0004),('passers_by',.004)]
+TOL=[('tower_wall',.0025),('tower_base',.008),('tower_roof',.004),('tower_eaves',.0015),('tower_ivy',.001),('tower_frames',.0006),('balcony_under',.002),('watcher_tower',.0035),('watcher_',.0025),('village_houses',.04),('valley_',.10),('balloon',.03),('mountain',.6),('pine',0),('tree_',0),('tray_buds',.00009),('tea_jar',.0003),('keg',.0004),('floor_boards',.0004),('wall_stones',.0004),('chandelier',.0006),('hearth',.0004),('orb_waves',.0004),('passers_by',.004)]
 FILES={'room__valley':.05}
 STRAIGHT=.13; PAINT=.055; FAR=('village_houses','valley_','mountain','Land')     # FAR: the haze takes half of the paint anyway
 # a change of the normal, and of the color, that count as much as moving by TOL

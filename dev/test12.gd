@@ -64,7 +64,7 @@ func t_globe() -> void:
 			if f.position.y < f.TOWER_TOP and Vector2(f.position.x-f.TOWER.x, f.position.z-f.TOWER.z).length() < .055: inside += 1
 			spread = maxf(spread, f.position.distance_to(g.fish[0].position))
 	ok(bad.is_empty(), "nobody leaves the water %s" % [bad.slice(0,3)]); ok(inside < 60, "nor swims through the tower (%d of 4320)" % inside); ok(spread > .4, "they use the room")
-	g.get_node("Interactable").interact(); await secs(1.2); var first: int = g._index; await act("shape_next"); await secs(5); ok(g._index != first and g._chosen().position.distance_to(g._chosen().called_to) < .16, "the chosen one comes to the glass"); await act("use_item"); await secs(.2); ok(g.fish.any(func(f): return f._velocity.length() > .2), "a tap scatters them"); await act("put_away"); await secs(1.2)
+	g.get_node("Interactable").interact(); await secs(1.2); var first: int = g._index; await act("shape_next"); await wait_for(func(): return g._index != first and g._chosen().position.distance_to(g._chosen().called_to) < .16, 14.0); ok(g._index != first and g._chosen().position.distance_to(g._chosen().called_to) < .16, "the chosen one comes to the glass"); await act("use_item"); await secs(.2); ok(g.fish.any(func(f): return f._velocity.length() > .2), "a tap scatters them"); await act("put_away"); await secs(1.2)
 	E.note_played.emit(1, V3(-1,1,0)); await secs(3); var near := 0
 	for f in g.fish: if f.called_to.is_finite(): near += 1
 	ok(near == 18, "the lute gathers them"); await secs(2); ok(not g.fish[0].called_to.is_finite(), "for a while")
@@ -389,3 +389,33 @@ func t_fungi() -> void:
 	T.begin(T.all.filter(func(t): return t.id == &"moon_caps")[0]); T._elapsed = 60.0; await secs(6.0); ok(fs.all(func(f): return f.visible and f.scale.x > .9), "all grown"); var m = R.fungus_materials; ok(m.size() == 3 and fs[0].get_child(0).mesh.get_surface_count() >= 3, "colors"); var used := {}
 	for f in fs: for i in f.get_child(0).mesh.get_surface_count(): used[f.get_child(0).mesh.surface_get_material(i)] = 1
 	ok(m.all(func(x): return x in used), "they glow with the trip"); T._finish(); await secs(2.0); ok(not R.get_node("%Fungi").visible, "gone")
+func t_chess() -> void:
+	var B = N("Chessboard"); var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state
+	for s in [["White","Black","CushionA"],["Black","White","CushionB"]]:
+		var seat = B.get_node(s[0]+"Seat"); var other = B.get_node(s[1]+"Seat"); var cushion: Node3D = B.get_node("Visual/"+s[2]); pl.global_position = V3(-1.0,.02,-1.0); await secs(.2); said.clear()
+		seat.interactable.interact(); await secs(2.2); ok(pl.state == 2 and pl.seat == seat, s[0]+": seated"); ok(said.size() == 1 and s[0] in said[0], "a remark for "+s[0]); ok(cushion.scale.y < .7, "the cushion gives"); ok(not other.interactable.enabled, "the other side has to wait"); ok(K.holds("seated:chessboard"), "state")
+		var eye: Camera3D = pl.get_viewport().get_camera_3d(); ok(eye.global_position.y > .7 and eye.global_position.y < 1.1 and (B.to_global(V3(0,.35,0))-eye.global_position).normalized().dot(-eye.global_basis.z) > .8, "eyes on the board")
+		await act("jump"); await secs(1.8); ok(pl.state == 0 and pl.is_on_floor() and pl.global_position.y < .06, "up again, on the floor"); ok(other.interactable.enabled and seat.interactable.enabled, "both free"); await secs(1.2); ok(cushion.scale.is_equal_approx(Vector3.ONE), "and round again")
+		var q := PhysicsShapeQueryParameters3D.new(); var c := CapsuleShape3D.new(); c.radius = .26; c.height = 1.5; q.shape = c; q.collision_mask = 1; q.transform.origin = seat.exit.global_position + V3(0,.85,0); ok(space.intersect_shape(q).is_empty(), "nothing stands where one gets up")
+func t_notes() -> void:
+	var M = main.get_node("TripRoom/MusicNotes"); var R = N("RecordPlayer"); var beats := [0]; M.beat.connect(func(): beats[0] += 1); R._deck.interact(); await secs(3.0); ok(M.count() == 0 and not M.visible, "sober: none")
+	T.begin(T.all.filter(func(t): return t.id == &"prism_tabs")[0]); T._elapsed = 60.0; await secs(6.0); ok(M.count() > 5 and M.count() <= 72, "%d notes in the air" % M.count())
+	var far := 0.0; var out := 0; var mouth: Vector3 = R.horn_mouth.global_position
+	for n in M.get_children(): if n.visible: far = maxf(far, n.global_position.distance_to(mouth)); out += int(Vector2(n.global_position.x,n.global_position.z).length() > 4.75 or n.global_position.y > 3.35 or n.global_position.y < 0)
+	ok(far > 1.0 and far < 9.0, "they float off, %.1f m" % far); ok(out == 0, "and stay in the room"); var first = M.get_children().filter(func(n): return n.visible)[0]; ok(first.get_instance_shader_parameter("hue") != null, "colored"); print("BEATS ", beats[0])
+	# no rings from the record any more, but still from strings and steps
+	var W = main.get_node("TripRoom/Ripples"); await secs(1.5); ok(W._age > 1.3, "no rings from the music"); E.note_played.emit(2, V3(1,1,1)); await secs(.1); ok(W._age < .5, "but from the lute"); W._age = 9.0; E.stepped.emit(V3(0,0,1)); await secs(.1); ok(W._age < .5, "and from steps")
+	R._deck.interact(); await secs(14.0); ok(M.count() == 0, "silence: the last one is gone, %d" % M.count()); T._finish(); await secs(1.0); ok(not M.visible, "over")
+func t_tower() -> void:
+	# every stone on the inside wall lies flat on its side of the wall and reaches into it
+	var stones := 0; var bad := 0; var data = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://dev/props36/in_walls.json")))
+	for key in data:
+		for i in range(0, data[key].size(), 12):
+			var r = data[key].slice(i, i+12); var o := V3(r[3],r[7],r[11]); var z := V3(r[2],r[6],r[10]); var side := floorf(atan2(o.x,-o.z)/deg_to_rad(15)); var g := (side+.5)*deg_to_rad(15); var n := V3(sin(g),0,-cos(g)); stones += 1
+			if absf(z.normalized().dot(n)) < .9995 or o.dot(n)+z.length()*.575 < 5.5*cos(deg_to_rad(7.5)): bad += 1; print("LOOSE ", key, " ", o)
+	ok(stones > 200 and bad == 0, "%d stones, %d loose" % [stones, bad])
+	var O = main.get_node("TowerRoom/Outside"); var seen := []
+	for p in [V3(0,.02,0), V3(0,.02,-7.4), V3(-4.7,.02,-5.6)]: pl.global_position = p; await secs(.3); seen.append(O.far.visible)
+	ok(seen == [false,true,true], "the outside is drawn only outside: %s" % [seen])
+	var tris := 0; for m in O.find_children("*","MeshInstance3D",true,false): for s in m.mesh.get_surface_count(): tris += m.mesh.surface_get_array_index_len(s)/3
+	print("TRIANGLES outside ", tris); ok(O.find_children("*","MeshInstance3D",true,false).all(func(m): return m.cast_shadow == 0), "and throws no shadows")

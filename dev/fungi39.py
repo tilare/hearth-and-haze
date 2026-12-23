@@ -1,7 +1,7 @@
 # Where the mushrooms of Moon Caps stand: only where a whole one fits without touching anything, and out of the way.
 # First `bash build39.sh dump39` (all surfaces of the room), then this, then `bash build39.sh fungi39`.
 import json,sys,os,math
-os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,'props36/lib')
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 R=np.random.default_rng(39); names,views=json.load(open('isolated/room39.json')); T=np.fromfile('isolated/room39.bin','<f4').reshape(-1,3,3)
 C=.02; LO=np.array([-5.7,-.1,-5.7]); N=np.array([570,270,570]); full=np.zeros(N,bool)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_base.res" id="made_tower_base"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s0.res" id="made_mountain_snow_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s1.res" id="made_mountain_snow_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s2.res" id="made_mountain_snow_s2"]
@@ -26,12 +27,10 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_b.res" id="made_pine_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_a.res" id="made_pine_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__environment/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__environment/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__environment/002.res" id="round_002"]
 [ext_resource type="Script" path="res://room/room_environment.gd" id="1_12uix"]
 [ext_resource type="Material" path="res://materials/valley.tres" id="2_6wm7n"]
 [ext_resource type="Shader" path="res://climate/sky.gdshader" id="3_6wm7n"]
-[ext_resource type="Material" path="res://materials/stone_dark.tres" id="3_swxf5"]
 [ext_resource type="Material" path="res://materials/pine.tres" id="7_0dwjo"]
 [ext_resource type="Material" path="res://materials/pine_light.tres" id="8_vpqaf"]
 [ext_resource type="Material" path="res://materials/window_light.tres" id="11_gxc7l"]
@@ -260,11 +259,10 @@ gi_mode = 0
 mesh = ExtResource("round_000")
 
 [node name="TowerBase" type="MeshInstance3D" parent="Landscape" unique_id=751680130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.4, 0)
-material_override = ExtResource("3_swxf5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 70, 0)
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_tower_base")
 
 [node name="TowerHill" type="MeshInstance3D" parent="Landscape" unique_id=236875986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
