@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_3eanv"]
+
+[resource]
+script = ExtResource("1_3eanv")
+id = &"blizzard"
+title = "Blizzard"
+order = 4
+remark = "Outside has been cancelled."
+sand_color = Color(0.62352943, 0.8784314, 0.9411765, 1)
+overcast = 1.0
+sunlight = 0.05
+ambient = 0.9
+fog_density = 0.97
+fog_on_sky = 0.85
+wind = 5.0
+snow = 1.0
+cold = 1.0
+wind_sound = 1.0
+wildlife = 0.0

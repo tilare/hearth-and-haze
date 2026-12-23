@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/moonfish.tscn" id="1_knyv7"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_2tpre"]
+
+[resource]
+script = ExtResource("2_2tpre")
+id = &"moonfish"
+title = "A moonfish"
+text = "Round, pale and up all night. It has questions about the tides, and they are all complaints."
+kind = 2
+scene = ExtResource("1_knyv7")
+needs = Array[StringName]([&"time:night"])
+swimming_size = 0.5
+pace = 0.05

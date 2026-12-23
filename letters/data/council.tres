@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_cca1d"]
+
+[resource]
+script = ExtResource("1_cca1d")
+id = &"council"
+sender = "The Council of Wizards
+(Attendance)"
+text = "Dear Wizard,
+Your annual report is now forty years late. In your absence you were elected treasurer, impeached, and forgiven.
+Please confirm that you are still practicing magic. If you are only sitting there, please confirm that it is a comfortable chair."

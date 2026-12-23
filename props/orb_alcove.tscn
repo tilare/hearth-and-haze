@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_pedestal.res" id="made_orb_pedestal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_curtains.res" id="made_orb_curtains"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_valance.res" id="made_orb_valance"]
+[ext_resource type="Script" path="res://props/orb_alcove.gd" id="1_tdgp5"]
+[ext_resource type="Shader" path="res://visions/orb.gdshader" id="5_xca5e"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="8_a6jk7"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="9_15w02"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="10_ige4r"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/orb_hum.wav" id="11_nmxkf"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/vision_shift.wav" id="12_a6jk7"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_soft.wav" id="snd_bump_soft"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tdgp5"]
+render_priority = 0
+shader = ExtResource("5_xca5e")
+shader_parameter/clarity = 0.0
+shader_parameter/mist_dark = Color(0.1, 0.09, 0.27, 1)
+shader_parameter/mist_light = Color(0.45, 0.38, 0.95, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xca5e"]
+radius = 0.17
+height = 0.34
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gbqvs"]
+size = Vector3(0.7, 0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qm5nq"]
+size = Vector3(0.78, 1.5, 0.7)
+
+[node name="OrbAlcove" type="Node3D" unique_id=1816047572]
+script = ExtResource("1_tdgp5")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1276329000]
+
+[node name="Part" type="MeshInstance3D" parent="Visual" unique_id=805445866]
+mesh = ExtResource("made_orb_pedestal")
+
+[node name="Orb" type="MeshInstance3D" parent="Visual" unique_id=343833586]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+material_override = SubResource("ShaderMaterial_tdgp5")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_xca5e")
+
+[node name="Drape" type="MeshInstance3D" parent="Visual" unique_id=72958043]
+mesh = ExtResource("made_orb_curtains")
+
+[node name="Part9" type="MeshInstance3D" parent="Visual" unique_id=715053072]
+mesh = ExtResource("made_orb_valance")
+
+[node name="OrbLight" type="OmniLight3D" parent="Visual" unique_id=1934063416]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.35)
+light_color = Color(0.5411765, 0.47058824, 1, 1)
+light_energy = 0.9
+shadow_bias = 0.04
+omni_range = 2.8
+omni_attenuation = 1.2
+script = ExtResource("8_a6jk7")
+amount = 0.12
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1054217708]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=332401613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.05)
+shape = SubResource("BoxShape3D_gbqvs")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=549703739]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_15w02")
+id = &"orb"
+prompt = "Ponder the orb"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1976060526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.03)
+shape = SubResource("BoxShape3D_qm5nq")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=1168875288 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 0.99681526, 0.07974514, 0, -0.07974514, 0.99681526, 0, 1.125, 0.5)
+script = ExtResource("10_ige4r")
+interactable = NodePath("../Interactable")
+hint = "Click   Look deeper          Right mouse   Step back"
+
+[node name="OwnView" type="SubViewport" parent="." unique_id=993312233]
+unique_name_in_owner = true
+own_world_3d = true
+msaa_3d = 2
+gui_disable_input = true
+positional_shadow_atlas_size = 1024
+size = Vector2i(768, 768)
+render_target_update_mode = 0
+
+[node name="LiveView" type="SubViewport" parent="." unique_id=1574926462]
+unique_name_in_owner = true
+msaa_3d = 2
+gui_disable_input = true
+positional_shadow_atlas_size = 1024
+size = Vector2i(768, 768)
+render_target_update_mode = 0
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="." unique_id=1145682462]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.1)
+stream = ExtResource("11_nmxkf")
+volume_db = -20.0
+unit_size = 1.6
+autoplay = true
+max_distance = 7.0
+bus = &"Ambience"
+
+[node name="ShiftSound" type="AudioStreamPlayer3D" parent="." unique_id=1183465775]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.1)
+stream = ExtResource("12_a6jk7")
+volume_db = -11.0
+max_db = -3.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattles")]
+script = ExtResource("bump_script")
+tilt = 0.4
+rattles = [NodePath("../Visual/Drape")]
+sound = ExtResource("snd_bump_soft")
+volume_db = -15.0

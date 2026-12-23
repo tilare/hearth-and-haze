@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PipeweedData" format=3]
+
+[ext_resource type="Script" path="res://pipeweed/pipeweed_data.gd" id="1_sigwe"]
+
+[resource]
+script = ExtResource("1_sigwe")
+title = "Old Tidewater"
+remark = "Tastes of rain on a lake you have never visited."
+smoke_color = Color(0.56078434, 0.9019608, 0.8627451, 1)

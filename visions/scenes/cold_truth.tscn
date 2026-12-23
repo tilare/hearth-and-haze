@@ -1,0 +1,298 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/022.res" id="round_022"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/023.res" id="round_023"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/024.res" id="round_024"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/025.res" id="round_025"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/026.res" id="round_026"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/027.res" id="round_027"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/028.res" id="round_028"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/029.res" id="round_029"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/030.res" id="round_030"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/031.res" id="round_031"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/032.res" id="round_032"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/033.res" id="round_033"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/034.res" id="round_034"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/035.res" id="round_035"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/036.res" id="round_036"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/037.res" id="round_037"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/038.res" id="round_038"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__cold_truth/039.res" id="round_039"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_h2ebq"]
+[ext_resource type="Material" path="res://materials/ash.tres" id="2_2mgmc"]
+[ext_resource type="Material" path="res://materials/plum.tres" id="3_62ii0"]
+[ext_resource type="Material" path="res://materials/skin.tres" id="4_jcmj7"]
+[ext_resource type="Material" path="res://materials/bone.tres" id="5_4xqim"]
+[ext_resource type="Material" path="res://materials/amber.tres" id="6_o2hd5"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="7_ociqa"]
+[ext_resource type="Material" path="res://materials/ember.tres" id="8_ljime"]
+
+[sub_resource type="Environment" id="Environment_300se"]
+background_mode = 1
+background_color = Color(0.10980392, 0.14117648, 0.21176471, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2901961, 0.3529412, 0.5019608, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.10980392, 0.14117648, 0.21176471, 1)
+fog_density = 0.03
+
+[node name="ColdTruth" type="Node3D" unique_id=1015770901 node_paths=PackedStringArray("drifting")]
+script = ExtResource("1_h2ebq")
+drifting = NodePath("Drifting")
+drift = Vector3(0, -0.18, 0)
+drift_span = 2.0
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1408348940]
+environment = SubResource("Environment_300se")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1325146057]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(0.65882355, 0.7529412, 1, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=414434744]
+transform = Transform3D(0.9778024, -0.0048767286, 0.20947234, 0, 0.9997291, 0.02327471, -0.20952909, -0.022758069, 0.9775376, 0.9, 1, 4.2)
+current = true
+fov = 44.0
+
+[node name="Drifting" type="Node3D" parent="." unique_id=1470223803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Flake" type="MeshInstance3D" parent="Drifting" unique_id=1733431341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58275986, -0.3911798, 1.4836059)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_000")
+
+[node name="Flake2" type="MeshInstance3D" parent="Drifting" unique_id=1673114108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6906531, -1.7819977, 0.7050617)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_001")
+
+[node name="Flake3" type="MeshInstance3D" parent="Drifting" unique_id=1384314160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7377, -1.9592103, 1.3488586)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_002")
+
+[node name="Flake4" type="MeshInstance3D" parent="Drifting" unique_id=462751450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39569283, 0.48893356, 1.2915249)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_003")
+
+[node name="Flake5" type="MeshInstance3D" parent="Drifting" unique_id=602668281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89415646, 1.6266491, 0.15269232)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_004")
+
+[node name="Flake6" type="MeshInstance3D" parent="Drifting" unique_id=548363898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5361011, 1.2721806, 1.0049014)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_005")
+
+[node name="Flake7" type="MeshInstance3D" parent="Drifting" unique_id=644133596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010248542, -1.374202, -0.16394806)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_006")
+
+[node name="Flake8" type="MeshInstance3D" parent="Drifting" unique_id=1792174535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8997686, 0.49413276, -0.92248595)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_007")
+
+[node name="Flake9" type="MeshInstance3D" parent="Drifting" unique_id=368627635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1526904, 0.58450913, 0.7843158)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_008")
+
+[node name="Flake10" type="MeshInstance3D" parent="Drifting" unique_id=442730745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30518627, -1.7380593, 0.6164582)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_009")
+
+[node name="Flake11" type="MeshInstance3D" parent="Drifting" unique_id=1995222794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6015811, -1.8932722, -0.83609885)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_010")
+
+[node name="Flake12" type="MeshInstance3D" parent="Drifting" unique_id=916508133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39450502, -1.8593514, -0.38718414)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_011")
+
+[node name="Flake13" type="MeshInstance3D" parent="Drifting" unique_id=2053939260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42656922, -0.46843588, -0.2090981)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_012")
+
+[node name="Flake14" type="MeshInstance3D" parent="Drifting" unique_id=2133963086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78507805, -1.1438687, 1.014729)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_013")
+
+[node name="Flake15" type="MeshInstance3D" parent="Drifting" unique_id=1271839784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6452807, -1.1609116, -1.1549349)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_014")
+
+[node name="Flake16" type="MeshInstance3D" parent="Drifting" unique_id=1112251960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9042239, -1.7593066, -0.46467948)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_015")
+
+[node name="Flake17" type="MeshInstance3D" parent="Drifting" unique_id=621303736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7788347, 1.1323519, -0.10862434)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_016")
+
+[node name="Flake18" type="MeshInstance3D" parent="Drifting" unique_id=2131140079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.367208, 0.8140404, -0.89700484)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_017")
+
+[node name="Flake19" type="MeshInstance3D" parent="Drifting" unique_id=1517995603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8282095, 1.903563, -0.65863556)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_018")
+
+[node name="Flake20" type="MeshInstance3D" parent="Drifting" unique_id=593111258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7755971, 0.16808724, 0.92807055)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_019")
+
+[node name="Flake21" type="MeshInstance3D" parent="Drifting" unique_id=992141572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8491918, -1.3416148, -0.43667662)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_020")
+
+[node name="Flake22" type="MeshInstance3D" parent="Drifting" unique_id=2100989449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9283721, -0.1112349, 0.17120981)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_021")
+
+[node name="Flake23" type="MeshInstance3D" parent="Drifting" unique_id=1662090263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2307124, -0.85197186, 1.0722339)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_022")
+
+[node name="Flake24" type="MeshInstance3D" parent="Drifting" unique_id=213944827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6913826, -1.8965386, -0.8725389)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_023")
+
+[node name="Flake25" type="MeshInstance3D" parent="Drifting" unique_id=1577721248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8932204, 1.2445209, -0.39920092)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_024")
+
+[node name="Flake26" type="MeshInstance3D" parent="Drifting" unique_id=1333185776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9340068, -1.8249351, -0.098254204)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_025")
+
+[node name="Part" type="MeshInstance3D" parent="." unique_id=1330038783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.55, 0)
+material_override = ExtResource("2_2mgmc")
+mesh = ExtResource("round_026")
+
+[node name="Wizard" type="Node3D" parent="." unique_id=2001093780]
+transform = Transform3D(0.77651364, 0, 0.34572616, 0, 0.85, 0, -0.34572616, 0, 0.77651364, 0, 0.28, 0)
+
+[node name="Part" type="MeshInstance3D" parent="Wizard" unique_id=2057577072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+material_override = ExtResource("3_62ii0")
+mesh = ExtResource("round_027")
+
+[node name="Part2" type="MeshInstance3D" parent="Wizard" unique_id=1194160927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.01)
+material_override = ExtResource("4_jcmj7")
+mesh = ExtResource("round_028")
+
+[node name="Part3" type="MeshInstance3D" parent="Wizard" unique_id=368606625]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.10886485, 0, -0.2419219, 0.43663308, 0, 0.88, 0.1)
+material_override = ExtResource("5_4xqim")
+mesh = ExtResource("round_029")
+
+[node name="Part4" type="MeshInstance3D" parent="Wizard" unique_id=786496203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+material_override = ExtResource("3_62ii0")
+mesh = ExtResource("round_030")
+
+[node name="Part5" type="MeshInstance3D" parent="Wizard" unique_id=2137953041]
+transform = Transform3D(1, 0, 0, 0, 0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 1.37, -0.02)
+material_override = ExtResource("3_62ii0")
+mesh = ExtResource("round_031")
+
+[node name="Part6" type="MeshInstance3D" parent="Wizard" unique_id=1410295986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+material_override = ExtResource("6_o2hd5")
+mesh = ExtResource("round_032")
+
+[node name="Arm" type="MeshInstance3D" parent="Wizard" unique_id=127441541]
+transform = Transform3D(-0.9820065, 0.07795859, -0.17200525, 0, 0.910816, 0.4128126, 0.18884742, 0.40538463, -0.8944272, -0.145, 0.68, 0.13)
+material_override = ExtResource("3_62ii0")
+mesh = ExtResource("round_033")
+
+[node name="Part7" type="MeshInstance3D" parent="Wizard" unique_id=716304372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.61, 0.3)
+material_override = ExtResource("4_jcmj7")
+mesh = ExtResource("round_034")
+
+[node name="Arm2" type="MeshInstance3D" parent="Wizard" unique_id=1383759362]
+transform = Transform3D(-0.9820065, -0.07795859, 0.17200525, 0, 0.910816, 0.4128126, -0.18884742, 0.40538463, -0.8944272, 0.145, 0.68, 0.13)
+material_override = ExtResource("3_62ii0")
+mesh = ExtResource("round_035")
+
+[node name="Part8" type="MeshInstance3D" parent="Wizard" unique_id=1917798510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.61, 0.3)
+material_override = ExtResource("4_jcmj7")
+mesh = ExtResource("round_036")
+
+[node name="Part2" type="MeshInstance3D" parent="." unique_id=1065801758]
+transform = Transform3D(0.13077994, -0.9305476, 0.34202012, 0.99026805, 0.1391731, 0, -0.0476, 0.3386916, 0.9396926, -0.75, 0.48, 0.35)
+material_override = ExtResource("7_ociqa")
+mesh = ExtResource("round_037")
+
+[node name="Part3" type="MeshInstance3D" parent="." unique_id=1961218301]
+transform = Transform3D(-3.3484866e-08, -0.76604444, -0.6427876, 1, -4.371139e-08, 0, -2.8097137e-08, -0.6427876, 0.76604444, -0.8, 0.42, 0.25)
+material_override = ExtResource("7_ociqa")
+mesh = ExtResource("round_038")
+
+[node name="Part4" type="MeshInstance3D" parent="." unique_id=17300634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.56, 0.42)
+material_override = ExtResource("8_ljime")
+mesh = ExtResource("round_039")
+
+[node name="LastEmber" type="OmniLight3D" parent="." unique_id=651227677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.75, 0.5)
+light_color = Color(1, 0.47843137, 0.22745098, 1)
+light_energy = 0.7
+shadow_bias = 0.04
+omni_range = 1.4
+omni_attenuation = 1.2

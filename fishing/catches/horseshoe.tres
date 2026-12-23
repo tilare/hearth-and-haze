@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/horseshoe.tscn" id="1_ssuyn"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_x5uoo"]
+
+[resource]
+script = ExtResource("2_x5uoo")
+id = &"horseshoe"
+title = "A horseshoe"
+text = "Said to bring luck. The horse was not consulted, and has only three now."
+scene = ExtResource("1_ssuyn")

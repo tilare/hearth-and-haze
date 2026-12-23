@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/star_sprat.tscn" id="1_3nqq5"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_l3hg4"]
+
+[resource]
+script = ExtResource("2_l3hg4")
+id = &"star_sprat"
+title = "A star sprat"
+text = "Fell down with the others and learned to swim on the way."
+kind = 2
+scene = ExtResource("1_3nqq5")
+any_of = Array[StringName]([&"weather:meteor_shower", &"weather:aurora"])
+most = 3
+swimming_size = 0.46
+pace = 0.14

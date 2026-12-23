@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/soldier.tscn" id="1_lmxbj"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_sg3t4"]
+
+[resource]
+script = ExtResource("2_sg3t4")
+id = &"soldier"
+order = 6
+title = "A Tin Soldier, Seated"
+text = "He has finished. He was never told what the war was about. He would like to know if there is beer."
+scene = ExtResource("1_lmxbj")

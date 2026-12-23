@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_c8tpv"]
+
+[resource]
+script = ExtResource("1_c8tpv")
+id = &"keepsake"
+section = 5
+order = 25
+title = "Finders, Keepers"
+riddle = "Not everything goes back through the hole. Some things look around and stay."
+text = "Something from the water has moved in and chosen its own place. We have not asked for rent. It has not asked for permission."
+trigger = &"keepsake"

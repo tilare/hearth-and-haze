@@ -1,0 +1,215 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://props/fishing_spot.gd" id="1_46uuo"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="5_bhxd4"]
+[ext_resource type="Script" path="res://fishing/portal.gd" id="6_6oe4l"]
+[ext_resource type="Script" path="res://interaction/item_home.gd" id="6_7pj5m"]
+[ext_resource type="Shader" path="res://fishing/portal.gdshader" id="7_bhxd4"]
+[ext_resource type="PackedScene" path="res://items/fishing_rod.tscn" id="7_cl4wo"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/portal_hum.wav" id="8_7pj5m"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/portal_open.wav" id="9_cl4wo"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/portal_close.wav" id="10_25udh"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/portal_splash.wav" id="11_6lu4n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__fishing_spot/000.res" id="round_000"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xijgl"]
+size = Vector3(0.42, 1.15, 0.66)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xijgl"]
+render_priority = 0
+shader = ExtResource("7_bhxd4")
+shader_parameter/open = 1.0
+shader_parameter/touches = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/bite = 0.0
+shader_parameter/above = Color(0.45, 0.93, 0.88, 1)
+shader_parameter/middle = Color(0.05, 0.42, 0.52, 1)
+shader_parameter/below = Color(0.03, 0.05, 0.2, 1)
+shader_parameter/foam = Color(0.8, 1, 0.96, 1)
+shader_parameter/brightness = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_14cno"]
+size = Vector2(3.375, 3.375)
+
+[sub_resource type="Gradient" id="Gradient_nj5ml"]
+colors = PackedColorArray(0.62, 0.98, 0.94, 0.85, 0.45, 0.85, 0.9, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e1m8q"]
+gradient = SubResource("Gradient_nj5ml")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_46spl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_n6f7c"]
+curve = SubResource("Curve_46spl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f4kbj"]
+emission_shape = 3
+emission_box_extents = Vector3(0.42, 0.05, 0.02)
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_max = 0.15
+gravity = Vector3(0, -3.2, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_n6f7c")
+color_ramp = SubResource("GradientTexture1D_e1m8q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gfhxi"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_3e0gu"]
+material = SubResource("StandardMaterial3D_gfhxi")
+radius = 0.017
+height = 0.034
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Gradient" id="Gradient_floxj"]
+colors = PackedColorArray(0.75, 1, 0.97, 0.9, 0.5, 0.9, 0.95, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rhf16"]
+gradient = SubResource("Gradient_floxj")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_j2g6f"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ui4q6"]
+curve = SubResource("Curve_j2g6f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dy85v"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+angle_max = 360.0
+direction = Vector3(0, 0.35, 1)
+spread = 50.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.6
+gravity = Vector3(0, -5.5, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_ui4q6")
+color_ramp = SubResource("GradientTexture1D_rhf16")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdf0s"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_c2r7x"]
+material = SubResource("StandardMaterial3D_gdf0s")
+radius = 0.026
+height = 0.052
+radial_segments = 6
+rings = 3
+
+[node name="FishingSpot" type="Node3D" unique_id=1485057146]
+script = ExtResource("1_46uuo")
+
+[node name="Visual" type="Node3D" parent="." unique_id=985668411]
+
+[node name="Holder" type="MeshInstance3D" parent="Visual" unique_id=620141261]
+layers = 4
+mesh = ExtResource("round_000")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1669569978]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_bhxd4")
+id = &"fishing_rod"
+prompt = "Take the fishing rod"
+reach = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1174066907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27, 0.03)
+shape = SubResource("BoxShape3D_xijgl")
+
+[node name="RodHome" type="Node3D" parent="." unique_id=418983524 node_paths=PackedStringArray("item", "interactable")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.83867055, 0.54463905, 0, -0.54463905, 0.83867055, 0, 0.86, 0.285)
+script = ExtResource("6_7pj5m")
+item = NodePath("FishingRod")
+interactable = NodePath("../Interactable")
+
+[node name="FishingRod" parent="RodHome" unique_id=131649064 instance=ExtResource("7_cl4wo")]
+
+[node name="Portal" type="Node3D" parent="." unique_id=2048196390]
+unique_name_in_owner = true
+script = ExtResource("6_6oe4l")
+
+[node name="Surface" type="MeshInstance3D" parent="Portal" unique_id=700157811]
+unique_name_in_owner = true
+layers = 4
+material_override = SubResource("ShaderMaterial_xijgl")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_14cno")
+
+[node name="PortalLight" type="OmniLight3D" parent="Portal" unique_id=1498506602]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 1)
+light_color = Color(0.37254903, 0.8784314, 0.8392157, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Spill" type="GPUParticles3D" parent="Portal" unique_id=1422236567]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.16, 0)
+layers = 4
+cast_shadow = 0
+amount = 34
+lifetime = 1.5
+visibility_aabb = AABB(-3, -5, -3, 6, 8, 6)
+process_material = SubResource("ParticleProcessMaterial_f4kbj")
+draw_pass_1 = SubResource("SphereMesh_3e0gu")
+
+[node name="Splash" type="GPUParticles3D" parent="Portal" unique_id=904512763]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+layers = 4
+cast_shadow = 0
+emitting = false
+amount = 70
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-3, -5, -3, 6, 8, 6)
+process_material = SubResource("ParticleProcessMaterial_dy85v")
+draw_pass_1 = SubResource("SphereMesh_c2r7x")
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="Portal" unique_id=231649872]
+unique_name_in_owner = true
+stream = ExtResource("8_7pj5m")
+volume_db = -55.0
+unit_size = 5.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="Portal" unique_id=671387032]
+unique_name_in_owner = true
+stream = ExtResource("9_cl4wo")
+volume_db = -6.0
+unit_size = 6.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="CloseSound" type="AudioStreamPlayer3D" parent="Portal" unique_id=1860604954]
+unique_name_in_owner = true
+stream = ExtResource("10_25udh")
+volume_db = -9.0
+unit_size = 6.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="SplashSound" type="AudioStreamPlayer3D" parent="Portal" unique_id=64929036]
+unique_name_in_owner = true
+stream = ExtResource("11_6lu4n")
+volume_db = -7.0
+unit_size = 6.0
+max_db = -4.0
+bus = &"Effects"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/third_boot.tscn" id="1_2ioxk"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_s6g3h"]
+
+[resource]
+script = ExtResource("2_s6g3h")
+id = &"third_boot"
+title = "A third boot"
+text = "It matches the pair by the arch exactly. You decide not to think about who that means."
+kind = 1
+scene = ExtResource("1_2ioxk")

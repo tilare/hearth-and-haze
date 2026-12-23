@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/nap.gd" id="1_nap"]
+[ext_resource type="Shader" path="res://ui/nap.gdshader" id="2_nap"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/nap_thud.wav" id="3_nap"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lids"]
+shader = ExtResource("2_nap")
+
+[node name="Nap" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_nap")
+
+[node name="Lids" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_lids")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Thud" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_nap")
+volume_db = -5.0
+bus = &"Effects"

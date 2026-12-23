@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"garden"
+part = 1
+slot = 7
+revelations = Array[String](["Growing is just staying put with enthusiasm.", "What you call the ground is somebody's ceiling, and they keep it lovely.", "The mushroom is only the hello. The rest of the sentence is underneath, and it goes on for miles.", "Nothing here is finished, and nobody has complained.", "You are also a place where things grow. Several of them send their regards.", "Rot is only a party that you were not told about.", "The moody plant has said nice things about you here. You must never bring it up.", "The garden has grown while you were being small about things.", "Some of the mushrooms are awake. None of them are judging. One of them is judging a little.", "Everything here is soft, tall and breathing, and none of it needs watering."])

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/talker.gd" id="1_2yffi"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="2_33nm6"]
+
+[node name="Talker" type="Node3D" unique_id=1145159186]
+script = ExtResource("1_2yffi")
+
+[node name="Label" type="Label3D" parent="." unique_id=1889577811]
+layers = 64
+pixel_size = 0.001
+double_sided = false
+no_depth_test = true
+render_priority = 20
+outline_render_priority = 19
+outline_modulate = Color(0.08, 0.04, 0.1, 1)
+font = ExtResource("2_33nm6")
+font_size = 52
+outline_size = 18
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -6.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="." unique_id=1688478678]
+unit_size = 4.0
+max_db = 0.0
+max_polyphony = 3
+bus = &"Voices"

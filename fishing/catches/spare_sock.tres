@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/spare_sock.tscn" id="1_t1ew7"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_iwvhl"]
+
+[resource]
+script = ExtResource("2_iwvhl")
+id = &"spare_sock"
+title = "A very small sock"
+text = "The other one. The washing line has been waiting for this."
+kind = 1
+scene = ExtResource("1_t1ew7")

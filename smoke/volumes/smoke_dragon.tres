@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://smoke/smoke.gdshader" id="1_pt30r"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="2_ohhan"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/dragon.png" id="3_140mu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pt30r")
+shader_parameter/volume = ExtResource("3_140mu")
+shader_parameter/noise = ExtResource("2_ohhan")
+shader_parameter/box_low = Vector3(-0.49, -0.34, -0.46)
+shader_parameter/box_size = Vector3(0.9842, 0.7228, 1.0016)
+shader_parameter/volume_low = Vector3(-0.43, -0.17, -0.4)
+shader_parameter/volume_size = Vector3(0.8642, 0.3828, 0.8816)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/thickness = 64.0
+shader_parameter/glow = 0.26
+shader_parameter/dissolve = 0.0
+shader_parameter/form = 1.0
+shader_parameter/age = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/bend = Vector3(0, 0, 0)
+shader_parameter/motion = 4
+shader_parameter/curl = 0.01
+shader_parameter/fray = 0.016
+shader_parameter/softness = 0.0065
+shader_parameter/detail = 3.4
+shader_parameter/cloud_radius = 0.14
+shader_parameter/hoop_a = Vector2(0, 1)
+shader_parameter/hoop_b = Vector2(0, 1)

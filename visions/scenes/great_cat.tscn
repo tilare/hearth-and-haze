@@ -1,0 +1,493 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/022.res" id="round_022"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/023.res" id="round_023"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/024.res" id="round_024"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/025.res" id="round_025"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/026.res" id="round_026"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/027.res" id="round_027"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/028.res" id="round_028"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/029.res" id="round_029"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/030.res" id="round_030"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/031.res" id="round_031"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/032.res" id="round_032"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/033.res" id="round_033"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/034.res" id="round_034"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/035.res" id="round_035"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/036.res" id="round_036"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/037.res" id="round_037"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/038.res" id="round_038"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/039.res" id="round_039"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/040.res" id="round_040"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/041.res" id="round_041"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/042.res" id="round_042"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/043.res" id="round_043"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/044.res" id="round_044"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/045.res" id="round_045"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/046.res" id="round_046"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/047.res" id="round_047"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/048.res" id="round_048"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/049.res" id="round_049"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/050.res" id="round_050"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/051.res" id="round_051"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/052.res" id="round_052"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/053.res" id="round_053"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/054.res" id="round_054"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/055.res" id="round_055"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/056.res" id="round_056"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/057.res" id="round_057"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/058.res" id="round_058"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/059.res" id="round_059"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/060.res" id="round_060"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/061.res" id="round_061"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/062.res" id="round_062"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/063.res" id="round_063"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/064.res" id="round_064"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/065.res" id="round_065"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/066.res" id="round_066"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/067.res" id="round_067"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/068.res" id="round_068"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/069.res" id="round_069"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__great_cat/070.res" id="round_070"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_alplx"]
+[ext_resource type="Material" path="res://materials/cat.tres" id="2_m1s2y"]
+[ext_resource type="Material" path="res://materials/cat_stripe.tres" id="3_rsmhm"]
+[ext_resource type="Material" path="res://materials/ink.tres" id="4_0cpo3"]
+[ext_resource type="Material" path="res://materials/leaf.tres" id="5_grpa0"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="6_hmb42"]
+[ext_resource type="Material" path="res://materials/red_cap.tres" id="7_k054j"]
+[ext_resource type="Material" path="res://materials/window_light.tres" id="8_7f7ae"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="9_kuigj"]
+[ext_resource type="Material" path="res://materials/pine_light.tres" id="10_6u42v"]
+
+[sub_resource type="Environment" id="Environment_2o5wg"]
+background_mode = 1
+background_color = Color(0.9098039, 0.65882355, 0.47058824, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7882353, 0.6039216, 0.7529412, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.9098039, 0.65882355, 0.47058824, 1)
+fog_density = 0.008
+
+[node name="GreatCat" type="Node3D" unique_id=1550496660 node_paths=PackedStringArray("hopping")]
+script = ExtResource("1_alplx")
+hopping = NodePath("Hopping")
+hop_height = 0.03
+hop_speed = 0.7
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1304430556]
+environment = SubResource("Environment_2o5wg")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2078065858]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=302621315]
+transform = Transform3D(1, 0, 0, 0, 0.98758036, 0.15711504, 0, -0.15711504, 0.98758036, 0, 2, 6.6)
+current = true
+fov = 45.0
+
+[node name="Hopping" type="Node3D" parent="." unique_id=167636476]
+
+[node name="Cat" type="Node3D" parent="Hopping" unique_id=1399093118]
+transform = Transform3D(4.9454937, 0, -1.6068884, 0, 5.2, 0, 1.6068884, 0, 4.9454937, 0, 0, -1.2)
+
+[node name="Torso" type="MeshInstance3D" parent="Hopping/Cat" unique_id=970561990]
+transform = Transform3D(1.2, 0, 0, 0, 0.72, 0, 0, 0, 0.95, 0, 0.17, 0)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_000")
+
+[node name="Head" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1475905498]
+transform = Transform3D(0.99026805, 0.1252558, 0, -0.1391731, 0.89124125, 0, 0, 0, 1, 0.27, 0.17, 0.13)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_001")
+
+[node name="Part" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1669807956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.3, 0.12)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_002")
+
+[node name="Part2" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1459957852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.185, 0.267)
+material_override = ExtResource("4_0cpo3")
+mesh = ExtResource("round_003")
+
+[node name="Part3" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1050458622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.3, 0.12)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_004")
+
+[node name="Part4" type="MeshInstance3D" parent="Hopping/Cat" unique_id=616608763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.185, 0.267)
+material_override = ExtResource("4_0cpo3")
+mesh = ExtResource("round_005")
+
+[node name="Part5" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1045943260]
+transform = Transform3D(0.9781476, -0.2079117, 0, 0.2079117, 0.9781476, 0, 0, 0, 1, -0.16, 0.31, 0)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_006")
+
+[node name="Part6" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1403562477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.335, 0)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_007")
+
+[node name="Part7" type="MeshInstance3D" parent="Hopping/Cat" unique_id=126963903]
+transform = Transform3D(0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0, 0, 1, 0.08, 0.31, 0)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_008")
+
+[node name="Part8" type="MeshInstance3D" parent="Hopping/Cat" unique_id=2023035293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32041618, 0.06, 0.071774796)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_009")
+
+[node name="Part9" type="MeshInstance3D" parent="Hopping/Cat" unique_id=332642020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3050198, 0.06, 0.114498295)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_010")
+
+[node name="Part10" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1685122424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2827733, 0.06, 0.1546504)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_011")
+
+[node name="Part11" type="MeshInstance3D" parent="Hopping/Cat" unique_id=330928141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25417632, 0.06, 0.1913294)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_012")
+
+[node name="Part12" type="MeshInstance3D" parent="Hopping/Cat" unique_id=435242244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21987109, 0.06, 0.22371157)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_013")
+
+[node name="Part13" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1439123227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18062803, 0.06, 0.25106964)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_014")
+
+[node name="Part14" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1905908682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13732846, 0.06, 0.27278924)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_015")
+
+[node name="Part15" type="MeshInstance3D" parent="Hopping/Cat" unique_id=578598494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09094478, 0.06, 0.28838256)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_016")
+
+[node name="Part16" type="MeshInstance3D" parent="Hopping/Cat" unique_id=564165328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042518683, 0.06, 0.29749945)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_017")
+
+[node name="Part17" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1903337472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006862293, 0.06, 0.29993513)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_018")
+
+[node name="Part18" type="MeshInstance3D" parent="Hopping/Cat" unique_id=991628988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.056089155, 0.06, 0.29563493)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_019")
+
+[node name="Part19" type="MeshInstance3D" parent="Hopping/Cat" unique_id=1703434819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10405638, 0.06, 0.2846954)
+material_override = ExtResource("3_rsmhm")
+mesh = ExtResource("round_020")
+
+[node name="Part20" type="MeshInstance3D" parent="Hopping/Cat" unique_id=329881728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14968672, 0.06, 0.2673622)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_021")
+
+[node name="Part21" type="MeshInstance3D" parent="Hopping/Cat" unique_id=672271549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19195542, 0.06, 0.24402465)
+material_override = ExtResource("2_m1s2y")
+mesh = ExtResource("round_022")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1390039940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = ExtResource("5_grpa0")
+mesh = ExtResource("round_023")
+
+[node name="Hut" type="Node3D" parent="." unique_id=1273044455]
+transform = Transform3D(0.47631398, 0, 0.275, 0, 0.55, 0, -0.275, 0, 0.47631398, -1.9, 0, 1.6)
+
+[node name="Part" type="MeshInstance3D" parent="Hut" unique_id=1100827259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("6_hmb42")
+mesh = ExtResource("round_024")
+
+[node name="Part2" type="MeshInstance3D" parent="Hut" unique_id=173809536]
+transform = Transform3D(0.70710677, 0, 0.6010408, 0, 1, 0, -0.70710677, 0, 0.6010408, 0, 0.5, 0)
+material_override = ExtResource("7_k054j")
+mesh = ExtResource("round_025")
+
+[node name="Part3" type="MeshInstance3D" parent="Hut" unique_id=1890907852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, 0.205)
+material_override = ExtResource("8_7f7ae")
+mesh = ExtResource("round_026")
+
+[node name="Part4" type="MeshInstance3D" parent="Hut" unique_id=1448715486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.205)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_027")
+
+[node name="Hut2" type="Node3D" parent="." unique_id=380309549]
+transform = Transform3D(0.5416443, 0, 0.0955065, 0, 0.55, 0, -0.0955065, 0, 0.5416443, -1.1, 0, 2.3)
+
+[node name="Part" type="MeshInstance3D" parent="Hut2" unique_id=1878667278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("6_hmb42")
+mesh = ExtResource("round_028")
+
+[node name="Part2" type="MeshInstance3D" parent="Hut2" unique_id=1132759256]
+transform = Transform3D(0.70710677, 0, 0.6010408, 0, 1, 0, -0.70710677, 0, 0.6010408, 0, 0.5, 0)
+material_override = ExtResource("7_k054j")
+mesh = ExtResource("round_029")
+
+[node name="Part3" type="MeshInstance3D" parent="Hut2" unique_id=2139433905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, 0.205)
+material_override = ExtResource("8_7f7ae")
+mesh = ExtResource("round_030")
+
+[node name="Part4" type="MeshInstance3D" parent="Hut2" unique_id=1840383566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.205)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_031")
+
+[node name="Hut3" type="Node3D" parent="." unique_id=145492000]
+transform = Transform3D(0.5168309, 0, -0.18811107, 0, 0.55, 0, 0.18811107, 0, 0.5168309, 1.5, 0, 2.1)
+
+[node name="Part" type="MeshInstance3D" parent="Hut3" unique_id=555256602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("6_hmb42")
+mesh = ExtResource("round_032")
+
+[node name="Part2" type="MeshInstance3D" parent="Hut3" unique_id=1205510129]
+transform = Transform3D(0.70710677, 0, 0.6010408, 0, 1, 0, -0.70710677, 0, 0.6010408, 0, 0.5, 0)
+material_override = ExtResource("7_k054j")
+mesh = ExtResource("round_033")
+
+[node name="Part3" type="MeshInstance3D" parent="Hut3" unique_id=1905203342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, 0.205)
+material_override = ExtResource("8_7f7ae")
+mesh = ExtResource("round_034")
+
+[node name="Part4" type="MeshInstance3D" parent="Hut3" unique_id=58770116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.205)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_035")
+
+[node name="Hut4" type="Node3D" parent="." unique_id=1903540991]
+transform = Transform3D(0.45053363, 0, -0.31546706, 0, 0.55, 0, 0.31546706, 0, 0.45053363, 2.2, 0, 1.4)
+
+[node name="Part" type="MeshInstance3D" parent="Hut4" unique_id=1055771232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("6_hmb42")
+mesh = ExtResource("round_036")
+
+[node name="Part2" type="MeshInstance3D" parent="Hut4" unique_id=842657234]
+transform = Transform3D(0.70710677, 0, 0.6010408, 0, 1, 0, -0.70710677, 0, 0.6010408, 0, 0.5, 0)
+material_override = ExtResource("7_k054j")
+mesh = ExtResource("round_037")
+
+[node name="Part3" type="MeshInstance3D" parent="Hut4" unique_id=2022890632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, 0.205)
+material_override = ExtResource("8_7f7ae")
+mesh = ExtResource("round_038")
+
+[node name="Part4" type="MeshInstance3D" parent="Hut4" unique_id=658751184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.205)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_039")
+
+[node name="Hut5" type="Node3D" parent="." unique_id=15910227]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.3, 0, 2.6)
+
+[node name="Part" type="MeshInstance3D" parent="Hut5" unique_id=1630957177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = ExtResource("6_hmb42")
+mesh = ExtResource("round_040")
+
+[node name="Part2" type="MeshInstance3D" parent="Hut5" unique_id=1090755314]
+transform = Transform3D(0.70710677, 0, 0.6010408, 0, 1, 0, -0.70710677, 0, 0.6010408, 0, 0.5, 0)
+material_override = ExtResource("7_k054j")
+mesh = ExtResource("round_041")
+
+[node name="Part3" type="MeshInstance3D" parent="Hut5" unique_id=1088659717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, 0.205)
+material_override = ExtResource("8_7f7ae")
+mesh = ExtResource("round_042")
+
+[node name="Part4" type="MeshInstance3D" parent="Hut5" unique_id=2128726697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.1, 0.205)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_043")
+
+[node name="Part" type="MeshInstance3D" parent="." unique_id=1490550405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.195, -3.2)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_044")
+
+[node name="Part2" type="MeshInstance3D" parent="." unique_id=1245568340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.65, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_045")
+
+[node name="Part3" type="MeshInstance3D" parent="." unique_id=1917325294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.105, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_046")
+
+[node name="Part4" type="MeshInstance3D" parent="." unique_id=842141405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.195, -3.6)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_047")
+
+[node name="Part5" type="MeshInstance3D" parent="." unique_id=932917521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.65, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_048")
+
+[node name="Part6" type="MeshInstance3D" parent="." unique_id=1052062476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.105, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_049")
+
+[node name="Part7" type="MeshInstance3D" parent="." unique_id=2018002603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.195, -4)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_050")
+
+[node name="Part8" type="MeshInstance3D" parent="." unique_id=2019391317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.65, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_051")
+
+[node name="Part9" type="MeshInstance3D" parent="." unique_id=22050518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.105, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_052")
+
+[node name="Part10" type="MeshInstance3D" parent="." unique_id=856991849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.195, -3.2)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_053")
+
+[node name="Part11" type="MeshInstance3D" parent="." unique_id=793055894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.65, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_054")
+
+[node name="Part12" type="MeshInstance3D" parent="." unique_id=1724046893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.105, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_055")
+
+[node name="Part13" type="MeshInstance3D" parent="." unique_id=1783464736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -3.6)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_056")
+
+[node name="Part14" type="MeshInstance3D" parent="." unique_id=112647483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_057")
+
+[node name="Part15" type="MeshInstance3D" parent="." unique_id=1171679379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.105, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_058")
+
+[node name="Part16" type="MeshInstance3D" parent="." unique_id=1825419091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.195, -4)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_059")
+
+[node name="Part17" type="MeshInstance3D" parent="." unique_id=711582683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.65, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_060")
+
+[node name="Part18" type="MeshInstance3D" parent="." unique_id=1839706388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.105, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_061")
+
+[node name="Part19" type="MeshInstance3D" parent="." unique_id=1004597110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.195, -3.2)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_062")
+
+[node name="Part20" type="MeshInstance3D" parent="." unique_id=361136453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.65, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_063")
+
+[node name="Part21" type="MeshInstance3D" parent="." unique_id=539059576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.105, -3.2)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_064")
+
+[node name="Part22" type="MeshInstance3D" parent="." unique_id=1289533786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.195, -3.6)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_065")
+
+[node name="Part23" type="MeshInstance3D" parent="." unique_id=972952565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.65, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_066")
+
+[node name="Part24" type="MeshInstance3D" parent="." unique_id=653757887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.105, -3.6)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_067")
+
+[node name="Part25" type="MeshInstance3D" parent="." unique_id=958606231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.195, -4)
+material_override = ExtResource("9_kuigj")
+mesh = ExtResource("round_068")
+
+[node name="Part26" type="MeshInstance3D" parent="." unique_id=130337388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.65, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_069")
+
+[node name="Part27" type="MeshInstance3D" parent="." unique_id=456001285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.105, -4)
+material_override = ExtResource("10_6u42v")
+mesh = ExtResource("round_070")

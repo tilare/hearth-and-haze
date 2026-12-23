@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_46jwb"]
+
+[resource]
+script = ExtResource("1_46jwb")
+id = &"first_boot"
+section = 5
+order = 23
+title = "Gone Fishing"
+riddle = "Out by the railing waits a very long line. Swing back, let go, and expect nothing in particular."
+text = "The Wizard cast a line from the top of a tower and caught a left boot. There is a proud tradition in this, and the boot is at the center of it."
+trigger = &"caught:left_boot"

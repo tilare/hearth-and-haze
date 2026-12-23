@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_jr3lp"]
+
+[resource]
+script = ExtResource("1_jr3lp")
+id = &"keepsakes_all"
+section = 5
+order = 26
+title = "The Water Would Like a Word"
+riddle = "Eight things came out and never went home. When they are all here, somebody will write."
+text = "The Wizard now owns a small part of another world. A letter about this is on the windowsill, in a bottle. It is politely worded and underlined twice."
+trigger = &"keepsakes_all"

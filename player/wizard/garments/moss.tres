@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"moss"
+slot = 0
+order = 3
+title = "Moss green"
+text = "Matches the forest. You could lie down in it and not be found, which is the idea."
+color = Color(0.247058824, 0.380392157, 0.219607843, 1)
+shade = Color(0.105882353, 0.184313725, 0.109803922, 1)
+band = Color(0.160784314, 0.266666667, 0.149019608, 1)
+lining = Color(0.125490196, 0.207843137, 0.121568627, 1)
+metal = Color(0.847058824, 0.662745098, 0.298039216, 1)

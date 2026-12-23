@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"deep"
+part = 1
+slot = 5
+revelations = Array[String](["It has swum past every worry you ever had. It thought they were plankton.", "The song takes a hundred years. You are in the pause between two notes, and it is a comfortable pause.", "You are mostly water. It says hello to the rest of itself.", "Deep is only high up, seen by somebody who has made peace with it.", "It looked at you for one second. You have now been remembered by the ocean.", "Nothing down here has a name. Nothing down here has ever been late.", "The surface was only ever the part where people argued.", "It is a sea, and you are at the bottom of it, breathing like a professional.", "The lanterns are alive. They would like you to stop apologizing.", "Something is coming that has never once been in a hurry."])

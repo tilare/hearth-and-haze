@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"toad_stripes"
+slot = 4
+order = 33
+title = "Toad green, with purple"
+text = "They were gray before you left. Everything was."
+found_by = "codex/toad_venom"
+riddle = "The toad knows. It is waiting for you to ask three times."
+color = Color(0.419607843, 0.541176471, 0.196078431, 1)
+band = Color(0.478431373, 0.247058824, 0.62745098, 1)
+striped = true

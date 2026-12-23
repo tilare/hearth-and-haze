@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/key.tscn" id="1_6ka5d"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_usa64"]
+
+[resource]
+script = ExtResource("2_usa64")
+id = &"key"
+title = "A Small Brass Key"
+text = "It opens something. The raven says you will know what when it is too late."
+scene = ExtResource("1_6ka5d")

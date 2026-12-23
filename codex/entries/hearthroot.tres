@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_wvucb"]
+
+[resource]
+script = ExtResource("1_wvucb")
+id = &"hearthroot"
+section = 2
+order = 9
+title = "Hearthroot"
+riddle = "A red tea for those whose windows have gone white."
+text = "The frost left without being asked. The Wizard gave off a gentle heat, like a brick with hobbies."
+trigger = &"tea:hearthroot"

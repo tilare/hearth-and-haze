@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/frost_char.tscn" id="1_6anbr"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_ywadq"]
+
+[resource]
+script = ExtResource("2_ywadq")
+id = &"frost_char"
+title = "A frost char"
+text = "Do not tap it. It chips."
+kind = 2
+scene = ExtResource("1_6anbr")
+any_of = Array[StringName]([&"weather:snowfall", &"weather:blizzard"])
+pace = 0.08

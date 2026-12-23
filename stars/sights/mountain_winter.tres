@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_gdmo4"]
+
+[resource]
+script = ExtResource("1_gdmo4")
+id = &"mountain_winter"
+text = "Somebody has written \"hello\" in the snow up there. Or \"help\". It is a long way."
+place = Vector3(-69, 112, -624)
+reach = 4.0
+needs = Array[StringName]([&"weather:snowfall"])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/wig.tscn" id="1_vce4n"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_jwc2g"]
+
+[resource]
+script = ExtResource("2_jwc2g")
+id = &"wig"
+title = "A judge's wig"
+text = "The court will be in recess for some time."
+scene = ExtResource("1_vce4n")

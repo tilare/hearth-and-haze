@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drowned"
+slot = 0
+order = 5
+title = "The river robe"
+text = "It was hanging on your hook, in both senses. It has nearly dried."
+found_by = "catch/river_robe"
+riddle = "Someone lost it a long way down. A line is longer."
+color = Color(0.121568627, 0.439215686, 0.470588235, 1)
+shade = Color(0.0470588235, 0.2, 0.22745098, 1)
+band = Color(0.0823529412, 0.31372549, 0.352941176, 1)
+lining = Color(0.0666666667, 0.247058824, 0.278431373, 1)
+metal = Color(0.874509804, 0.901960784, 0.823529412, 1)

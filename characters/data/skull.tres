@@ -1,0 +1,650 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1_wu1eh"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_1.wav" id="2_1wq5t"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_2.wav" id="3_oy4n8"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_3.wav" id="4_66ooa"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_4.wav" id="5_bqe11"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_5.wav" id="6_3rtqk"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/skull_6.wav" id="7_wdl2b"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="8_syq0r"]
+
+[sub_resource type="Resource" id="Resource_h0g20"]
+script = ExtResource("1_wu1eh")
+topic = &"poor"
+text = "{score}. And I am rounding up."
+
+[sub_resource type="Resource" id="Resource_5dkyy"]
+script = ExtResource("1_wu1eh")
+topic = &"poor"
+text = "{score}. I have seen better come out of a wet log."
+
+[sub_resource type="Resource" id="Resource_g0hih"]
+script = ExtResource("1_wu1eh")
+topic = &"poor"
+text = "{score}. Was that it, or was that the warm-up?"
+
+[sub_resource type="Resource" id="Resource_qpbh3"]
+script = ExtResource("1_wu1eh")
+topic = &"poor"
+text = "{score}. I no longer breathe, and I could have done that."
+
+[sub_resource type="Resource" id="Resource_00lx6"]
+script = ExtResource("1_wu1eh")
+topic = &"poor"
+text = "{score}. Brave of you to do it in front of people."
+
+[sub_resource type="Resource" id="Resource_htofm"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. It had edges. I will give it edges."
+
+[sub_resource type="Resource" id="Resource_s4cgd"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. Adequate. Do not let it go to your hat."
+
+[sub_resource type="Resource" id="Resource_nkwnc"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. I felt something. It was a draft."
+
+[sub_resource type="Resource" id="Resource_3u0n5"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. It arrived, it hung there, it left. Like my cousin."
+
+[sub_resource type="Resource" id="Resource_o72om"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. Good shape. Poor posture."
+
+[sub_resource type="Resource" id="Resource_onigd"]
+script = ExtResource("1_wu1eh")
+topic = &"fair"
+text = "{score}. If I had eyelids, one of them would have moved."
+
+[sub_resource type="Resource" id="Resource_36nbj"]
+script = ExtResource("1_wu1eh")
+topic = &"good"
+text = "{score}. ...Yes. Fine. {score}."
+
+[sub_resource type="Resource" id="Resource_y11ai"]
+script = ExtResource("1_wu1eh")
+topic = &"good"
+text = "{score}. Do not look so pleased. It spoils the lines."
+
+[sub_resource type="Resource" id="Resource_v6xtv"]
+script = ExtResource("1_wu1eh")
+topic = &"good"
+text = "{score}. I am going to say it was the lighting."
+
+[sub_resource type="Resource" id="Resource_ylii2"]
+script = ExtResource("1_wu1eh")
+topic = &"good"
+text = "{score}. Somewhere in here, a memory of a heart did a thing."
+
+[sub_resource type="Resource" id="Resource_022lw"]
+script = ExtResource("1_wu1eh")
+topic = &"nine"
+text = "Nine. I would like to sit down. I would like to be able to sit down."
+
+[sub_resource type="Resource" id="Resource_pgaga"]
+script = ExtResource("1_wu1eh")
+topic = &"nine"
+text = "Nine. Ten is for the dead, and even we do not get it often."
+
+[sub_resource type="Resource" id="Resource_gn4ng"]
+script = ExtResource("1_wu1eh")
+topic = &"nine"
+text = "Nine. Tell no one that I was moved. I cannot be moved. I have no neck."
+
+[sub_resource type="Resource" id="Resource_cltog"]
+script = ExtResource("1_wu1eh")
+topic = &"unseen"
+text = "I heard an exhale out there. I am assuming it was mediocre."
+
+[sub_resource type="Resource" id="Resource_71x6k"]
+script = ExtResource("1_wu1eh")
+topic = &"unseen"
+text = "If you blow it outside, it does not count. I do not make the rules. I do, actually."
+
+[sub_resource type="Resource" id="Resource_u4p0b"]
+script = ExtResource("1_wu1eh")
+topic = &"unseen"
+text = "Was it good? Do not tell me. You would only say yes."
+
+[sub_resource type="Resource" id="Resource_gtxkp"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Oh good. Company."
+
+[sub_resource type="Resource" id="Resource_j43o5"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I used to have a body. It was mostly upkeep."
+
+[sub_resource type="Resource" id="Resource_g8e70"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "People assume that I am grinning. This is just the layout."
+
+[sub_resource type="Resource" id="Resource_v8gvo"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "You may put your keys in me. Everyone else has."
+
+[sub_resource type="Resource" id="Resource_hjbe4"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I have been staring at that keg for ninety years. Do you know what that does to a person with no throat?"
+
+[sub_resource type="Resource" id="Resource_fn0sn"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "The toad and I do not speak. We tried it once. He won."
+
+[sub_resource type="Resource" id="Resource_bycrm"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Ask me about the afterlife. No? Good. It is mostly shelving."
+
+[sub_resource type="Resource" id="Resource_2ayf2"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I was somebody's teacher. I forget what of. Posture, by the look of it."
+
+[sub_resource type="Resource" id="Resource_0ainr"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Blow a ring. Go on. I have cleared my whole evening."
+
+[sub_resource type="Resource" id="Resource_my7im"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I keep the score on the slate, so that we both remember how it could be."
+
+[sub_resource type="Resource" id="Resource_f5boy"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "You have had a beer. I can tell, because you are listening to me."
+needs = Array[StringName]([&"buzz:beer"])
+
+[sub_resource type="Resource" id="Resource_s1lvj"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "You are looking at me as if I were profound. Pass that joint to somebody with lungs."
+needs = Array[StringName]([&"buzz:joint"])
+
+[sub_resource type="Resource" id="Resource_5gsxe"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Whatever you have taken, I want you to know that I look like this all the time."
+needs = Array[StringName]([&"tripping"])
+
+[sub_resource type="Resource" id="Resource_kekf6"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "You are the size of a candlestick. This is the most I have ever respected you."
+needs = Array[StringName]([&"tripping:moon_caps"])
+
+[sub_resource type="Resource" id="Resource_r0g7t"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Everybody has a face today. Welcome to how I feel about furniture."
+needs = Array[StringName]([&"tripping:toad_venom"])
+
+[sub_resource type="Resource" id="Resource_gi8dr"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "It is raining. I am hollow. Please appreciate that I have not made it a poem."
+needs = Array[StringName]([&"weather:rain"])
+
+[sub_resource type="Resource" id="Resource_hu6bb"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "The fire is out. I do not feel the cold. I do feel the judgment of the kettle."
+needs = Array[StringName]([&"fire_out"])
+
+[sub_resource type="Resource" id="Resource_hk8wl"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "That record again. My foot would be tapping. It is in Gorsh, I believe."
+needs = Array[StringName]([&"music"])
+
+[sub_resource type="Resource" id="Resource_01833"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Your plant is in bloom. I have not been this annoyed by a color since I had eyes."
+needs = Array[StringName]([&"plant_in_bloom"])
+
+[sub_resource type="Resource" id="Resource_ds2xw"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "That bird is back. It looks at me like I am a bowl."
+needs = Array[StringName]([&"raven_here"])
+
+[sub_resource type="Resource" id="Resource_1281t"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Do not mind me. I am only resting my everything."
+
+[sub_resource type="Resource" id="Resource_ccg04"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Somebody sighed. I believe it was the armchair."
+
+[sub_resource type="Resource" id="Resource_gadhp"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "I spy, with my little eye. No. Never mind."
+
+[sub_resource type="Resource" id="Resource_jj2db"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Nine more centuries, and I am asking for a window seat."
+
+[sub_resource type="Resource" id="Resource_2xeqr"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Is it still today? It has been today for ages."
+
+[sub_resource type="Resource" id="Resource_dtamd"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "You have not blown a ring in a while. I say that without any hope."
+needs = Array[StringName]([&"seated"])
+
+[sub_resource type="Resource" id="Resource_jppkh"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Night. The hour when skulls look their best."
+needs = Array[StringName]([&"time:night"])
+
+[sub_resource type="Resource" id="Resource_yembk"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Morning. Some of us did not need to wake up for it."
+needs = Array[StringName]([&"time:morning"])
+
+[sub_resource type="Resource" id="Resource_ajouh"]
+script = ExtResource("1_wu1eh")
+topic = &"idle"
+text = "Good weather for being indoors, without skin."
+needs = Array[StringName]([&"weather:blizzard"])
+
+[sub_resource type="Resource" id="Resource_c8vfh"]
+script = ExtResource("1_wu1eh")
+topic = &"record"
+text = "Oh, this one. They played it at my funeral. I had asked them not to."
+
+[sub_resource type="Resource" id="Resource_k3rdp"]
+script = ExtResource("1_wu1eh")
+topic = &"record"
+text = "Music. Finally, something to drown out the plant."
+
+[sub_resource type="Resource" id="Resource_fan22"]
+script = ExtResource("1_wu1eh")
+topic = &"beer_finished"
+text = "Finished already? I would have made that last. I would have made it last forever."
+
+[sub_resource type="Resource" id="Resource_onp1n"]
+script = ExtResource("1_wu1eh")
+topic = &"joint_finished"
+text = "It smells like my youth in here. My youth was a barn."
+
+[sub_resource type="Resource" id="Resource_hido7"]
+script = ExtResource("1_wu1eh")
+topic = &"fire_out"
+text = "Ah. Darkness. My good side."
+
+[sub_resource type="Resource" id="Resource_nybaf"]
+script = ExtResource("1_wu1eh")
+topic = &"trip:prism_tabs"
+text = "You are going to stare at that rug for an hour. I will keep the time."
+
+[sub_resource type="Resource" id="Resource_xwvs0"]
+script = ExtResource("1_wu1eh")
+topic = &"trip:star_tincture"
+text = "Is there a ceiling? You seem unsure. I am not going to help."
+
+[sub_resource type="Resource" id="Resource_garrj"]
+script = ExtResource("1_wu1eh")
+topic = &"trip:moon_caps"
+text = "Where did you go? Oh. Down there. Hello."
+
+[sub_resource type="Resource" id="Resource_rcdmi"]
+script = ExtResource("1_wu1eh")
+topic = &"came_back"
+text = "Do not ask the armchair about its feelings. It has been waiting for somebody to ask."
+
+[sub_resource type="Resource" id="Resource_5gugh"]
+script = ExtResource("1_wu1eh")
+topic = &"sobered"
+text = "And we are back. You were very interesting for a while. In your opinion."
+
+[sub_resource type="Resource" id="Resource_h1fxw"]
+script = ExtResource("1_wu1eh")
+topic = &"trip_refused"
+text = "Even the drugs have standards now. I am so proud."
+
+[sub_resource type="Resource" id="Resource_pwo8l"]
+script = ExtResource("1_wu1eh")
+topic = &"cat_hunted"
+text = "The cat gave it a two."
+
+[sub_resource type="Resource" id="Resource_qa615"]
+script = ExtResource("1_wu1eh")
+topic = &"cat_petted"
+text = "Nobody ever does that to me. I am only noting it."
+
+[sub_resource type="Resource" id="Resource_nr4lg"]
+script = ExtResource("1_wu1eh")
+topic = &"skull_impressed"
+text = "That does not happen often. Do not make it happen often."
+
+[sub_resource type="Resource" id="Resource_rocxc"]
+script = ExtResource("1_wu1eh")
+topic = &"plant_bloomed"
+text = "It bloomed. Ninety years on this table, and nobody ever waters me."
+
+[sub_resource type="Resource" id="Resource_np55m"]
+script = ExtResource("1_wu1eh")
+topic = &"sat:hammock"
+text = "Careful. I knew a man who got into one of those. He is still in it."
+
+[sub_resource type="Resource" id="Resource_8llb5"]
+script = ExtResource("1_wu1eh")
+topic = &"weather:thunderstorm"
+text = "Thunder. It is only the sky dropping things."
+
+[sub_resource type="Resource" id="Resource_x4d74"]
+script = ExtResource("1_wu1eh")
+topic = &"raven_landed"
+text = "The bird. Cover my sockets."
+
+[sub_resource type="Resource" id="Resource_f8k88"]
+script = ExtResource("1_wu1eh")
+topic = &"letter"
+text = "Read it out loud. No, slower. With the voices."
+
+[sub_resource type="Resource" id="Resource_escss"]
+script = ExtResource("1_wu1eh")
+topic = &"hourglass_agreed"
+text = "You asked for now, and got now. Truly, the arts are in good hands."
+
+[sub_resource type="Resource" id="Resource_wu1eh"]
+script = ExtResource("1_wu1eh")
+topic = &"melody:lullaby"
+text = "You have put the fire to sleep. I have been trying to sleep for ninety years. Play it at me."
+
+[sub_resource type="Resource" id="Resource_1wq5t"]
+script = ExtResource("1_wu1eh")
+topic = &"melody:lullaby"
+text = "It snores. Listen. Fires snore."
+
+[sub_resource type="Resource" id="Resource_oy4n8"]
+script = ExtResource("1_wu1eh")
+topic = &"melody:unfinished_nap"
+text = "You were gone for an hour. I counted. It is what I do."
+
+[sub_resource type="Resource" id="Resource_66ooa"]
+script = ExtResource("1_wu1eh")
+topic = &"melody:toads_waltz"
+text = "He says that he does not dance. Watch him in the tankard."
+
+[sub_resource type="Resource" id="Resource_bqe11"]
+script = ExtResource("1_wu1eh")
+topic = &"melody:ravens_complaint"
+text = "Do not call it. It will come. Oh, now you have done it."
+
+[sub_resource type="Resource" id="Resource_3rtqk"]
+script = ExtResource("1_wu1eh")
+topic = &"recital"
+text = "I would clap. I want you to know that I would clap."
+
+[sub_resource type="Resource" id="Resource_wdl2b"]
+script = ExtResource("1_wu1eh")
+topic = &"jam"
+text = "You are half a beat behind the record. So was I, in life."
+
+[sub_resource type="Resource" id="Resource_syq0r"]
+script = ExtResource("1_wu1eh")
+topic = &"used:lute"
+text = "Oh, it is one of those evenings."
+
+[sub_resource type="Resource" id="Resource_val7g"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "You have been out there with the stars again. Did they ask about me?"
+needs = Array[StringName]([&"found:sky/the_idle_king"])
+
+[sub_resource type="Resource" id="Resource_lh478"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I hear small footsteps in the wall. Either somebody lives there, or it is my conscience."
+needs = Array[StringName]([&"found:codex/small_door"])
+
+[sub_resource type="Resource" id="Resource_btta7"]
+script = ExtResource("1_wu1eh")
+topic = &"kettle_sang"
+text = "It screams, and everybody comes running. I tried that for years."
+
+[sub_resource type="Resource" id="Resource_e8ojf"]
+script = ExtResource("1_wu1eh")
+topic = &"tea:thunderleaf"
+text = "Slow down. Some of us are watching, and have no neck."
+
+[sub_resource type="Resource" id="Resource_86gyo"]
+script = ExtResource("1_wu1eh")
+topic = &"every_leaf"
+text = "Four teas. I can smell none of them. Describe them. Slowly."
+
+[sub_resource type="Resource" id="Resource_c13wn"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "Is that chamomile? I used to have a nose for these things. I used to have a nose."
+needs = Array[StringName]([&"tea:dusk_chamomile"])
+
+[sub_resource type="Resource" id="Resource_o4bbn"]
+script = ExtResource("1_wu1eh")
+topic = &"bumped:hearth"
+text = "Mind the mantel. Some of us are not attached to it."
+
+[sub_resource type="Resource" id="Resource_x2upi"]
+script = ExtResource("1_wu1eh")
+topic = &"bumped:hearth"
+text = "You have found the fireplace with your knee. It was the warm one."
+
+[sub_resource type="Resource" id="Resource_n053i"]
+script = ExtResource("1_wu1eh")
+topic = &"bumped:hearth"
+text = "I felt that. I have no nerves, and I felt that."
+
+[sub_resource type="Resource" id="Resource_lj8ib"]
+script = ExtResource("1_wu1eh")
+topic = &"picture"
+text = "Everyone in it is flat and nobody can touch anything. I feel seen."
+
+[sub_resource type="Resource" id="Resource_ry5vg"]
+script = ExtResource("1_wu1eh")
+topic = &"picture"
+text = "Tell me how it ends. I always miss the end. It is how I got here."
+
+[sub_resource type="Resource" id="Resource_ujwvp"]
+script = ExtResource("1_wu1eh")
+topic = &"weather:meteor_shower"
+text = "Rocks, on fire, falling. Minus points for repetition. Plus points for commitment."
+
+[sub_resource type="Resource" id="Resource_0qlv1"]
+script = ExtResource("1_wu1eh")
+topic = &"used:chessboard"
+text = "Mate, in one, a hundred and some years ago. Black still wants a second opinion."
+
+[sub_resource type="Resource" id="Resource_7abrk"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "The sheet has been talking for a while now. I was told I talk too much."
+needs = Array[StringName]([&"picture"])
+
+[sub_resource type="Resource" id="Resource_back0"]
+script = ExtResource("1_wu1eh")
+topic = &"came_back"
+text = "You sat on the floor for three minutes with your mouth open. I kept your place."
+
+[sub_resource type="Resource" id="Resource_back1"]
+script = ExtResource("1_wu1eh")
+topic = &"came_back"
+text = "Welcome back. You said \"of course\" eleven times. I counted. It is all I have."
+
+[sub_resource type="Resource" id="Resource_g1ijm"]
+script = ExtResource("1_wu1eh")
+topic = &"ward_raised"
+text = "A bubble. Eight out of ten. It would be nine, but it is keeping a draft from me, and I was fond of the draft."
+
+[sub_resource type="Resource" id="Resource_8q2ax"]
+script = ExtResource("1_wu1eh")
+topic = &"ward_popped"
+text = "I had just got used to the quiet. I am very good at quiet."
+
+[sub_resource type="Resource" id="Resource_d64fy"]
+script = ExtResource("1_wu1eh")
+topic = &"ward_smoke"
+text = "It hit the window and became a better ring. Minus one for the accident. Plus two for the accident."
+
+[sub_resource type="Resource" id="Resource_x1xhj"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "I tried to hear the wind through that film. Then I remembered about my ears."
+needs = Array[StringName]([&"ward"])
+
+[sub_resource type="Resource" id="Resource_r3tak"]
+script = ExtResource("1_wu1eh")
+topic = &"caught_odd"
+text = "You threw it back. Somebody threw me back once, in a manner of speaking."
+
+[sub_resource type="Resource" id="Resource_oqs53"]
+script = ExtResource("1_wu1eh")
+topic = &"caught_odd"
+text = "Is it a hand? If it is ever a hand, it may be mine."
+
+[sub_resource type="Resource" id="Resource_8dspe"]
+script = ExtResource("1_wu1eh")
+topic = &"caught_fish"
+text = "An actual fish. I give it an eight. I give you a five, for the wait."
+
+[sub_resource type="Resource" id="Resource_cwesa"]
+script = ExtResource("1_wu1eh")
+topic = &"globe_full"
+text = "It is getting crowded in that bowl. At least they have bodies."
+
+[sub_resource type="Resource" id="Resource_rbabn"]
+script = ExtResource("1_wu1eh")
+topic = &"keepsake"
+text = "Another object. Put it next to me. No. Not that close."
+
+[sub_resource type="Resource" id="Resource_junyo"]
+script = ExtResource("1_wu1eh")
+topic = &"used:mirror"
+text = "It is talking to the mirror again. It does not talk to me like that."
+
+[sub_resource type="Resource" id="Resource_5uyb0"]
+script = ExtResource("1_wu1eh")
+topic = &"mirror_insult"
+text = "I heard that. It was good. I wish that I had said it."
+
+[sub_resource type="Resource" id="Resource_mat7c"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "That mirror does not show me. I have decided to take it personally."
+needs = Array[StringName]([&"found:codex/the_other_wizard"])
+
+[sub_resource type="Resource" id="Resource_3py4q"]
+script = ExtResource("1_wu1eh")
+topic = &"chat"
+text = "The line is still out. Whatever is in there has had time to think."
+needs = Array[StringName]([&"line_out"])
+
+[sub_resource type="Resource" id="Resource_jc5na"]
+script = ExtResource("1_wu1eh")
+topic = &"dressed"
+text = "New clothes. I remember clothes. Mostly the pockets."
+
+[sub_resource type="Resource" id="Resource_2pjlh"]
+script = ExtResource("1_wu1eh")
+topic = &"dressed"
+text = "Turn around. No, all the way. Yes. That was better."
+
+[sub_resource type="Resource" id="Resource_rwt0h"]
+script = ExtResource("1_wu1eh")
+topic = &"dressed"
+text = "I would wear that. I would wear anything."
+
+[sub_resource type="Resource" id="Resource_2dxs6"]
+script = ExtResource("1_wu1eh")
+topic = &"star_made"
+text = "You made a star. I made a coat rack once."
+
+[sub_resource type="Resource" id="Resource_3gi0t"]
+script = ExtResource("1_wu1eh")
+topic = &"sky_tapped"
+text = "Do not answer it. I answered it once, and look at me."
+
+[sub_resource type="Resource" id="Resource_hl0uy"]
+script = ExtResource("1_wu1eh")
+topic = &"egg_answered"
+text = "It knocks better than you do."
+
+[sub_resource type="Resource" id="Resource_1v2tn"]
+script = ExtResource("1_wu1eh")
+topic = &"egg_wiggled"
+text = "The egg moved. I am not saying anything. I am only saying that it moved."
+
+[sub_resource type="Resource" id="Resource_ulnpg"]
+script = ExtResource("1_wu1eh")
+topic = &"saw:dragon"
+text = "A dragon! I used to have a cousin. Same dragon."
+
+[sub_resource type="Resource" id="Resource_ifaed"]
+script = ExtResource("1_wu1eh")
+topic = &"saw:witch"
+text = "She never stops by. I would not, either, with a face like mine."
+
+[sub_resource type="Resource" id="Resource_ewbmv"]
+script = ExtResource("1_wu1eh")
+topic = &"tub_soaked"
+text = "Bone does not wrinkle in water. I have been told it is one of my better sides."
+
+[sub_resource type="Resource" id="Resource_jci3c"]
+script = ExtResource("1_wu1eh")
+topic = &"tub_splash"
+text = "I heard that from here. I do not have ears."
+
+[sub_resource type="Resource" id="Resource_ok87r"]
+script = ExtResource("1_wu1eh")
+topic = &"portal_opened"
+text = "That is a hole. In the air. And you put string in it."
+
+[sub_resource type="Resource" id="Resource_xv16s"]
+script = ExtResource("1_wu1eh")
+topic = &"duck_squeezed"
+text = "Do that again. Slower."
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_val7g"]
+streams_count = 6
+stream_0/stream = ExtResource("2_1wq5t")
+stream_1/stream = ExtResource("3_oy4n8")
+stream_2/stream = ExtResource("4_66ooa")
+stream_3/stream = ExtResource("5_bqe11")
+stream_4/stream = ExtResource("6_3rtqk")
+stream_5/stream = ExtResource("7_wdl2b")
+
+[resource]
+script = ExtResource("8_syq0r")
+title = "Skull"
+color = Color(0.9372549, 0.8901961, 0.76862746, 1)
+mumbles = SubResource("AudioStreamRandomizer_val7g")
+volume_db = -7.0
+pace = 7.0
+chattiness = 0.55
+lines = Array[ExtResource("1_wu1eh")]([SubResource("Resource_h0g20"), SubResource("Resource_5dkyy"), SubResource("Resource_g0hih"), SubResource("Resource_qpbh3"), SubResource("Resource_00lx6"), SubResource("Resource_htofm"), SubResource("Resource_s4cgd"), SubResource("Resource_nkwnc"), SubResource("Resource_3u0n5"), SubResource("Resource_o72om"), SubResource("Resource_onigd"), SubResource("Resource_36nbj"), SubResource("Resource_y11ai"), SubResource("Resource_v6xtv"), SubResource("Resource_ylii2"), SubResource("Resource_022lw"), SubResource("Resource_pgaga"), SubResource("Resource_gn4ng"), SubResource("Resource_cltog"), SubResource("Resource_71x6k"), SubResource("Resource_u4p0b"), SubResource("Resource_gtxkp"), SubResource("Resource_j43o5"), SubResource("Resource_g8e70"), SubResource("Resource_v8gvo"), SubResource("Resource_hjbe4"), SubResource("Resource_fn0sn"), SubResource("Resource_bycrm"), SubResource("Resource_2ayf2"), SubResource("Resource_0ainr"), SubResource("Resource_my7im"), SubResource("Resource_f5boy"), SubResource("Resource_s1lvj"), SubResource("Resource_5gsxe"), SubResource("Resource_kekf6"), SubResource("Resource_r0g7t"), SubResource("Resource_gi8dr"), SubResource("Resource_hu6bb"), SubResource("Resource_hk8wl"), SubResource("Resource_01833"), SubResource("Resource_ds2xw"), SubResource("Resource_1281t"), SubResource("Resource_ccg04"), SubResource("Resource_gadhp"), SubResource("Resource_jj2db"), SubResource("Resource_2xeqr"), SubResource("Resource_dtamd"), SubResource("Resource_jppkh"), SubResource("Resource_yembk"), SubResource("Resource_ajouh"), SubResource("Resource_c8vfh"), SubResource("Resource_k3rdp"), SubResource("Resource_fan22"), SubResource("Resource_onp1n"), SubResource("Resource_hido7"), SubResource("Resource_nybaf"), SubResource("Resource_xwvs0"), SubResource("Resource_garrj"), SubResource("Resource_rcdmi"), SubResource("Resource_5gugh"), SubResource("Resource_h1fxw"), SubResource("Resource_pwo8l"), SubResource("Resource_qa615"), SubResource("Resource_nr4lg"), SubResource("Resource_rocxc"), SubResource("Resource_np55m"), SubResource("Resource_8llb5"), SubResource("Resource_x4d74"), SubResource("Resource_f8k88"), SubResource("Resource_escss"), SubResource("Resource_wu1eh"), SubResource("Resource_1wq5t"), SubResource("Resource_oy4n8"), SubResource("Resource_66ooa"), SubResource("Resource_bqe11"), SubResource("Resource_3rtqk"), SubResource("Resource_wdl2b"), SubResource("Resource_syq0r"), SubResource("Resource_val7g"), SubResource("Resource_lh478"), SubResource("Resource_btta7"), SubResource("Resource_e8ojf"), SubResource("Resource_86gyo"), SubResource("Resource_c13wn"), SubResource("Resource_o4bbn"), SubResource("Resource_x2upi"), SubResource("Resource_n053i"), SubResource("Resource_lj8ib"), SubResource("Resource_ry5vg"), SubResource("Resource_ujwvp"), SubResource("Resource_0qlv1"), SubResource("Resource_7abrk"), SubResource("Resource_back0"), SubResource("Resource_back1"), SubResource("Resource_g1ijm"), SubResource("Resource_8q2ax"), SubResource("Resource_d64fy"), SubResource("Resource_x1xhj"), SubResource("Resource_r3tak"), SubResource("Resource_oqs53"), SubResource("Resource_8dspe"), SubResource("Resource_cwesa"), SubResource("Resource_rbabn"), SubResource("Resource_junyo"), SubResource("Resource_5uyb0"), SubResource("Resource_mat7c"), SubResource("Resource_3py4q"), SubResource("Resource_jc5na"), SubResource("Resource_2pjlh"), SubResource("Resource_rwt0h"), SubResource("Resource_2dxs6"), SubResource("Resource_3gi0t"), SubResource("Resource_hl0uy"), SubResource("Resource_1v2tn"), SubResource("Resource_ulnpg"), SubResource("Resource_ifaed"), SubResource("Resource_ewbmv"), SubResource("Resource_jci3c"), SubResource("Resource_ok87r"), SubResource("Resource_xv16s")])

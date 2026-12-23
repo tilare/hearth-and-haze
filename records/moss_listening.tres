@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecordData" format=3]
+
+[ext_resource type="Script" path="res://records/record_data.gd" id="1_8haka"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/moss_listening.wav" id="2_kxskh"]
+
+[resource]
+script = ExtResource("1_8haka")
+title = "Moss, Listening"
+style = "Ambient"
+remark = "Forty years in the making. It is mostly moss."
+label_color = Color(0.36862746, 0.54901963, 0.34117648, 1)
+volume_db = -6.5
+stream = ExtResource("2_kxskh")

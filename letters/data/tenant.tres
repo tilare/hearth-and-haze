@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_4aeel"]
+
+[resource]
+script = ExtResource("1_4aeel")
+id = &"tenant"
+order = 4
+sender = "The Previous Tenant"
+text = "Hello! You do not know me. I had the tower before you did.
+A few things. The hammock is load-bearing, emotionally. The bell is honest. Do not play the orb at cards.
+If there is a skull: that is Gerald, or it is not. I left in a hurry."
+seal_color = Color(0.6901961, 0.39215687, 0.24705882, 1)

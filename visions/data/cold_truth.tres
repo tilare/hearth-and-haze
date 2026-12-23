@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/cold_truth.tscn" id="1_buvko"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_uxwih"]
+
+[resource]
+script = ExtResource("2_uxwih")
+id = &"cold_truth"
+text = "No fire, so no reflections to hide behind.
+A wizard stands on a hill of ash and is, on the whole, fine."
+scene = ExtResource("1_buvko")
+needs = Array[StringName]([&"fire_out"])

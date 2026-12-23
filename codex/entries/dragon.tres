@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"dragon"
+section = 0
+order = 5
+title = "The Tiny Dragon"
+riddle = "Feed a ring to the thing that eats logs. Something will be hatched, and offended."
+text = "Four inches of fury. It believes it is guarding the armchair. Nobody has told it otherwise."
+needs = Array[StringName]([&"found:smoke/dragon"])

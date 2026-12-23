@@ -1,0 +1,96 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://smoke/smoke_shape.gd" id="1_07khs"]
+[ext_resource type="Material" path="res://smoke/volumes/smoke_dragon.tres" id="2_1u7vy"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1u7vy"]
+_surfaces = [{
+"aabb": AABB(-0.49, -0.34, -0.46, 0.9842, 0.7228, 1.0016),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAACAAQAAgAGAAQAAQADAAUAAwAHAAUACAAKAAwACgAOAAwACQALAA0ACwAPAA0AEAASABQAEgAWABQAEQATABUAEwAXABUA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("SOH6vl3+wz5Mpgo/yAf9Pl3+wz4fheu+yAf9Pl3+wz5Mpgo/SOH6vl3+wz4fheu+SOH6vnsUrr5Mpgo/yAf9PnsUrr4fheu+yAf9PnsUrr5Mpgo/SOH6vnsUrr4fheu+yAf9Pl3+wz5Mpgo/SOH6vl3+wz4fheu+yAf9Pl3+wz4fheu+SOH6vl3+wz5Mpgo/yAf9PnsUrr5Mpgo/SOH6vnsUrr4fheu+yAf9PnsUrr4fheu+SOH6vnsUrr5Mpgo/yAf9Pl3+wz5Mpgo/SOH6vnsUrr5Mpgo/SOH6vl3+wz5Mpgo/yAf9PnsUrr5Mpgo/yAf9Pl3+wz4fheu+SOH6vnsUrr4fheu+SOH6vl3+wz4fheu+yAf9PnsUrr4fheu+/3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
+[sub_resource type="Gradient" id="Gradient_bajrq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_da04t"]
+gradient = SubResource("Gradient_bajrq")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_6f477"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.3, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_lpqug"]
+curve = SubResource("Curve_6f477")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6qqd3"]
+emission_shape = 1
+emission_sphere_radius = 0.1
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.035
+gravity = Vector3(0, 0.015, 0)
+scale_min = 0.6
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_lpqug")
+color_ramp = SubResource("GradientTexture1D_da04t")
+turbulence_enabled = true
+turbulence_noise_strength = 0.12
+turbulence_noise_scale = 1.6
+
+[sub_resource type="Gradient" id="Gradient_k7xdm"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_504nl"]
+gradient = SubResource("Gradient_k7xdm")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_llh4c"]
+transparency = 1
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.09)
+albedo_texture = SubResource("GradientTexture2D_504nl")
+metallic_specular = 0.0
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.08
+
+[sub_resource type="QuadMesh" id="QuadMesh_xdabl"]
+material = SubResource("StandardMaterial3D_llh4c")
+size = Vector2(0.17, 0.17)
+
+[node name="DragonSmoke" type="Node3D" unique_id=746814442]
+script = ExtResource("1_07khs")
+kind = 5
+
+[node name="Model" type="Node3D" parent="." unique_id=1836576952]
+
+[node name="Smoke" type="MeshInstance3D" parent="Model" unique_id=1838693201]
+material_override = ExtResource("2_1u7vy")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ArrayMesh_1u7vy")
+
+[node name="Wisps" type="GPUParticles3D" parent="." unique_id=1724729952]
+cast_shadow = 0
+amount = 30
+lifetime = 2.8
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_6qqd3")
+draw_pass_1 = SubResource("QuadMesh_xdabl")

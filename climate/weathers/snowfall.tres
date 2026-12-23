@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_7l6s0"]
+
+[resource]
+script = ExtResource("1_7l6s0")
+id = &"snowfall"
+title = "Snowfall"
+order = 3
+remark = "The valley is being gently deleted."
+sand_color = Color(0.91764706, 0.9490196, 1, 1)
+overcast = 0.75
+sunlight = 0.3
+fog_density = 0.6
+fog_on_sky = 0.3
+wind = 0.5
+snow = 0.55
+cold = 0.6
+wildlife = 0.0

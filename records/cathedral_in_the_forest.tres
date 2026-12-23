@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecordData" format=3]
+
+[ext_resource type="Script" path="res://records/record_data.gd" id="1_ulevs"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/cathedral_in_the_forest.ogg" id="2_ilq8q"]
+
+[resource]
+script = ExtResource("1_ulevs")
+title = "Cathedral in the Forest"
+style = "Ambient"
+credit = "congusbongus"
+remark = "The congregation is mostly deer."
+label_color = Color(0.30980393, 0.8784314, 0.8156863, 1)
+volume_db = -0.5
+stream = ExtResource("2_ilq8q")

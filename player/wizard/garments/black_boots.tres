@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"black_boots"
+slot = 5
+order = 35
+title = "The good boots"
+text = "Polished once. It is remembered as a long day."
+color = Color(0.17254902, 0.149019608, 0.188235294, 1)
+shade = Color(0.0823529412, 0.0666666667, 0.101960784, 1)

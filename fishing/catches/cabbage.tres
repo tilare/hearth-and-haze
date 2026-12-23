@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/cabbage.tscn" id="1_l0oja"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_jsn7g"]
+
+[resource]
+script = ExtResource("2_jsn7g")
+id = &"cabbage"
+title = "A cabbage"
+text = "Not a water plant. It has adapted, and it would like you to know that it was not easy."
+scene = ExtResource("1_l0oja")

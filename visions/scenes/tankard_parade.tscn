@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mug.res" id="made_mug"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__tankard_parade/018.res" id="round_018"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_3albj"]
+[ext_resource type="Material" path="res://materials/foam.tres" id="3_ob5r2"]
+[ext_resource type="Material" path="res://materials/wood_light.tres" id="4_xyxae"]
+
+[sub_resource type="Environment" id="Environment_s6agt"]
+background_mode = 1
+background_color = Color(0.8862745, 0.6431373, 0.3529412, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6901961, 0.4392157, 0.5411765, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+
+[node name="TankardParade" type="Node3D" unique_id=1754862823 node_paths=PackedStringArray("hopping")]
+script = ExtResource("1_3albj")
+hopping = NodePath("Hopping")
+hop_speed = 5.0
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1227685041]
+environment = SubResource("Environment_s6agt")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1636272621]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1210069804]
+transform = Transform3D(0.86029154, -0.16862307, 0.48110783, 0, 0.9437144, 0.33076164, -0.5098024, -0.28455144, 0.81186944, 1.6, 1.35, 2.7)
+current = true
+fov = 42.0
+
+[node name="Hopping" type="Node3D" parent="." unique_id=1164364018]
+
+[node name="Tankard" type="Node3D" parent="Hopping" unique_id=1907477612]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, -3.4)
+
+[node name="Mug" parent="Hopping/Tankard" unique_id=420022921 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard" unique_id=1378141298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_000")
+
+[node name="Tankard2" type="Node3D" parent="Hopping" unique_id=295405304]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, -3.4)
+
+[node name="Mug" parent="Hopping/Tankard2" unique_id=242933863 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard2" unique_id=1531168877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_001")
+
+[node name="Tankard3" type="Node3D" parent="Hopping" unique_id=750191704]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, -3.4)
+
+[node name="Mug" parent="Hopping/Tankard3" unique_id=238365974 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard3" unique_id=1680140146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_002")
+
+[node name="Tankard4" type="Node3D" parent="Hopping" unique_id=530729596]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, -2.55)
+
+[node name="Mug" parent="Hopping/Tankard4" unique_id=351855352 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard4" unique_id=1508093919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_003")
+
+[node name="Tankard5" type="Node3D" parent="Hopping" unique_id=119046087]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, -2.55)
+
+[node name="Mug" parent="Hopping/Tankard5" unique_id=1345738238 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard5" unique_id=440501981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_004")
+
+[node name="Tankard6" type="Node3D" parent="Hopping" unique_id=801017794]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, -2.55)
+
+[node name="Mug" parent="Hopping/Tankard6" unique_id=255543055 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard6" unique_id=1943431031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_005")
+
+[node name="Tankard7" type="Node3D" parent="Hopping" unique_id=1519105997]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, -1.7)
+
+[node name="Mug" parent="Hopping/Tankard7" unique_id=948046054 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard7" unique_id=1497633139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_006")
+
+[node name="Tankard8" type="Node3D" parent="Hopping" unique_id=1942312259]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, -1.7)
+
+[node name="Mug" parent="Hopping/Tankard8" unique_id=1812923554 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard8" unique_id=2030893207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_007")
+
+[node name="Tankard9" type="Node3D" parent="Hopping" unique_id=472611608]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, -1.7)
+
+[node name="Mug" parent="Hopping/Tankard9" unique_id=470321903 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard9" unique_id=2111859737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_008")
+
+[node name="Tankard10" type="Node3D" parent="Hopping" unique_id=1642644810]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, -0.85)
+
+[node name="Mug" parent="Hopping/Tankard10" unique_id=1615760005 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard10" unique_id=2028507344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_009")
+
+[node name="Tankard11" type="Node3D" parent="Hopping" unique_id=540843623]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, -0.85)
+
+[node name="Mug" parent="Hopping/Tankard11" unique_id=831432951 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard11" unique_id=1251957905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_010")
+
+[node name="Tankard12" type="Node3D" parent="Hopping" unique_id=612547611]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, -0.85)
+
+[node name="Mug" parent="Hopping/Tankard12" unique_id=1095016408 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard12" unique_id=114103604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_011")
+
+[node name="Tankard13" type="Node3D" parent="Hopping" unique_id=584504115]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, 0)
+
+[node name="Mug" parent="Hopping/Tankard13" unique_id=1336964072 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard13" unique_id=1144762518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_012")
+
+[node name="Tankard14" type="Node3D" parent="Hopping" unique_id=236746031]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, 0)
+
+[node name="Mug" parent="Hopping/Tankard14" unique_id=1091586242 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard14" unique_id=1126889450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_013")
+
+[node name="Tankard15" type="Node3D" parent="Hopping" unique_id=655393654]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, 0)
+
+[node name="Mug" parent="Hopping/Tankard15" unique_id=1342834137 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard15" unique_id=1472831519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_014")
+
+[node name="Tankard16" type="Node3D" parent="Hopping" unique_id=1244222810]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -1, 0, 0.85)
+
+[node name="Mug" parent="Hopping/Tankard16" unique_id=1774446309 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard16" unique_id=1232914819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_015")
+
+[node name="Tankard17" type="Node3D" parent="Hopping" unique_id=711456050]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, -0.5, 0, 0.85)
+
+[node name="Mug" parent="Hopping/Tankard17" unique_id=1801160377 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard17" unique_id=798716915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_016")
+
+[node name="Tankard18" type="Node3D" parent="Hopping" unique_id=2038795932]
+transform = Transform3D(0.8208484, 0, -2.2552624, 0, 2.4, 0, 2.2552624, 0, 0.8208484, 0, 0, 0.85)
+
+[node name="Mug" parent="Hopping/Tankard18" unique_id=1069405263 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Foam" type="MeshInstance3D" parent="Hopping/Tankard18" unique_id=1514687848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+material_override = ExtResource("3_ob5r2")
+mesh = ExtResource("round_017")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1731388999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = ExtResource("4_xyxae")
+mesh = ExtResource("round_018")

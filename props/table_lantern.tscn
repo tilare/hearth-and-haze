@@ -1,0 +1,142 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__table_lantern/000.res" id="round_000"]
+[ext_resource type="Script" path="res://props/table_lantern.gd" id="1_r8msh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="12_rcuns"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="13_knuao"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wick_light.wav" id="14_aorjm"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wick_out.wav" id="15_xgnof"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_glass.wav" id="snd_bump_glass"]
+
+[sub_resource type="Gradient" id="Gradient_xftx8"]
+colors = PackedColorArray(0.75, 0.74, 0.8, 0.35, 0.75, 0.74, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yi2ni"]
+gradient = SubResource("Gradient_xftx8")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_4oimg"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_qehkf"]
+curve = SubResource("Curve_4oimg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_61oma"]
+emission_shape = 1
+emission_sphere_radius = 0.012
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.22
+gravity = Vector3(0, 0.1, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_qehkf")
+color_ramp = SubResource("GradientTexture1D_yi2ni")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxpki"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_n7xqs"]
+material = SubResource("StandardMaterial3D_kxpki")
+radius = 0.016
+height = 0.032
+radial_segments = 16
+rings = 9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yskcb"]
+size = Vector3(0.5, 0.62, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k8kxx"]
+size = Vector3(0.62, 1.1, 0.62)
+
+[node name="TableLantern" type="Node3D" unique_id=1877908517]
+script = ExtResource("1_r8msh")
+
+[node name="Visual" type="Node3D" parent="." unique_id=778943924]
+
+[node name="Model" type="MeshInstance3D" parent="Visual" unique_id=2088912867]
+mesh = ExtResource("round_000")
+
+[node name="LanternFlame" type="Node3D" parent="Visual" unique_id=1479929622]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.745, -0.05)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/LanternFlame" unique_id=652155194]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.016, 0)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="LanternLight" type="OmniLight3D" parent="Visual" unique_id=1047875898]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.79, -0.05)
+light_color = Color(1, 0.70980394, 0.4, 1)
+light_energy = 1.9
+script = ExtResource("12_rcuns")
+amount = 0.1
+
+[node name="LanternSmoke" type="GPUParticles3D" parent="Visual" unique_id=1839135453]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.98, -0.05)
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.6
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_61oma")
+draw_pass_1 = SubResource("SphereMesh_n7xqs")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1793378323]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1865972107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("BoxShape3D_yskcb")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=316899573]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_knuao")
+id = &"table_lantern"
+prompt = "Light the lantern"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1136239221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_k8kxx")
+
+[node name="LightSound" type="AudioStreamPlayer3D" parent="." unique_id=2063435114]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.62, -0.05)
+stream = ExtResource("14_aorjm")
+volume_db = -2.0
+unit_size = 4.0
+max_db = 0.0
+pitch_scale = 1.7
+bus = &"Effects"
+
+[node name="SnuffSound" type="AudioStreamPlayer3D" parent="." unique_id=676001120]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.62, -0.05)
+stream = ExtResource("15_xgnof")
+volume_db = -3.0
+unit_size = 4.0
+max_db = 0.0
+pitch_scale = 1.7
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 1.6
+sound = ExtResource("snd_bump_glass")
+volume_db = -20.0

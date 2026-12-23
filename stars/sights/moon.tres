@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_qm2ha"]
+
+[resource]
+script = ExtResource("1_qm2ha")
+id = &"moon"
+text = "The moon. It has the look of somebody who has also been meaning to tidy up."
+is_moon = true
+reach = 3.2
+needs = Array[StringName]([&"time:night", &"weather:clear"])

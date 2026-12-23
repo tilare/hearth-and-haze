@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_osohw"]
+
+[resource]
+script = ExtResource("1_osohw")
+id = &"thunderleaf"
+section = 2
+order = 11
+title = "Thunderleaf"
+riddle = "The tin hums. Finish the cup, then try to walk slowly."
+text = "The Wizard crossed the room in record time, having nowhere to be. The floor is still a little charged."
+trigger = &"tea:thunderleaf"

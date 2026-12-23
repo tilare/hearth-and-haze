@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="1_dukbx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dukbx")
+shader_parameter/albedo = Color(1, 0.8509804, 0.5411765, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.7607843, 0.3529412, 1)
+shader_parameter/emission_energy = 7.0

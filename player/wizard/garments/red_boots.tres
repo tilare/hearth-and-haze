@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"red_boots"
+slot = 5
+order = 36
+title = "Red boots"
+text = "They wanted to go dancing. You sat down, and now they know."
+color = Color(0.588235294, 0.188235294, 0.121568627, 1)
+shade = Color(0.290196078, 0.101960784, 0.0705882353, 1)

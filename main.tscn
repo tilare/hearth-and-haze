@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://room/environment.tscn" id="1_efxa6"]
+[ext_resource type="PackedScene" path="res://climate/weather_effects.tscn" id="2_272bh"]
+[ext_resource type="PackedScene" path="res://room/tower_room.tscn" id="3_ycdy4"]
+[ext_resource type="PackedScene" path="res://trips/trip_room.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="4_w48qg"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="6_2cqfq"]
+[ext_resource type="PackedScene" path="res://debug/debug_menu.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="8_074og"]
+[ext_resource type="PackedScene" path="res://stars/star_dome.tscn" id="9_dome"]
+[ext_resource type="PackedScene" path="res://stars/watcher.tscn" id="10_watch"]
+[ext_resource type="PackedScene" path="res://ui/nap.tscn" id="11_nap"]
+[ext_resource type="PackedScene" path="res://room/valley.tscn" id="12_valley"]
+[ext_resource type="PackedScene" path="res://ui/opening.tscn" id="13_open"]
+[ext_resource type="PackedScene" path="res://climate/passers_by.tscn" id="14_passers"]
+[ext_resource type="Script" path="res://room/shadow_casters.gd" id="15_casters"]
+
+[node name="Main" type="Node3D" unique_id=666952599]
+
+[node name="RoomEnvironment" parent="." unique_id=1535576041 instance=ExtResource("1_efxa6")]
+
+[node name="ValleyLife" parent="." instance=ExtResource("12_valley")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70, 0)
+
+[node name="WeatherEffects" parent="." unique_id=1661701058 instance=ExtResource("2_272bh")]
+
+[node name="TowerRoom" parent="." unique_id=346103529 instance=ExtResource("3_ycdy4")]
+
+[node name="TripRoom" parent="." unique_id=966849394 node_paths=PackedStringArray("props", "record_player") instance=ExtResource("4_5vw27")]
+props = NodePath("../TowerRoom/Props")
+record_player = NodePath("../TowerRoom/Props/RecordPlayer")
+
+[node name="Player" parent="." unique_id=1086011426 instance=ExtResource("4_w48qg")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -1.1, 0.02, 2.9)
+
+[node name="Watcher" parent="." instance=ExtResource("10_watch")]
+transform = Transform3D(0.99603, 0, 0.08903, 0, 1, 0, -0.08903, 0, 0.99603, -16, -55, -179)
+
+[node name="StarDome" parent="." node_paths=PackedStringArray("room_environment") instance=ExtResource("9_dome")]
+room_environment = NodePath("../RoomEnvironment")
+
+[node name="PassersBy" parent="." instance=ExtResource("14_passers")]
+
+[node name="ShadowCasters" type="Node" parent="." node_paths=PackedStringArray("skylights", "still_lights")]
+script = ExtResource("15_casters")
+skylights = [NodePath("../RoomEnvironment/Sun"), NodePath("../RoomEnvironment/Moon"), NodePath("../WeatherEffects/FlashLight")]
+still_lights = [NodePath("../TowerRoom/Furnishings/Daylight/Arch")]
+
+[node name="Nap" parent="." instance=ExtResource("11_nap")]
+
+[node name="Hud" parent="." unique_id=1518871636 instance=ExtResource("6_2cqfq")]
+
+[node name="Opening" parent="." node_paths=PackedStringArray("player", "hud") instance=ExtResource("13_open")]
+player = NodePath("../Player")
+hud = NodePath("../Hud")
+
+[node name="PauseMenu" parent="." unique_id=2111805704 instance=ExtResource("8_074og")]
+
+[node name="DebugMenu" parent="." unique_id=1826393195 node_paths=PackedStringArray("player", "tricks", "weather_effects") instance=ExtResource("7_5vw27")]
+player = NodePath("../Player")
+tricks = NodePath("../Player/Head/Camera/Mouth")
+weather_effects = NodePath("../WeatherEffects")

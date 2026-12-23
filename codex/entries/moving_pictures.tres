@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_l4pn5"]
+
+[resource]
+script = ExtResource("1_l4pn5")
+id = &"moving_pictures"
+section = 5
+order = 20
+title = "The Restless Bedsheet"
+riddle = "Behind the armchair waits a lamp that would rather be a window. Pull the cord."
+text = "Small people in a bright rectangle did things all evening. The Wizard did none of them, and felt very well informed."
+trigger = &"picture"

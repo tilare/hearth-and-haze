@@ -1,0 +1,544 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle.res" id="made_kettle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle_lid.res" id="made_kettle_lid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_1.res" id="made_tea_jar_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_1.res" id="made_tea_lid_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_2.res" id="made_tea_jar_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_2.res" id="made_tea_lid_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_3.res" id="made_tea_jar_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_3.res" id="made_tea_lid_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_4.res" id="made_tea_jar_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_4.res" id="made_tea_lid_4"]
+[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="pour_shader"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/015.res" id="round_015"]
+[ext_resource type="Script" path="res://props/kitchen.gd" id="1_uv3ej"]
+[ext_resource type="Script" path="res://tea/tea_data.gd" id="2_vdq2r"]
+[ext_resource type="Resource" path="res://tea/leaves/dusk_chamomile.tres" id="3_f6k7m"]
+[ext_resource type="Resource" path="res://tea/leaves/hearthroot.tres" id="4_o2dra"]
+[ext_resource type="Resource" path="res://tea/leaves/starflower.tres" id="5_sxkbi"]
+[ext_resource type="Resource" path="res://tea/leaves/thunderleaf.tres" id="6_e70sf"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="20_gd3un"]
+[ext_resource type="Script" path="res://interaction/item_home.gd" id="30_gko2g"]
+[ext_resource type="PackedScene" path="res://items/teacup.tscn" id="31_a74vd"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="33_cl8ew"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kettle_whistle.wav" id="34_ig3c3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kettle_simmer.wav" id="35_1f3fk"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/water_pour.wav" id="36_irfjw"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tea_tin.wav" id="37_veqlv"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cabinet_door.wav" id="38_5aqxk"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/stove_light.wav" id="40_f6k7m"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/leaf_pour.wav" id="43_b17u0"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lid_open.wav" id="44_yvcr6"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lid_close.wav" id="45_ol2f6"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_metal.wav" id="snd_bump_metal"]
+
+[sub_resource type="Gradient" id="Gradient_q4p3v"]
+colors = PackedColorArray(0.95, 0.95, 1, 0.42, 0.95, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_im0vw"]
+gradient = SubResource("Gradient_q4p3v")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_xef3j"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(0.4, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r0hve"]
+curve = SubResource("Curve_xef3j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gmwuv"]
+emission_shape = 1
+emission_sphere_radius = 0.012
+angle_max = 360.0
+direction = Vector3(0.55, 1, 0)
+spread = 13.0
+initial_velocity_min = 0.22
+initial_velocity_max = 0.42
+gravity = Vector3(0, 0.12, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_r0hve")
+color_ramp = SubResource("GradientTexture1D_im0vw")
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlbwu"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ykcp7"]
+material = SubResource("StandardMaterial3D_tlbwu")
+radius = 0.026
+height = 0.052
+radial_segments = 16
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pour37"]
+shader = ExtResource("pour_shader")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bdgwl"]
+top_radius = 0.0075
+bottom_radius = 0.0045
+height = 0.19
+radial_segments = 20
+rings = 14
+
+[sub_resource type="Gradient" id="Gradient_o2dra"]
+colors = PackedColorArray(2.6, 1.5, 0.4, 1, 2, 0.45, 0.08, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sxkbi"]
+gradient = SubResource("Gradient_o2dra")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_e70sf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_p8j01"]
+curve = SubResource("Curve_e70sf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lu1a3"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+angle_max = 360.0
+direction = Vector3(0, 0.5, 1)
+spread = 50.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+gravity = Vector3(0, -1.6, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_p8j01")
+color_ramp = SubResource("GradientTexture1D_sxkbi")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpewr"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_b17u0"]
+material = SubResource("StandardMaterial3D_fpewr")
+radius = 0.004
+height = 0.008
+radial_segments = 16
+rings = 9
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_udtj4"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.016
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(-0.35, -1, 0)
+spread = 9.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.25
+gravity = Vector3(0, -3.2, 0)
+scale_min = 0.7
+scale_max = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3soum"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubg3j"]
+material = SubResource("StandardMaterial3D_3soum")
+size = Vector3(0.013, 0.003, 0.007)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fdhln"]
+size = Vector3(0.2, 0.17, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0yyx1"]
+size = Vector3(0.92, 0.82, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tspcq"]
+size = Vector3(1.26, 0.87, 0.54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fkw01"]
+size = Vector3(1.14, 0.76, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j547f"]
+size = Vector3(0.34, 0.36, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vavyi"]
+size = Vector3(1.2, 0.8, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gtae"]
+size = Vector3(0.175, 0.21, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8qip2"]
+size = Vector3(0.175, 0.21, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gkbf7"]
+size = Vector3(0.175, 0.21, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cjj11"]
+size = Vector3(0.175, 0.21, 0.2)
+
+[node name="Kitchen" type="Node3D" unique_id=957005394]
+script = ExtResource("1_uv3ej")
+teas = Array[ExtResource("2_vdq2r")]([ExtResource("3_f6k7m"), ExtResource("4_o2dra"), ExtResource("5_sxkbi"), ExtResource("6_e70sf")])
+
+[node name="Visual" type="Node3D" parent="." unique_id=749644079]
+
+[node name="Stove" type="MeshInstance3D" parent="Visual" unique_id=115547056]
+mesh = ExtResource("round_000")
+
+[node name="Counter" type="MeshInstance3D" parent="Visual" unique_id=683302481]
+mesh = ExtResource("round_001")
+
+[node name="CounterLight" type="OmniLight3D" parent="Visual" unique_id=1780470422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16474032, 1.12, -0.08197415)
+light_color = Color(1, 0.74509805, 0.47843137, 1)
+light_energy = 0.75
+omni_range = 2.6
+script = ExtResource("20_gd3un")
+follows_time = true
+
+[node name="StoveLight" type="OmniLight3D" parent="Visual" unique_id=823854479]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76974374, 0.46, 0.5322492)
+light_color = Color(1, 0.5411765, 0.27058825, 1)
+light_energy = 1.1
+omni_range = 2.6
+script = ExtResource("20_gd3un")
+
+[node name="Cabinet" type="MeshInstance3D" parent="Visual" unique_id=1860781838]
+mesh = ExtResource("round_002")
+
+[node name="LeftHinge" type="Node3D" parent="Visual" unique_id=270402393]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.0962556, 1.88, -0.13637863)
+
+[node name="LeftDoor" type="Node3D" parent="Visual/LeftHinge" unique_id=297087696]
+unique_name_in_owner = true
+
+[node name="Panel" type="MeshInstance3D" parent="Visual/LeftHinge/LeftDoor" unique_id=235177044]
+mesh = ExtResource("round_003")
+
+[node name="RightHinge" type="Node3D" parent="Visual" unique_id=2020797567]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 1.2364173, 1.88, 0.013726532)
+
+[node name="RightDoor" type="Node3D" parent="Visual/RightHinge" unique_id=1182411061]
+unique_name_in_owner = true
+
+[node name="Panel" type="MeshInstance3D" parent="Visual/RightHinge/RightDoor" unique_id=1398775171]
+mesh = ExtResource("round_004")
+
+[node name="Tins" type="Node3D" parent="Visual" unique_id=428820174]
+unique_name_in_owner = true
+
+[node name="Tin1" type="Node3D" parent="Visual/Tins" unique_id=1508554327]
+transform = Transform3D(0.9723701, 0, -0.23344542, 0, 1, 0, 0.23344542, 0, 0.9723701, 0.518675, 0.945, -0.24214672)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin1" unique_id=1602313636]
+mesh = ExtResource("made_tea_jar_1")
+
+[node name="Cap" type="Node3D" parent="Visual/Tins/Tin1" unique_id=181269537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.134, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin1/Cap" unique_id=849347242]
+mesh = ExtResource("made_tea_lid_1")
+
+[node name="Tin2" type="Node3D" parent="Visual/Tins" unique_id=1501825797]
+transform = Transform3D(0.998135, 0, -0.061048582, 0, 1, 0, 0.061048582, 0, 0.998135, 0.7070496, 0.945, -0.21734674)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin2" unique_id=1319667631]
+mesh = ExtResource("made_tea_jar_2")
+
+[node name="Cap" type="Node3D" parent="Visual/Tins/Tin2" unique_id=1543012957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.134, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin2/Cap" unique_id=719371777]
+mesh = ExtResource("made_tea_lid_2")
+
+[node name="Tin3" type="Node3D" parent="Visual/Tins" unique_id=1294551556]
+transform = Transform3D(0.983255, 0, -0.18223557, 0, 1, 0, 0.18223557, 0, 0.983255, 0.8954241, 0.945, -0.19254676)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin3" unique_id=1840193069]
+mesh = ExtResource("made_tea_jar_3")
+
+[node name="Cap" type="Node3D" parent="Visual/Tins/Tin3" unique_id=719760882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.134, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin3/Cap" unique_id=513436761]
+mesh = ExtResource("made_tea_lid_3")
+
+[node name="Tin4" type="Node3D" parent="Visual/Tins" unique_id=1748301865]
+transform = Transform3D(0.9999621, 0, 0.008726522, 0, 1, 0, -0.008726522, 0, 0.9999621, 1.0837986, 0.945, -0.16774677)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin4" unique_id=327286632]
+mesh = ExtResource("made_tea_jar_4")
+
+[node name="Cap" type="Node3D" parent="Visual/Tins/Tin4" unique_id=1021720854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.134, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Tins/Tin4/Cap" unique_id=616150528]
+mesh = ExtResource("made_tea_lid_4")
+
+[node name="Kettle" type="Node3D" parent="Visual" unique_id=204924521]
+unique_name_in_owner = true
+transform = Transform3D(0.96363056, 0, 0.26723838, 0, 1, 0, -0.26723838, 0, 0.96363056, -0.45825776, 0.824, -0.013073178)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Kettle" unique_id=1134225234]
+mesh = ExtResource("made_kettle")
+
+[node name="KettleLid" type="Node3D" parent="Visual/Kettle" unique_id=1800823447]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.182, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Kettle/KettleLid" unique_id=1477000271]
+mesh = ExtResource("made_kettle_lid")
+
+[node name="KettleSteam" type="GPUParticles3D" parent="Visual/Kettle" unique_id=602095935]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.188, 0.18, 0)
+cast_shadow = 0
+emitting = false
+amount = 40
+lifetime = 1.6
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_gmwuv")
+draw_pass_1 = SubResource("SphereMesh_ykcp7")
+
+[node name="Mouth" type="MeshInstance3D" parent="Visual/Kettle" unique_id=962534460]
+mesh = ExtResource("round_015")
+
+[node name="CupHome" type="Node3D" parent="Visual" unique_id=1391315694 node_paths=PackedStringArray("item", "interactable")]
+unique_name_in_owner = true
+transform = Transform3D(0.8870108, 0, -0.4617486, 0, 1, 0, 0.4617486, 0, 0.8870108, 0.23622435, 0.884, -0.012045339)
+script = ExtResource("30_gko2g")
+item = NodePath("Teacup")
+interactable = NodePath("../../CupUse")
+
+[node name="Teacup" parent="Visual/CupHome" unique_id=1904889925 instance=ExtResource("31_a74vd")]
+
+[node name="PourSpot" type="Marker3D" parent="Visual" unique_id=1347756394]
+unique_name_in_owner = true
+transform = Transform3D(0.7593512, 0.5932702, 0.26723838, -0.6156615, 0.7880108, 0, -0.21058673, -0.16452838, 0.96363044, -0.0016469359, 1.0786645, 0.053922214)
+
+[node name="TeaStream" type="MeshInstance3D" parent="Visual" unique_id=1632474132]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23622435, 1.002, -0.012045339)
+material_override = SubResource("ShaderMaterial_pour37")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_bdgwl")
+
+[node name="Firebox" type="Node3D" parent="Visual" unique_id=1560049183]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 0.5, 0.345)
+
+[node name="StoveSparks" type="GPUParticles3D" parent="Visual/Firebox" unique_id=644724626]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_lu1a3")
+draw_pass_1 = SubResource("SphereMesh_b17u0")
+
+[node name="LeafFall" type="GPUParticles3D" parent="Visual" unique_id=2014084343]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+cast_shadow = 0
+emitting = false
+amount = 70
+lifetime = 0.36
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_udtj4")
+draw_pass_1 = SubResource("BoxMesh_ubg3j")
+
+[node name="CupUse" type="Area3D" parent="." unique_id=1727975960]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.25605324, 0.955, -0.0094348155)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"tea_cup"
+prompt = "Take the teacup"
+
+[node name="Shape" type="CollisionShape3D" parent="CupUse" unique_id=282020461]
+shape = SubResource("BoxShape3D_fdhln")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1445553648]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=830204781]
+transform = Transform3D(0.99144495, 0, 0.1305262, 0, 1, 0, -0.1305262, 0, 0.99144495, -0.6591573, 0.41, -0.006796837)
+shape = SubResource("BoxShape3D_0yyx1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=806538276]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.66568387, 0.435, -0.056368828)
+shape = SubResource("BoxShape3D_tspcq")
+
+[node name="Shape3" type="CollisionShape3D" parent="Body" unique_id=707412690]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.6852628, 1.88, -0.20508559)
+shape = SubResource("BoxShape3D_fkw01")
+
+[node name="KettleUse" type="Area3D" parent="." unique_id=735560552]
+transform = Transform3D(0.99144495, 0, 0.1305262, 0, 1, 0, -0.1305262, 0, 0.99144495, -0.44834334, 1, -0.01437844)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"kettle"
+prompt = "Put the kettle on"
+
+[node name="Shape" type="CollisionShape3D" parent="KettleUse" unique_id=189552056]
+shape = SubResource("BoxShape3D_j547f")
+
+[node name="CabinetUse" type="Area3D" parent="." unique_id=1385896365]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.6826523, 1.88, -0.18525667)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"kitchen_cabinet"
+prompt = "Open the cabinet"
+
+[node name="Shape" type="CollisionShape3D" parent="CabinetUse" unique_id=2133442626]
+shape = SubResource("BoxShape3D_vavyi")
+
+[node name="Tin1" type="Area3D" parent="." unique_id=46590311]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.51736975, 1.02, -0.23223226)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"tea_dusk_chamomile"
+prompt = "Brew Dusk Chamomile"
+
+[node name="Shape" type="CollisionShape3D" parent="Tin1" unique_id=192174147]
+shape = SubResource("BoxShape3D_4gtae")
+
+[node name="Tin2" type="Area3D" parent="." unique_id=1143954630]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.7057443, 1.02, -0.20743228)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"tea_hearthroot"
+prompt = "Brew Hearthroot"
+
+[node name="Shape" type="CollisionShape3D" parent="Tin2" unique_id=452789498]
+shape = SubResource("BoxShape3D_8qip2")
+
+[node name="Tin3" type="Area3D" parent="." unique_id=137921871]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.8941189, 1.02, -0.1826323)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"tea_starflower"
+prompt = "Brew Starflower"
+
+[node name="Shape" type="CollisionShape3D" parent="Tin3" unique_id=698345443]
+shape = SubResource("BoxShape3D_gkbf7")
+
+[node name="Tin4" type="Area3D" parent="." unique_id=1303486334]
+transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 1.0824934, 1.02, -0.15783231)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_cl8ew")
+id = &"tea_thunderleaf"
+prompt = "Brew Thunderleaf"
+
+[node name="Shape" type="CollisionShape3D" parent="Tin4" unique_id=1770773398]
+shape = SubResource("BoxShape3D_cjj11")
+
+[node name="Whistle" type="AudioStreamPlayer3D" parent="." unique_id=1729193525]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4608683, 1, -0.032902077)
+stream = ExtResource("34_ig3c3")
+volume_db = -60.0
+unit_size = 3.0
+max_db = -8.0
+bus = &"Effects"
+
+[node name="Simmer" type="AudioStreamPlayer3D" parent="." unique_id=817885118]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4608683, 0.9, -0.032902077)
+stream = ExtResource("35_1f3fk")
+volume_db = -60.0
+unit_size = 3.0
+max_db = -8.0
+bus = &"Effects"
+
+[node name="PourSound" type="AudioStreamPlayer3D" parent="." unique_id=1288081521]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23622435, 0.95, -0.012045339)
+stream = ExtResource("36_irfjw")
+volume_db = -10.0
+unit_size = 3.0
+max_db = -8.0
+bus = &"Effects"
+
+[node name="TinSound" type="AudioStreamPlayer3D" parent="." unique_id=556420083]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77788097, 1, -0.1424607)
+stream = ExtResource("37_veqlv")
+volume_db = -6.0
+unit_size = 3.0
+max_db = -8.0
+bus = &"Effects"
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=2114229093]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66568387, 1.9, -0.056368828)
+stream = ExtResource("38_5aqxk")
+volume_db = -6.0
+unit_size = 3.0
+max_db = -8.0
+bus = &"Effects"
+
+[node name="StoveSound" type="AudioStreamPlayer3D" parent="." unique_id=2117886528]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 0.5, 0.345)
+stream = ExtResource("40_f6k7m")
+volume_db = -5.0
+unit_size = 3.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="LeafSound" type="AudioStreamPlayer3D" parent="." unique_id=190338731]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45825776, 1.024, -0.013073178)
+stream = ExtResource("43_b17u0")
+volume_db = -6.0
+unit_size = 3.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="LidOpenSound" type="AudioStreamPlayer3D" parent="." unique_id=2021455115]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45825776, 1.024, -0.013073178)
+stream = ExtResource("44_yvcr6")
+volume_db = -7.0
+unit_size = 3.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="LidCloseSound" type="AudioStreamPlayer3D" parent="." unique_id=790263463]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45825776, 1.024, -0.013073178)
+stream = ExtResource("45_ol2f6")
+volume_db = -7.0
+unit_size = 3.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattling_groups")]
+script = ExtResource("bump_script")
+tilt = 0.0
+rattling_groups = [NodePath("../Visual/Tins")]
+sound = ExtResource("snd_bump_metal")
+volume_db = -14.0

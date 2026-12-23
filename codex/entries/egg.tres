@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_4aqcc"]
+
+[resource]
+script = ExtResource("1_4aqcc")
+id = &"egg"
+section = 5
+order = 42
+title = "Not Breakfast"
+riddle = "Something on the hearthstone has not made up its mind. Knock."
+text = "There is an egg by the fire. The Wizard knocked, and it knocked back. Neither of them has mentioned it to the toad."
+trigger = &"egg_answered"

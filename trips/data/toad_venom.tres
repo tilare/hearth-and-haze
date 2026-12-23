@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="TripData" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_data.gd" id="1_a26y2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/trip_toad_venom.wav" id="2_xg1s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/venom_onset.wav" id="3_onset"]
+
+[resource]
+script = ExtResource("1_a26y2")
+id = &"toad_venom"
+title = "Toad Venom"
+build_seconds = 30.0
+peak_seconds = 135.0
+afterglow_seconds = 60.0
+outlasts_bell = true
+effects = Dictionary[StringName, float]({
+&"breakthrough": 1.0,
+&"breathing": 1.0,
+&"color_shift": 0.9,
+&"echo": 0.8,
+&"faces": 1.0,
+&"flow": 0.8,
+&"geometry": 1.0,
+&"sway": 0.3,
+&"trails": 0.6,
+&"warble": 0.45,
+&"warp": 0.8
+})
+tint = Color(1.06, 1, 1.02, 1)
+sound = ExtResource("2_xg1s0")
+sound_db = -13.0
+onset = ExtResource("3_onset")
+taken_line = "It tastes like thunder. Sitting down would be wise. Sitting down is happening."
+end_line = "It took about three minutes, or it is still going on somewhere. The room declines to comment."
+keepsakes = Array[String](["Here is a floor. Somebody has kindly put you on it.", "You wrote the secret of everything on your sleeve. It says \"cheese, but sideways.\"", "You came back with the answer. It was in your other robe.", "You understood all of it. What is left is a strong feeling about spoons.", "The universe asked you to pass on a message. The message was \"hm.\"", "Hands. Two of them. That seems like the right number, but who decided.", "The room is exactly as you left it, and has the nerve to look innocent.", "You have forgotten the meaning of life. You do remember that it was shorter than expected."])
+refusals = Array[String](["\"No,\" says the vial, in the toad's voice. \"One door at a time.\"", "The vial looks at the state of you, and stays shut."])

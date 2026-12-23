@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SmokeShapeData" format=3]
+
+[ext_resource type="PackedScene" path="res://smoke/shapes/ring.tscn" id="1_h52gi"]
+[ext_resource type="Script" path="res://smoke/smoke_shape_data.gd" id="2_sfc72"]
+
+[resource]
+script = ExtResource("2_sfc72")
+id = &"ring"
+title = "Ring"
+scene = ExtResource("1_h52gi")
+unlocked_at_start = true
+lifetime = 12.0
+sizes = Vector2(0.42, 1.45)
+speeds = Vector2(2, 1.05)

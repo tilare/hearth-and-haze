@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"dragon_ring"
+section = 0
+order = 6
+title = "Professional Pride"
+riddle = "Let the small one finish. It has been practicing."
+text = "The dragon blew a ring of its own. It was better than The Wizard's. I have promised not to say so out loud."
+trigger = &"dragon_puffed"

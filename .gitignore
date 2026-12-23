@@ -1,0 +1,34 @@
+# Godot's cache, rebuilt on every computer
+.godot/
+*.translation
+
+# Exported games: they belong outside the project
+/build/
+/*.exe
+/*.pck
+/*.dll
+/*.pak
+
+# Settings of one computer
+dev/local.sh
+.claude/settings.local.json
+
+# Output of the dev tools
+dev/isolated/
+dev/backup*/
+/dev/*.png
+/dev/*.jpg
+/dev/*.txt
+dev/props33/out/
+dev/props36/out/
+dev/props36/out_slim/
+dev/props36/lib/
+dev/voice_try/
+__pycache__/
+*.pyc
+
+# Copies made while the browser of the magic lantern runs
+~*
+*.tmp
+Thumbs.db
+desktop.ini

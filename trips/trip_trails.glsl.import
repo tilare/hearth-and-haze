@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dugdwcsfvnqfe"
+path="res://.godot/imported/trip_trails.glsl-8735200c741a9612ec2aa98696d858bc.res"
+
+[deps]
+
+source_file="res://trips/trip_trails.glsl"
+dest_files=["res://.godot/imported/trip_trails.glsl-8735200c741a9612ec2aa98696d858bc.res"]
+
+[params]
+

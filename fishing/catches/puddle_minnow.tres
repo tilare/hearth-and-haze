@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/puddle_minnow.tscn" id="1_d2wss"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_71t8o"]
+
+[resource]
+script = ExtResource("2_71t8o")
+id = &"puddle_minnow"
+title = "A puddle minnow"
+text = "Raised in a puddle. It thinks that the globe is the sea."
+kind = 2
+scene = ExtResource("1_d2wss")
+most = 3
+swimming_size = 0.46
+pace = 0.15

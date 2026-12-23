@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TimePhase" format=3]
+
+[ext_resource type="Script" path="res://climate/time_phase.gd" id="1_ew8nb"]
+
+[resource]
+script = ExtResource("1_ew8nb")
+id = &"day"
+title = "Day"
+center = 0.32
+top_color = Color(0.24705882, 0.47058824, 0.78431374, 1)
+horizon_color = Color(0.7254902, 0.84705883, 0.93333334, 1)
+ground_color = Color(0.35686275, 0.43529412, 0.47058824, 1)
+ground_horizon_color = Color(0.6627451, 0.7647059, 0.8117647, 1)
+cloud_color = Color(0.95686275, 0.9647059, 0.98039216, 1)
+sun_color = Color(1, 0.9411765, 0.8392157, 1)
+sun_energy = 3.0
+ambient_color = Color(0.6156863, 0.7058824, 0.8392157, 1)
+ambient_energy = 1.15
+fog_color = Color(0.6627451, 0.7490196, 0.8392157, 1)
+haze = 0.007
+birds = 0.7
+daylight = 2.4
+candles = 0.32
+valley_mist = 0.12

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_5te8x"]
+
+[resource]
+script = ExtResource("1_5te8x")
+id = &"cat_hunted"
+section = 5
+order = 13
+title = "Big Game"
+riddle = "Breathe out something with a shape, down where the orange one can reach it."
+text = "The cat brought down a full-grown smoke. It has been insufferable since. It has asked for a plaque."
+trigger = &"cat_hunted"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_ukb2n"]
+
+[resource]
+script = ExtResource("1_ukb2n")
+id = &"every_leaf"
+section = 2
+order = 12
+title = "The Whole Shelf"
+riddle = "Four tins stand in the kitchen. Be fair to all of them."
+text = "Every tin has been opened and every cup finished. The kettle now hums when The Wizard walks past."
+trigger = &"every_leaf"

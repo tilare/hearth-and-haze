@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"needless_bell"
+section = 5
+order = 8
+title = "Nothing to Declare"
+riddle = "Ring for clarity when you already have some."
+text = "The Wizard rang the bell while perfectly sober. The bell checked twice. It has asked for that to be on record."
+trigger = &"sobered_for_nothing"

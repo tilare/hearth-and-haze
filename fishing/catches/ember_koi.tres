@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/ember_koi.tscn" id="1_m6hls"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_pqwqd"]
+
+[resource]
+script = ExtResource("2_pqwqd")
+id = &"ember_koi"
+title = "An ember koi"
+text = "The sunset dropped it. It is still warm, and the globe is now slightly tea."
+kind = 2
+scene = ExtResource("1_m6hls")
+needs = Array[StringName]([&"time:sunset"])
+pace = 0.07

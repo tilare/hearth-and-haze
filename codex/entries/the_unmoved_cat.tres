@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"the_unmoved_cat"
+section = 3
+order = 2
+title = "The Unmoved Cat"
+riddle = "The other stars go around it. It has not asked them to."
+text = "Every star turns except these. Sailors steer by it. It has never acknowledged them."
+trigger = &"constellation:the_unmoved_cat"

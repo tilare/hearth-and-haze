@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TripData" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_data.gd" id="1_m15n7"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/trip_prism_tabs.wav" id="2_lxulx"]
+
+[resource]
+script = ExtResource("1_m15n7")
+id = &"prism_tabs"
+title = "Prism Tabs"
+effects = Dictionary[StringName, float]({
+&"color_shift": 0.8,
+&"flow": 1.0,
+&"geometry": 1.0,
+&"ripples": 1.0,
+&"sway": 0.35,
+&"trails": 1.0,
+&"warble": 0.5,
+&"warp": 0.35
+})
+tint = Color(1.05, 1, 1.07, 1)
+sound = ExtResource("2_lxulx")
+taken_line = "It dissolves politely. The tin hums a slightly smugger color."
+lines = Array[String](["The stone has been hiding its homework. It is all hexagons.", "A record would look very good on you right now.", "The rug is at high tide. No lifeguard is on duty.", "Turn your head slowly past a candle. It signs its name.", "The corners are putting their edges back where they found them."])
+end_line = "The walls are plain stone again, and quite proud of how well they kept it together."
+refusals = Array[String](["The tin will not open. It says you are full of shapes already.", "Two at once is not a trip. It is a commute."])

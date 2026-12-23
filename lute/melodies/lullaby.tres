@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MelodyData" format=3]
+
+[ext_resource type="Script" path="res://lute/melody_data.gd" id="1_melody"]
+
+[resource]
+script = ExtResource("1_melody")
+id = &"lullaby"
+title = "Lullaby for a Fireplace"
+phrases = PackedStringArray("* -1 -1 -1 -1")
+remark = "The fire yawns, turns around twice, and lies down."
+needs = Array[StringName]([&"fire_lit"])
+refusal = "The fire is already out. It has heard how this one ends."

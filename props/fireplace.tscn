@@ -1,0 +1,403 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/books_short.res" id="made_books_short"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_tall.res" id="made_candle_tall"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_short.res" id="made_candle_short"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hearth.res" id="made_hearth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__fireplace/017.res" id="round_017"]
+[ext_resource type="Script" path="res://props/fireplace.gd" id="1_nbus6"]
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="7_rypuk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
+[ext_resource type="Shader" path="res://materials/flame.gdshader" id="13_aa8xa"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="14_wlwvs"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="15_j3spn"]
+[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="15_nbus6"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="16_v714y"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/fire_loop.wav" id="17_ekrq6"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fire_ignite.wav" id="18_76xrp"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fire_snuff.wav" id="19_delc0"]
+[ext_resource type="Script" path="res://interaction/waterable.gd" id="20_yy4g4"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fire_yawn.wav" id="21_cc1ln"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fire_douse.wav" id="24_rypuk"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_soft.wav" id="snd_bump_soft"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4gem"]
+render_priority = 0
+shader = ExtResource("7_rypuk")
+shader_parameter/albedo = Color(0.3529412, 0.14117648, 0.09411765, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.2901961, 0.078431375, 1)
+shader_parameter/emission_energy = 1.5
+
+[sub_resource type="Gradient" id="Gradient_jh47l"]
+colors = PackedColorArray(4, 2, 0.6, 1, 2.5, 0.4, 0.1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_il6om"]
+gradient = SubResource("Gradient_jh47l")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_hbsra"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_otgcq"]
+curve = SubResource("Curve_hbsra")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wrvvb"]
+emission_shape = 1
+emission_sphere_radius = 0.22
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_otgcq")
+color_ramp = SubResource("GradientTexture1D_il6om")
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yykst"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_64cvo"]
+material = SubResource("StandardMaterial3D_yykst")
+radius = 0.008
+height = 0.016
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Gradient" id="Gradient_j3spn"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(2.4, 1.15, 0.28, 1, 2.2, 0.5, 0.07, 1, 0.9, 0.1, 0.02, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rypuk"]
+gradient = SubResource("Gradient_j3spn")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_7s2l2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_av0i7"]
+curve = SubResource("Curve_7s2l2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8brdm"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 0.8
+initial_velocity_max = 2.4
+gravity = Vector3(0, -1.6, 0)
+damping_min = 0.8
+damping_max = 0.8
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_av0i7")
+color_ramp = SubResource("GradientTexture1D_rypuk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2shoo"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_kycal"]
+material = SubResource("StandardMaterial3D_2shoo")
+radius = 0.014
+height = 0.028
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Gradient" id="Gradient_ws1qq"]
+colors = PackedColorArray(0.62, 0.58, 0.66, 0.6, 0.5, 0.46, 0.6, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qa6ta"]
+gradient = SubResource("Gradient_ws1qq")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_mnboj"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xp58x"]
+curve = SubResource("Curve_mnboj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x6qil"]
+emission_shape = 1
+emission_sphere_radius = 0.15
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.6
+gravity = Vector3(0, 0.18, 0)
+damping_min = 0.15
+damping_max = 0.15
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_xp58x")
+color_ramp = SubResource("GradientTexture1D_qa6ta")
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_noise_scale = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ll68t"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_f3fnh"]
+material = SubResource("StandardMaterial3D_ll68t")
+radius = 0.11
+height = 0.22
+radial_segments = 16
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_usykc"]
+render_priority = 0
+shader = ExtResource("13_aa8xa")
+shader_parameter/noise = ExtResource("15_j3spn")
+shader_parameter/box_low = Vector3(-0.66, 0, -0.32)
+shader_parameter/box_size = Vector3(1.32, 1.24, 0.62)
+shader_parameter/intensity = 1.0
+shader_parameter/gust = 0.0
+shader_parameter/half_width = 0.47
+shader_parameter/half_depth = 0.19
+shader_parameter/flame_height = 0.92
+shader_parameter/speed = 1.0
+shader_parameter/thickness = 26.0
+shader_parameter/brightness = 1.25
+shader_parameter/edge = Color(0.86, 0.08, 0.01, 1)
+shader_parameter/body = Color(1, 0.33, 0.03, 1)
+shader_parameter/core = Color(1, 0.76, 0.24, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_envi1"]
+_surfaces = [{
+"aabb": AABB(-0.66, 0, -0.32, 1.32, 1.24, 0.62),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAACAAQAAgAGAAQAAQADAAUAAwAHAAUACAAKAAwACgAOAAwACQALAA0ACwAPAA0AEAASABQAEgAWABQAEQATABUAEwAXABUA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("w/Uov1K4nj+amZk+w/UoP1K4nj8K16O+w/UoP1K4nj+amZk+w/Uov1K4nj8K16O+w/UovwAAAACamZk+w/UoPwAAAAAK16O+w/UoPwAAAACamZk+w/UovwAAAAAK16O+w/UoP1K4nj+amZk+w/Uov1K4nj8K16O+w/UoP1K4nj8K16O+w/Uov1K4nj+amZk+w/UoPwAAAACamZk+w/UovwAAAAAK16O+w/UoPwAAAAAK16O+w/UovwAAAACamZk+w/UoP1K4nj+amZk+w/UovwAAAACamZk+w/Uov1K4nj+amZk+w/UoPwAAAACamZk+w/UoP1K4nj8K16O+w/UovwAAAAAK16O+w/Uov1K4nj8K16O+w/UoPwAAAAAK16O+/3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oi5h8"]
+size = Vector3(0.5, 1.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g5mtr"]
+size = Vector3(0.5, 1.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_83x2f"]
+size = Vector3(2.7, 0.24, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0whcc"]
+size = Vector3(1.9, 2.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhn6i"]
+size = Vector3(1.6, 1.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vbkcx"]
+size = Vector3(1.6, 0.3, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0hcd1"]
+size = Vector3(2.75, 1.65, 0.75)
+
+[node name="Fireplace" type="Node3D" unique_id=1396307621]
+script = ExtResource("1_nbus6")
+
+[node name="Visual" type="Node3D" parent="." unique_id=669710309]
+
+[node name="Part" type="MeshInstance3D" parent="Visual" unique_id=1570549568]
+mesh = ExtResource("made_hearth")
+
+[node name="Embers" type="MeshInstance3D" parent="Visual" unique_id=1777686383]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.43)
+material_override = SubResource("ShaderMaterial_m4gem")
+mesh = ExtResource("round_017")
+
+[node name="FireLight" type="OmniLight3D" parent="Visual" unique_id=1547137552]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.12)
+light_color = Color(1, 0.627451, 0.38431373, 1)
+light_energy = 4.6
+light_size = 0.08
+shadow_enabled = true
+shadow_bias = 0.04
+omni_range = 9.5
+omni_attenuation = 1.2
+script = ExtResource("14_wlwvs")
+amount = 0.25
+
+[node name="Sparks" type="GPUParticles3D" parent="Visual" unique_id=1111745030]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.43)
+cast_shadow = 0
+amount = 14
+lifetime = 2.2
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_wrvvb")
+draw_pass_1 = SubResource("SphereMesh_64cvo")
+
+[node name="Burst" type="GPUParticles3D" parent="Visual" unique_id=727754191]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.35)
+cast_shadow = 0
+emitting = false
+amount = 60
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_8brdm")
+draw_pass_1 = SubResource("SphereMesh_kycal")
+
+[node name="Smoke" type="GPUParticles3D" parent="Visual" unique_id=652965050]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.4)
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.75
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_x6qil")
+draw_pass_1 = SubResource("SphereMesh_f3fnh")
+
+[node name="Books" parent="Visual" unique_id=1350614621 type="MeshInstance3D"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.75, 1.58, -0.02)
+mesh = ExtResource("made_books_short")
+
+[node name="Candle2" parent="Visual" unique_id=846640671 type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.58, -0.03)
+mesh = ExtResource("made_candle_tall")
+
+[node name="Candle1" parent="Visual" unique_id=565145916 type="MeshInstance3D"]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 0.78, 1.58, 0)
+mesh = ExtResource("made_candle_short")
+
+[node name="MantelFlame" type="MeshInstance3D" parent="Visual" unique_id=1178278590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.86, -0.03)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="MantelFlame2" type="MeshInstance3D" parent="Visual" unique_id=451925722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.735, 0)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("15_nbus6")]
+transform = Transform3D(3.4, 0, 0, 0, 3.4, 0, 0, 0, 3.4, 0, 2.28, -0.125)
+wakes_at = 0.3
+
+[node name="Flames" type="MeshInstance3D" parent="Visual" unique_id=20606693]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.43)
+material_override = SubResource("ShaderMaterial_usykc")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_envi1")
+
+[node name="Kindling" type="Node3D" parent="Visual" unique_id=1721982514]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.34)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=270653481]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=921188361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.7, -0.45)
+shape = SubResource("BoxShape3D_oi5h8")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=957949153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.7, -0.45)
+shape = SubResource("BoxShape3D_g5mtr")
+
+[node name="Shape3" type="CollisionShape3D" parent="Body" unique_id=464580325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, -0.42)
+shape = SubResource("BoxShape3D_83x2f")
+
+[node name="Shape4" type="CollisionShape3D" parent="Body" unique_id=522667214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.5)
+shape = SubResource("BoxShape3D_0whcc")
+
+[node name="Shape5" type="CollisionShape3D" parent="Body" unique_id=1190210837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.85)
+shape = SubResource("BoxShape3D_yhn6i")
+
+[node name="Shape6" type="CollisionShape3D" parent="Body" unique_id=1233143595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.4)
+shape = SubResource("BoxShape3D_vbkcx")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1168116364]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("16_v714y")
+id = &"fireplace"
+prompt = "Snuff the fire"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1740736334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.25)
+shape = SubResource("BoxShape3D_0hcd1")
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="." unique_id=308436774]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.2)
+stream = ExtResource("17_ekrq6")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"Ambience"
+
+[node name="IgniteSound" type="AudioStreamPlayer3D" parent="." unique_id=1888910779]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("18_76xrp")
+volume_db = -3.0
+unit_size = 4.0
+max_db = -1.0
+bus = &"Effects"
+
+[node name="SnuffSound" type="AudioStreamPlayer3D" parent="." unique_id=1729641417]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("19_delc0")
+volume_db = -2.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Waterable" type="Node3D" parent="." unique_id=1439177302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.15)
+script = ExtResource("20_yy4g4")
+
+[node name="YawnSound" type="AudioStreamPlayer3D" parent="." unique_id=1856602241]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.2)
+stream = ExtResource("21_cc1ln")
+volume_db = -3.0
+unit_size = 5.0
+bus = &"Effects"
+
+[node name="DouseSound" type="AudioStreamPlayer3D" parent="." unique_id=1387693028]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("24_rypuk")
+volume_db = -2.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.0
+sound = ExtResource("snd_bump_soft")
+volume_db = -16.0
+moment = &"bumped:hearth"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vine"
+slot = 1
+order = 8
+title = "A vine"
+text = "It grows a little every spring. Do not water it."
+thread = Color(0.878431373, 0.631372549, 0.235294118, 1)
+pattern = 2

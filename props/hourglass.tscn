@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/hourglass.gd" id="1_178qf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_foot.res" id="2_l7yta"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_cradle.res" id="3_hlq5h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_ring.res" id="4_tww11"]
+[ext_resource type="Shader" path="res://materials/hourglass_sand.gdshader" id="5_y8dmn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_sand.res" id="6_4lge8"]
+[ext_resource type="Shader" path="res://materials/blown_glass.gdshader" id="7_belr2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_glass.res" id="8_os0hm"]
+[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="9_7u6ck"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="9_belr2"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="10_os0hm"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/metal_click.ogg" id="11_rrq5b"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hourglass_flip.wav" id="12_kqrkr"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l7yta"]
+render_priority = 0
+shader = ExtResource("5_y8dmn")
+shader_parameter/albedo = Color(0.8509804, 0.5803922, 0.24705882, 1)
+shader_parameter/emission = Color(1, 0.78431374, 0.41960785, 1)
+shader_parameter/emission_energy = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hlq5h"]
+top_radius = 0.003
+bottom_radius = 0.004
+height = 1.0
+radial_segments = 8
+rings = 24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tww11"]
+render_priority = 0
+shader = ExtResource("7_belr2")
+shader_parameter/tint = Color(0.8, 0.9, 0.96, 1)
+shader_parameter/body = 0.035
+shader_parameter/edge = 0.5
+
+[sub_resource type="Gradient" id="Gradient_tjkdk"]
+colors = PackedColorArray(4, 2.8, 1.2, 1, 1.2, 3, 2.8, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f676j"]
+gradient = SubResource("Gradient_tjkdk")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_havbp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2215y"]
+curve = SubResource("Curve_havbp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q0btm"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.7
+gravity = Vector3(0, 0.25, 0)
+damping_min = 0.4
+damping_max = 0.4
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_2215y")
+color_ramp = SubResource("GradientTexture1D_f676j")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aksrv"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_nwjk0"]
+material = SubResource("StandardMaterial3D_aksrv")
+radius = 0.007
+height = 0.014
+radial_segments = 16
+rings = 9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w17h7"]
+size = Vector3(0.44, 0.76, 0.44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgk1m"]
+size = Vector3(0.5, 0.7, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ax2x0"]
+size = Vector3(0.6, 1.52, 0.52)
+
+[node name="Hourglass" type="Node3D" unique_id=2096823172]
+script = ExtResource("1_178qf")
+
+[node name="Visual" type="Node3D" parent="." unique_id=280990909]
+
+[node name="Foot" type="MeshInstance3D" parent="Visual" unique_id=32912646]
+mesh = ExtResource("2_l7yta")
+
+[node name="Glass" type="Node3D" parent="Visual" unique_id=871861442]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+
+[node name="Cradle" type="MeshInstance3D" parent="Visual/Glass" unique_id=755429631]
+mesh = ExtResource("3_hlq5h")
+
+[node name="StarRing" type="MeshInstance3D" parent="Visual/Glass" unique_id=1411409744]
+unique_name_in_owner = true
+mesh = ExtResource("4_tww11")
+
+[node name="Sand" type="Node3D" parent="Visual/Glass" unique_id=1611318326]
+unique_name_in_owner = true
+
+[node name="SandTop" type="Node3D" parent="Visual/Glass/Sand" unique_id=1831135289]
+unique_name_in_owner = true
+
+[node name="Sand" type="MeshInstance3D" parent="Visual/Glass/Sand/SandTop" unique_id=366237826]
+material_override = SubResource("ShaderMaterial_l7yta")
+cast_shadow = 0
+mesh = ExtResource("6_4lge8")
+
+[node name="SandBottom" type="Node3D" parent="Visual/Glass/Sand" unique_id=274494117]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.262, 0)
+
+[node name="Sand" type="MeshInstance3D" parent="Visual/Glass/Sand/SandBottom" unique_id=1331184825]
+material_override = SubResource("ShaderMaterial_l7yta")
+cast_shadow = 0
+mesh = ExtResource("6_4lge8")
+
+[node name="SandStream" type="Node3D" parent="Visual/Glass/Sand" unique_id=1068831466]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Sand" type="MeshInstance3D" parent="Visual/Glass/Sand/SandStream" unique_id=1129873846]
+material_override = SubResource("ShaderMaterial_l7yta")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_hlq5h")
+
+[node name="BlownGlass" type="MeshInstance3D" parent="Visual/Glass" unique_id=22610127]
+material_override = SubResource("ShaderMaterial_tww11")
+cast_shadow = 0
+mesh = ExtResource("8_os0hm")
+
+[node name="SandGlow" type="OmniLight3D" parent="Visual" unique_id=1946369545]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.3)
+light_color = Color(1, 0.78431374, 0.41960785, 1)
+shadow_bias = 0.04
+omni_range = 3.0
+omni_attenuation = 1.2
+
+[node name="Sparkle" type="GPUParticles3D" parent="Visual" unique_id=39043424]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+cast_shadow = 0
+emitting = false
+amount = 60
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.35
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_q0btm")
+draw_pass_1 = SubResource("SphereMesh_nwjk0")
+
+[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("9_7u6ck")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0.42, 0.155)
+part = 4
+wakes_at = 0.45
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1691150327]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1859415358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_w17h7")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=672653600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_bgk1m")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=355280599]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_belr2")
+id = &"hourglass"
+prompt = "Turn the enchanted hourglass"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=236434919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+shape = SubResource("BoxShape3D_ax2x0")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=1672791567 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 0.97354734, 0.22848561, 0, -0.22848561, 0.97354734, 0, 1.33, 0.98)
+script = ExtResource("10_os0hm")
+interactable = NodePath("../Interactable")
+hint = "A / D for the time of day     Mouse wheel for the weather     Click to flip the glass     Right mouse to step back"
+
+[node name="DialSound" type="AudioStreamPlayer3D" parent="." unique_id=1541314904]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("11_rrq5b")
+volume_db = -4.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="FlipSound" type="AudioStreamPlayer3D" parent="." unique_id=765973832]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("12_kqrkr")
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 1.2
+sound = ExtResource("snd_bump_wood")
+volume_db = -16.0

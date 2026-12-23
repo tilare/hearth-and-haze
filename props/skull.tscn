@@ -1,0 +1,134 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/skull_bone.res" id="made_skull_bone"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/skull_jaw.res" id="made_skull_jaw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/skull_wax.res" id="made_skull_wax"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/024.res" id="round_024"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/025.res" id="round_025"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__skull/026.res" id="round_026"]
+[ext_resource type="Script" path="res://props/skull.gd" id="1_xtq5w"]
+[ext_resource type="Material" path="res://materials/plum_dark.tres" id="2_7ynp1"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="3_72el8"]
+[ext_resource type="Material" path="res://materials/teal_glow.tres" id="6_fmaee"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="8_5tby3"]
+[ext_resource type="Material" path="res://materials/slate.tres" id="9_y185x"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Italic.ttf" id="10_cufnj"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="11_f5oxy"]
+[ext_resource type="PackedScene" path="res://characters/talker.tscn" id="12_ux8ku"]
+[ext_resource type="Resource" path="res://characters/data/skull.tres" id="13_q7fxt"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/chalk.wav" id="14_tfc74"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7h1rg"]
+size = Vector3(0.3, 0.36, 0.32)
+
+[node name="Skull" type="Node3D" unique_id=1566120866]
+script = ExtResource("1_xtq5w")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1444218059]
+
+[node name="BookBack" type="MeshInstance3D" parent="Visual" unique_id=1941653636]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0, 0.004, 0.01)
+material_override = ExtResource("2_7ynp1")
+mesh = ExtResource("round_000")
+
+[node name="BookPages" type="MeshInstance3D" parent="Visual" unique_id=1247705604]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0.003, 0.022, 0.01)
+material_override = ExtResource("3_72el8")
+mesh = ExtResource("round_001")
+
+[node name="BookCover" type="MeshInstance3D" parent="Visual" unique_id=1168633740]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0, 0.04, 0.01)
+material_override = ExtResource("2_7ynp1")
+mesh = ExtResource("round_002")
+
+[node name="Head" type="Node3D" parent="Visual" unique_id=1870444788]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.112, 0)
+
+[node name="Cranium" type="MeshInstance3D" parent="Visual/Head" unique_id=1847149748]
+mesh = ExtResource("made_skull_bone")
+
+[node name="Eyes" type="Node3D" parent="Visual/Head" unique_id=1899329811]
+unique_name_in_owner = true
+
+[node name="Light" type="MeshInstance3D" parent="Visual/Head/Eyes" unique_id=592311654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.069, 0.076)
+material_override = ExtResource("6_fmaee")
+mesh = ExtResource("round_005")
+
+[node name="Light2" type="MeshInstance3D" parent="Visual/Head/Eyes" unique_id=750271061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.069, 0.076)
+material_override = ExtResource("6_fmaee")
+mesh = ExtResource("round_006")
+
+[node name="Jaw" type="Node3D" parent="Visual/Head" unique_id=1208495328]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, -0.012)
+
+[node name="Mandible" type="MeshInstance3D" parent="Visual/Head/Jaw" unique_id=1131459478]
+mesh = ExtResource("made_skull_jaw")
+
+[node name="Candle" type="MeshInstance3D" parent="Visual/Head" unique_id=1447628516]
+mesh = ExtResource("made_skull_wax")
+
+[node name="Slate" type="Node3D" parent="Visual" unique_id=655598730]
+transform = Transform3D(0.9848077, 0.042009298, -0.16849008, 0, 0.9702957, 0.2419219, 0.17364818, -0.23824656, 0.9555547, 0.205, 0, 0.075)
+
+[node name="Frame" type="MeshInstance3D" parent="Visual/Slate" unique_id=2144614729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0)
+material_override = ExtResource("8_5tby3")
+mesh = ExtResource("round_024")
+
+[node name="Board" type="MeshInstance3D" parent="Visual/Slate" unique_id=531400413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0.004)
+material_override = ExtResource("9_y185x")
+mesh = ExtResource("round_025")
+
+[node name="SlateText" type="Label3D" parent="Visual/Slate" unique_id=899914999]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.064, 0.0068)
+pixel_size = 0.00066
+shaded = true
+double_sided = false
+alpha_cut = 2
+modulate = Color(0.9137255, 0.89411765, 0.8392157, 1)
+text = "best
+-"
+font = ExtResource("10_cufnj")
+font_size = 64
+outline_size = 0
+line_spacing = -16.0
+
+[node name="Chalk" type="MeshInstance3D" parent="Visual/Slate" unique_id=1449543953]
+transform = Transform3D(-4.1075268e-08, -0.9396926, 0.34202012, 1, -4.371139e-08, 0, 1.4950174e-08, 0.34202012, 0.9396926, 0.045, 0.004, 0.022)
+material_override = ExtResource("3_72el8")
+mesh = ExtResource("round_026")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=514756718]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_f5oxy")
+id = &"skull"
+prompt = "Address the skull"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1052408488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.01)
+shape = SubResource("BoxShape3D_7h1rg")
+
+[node name="Talker" parent="." unique_id=1883427480 instance=ExtResource("12_ux8ku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+character = ExtResource("13_q7fxt")
+
+[node name="Chalk" type="AudioStreamPlayer3D" parent="." unique_id=581470504]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.06, 0.08)
+stream = ExtResource("14_tfc74")
+volume_db = -8.0
+unit_size = 3.0
+bus = &"Effects"

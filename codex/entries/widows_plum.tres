@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"widows_plum"
+section = 2
+order = 6
+title = "Widow's Plum"
+riddle = "A purple jar that finishes your sentences."
+text = "Sweet and dark, with excellent conversation. The Wizard lost an argument to it and asked for a second bowl."
+trigger = &"packed:widows_plum"

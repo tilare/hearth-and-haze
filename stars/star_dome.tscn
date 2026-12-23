@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stars/star_dome.gd" id="1_dome"]
+[ext_resource type="Shader" path="res://stars/star.gdshader" id="2_dome"]
+[ext_resource type="Shader" path="res://stars/star_line.gdshader" id="3_dome"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_star"]
+shader = ExtResource("2_dome")
+
+[sub_resource type="QuadMesh" id="QuadMesh_star"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_stars"]
+transform_format = 1
+use_custom_data = true
+custom_aabb = AABB(-1600, -1600, -1600, 3200, 3200, 3200)
+mesh = SubResource("QuadMesh_star")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_line"]
+shader = ExtResource("3_dome")
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_lines"]
+
+[node name="StarDome" type="Node3D"]
+process_priority = 100
+physics_interpolation_mode = 2
+script = ExtResource("1_dome")
+
+[node name="Stars" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_star")
+cast_shadow = 0
+custom_aabb = AABB(-1600, -1600, -1600, 3200, 3200, 3200)
+gi_mode = 0
+multimesh = SubResource("MultiMesh_stars")
+
+[node name="Lines" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_line")
+cast_shadow = 0
+custom_aabb = AABB(-1600, -1600, -1600, 3200, 3200, 3200)
+gi_mode = 0
+mesh = SubResource("ImmediateMesh_lines")

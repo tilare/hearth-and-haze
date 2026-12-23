@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"leapfrog"
+section = 0
+order = 2
+title = "A Ring Through a Ring"
+riddle = "The large and patient goes ahead. The small and hasty finds the door in it."
+text = "Two rings, taking turns being first. The Wizard called it a breakthrough. Technically it was."
+needs = Array[StringName]([&"found:smoke/leapfrog"])

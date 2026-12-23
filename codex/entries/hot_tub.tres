@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_gweqw"]
+
+[resource]
+script = ExtResource("1_gweqw")
+id = &"hot_tub"
+section = 5
+order = 46
+title = "Wizard Soup"
+riddle = "Follow the balcony west until the roof gives up. Something round is steaming there."
+text = "The Wizard sat in hot water of their own free will and stayed there. They kept the hat on. The duck kept its hat on as well, and neither of them mentioned it."
+trigger = &"tub_soaked"

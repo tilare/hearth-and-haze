@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/ordinary_fish.tscn" id="1_yxkom"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_4eiku"]
+
+[resource]
+script = ExtResource("2_4eiku")
+id = &"ordinary_fish"
+title = "An ordinary fish"
+text = "It is a fish. Nobody is more surprised than the fish."
+kind = 2
+scene = ExtResource("1_yxkom")
+most = 3
+pace = 0.08

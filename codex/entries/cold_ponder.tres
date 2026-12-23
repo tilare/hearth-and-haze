@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"cold_ponder"
+section = 5
+order = 0
+title = "The Cold Ponder"
+riddle = "Put out the warm light, and ask the round one what it is like in there."
+text = "With the fire out, the orb had no reflections to hide behind. We have agreed to let it keep most of what it said."
+trigger = &"vision:any"
+needs = Array[StringName]([&"fire_out"])

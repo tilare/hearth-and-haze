@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_1h7ex"]
+
+[resource]
+script = ExtResource("1_1h7ex")
+id = &"yourself"
+order = 7
+sender = "You
+(from later on)"
+text = "It is me. You. I have borrowed the good hourglass.
+I wanted to warn you about the future, but I have been sitting here for an hour trying to think of something, and it is honestly fine.
+Keep the chair. Have the other half of whatever that is. Water the plant."
+seal_color = Color(0.2627451, 0.13725491, 0.2627451, 1)

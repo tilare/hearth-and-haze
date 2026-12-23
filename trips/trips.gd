@@ -1,0 +1,166 @@
+extends Node
+## Runs one trip at a time: it builds up, peaks and fades into an afterglow.
+## Everything that shows a trip reads Trips.amount() with the name of an effect.
+##
+## Effects: shrink, fungi, cosmos, stardust, breathing, faces, geometry, trails, flow,
+##   ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
+
+enum Stage { NONE, BUILD, PEAK, AFTERGLOW, SOBERING }
+
+const DATA_DIR: String = "res://trips/data"
+const SOBER_SECONDS: float = 2.0
+## The peak comes in slow waves, so it never feels like a fixed filter.
+const WAVE_SECONDS: float = 45.0
+const WAVE_DEPTH: float = 0.18
+## Effects that shaders read as global uniforms called trip_<name>.
+const SHADER_EFFECTS: Array[StringName] = [&"cosmos", &"breathing", &"geometry", &"flow", &"ripples"]
+
+var all: Array[TripData] = []
+var current: TripData
+var stage: Stage = Stage.NONE
+## How strong the trip is right now, and how much afterglow there is, from 0 to 1.
+var strength: float = 0.0
+var afterglow: float = 0.0
+
+## Seconds into the current stage.
+var _elapsed: float = 0.0
+var _fade_from: float = 0.0
+var _glow_from: float = 0.0
+var _lines_said: int = 0
+var _peak_reached: float = 0.0
+
+
+func _ready() -> void:
+	for file: String in ResourceLoader.list_directory(DATA_DIR):
+		all.append(load(DATA_DIR.path_join(file)) as TripData)
+	Events.sober_requested.connect(_on_sober_requested)
+	Events.slow_changes_skipped.connect(skip_stage)
+
+
+func _process(delta: float) -> void:
+	if stage == Stage.NONE:
+		return
+	_elapsed += delta
+	match stage:
+		Stage.BUILD:
+			strength = smoothstep(0.0, 1.0, _elapsed / current.build_seconds)
+			if _elapsed >= current.build_seconds:
+				_enter(Stage.PEAK)
+				Events.trip_peaked.emit(current)
+		Stage.PEAK:
+			strength = 1.0 - WAVE_DEPTH * (0.5 - 0.5 * cos(_elapsed / WAVE_SECONDS * TAU))
+			if _elapsed >= current.peak_seconds:
+				_enter(Stage.AFTERGLOW)
+		Stage.AFTERGLOW:
+			var along: float = _elapsed / current.afterglow_seconds
+			strength = _fade_from * (1.0 - smoothstep(0.0, 0.7, along))
+			afterglow = smoothstep(0.0, 0.4, along) * (1.0 - smoothstep(0.75, 1.0, along))
+			if along >= 1.0:
+				_finish()
+		Stage.SOBERING:
+			var left: float = 1.0 - smoothstep(0.0, 1.0, _elapsed / SOBER_SECONDS)
+			strength = _fade_from * left
+			afterglow = _glow_from * left
+			if _elapsed >= SOBER_SECONDS:
+				_finish()
+	_update_shaders()
+	if stage == Stage.PEAK or stage == Stage.AFTERGLOW:
+		_speak()
+
+
+func is_active() -> bool:
+	return stage != Stage.NONE
+
+
+## Strength of one effect right now, from 0 to 1, including the player's setting.
+func amount(effect: StringName) -> float:
+	if not current:
+		return 0.0
+	var peak: float = current.effects.get(effect, 0.0)
+	return peak * strength * Settings.trip_intensity
+
+
+## Whether the trip going on now takes no notice of the bell.
+func outlasts_bell() -> bool:
+	return current != null and current.outlasts_bell
+
+
+## How far the peak has come, from 0 before it to 1 after it.
+func peak_progress() -> float:
+	match stage:
+		Stage.PEAK:
+			_peak_reached = clampf(_elapsed / current.peak_seconds, 0.0, 1.0)
+		Stage.AFTERGLOW:
+			_peak_reached = 1.0
+	return _peak_reached
+
+
+## Whether there is room for this trip. If not, says why.
+func offer(trip: TripData) -> bool:
+	if not is_active():
+		return true
+	Events.remarked.emit(trip.refusals.pick_random())
+	Events.happened.emit(&"trip_refused")
+	return false
+
+
+func begin(trip: TripData) -> void:
+	current = trip
+	strength = 0.0
+	afterglow = 0.0
+	_lines_said = 0
+	_peak_reached = 0.0
+	_enter(Stage.BUILD)
+	Events.trip_started.emit(trip)
+
+
+## Debug: jumps to the end of the current stage.
+func skip_stage() -> void:
+	match stage:
+		Stage.BUILD:
+			_elapsed = current.build_seconds
+		Stage.PEAK:
+			_elapsed = current.peak_seconds
+		Stage.AFTERGLOW:
+			_elapsed = current.afterglow_seconds
+
+
+func _enter(next: Stage) -> void:
+	stage = next
+	_elapsed = 0.0
+	_fade_from = strength
+
+
+func _on_sober_requested() -> void:
+	if stage == Stage.NONE or stage == Stage.SOBERING or outlasts_bell():
+		return
+	_glow_from = afterglow
+	_enter(Stage.SOBERING)
+
+
+func _finish() -> void:
+	var ended: TripData = current
+	var sobered: bool = stage == Stage.SOBERING
+	stage = Stage.NONE
+	strength = 0.0
+	afterglow = 0.0
+	current = null
+	_update_shaders()
+	Events.trip_ended.emit(ended)
+	if not sobered:
+		Events.remarked.emit(ended.end_line)
+
+
+func _speak() -> void:
+	if _lines_said >= current.lines.size():
+		return
+	var since_build: float = _elapsed + (current.peak_seconds if stage == Stage.AFTERGLOW else 0.0)
+	var span: float = current.peak_seconds + current.afterglow_seconds * 0.5
+	if since_build >= span * (_lines_said + 0.12) / current.lines.size():
+		Events.remarked.emit(current.lines[_lines_said])
+		_lines_said += 1
+
+
+func _update_shaders() -> void:
+	for effect: StringName in SHADER_EFFECTS:
+		RenderingServer.global_shader_parameter_set(StringName("trip_%s" % effect), amount(effect))

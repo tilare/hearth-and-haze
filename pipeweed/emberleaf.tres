@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PipeweedData" format=3]
+
+[ext_resource type="Script" path="res://pipeweed/pipeweed_data.gd" id="1_6fj5k"]
+
+[resource]
+script = ExtResource("1_6fj5k")
+title = "Emberleaf"
+remark = "Warm all the way down. Popular with dragons."
+smoke_color = Color(0.9411765, 0.67058825, 0.36078432, 1)

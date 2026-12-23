@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"through_the_rigging"
+section = 5
+order = 1
+title = "Through the Rigging"
+riddle = "The ship has a hoop to jump through. You are the hoop."
+text = "The ship sailed clean through a ring. The crew cheered. They are smoke, so it was mostly a feeling."
+trigger = &"thread:ship"

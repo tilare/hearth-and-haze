@@ -1,0 +1,45 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__signpost/000.res" id="round_000"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="4_2x4c6"]
+
+[node name="Signpost" type="Node3D" unique_id=731154606]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=844603773]
+mesh = ExtResource("round_000")
+
+[node name="Text" type="Label3D" parent="." unique_id=920417815]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0.06364795, -0.13, 0.027931865)
+pixel_size = 0.0008125
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "AWAY"
+font = ExtResource("4_2x4c6")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Text2" type="Label3D" parent="." unique_id=1853826276]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, -0.06691589, -0.27, 0.018801954)
+pixel_size = 0.0008125
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "BACK"
+font = ExtResource("4_2x4c6")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Text3" type="Label3D" parent="." unique_id=1976947485]
+transform = Transform3D(0.66913056, 0, 0.74314487, 0, 1, 0, -0.74314487, 0, 0.66913056, 0.06838584, -0.41, -0.01243492)
+pixel_size = 0.0008125
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "DO NOT"
+font = ExtResource("4_2x4c6")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0

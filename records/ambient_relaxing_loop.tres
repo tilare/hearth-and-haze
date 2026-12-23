@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecordData" format=3]
+
+[ext_resource type="Script" path="res://records/record_data.gd" id="1_gjltl"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ambient_relaxing_loop.ogg" id="2_vkm0i"]
+
+[resource]
+script = ExtResource("1_gjltl")
+title = "Ambient Relaxing Loop"
+style = "Ambient"
+credit = "isaiah658"
+remark = "Does exactly what it says. Suspicious."
+label_color = Color(0.91764706, 0.8509804, 0.72156864, 1)
+volume_db = 3.0
+stream = ExtResource("2_vkm0i")

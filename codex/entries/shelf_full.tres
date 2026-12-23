@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_k7bk7"]
+
+[resource]
+script = ExtResource("1_k7bk7")
+id = &"shelf_full"
+section = 5
+order = 15
+title = "The Collection"
+riddle = "Eight small things that were nobody's. The shelf has been counting."
+text = "The shelf is full. The Wizard admired it for an evening. The raven watched through the arch, looking like a donor."
+trigger = &"shelf_full"

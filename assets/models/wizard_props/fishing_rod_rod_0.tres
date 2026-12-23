@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://fishing/rod.gdshader" id="1_563sm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_563sm")
+shader_parameter/albedo = Color(0.65882355, 0.4627451, 0.2901961, 1)
+shader_parameter/roughness = 0.9
+shader_parameter/metallic = 0.0
+shader_parameter/rod_length = 1.9
+shader_parameter/bend = Vector3(0, 0, 0)

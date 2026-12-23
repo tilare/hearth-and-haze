@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConstellationData" format=3]
+
+[ext_resource type="Script" path="res://stars/constellation_data.gd" id="1_id66g"]
+
+[resource]
+script = ExtResource("1_id66g")
+id = &"the_long_pipe"
+title = "The Long Pipe"
+remark = "The warm one is lit. It has always been lit. You raise yours, a little."
+stars = PackedVector2Array(-37, -14.8, -32.4, -17.8, -27.6, -19.8, -22.8, -21, -18.4, -21.6, -17, -17)
+sizes = PackedFloat32Array(0.75, 0.7, 0.75, 0.8, 0.85, 1)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5)
+warm_star = 5
+strokes = Array[PackedVector2Array]([PackedVector2Array(-37.8, -14.6, -32.4, -18.4, -27.6, -20.5, -22.8, -21.7, -20, -22.4, -17.4, -22.6, -15.4, -20.6, -15.2, -16.8, -18.8, -16.8, -19.2, -19.8, -22.8, -20.3, -27.6, -19.1, -32.4, -17.2, -37.4, -14), PackedVector2Array(-17, -15.2, -15.8, -13, -17.6, -11, -16.2, -8.6, -17.2, -7)])

@@ -1,0 +1,109 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__mirror/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__mirror/001.res" id="round_001"]
+[ext_resource type="Script" path="res://props/mirror.gd" id="1_i5bl6"]
+[ext_resource type="Shader" path="res://props/mirror.gdshader" id="9_7bf84"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="10_waevy"]
+[ext_resource type="PackedScene" path="res://characters/talker.tscn" id="11_7fdpg"]
+[ext_resource type="Resource" path="res://characters/data/reflection.tres" id="12_ea7d0"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_glass.wav" id="snd_bump_glass"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pfgkt"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("9_7bf84")
+shader_parameter/facets = 0.0
+shader_parameter/rings = 0.0
+shader_parameter/wobble = 0.0
+shader_parameter/silver = Color(0.93, 0.95, 0.94, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4b2tj"]
+size = Vector2(0.8, 1.74)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18kih"]
+size = Vector3(0.94, 2.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_utiif"]
+size = Vector3(0.94, 0.14, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1jyb"]
+size = Vector3(0.86, 1.84, 0.16)
+
+[node name="Mirror" type="Node3D" unique_id=441816941]
+script = ExtResource("1_i5bl6")
+
+[node name="Visual" type="Node3D" parent="." unique_id=259676489]
+
+[node name="Frame" type="MeshInstance3D" parent="Visual" unique_id=115374223]
+mesh = ExtResource("round_000")
+
+[node name="HatAndCloak" type="MeshInstance3D" parent="Visual" unique_id=75538525]
+mesh = ExtResource("round_001")
+
+[node name="Glass" type="MeshInstance3D" parent="Visual" unique_id=1259450753]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.11, 0.001)
+material_override = SubResource("ShaderMaterial_pfgkt")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_4b2tj")
+
+[node name="View" type="SubViewport" parent="." unique_id=80048754]
+unique_name_in_owner = true
+handle_input_locally = false
+msaa_3d = 1
+use_hdr_2d = true
+gui_disable_input = true
+size = Vector2i(496, 1080)
+render_target_update_mode = 0
+
+[node name="MirrorEye" type="Camera3D" parent="View" unique_id=1151968846]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+cull_mask = 1048511
+current = true
+
+[node name="FaceLight" type="OmniLight3D" parent="." unique_id=616824368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.75, 0.25)
+light_color = Color(1, 0.8509804, 0.6784314, 1)
+light_energy = 0.9
+light_specular = 0.1
+light_cull_mask = 32
+omni_attenuation = 0.8
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1155317594]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1136564503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.005)
+shape = SubResource("BoxShape3D_18kih")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=1349013982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("BoxShape3D_utiif")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1615592318]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_waevy")
+id = &"mirror"
+prompt = "Address your reflection"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=654220006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.11, 0.03)
+shape = SubResource("BoxShape3D_w1jyb")
+
+[node name="Talker" parent="." unique_id=1145159186 instance=ExtResource("11_7fdpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.1)
+character = ExtResource("12_ea7d0")
+idle_gap = Vector2(150, 330)
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.5
+sound = ExtResource("snd_bump_glass")
+volume_db = -18.0
+moment = &"bumped:mirror"

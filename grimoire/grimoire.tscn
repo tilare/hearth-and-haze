@@ -1,0 +1,299 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/021.res" id="round_021"]
+[ext_resource type="Script" path="res://grimoire/grimoire.gd" id="1_071ea"]
+[ext_resource type="Material" path="res://materials/plum_dark.tres" id="2_ma3ia"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="3_0gaof"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="4_lhpnq"]
+[ext_resource type="Shader" path="res://grimoire/page.gdshader" id="5_cokmt"]
+[ext_resource type="Material" path="res://materials/teal_glow.tres" id="6_ykhko"]
+[ext_resource type="Material" path="res://materials/amber.tres" id="8_g6gup"]
+[ext_resource type="PackedScene" path="res://grimoire/page_view.tscn" id="10_si3u7"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_open.ogg" id="11_h4ght"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_close.ogg" id="12_ptvg4"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip2.ogg" id="13_hrnpt"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/quill.wav" id="14_w8bnq"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rp2yl"]
+render_priority = 0
+shader = ExtResource("5_cokmt")
+shader_parameter/paper = Color(0.93, 0.85, 0.68, 1)
+shader_parameter/aged = Color(0.7, 0.52, 0.31, 1)
+shader_parameter/page_size = Vector2(0.18, 0.25)
+shader_parameter/turn = 1.0
+shader_parameter/curl = 0.0
+shader_parameter/bulge = 0.012
+shader_parameter/lift = 0.0004
+shader_parameter/glow = 0.24
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8061y"]
+_surfaces = [{
+"aabb": AABB(0, -0.5, 0, 1, 1, 1e-05),
+"format": 34359742471,
+"index_count": 168,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABAAGAAcABAAHAAUABgAIAAkABgAJAAcACAAKAAsACAALAAkACgAMAA0ACgANAAsADAAOAA8ADAAPAA0ADgAQABEADgARAA8AEAASABMAEAATABEAEgAUABUAEgAVABMAFAAWABcAFAAXABUAFgAYABkAFgAZABcAGAAaABsAGAAbABkAGgAcAB0AGgAdABsAHAAeAB8AHAAfAB0AHgAgACEAHgAhAB8AIAAiACMAIAAjACEAIgAkACUAIgAlACMAJAAmACcAJAAnACUAJgAoACkAJgApACcAKAAqACsAKAArACkAKgAsAC0AKgAtACsALAAuAC8ALAAvAC0ALgAwADEALgAxAC8AMAAyADMAMAAzADEAMgA0ADUAMgA1ADMANAA2ADcANAA3ADUANgA4ADkANgA5ADcA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 58,
+"vertex_data": PackedByteArray("AAAAAAAAAD8AAAAAJUkSPQAAAD8AAAAAJUkSPQAAAL8AAAAAAAAAAAAAAL8AAAAAJUmSPQAAAD8AAAAAJUmSPQAAAL8AAAAAt23bPQAAAD8AAAAAt23bPQAAAL8AAAAAJUkSPgAAAD8AAAAAJUkSPgAAAL8AAAAAbts2PgAAAD8AAAAAbts2PgAAAL8AAAAAt21bPgAAAD8AAAAAt21bPgAAAL8AAAAAAACAPgAAAD8AAAAAAACAPgAAAL8AAAAAJUmSPgAAAD8AAAAAJUmSPgAAAL8AAAAASZKkPgAAAD8AAAAASZKkPgAAAL8AAAAAbtu2PgAAAD8AAAAAbtu2PgAAAL8AAAAAkiTJPgAAAD8AAAAAkiTJPgAAAL8AAAAAt23bPgAAAD8AAAAAt23bPgAAAL8AAAAA27btPgAAAD8AAAAA27btPgAAAL8AAAAAAAAAPwAAAD8AAAAAAAAAPwAAAL8AAAAAkiQJPwAAAD8AAAAAkiQJPwAAAL8AAAAAJUkSPwAAAD8AAAAAJUkSPwAAAL8AAAAAt20bPwAAAD8AAAAAt20bPwAAAL8AAAAASZIkPwAAAD8AAAAASZIkPwAAAL8AAAAA27YtPwAAAD8AAAAA27YtPwAAAL8AAAAAbts2PwAAAD8AAAAAbts2PwAAAL8AAAAAAABAPwAAAD8AAAAAAABAPwAAAL8AAAAAkiRJPwAAAD8AAAAAkiRJPwAAAL8AAAAAJUlSPwAAAD8AAAAAJUlSPwAAAL8AAAAAt21bPwAAAD8AAAAAt21bPwAAAL8AAAAASZJkPwAAAD8AAAAASZJkPwAAAL8AAAAA27ZtPwAAAD8AAAAA27ZtPwAAAL8AAAAAbtt2PwAAAD8AAAAAbtt2PwAAAL8AAAAAAACAPwAAAD8AAAAAAACAPwAAAL8AAAAA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
+}]
+custom_aabb = AABB(-0.25, -0.2, -0.05, 0.5, 0.4, 0.3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mbshw"]
+render_priority = 0
+shader = ExtResource("5_cokmt")
+shader_parameter/paper = Color(0.93, 0.85, 0.68, 1)
+shader_parameter/aged = Color(0.7, 0.52, 0.31, 1)
+shader_parameter/page_size = Vector2(0.18, 0.25)
+shader_parameter/turn = 0.0
+shader_parameter/curl = 0.0
+shader_parameter/bulge = 0.012
+shader_parameter/lift = 0.0004
+shader_parameter/glow = 0.24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wmv7"]
+render_priority = 0
+shader = ExtResource("5_cokmt")
+shader_parameter/paper = Color(0.93, 0.85, 0.68, 1)
+shader_parameter/aged = Color(0.7, 0.52, 0.31, 1)
+shader_parameter/page_size = Vector2(0.18, 0.25)
+shader_parameter/turn = 0.0
+shader_parameter/curl = 0.0
+shader_parameter/bulge = 0.012
+shader_parameter/lift = 0.0012
+shader_parameter/glow = 0.24
+
+[node name="Grimoire" type="Node3D" unique_id=437028758]
+script = ExtResource("1_071ea")
+
+[node name="Book" type="Node3D" parent="." unique_id=1941199602]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, -0.01, -0.222)
+
+[node name="LeftHalf" type="Node3D" parent="Book" unique_id=1157877224]
+unique_name_in_owner = true
+
+[node name="Cover" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=78155112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094, 0, -0.0225)
+material_override = ExtResource("2_ma3ia")
+mesh = ExtResource("round_000")
+
+[node name="Corner" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1151245839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, -0.121, -0.0226)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_001")
+
+[node name="Corner2" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=862807030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, 0.121, -0.0226)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_002")
+
+[node name="LeftStack" type="Node3D" parent="Book/LeftHalf" unique_id=726410561]
+unique_name_in_owner = true
+
+[node name="Pages" type="MeshInstance3D" parent="Book/LeftHalf/LeftStack" unique_id=2137945226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0, -0.0102)
+material_override = ExtResource("4_lhpnq")
+mesh = ExtResource("round_003")
+
+[node name="LeftPage" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=410841613]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_rp2yl")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_8061y")
+
+[node name="Seal" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1899222778]
+transform = Transform3D(1, 0, 0, 0, -1.0927847e-08, -1, 0, 0.25, -4.371139e-08, -0.09, 0, -0.0255)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_004")
+
+[node name="Seal2" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1742291082]
+transform = Transform3D(1, 0, 0, 0, -1.0927847e-08, -1, 0, 0.25, -4.371139e-08, -0.09, 0, -0.0255)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_005")
+
+[node name="Ray" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=866340740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.036, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_006")
+
+[node name="Ray2" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1520783784]
+transform = Transform3D(0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0, 1, -0.058823086, 0.018, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_007")
+
+[node name="Ray3" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1953983451]
+transform = Transform3D(-0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, 0, 0, 0, 1, -0.058823086, -0.018, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_008")
+
+[node name="Ray4" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1992480343]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, -0.09, -0.036, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_009")
+
+[node name="Ray5" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1479728828]
+transform = Transform3D(-0.4999999, -0.86602545, 0, 0.86602545, -0.4999999, 0, 0, 0, 1, -0.12117691, -0.018, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_010")
+
+[node name="Ray6" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=1581125195]
+transform = Transform3D(0.4999999, -0.86602545, 0, 0.86602545, 0.4999999, 0, 0, 0, 1, -0.12117691, 0.018, -0.0258)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_011")
+
+[node name="Gem" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=111651428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, -0.09, 0, -0.0255)
+material_override = ExtResource("6_ykhko")
+mesh = ExtResource("round_012")
+
+[node name="Hand" type="Node3D" parent="Book/LeftHalf" unique_id=1326892494]
+
+[node name="Arm" type="Node3D" parent="Book/LeftHalf/Hand"]
+transform = Transform3D(0, -0.50702, -0.86193, 0, 0.86193, -0.50702, 1, 0, 0, -0.188, -0.08, -0.012)
+script = ExtResource("arm29")
+side = 0
+forearm = Vector3(0.237, -0.62576, 0.74284)
+axis = Vector3(1, 0, 0)
+play = 1.2
+elbow = Vector3(-0.33, -0.5, 0)
+index = Vector2(0.12, 0.12)
+fingers = Vector2(0.12, 0.12)
+thumb = Vector3(1.4375, 1.2, -0.078906)
+hold = Vector3(0.865, -0.053251, 0.04)
+
+[node name="RightHalf" type="Node3D" parent="Book" unique_id=430293755]
+
+[node name="Cover" type="MeshInstance3D" parent="Book/RightHalf" unique_id=1280176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0, -0.0225)
+material_override = ExtResource("2_ma3ia")
+mesh = ExtResource("round_013")
+
+[node name="Corner" type="MeshInstance3D" parent="Book/RightHalf" unique_id=1035641615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, -0.121, -0.0226)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_014")
+
+[node name="Corner2" type="MeshInstance3D" parent="Book/RightHalf" unique_id=86824393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0.121, -0.0226)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_015")
+
+[node name="RightStack" type="Node3D" parent="Book/RightHalf" unique_id=2113914880]
+unique_name_in_owner = true
+
+[node name="Pages" type="MeshInstance3D" parent="Book/RightHalf/RightStack" unique_id=613231192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, -0.0102)
+material_override = ExtResource("4_lhpnq")
+mesh = ExtResource("round_016")
+
+[node name="RightPage" type="MeshInstance3D" parent="Book/RightHalf" unique_id=2136598647]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_mbshw")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_8061y")
+
+[node name="Hand" type="Node3D" parent="Book/RightHalf" unique_id=1601787112]
+
+[node name="Arm" type="Node3D" parent="Book/RightHalf/Hand"]
+transform = Transform3D(0, 0.50702, 0.86193, 0, 0.86193, -0.50702, -1, 0, 0, 0.188, -0.08, -0.012)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(-0.237, -0.62576, 0.74284)
+axis = Vector3(1, 0, 0)
+play = 1.2
+index = Vector2(0.12, 0.12)
+fingers = Vector2(0.12, 0.12)
+thumb = Vector3(1.4375, 1.2, -0.078906)
+hold = Vector3(0.865, -0.053251, 0.04)
+
+[node name="Spine" type="Node3D" parent="Book" unique_id=1780384097]
+unique_name_in_owner = true
+
+[node name="Back" type="MeshInstance3D" parent="Book/Spine" unique_id=729744966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0225)
+material_override = ExtResource("2_ma3ia")
+mesh = ExtResource("round_017")
+
+[node name="Band" type="MeshInstance3D" parent="Book/Spine" unique_id=1459837934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.0228)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_018")
+
+[node name="Band2" type="MeshInstance3D" parent="Book/Spine" unique_id=432141164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0228)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_019")
+
+[node name="Band3" type="MeshInstance3D" parent="Book/Spine" unique_id=74687137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.0228)
+material_override = ExtResource("3_0gaof")
+mesh = ExtResource("round_020")
+
+[node name="Leaf" type="MeshInstance3D" parent="Book" unique_id=714743941]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_2wmv7")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_8061y")
+
+[node name="Ribbon" type="MeshInstance3D" parent="Book" unique_id=1654267506]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0.004, -0.148, -0.004)
+material_override = ExtResource("8_g6gup")
+mesh = ExtResource("round_021")
+
+[node name="View1" parent="." unique_id=1260588852 instance=ExtResource("10_si3u7")]
+unique_name_in_owner = true
+
+[node name="View2" parent="." unique_id=829046501 instance=ExtResource("10_si3u7")]
+unique_name_in_owner = true
+
+[node name="View3" parent="." unique_id=49355039 instance=ExtResource("10_si3u7")]
+unique_name_in_owner = true
+
+[node name="View4" parent="." unique_id=1182667336 instance=ExtResource("10_si3u7")]
+unique_name_in_owner = true
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="." unique_id=1010420466]
+unique_name_in_owner = true
+stream = ExtResource("11_h4ght")
+bus = &"Effects"
+
+[node name="CloseSound" type="AudioStreamPlayer" parent="." unique_id=241110879]
+unique_name_in_owner = true
+stream = ExtResource("12_ptvg4")
+volume_db = -13.0
+bus = &"Effects"
+
+[node name="TurnSound" type="AudioStreamPlayer" parent="." unique_id=21190615]
+unique_name_in_owner = true
+stream = ExtResource("13_hrnpt")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="QuillSound" type="AudioStreamPlayer" parent="." unique_id=1272616745]
+unique_name_in_owner = true
+stream = ExtResource("14_w8bnq")
+volume_db = -12.0
+bus = &"Effects"

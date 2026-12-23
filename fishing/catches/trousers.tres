@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/trousers.tscn" id="1_6vm0c"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_isx53"]
+
+[resource]
+script = ExtResource("2_isx53")
+id = &"trousers"
+title = "A pair of trousers"
+text = "Good ones. Belted. You look into the portal, and the portal does not look back."
+scene = ExtResource("1_6vm0c")

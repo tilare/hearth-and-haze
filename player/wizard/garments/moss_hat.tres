@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"moss_hat"
+slot = 2
+order = 24
+title = "The moss hat"
+text = "Something small lives in the tip and pays no rent."
+color = Color(0.247058824, 0.380392157, 0.219607843, 1)
+shade = Color(0.105882353, 0.184313725, 0.109803922, 1)
+band = Color(0.160784314, 0.266666667, 0.149019608, 1)
+metal = Color(0.847058824, 0.662745098, 0.298039216, 1)

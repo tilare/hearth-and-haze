@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TeaData" format=3]
+
+[ext_resource type="Script" path="res://tea/tea_data.gd" id="1_mog32"]
+
+[resource]
+script = ExtResource("1_mog32")
+id = &"thunderleaf"
+title = "Thunderleaf"
+remark = "Steep briefly. It is already in a hurry."
+finished = "You have finished your tea, and possibly next week's."
+order = 3
+liquid = Color(0.30980393, 0.47843137, 0.12156863, 1)
+steam = Color(0.8745098, 0.9411765, 0.65882355, 1)
+tint = Color(0.78431374, 0.9411765, 0.2901961, 1)
+vigor = 1.0

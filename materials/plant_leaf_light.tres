@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/wilting.gdshader" id="1_yax7v"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yax7v")
+shader_parameter/albedo = Color(0.24705882, 0.3647059, 0.34117648, 1)
+shader_parameter/roughness = 0.9
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/stuff = 5

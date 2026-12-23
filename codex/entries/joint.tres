@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"joint"
+section = 2
+order = 2
+title = "The Small Scroll"
+riddle = "A letter rolled up tight, meant to be read with fire. Read it to the end."
+text = "Rolled by magic, smoked by hand. The Wizard then looked at the fire for nine minutes and said \"exactly\"."
+trigger = &"joint_finished"

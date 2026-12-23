@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_dw40h"]
+
+[resource]
+script = ExtResource("1_dw40h")
+id = &"village"
+order = 2
+sender = "The Village
+(all of it)"
+text = "To the tower.
+The smoke that looks like a ship came over on Tuesday. The children waved. The baker has asked to join the crew.
+Could you do one of a cow? No reason. The cow has seen the ship and is being difficult."
+seal_color = Color(0.36862746, 0.54901963, 0.34117648, 1)

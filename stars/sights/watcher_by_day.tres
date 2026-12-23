@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_ns302"]
+
+[resource]
+script = ExtResource("1_ns302")
+id = &"watcher_by_day"
+text = "A small tower, with a small telescope on it. It is pointed at you."
+place = Vector3(-16, -44.4, -179)
+reach = 1.7

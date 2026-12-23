@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"light"
+part = 2
+slot = 3
+revelations = Array[String](["Oh. It was love. How embarrassing. How completely obvious.", "You have been here before. You left yourself a note. The note says: hello again, nothing to fix.", "It was all one thing, playing hide and seek, and it is very bad at hiding.", "You are allowed to put it down now. All of it. It will still be there, but lighter.", "Remember this. You will not. That is all right. It remembers you.", "There was never a test.", "Everything is one warm color, and it knows your name.", "This is the part before parts.", "Warm. Gold. Somebody has left the good lamp on."])

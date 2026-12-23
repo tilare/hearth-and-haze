@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__jellyfish_river/013.res" id="round_013"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_nm28o"]
+[ext_resource type="Material" path="res://materials/orb.tres" id="2_6ey6e"]
+[ext_resource type="ArrayMesh" path="res://smoke/meshes/jellyfish.res" id="3_3b4ha"]
+[ext_resource type="Material" path="res://materials/teal_glow.tres" id="4_0cmy5"]
+[ext_resource type="Material" path="res://materials/mountain_far.tres" id="5_c35s8"]
+
+[sub_resource type="Environment" id="Environment_r6ekn"]
+background_mode = 1
+background_color = Color(0.0627451, 0.14117648, 0.22745098, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22745098, 0.5411765, 0.5647059, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.0627451, 0.14117648, 0.22745098, 1)
+fog_density = 0.03
+
+[node name="JellyfishRiver" type="Node3D" unique_id=1647645113 node_paths=PackedStringArray("drifting")]
+script = ExtResource("1_nm28o")
+drifting = NodePath("Drifting")
+drift = Vector3(0.28, 0.05, 0)
+drift_span = 3.4
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1818638467]
+environment = SubResource("Environment_r6ekn")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2119417079]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(0.5411765, 1, 0.84705883, 1)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=59080296]
+transform = Transform3D(1, 0, 0, 0, 0.999201, -0.039968036, 0, 0.039968036, 0.999201, 0, 0.6, 5)
+current = true
+fov = 46.0
+
+[node name="Drifting" type="Node3D" parent="." unique_id=886221797]
+
+[node name="Jellyfish" type="MeshInstance3D" parent="Drifting" unique_id=973725401]
+transform = Transform3D(1.3659666, 0.24085677, 0, -0.24085677, 1.3659666, 0, 0, 0, 1.3870388, -3.2, 0.2, 0)
+material_override = ExtResource("2_6ey6e")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish2" type="MeshInstance3D" parent="Drifting" unique_id=859530638]
+transform = Transform3D(1.0285453, 0.18136027, 1.244682, -0.28214648, 1.6001322, 0, -1.2257725, -0.21613675, 1.0444123, -2.42, 0.73, -1.3)
+material_override = ExtResource("4_0cmy5")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish3" type="MeshInstance3D" parent="Drifting" unique_id=1964114731]
+transform = Transform3D(-0.3185225, -0.056164116, 1.8342979, -0.32343623, 1.8342979, 0, -1.8064307, -0.31852248, -0.32343626, -1.64, 1.26, -0.2)
+material_override = ExtResource("2_6ey6e")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish4" type="MeshInstance3D" parent="Drifting" unique_id=1877842543]
+transform = Transform3D(-1.791342, -0.3158619, 1.0501866, -0.36472595, 2.0684636, 0, -1.0342319, -0.18236299, -1.8189764, -0.86, 1.79, -1.5)
+material_override = ExtResource("4_0cmy5")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish5" type="MeshInstance3D" parent="Drifting" unique_id=1726860755]
+transform = Transform3D(-1.2835886, -0.22633132, -0.47439525, -0.24085677, 1.3659666, 0, 0.4671881, 0.08237787, -1.3033901, -0.08, 0.72, -0.4)
+material_override = ExtResource("2_6ey6e")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish6" type="MeshInstance3D" parent="Drifting" unique_id=1051384565]
+transform = Transform3D(-0.54727733, -0.096499756, -1.5268285, -0.28214648, 1.6001322, 0, 1.5036325, 0.265131, -0.55572, 0.7, 1.25, -1.7)
+material_override = ExtResource("4_0cmy5")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish7" type="MeshInstance3D" parent="Drifting" unique_id=2038008157]
+transform = Transform3D(0.91714877, 0.16171809, -1.6130546, -0.32343623, 1.8342979, 0, 1.5885487, 0.280104, 0.9312973, 1.48, 1.78, -0.6)
+material_override = ExtResource("2_6ey6e")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish8" type="MeshInstance3D" parent="Drifting" unique_id=1135927710]
+transform = Transform3D(2.0370388, 0.35918492, -0.3647265, -0.36472595, 2.0684636, 0, 0.3591855, 0.06333409, 2.0684636, 2.26, 0.71, -1.9)
+material_override = ExtResource("4_0cmy5")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Jellyfish9" type="MeshInstance3D" parent="Drifting" unique_id=1478809722]
+transform = Transform3D(1.0463911, 0.18450698, 0.8915714, -0.24085677, 1.3659666, 0, -0.8780264, -0.15481974, 1.0625334, 3.04, 1.24, -0.8)
+material_override = ExtResource("2_6ey6e")
+mesh = ExtResource("3_3b4ha")
+
+[node name="Cloud" type="MeshInstance3D" parent="." unique_id=1761215526]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -4.5, -1.2, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_000")
+
+[node name="Cloud2" type="MeshInstance3D" parent="." unique_id=111616774]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -3.8, -1.35, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_001")
+
+[node name="Cloud3" type="MeshInstance3D" parent="." unique_id=1939559259]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -3.1, -1.5, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_002")
+
+[node name="Cloud4" type="MeshInstance3D" parent="." unique_id=425157746]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -2.4, -1.2, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_003")
+
+[node name="Cloud5" type="MeshInstance3D" parent="." unique_id=1295880375]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -1.7, -1.35, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_004")
+
+[node name="Cloud6" type="MeshInstance3D" parent="." unique_id=2073851781]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -1, -1.5, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_005")
+
+[node name="Cloud7" type="MeshInstance3D" parent="." unique_id=1159768213]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, -0.3, -1.2, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_006")
+
+[node name="Cloud8" type="MeshInstance3D" parent="." unique_id=614246992]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 0.4, -1.35, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_007")
+
+[node name="Cloud9" type="MeshInstance3D" parent="." unique_id=354901328]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 1.1, -1.5, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_008")
+
+[node name="Cloud10" type="MeshInstance3D" parent="." unique_id=1318021223]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 1.8, -1.2, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_009")
+
+[node name="Cloud11" type="MeshInstance3D" parent="." unique_id=1992543049]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 2.5, -1.35, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_010")
+
+[node name="Cloud12" type="MeshInstance3D" parent="." unique_id=882445038]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 3.2, -1.5, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_011")
+
+[node name="Cloud13" type="MeshInstance3D" parent="." unique_id=1638659062]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 3.9, -1.2, -0.8)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_012")
+
+[node name="Cloud14" type="MeshInstance3D" parent="." unique_id=1768770630]
+transform = Transform3D(1.2, 0, 0, 0, 0.6, 0, 0, 0, 1, 4.6, -1.35, -1.3)
+material_override = ExtResource("5_c35s8")
+mesh = ExtResource("round_013")

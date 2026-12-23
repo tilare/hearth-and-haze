@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "plugin_version": "2.2.1",
+  "cef_version": "156.0.31",
+  "platforms": [
+    {
+      "target": "universal-apple-darwin",
+      "directory": "bin/universal-apple-darwin/2.2.1-cef-156.0.31",
+      "library": "bin/universal-apple-darwin/2.2.1-cef-156.0.31/Godot CEF.framework/libgdcef.dylib",
+      "bootstrap": "bin/universal-apple-darwin/2.2.1-cef-156.0.31/libgdcef_bootstrap.dylib",
+      "helper": {
+        "offset": 5734753,
+        "length": 3145442,
+        "sha256": "8e3371391a296f55bc49dcbfbcf5da1c4f24ea67f1763ad92cb022fe4fbf61f7"
+      },
+      "files": [
+        "Godot CEF.framework/libgdcef.dylib",
+        "Godot CEF.framework/Resources/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (ARM64).framework/Chromium Embedded Framework",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (X86_64).framework/Chromium Embedded Framework",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Alerts).app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Alerts).app/Contents/MacOS/Godot CEF Helper (Alerts)",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Alerts).app/Contents/_CodeSignature/CodeResources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (GPU).app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (GPU).app/Contents/MacOS/Godot CEF Helper (GPU)",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (GPU).app/Contents/_CodeSignature/CodeResources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Plugin).app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Plugin).app/Contents/MacOS/Godot CEF Helper (Plugin)",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Plugin).app/Contents/_CodeSignature/CodeResources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Renderer).app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Renderer).app/Contents/MacOS/Godot CEF Helper (Renderer)",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper (Renderer).app/Contents/_CodeSignature/CodeResources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper.app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper.app/Contents/MacOS/Godot CEF Helper",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Godot CEF Helper.app/Contents/_CodeSignature/CodeResources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Info.plist",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/MacOS/Godot CEF"
+      ],
+      "dirs": [
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (ARM64).framework/Libraries",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (ARM64).framework/Resources",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (X86_64).framework/Libraries",
+        "Godot CEF.framework/Helpers/Godot CEF.app/Contents/Frameworks/Chromium Embedded Framework (X86_64).framework/Resources",
+        "cef-licenses"
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "directory": "bin/x86_64-pc-windows-msvc/2.2.1-cef-156.0.31",
+      "library": "bin/x86_64-pc-windows-msvc/2.2.1-cef-156.0.31/gdcef.dll",
+      "bootstrap": "bin/x86_64-pc-windows-msvc/2.2.1-cef-156.0.31/gdcef_bootstrap.dll",
+      "helper": {
+        "offset": 5796512,
+        "length": 139201,
+        "sha256": "35cca32feb599bcf502205e160be3f97118d9af11961b1bcf14178e785510319"
+      },
+      "files": [
+        "gdcef.dll",
+        "libcef.dll",
+        "chrome_elf.dll",
+        "d3dcompiler_47.dll",
+        "dxcompiler.dll",
+        "vk_swiftshader.dll",
+        "vk_swiftshader_icd.json",
+        "vulkan-1.dll",
+        "icudtl.dat",
+        "resources.pak",
+        "chrome_100_percent.pak",
+        "chrome_200_percent.pak",
+        "v8_context_snapshot.bin",
+        "bootstrap.exe",
+        "bootstrapc.exe",
+        "gdcef_helper.exe"
+      ],
+      "dirs": [
+        "locales",
+        "cef-licenses"
+      ]
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "directory": "bin/aarch64-pc-windows-msvc/2.2.1-cef-156.0.31",
+      "library": "bin/aarch64-pc-windows-msvc/2.2.1-cef-156.0.31/gdcef.dll",
+      "bootstrap": "bin/aarch64-pc-windows-msvc/2.2.1-cef-156.0.31/gdcef_bootstrap.dll",
+      "helper": {
+        "offset": 5129120,
+        "length": 132311,
+        "sha256": "c9211fc75d7d5232d010bd3aabdef814bff5839539b67352078fa837a486d881"
+      },
+      "files": [
+        "gdcef.dll",
+        "libcef.dll",
+        "chrome_elf.dll",
+        "d3dcompiler_47.dll",
+        "dxcompiler.dll",
+        "vk_swiftshader.dll",
+        "vk_swiftshader_icd.json",
+        "vulkan-1.dll",
+        "icudtl.dat",
+        "resources.pak",
+        "chrome_100_percent.pak",
+        "chrome_200_percent.pak",
+        "v8_context_snapshot.bin",
+        "bootstrap.exe",
+        "bootstrapc.exe",
+        "gdcef_helper.exe"
+      ],
+      "dirs": [
+        "locales",
+        "cef-licenses"
+      ]
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "directory": "bin/x86_64-unknown-linux-gnu/2.2.1-cef-156.0.31",
+      "library": "bin/x86_64-unknown-linux-gnu/2.2.1-cef-156.0.31/libgdcef.so",
+      "bootstrap": "bin/x86_64-unknown-linux-gnu/2.2.1-cef-156.0.31/libgdcef_bootstrap.so",
+      "helper": {
+        "offset": 386860,
+        "length": 807616,
+        "sha256": "aa6e02e3991fcf03aa9019f4fcf035809779466e45a9cbdb5a86d04d8b5d448b"
+      },
+      "files": [
+        "libgdcef.so",
+        "libcef.so",
+        "libvk_swiftshader.so",
+        "libvulkan.so.1",
+        "vk_swiftshader_icd.json",
+        "icudtl.dat",
+        "resources.pak",
+        "chrome_100_percent.pak",
+        "chrome_200_percent.pak",
+        "v8_context_snapshot.bin",
+        "chrome-sandbox",
+        "gdcef_helper"
+      ],
+      "dirs": [
+        "locales",
+        "cef-licenses"
+      ]
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "directory": "bin/aarch64-unknown-linux-gnu/2.2.1-cef-156.0.31",
+      "library": "bin/aarch64-unknown-linux-gnu/2.2.1-cef-156.0.31/libgdcef.so",
+      "bootstrap": "bin/aarch64-unknown-linux-gnu/2.2.1-cef-156.0.31/libgdcef_bootstrap.so",
+      "helper": {
+        "offset": 5456281,
+        "length": 722844,
+        "sha256": "bc78da2cbbc48fc4d385217883304c4f232a2625b9617dc3178e113f0c1b654c"
+      },
+      "files": [
+        "libgdcef.so",
+        "libcef.so",
+        "libvk_swiftshader.so",
+        "libvulkan.so.1",
+        "vk_swiftshader_icd.json",
+        "icudtl.dat",
+        "resources.pak",
+        "chrome_100_percent.pak",
+        "chrome_200_percent.pak",
+        "v8_context_snapshot.bin",
+        "chrome-sandbox",
+        "gdcef_helper"
+      ],
+      "dirs": [
+        "locales",
+        "cef-licenses"
+      ]
+    }
+  ]
+}

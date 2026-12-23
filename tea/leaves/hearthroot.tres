@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TeaData" format=3]
+
+[ext_resource type="Script" path="res://tea/tea_data.gd" id="1_0njcy"]
+
+[resource]
+script = ExtResource("1_0njcy")
+id = &"hearthroot"
+title = "Hearthroot"
+remark = "It grows under chimneys, and only in families that argue politely."
+finished = "Warm to the toes. The windows have given up being cold at you."
+order = 1
+liquid = Color(0.5411765, 0.19607843, 0.08627451, 1)
+steam = Color(0.9529412, 0.8117647, 0.68235296, 1)
+tint = Color(1, 0.6039216, 0.2901961, 1)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/river_robe.tscn" id="1_8am4s"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_xplr4"]
+
+[resource]
+script = ExtResource("2_xplr4")
+id = &"river_robe"
+title = "Somebody's robe"
+text = "Good cloth, one careful owner, and an eel in the sleeve. The eel has left. The robe goes in the wardrobe."
+kind = 3
+scene = ExtResource("1_8am4s")

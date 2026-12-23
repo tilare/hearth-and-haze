@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fishes"
+slot = 1
+order = 18
+title = "A row of fish"
+text = "All swimming the same way. It is the only shoal that ever listened to you."
+found_by = "catch/sewing_box"
+riddle = "The needle is at the bottom of the valley, still threaded."
+thread = Color(0.949019608, 0.643137255, 0.360784314, 1)
+pattern = 6

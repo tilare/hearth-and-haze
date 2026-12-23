@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/small_cloud.tscn" id="1_8mj8a"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_mbuee"]
+
+[resource]
+script = ExtResource("2_mbuee")
+id = &"small_cloud"
+title = "A small cloud"
+text = "Unclaimed, and slightly damp. It followed the line up by itself."
+kind = 1
+scene = ExtResource("1_8mj8a")

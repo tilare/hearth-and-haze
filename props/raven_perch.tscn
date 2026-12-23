@@ -1,0 +1,356 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_body.res" id="made_raven_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_legs.res" id="made_raven_legs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_tail.res" id="made_raven_tail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_folded.res" id="made_raven_folded"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_wing_l.res" id="made_raven_wing_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_wing_r.res" id="made_raven_wing_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_head.res" id="made_raven_head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_beak.res" id="made_raven_beak"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_jaw.res" id="made_raven_jaw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_lost.res" id="made_raven_lost"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_eye.res" id="made_raven_eye"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_pupil.res" id="made_raven_pupil"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/022.res" id="round_022"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/023.res" id="round_023"]
+[ext_resource type="Script" path="res://props/raven_perch.gd" id="1_rnu0w"]
+[ext_resource type="Material" path="res://materials/stone_dark.tres" id="2_sw5wq"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_t0tmi"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="4_cecd1"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="5_v750v"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="6_yhk0d"]
+[ext_resource type="Material" path="res://materials/wood_light.tres" id="8_byfk8"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="9_nu51w"]
+[ext_resource type="Material" path="res://materials/red_cap.tres" id="10_c1cjh"]
+[ext_resource type="Material" path="res://materials/leather.tres" id="11_62hkm"]
+[ext_resource type="Material" path="res://materials/amber.tres" id="12_geglf"]
+[ext_resource type="Script" path="res://characters/raven.gd" id="13_10cpt"]
+[ext_resource type="PackedScene" path="res://characters/talker.tscn" id="16_omuax"]
+[ext_resource type="Resource" path="res://characters/data/raven.tres" id="17_ul04y"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wing_flap.wav" id="18_pvid4"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/raven_peck.wav" id="19_6124u"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="20_sbivc"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_caw.wav" id="21_skou2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/crumbs.wav" id="22_dcaxh"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_77er2"]
+size = Vector3(0.3, 1.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8eev0"]
+size = Vector3(0.75, 0.74, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0f80"]
+size = Vector3(0.38, 1.22, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwix4"]
+size = Vector3(0.36, 0.24, 0.46)
+
+[node name="RavenPerch" type="Node3D" unique_id=747658976]
+script = ExtResource("1_rnu0w")
+
+[node name="Visual" type="Node3D" parent="." unique_id=940993290]
+
+[node name="Foot" type="MeshInstance3D" parent="Visual" unique_id=293131735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = ExtResource("2_sw5wq")
+mesh = ExtResource("round_000")
+
+[node name="Post" type="MeshInstance3D" parent="Visual" unique_id=2002726554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = ExtResource("3_t0tmi")
+mesh = ExtResource("round_001")
+
+[node name="Bar" type="MeshInstance3D" parent="Visual" unique_id=2022982283]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.45, 0)
+material_override = ExtResource("4_cecd1")
+mesh = ExtResource("round_002")
+
+[node name="Arm" type="MeshInstance3D" parent="Visual" unique_id=1658181108]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 1.3, 0.095)
+material_override = ExtResource("4_cecd1")
+mesh = ExtResource("round_003")
+
+[node name="Bowl" type="MeshInstance3D" parent="Visual" unique_id=968298647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.322, 0.205)
+material_override = ExtResource("5_v750v")
+mesh = ExtResource("round_004")
+
+[node name="BowlInside" type="MeshInstance3D" parent="Visual" unique_id=160952570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.344, 0.205)
+material_override = ExtResource("6_yhk0d")
+mesh = ExtResource("round_005")
+
+[node name="Feather" type="MeshInstance3D" parent="Visual" unique_id=2021799088]
+transform = Transform3D(0.81915206, -0.079826415, -0.5679944, 0, 0.99026805, -0.1391731, 0.57357645, 0.114003934, 0.8111801, -0.22, 1.485, 0.03)
+mesh = ExtResource("made_raven_lost")
+
+[node name="Crumbs" type="Node3D" parent="Visual" unique_id=2080873873]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.347, 0.205)
+
+[node name="Crumb" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=1610086558]
+transform = Transform3D(0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, 0, 0, 0, 1, 0, 0.008, 0)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_007")
+
+[node name="Crumb2" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=1350367256]
+transform = Transform3D(0.94446516, -0.20411825, 0.2575292, 0.30474216, 0.8372723, -0.4539905, -0.12295431, 0.5072582, 0.85297793, 0.03, 0.006, 0.012)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_008")
+
+[node name="Crumb3" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=852626181]
+transform = Transform3D(0.78825516, -0.47982407, 0.38525662, 0.30946907, 0.8502593, 0.42577928, -0.53186715, -0.2163977, 0.818712, -0.028, 0.006, 0.018)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_009")
+
+[node name="Crumb4" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=721454851]
+transform = Transform3D(0.6290778, -0.34626895, -0.695959, 0.3378093, 0.9281235, -0.15643448, 0.70010424, -0.13669194, 0.7008348, 0.01, 0.006, -0.032)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_010")
+
+[node name="Crumb5" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=1965756638]
+transform = Transform3D(0.8934688, -0.12678048, -0.4308597, 0.31389055, 0.86240727, 0.3971479, 0.32122594, -0.4900821, 0.81032926, -0.026, 0.006, -0.02)
+material_override = ExtResource("9_nu51w")
+mesh = ExtResource("round_011")
+
+[node name="Crumb6" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=305072290]
+transform = Transform3D(0.7610047, -0.5546942, -0.33643165, 0.27024892, 0.74250287, -0.61290705, 0.58977747, 0.37550488, 0.71495366, 0.042, 0.005, -0.018)
+material_override = ExtResource("9_nu51w")
+mesh = ExtResource("round_012")
+
+[node name="Crumb7" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=618954127]
+transform = Transform3D(0.9057932, -0.31036857, 0.28846145, 0.34134522, 0.9378384, -0.06279051, -0.25104198, 0.15534015, 0.95543045, 0.004, 0.016, 0.012)
+material_override = ExtResource("9_nu51w")
+mesh = ExtResource("round_013")
+
+[node name="Crumb8" type="MeshInstance3D" parent="Visual/Crumbs" unique_id=365260633]
+transform = Transform3D(0.4092331, -0.2662734, 0.8727123, 0.3393232, 0.93228287, 0.12533322, -0.8469876, 0.24484101, 0.47187376, -0.008, 0.005, 0.044)
+material_override = ExtResource("9_nu51w")
+mesh = ExtResource("round_014")
+
+[node name="TrayBoard" type="MeshInstance3D" parent="Visual" unique_id=433158868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.125)
+material_override = ExtResource("3_t0tmi")
+mesh = ExtResource("round_015")
+
+[node name="TrayLip" type="MeshInstance3D" parent="Visual" unique_id=1814530156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.016, 0.226)
+material_override = ExtResource("4_cecd1")
+mesh = ExtResource("round_016")
+
+[node name="TrayBrace" type="MeshInstance3D" parent="Visual" unique_id=863745664]
+transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, 0, 0.945, 0.085)
+material_override = ExtResource("4_cecd1")
+mesh = ExtResource("round_017")
+
+[node name="Envelope" type="Node3D" parent="Visual" unique_id=527478795]
+unique_name_in_owner = true
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 0, 1.012, 0.135)
+
+[node name="Paper" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1168151580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+material_override = ExtResource("9_nu51w")
+mesh = ExtResource("round_018")
+
+[node name="Seal" type="MeshInstance3D" parent="Visual/Envelope" unique_id=822664198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0.006)
+material_override = ExtResource("10_c1cjh")
+mesh = ExtResource("round_019")
+
+[node name="Fold" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1614891659]
+transform = Transform3D(0.8290376, 0, -0.5591929, 0, 1, 0, 0.5591929, 0, 0.8290376, -0.043, 0.0104, -0.026)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_020")
+
+[node name="Fold2" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1659474859]
+transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0.043, 0.0104, -0.026)
+material_override = ExtResource("8_byfk8")
+mesh = ExtResource("round_021")
+
+[node name="Pouch" type="Node3D" parent="Visual" unique_id=1058928367]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.008, 0.135)
+
+[node name="Sack" type="MeshInstance3D" parent="Visual/Pouch" unique_id=357861644]
+material_override = ExtResource("11_62hkm")
+mesh = ExtResource("round_022")
+
+[node name="Tie" type="MeshInstance3D" parent="Visual/Pouch" unique_id=95725352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, 0)
+material_override = ExtResource("12_geglf")
+mesh = ExtResource("round_023")
+
+[node name="Raven" type="Node3D" parent="." unique_id=226775048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.478, 0)
+visible = false
+script = ExtResource("13_10cpt")
+
+[node name="Model" type="Node3D" parent="Raven" unique_id=326857145]
+unique_name_in_owner = true
+
+[node name="Body" type="MeshInstance3D" parent="Raven/Model" unique_id=840790840]
+mesh = ExtResource("made_raven_body")
+
+[node name="Leg" type="MeshInstance3D" parent="Raven/Model" unique_id=1207227837]
+mesh = ExtResource("made_raven_legs")
+
+[node name="TailFeather" type="MeshInstance3D" parent="Raven/Model" unique_id=1763839186]
+mesh = ExtResource("made_raven_tail")
+
+[node name="FoldedWings" type="Node3D" parent="Raven/Model" unique_id=429553872]
+unique_name_in_owner = true
+
+[node name="Shoulder" type="MeshInstance3D" parent="Raven/Model/FoldedWings" unique_id=755929419]
+mesh = ExtResource("made_raven_folded")
+
+[node name="LeftWing" type="Node3D" parent="Raven/Model" unique_id=738619359]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052, 0.185, 0.02)
+visible = false
+
+[node name="Span" type="MeshInstance3D" parent="Raven/Model/LeftWing" unique_id=863593058]
+mesh = ExtResource("made_raven_wing_l")
+
+[node name="RightWing" type="Node3D" parent="Raven/Model" unique_id=822391750]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.185, 0.02)
+visible = false
+
+[node name="Span" type="MeshInstance3D" parent="Raven/Model/RightWing" unique_id=830274915]
+mesh = ExtResource("made_raven_wing_r")
+
+[node name="Head" type="Node3D" parent="Raven/Model" unique_id=1479194960]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.262, 0.085)
+
+[node name="Skull" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=1310813524]
+mesh = ExtResource("made_raven_head")
+
+[node name="UpperBeak" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=1941403207]
+mesh = ExtResource("made_raven_beak")
+
+[node name="LowerBeak" type="Node3D" parent="Raven/Model/Head" unique_id=544822231]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0.046)
+
+[node name="Mandible" type="MeshInstance3D" parent="Raven/Model/Head/LowerBeak" unique_id=216839543]
+mesh = ExtResource("made_raven_jaw")
+
+[node name="Eye" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=1418242168]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 1, -0.0285, 0.022, 0.033)
+mesh = ExtResource("made_raven_eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=1095904344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0318, 0.022, 0.035)
+mesh = ExtResource("made_raven_pupil")
+
+[node name="Eye2" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=943683495]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 1, 0.0285, 0.022, 0.033)
+mesh = ExtResource("made_raven_eye")
+
+[node name="Pupil2" type="MeshInstance3D" parent="Raven/Model/Head" unique_id=331407201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0318, 0.022, 0.035)
+mesh = ExtResource("made_raven_pupil")
+
+[node name="Talker" parent="Raven" unique_id=1883427480 instance=ExtResource("16_omuax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+character = ExtResource("17_ul04y")
+idle_gap = Vector2(18, 40)
+
+[node name="Flap" type="AudioStreamPlayer3D" parent="Raven" unique_id=1062805359]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+stream = ExtResource("18_pvid4")
+volume_db = -6.0
+unit_size = 5.0
+bus = &"Effects"
+
+[node name="Peck" type="AudioStreamPlayer3D" parent="Raven" unique_id=1379437717]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+stream = ExtResource("19_6124u")
+volume_db = -8.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1786632805]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1896751635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_77er2")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1648542316]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("20_sbivc")
+id = &"raven"
+prompt = "Leave crumbs for the raven"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=164973298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0.06)
+shape = SubResource("BoxShape3D_8eev0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Interactable" unique_id=1022717742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_v0f80")
+
+[node name="Tray" type="Area3D" parent="." unique_id=1193496553]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("20_sbivc")
+id = &"raven_parcel"
+prompt = "Take the letter"
+
+[node name="Shape" type="CollisionShape3D" parent="Tray" unique_id=15415448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0.08)
+shape = SubResource("BoxShape3D_uwix4")
+
+[node name="Caw" type="AudioStreamPlayer3D" parent="." unique_id=1932170862]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+stream = ExtResource("21_skou2")
+volume_db = -1.0
+unit_size = 9.0
+bus = &"Voices"
+
+[node name="CrumbSound" type="AudioStreamPlayer3D" parent="." unique_id=1190880197]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.2)
+stream = ExtResource("22_dcaxh")
+volume_db = -6.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 2.0
+sound = ExtResource("snd_bump_wood")
+volume_db = -18.0
+moment = &"bumped:perch"

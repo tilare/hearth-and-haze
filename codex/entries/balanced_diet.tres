@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"balanced_diet"
+section = 2
+order = 7
+title = "A Balanced Diet"
+riddle = "Let the oak and the scroll meet, inside you, and be introduced."
+text = "Hops in one hand, herbs in the other. The Wizard calls this balance. The Wizard is leaning on the wall."
+needs = Array[StringName]([&"buzz:beer", &"buzz:joint"])

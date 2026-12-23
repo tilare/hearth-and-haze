@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__self_turning_book/007.res" id="round_007"]
+[ext_resource type="Script" path="res://props/self_turning_book.gd" id="1_n0iuj"]
+[ext_resource type="Resource" path="res://smoke/smoke_library.tres" id="2_segdy"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_3u13f"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="4_tg764"]
+[ext_resource type="Material" path="res://materials/plum.tres" id="5_rmlik"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="6_s218a"]
+[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="7_3u13f"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="7_6fmo3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip1.ogg" id="8_segdy"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6mwnc"]
+size = Vector3(0.5, 1.05, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ut5uy"]
+size = Vector3(0.66, 1.35, 0.58)
+
+[node name="SelfTurningBook" type="Node3D" unique_id=536964170]
+script = ExtResource("1_n0iuj")
+library = ExtResource("2_segdy")
+
+[node name="Visual" type="Node3D" parent="." unique_id=8440983]
+
+[node name="Part" type="MeshInstance3D" parent="Visual" unique_id=1172008283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+material_override = ExtResource("3_3u13f")
+mesh = ExtResource("round_000")
+
+[node name="Part2" type="MeshInstance3D" parent="Visual" unique_id=1160663435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = ExtResource("4_tg764")
+mesh = ExtResource("round_001")
+
+[node name="Part3" type="MeshInstance3D" parent="Visual" unique_id=619626290]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, -0.37460658, 0, 0.37460658, 0.92718387, 0, 1.02, 0)
+material_override = ExtResource("4_tg764")
+mesh = ExtResource("round_002")
+
+[node name="Part4" type="MeshInstance3D" parent="Visual" unique_id=649528630]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08080939, 0.9236557, -0.37460658, -0.03264911, 0.3731811, 0.92718387, -0.13, 1.055, 0)
+material_override = ExtResource("5_rmlik")
+mesh = ExtResource("round_003")
+
+[node name="Part5" type="MeshInstance3D" parent="Visual" unique_id=152294396]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08080939, 0.9236557, -0.37460658, -0.03264911, 0.3731811, 0.92718387, -0.125, 1.082, 0)
+material_override = ExtResource("6_s218a")
+mesh = ExtResource("round_004")
+
+[node name="Part6" type="MeshInstance3D" parent="Visual" unique_id=1617150719]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08080939, 0.9236557, -0.37460658, 0.03264911, 0.3731811, 0.92718387, 0.13, 1.055, 0)
+material_override = ExtResource("5_rmlik")
+mesh = ExtResource("round_005")
+
+[node name="Part7" type="MeshInstance3D" parent="Visual" unique_id=603358923]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08080939, 0.9236557, -0.37460658, 0.03264911, 0.3731811, 0.92718387, 0.125, 1.082, 0)
+material_override = ExtResource("6_s218a")
+mesh = ExtResource("round_006")
+
+[node name="Spine" type="Node3D" parent="Visual" unique_id=1862766021]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, -0.37460658, 0, 0.37460658, 0.92718387, 0, 1.1, 0)
+
+[node name="Page" type="Node3D" parent="Visual/Spine" unique_id=149938879]
+unique_name_in_owner = true
+
+[node name="Part" type="MeshInstance3D" parent="Visual/Spine/Page" unique_id=1390784149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0, 0)
+material_override = ExtResource("6_s218a")
+mesh = ExtResource("round_007")
+
+[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("7_3u13f")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.42, 0.066)
+part = 4
+wakes_at = 0.65
+
+[node name="Timer" type="Timer" parent="." unique_id=616034057]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1823072413]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=60389728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("BoxShape3D_6mwnc")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1527387029]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_6fmo3")
+id = &"self_turning_book"
+prompt = "Read the self-turning book"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=933490691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+shape = SubResource("BoxShape3D_ut5uy")
+
+[node name="FlipSound" type="AudioStreamPlayer3D" parent="." unique_id=1502959096]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("8_segdy")
+volume_db = -10.0
+unit_size = 2.5
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 1.8
+sound = ExtResource("snd_bump_wood")
+volume_db = -17.0

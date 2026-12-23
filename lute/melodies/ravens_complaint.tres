@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MelodyData" format=3]
+
+[ext_resource type="Script" path="res://lute/melody_data.gd" id="1_melody"]
+
+[resource]
+script = ExtResource("1_melody")
+id = &"ravens_complaint"
+title = "The Raven's Complaint"
+phrases = PackedStringArray("* = = >")
+remark = "You have said something in Raven. You hope that it was polite."
+

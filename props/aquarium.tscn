@@ -1,0 +1,233 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_weed.res" id="made_aquarium_weed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/002.res" id="round_002"]
+[ext_resource type="Script" path="res://props/aquarium.gd" id="1_pbrae"]
+[ext_resource type="Shader" path="res://props/aquarium_glass.gdshader" id="20_ggw3c"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="21_jmnqe"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="22_3q8gk"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/globe_splash.wav" id="23_4ahx7"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/globe_tap.wav" id="24_kmlme"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/globe_slosh.wav" id="25_8bdmg"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/globe_bubbles.wav" id="26_gps3l"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5twiv"]
+render_priority = 0
+shader = ExtResource("20_ggw3c")
+shader_parameter/water = Color(0.16, 0.5, 0.52, 1)
+shader_parameter/globe_radius = 0.5
+shader_parameter/level = 0.3
+shader_parameter/slosh = 0.0
+shader_parameter/slosh_way = Vector2(1, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0wrx4"]
+radial_segments = 48
+rings = 28
+
+[sub_resource type="Gradient" id="Gradient_q6hab"]
+colors = PackedColorArray(0.8, 1, 1, 1, 0.8, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2842r"]
+gradient = SubResource("Gradient_q6hab")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_ybjjy"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ksw0x"]
+curve = SubResource("Curve_ybjjy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ohw6u"]
+emission_shape = 1
+emission_sphere_radius = 0.012
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 6.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.5
+scale_max = 1.3
+scale_curve = SubResource("CurveTexture_ksw0x")
+color_ramp = SubResource("GradientTexture1D_2842r")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lgu1"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_hq0rk"]
+material = SubResource("StandardMaterial3D_5lgu1")
+radius = 0.005
+height = 0.01
+radial_segments = 16
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_42jt1"]
+render_priority = 0
+shader = ExtResource("20_ggw3c")
+shader_parameter/water = Color(0.16, 0.5, 0.52, 1)
+shader_parameter/globe_radius = 0.2
+shader_parameter/level = 0.5
+shader_parameter/slosh = 0.0
+shader_parameter/slosh_way = Vector2(1, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kpqqd"]
+radius = 0.2
+height = 0.4
+radial_segments = 24
+rings = 14
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ff8m7"]
+radius = 0.51
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mspa0"]
+height = 0.8
+radius = 0.36
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgt1y"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nrmcx"]
+radius = 0.55
+
+[node name="Aquarium" type="Node3D" unique_id=2119724416]
+script = ExtResource("1_pbrae")
+
+[node name="Visual" type="Node3D" parent="." unique_id=53134700]
+
+[node name="Stand" type="MeshInstance3D" parent="Visual" unique_id=892323338]
+mesh = ExtResource("round_000")
+
+[node name="Water" type="Node3D" parent="Visual" unique_id=691188632]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+
+[node name="Bed" type="MeshInstance3D" parent="Visual/Water" unique_id=1526326021]
+mesh = ExtResource("round_001")
+
+[node name="Weed" type="MeshInstance3D" parent="Visual/Water" unique_id=601623699]
+cast_shadow = 0
+mesh = ExtResource("made_aquarium_weed")
+
+[node name="Surface" type="Node3D" parent="Visual/Water" unique_id=72827410]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="Lilies" type="MeshInstance3D" parent="Visual/Water/Surface" unique_id=615595684]
+cast_shadow = 0
+mesh = ExtResource("round_002")
+
+[node name="Glass" type="MeshInstance3D" parent="Visual/Water" unique_id=1454397910]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_5twiv")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("SphereMesh_0wrx4")
+
+[node name="WaterLight" type="OmniLight3D" parent="Visual/Water" unique_id=1016882316]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.18, 0.05)
+light_color = Color(0.62352943, 0.9019608, 0.8745098, 1)
+light_energy = 0.55
+light_specular = 0.3
+omni_range = 2.4
+omni_attenuation = 1.3
+
+[node name="Bubbles" type="GPUParticles3D" parent="Visual/Water" unique_id=1161589073]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.02, -0.08)
+cast_shadow = 0
+amount = 9
+lifetime = 2.4
+visibility_aabb = AABB(-0.3, -0.2, -0.3, 0.6, 0.7, 0.6)
+process_material = SubResource("ParticleProcessMaterial_ohw6u")
+draw_pass_1 = SubResource("SphereMesh_hq0rk")
+
+[node name="Bubble" type="Node3D" parent="." unique_id=906984528]
+unique_name_in_owner = true
+
+[node name="Drop" type="MeshInstance3D" parent="Bubble" unique_id=1090878285]
+material_override = SubResource("ShaderMaterial_42jt1")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_kpqqd")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1503998817]
+collision_mask = 0
+
+[node name="Globe" type="CollisionShape3D" parent="Body" unique_id=1329457008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+shape = SubResource("SphereShape3D_ff8m7")
+
+[node name="Foot" type="CollisionShape3D" parent="Body" unique_id=1215004791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_mspa0")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1190678958]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("21_jmnqe")
+id = &"aquarium"
+prompt = "Look into the aquarium"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1063496103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_cgt1y")
+
+[node name="Globe" type="CollisionShape3D" parent="Interactable" unique_id=1574339221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+shape = SubResource("SphereShape3D_nrmcx")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=1411922889 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 0.9951975, 0.097888276, 0, -0.097888276, 0.9951975, 0, 1.23, 1.22)
+script = ExtResource("22_3q8gk")
+interactable = NodePath("../Interactable")
+hint = "Wheel to choose a fish     Click to tap the glass     Right mouse to step back"
+fov = 50.0
+
+[node name="SplashSound" type="AudioStreamPlayer3D" parent="." unique_id=464796024]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+stream = ExtResource("23_4ahx7")
+volume_db = -9.0
+unit_size = 4.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="TapSound" type="AudioStreamPlayer3D" parent="." unique_id=952077791]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+stream = ExtResource("24_kmlme")
+volume_db = -8.0
+unit_size = 4.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="SloshSound" type="AudioStreamPlayer3D" parent="." unique_id=1522650780]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+stream = ExtResource("25_8bdmg")
+volume_db = -10.0
+unit_size = 4.0
+max_db = -3.0
+bus = &"Effects"
+
+[node name="BubbleSound" type="AudioStreamPlayer3D" parent="." unique_id=63319319]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+stream = ExtResource("26_gps3l")
+volume_db = -24.0
+unit_size = 1.2
+max_db = -16.0
+autoplay = true
+max_distance = 6.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.5
+volume_db = -14.0

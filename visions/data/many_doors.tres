@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/many_doors.tscn" id="1_fggl2"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_f3ci4"]
+
+[resource]
+script = ExtResource("2_f3ci4")
+id = &"many_doors"
+text = "A field of doors. Each one leads to a slightly different door.
+You respect the commitment."
+scene = ExtResource("1_fggl2")
+needs = Array[StringName]([&"buzz:joint"])

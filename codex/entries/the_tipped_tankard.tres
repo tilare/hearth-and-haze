@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"the_tipped_tankard"
+section = 3
+order = 1
+title = "The Tipped Tankard"
+riddle = "Someone up there has spilled something. That is what the milky part is."
+text = "It pours all night and is never empty. The Wizard wept a little and blamed the lens."
+trigger = &"constellation:the_tipped_tankard"

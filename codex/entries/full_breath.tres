@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"full_breath"
+section = 0
+order = 7
+title = "The Whole Breath"
+riddle = "Draw until the pipe has nothing left to tell you. Then shape it."
+text = "Lungs of considerable ambition. The ring was large enough to post a cat through. The cat has declined."
+trigger = &"full:ring"

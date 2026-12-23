@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="1_w72j5"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Italic.ttf" id="2_uhqn7"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="3_ksqdt"]
+
+[resource]
+PageHeading/base_type = &"Label"
+PageHeading/colors/font_color = Color(0.35686275, 0.18431373, 0.3372549, 1)
+PageHeading/constants/line_spacing = 0
+PageHeading/font_sizes/font_size = 96
+PageHeading/fonts/font = ExtResource("1_w72j5")
+PageNumber/base_type = &"Label"
+PageNumber/colors/font_color = Color(0.47843137, 0.3529412, 0.29803923, 1)
+PageNumber/constants/line_spacing = 0
+PageNumber/font_sizes/font_size = 40
+PageNumber/fonts/font = ExtResource("2_uhqn7")
+PageRiddle/base_type = &"Label"
+PageRiddle/colors/font_color = Color(1, 1, 1, 1)
+PageRiddle/constants/line_spacing = 0
+PageRiddle/font_sizes/font_size = 52
+PageRiddle/fonts/font = ExtResource("2_uhqn7")
+PageText/base_type = &"Label"
+PageText/colors/font_color = Color(1, 1, 1, 1)
+PageText/constants/line_spacing = 0
+PageText/font_sizes/font_size = 54
+PageText/fonts/font = ExtResource("3_ksqdt")
+PageTitle/base_type = &"Label"
+PageTitle/colors/font_color = Color(1, 1, 1, 1)
+PageTitle/constants/line_spacing = 0
+PageTitle/font_sizes/font_size = 64
+PageTitle/fonts/font = ExtResource("1_w72j5")
+RichTextLabel/colors/default_color = Color(0.2, 0.1254902, 0.16862746, 1)
+RichTextLabel/font_sizes/italics_font_size = 46
+RichTextLabel/font_sizes/normal_font_size = 46
+RichTextLabel/fonts/italics_font = ExtResource("2_uhqn7")
+RichTextLabel/fonts/normal_font = ExtResource("3_ksqdt")

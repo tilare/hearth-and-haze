@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/waders.tscn" id="1_r0fib"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_jdie8"]
+
+[resource]
+script = ExtResource("2_jdie8")
+id = &"waders"
+title = "A pair of waders"
+text = "Standing upright, and full of water. You pour the water back and keep the rest."
+kind = 3
+scene = ExtResource("1_r0fib")

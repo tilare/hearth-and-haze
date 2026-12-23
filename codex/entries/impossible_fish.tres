@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_a4ov0"]
+
+[resource]
+script = ExtResource("1_a4ov0")
+id = &"impossible_fish"
+section = 1
+order = 6
+title = "A Fish with Corners"
+riddle = "Put a tab on your tongue and a hook in the water. Reel in when the walls agree with each other."
+text = "It has three sides and is on all of them. The Wizard put it in the globe, where it swims toward itself. The other fish have stopped asking."
+trigger = &"caught:impossible_fish"

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trips__trip_face/008.res" id="round_008"]
+[ext_resource type="Script" path="res://trips/trip_face.gd" id="1_b24ps"]
+[ext_resource type="Material" path="res://materials/cream.tres" id="2_5dfny"]
+[ext_resource type="Material" path="res://materials/ink.tres" id="3_hsf1t"]
+[ext_resource type="Material" path="res://materials/red_cap.tres" id="4_83dk3"]
+[ext_resource type="Material" path="res://materials/clay.tres" id="5_ttoin"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/hum.wav" id="6_ae6nf"]
+
+[node name="TripFace" type="Node3D" unique_id=507237781]
+script = ExtResource("1_b24ps")
+
+[node name="LeftEye" type="Node3D" parent="." unique_id=2048618112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.06, 0)
+
+[node name="White" type="MeshInstance3D" parent="LeftEye" unique_id=1028634792]
+transform = Transform3D(1, 0, 0, 0, 1.12, 0, 0, 0, 0.55, 0, 0, 0)
+material_override = ExtResource("2_5dfny")
+cast_shadow = 0
+mesh = ExtResource("round_000")
+
+[node name="Pupil" type="Node3D" parent="LeftEye" unique_id=752797939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.024)
+
+[node name="Dark" type="MeshInstance3D" parent="LeftEye/Pupil" unique_id=1947859995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.45, 0, 0, 0)
+material_override = ExtResource("3_hsf1t")
+cast_shadow = 0
+mesh = ExtResource("round_001")
+
+[node name="Glint" type="MeshInstance3D" parent="LeftEye/Pupil" unique_id=1988089894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0.008, 0.009, 0.01)
+material_override = ExtResource("2_5dfny")
+cast_shadow = 0
+mesh = ExtResource("round_002")
+
+[node name="RightEye" type="Node3D" parent="." unique_id=1291662869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.06, 0)
+
+[node name="White" type="MeshInstance3D" parent="RightEye" unique_id=1562262132]
+transform = Transform3D(1, 0, 0, 0, 1.12, 0, 0, 0, 0.55, 0, 0, 0)
+material_override = ExtResource("2_5dfny")
+cast_shadow = 0
+mesh = ExtResource("round_003")
+
+[node name="Pupil" type="Node3D" parent="RightEye" unique_id=455206415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.024)
+
+[node name="Dark" type="MeshInstance3D" parent="RightEye/Pupil" unique_id=1663659120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.45, 0, 0, 0)
+material_override = ExtResource("3_hsf1t")
+cast_shadow = 0
+mesh = ExtResource("round_004")
+
+[node name="Glint" type="MeshInstance3D" parent="RightEye/Pupil" unique_id=2109752448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0.008, 0.009, 0.01)
+material_override = ExtResource("2_5dfny")
+cast_shadow = 0
+mesh = ExtResource("round_005")
+
+[node name="Mouth" type="Node3D" parent="." unique_id=1283568614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 0)
+
+[node name="Inside" type="MeshInstance3D" parent="Mouth" unique_id=699372618]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 0.35, 0, 0, -0.004)
+material_override = ExtResource("3_hsf1t")
+cast_shadow = 0
+mesh = ExtResource("round_006")
+
+[node name="Tongue" type="MeshInstance3D" parent="Mouth" unique_id=1310447041]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.016, 0.002)
+material_override = ExtResource("4_83dk3")
+cast_shadow = 0
+mesh = ExtResource("round_007")
+
+[node name="Lips" type="MeshInstance3D" parent="Mouth" unique_id=1535373954]
+transform = Transform3D(1, 0, 0, 0, -3.059797e-08, -0.78, 0, 0.7, -3.409488e-08, 0, 0, 0.004)
+material_override = ExtResource("5_ttoin")
+cast_shadow = 0
+mesh = ExtResource("round_008")
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="." unique_id=37680877]
+stream = ExtResource("6_ae6nf")
+volume_db = -60.0
+unit_size = 3.0
+bus = &"Voices"

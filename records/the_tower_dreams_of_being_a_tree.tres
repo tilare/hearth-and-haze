@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecordData" format=3]
+
+[ext_resource type="Script" path="res://records/record_data.gd" id="1_opwwc"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/the_tower_dreams_of_being_a_tree.wav" id="2_o4bee"]
+
+[resource]
+script = ExtResource("1_opwwc")
+title = "The Tower Dreams of Being a Tree"
+style = "Ambient"
+remark = "The tower asks that you not bring this up."
+label_color = Color(0.49019608, 0.42352942, 1, 1)
+volume_db = -6.5
+stream = ExtResource("2_o4bee")

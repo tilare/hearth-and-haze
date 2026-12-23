@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/great_cat.tscn" id="1_nlxqc"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_tulhq"]
+
+[resource]
+script = ExtResource("2_tulhq")
+id = &"great_cat"
+text = "A village lives in the shadow of a large orange hill.
+Twice a day the hill is fed. The harvests have been excellent."
+scene = ExtResource("1_nlxqc")

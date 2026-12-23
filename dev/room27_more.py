@@ -1,0 +1,5 @@
+prop('Aquarium','props/aquarium.tscn',tr(-3.1,0,.65,99))
+spot('Globe',tr(-2.05,.012,.42,-79),.8,['fish'],[])
+a=math.radians(205); prop('Mirror','props/mirror.tscn',tr(math.sin(a)*4.93,0,-math.cos(a)*4.93,-205))
+b=math.radians(216.5); move('SelfTurningBook','Props',tr(math.sin(b)*4.5,0,-math.cos(b)*4.5,-216.5+3))
+move('Toad','Props',tr(1.42,0,4.69,-163.5)); move('Crate','Decor',tr(.775,0,4.985,172)); move('Crate','CatSpots',tr(.775,.45,4.95,190)); move('OrbAlcove','CatSpots',tr(-1.0,.01,3.72,155))

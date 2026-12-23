@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_3mk75"]
+
+[resource]
+script = ExtResource("1_3mk75")
+id = &"wardrobe_full"
+section = 5
+order = 31
+title = "Nothing to Wear"
+riddle = "The river has some of it, the raven has some of it, and the rest is waiting on the other side of a trip."
+text = "Every hook is taken. The Wizard stood before the open doors for a long time, and then put on the plum one."
+trigger = &"wardrobe_full"

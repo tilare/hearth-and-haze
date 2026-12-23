@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plum_stripes"
+slot = 4
+order = 28
+title = "Plum, with amber stripes"
+text = "One is slightly longer. You no longer know which."
+color = Color(0.22745098, 0.168627451, 0.301960784, 1)
+band = Color(0.788235294, 0.482352941, 0.184313725, 1)
+striped = true

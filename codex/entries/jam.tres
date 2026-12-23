@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_bpueq"]
+
+[resource]
+script = ExtResource("1_bpueq")
+id = &"jam"
+section = 5
+order = 19
+title = "Session Musician"
+riddle = "When the horn is singing, sit in. Nobody will ask for your papers."
+text = "The Wizard joined the record halfway through, and left before the end. I am told that this is called jazz."
+trigger = &"jam"

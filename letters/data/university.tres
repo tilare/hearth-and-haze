@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_puass"]
+
+[resource]
+script = ExtResource("1_puass")
+id = &"university"
+order = 3
+sender = "The Registrar"
+text = "To whom it may concern.
+We are still looking for a professor of ours, who left mid-lecture nineteen years ago by way of a window and a pond.
+Stout. Patient. Owes the library one book. If you see anybody of that description, please tell them that nobody is angry about the west wing."
+seal_color = Color(0.22352941, 0.2509804, 0.49411765, 1)

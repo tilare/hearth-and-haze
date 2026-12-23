@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/cartwheel.tscn" id="1_7vimd"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_l5wf2"]
+
+[resource]
+script = ExtResource("2_l5wf2")
+id = &"cartwheel"
+title = "A cartwheel"
+text = "Somewhere on the bottom of something, a cart is going around in circles."
+scene = ExtResource("1_7vimd")

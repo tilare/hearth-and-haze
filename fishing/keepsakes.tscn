@@ -1,0 +1,83 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__keepsakes/000.res" id="round_000"]
+[ext_resource type="Script" path="res://fishing/keepsake.gd" id="1_i8i4s"]
+[ext_resource type="Resource" path="res://fishing/catches/third_boot.tres" id="2_350o5"]
+[ext_resource type="PackedScene" path="res://fishing/models/third_boot.tscn" id="3_4ete1"]
+[ext_resource type="Resource" path="res://fishing/catches/small_cloud.tres" id="4_g3isx"]
+[ext_resource type="PackedScene" path="res://fishing/models/small_cloud.tscn" id="5_xfhgn"]
+[ext_resource type="Resource" path="res://fishing/catches/spare_sock.tres" id="6_yqqkm"]
+[ext_resource type="PackedScene" path="res://fishing/models/spare_sock.tscn" id="7_swbmh"]
+[ext_resource type="Resource" path="res://fishing/catches/weathervane.tres" id="8_4iupd"]
+[ext_resource type="PackedScene" path="res://fishing/models/weathervane.tscn" id="9_7l6q8"]
+[ext_resource type="Resource" path="res://fishing/catches/signpost.tres" id="10_vbk40"]
+[ext_resource type="PackedScene" path="res://fishing/models/signpost.tscn" id="11_me7xq"]
+[ext_resource type="Resource" path="res://fishing/catches/pub_sign.tres" id="12_svo0x"]
+[ext_resource type="PackedScene" path="res://fishing/models/pub_sign.tscn" id="13_7i3hq"]
+[ext_resource type="Resource" path="res://fishing/catches/bottled_message.tres" id="14_aeng4"]
+[ext_resource type="PackedScene" path="res://fishing/models/bottled_message.tscn" id="15_kiud8"]
+[ext_resource type="Resource" path="res://fishing/catches/gnome.tres" id="16_7jb0j"]
+[ext_resource type="PackedScene" path="res://fishing/models/gnome.tscn" id="17_1hake"]
+[node name="Keepsakes" type="Node3D" unique_id=821800897]
+
+[node name="ThirdBoot" type="Node3D" parent="." unique_id=1405849296]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -1.18, 0.315, -5.04)
+script = ExtResource("1_i8i4s")
+data = ExtResource("2_350o5")
+
+[node name="Thing" parent="ThirdBoot" unique_id=1451731332 instance=ExtResource("3_4ete1")]
+
+[node name="SmallCloud" type="Node3D" parent="." unique_id=1834402235]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -3.1, 2.28, 0.65)
+script = ExtResource("1_i8i4s")
+data = ExtResource("4_g3isx")
+
+[node name="Thing" parent="SmallCloud" unique_id=481121478 instance=ExtResource("5_xfhgn")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="SpareSock" type="Node3D" parent="." unique_id=950056187]
+transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.61156, 1.91301, -7.26858)
+script = ExtResource("1_i8i4s")
+data = ExtResource("6_yqqkm")
+
+[node name="Thing" parent="SpareSock" unique_id=2146318374 instance=ExtResource("7_swbmh")]
+
+[node name="Weathervane" type="Node3D" parent="." unique_id=577628781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9645448, 1.47, -6.8063526)
+script = ExtResource("1_i8i4s")
+data = ExtResource("8_4iupd")
+
+[node name="Thing" parent="Weathervane" unique_id=726626695 instance=ExtResource("9_7l6q8")]
+
+[node name="Signpost" type="Node3D" parent="." unique_id=683448763]
+transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, -3.81, 1.42, -8.703)
+script = ExtResource("1_i8i4s")
+data = ExtResource("10_vbk40")
+
+[node name="Thing" parent="Signpost" unique_id=731154606 instance=ExtResource("11_me7xq")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="PubSign" type="Node3D" parent="." unique_id=1785900828]
+transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 4.3301272, 2.72, 2.5)
+script = ExtResource("1_i8i4s")
+data = ExtResource("12_svo0x")
+
+[node name="Thing" parent="PubSign" unique_id=1197054400 instance=ExtResource("13_7i3hq")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+
+[node name="BottledMessage" type="Node3D" parent="." unique_id=1603280892]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 3.47, 1.392, -4.03)
+script = ExtResource("1_i8i4s")
+data = ExtResource("14_aeng4")
+
+[node name="Thing" parent="BottledMessage" unique_id=568574888 instance=ExtResource("15_kiud8")]
+
+[node name="Gnome" type="Node3D" parent="." unique_id=150469530]
+transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -5.02, 0.365, -0.28)
+script = ExtResource("1_i8i4s")
+data = ExtResource("16_7jb0j")
+
+[node name="Thing" parent="Gnome" unique_id=2021529151 instance=ExtResource("17_1hake")]
+
+[node name="Bracket" type="MeshInstance3D" parent="." unique_id=153071570]
+mesh = ExtResource("round_000")

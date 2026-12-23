@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/storm_eel.tscn" id="1_ub8xy"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_vmqhf"]
+
+[resource]
+script = ExtResource("2_vmqhf")
+id = &"storm_eel"
+title = "A storm eel"
+text = "It bit the line, the line bit back, and somewhere a barn lit up."
+kind = 2
+scene = ExtResource("1_ub8xy")
+needs = Array[StringName]([&"weather:thunderstorm"])
+swimming_size = 0.55
+pace = 0.12

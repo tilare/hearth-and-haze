@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"net"
+part = 1
+slot = 4
+revelations = Array[String](["Look into one and you find the others. Look into the others and somebody waves.", "Pull any thread, and a stranger far away straightens their hat.", "Nothing is separate. This explains the socks.", "You are not a thread and you are not a knot. You are the small tug between them.", "Every kindness you forgot about is still traveling. There goes one now.", "The center is wherever somebody is paying attention. For the moment, that is you. Do not let it go to your head. It is already there.", "If everything reflects everything, then somewhere in here is a very small tower with the kettle on.", "A jewel at every crossing. You are in all of them, slightly late.", "Somebody has tied everything to everything. The knots are showing off.", "You are inside a net that caught nothing, and is very proud of it."])

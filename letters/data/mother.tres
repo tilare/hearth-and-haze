@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_oyr4u"]
+
+[resource]
+script = ExtResource("1_oyr4u")
+id = &"mother"
+order = 1
+sender = "Your Mother"
+text = "Dear, are you eating? A bird told me beer, mostly. It was a very clear bird.
+Your cousin has a second castle. I said that you have a nice view.
+PS. I am sending socks. If the raven is wearing them, let it be."
+seal_color = Color(0.64705884, 0.48235294, 0.65882355, 1)

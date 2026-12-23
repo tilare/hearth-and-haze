@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_lwlqy"]
+
+[resource]
+script = ExtResource("1_lwlqy")
+id = &"autumn_wind"
+title = "Autumn Wind"
+order = 6
+remark = "The trees are handing out their leaves again. Take one."
+sand_color = Color(0.8784314, 0.47843137, 0.17254902, 1)
+overcast = 0.15
+clouds = 0.6
+sunlight = 0.9
+wind = 2.2
+leaves = 1.0
+wind_sound = 0.55
+wildlife = 0.5

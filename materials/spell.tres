@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="1_h8omx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_h8omx")
+shader_parameter/albedo = Color(0.7294118, 1, 0.9490196, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0.37254903, 0.9843137, 0.9019608, 1)
+shader_parameter/emission_energy = 9.0

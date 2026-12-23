@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_2vmtx"]
+
+[resource]
+script = ExtResource("1_2vmtx")
+id = &"cat_society"
+order = 6
+sender = "The Society
+(you know which one)"
+text = "Regarding the orange one.
+Our member has filed a favorable report about you: warm, quiet, rarely moves, produces interesting smoke.
+Your application to be owned has been approved. No further action is required. No further action was ever required."
+seal_color = Color(0.8666667, 0.49803922, 0.18039216, 1)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"orb"
+section = 1
+order = 0
+title = "The Orb, Pondered"
+riddle = "Something round has been waiting for you to look at it properly."
+text = "The Wizard pondered the orb. The orb, for its part, had been pondering The Wizard for some time, and has notes."
+trigger = &"vision:any"

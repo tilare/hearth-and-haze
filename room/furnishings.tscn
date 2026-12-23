@@ -1,0 +1,390 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/022.res" id="round_022"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/023.res" id="round_023"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/024.res" id="round_024"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/025.res" id="round_025"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/026.res" id="round_026"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/027.res" id="round_027"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/028.res" id="round_028"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/029.res" id="round_029"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/030.res" id="round_030"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/031.res" id="round_031"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/032.res" id="round_032"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/033.res" id="round_033"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/034.res" id="round_034"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/035.res" id="round_035"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/036.res" id="round_036"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/037.res" id="round_037"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/038.res" id="round_038"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/039.res" id="round_039"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="round_040"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/041.res" id="round_041"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="32_ursiq"]
+[ext_resource type="Script" path="res://room/sway.gd" id="39_aavr1"]
+[ext_resource type="Script" path="res://room/slow_turn.gd" id="43_u72me"]
+[ext_resource type="Script" path="res://room/daylight.gd" id="45_4sdxl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e546i"]
+size = Vector3(1.18, 0.425, 0.5)
+
+[node name="Furnishings" type="Node3D" unique_id=1713065593]
+
+[node name="HighShelf" type="Node3D" parent="." unique_id=1912955060]
+
+[node name="Segment1" type="MeshInstance3D" parent="HighShelf" unique_id=2052843763]
+mesh = ExtResource("round_000")
+
+[node name="Segment2" type="MeshInstance3D" parent="HighShelf" unique_id=910347028]
+mesh = ExtResource("round_001")
+
+[node name="Segment3" type="MeshInstance3D" parent="HighShelf" unique_id=534312017]
+mesh = ExtResource("round_002")
+
+[node name="Segment4" type="MeshInstance3D" parent="HighShelf" unique_id=743413915]
+mesh = ExtResource("round_003")
+
+[node name="Segment5" type="MeshInstance3D" parent="HighShelf" unique_id=261037594]
+mesh = ExtResource("round_004")
+
+[node name="Segment6" type="MeshInstance3D" parent="HighShelf" unique_id=606144993]
+mesh = ExtResource("round_005")
+
+[node name="CandleLight" type="OmniLight3D" parent="HighShelf" unique_id=917033667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.07206, 3.22, -0.16343483)
+light_color = Color(1, 0.74509805, 0.47843137, 1)
+light_energy = 0.8
+omni_range = 2.4
+script = ExtResource("27_80cc8")
+follows_time = true
+
+[node name="Ladder" type="MeshInstance3D" parent="." unique_id=1524935950]
+mesh = ExtResource("round_006")
+
+[node name="Tapestry" type="MeshInstance3D" parent="." unique_id=1184927359]
+mesh = ExtResource("round_007")
+
+[node name="Portrait" type="MeshInstance3D" parent="." unique_id=368086584]
+mesh = ExtResource("round_008")
+
+[node name="Text" type="Label3D" parent="." unique_id=1951603852]
+transform = Transform3D(-4.367917e-08, -1.6779844e-09, -1, -0.03838781, 0.9992629, 0, 0.9992629, 0.03838781, -4.371139e-08, 4.661, 1.7203833, -0.019961664)
+pixel_size = 0.000875
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "The Previous Tenant"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="MantelLight" type="OmniLight3D" parent="." unique_id=2126233208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 1.95, 0.35)
+light_color = Color(1, 0.74509805, 0.47843137, 1)
+light_energy = 0.5
+omni_range = 2.0
+script = ExtResource("27_80cc8")
+follows_time = true
+
+[node name="Clock" type="MeshInstance3D" parent="." unique_id=1844296959]
+mesh = ExtResource("round_009")
+
+[node name="Text2" type="Label3D" parent="." unique_id=30131276]
+transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 2.0272653, 2.605, 4.8942513)
+pixel_size = 0.001171875
+shaded = true
+double_sided = false
+modulate = Color(0.16470589, 0.101960786, 0.1254902, 1)
+text = "now"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Text3" type="Label3D" parent="." unique_id=1465346331]
+transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 1.9348774, 2.3500001, 4.93252)
+pixel_size = 0.001171875
+shaded = true
+double_sided = false
+modulate = Color(0.16470589, 0.101960786, 0.1254902, 1)
+text = "later"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Text4" type="Label3D" parent="." unique_id=829857568]
+transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 2.1427503, 2.365, 4.846416)
+pixel_size = 0.001171875
+shaded = true
+double_sided = false
+modulate = Color(0.16470589, 0.101960786, 0.1254902, 1)
+text = "no"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="StarChart" type="MeshInstance3D" parent="." unique_id=1662567620]
+mesh = ExtResource("round_010")
+
+[node name="MoonPhases" type="MeshInstance3D" parent="." unique_id=684408902]
+mesh = ExtResource("round_011")
+
+
+[node name="Remedies1" type="MeshInstance3D" parent="." unique_id=908096467]
+mesh = ExtResource("round_012")
+
+[node name="Remedies2" type="MeshInstance3D" parent="." unique_id=58343663]
+mesh = ExtResource("round_013")
+
+[node name="Notice" type="MeshInstance3D" parent="." unique_id=1877504199]
+mesh = ExtResource("round_014")
+
+[node name="Text5" type="Label3D" parent="." unique_id=722085195]
+transform = Transform3D(-0.92300016, 0.040299058, -0.38268343, 0.043619387, 0.99904823, 0, 0.3823192, -0.016692417, -0.9238795, 2.044295, 1.62, 4.9353642)
+pixel_size = 0.001640625
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "Please do not
+lick the toad"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="RingTheory" type="MeshInstance3D" parent="." unique_id=1813462567]
+mesh = ExtResource("round_015")
+
+[node name="Text6" type="Label3D" parent="." unique_id=227475378]
+transform = Transform3D(-0.3825523, -0.010017485, -0.9238795, -0.02617695, 0.99965733, 0, 0.92356294, 0.024184348, -0.38268343, 4.936562, 1.8495896, 2.0570815)
+pixel_size = 0.0009375
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "fig. 1: patience"
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Pennant" type="MeshInstance3D" parent="." unique_id=1270512623]
+mesh = ExtResource("round_016")
+
+[node name="Pennant2" type="MeshInstance3D" parent="." unique_id=175508936]
+mesh = ExtResource("round_017")
+
+[node name="Cobweb" type="MeshInstance3D" parent="." unique_id=1300666335]
+cast_shadow = 0
+mesh = ExtResource("round_018")
+
+[node name="Cobweb2" type="MeshInstance3D" parent="." unique_id=894557483]
+cast_shadow = 0
+mesh = ExtResource("round_019")
+
+[node name="Cobweb3" type="MeshInstance3D" parent="." unique_id=1593472456]
+cast_shadow = 0
+mesh = ExtResource("round_020")
+
+[node name="Cobweb4" type="MeshInstance3D" parent="." unique_id=1213407758]
+cast_shadow = 0
+mesh = ExtResource("round_021")
+
+[node name="Hanging" type="Node3D" parent="." unique_id=1920306283]
+
+[node name="Herbs1" type="Node3D" parent="Hanging" unique_id=1187130767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.24, -1.7)
+script = ExtResource("39_aavr1")
+length = 0.364
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs1" unique_id=1260773737]
+mesh = ExtResource("round_022")
+
+[node name="Herbs2" type="Node3D" parent="Hanging" unique_id=701605839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 4.24, -1.7)
+script = ExtResource("39_aavr1")
+length = 0.482
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs2" unique_id=194586553]
+mesh = ExtResource("round_023")
+
+[node name="Herbs3" type="Node3D" parent="Hanging" unique_id=2032333522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 4.24, -1.7)
+script = ExtResource("39_aavr1")
+length = 0.48000000000000004
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs3" unique_id=1796833028]
+mesh = ExtResource("round_024")
+
+[node name="Herbs4" type="Node3D" parent="Hanging" unique_id=426518673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.24, -1.7)
+script = ExtResource("39_aavr1")
+length = 0.33999999999999997
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs4" unique_id=1533134552]
+mesh = ExtResource("round_025")
+
+[node name="Herbs5" type="Node3D" parent="Hanging" unique_id=111314106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 4.24, -1.7)
+script = ExtResource("39_aavr1")
+length = 0.446
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs5" unique_id=1666462941]
+mesh = ExtResource("round_026")
+
+[node name="Herbs6" type="Node3D" parent="Hanging" unique_id=853247305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 4.24, 1.7)
+script = ExtResource("39_aavr1")
+length = 0.49200000000000005
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs6" unique_id=969891012]
+mesh = ExtResource("round_027")
+
+[node name="Herbs7" type="Node3D" parent="Hanging" unique_id=772145414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4.24, 1.7)
+script = ExtResource("39_aavr1")
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs7" unique_id=42875165]
+mesh = ExtResource("round_028")
+
+[node name="Herbs8" type="Node3D" parent="Hanging" unique_id=1458418732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.24, 1.7)
+script = ExtResource("39_aavr1")
+length = 0.47
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs8" unique_id=646624320]
+mesh = ExtResource("round_029")
+
+[node name="Herbs9" type="Node3D" parent="Hanging" unique_id=1569305307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 4.24, 1.7)
+script = ExtResource("39_aavr1")
+length = 0.49200000000000005
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs9" unique_id=841941491]
+mesh = ExtResource("round_030")
+
+[node name="Garlic" type="Node3D" parent="Hanging" unique_id=1290468666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 4.24, 1.7)
+script = ExtResource("39_aavr1")
+length = 0.45
+lightness = 0.5
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Garlic" unique_id=398195861]
+mesh = ExtResource("round_031")
+
+[node name="Bat" type="Node3D" parent="Hanging" unique_id=2024724740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 4.24, 1.72)
+script = ExtResource("39_aavr1")
+length = 0.22
+lightness = 0.6
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Bat" unique_id=1775465710]
+mesh = ExtResource("round_032")
+
+[node name="Planets" type="Node3D" parent="." unique_id=1997000373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, -3.35)
+
+[node name="Sun" type="MeshInstance3D" parent="Planets" unique_id=533850488]
+mesh = ExtResource("round_033")
+
+[node name="Orbits" type="Node3D" parent="Planets" unique_id=44904631]
+script = ExtResource("43_u72me")
+periods = PackedFloat32Array(38, -67, 104, -160)
+
+[node name="Planet" type="MeshInstance3D" parent="Planets/Orbits" unique_id=17512504]
+transform = Transform3D(0.33495593, 0, -0.9422338, 0, 1, 0, 0.9422338, 0, 0.33495593, 0, 0, 0)
+mesh = ExtResource("round_034")
+
+[node name="Planet2" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1334090474]
+transform = Transform3D(-0.6493565, 0, 0.76048416, 0, 1, 0, -0.76048416, 0, -0.6493565, 0, 0, 0)
+mesh = ExtResource("round_035")
+
+[node name="Planet3" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1684787581]
+transform = Transform3D(-0.41589648, 0, -0.90941197, 0, 1, 0, 0.90941197, 0, -0.41589648, 0, 0, 0)
+mesh = ExtResource("round_036")
+
+[node name="Planet4" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1726641714]
+transform = Transform3D(0.31810814, 0, 0.94805443, 0, 1, 0, -0.94805443, 0, 0.31810814, 0, 0, 0)
+mesh = ExtResource("round_037")
+
+[node name="WindowChest" type="MeshInstance3D" parent="." unique_id=729341431]
+mesh = ExtResource("round_038")
+
+[node name="WindowChestBody" type="StaticBody3D" parent="." unique_id=1150344944]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.3799706, 0.2125, -3.3799706)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="WindowChestBody" unique_id=850532739]
+shape = SubResource("BoxShape3D_e546i")
+
+[node name="Cushions" type="MeshInstance3D" parent="." unique_id=136996978]
+mesh = ExtResource("round_039")
+
+[node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
+mesh = ExtResource("round_040")
+
+[node name="Text7" type="Label3D" parent="." unique_id=993334660]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.0215, -4.79)
+pixel_size = 0.00375
+shaded = true
+double_sided = false
+modulate = Color(0.22745098, 0.14901961, 0.1254902, 1)
+text = "oh. you."
+font = ExtResource("32_ursiq")
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Boots" type="MeshInstance3D" parent="." unique_id=46980204]
+mesh = ExtResource("round_041")
+
+[node name="Daylight" type="Node3D" parent="." unique_id=459631523 node_paths=PackedStringArray("arch", "windows")]
+script = ExtResource("45_4sdxl")
+arch = NodePath("Arch")
+windows = [NodePath("Window"), NodePath("Window2")]
+
+[node name="Arch" type="AreaLight3D" parent="Daylight" unique_id=1379277223]
+transform = Transform3D(-1, 1.5180806e-08, -8.609462e-08, 0, 0.9848077, 0.17364818, 8.742278e-08, 0.17364818, -0.9848077, 0, 1.9, -6.35)
+light_specular = 0.3
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_blur = 2.0
+area_range = 9.0
+area_size = Vector2(2.2, 3)
+
+[node name="Window" type="AreaLight3D" parent="Daylight" unique_id=106044729]
+transform = Transform3D(-0.7071067, 0.17106463, -0.68610275, 0, 0.9702957, 0.2419219, 0.7071068, 0.1710646, -0.6861026, -3.6416, 1.95, -3.6416)
+light_specular = 0.3
+area_range = 6.5
+area_size = Vector2(1.4, 1.6)
+
+[node name="Window2" type="AreaLight3D" parent="Daylight" unique_id=130293986]
+transform = Transform3D(-0.7071068, -0.1710646, 0.6861026, 0, 0.9702957, 0.2419219, -0.7071067, 0.17106463, -0.68610275, 3.6416, 1.95, -3.6416)
+light_specular = 0.3
+area_range = 6.5
+area_size = Vector2(1.4, 1.6)

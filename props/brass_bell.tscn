@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__brass_bell/006.res" id="round_006"]
+[ext_resource type="Script" path="res://props/brass_bell.gd" id="1_x7ibx"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="2_unois"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="3_a1bh1"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="4_tv1f3"]
+[ext_resource type="Material" path="res://materials/plum.tres" id="5_u8q51"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="6_beo45"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/brass_bell.wav" id="7_iuc18"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wqxoy"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.45, 0.5)
+
+[sub_resource type="TorusMesh" id="TorusMesh_gpth8"]
+inner_radius = 0.48
+outer_radius = 0.5
+rings = 48
+ring_segments = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_if83d"]
+size = Vector3(0.4, 0.6, 0.5)
+
+[node name="BrassBell" type="Node3D" unique_id=1816452004]
+script = ExtResource("1_x7ibx")
+
+[node name="Visual" type="Node3D" parent="." unique_id=891765978]
+
+[node name="Part" type="MeshInstance3D" parent="Visual" unique_id=1936665324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.02)
+material_override = ExtResource("2_unois")
+mesh = ExtResource("round_000")
+
+[node name="Part2" type="MeshInstance3D" parent="Visual" unique_id=1529654641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.17)
+material_override = ExtResource("3_a1bh1")
+mesh = ExtResource("round_001")
+
+[node name="Bell" type="Node3D" parent="Visual" unique_id=849607529]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.28)
+
+[node name="Part" type="MeshInstance3D" parent="Visual/Bell" unique_id=1880936351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+material_override = ExtResource("3_a1bh1")
+mesh = ExtResource("round_002")
+
+[node name="Part2" type="MeshInstance3D" parent="Visual/Bell" unique_id=736221978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+material_override = ExtResource("4_tv1f3")
+mesh = ExtResource("round_003")
+
+[node name="Part3" type="MeshInstance3D" parent="Visual/Bell" unique_id=319813633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0)
+material_override = ExtResource("4_tv1f3")
+mesh = ExtResource("round_004")
+
+[node name="Part4" type="MeshInstance3D" parent="Visual/Bell" unique_id=229697537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+material_override = ExtResource("3_a1bh1")
+mesh = ExtResource("round_005")
+
+[node name="Part5" type="MeshInstance3D" parent="Visual/Bell" unique_id=889798052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0)
+material_override = ExtResource("5_u8q51")
+mesh = ExtResource("round_006")
+
+[node name="Wave" type="MeshInstance3D" parent="Visual" unique_id=818852591]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.28)
+material_override = SubResource("StandardMaterial3D_wqxoy")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_gpth8")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1090203218]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_beo45")
+id = &"sober_bell"
+prompt = "Ring the brass bell"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=628057600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.2)
+shape = SubResource("BoxShape3D_if83d")
+
+[node name="RingSound" type="AudioStreamPlayer3D" parent="." unique_id=2022962332]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.28)
+stream = ExtResource("7_iuc18")
+unit_size = 7.0
+bus = &"Effects"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LetterData" format=3]
+
+[ext_resource type="Script" path="res://letters/letter_data.gd" id="1_elhip"]
+
+[resource]
+script = ExtResource("1_elhip")
+id = &"mountain"
+order = 5
+sender = "The Mountain"
+text = "HELLO.
+I AM THE ONE ON THE LEFT.
+YOU LOOK AT ME A GREAT DEAL IN THE EVENINGS. IT HAS BEEN NICE.
+I WANTED TO SAY SO WHILE YOU ARE STILL THERE. NO HURRY. I WROTE THIS IN YOUR GRANDFATHER'S TIME."
+seal_color = Color(0.40392157, 0.4, 0.5529412, 1)

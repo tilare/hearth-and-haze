@@ -1,0 +1,59 @@
+# Takes out the triangles nobody can see: slim.py <file names in out/, without .json> or nothing for all of them.
+# Reads out/, writes out_slim/, which build36.gd prefers. How far a surface may move (TOL, in meters) follows from
+# how near one gets to it; a change of its direction or painted color counts as well, so stripes and grain stay.
+# Needs numpy and meshoptimizer: python -m pip install --target dev/props36/lib numpy meshoptimizer
+import sys,os,json,glob
+D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(D,'lib'))
+import ctypes as C, numpy as np, meshoptimizer as mo
+from meshoptimizer.simplifier import lib
+_f=lib.meshopt_simplifyWithAttributes; _p=C.POINTER; _z=C.c_size_t   # the package forgets to say what it takes
+_f.argtypes=[_p(C.c_uint),_p(C.c_uint),_z,_p(C.c_float),_z,_z,_p(C.c_float),_z,_p(C.c_float),_z,_p(C.c_ubyte),_z,C.c_float,C.c_uint,_p(C.c_float)]; _f.restype=_z
+IN,OUT=os.path.join(D,'out'),os.path.join(D,'out_slim'); os.makedirs(OUT,exist_ok=True)
+# by the beginning of the name; the first that fits. Everything else: by its size.
+TOL=[('village_houses',.04),('valley_',.10),('balloon',.03),('mountain',.6),('pine',0),('tree_',0),('tray_buds',.00009),('tea_jar',.0003),('keg',.0004),('floor_boards',.0004),('wall_stones',.0004),('chandelier',.0006),('hearth',.0004),('orb_waves',.0004),('passers_by',.004)]
+FILES={'room__valley':.05}
+STRAIGHT=.13; PAINT=.055; FAR=('village_houses','valley_','mountain','Land')     # FAR: the haze takes half of the paint anyway
+# a change of the normal, and of the color, that count as much as moving by TOL
+def tol(f,name,size):
+    for a,t in TOL:
+        if name.startswith(a): return t
+    return FILES.get(f,min(max(size*.0006,.00007),.00045))
+def slim(f,say=True):
+    head=json.load(open(os.path.join(IN,f+'.json'))); raw=open(os.path.join(IN,f+'.bin'),'rb').read(); o=0; out=[]; H=[]; a0=a1=0
+    for name,surfs,*rest in head:
+        S=[]
+        for s in surfs:
+            c,k=int(s[1]),int(s[2]); q=[]
+            for w in(3,3,3,4): q.append(np.frombuffer(raw,np.float32,c*w,o).reshape(c,w)); o+=c*w*4
+            S.append((s,q,np.frombuffer(raw,np.uint32,k,o))); o+=k*4
+        P=np.concatenate([q[0] for _,q,_ in S]) if S else np.zeros((1,3)); size=float(np.linalg.norm(P.max(0)-P.min(0))); t=tol(f,str(name),size); n=sum(len(i) for *_,i in S)//3; a0+=n; T=[]
+        for s,(p,nn,g,col),idx in S:
+            if t>0 and n>600 and len(idx)>90:
+                if not np.isfinite(p).all(): raise SystemExit('bad points in '+name)
+                at=np.ascontiguousarray(np.concatenate([nn,col[:,:3]],1),np.float32); w=np.array([t/STRAIGHT/(2 if str(name).startswith(FAR) else 1)]*3+[t/PAINT/(2.5 if str(name).startswith(FAR) else 1)]*3,np.float32); d=np.zeros(len(idx),np.uint32); c0=p.mean(0)
+                k=mo.simplify_with_attributes(d,np.ascontiguousarray(idx),np.ascontiguousarray(p-c0,np.float32),at,w,target_index_count=0,target_error=t,options=mo.SIMPLIFY_ERROR_ABSOLUTE)
+                if 0<k<len(idx):
+                    use,new=np.unique(d[:k],return_inverse=True); idx=new.astype(np.uint32); p,nn,g,col=p[use],nn[use],g[use],col[use]
+            T.append([s[0],len(p),len(idx),*s[3:]]); out+=[p.tobytes(),nn.tobytes(),g.tobytes(),col.tobytes(),idx.tobytes()]
+        m=sum(q[2] for q in T)//3; a1+=m; H.append([name,T,*rest])
+        if say and n>25000: print('  %-34s %8d -> %7d'%(name,n,m))
+    assert o==len(raw),(f,o,len(raw))
+    json.dump(H,open(os.path.join(OUT,f+'.json'),'w')); open(os.path.join(OUT,f+'.bin'),'wb').write(b''.join(out)); return a0,a1
+# The painted models of props33/ (tray, Moon Caps, hourglass) have a format of their own: slim.py 33
+TOL33={'moon_caps':.00018,'moon_cap_one':.00012,'tray':.00015,'tray_things':.00010,'ashtray':.00015,'hourglass_cradle':.00015,'hourglass_foot':.0002}
+def slim33():
+    I=os.path.join(D,'..','props33','out')
+    for n,t in TOL33.items():
+        head=json.load(open(os.path.join(I,n+'.json'))); raw=open(os.path.join(I,n+'.bin'),'rb').read(); o=0; H=[]; out=[]; a=b=0
+        for name,c,k,*_ in head:
+            q=[]
+            for w in(3,3,4,2): q.append(np.frombuffer(raw,np.float32,c*w,o).reshape(c,w)); o+=c*w*4
+            idx=np.frombuffer(raw,np.uint32,k,o); o+=k*4; p,nn,col,uv=q; a+=k//3; d=np.zeros(k,np.uint32)
+            m=mo.simplify_with_attributes(d,np.ascontiguousarray(idx),np.ascontiguousarray(p),np.ascontiguousarray(np.concatenate([nn,col],1),np.float32),np.array([t/STRAIGHT]*3+[t/PAINT]*4,np.float32),target_index_count=0,target_error=t,options=mo.SIMPLIFY_ERROR_ABSOLUTE)
+            use,new=np.unique(d[:m],return_inverse=True); b+=m//3; H.append([name,len(use),int(m)]); out+=[v[use].tobytes() for v in q]+[new.astype(np.uint32).tobytes()]
+        json.dump(H,open(os.path.join(OUT,'33_'+n+'.json'),'w')); open(os.path.join(OUT,'33_'+n+'.bin'),'wb').write(b''.join(out)); print('  %-20s %7d -> %7d'%(n,a,b))
+if __name__=='__main__' and sys.argv[1:]==['33']: slim33()
+elif __name__=='__main__':
+    n=sys.argv[1:] or [os.path.basename(x)[:-5] for x in glob.glob(os.path.join(IN,'*.json')) if not os.path.basename(x).startswith('place')]; A=B=0
+    for f in n: a,b=slim(f); A+=a; B+=b
+    print('SLIM %d -> %d'%(A,B))

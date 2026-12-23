@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_f36a2"]
+
+[resource]
+script = ExtResource("1_f36a2")
+id = &"thunderstorm"
+title = "Thunderstorm"
+order = 2
+remark = "The sky has opinions tonight, and a drum."
+sand_color = Color(0.41568628, 0.30980393, 0.76862746, 1)
+overcast = 1.0
+sunlight = 0.05
+ambient = 0.65
+fog_density = 0.55
+fog_on_sky = 0.25
+wind = 2.4
+rain = 1.0
+lightning = 1.0
+storm_sound = 0.9
+wind_sound = 0.5
+wildlife = 0.0

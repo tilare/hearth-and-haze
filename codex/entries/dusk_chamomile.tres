@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_d8xuo"]
+
+[resource]
+script = ExtResource("1_d8xuo")
+id = &"dusk_chamomile"
+section = 2
+order = 8
+title = "Dusk Chamomile"
+riddle = "One tin smells of evening. Drink it all, and see who else gets sleepy."
+text = "The candles lowered themselves. The Wizard sat very still, and the cat took this as an invitation."
+trigger = &"tea:dusk_chamomile"

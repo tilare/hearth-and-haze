@@ -1,0 +1,91 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__hammock/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__hammock/001.res" id="round_001"]
+[ext_resource type="Script" path="res://props/hammock.gd" id="1_a4y37"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="7_vgi0k"]
+[ext_resource type="Script" path="res://interaction/seat.gd" id="8_13cov"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/hammock_creak.wav" id="9_cj1wh"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_djeag"]
+size = Vector3(2, 0.3, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cj1wh"]
+size = Vector3(0.16, 1.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p55oi"]
+size = Vector3(0.16, 1.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wbq0"]
+size = Vector3(2.1, 0.55, 0.8)
+
+[node name="Hammock" type="Node3D" unique_id=502677303]
+script = ExtResource("1_a4y37")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1922418416]
+
+[node name="Sling" type="Node3D" parent="Visual" unique_id=221881366]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+
+[node name="Eye" type="Marker3D" parent="Visual/Sling" unique_id=1958429507]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, -0.26, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Sling" unique_id=1226214114]
+mesh = ExtResource("round_000")
+
+[node name="Stand" type="MeshInstance3D" parent="Visual" unique_id=1943426760]
+mesh = ExtResource("round_001")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=804767712]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=902019982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_djeag")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=1536142174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24, 0.75, 0)
+shape = SubResource("BoxShape3D_cj1wh")
+
+[node name="Shape3" type="CollisionShape3D" parent="Body" unique_id=1430582715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.24, 0.75, 0)
+shape = SubResource("BoxShape3D_p55oi")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1625996960]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_vgi0k")
+id = &"hammock"
+prompt = "Lie in the hammock"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=660955284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("BoxShape3D_8wbq0")
+
+[node name="Seat" type="Node3D" parent="." unique_id=959117041 node_paths=PackedStringArray("eye", "exit", "interactable")]
+script = ExtResource("8_13cov")
+eye = NodePath("../Visual/Sling/Eye")
+exit = NodePath("../Exit")
+interactable = NodePath("../Interactable")
+yaw_limit = 2.6179938779914944
+rest_pitch = 0.08726646259971647
+lying = true
+
+[node name="Exit" type="Marker3D" parent="." unique_id=1118476119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.8)
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="." unique_id=383058925]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+stream = ExtResource("9_cj1wh")
+volume_db = -5.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.0
+volume_db = -14.0

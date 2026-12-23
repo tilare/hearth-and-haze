@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"the_ascending_toad"
+section = 3
+order = 4
+title = "The Ascending Toad"
+riddle = "Wide, low, and higher than it has any right to be."
+text = "I showed this page to the toad. It looked at it for a long time, and then asked who else knew."
+trigger = &"constellation:the_ascending_toad"

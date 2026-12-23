@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"passage"
+part = 1
+slot = 1
+revelations = Array[String](["Every door you ever closed is still open on the other side.", "There is no way out of here. There is also no in. It is all just hallway, and it is very fond of you.", "The walls are not closing in. They are leaning over to listen.", "You were never lost. You were being thorough.", "All corridors are the same corridor, wearing different carpets.", "The destination has been behind you the whole time, trying not to laugh.", "Patterns do not repeat. They insist.", "Something made of corridors is delighted that you are in it.", "The hallway is swallowing you with excellent manners.", "These walls have been carved by somebody with a great deal of time and no lunch break."])

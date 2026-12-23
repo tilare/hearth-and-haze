@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_rbyyf"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_276te"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/quill_note.wav" id="3_546lt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_276te"]
+content_margin_left = 22.4
+content_margin_top = 14.0
+content_margin_right = 22.4
+content_margin_bottom = 14.0
+bg_color = Color(0.11372549, 0.06666667, 0.14901961, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.41960785, 0.24705882, 0.42352942, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Hud" type="CanvasLayer" unique_id=1518871636]
+script = ExtResource("1_rbyyf")
+
+[node name="Crosshair" type="Label" parent="." unique_id=326550264]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.45
+anchor_right = 0.55
+anchor_bottom = 0.55
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+text = "•"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="." unique_id=709113713]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.54
+anchor_right = 0.8
+anchor_bottom = 0.6
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SeatHint" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.73
+anchor_right = 0.8
+anchor_bottom = 0.78
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+text = "[Space]  Get up"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Remark" type="Label" parent="." unique_id=175601745]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.8
+anchor_right = 0.8
+anchor_bottom = 0.92
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Shape" type="Label" parent="." unique_id=391032119]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.62
+anchor_right = 0.8
+anchor_bottom = 0.68
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="." unique_id=1251779735]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.93
+anchor_right = 0.9
+anchor_bottom = 0.98
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeanPanel" type="CenterContainer" parent="." unique_id=490974404]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_top = 0.8
+anchor_right = 1.0
+anchor_bottom = 0.99
+mouse_filter = 2
+theme = ExtResource("2_276te")
+
+[node name="Panel" type="PanelContainer" parent="LeanPanel" unique_id=1145530524]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_276te")
+
+[node name="Rows" type="VBoxContainer" parent="LeanPanel/Panel" unique_id=1135044073]
+layout_mode = 2
+
+[node name="LeanText" type="RichTextLabel" parent="LeanPanel/Panel/Rows" unique_id=1908462854]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_colors/default_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="LeanHint" type="Label" parent="LeanPanel/Panel/Rows" unique_id=8870351]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="." unique_id=2033821622]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.03
+anchor_right = 0.98
+anchor_bottom = 0.08
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+text = "The Grimoire is writing something down     [G]"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="NoteSound" type="AudioStreamPlayer" parent="." unique_id=1882013384]
+unique_name_in_owner = true
+stream = ExtResource("3_546lt")
+volume_db = -14.0
+bus = &"Effects"

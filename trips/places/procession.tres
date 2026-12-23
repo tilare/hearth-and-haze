@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"procession"
+part = 1
+slot = 6
+revelations = Array[String](["In each tower sits a wizard who believes that theirs is the only one. You wave. All of them wave.", "The floor has always been moving. You called it Tuesday.", "They are not going anywhere. They are taking everybody along.", "Your tower is the one in the middle. So is everybody's.", "Be gentle when you stamp. Somebody down there has a back.", "It is toads all the way across.", "You have spent years wondering where life was taking you. It turns out it was just walking, and thought you were enjoying the view.", "Every one of them is carrying a tower. There is a light on in all of them.", "So that is what the tower has been standing on.", "They walk on nothing at all, and nothing holds them up beautifully."])

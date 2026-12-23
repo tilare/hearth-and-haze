@@ -1,0 +1,398 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/player__wand/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/player__wand/001.res" id="round_001"]
+[ext_resource type="Script" path="res://player/wand.gd" id="1_wfq5f"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="2_c3g27"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="3_5owec"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_spark.wav" id="7_frs3b"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_gust.wav" id="8_ud1js"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ward.wav" id="9_5owec"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_poke.wav" id="10_10uwe"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ember.wav" id="11_yy8uo"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_pinch.wav" id="12_pgawv"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvnmo"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_d7q8b"]
+radius = 0.013
+height = 0.026
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Gradient" id="Gradient_eo6oj"]
+colors = PackedColorArray(2.6, 1.7, 0.6, 1, 2, 0.45, 0.08, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_guuua"]
+gradient = SubResource("Gradient_eo6oj")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_rmbqx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_b6wh6"]
+curve = SubResource("Curve_rmbqx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5gpyg"]
+emission_shape = 1
+emission_sphere_radius = 0.004
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.55
+gravity = Vector3(0, -1.6, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_b6wh6")
+color_ramp = SubResource("GradientTexture1D_guuua")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40px8"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_wpi80"]
+material = SubResource("StandardMaterial3D_40px8")
+radius = 0.0022
+height = 0.0044
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Curve" id="Curve_yei14"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yy8uo"]
+shading_mode = 0
+albedo_color = Color(0.45, 1, 0.92, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pgawv"]
+radius = 0.012
+height = 0.024
+radial_segments = 16
+rings = 9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7hcf"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_vvys3"]
+radius = 0.026
+height = 0.052
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Curve" id="Curve_7hnq2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_hos0w"]
+colors = PackedColorArray(2.6, 1.7, 0.6, 1, 2, 0.45, 0.08, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l1or6"]
+gradient = SubResource("Gradient_hos0w")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_7ufhj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h31oa"]
+curve = SubResource("Curve_7ufhj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kn7p2"]
+emission_shape = 1
+emission_sphere_radius = 0.012
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.35
+gravity = Vector3(0, -1.1, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_h31oa")
+color_ramp = SubResource("GradientTexture1D_l1or6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xp5g"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_s6ihy"]
+material = SubResource("StandardMaterial3D_8xp5g")
+radius = 0.0034
+height = 0.0068
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Curve" id="Curve_8i1q3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_2pk2o"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_lyb7e"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_0780q"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_4vid2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_bf5ae"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_r36m4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frs3b"]
+shading_mode = 0
+albedo_color = Color(0.45, 1, 0.92, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ud1js"]
+radius = 0.022
+height = 0.044
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Curve" id="Curve_yjt53"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Wand" type="Node3D" unique_id=1075347153]
+script = ExtResource("1_wfq5f")
+
+[node name="Grip" type="Node3D" parent="." unique_id=1066846199]
+unique_name_in_owner = true
+
+[node name="Arm" type="Node3D" parent="Grip"]
+transform = Transform3D(0.8053, -0.4714, -0.3595, 0.5868, 0.72, 0.3705, 0.0842, -0.5093, 0.8565, 0, 0, -0.035)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(0.11065, -0.88118, 0.4576)
+axis = Vector3(0.0842, -0.5093, 0.8565)
+play = 0.5
+index = Vector2(0.4099, 0.8097)
+fingers = Vector2(1.1479, 0.0535)
+thumb = Vector3(0.3575, 0.5427, 0.2949)
+hold = Vector3(0.891, -0.0526, 0.035)
+sleeve_back = 0.03
+
+[node name="Stick" type="MeshInstance3D" parent="Grip" unique_id=251844164]
+material_override = ExtResource("2_c3g27")
+cast_shadow = 0
+mesh = ExtResource("round_000")
+
+[node name="Rings" type="MeshInstance3D" parent="Grip" unique_id=1800101940]
+material_override = ExtResource("3_5owec")
+cast_shadow = 0
+mesh = ExtResource("round_001")
+
+[node name="Tip" type="Node3D" parent="Grip" unique_id=1689824066]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, -0.335)
+
+[node name="TipGlow" type="Node3D" parent="Grip/Tip" unique_id=2079050377]
+unique_name_in_owner = true
+
+[node name="Bead" type="MeshInstance3D" parent="Grip/Tip/TipGlow" unique_id=1850412276]
+material_override = SubResource("StandardMaterial3D_lvnmo")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_d7q8b")
+
+[node name="TipLight" type="OmniLight3D" parent="Grip/Tip" unique_id=1798274252]
+unique_name_in_owner = true
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 1.1
+omni_range = 2.6
+
+[node name="TipSparks" type="GPUParticles3D" parent="Grip/Tip" unique_id=294389221]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 0.38
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_5gpyg")
+draw_pass_1 = SubResource("SphereMesh_wpi80")
+
+[node name="Ribbon" type="Trail3D" parent="Grip/Tip" unique_id=283900411]
+unique_name_in_owner = true
+cast_shadow = 0
+lifetime = 0.34
+width = 0.02
+width_curve = SubResource("Curve_yei14")
+color = Color(0.3, 0.42, 0.5, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="WardGlow" type="Node3D" parent="Grip/Tip" unique_id=764823249]
+unique_name_in_owner = true
+
+[node name="Bead" type="MeshInstance3D" parent="Grip/Tip/WardGlow" unique_id=763107240]
+material_override = SubResource("StandardMaterial3D_yy8uo")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_pgawv")
+
+[node name="Spark" type="Node3D" parent="." unique_id=1706857022]
+unique_name_in_owner = true
+
+[node name="Bead" type="MeshInstance3D" parent="Spark" unique_id=1192716592]
+material_override = SubResource("StandardMaterial3D_b7hcf")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_vvys3")
+
+[node name="SparkLight" type="OmniLight3D" parent="Spark" unique_id=109270025]
+light_color = Color(1, 0.58, 0.24, 1)
+light_energy = 1.8
+omni_range = 3.2
+
+[node name="Tail" type="Trail3D" parent="Spark" unique_id=1116719010]
+cast_shadow = 0
+lifetime = 0.16
+width = 0.04
+width_curve = SubResource("Curve_7hnq2")
+color = Color(2.4, 0.95, 0.22, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="SparkTrail" type="GPUParticles3D" parent="Spark" unique_id=1794673538]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 46
+lifetime = 0.55
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_kn7p2")
+draw_pass_1 = SubResource("SphereMesh_s6ihy")
+
+[node name="Gust" type="Node3D" parent="." unique_id=2119655821]
+unique_name_in_owner = true
+
+[node name="Streak" type="Trail3D" parent="Gust" unique_id=74364231]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.036
+width_curve = SubResource("Curve_8i1q3")
+color = Color(0.294, 0.364, 0.42000002, 0.7)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak2" type="Trail3D" parent="Gust" unique_id=2119550599]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.048
+width_curve = SubResource("Curve_2pk2o")
+color = Color(0.357, 0.442, 0.51000005, 0.85)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak3" type="Trail3D" parent="Gust" unique_id=235195034]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.06
+width_curve = SubResource("Curve_lyb7e")
+color = Color(0.42, 0.52, 0.6, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak4" type="Trail3D" parent="Gust" unique_id=668561236]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.036
+width_curve = SubResource("Curve_0780q")
+color = Color(0.294, 0.364, 0.42000002, 0.7)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak5" type="Trail3D" parent="Gust" unique_id=662223435]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.048
+width_curve = SubResource("Curve_4vid2")
+color = Color(0.357, 0.442, 0.51000005, 0.85)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak6" type="Trail3D" parent="Gust" unique_id=1257473513]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.06
+width_curve = SubResource("Curve_bf5ae")
+color = Color(0.42, 0.52, 0.6, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="Streak7" type="Trail3D" parent="Gust" unique_id=840738876]
+cast_shadow = 0
+lifetime = 0.36
+width = 0.036
+width_curve = SubResource("Curve_r36m4")
+color = Color(0.294, 0.364, 0.42000002, 0.7)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="SparkSound" type="AudioStreamPlayer" parent="." unique_id=413815283]
+unique_name_in_owner = true
+stream = ExtResource("7_frs3b")
+volume_db = -1.0
+bus = &"Effects"
+
+[node name="GustSound" type="AudioStreamPlayer" parent="." unique_id=711441385]
+unique_name_in_owner = true
+stream = ExtResource("8_ud1js")
+volume_db = -1.0
+bus = &"Effects"
+
+[node name="Drop" type="Node3D" parent="." unique_id=795662732]
+unique_name_in_owner = true
+
+[node name="Bead" type="MeshInstance3D" parent="Drop" unique_id=565267233]
+material_override = SubResource("StandardMaterial3D_frs3b")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ud1js")
+
+[node name="DropTail" type="Trail3D" parent="Drop" unique_id=250787237]
+unique_name_in_owner = true
+lifetime = 0.16
+width = 0.034
+width_curve = SubResource("Curve_yjt53")
+color = Color(0.3, 1.5, 1.3, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="WardSound" type="AudioStreamPlayer" parent="." unique_id=1667958584]
+unique_name_in_owner = true
+stream = ExtResource("9_5owec")
+volume_db = -2.0
+bus = &"Effects"
+
+[node name="PokeSound" type="AudioStreamPlayer" parent="." unique_id=1085358639]
+unique_name_in_owner = true
+stream = ExtResource("10_10uwe")
+volume_db = -3.0
+bus = &"Effects"
+
+[node name="EmberSound" type="AudioStreamPlayer" parent="." unique_id=1947076207]
+unique_name_in_owner = true
+stream = ExtResource("11_yy8uo")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="PinchSound" type="AudioStreamPlayer" parent="." unique_id=1503301070]
+unique_name_in_owner = true
+stream = ExtResource("12_pgawv")
+volume_db = -5.0
+bus = &"Effects"

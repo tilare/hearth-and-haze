@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"waders"
+slot = 5
+order = 37
+title = "The waders"
+text = "They held the river for a while. Now they hold you, and miss it."
+found_by = "catch/waders"
+riddle = "They are standing in the river without anybody in them."
+color = Color(0.301960784, 0.478431373, 0.321568627, 1)
+shade = Color(0.788235294, 0.635294118, 0.247058824, 1)

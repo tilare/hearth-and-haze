@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecordData" format=3]
+
+[ext_resource type="Script" path="res://records/record_data.gd" id="1_jmo7b"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/kings_feast.wav" id="2_lcpaf"]
+
+[resource]
+script = ExtResource("1_jmo7b")
+title = "King's Feast"
+style = "Medieval"
+credit = "RandomMind"
+remark = "You were not invited. You were, however, sent the record."
+label_color = Color(0.41960785, 0.20784314, 0.3764706, 1)
+volume_db = 5.0
+stream = ExtResource("2_lcpaf")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SmokeShapeData" format=3]
+
+[ext_resource type="PackedScene" path="res://smoke/shapes/puff.tscn" id="1_we2ha"]
+[ext_resource type="Script" path="res://smoke/smoke_shape_data.gd" id="2_w1gcg"]
+
+[resource]
+script = ExtResource("2_w1gcg")
+id = &"puff"
+title = "Puff"
+scene = ExtResource("1_we2ha")
+lifetime = 3.4
+sizes = Vector2(0.7, 1.5)
+speeds = Vector2(0.75, 0.5)

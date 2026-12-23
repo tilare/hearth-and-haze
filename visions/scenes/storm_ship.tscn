@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_waves.res" id="made_orb_waves"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_ih6h4"]
+[ext_resource type="Material" path="res://materials/lilac.tres" id="2_ulxsq"]
+[ext_resource type="ArrayMesh" path="res://smoke/meshes/ship.res" id="3_s05vl"]
+[sub_resource type="Environment" id="Environment_ub4lm"]
+background_mode = 1
+background_color = Color(0.16470589, 0.19215687, 0.28235295, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.33333334, 0.38039216, 0.5411765, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.16470589, 0.19215687, 0.28235295, 1)
+fog_density = 0.05
+
+[node name="StormShip" type="Node3D" unique_id=342442453 node_paths=PackedStringArray("hopping", "drifting")]
+script = ExtResource("1_ih6h4")
+hopping = NodePath("Hopping")
+hop_height = 0.22
+hop_speed = 0.9
+drifting = NodePath("Drifting")
+drift = Vector3(0.5, 0, 0)
+drift_span = 4.0
+camera_sway = Vector3(0.1, 0.12, 0)
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1268046846]
+environment = SubResource("Environment_ub4lm")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1202237500]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(0.72156864, 0.76862746, 1, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=271796041]
+transform = Transform3D(1, 0, 0, 0, 0.99852633, 0.054267738, 0, -0.054267738, 0.99852633, 0, 1, 4.6)
+current = true
+fov = 44.0
+
+[node name="Hopping" type="Node3D" parent="." unique_id=1356798976]
+
+[node name="Ship" type="Node3D" parent="Hopping" unique_id=1027595739]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 0, 0.55, 0)
+
+[node name="Hull" type="MeshInstance3D" parent="Hopping/Ship" unique_id=636910933]
+transform = Transform3D(3.383246, 0, 0, 0, 3.383246, 0, 0, 0, 3.383246, 0.0065644705, -0.578535, 0.15418859)
+material_override = ExtResource("2_ulxsq")
+mesh = ExtResource("3_s05vl")
+
+[node name="Drifting" type="Node3D" parent="." unique_id=1421411378]
+
+[node name="Wave" type="MeshInstance3D" parent="Drifting" unique_id=1695483021]
+mesh = ExtResource("made_orb_waves")
+

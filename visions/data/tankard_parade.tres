@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/tankard_parade.tscn" id="1_25iwe"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_s0td6"]
+
+[resource]
+script = ExtResource("2_s0td6")
+id = &"tankard_parade"
+text = "A parade of tankards, all of them full, marching toward you.
+They never arrive. This is what the orb does instead of jokes."
+scene = ExtResource("1_25iwe")
+needs = Array[StringName]([&"buzz:beer"])

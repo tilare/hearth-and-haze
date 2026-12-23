@@ -1,0 +1,561 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_under.res" id="made_terrace_under"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/012.res" id="round_012"]
+[ext_resource type="Material" path="res://materials/stone.tres" id="1_mo33c"]
+[ext_resource type="Script" path="res://room/sway.gd" id="8_ep4ik"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_clay.wav" id="snd_bump_clay"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dyd17"]
+size = Vector3(0.8985998, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8axk5"]
+size = Vector3(0.89859957, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebul2"]
+size = Vector3(0.8985999, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sgeq4"]
+size = Vector3(0.8985996, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bxail"]
+size = Vector3(0.8985996, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qvrlx"]
+size = Vector3(0.8985999, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2vet"]
+size = Vector3(0.89859957, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xej2q"]
+size = Vector3(0.8985998, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5v3u1"]
+size = Vector3(0.8985997, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3cd0u"]
+size = Vector3(0.89859974, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r6g5j"]
+size = Vector3(0.8985997, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_titfk"]
+size = Vector3(0.8185998, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_768ho"]
+size = Vector3(0.8185996, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2c1x"]
+size = Vector3(0.81859994, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jj5w7"]
+size = Vector3(0.81859964, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qldww"]
+size = Vector3(0.81859964, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_necy1"]
+size = Vector3(0.81859994, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r45cq"]
+size = Vector3(0.8185996, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4vfw"]
+size = Vector3(0.8185998, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3m2vh"]
+size = Vector3(0.8185997, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pthsi"]
+size = Vector3(0.81859976, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7o83b"]
+size = Vector3(0.8185997, 1.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q6051"]
+size = Vector3(0.42, 0.36, 0.42)
+
+[sub_resource type="BoxShape3D" id="terrace_0"]
+size = Vector3(0.5309, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_1"]
+size = Vector3(0.4509, 1.05, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_2"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_3"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_4"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_5"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_6"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_7"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_8"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_9"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_10"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_11"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_12"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_13"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_14"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_15"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_16"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_17"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_18"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_19"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_20"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_21"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_22"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_23"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_24"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_25"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_26"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_27"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_28"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_29"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_30"]
+size = Vector3(0.8864, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="terrace_31"]
+size = Vector3(0.8064, 0.82, 0.2)
+
+[node name="Balcony" type="Node3D" unique_id=796816319]
+
+[node name="BalconyFloor" type="CSGCombiner3D" parent="." unique_id=357729380]
+use_collision = true
+collision_mask = 0
+
+[node name="Slab" type="CSGCylinder3D" parent="BalconyFloor" unique_id=578852687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185, -5.9)
+radius = 3.3
+height = 0.35
+sides = 28
+smooth_faces = false
+material = ExtResource("1_mo33c")
+
+[node name="Corbel" type="CSGCylinder3D" parent="BalconyFloor" unique_id=1605453283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -5.9)
+radius = 2.95
+height = 0.5
+sides = 20
+smooth_faces = false
+material = ExtResource("1_mo33c")
+
+[node name="Corbel2" type="CSGCylinder3D" parent="BalconyFloor" unique_id=1064179565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, -5.9)
+radius = 2.4
+height = 0.7
+sides = 20
+smooth_faces = false
+material = ExtResource("1_mo33c")
+
+[node name="Corbel3" type="CSGCylinder3D" parent="BalconyFloor" unique_id=487785073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, -5.9)
+radius = 1.7
+height = 0.8
+sides = 20
+smooth_faces = false
+material = ExtResource("1_mo33c")
+
+[node name="BalconyLimit" type="StaticBody3D" parent="." unique_id=1476374879]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape4" type="CollisionShape3D" parent="BalconyLimit" unique_id=901449908]
+transform = Transform3D(0.63607824, 0, 0.77162457, 0, 1, 0, -0.77162457, 0, 0.63607824, -2.3730993, 2.5, -7.8562326)
+shape = SubResource("BoxShape3D_dyd17")
+
+[node name="Shape5" type="CollisionShape3D" parent="BalconyLimit" unique_id=254590368]
+transform = Transform3D(0.80828357, 0, 0.5887934, 0, 1, 0, -0.5887934, 0, 0.80828357, -1.8108096, 2.5, -8.385843)
+shape = SubResource("BoxShape3D_8axk5")
+
+[node name="Shape6" type="CollisionShape3D" parent="BalconyLimit" unique_id=532831633]
+transform = Transform3D(0.9295009, 0, 0.3688199, 0, 1, 0, -0.3688199, 0, 0.9295009, -1.1342903, 2.5, -8.758642)
+shape = SubResource("BoxShape3D_ebul2")
+
+[node name="Shape7" type="CollisionShape3D" parent="BalconyLimit" unique_id=2079677065]
+transform = Transform3D(0.99208343, 0, 0.1255806, 0, 1, 0, -0.1255806, 0, 0.99208343, -0.38621792, 2.5, -8.951112)
+shape = SubResource("BoxShape3D_sgeq4")
+
+[node name="Shape8" type="CollisionShape3D" parent="BalconyLimit" unique_id=231262773]
+transform = Transform3D(0.99208343, 0, -0.1255806, 0, 1, 0, 0.1255806, 0, 0.99208343, 0.38621792, 2.5, -8.951112)
+shape = SubResource("BoxShape3D_bxail")
+
+[node name="Shape9" type="CollisionShape3D" parent="BalconyLimit" unique_id=866854964]
+transform = Transform3D(0.9295009, 0, -0.3688199, 0, 1, 0, 0.3688199, 0, 0.9295009, 1.1342903, 2.5, -8.758642)
+shape = SubResource("BoxShape3D_qvrlx")
+
+[node name="Shape10" type="CollisionShape3D" parent="BalconyLimit" unique_id=1756499594]
+transform = Transform3D(0.80828357, 0, -0.5887934, 0, 1, 0, 0.5887934, 0, 0.80828357, 1.8108096, 2.5, -8.385843)
+shape = SubResource("BoxShape3D_v2vet")
+
+[node name="Shape11" type="CollisionShape3D" parent="BalconyLimit" unique_id=81085349]
+transform = Transform3D(0.63607824, 0, -0.77162457, 0, 1, 0, 0.77162457, 0, 0.63607824, 2.3730993, 2.5, -7.8562326)
+shape = SubResource("BoxShape3D_xej2q")
+
+[node name="Shape12" type="CollisionShape3D" parent="BalconyLimit" unique_id=1468375976]
+transform = Transform3D(0.4237478, 0, -0.9057802, 0, 1, 0, 0.9057802, 0, 0.4237478, 2.7856896, 2.5, -7.203219)
+shape = SubResource("BoxShape3D_5v3u1")
+
+[node name="Shape13" type="CollisionShape3D" parent="BalconyLimit" unique_id=2050344227]
+transform = Transform3D(0.18468657, 0, -0.98279744, 0, 1, 0, 0.98279744, 0, 0.18468657, 3.022553, 2.5, -6.4679956)
+shape = SubResource("BoxShape3D_3cd0u")
+
+[node name="Shape14" type="CollisionShape3D" parent="BalconyLimit" unique_id=130086179]
+transform = Transform3D(-0.06602504, 0, -0.997818, 0, 1, 0, 0.997818, 0, -0.06602504, 3.068748, 2.5, -5.6969423)
+shape = SubResource("BoxShape3D_r6g5j")
+
+[node name="RailBody" type="StaticBody3D" parent="." unique_id=473546413]
+collision_mask = 0
+
+[node name="Shape4" type="CollisionShape3D" parent="RailBody" unique_id=875373506]
+transform = Transform3D(0.63607824, 0, 0.77162457, 0, 1, 0, -0.77162457, 0, 0.63607824, -2.3730993, 0.53, -7.8562326)
+shape = SubResource("BoxShape3D_titfk")
+
+[node name="Shape5" type="CollisionShape3D" parent="RailBody" unique_id=2045253070]
+transform = Transform3D(0.80828357, 0, 0.5887934, 0, 1, 0, -0.5887934, 0, 0.80828357, -1.8108096, 0.53, -8.385843)
+shape = SubResource("BoxShape3D_768ho")
+
+[node name="Shape6" type="CollisionShape3D" parent="RailBody" unique_id=281212385]
+transform = Transform3D(0.9295009, 0, 0.3688199, 0, 1, 0, -0.3688199, 0, 0.9295009, -1.1342903, 0.53, -8.758642)
+shape = SubResource("BoxShape3D_o2c1x")
+
+[node name="Shape7" type="CollisionShape3D" parent="RailBody" unique_id=899518893]
+transform = Transform3D(0.99208343, 0, 0.1255806, 0, 1, 0, -0.1255806, 0, 0.99208343, -0.38621792, 0.53, -8.951112)
+shape = SubResource("BoxShape3D_jj5w7")
+
+[node name="Shape8" type="CollisionShape3D" parent="RailBody" unique_id=881938417]
+transform = Transform3D(0.99208343, 0, -0.1255806, 0, 1, 0, 0.1255806, 0, 0.99208343, 0.38621792, 0.53, -8.951112)
+shape = SubResource("BoxShape3D_qldww")
+
+[node name="Shape9" type="CollisionShape3D" parent="RailBody" unique_id=1903252720]
+transform = Transform3D(0.9295009, 0, -0.3688199, 0, 1, 0, 0.3688199, 0, 0.9295009, 1.1342903, 0.53, -8.758642)
+shape = SubResource("BoxShape3D_necy1")
+
+[node name="Shape10" type="CollisionShape3D" parent="RailBody" unique_id=72202842]
+transform = Transform3D(0.80828357, 0, -0.5887934, 0, 1, 0, 0.5887934, 0, 0.80828357, 1.8108096, 0.53, -8.385843)
+shape = SubResource("BoxShape3D_r45cq")
+
+[node name="Shape11" type="CollisionShape3D" parent="RailBody" unique_id=1094311471]
+transform = Transform3D(0.63607824, 0, -0.77162457, 0, 1, 0, 0.77162457, 0, 0.63607824, 2.3730993, 0.53, -7.8562326)
+shape = SubResource("BoxShape3D_k4vfw")
+
+[node name="Shape12" type="CollisionShape3D" parent="RailBody" unique_id=485554854]
+transform = Transform3D(0.4237478, 0, -0.9057802, 0, 1, 0, 0.9057802, 0, 0.4237478, 2.7856896, 0.53, -7.203219)
+shape = SubResource("BoxShape3D_3m2vh")
+
+[node name="Shape13" type="CollisionShape3D" parent="RailBody" unique_id=1614578479]
+transform = Transform3D(0.18468657, 0, -0.98279744, 0, 1, 0, 0.98279744, 0, 0.18468657, 3.022553, 0.53, -6.4679956)
+shape = SubResource("BoxShape3D_pthsi")
+
+[node name="Shape14" type="CollisionShape3D" parent="RailBody" unique_id=487767168]
+transform = Transform3D(-0.06602504, 0, -0.997818, 0, 1, 0, 0.997818, 0, -0.06602504, 3.068748, 0.53, -5.6969423)
+shape = SubResource("BoxShape3D_7o83b")
+
+[node name="Railing" type="MeshInstance3D" parent="." unique_id=1971950845]
+mesh = ExtResource("made_balcony_rail")
+
+[node name="Cover" type="Node3D" parent="." unique_id=954520234]
+
+[node name="Roof" type="MeshInstance3D" parent="Cover" unique_id=1053746671]
+layers = 4
+mesh = ExtResource("round_001")
+
+[node name="WindChime" type="Node3D" parent="Cover" unique_id=1168330477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4237509, 2.6868117, -8.483686)
+script = ExtResource("8_ep4ik")
+length = 0.45
+lightness = 1.4
+
+[node name="Model" type="MeshInstance3D" parent="Cover/WindChime" unique_id=1599079093]
+layers = 4
+mesh = ExtResource("round_002")
+
+[node name="HangingFern" type="Node3D" parent="Cover" unique_id=42181180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1567179, 2.6868117, -8.613762)
+script = ExtResource("8_ep4ik")
+length = 0.5
+lightness = 0.35
+
+[node name="Model" type="MeshInstance3D" parent="Cover/HangingFern" unique_id=1865767711]
+layers = 4
+mesh = ExtResource("round_003")
+
+[node name="HangingFern2" type="Node3D" parent="Cover" unique_id=858367847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8846147, 2.6868117, -6.517656)
+script = ExtResource("8_ep4ik")
+length = 0.5
+lightness = 0.35
+
+[node name="Model" type="MeshInstance3D" parent="Cover/HangingFern2" unique_id=441422660]
+layers = 4
+mesh = ExtResource("round_004")
+
+[node name="WashingLine" type="MeshInstance3D" parent="." unique_id=935455793]
+transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 4.21472, 0.00000, 0.27192)
+mesh = ExtResource("round_005")
+
+[node name="Sock1" type="Node3D" parent="." unique_id=1597477359]
+transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.53187, 1.95070, -6.32674)
+script = ExtResource("8_ep4ik")
+length = 0.17
+lightness = 1.5
+
+[node name="Model" type="MeshInstance3D" parent="Sock1" unique_id=406335461]
+mesh = ExtResource("round_006")
+
+[node name="Sock2" type="Node3D" parent="." unique_id=978070422]
+transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.56375, 1.89222, -6.70347)
+script = ExtResource("8_ep4ik")
+length = 0.17
+lightness = 1.5
+
+[node name="Model" type="MeshInstance3D" parent="Sock2" unique_id=600621250]
+mesh = ExtResource("round_007")
+
+[node name="Sock3" type="Node3D" parent="." unique_id=1779262172]
+transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.59562, 1.89324, -7.08021)
+script = ExtResource("8_ep4ik")
+length = 0.09350000000000001
+lightness = 1.5
+
+[node name="Model" type="MeshInstance3D" parent="Sock3" unique_id=1238913444]
+mesh = ExtResource("round_008")
+
+[node name="Planter" type="MeshInstance3D" parent="." unique_id=493300752]
+mesh = ExtResource("round_009")
+
+[node name="Planter2" type="MeshInstance3D" parent="." unique_id=1683547528]
+mesh = ExtResource("round_010")
+
+[node name="LemonTree" type="MeshInstance3D" parent="." unique_id=1404612232]
+mesh = ExtResource("round_011")
+
+[node name="LemonTreeBody" type="StaticBody3D" parent="." unique_id=839607181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.18, -6.1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LemonTreeBody" unique_id=2048554461]
+shape = SubResource("BoxShape3D_q6051")
+
+[node name="Rug" type="MeshInstance3D" parent="." unique_id=426486790]
+mesh = ExtResource("round_012")
+
+[node name="Terrace1" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.125333, 0, 0.992115, 0, 1, 0, -0.992115, 0, -0.125333, -3.0688, 2.5, -5.5123)
+shape = SubResource("terrace_0")
+
+[node name="Terrace1" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.125333, 0, 0.992115, 0, 1, 0, -0.992115, 0, -0.125333, -3.0688, 0.525, -5.5123)
+shape = SubResource("terrace_1")
+
+[node name="Terrace2" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.774544, 0, -0.632520, 0, 1, 0, 0.632520, 0, -0.774544, -3.3919, 2.5, -5.4844)
+shape = SubResource("terrace_2")
+
+[node name="Terrace2" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.774544, 0, -0.632520, 0, 1, 0, 0.632520, 0, -0.774544, -3.3919, 0.41, -5.4844)
+shape = SubResource("terrace_3")
+
+[node name="Terrace3" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.947194, 0, -0.320662, 0, 1, 0, 0.320662, 0, -0.947194, -4.0516, 2.5, -5.1191)
+shape = SubResource("terrace_4")
+
+[node name="Terrace3" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.947194, 0, -0.320662, 0, 1, 0, 0.320662, 0, -0.947194, -4.0516, 0.41, -5.1191)
+shape = SubResource("terrace_5")
+
+[node name="Terrace4" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.999490, 0, 0.031941, 0, 1, 0, -0.031941, 0, -0.999490, -4.7976, 2.5, -5.0085)
+shape = SubResource("terrace_6")
+
+[node name="Terrace4" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.999490, 0, 0.031941, 0, 1, 0, -0.031941, 0, -0.999490, -4.7976, 0.41, -5.0085)
+shape = SubResource("terrace_7")
+
+[node name="Terrace5" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.924787, 0, 0.380485, 0, 1, 0, -0.380485, 0, -0.924787, -5.5349, 2.5, -5.1665)
+shape = SubResource("terrace_8")
+
+[node name="Terrace5" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.924787, 0, 0.380485, 0, 1, 0, -0.380485, 0, -0.924787, -5.5349, 0.41, -5.1665)
+shape = SubResource("terrace_9")
+
+[node name="Terrace6" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.732578, 0, 0.680683, 0, 1, 0, -0.680683, 0, -0.732578, -6.1700, 2.5, -5.5732)
+shape = SubResource("terrace_10")
+
+[node name="Terrace6" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.732578, 0, 0.680683, 0, 1, 0, -0.680683, 0, -0.732578, -6.1700, 0.41, -5.5732)
+shape = SubResource("terrace_11")
+
+[node name="Terrace7" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.447285, 0, 0.894391, 0, 1, 0, -0.894391, 0, -0.447285, -6.6222, 2.5, -6.1767)
+shape = SubResource("terrace_12")
+
+[node name="Terrace7" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.447285, 0, 0.894391, 0, 1, 0, -0.894391, 0, -0.447285, -6.6222, 0.41, -6.1767)
+shape = SubResource("terrace_13")
+
+[node name="Terrace8" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(-0.105159, 0, 0.994455, 0, 1, 0, -0.994455, 0, -0.105159, -6.8338, 2.5, -6.9005)
+shape = SubResource("terrace_14")
+
+[node name="Terrace8" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(-0.105159, 0, 0.994455, 0, 1, 0, -0.994455, 0, -0.105159, -6.8338, 0.41, -6.9005)
+shape = SubResource("terrace_15")
+
+[node name="Terrace9" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.250330, 0, 0.968161, 0, 1, 0, -0.968161, 0, 0.250330, -6.7782, 2.5, -7.6526)
+shape = SubResource("terrace_16")
+
+[node name="Terrace9" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.250330, 0, 0.968161, 0, 1, 0, -0.968161, 0, 0.250330, -6.7782, 0.41, -7.6526)
+shape = SubResource("terrace_17")
+
+[node name="Terrace10" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.574011, 0, 0.818848, 0, 1, 0, -0.818848, 0, 0.574011, -6.4623, 2.5, -8.3374)
+shape = SubResource("terrace_18")
+
+[node name="Terrace10" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.574011, 0, 0.818848, 0, 1, 0, -0.818848, 0, 0.574011, -6.4623, 0.41, -8.3374)
+shape = SubResource("terrace_19")
+
+[node name="Terrace11" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.824755, 0, 0.565490, 0, 1, 0, -0.565490, 0, 0.824755, -5.9263, 2.5, -8.8678)
+shape = SubResource("terrace_20")
+
+[node name="Terrace11" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.824755, 0, 0.565490, 0, 1, 0, -0.565490, 0, 0.824755, -5.9263, 0.41, -8.8678)
+shape = SubResource("terrace_21")
+
+[node name="Terrace12" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.970704, 0, 0.240278, 0, 1, 0, -0.240278, 0, 0.970704, -5.2383, 2.5, -9.1766)
+shape = SubResource("terrace_22")
+
+[node name="Terrace12" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.970704, 0, 0.240278, 0, 1, 0, -0.240278, 0, 0.970704, -5.2383, 0.41, -9.1766)
+shape = SubResource("terrace_23")
+
+[node name="Terrace13" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.993312, 0, -0.115464, 0, 1, 0, 0.115464, 0, 0.993312, -4.4857, 2.5, -9.2244)
+shape = SubResource("terrace_24")
+
+[node name="Terrace13" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.993312, 0, -0.115464, 0, 1, 0, 0.115464, 0, 0.993312, -4.4857, 0.41, -9.2244)
+shape = SubResource("terrace_25")
+
+[node name="Terrace14" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.889706, 0, -0.456534, 0, 1, 0, 0.456534, 0, 0.889706, -3.7642, 2.5, -9.0052)
+shape = SubResource("terrace_26")
+
+[node name="Terrace14" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.889706, 0, -0.456534, 0, 1, 0, 0.456534, 0, 0.889706, -3.7642, 0.41, -9.0052)
+shape = SubResource("terrace_27")
+
+[node name="Terrace15" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.673051, 0, -0.739596, 0, 1, 0, 0.739596, 0, 0.673051, -3.1653, 2.5, -8.5469)
+shape = SubResource("terrace_28")
+
+[node name="Terrace15" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.673051, 0, -0.739596, 0, 1, 0, 0.739596, 0, 0.673051, -3.1653, 0.41, -8.5469)
+shape = SubResource("terrace_29")
+
+[node name="Terrace16" type="CollisionShape3D" parent="BalconyLimit"]
+transform = Transform3D(0.370876, 0, -0.928683, 0, 1, 0, 0.928683, 0, 0.370876, -2.7653, 2.5, -7.9076)
+shape = SubResource("terrace_30")
+
+[node name="Terrace16" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.370876, 0, -0.928683, 0, 1, 0, 0.928683, 0, 0.370876, -2.7653, 0.41, -7.9076)
+shape = SubResource("terrace_31")
+
+[node name="TerraceSlab" type="CSGCylinder3D" parent="BalconyFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.73, -0.185, -7.123)
+radius = 2.3
+height = 0.35
+sides = 40
+material = ExtResource("1_mo33c")
+
+[node name="TerraceRailing" type="MeshInstance3D" parent="."]
+mesh = ExtResource("made_terrace_rail")
+
+[node name="TerraceFloor" type="MeshInstance3D" parent="."]
+mesh = ExtResource("made_terrace_floor")
+
+[node name="TerraceUnder" type="MeshInstance3D" parent="."]
+mesh = ExtResource("made_terrace_under")
+
+[node name="LemonBump" type="Node3D" parent="." node_paths=PackedStringArray("body", "target")]
+script = ExtResource("bump_script")
+body = NodePath("../LemonTreeBody")
+target = NodePath("../LemonTree")
+tilt = 2.6
+sound = ExtResource("snd_bump_clay")
+volume_db = -15.0

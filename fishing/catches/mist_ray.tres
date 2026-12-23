@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/mist_ray.tscn" id="1_0xhni"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_gh3dt"]
+
+[resource]
+script = ExtResource("2_gh3dt")
+id = &"mist_ray"
+title = "A mist ray"
+text = "It does not live in the water. It was passing the hole, minding its own weather."
+kind = 2
+scene = ExtResource("1_0xhni")
+needs = Array[StringName]([&"weather:mist"])
+swimming_size = 0.5
+pace = 0.06

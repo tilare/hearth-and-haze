@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://fishing/fish.gdshader" id="1_icarl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_icarl")
+shader_parameter/albedo = Color(0.7254902, 0.7019608, 0.6156863, 1)
+shader_parameter/roughness = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.9490196, 0.76862746, 1)
+shader_parameter/emission_energy = 0.25
+shader_parameter/wave = 0.14
+shader_parameter/waves_per_meter = 13.0

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://fishing/weed.gdshader" id="1_rhefl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rhefl")
+shader_parameter/albedo = Color(0.24705882, 0.6039216, 0.54901963, 1)
+shader_parameter/roughness = 0.8
+shader_parameter/root_y = -0.36

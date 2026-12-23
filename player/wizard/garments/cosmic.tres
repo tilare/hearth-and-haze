@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cosmic"
+slot = 0
+order = 7
+title = "The color of the last star"
+text = "You brought it back from the tincture. Nobody saw you pack."
+found_by = "codex/star_tincture"
+riddle = "It is hanging in the sky. Drink something that knows the way."
+color = Color(0.168627451, 0.11372549, 0.368627451, 1)
+shade = Color(0.0509803922, 0.0392156863, 0.168627451, 1)
+band = Color(0.109803922, 0.0784313725, 0.31372549, 1)
+lining = Color(0.290196078, 0.164705882, 0.525490196, 1)
+metal = Color(1, 0.91372549, 0.658823529, 1)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="1_0snjh"]
+
+[resource]
+script = ExtResource("1_0snjh")
+id = &"button"
+order = 99
+title = "A Button"
+text = "The raven is out of ideas, but it pays its debts. Into the cup with it."

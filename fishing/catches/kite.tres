@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/kite.tscn" id="1_enidg"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_heekd"]
+
+[resource]
+script = ExtResource("2_heekd")
+id = &"kite"
+title = "A kite"
+text = "It was already on the way out. You merely helped."
+scene = ExtResource("1_enidg")

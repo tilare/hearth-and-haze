@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/tiny_rod.tscn" id="1_nb56d"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_c6asj"]
+
+[resource]
+script = ExtResource("2_c6asj")
+id = &"tiny_rod"
+title = "A very small fishing rod"
+text = "Its line runs back down. You feel a gentle tug."
+scene = ExtResource("1_nb56d")

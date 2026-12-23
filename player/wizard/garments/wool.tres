@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wool"
+slot = 4
+order = 31
+title = "Undyed wool"
+text = "They itch, which keeps you awake, which you hold against them."
+color = Color(0.803921569, 0.749019608, 0.643137255, 1)
+band = Color(0.803921569, 0.749019608, 0.643137255, 1)
+striped = false

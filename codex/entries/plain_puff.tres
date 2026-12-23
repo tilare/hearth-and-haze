@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"plain_puff"
+section = 0
+order = 0
+title = "The Plain Puff"
+riddle = "Before any trick there is a breath with no ideas in it."
+text = "The Wizard exhaled. It was smoke-shaped. Every master began here, and most of them had the sense to stop."
+trigger = &"puffed"

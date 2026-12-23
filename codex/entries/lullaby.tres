@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"lullaby"
+section = 4
+order = 0
+title = "Lullaby for a Fireplace"
+riddle = "Five steps down the stairs, and then the fire yawns."
+text = "The flames lay down like dogs. The Wizard then forgot the ending, so they are still waiting for it."
+trigger = &"melody:lullaby"

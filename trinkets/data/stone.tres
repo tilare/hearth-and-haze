@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/stone.tscn" id="1_i4pl6"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_tuy8d"]
+
+[resource]
+script = ExtResource("2_tuy8d")
+id = &"stone"
+order = 1
+title = "A Stone with a Face"
+text = "The face came with the stone. It looks as if you have interrupted it."
+scene = ExtResource("1_i4pl6")

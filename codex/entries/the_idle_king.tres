@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"the_idle_king"
+section = 3
+order = 0
+title = "The Idle King"
+riddle = "Seven stars have been sitting down since before there were chairs."
+text = "He has ruled the winter sky for an age without once getting up. The Wizard calls him an influence."
+trigger = &"constellation:the_idle_king"

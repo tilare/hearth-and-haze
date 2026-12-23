@@ -1,0 +1,125 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/005.res" id="round_005"]
+[ext_resource type="Script" path="res://items/watering_can.gd" id="1_v5dku"]
+[ext_resource type="Material" path="res://materials/brass.tres" id="2_j38ml"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="3_ydvei"]
+[ext_resource type="Material" path="res://materials/ink.tres" id="4_ykbeg"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/water_pour.wav" id="8_i58ro"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="Gradient" id="Gradient_enw42"]
+colors = PackedColorArray(0.62, 0.82, 1, 0.85, 0.7, 0.88, 1, 0.5)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_i54tj"]
+gradient = SubResource("Gradient_enw42")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_rr2lp"]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6mh35"]
+curve = SubResource("Curve_rr2lp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3r81n"]
+emission_shape = 1
+emission_sphere_radius = 0.016
+angle_max = 360.0
+direction = Vector3(0, 0.35, -1)
+spread = 2.5
+initial_velocity_min = 0.55
+initial_velocity_max = 0.8
+gravity = Vector3(0, -7.5, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_6mh35")
+color_ramp = SubResource("GradientTexture1D_i54tj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cswti"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_5mypn"]
+material = SubResource("StandardMaterial3D_cswti")
+radius = 0.0095
+height = 0.019
+radial_segments = 16
+rings = 9
+
+[node name="WateringCan" type="Node3D" unique_id=1308018630]
+script = ExtResource("1_v5dku")
+hint = "[Left mouse]  Hold to pour        [Right mouse]  Put away"
+rest_position = Vector3(0.27, -0.36, -0.52)
+rest_degrees = Vector3(6, 10, 0)
+mouth_position = Vector3(0.15, -0.28, -0.56)
+mouth_degrees = Vector3(-31, 14, 0)
+raise_seconds = 0.4
+
+[node name="Can" type="MeshInstance3D" parent="." unique_id=685066731]
+material_override = ExtResource("2_j38ml")
+mesh = ExtResource("round_000")
+
+[node name="Hoop" type="MeshInstance3D" parent="." unique_id=535574323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
+material_override = ExtResource("3_ydvei")
+mesh = ExtResource("round_001")
+
+[node name="Opening" type="MeshInstance3D" parent="." unique_id=2087140797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = ExtResource("4_ykbeg")
+mesh = ExtResource("round_002")
+
+[node name="Spout" type="MeshInstance3D" parent="." unique_id=786430343]
+material_override = ExtResource("2_j38ml")
+mesh = ExtResource("round_003")
+
+[node name="Rose" type="MeshInstance3D" parent="." unique_id=666604670]
+transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, 0, 0.182, -0.226)
+material_override = ExtResource("2_j38ml")
+mesh = ExtResource("round_004")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1835536162]
+material_override = ExtResource("3_ydvei")
+mesh = ExtResource("round_005")
+
+[node name="Hand" type="Node3D" parent="." unique_id=307228899]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.06937434, 0.99209934, 0.104528464, -0.007291537, -0.10427384, 0.9945219, 0.004, 0.106, 0.134)
+
+[node name="Arm" type="Node3D" parent="Hand"]
+transform = Transform3D(0.99679, 0.0074108, -0.079588, -0.032049, 0.94891, -0.31386, 0.073127, 0.31543, 0.94618, -0.0036396, 0.0052932, 0.0095779)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(0.42187, -0.57346, 0.70817)
+axis = Vector3(0, 1, 0)
+play = 0.7
+index = Vector2(0.5262, 1.363)
+fingers = Vector2(1.0832, 1.606)
+thumb = Vector3(-0.1877, 0.0347, 1.0506)
+hold = Vector3(0.8368, -0.0426, 0.0118)
+sleeve_back = 0.12
+elbow = Vector3(0.4, -0.66, -0.02)
+
+[node name="Water" type="GPUParticles3D" parent="." unique_id=664158559]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.196, -0.24)
+cast_shadow = 0
+emitting = false
+amount = 130
+lifetime = 0.62
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_3r81n")
+draw_pass_1 = SubResource("SphereMesh_5mypn")
+
+[node name="PourSound" type="AudioStreamPlayer3D" parent="." unique_id=899010500]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.24)
+stream = ExtResource("8_i58ro")
+volume_db = -50.0
+unit_size = 3.0
+bus = &"Effects"

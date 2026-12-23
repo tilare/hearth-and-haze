@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SmokeShapeData" format=3]
+
+[ext_resource type="PackedScene" path="res://smoke/shapes/leapfrog.tscn" id="1_156n6"]
+[ext_resource type="Script" path="res://smoke/smoke_shape_data.gd" id="2_q6bl2"]
+
+[resource]
+script = ExtResource("2_q6bl2")
+id = &"leapfrog"
+title = "Ring Through a Ring"
+scene = ExtResource("1_156n6")
+riddle = "The large and patient goes ahead. The small and hasty finds the door in it."
+unlock_remark = "The rings have agreed to take turns."
+lifetime = 13.0
+sizes = Vector2(0.6, 1.35)
+speeds = Vector2(1.4, 0.95)

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://fishing/fish.gdshader" id="1_bvjm7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bvjm7")
+shader_parameter/albedo = Color(0.29803923, 0.3529412, 0.65882355, 1)
+shader_parameter/roughness = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0.43529412, 0.54901963, 1, 1)
+shader_parameter/emission_energy = 0.5
+shader_parameter/wave = 0.22
+shader_parameter/waves_per_meter = 13.0

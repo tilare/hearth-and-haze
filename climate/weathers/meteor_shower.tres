@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_meteo"]
+
+[resource]
+script = ExtResource("1_meteo")
+id = &"meteor_shower"
+title = "Meteor Shower"
+order = 8
+remark = "The sky has started throwing things. None of them are for you."
+sand_color = Color(0.56, 0.74, 1, 1)
+night_only = true
+clouds = 0.06
+meteors = 1.0
+wind = 0.6
+wind_sound = 0.08
+wildlife = 0.9

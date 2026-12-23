@@ -1,0 +1,7 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__kite/000.res" id="round_000"]
+[node name="Kite" type="Node3D" unique_id=112841611]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=229219380]
+mesh = ExtResource("round_000")

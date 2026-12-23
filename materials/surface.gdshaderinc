@@ -1,0 +1,258 @@
+// What all solid things have in common: color, snow and rain outdoors, and what trips do.
+// Included by tinted.gdshader (TINTED: one color per material, shaded by the paint of the mesh),
+// and by smooth.gdshader (PAINTED: all color comes from the mesh).
+uniform vec3 albedo : source_color = vec3(0.5);
+uniform float roughness : hint_range(0.0, 1.0) = 0.9;
+uniform float metallic : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 emission : source_color = vec3(0.0);
+uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
+/// Set by Climate; only affects surfaces outside the tower.
+global uniform float snow_cover;
+global uniform float wetness;
+#include "res://trips/reality.gdshaderinc"
+
+/// Radius of the tower wall. Everything beyond it is outdoors.
+const float TOWER_RADIUS = 5.75;
+/// The roofed balcony: its middle, and where the shelter begins to give way and where it ends.
+const vec2 BALCONY = vec2(0.0, -5.9);
+const vec2 SHELTER = vec2(2.5, 3.45);
+const float SHELTER_HEIGHT = 2.7;
+const vec3 SNOW = vec3(0.80, 0.84, 0.94);
+
+#ifdef TINTED
+/// What it is made of: 0 plain, 1 wood, 2 stone, 3 metal, 4 cloth, 5 soft things such as leaves,
+/// fur and wax, 6 bark and rock, larger and rougher, 7 fur, 8 feathers, 9 damp hide.
+uniform int stuff = 0;
+/// How strongly that shows.
+uniform float marks : hint_range(0.0, 2.0) = 1.0;
+/// Patterns finer than this many meters away would only flicker.
+const float MARKS_END = 14.0;
+/// Paint around this value leaves the color as it is.
+const float MIDDLE = 0.5;
+varying vec3 own_place;
+varying vec3 grain;
+
+/// Long lines along the grain, with a knot here and there.
+float wood_marks(vec3 p, vec3 along) {
+	float far = dot(p, along);
+	vec3 across = p - along * far;
+	float bend = trip_noise(vec3(across * 9.0 + along * far * 2.3));
+	float lines = trip_noise(across * 95.0 + along * (far * 3.0 + bend * 2.5) + bend * 3.0);
+	float bands = trip_noise(across * 24.0 + along * far * 1.1 + 7.0 + bend);
+	return (lines - 0.5) * 0.42 + (bands - 0.5) * 0.46;
+}
+
+/// Fine strokes along the way the hair lies. The tangent of the mesh is that way. Mixed from three
+/// fixed directions, because strokes that follow every bend would run into rings.
+float hair(vec3 p, vec3 along, float fine) {
+	vec3 share = along * along;
+	share *= share;
+	share /= share.x + share.y + share.z + 0.0001;
+	vec3 q = p * fine + trip_noise(p * 45.0) * 2.0;
+	float height = 0.0;
+	if (share.x > 0.04) {
+		height += share.x * trip_noise(q * vec3(0.10, 1.0, 1.0));
+	}
+	if (share.y > 0.04) {
+		height += share.y * trip_noise(q * vec3(1.0, 0.10, 1.0) + 5.0);
+	}
+	if (share.z > 0.04) {
+		height += share.z * trip_noise(q * vec3(1.0, 1.0, 0.10) + 9.0);
+	}
+	return height;
+}
+
+float blotches(vec3 p, float size) {
+	return (trip_noise(p * size) - 0.5) * 0.6 + (trip_noise(p * size * 3.7 + 5.0) - 0.5) * 0.4;
+}
+#endif
+
+#ifdef WILTS
+/// For leaves of the moody plant, which stand along +Y and bend out along +Z. How far it hangs,
+/// from 0 to 1, how far it leans out when it does not, and how large it is.
+instance uniform float wilt = 0.0;
+instance uniform float tilt = 1.0;
+instance uniform float reach = 1.0;
+/// Leaves lie over each other rather than in each other.
+instance uniform float over = 0.0;
+
+/// Where a hanging leaf points at so many meters from its foot, counted from upright. It goes
+/// out over the rim of the pot first, and only then down.
+float hanging(float along) {
+	float out_flat = mix(1.13 - over, 1.45, smoothstep(0.08, 0.25, along));
+	return mix(out_flat, 2.95, smoothstep(0.27, 0.40, along));
+}
+#endif
+
+#ifdef EYELID
+/// How far the eye is open, and which side of it is the outer one, seen along +X.
+instance uniform float open = 1.0;
+instance uniform float outer = 1.0;
+/// Half the width of the eye.
+const float EYE = 0.0185;
+#endif
+
+void vertex() {
+#ifdef WILTS
+	{
+		// Follows the middle of the leaf from the foot, turning a little at every step.
+		vec2 at = vec2(0.0);
+		float turn = 0.0;
+		const int STEPS = 14;
+		float part = VERTEX.y / float(STEPS);
+		for (int i = 0; i < STEPS; i++) {
+			turn = wilt * (hanging((float(i) + 0.5) * part * reach) - tilt);
+			at += vec2(cos(turn), sin(turn)) * part;
+		}
+		// Without water it folds up and loses its own curve.
+		float thick = VERTEX.z * (1.0 - 0.75 * wilt);
+		VERTEX = vec3(VERTEX.x * (1.0 - 0.28 * wilt), at.x - sin(turn) * thick, at.y + cos(turn) * thick);
+		NORMAL.yz = vec2(cos(turn) * NORMAL.y - sin(turn) * NORMAL.z, sin(turn) * NORMAL.y + cos(turn) * NORMAL.z);
+	}
+#endif
+#ifdef TINTED
+	vec3 sized = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
+	own_place = VERTEX * sized;
+	// Painted meshes say which way their grain runs; bare ones have it along X.
+	grain = COLOR.a < 0.9 ? TANGENT : vec3(1.0, 0.0, 0.0);
+#endif
+	if (trip_breathing > 0.0) {
+		vec3 shift = trip_breath((MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz, TIME);
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(shift, 0.0)).xyz;
+	}
+}
+
+void fragment() {
+#ifdef EYELID
+	float along = own_place.x / EYE;
+	float slant = 0.0022 * along * outer;
+	float lower = -0.0112 + 0.0112 * along * along + slant;
+	float upper = mix(lower, 0.0142 - 0.0142 * along * along + slant, open);
+	float line = min(abs(own_place.y - lower), abs(own_place.y - upper));
+	if (own_place.z < 0.0 || (own_place.y > lower && own_place.y < upper)) {
+		discard;
+	}
+#endif
+#if defined(TINTED)
+	// Bare meshes are white and opaque; painted ones are half transparent, and gray leaves the color as it is.
+	vec3 tint = COLOR.a < 0.9 ? max(COLOR.rgb, vec3(0.0)) / MIDDLE : vec3(1.0);
+	float shine = 0.0;
+	float near = 1.0 - smoothstep(MARKS_END * 0.5, MARKS_END, length(VERTEX));
+	if (stuff > 0 && (near > 0.0 || stuff == 6 || stuff == 8)) {
+		float mark = 0.0;
+		if (stuff == 1) {
+			mark = wood_marks(own_place, normalize(grain)) * near;
+			shine = -mark * 0.35;
+		} else if (stuff == 2) {
+			mark = blotches(own_place, 9.0) * 0.55 * near;
+		} else if (stuff == 3) {
+			mark = blotches(own_place, 26.0) * 0.40 * near;
+			shine = mark * 0.45;
+		} else if (stuff == 4) {
+			mark = blotches(own_place, 34.0) * 0.28 * near;
+		} else if (stuff == 5) {
+			mark = blotches(own_place, 42.0) * 0.30 * near;
+		} else if (stuff == 6) {
+			mark = blotches(own_place, 0.06) * 0.40;
+		} else {
+			vec3 lay = normalize(grain);
+			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX));
+			float fine = stuff == 9 ? 210.0 : (stuff == 8 ? 420.0 : 300.0);
+			float height = stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine);
+			mark = (height - 0.5) * (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22)) * close;
+			if (close > 0.0) {
+				// The same strokes catch the light: tilts the normal by how the height changes on the screen.
+				vec3 dx = dFdx(VERTEX);
+				vec3 dy = dFdy(VERTEX);
+				vec3 r1 = cross(dy, NORMAL);
+				vec3 r2 = cross(NORMAL, dx);
+				float det = dot(dx, r1);
+				float deep = (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009)) * marks * close;
+				vec3 slope = (r1 * dFdx(height) + r2 * dFdy(height)) * sign(det) * deep;
+				NORMAL = normalize(max(abs(det), 1e-12) * NORMAL - slope);
+			}
+			float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+			if (stuff == 7) {
+				// Light gets caught in the tips of the hair.
+				mark += edge * 0.7;
+			} else if (stuff == 8) {
+				// Black feathers are blue and violet seen from the side.
+				vec3 glance = mix(vec3(0.10, 0.16, 0.42), vec3(0.24, 0.10, 0.40), trip_noise(own_place * 22.0));
+				tint += glance * (0.12 + 0.9 * edge) * marks;
+			}
+			shine = stuff == 9 ? -mark * 0.8 : -mark * 0.3;
+		}
+		mark *= marks;
+		// Light places turn a little warm, dark ones a little cool, as if mixed on a palette.
+		tint *= 1.0 + mark * vec3(1.0, 0.94, 0.84);
+	}
+	ALBEDO = albedo * tint;
+#ifdef EYELID
+	ALBEDO = mix(vec3(0.025, 0.010, 0.006), ALBEDO, smoothstep(0.0009, 0.0021, line) * step(abs(along), 1.0) + step(1.0, abs(along)));
+#endif
+#ifdef WILTS
+	ALBEDO = mix(ALBEDO, vec3(0.36, 0.25, 0.09) * tint, wilt * 0.55);
+#endif
+#else
+	// At the edge of a shape the color may be guessed a little below zero.
+	vec3 paint = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
+	ALBEDO = albedo * paint;
+#endif
+#ifdef TINTED
+	ROUGHNESS = clamp(roughness + shine * marks, 0.05, 1.0);
+#else
+	ROUGHNESS = roughness;
+#endif
+	METALLIC = metallic;
+	EMISSION = emission * emission_energy;
+#ifdef PAINTED
+	EMISSION *= paint * max(COLOR.a, 0.0);
+#endif
+	if (snow_cover + wetness > 0.0) {
+		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float facing_up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+		// Held items stay clean and dry.
+		float outside = step(TOWER_RADIUS, max(length(place.xz), -place.y * 2.0)) * step(0.8, length(VERTEX));
+		outside *= 1.0 - step(-0.5, place.y) * step(place.y, SHELTER_HEIGHT) * (1.0 - smoothstep(SHELTER.x, SHELTER.y, length(place.xz - BALCONY)));
+		float wet = wetness * outside * (1.0 - snow_cover);
+		ALBEDO *= 1.0 - 0.35 * wet;
+		ROUGHNESS = mix(ROUGHNESS, 0.5, wet * step(0.3, facing_up));
+		// Flat tops turn white first, then gentler slopes.
+		float snow = outside * smoothstep(1.0 - snow_cover * 0.6, 1.05 - snow_cover * 0.55, facing_up);
+		ALBEDO = mix(ALBEDO, SNOW, snow);
+		ROUGHNESS = mix(ROUGHNESS, 0.95, snow);
+		METALLIC *= 1.0 - snow;
+	}
+	if (trip_cosmos + trip_geometry + trip_ripples > 0.0) {
+		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float radius = length(place.xz);
+		// Held items stay as they are, so there is something to hold on to.
+		float indoors = step(radius, ROOM_RADIUS) * step(0.8, length(VERTEX));
+		if (trip_geometry > 0.0) {
+			float upright = 1.0 - smoothstep(0.5, 0.9, abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y));
+			float wall = max(smoothstep(4.8, 5.05, radius), smoothstep(4.3, 5.0, place.y));
+			float shown = indoors * upright * wall * trip_geometry;
+			if (shown > 0.0) {
+				EMISSION += trip_lattice(place, TIME) * shown * 0.34;
+			}
+		}
+		if (trip_ripples > 0.0) {
+			EMISSION += trip_rings(place) * trip_ripples * indoors * 0.42;
+		}
+		if (trip_cosmos > 0.0) {
+			// The edge of the night comes down from the tip of the roof.
+			float edge = mix(11.6, 2.25, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
+			float gone = smoothstep(edge, edge + 0.12, place.y) * indoors;
+			float rim = smoothstep(edge - 0.22, edge, place.y) * (1.0 - gone) * indoors;
+			if (gone > 0.0) {
+				vec3 dir = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
+				ALBEDO *= 1.0 - gone;
+				METALLIC *= 1.0 - gone;
+				SPECULAR = 0.5 * (1.0 - gone);
+				ROUGHNESS = mix(ROUGHNESS, 1.0, gone);
+				EMISSION = mix(EMISSION, trip_cosmos_light(dir, TIME), gone);
+			}
+			EMISSION += vec3(0.45, 0.35, 1.0) * rim * rim * 0.5;
+		}
+	}
+}

@@ -1,0 +1,184 @@
+class_name Hud
+extends CanvasLayer
+## Crosshair, interaction prompt, control hints and short remarks.
+
+const REMARK_SECONDS: float = 4.5
+const HINT_SECONDS: float = 5.0
+const SHAPE_SECONDS: float = 1.6
+const NOTE_SECONDS: float = 6.0
+## The prompt and crosshair ease in and out instead of blinking.
+const FOCUS_SECONDS: float = 0.12
+
+var _tween: Tween
+var _seat_tween: Tween
+var _focus_tween: Tween
+var _shape_tween: Tween
+var _controls_tween: Tween
+var _note_tween: Tween
+var _focused: Interactable
+var _seated: bool = false
+var _leaning: bool = false
+var _reading: bool = false
+var _adrift: bool = false
+var _note_waits: bool = false
+## Sitting, with nothing else going on.
+var _at_ease: bool = false
+
+@onready var _crosshair: Label = %Crosshair
+@onready var _prompt: Label = %Prompt
+## How to get up has a place of its own, so it never replaces a prompt.
+@onready var _seat_hint: Label = %SeatHint
+@onready var _remark: Label = %Remark
+@onready var _shape: Label = %Shape
+@onready var _controls: Label = %Controls
+@onready var _note: Label = %Note
+@onready var _note_sound: AudioStreamPlayer = %NoteSound
+@onready var _lean_panel: Control = %LeanPanel
+@onready var _lean_text: RichTextLabel = %LeanText
+@onready var _lean_hint: Label = %LeanHint
+
+
+func _ready() -> void:
+	_seat_hint.modulate.a = 0.0
+	_remark.modulate.a = 0.0
+	_shape.modulate.a = 0.0
+	_controls.modulate.a = 0.0
+	_note.modulate.a = 0.0
+	_lean_panel.hide()
+	_refresh()
+	Events.focus_changed.connect(_on_focus_changed)
+	Events.seated_changed.connect(_on_seated_changed)
+	Events.remarked.connect(_on_remarked)
+	Events.hinted.connect(_on_hinted)
+	Events.lean_changed.connect(_on_lean_changed)
+	Events.reading_changed.connect(_on_reading_changed)
+	Events.adrift_changed.connect(_on_adrift_changed)
+	Events.codex_entry_found.connect(_on_codex_entry_found)
+	Events.lean_described.connect(func(text: String) -> void: _lean_text.text = text)
+	Events.smoke_shape_selected.connect(_on_shape_selected)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		hide()
+	elif what == NOTIFICATION_UNPAUSED:
+		show()
+
+
+func _on_focus_changed(interactable: Interactable) -> void:
+	_focused = interactable
+	_refresh()
+
+
+func _on_seated_changed(seat: Seat) -> void:
+	_seated = seat != null
+	_refresh()
+
+
+func _on_lean_changed(lean: LeanIn) -> void:
+	_leaning = lean != null
+	_lean_panel.visible = _leaning
+	if lean:
+		_lean_hint.text = lean.hint
+		# The panel takes the place of whatever was being said.
+		if _tween:
+			_tween.kill()
+		_remark.modulate.a = 0.0
+	_refresh()
+
+
+func _on_reading_changed(reading: bool) -> void:
+	_reading = reading
+	# Whatever the note was about is about to be read.
+	if reading and _note_tween:
+		_note_tween.kill()
+		_note.modulate.a = 0.0
+	_refresh()
+
+
+## Nothing there can be used, so nothing should be in front of it.
+func _on_adrift_changed(adrift: bool) -> void:
+	_adrift = adrift
+	if adrift:
+		for tween: Tween in [_tween, _note_tween]:
+			if tween:
+				tween.kill()
+		_remark.modulate.a = 0.0
+		_note.modulate.a = 0.0
+	elif _note_waits:
+		_note_waits = false
+		_on_codex_entry_found(null)
+	_refresh()
+
+
+func _on_codex_entry_found(_entry: CodexEntry) -> void:
+	if _adrift:
+		_note_waits = true
+		return
+	_note_tween = _flash(_note, _note_tween, NOTE_SECONDS)
+	if not _note_sound.playing:
+		_note_sound.play()
+
+
+func _refresh() -> void:
+	if _focus_tween:
+		_focus_tween.kill()
+	_refresh_seat_hint()
+	var brightness: float = 0.9 if _focused else 0.35
+	if _leaning or _reading or _adrift:
+		brightness = 0.0
+	_focus_tween = create_tween().set_parallel()
+	_focus_tween.tween_property(_crosshair, "modulate:a", brightness, FOCUS_SECONDS)
+	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.prompt else 0.0, FOCUS_SECONDS)
+	if _focused and _focused.prompt:
+		_prompt.text = "[E]  %s" % _focused.prompt
+	else:
+		_focus_tween.chain().tween_callback(func() -> void: _prompt.text = "")
+		if _at_ease:
+			# Out of the way of the view.
+			_focus_tween.chain().tween_property(_crosshair, "modulate:a", 0.0, 1.0).set_delay(HINT_SECONDS)
+
+
+## Shown once on sitting down, and again on returning to the seat from something else.
+func _refresh_seat_hint() -> void:
+	var at_ease: bool = _seated and not _reading and not _leaning and not _adrift
+	if at_ease == _at_ease:
+		return
+	_at_ease = at_ease
+	if at_ease:
+		_seat_tween = _flash(_seat_hint, _seat_tween, HINT_SECONDS)
+		return
+	if _seat_tween:
+		_seat_tween.kill()
+	_seat_hint.modulate.a = 0.0
+
+
+## News of the room does not reach whoever is elsewhere.
+func _on_remarked(text: String) -> void:
+	if _adrift:
+		return
+	_remark.text = text
+	_tween = _flash(_remark, _tween, REMARK_SECONDS)
+
+
+func _on_hinted(text: String) -> void:
+	if _adrift:
+		return
+	_controls.text = text
+	_controls_tween = _flash(_controls, _controls_tween, HINT_SECONDS)
+
+
+func _on_shape_selected(data: SmokeShapeData, index: int, count: int) -> void:
+	_shape.text = "%s   %d / %d" % [data.title, index + 1, count]
+	_shape_tween = _flash(_shape, _shape_tween, SHAPE_SECONDS)
+
+
+## Fades a label in, holds it and fades it out, replacing its earlier fade.
+func _flash(label: Label, previous: Tween, seconds: float) -> Tween:
+	if previous:
+		previous.kill()
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.25)
+	tween.tween_interval(seconds)
+	tween.tween_property(label, "modulate:a", 0.0, 0.8)
+	return tween

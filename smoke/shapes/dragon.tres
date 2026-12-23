@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SmokeShapeData" format=3]
+
+[ext_resource type="PackedScene" path="res://smoke/shapes/dragon.tscn" id="1_0f0un"]
+[ext_resource type="Script" path="res://smoke/smoke_shape_data.gd" id="2_4dwnm"]
+
+[resource]
+script = ExtResource("2_4dwnm")
+id = &"dragon"
+title = "Tiny Dragon"
+scene = ExtResource("1_0f0un")
+riddle = "Feed a ring to the thing that eats logs. Something will be hatched, and offended."
+unlock_remark = "It is very small and must not be told."
+lifetime = 16.0
+sizes = Vector2(0.8, 1.6)
+speeds = Vector2(1.4, 1)

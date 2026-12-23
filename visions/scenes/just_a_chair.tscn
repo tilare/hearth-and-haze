@@ -1,0 +1,65 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__just_a_chair/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__just_a_chair/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__just_a_chair/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__just_a_chair/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__just_a_chair/004.res" id="round_004"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_n4jh3"]
+[ext_resource type="Material" path="res://materials/plum_dark.tres" id="2_7yldv"]
+[ext_resource type="Material" path="res://materials/amber.tres" id="5_jpuem"]
+[sub_resource type="Environment" id="Environment_hpvef"]
+background_mode = 1
+background_color = Color(0.2901961, 0.22745098, 0.32156864, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.627451, 0.5411765, 0.65882355, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_threshold = 1.1
+
+[node name="JustAChair" type="Node3D" unique_id=619915335 node_paths=PackedStringArray("turning")]
+script = ExtResource("1_n4jh3")
+turning = NodePath("Turning")
+turn_speed = 0.35
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=278783488]
+environment = SubResource("Environment_hpvef")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1334881798]
+transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
+light_color = Color(1, 0.8509804, 0.65882355, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1482700363]
+transform = Transform3D(1, 0, 0, 0, 0.98554885, 0.1693912, 0, -0.1693912, 0.98554885, 0, 1.15, 3.2)
+current = true
+fov = 40.0
+
+[node name="Turning" type="Node3D" parent="." unique_id=2026785255]
+
+[node name="Chair" type="Node3D" parent="Turning" unique_id=773114713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Turning/Chair" unique_id=1331462959]
+mesh = ExtResource("round_000")
+
+[node name="Comforts" type="MeshInstance3D" parent="Turning/Chair" unique_id=1422705963]
+mesh = ExtResource("round_001")
+
+[node name="Cushion" type="MeshInstance3D" parent="Turning/Chair" unique_id=1139963161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.05)
+mesh = ExtResource("round_002")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1785518737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = ExtResource("2_7yldv")
+mesh = ExtResource("round_003")
+
+[node name="Part" type="MeshInstance3D" parent="." unique_id=1923932917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = ExtResource("5_jpuem")
+mesh = ExtResource("round_004")

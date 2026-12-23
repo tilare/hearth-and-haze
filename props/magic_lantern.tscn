@@ -1,0 +1,317 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/005.res" id="round_005"]
+[ext_resource type="Script" path="res://props/magic_lantern.gd" id="1_pwvjl"]
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="7_6wuf2"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="9_dgp58"]
+[ext_resource type="Shader" path="res://props/lantern_sheet.gdshader" id="11_3b623"]
+[ext_resource type="Shader" path="res://props/lantern_beam.gdshader" id="14_73fn1"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="15_ujo8a"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="16_5wal6"]
+[ext_resource type="Script" path="res://props/lantern_picture.gd" id="17_xaayp"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_down.wav" id="18_uyiun"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_up.wav" id="19_r82ar"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lantern_on.wav" id="20_escr8"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lantern_off.wav" id="21_002fc"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/light_leap.wav" id="24_663vm"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_metal.wav" id="snd_bump_metal"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0pwd"]
+render_priority = 0
+shader = ExtResource("7_6wuf2")
+shader_parameter/albedo = Color(0.3529412, 0.22745098, 0.1254902, 1)
+shader_parameter/roughness = 0.4
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.7058824, 0.3529412, 1)
+shader_parameter/emission_energy = 1.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ahip"]
+render_priority = 0
+shader = ExtResource("11_3b623")
+shader_parameter/cloth = Color(0.8, 0.74, 0.66, 1)
+shader_parameter/cloth_size = Vector2(2.66, 1.53)
+shader_parameter/picture_size = Vector2(2.56, 1.44)
+shader_parameter/picture_top = 0.05
+shader_parameter/drop = 0.0
+shader_parameter/lamp = 0.0
+shader_parameter/page = 0.0
+shader_parameter/brightness = 1.7
+shader_parameter/wind = 0.1
+shader_parameter/cursor = Vector2(-1, -1)
+shader_parameter/head = Vector3(0, 0, -1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dcq2w"]
+size = Vector2(2.66, 1.53)
+subdivide_width = 26
+subdivide_depth = 20
+center_offset = Vector3(0, -0.765, 0)
+orientation = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ky1v"]
+render_priority = 0
+shader = ExtResource("14_73fn1")
+shader_parameter/tint = Color(1, 0.86, 0.62, 1)
+shader_parameter/strength = 0.0
+shader_parameter/density = 0.34
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_o1g62"]
+_surfaces = [{
+"aabb": AABB(-1.2630119, 1.6099999, 0.29432032, 2.5260243, 1.44, 4.3907948),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAA"),
+"format": 34359738385,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("FnUNPaRwBUAnsZY+ZKqhPzMzQ0BEoYhAYKqhvzMzQ0B27JVAFnUNPaRwBUAnsZY+YKqhvzMzQ0B27JVAFnUNvaRwBUANgpw+FnUNvaRwBUANgpw+YKqhvzMzQ0B27JVAYKqhv3oUzj927JVAFnUNvaRwBUANgpw+YKqhv3oUzj927JVAFnUNvcL1AEANgpw+FnUNvcL1AEANgpw+YKqhv3oUzj927JVAZKqhP3oUzj9EoYhAFnUNvcL1AEANgpw+ZKqhP3oUzj9EoYhAFnUNPcL1AEAnsZY+FnUNPcL1AEAnsZY+ZKqhP3oUzj9EoYhAZKqhPzMzQ0BEoYhAFnUNPcL1AEAnsZY+ZKqhPzMzQ0BEoYhAFnUNPaRwBUAnsZY+")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3w4w2"]
+size = Vector3(0.26, 0.42, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c36y7"]
+size = Vector3(0.46, 0.7, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7sag0"]
+size = Vector3(0.24, 1.1, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6y60y"]
+size = Vector3(2.56, 1.44, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_663vm"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rytw7"]
+radius = 0.016
+height = 0.032
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Curve" id="Curve_836se"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="MagicLantern" type="Node3D" unique_id=1556559223]
+script = ExtResource("1_pwvjl")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1331346317]
+
+[node name="Model" type="MeshInstance3D" parent="Visual" unique_id=1111118782]
+mesh = ExtResource("round_000")
+
+[node name="Panes" type="MeshInstance3D" parent="Visual" unique_id=1360332826]
+cast_shadow = 0
+mesh = ExtResource("round_001")
+
+[node name="Moth" type="MeshInstance3D" parent="Visual" unique_id=765605359]
+cast_shadow = 0
+mesh = ExtResource("round_002")
+
+[node name="Lens" type="Marker3D" parent="Visual" unique_id=1031532059]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.3)
+
+[node name="LampGlow" type="OmniLight3D" parent="Visual" unique_id=818471385]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -0.32)
+light_color = Color(1, 0.70980394, 0.4, 1)
+light_energy = 0.8
+omni_range = 2.4
+script = ExtResource("9_dgp58")
+amount = 0.08
+
+[node name="Hanging" type="Node3D" parent="." unique_id=144097748]
+transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, 2.3841858e-07, 3.1, 4.4774003)
+
+[node name="Roller" type="MeshInstance3D" parent="Hanging" unique_id=1753642625]
+mesh = ExtResource("round_003")
+
+[node name="Sheet" type="MeshInstance3D" parent="Hanging" unique_id=1937132012]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_5ahip")
+cast_shadow = 0
+custom_aabb = AABB(-1.4, -1.63, -0.3, 2.8, 1.73, 0.6)
+gi_mode = 0
+mesh = SubResource("PlaneMesh_dcq2w")
+metadata/length = 1.53
+metadata/picture_size = Vector2(2.56, 1.44)
+metadata/picture_top = 0.05
+
+[node name="Bar" type="Node3D" parent="Hanging" unique_id=290699935]
+unique_name_in_owner = true
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Bar" unique_id=1191602838]
+mesh = ExtResource("round_004")
+
+[node name="Cord" type="Node3D" parent="Hanging" unique_id=655917866]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0, 0.02)
+
+[node name="Model" type="MeshInstance3D" parent="Hanging/Cord" unique_id=1485209142]
+mesh = ExtResource("round_005")
+
+[node name="Beam" type="MeshInstance3D" parent="." unique_id=1510059145]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_3ky1v")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ArrayMesh_o1g62")
+
+[node name="RoomLight" type="AreaLight3D" parent="." unique_id=1748136754]
+unique_name_in_owner = true
+transform = Transform3D(0.9867283, 0, 0.16227716, 0, 1, 0, -0.16227716, 0, 0.9867283, -0.01947301, 2.33, 4.358993)
+light_volumetric_fog_energy = 0.4
+light_specular = 0.3
+area_range = 7.5
+area_size = Vector2(2.56, 1.44)
+
+[node name="SmokeLight" type="SpotLight3D" parent="." unique_id=20883665]
+unique_name_in_owner = true
+transform = Transform3D(-1, -3.8169157e-09, -5.6945662e-08, 0, 0.99776125, -0.06687727, 5.7073436e-08, -0.06687727, -0.99776125, 0, 2.05, 0.3)
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+light_cull_mask = 16
+spot_range = 6.5
+spot_attenuation = 0.4
+spot_angle = 17.0
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=655798125]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=2146072192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_3w4w2")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=311313444]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("15_ujo8a")
+id = &"magic_lantern"
+prompt = "Light the magic lantern"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=397678813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.02)
+shape = SubResource("BoxShape3D_c36y7")
+
+[node name="CordUse" type="Area3D" parent="." unique_id=568069219]
+transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, 1.437378, 1.6499999, 4.2207413)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("15_ujo8a")
+id = &"sheet_cord"
+prompt = "Pull down the sheet"
+reach = 4.8
+
+[node name="Shape" type="CollisionShape3D" parent="CordUse" unique_id=1713863550]
+shape = SubResource("BoxShape3D_7sag0")
+
+[node name="SheetUse" type="Area3D" parent="." unique_id=2015677737]
+transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, 2.3841858e-07, 2.33, 4.4774003)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("15_ujo8a")
+id = &"lantern_sheet"
+prompt = "Choose what to watch"
+reach = 6.8
+
+[node name="Shape" type="CollisionShape3D" parent="SheetUse" unique_id=1386224355]
+shape = SubResource("BoxShape3D_6y60y")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=1871829964 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, -0.24341537, 2.33, 2.9973078)
+script = ExtResource("16_5wal6")
+interactable = NodePath("../SheetUse")
+hint = "Mouse to point, click and scroll     Keys to type     Alt + Left to go back     Right mouse to sit back"
+fov = 54.0
+from_seat = true
+
+[node name="Picture" type="Node" parent="." unique_id=407344772]
+script = ExtResource("17_xaayp")
+
+[node name="Frame" type="SubViewport" parent="Picture" unique_id=1724914869]
+disable_3d = true
+size = Vector2i(2, 2)
+render_target_update_mode = 0
+
+[node name="DownSound" type="AudioStreamPlayer3D" parent="." unique_id=1946093436]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 2.33, 4.4774003)
+stream = ExtResource("18_uyiun")
+volume_db = -8.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="UpSound" type="AudioStreamPlayer3D" parent="." unique_id=2035177915]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 2.33, 4.4774003)
+stream = ExtResource("19_r82ar")
+volume_db = -9.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="OnSound" type="AudioStreamPlayer3D" parent="." unique_id=915414913]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.3)
+stream = ExtResource("20_escr8")
+volume_db = -9.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="OffSound" type="AudioStreamPlayer3D" parent="." unique_id=1258439563]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.3)
+stream = ExtResource("21_002fc")
+volume_db = -9.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="Leap" type="Node3D" parent="." unique_id=1117821262]
+unique_name_in_owner = true
+top_level = true
+
+[node name="Bead" type="MeshInstance3D" parent="Leap" unique_id=229345715]
+material_override = SubResource("StandardMaterial3D_663vm")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_rytw7")
+
+[node name="LeapLight" type="OmniLight3D" parent="Leap" unique_id=739454878]
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 1.1
+omni_range = 2.8
+
+[node name="LeapTail" type="Trail3D" parent="Leap" unique_id=201242841]
+unique_name_in_owner = true
+lifetime = 0.32
+width = 0.03
+width_curve = SubResource("Curve_836se")
+color = Color(2.2, 1.1, 0.35, 1)
+material_mode = 1
+min_section_length = 0.012
+
+[node name="LeapSound" type="AudioStreamPlayer3D" parent="." unique_id=703412216]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.3)
+stream = ExtResource("24_663vm")
+volume_db = -9.0
+unit_size = 4.0
+max_db = -5.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 1.4
+sound = ExtResource("snd_bump_metal")
+volume_db = -17.0

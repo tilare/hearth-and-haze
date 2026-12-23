@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_gq6gf"]
+
+[resource]
+script = ExtResource("1_gq6gf")
+id = &"mirror_insult"
+section = 5
+order = 29
+title = "An Honest Opinion"
+riddle = "Keep talking to the glass. Sooner or later it will stop being polite."
+text = "The Wizard was insulted, at length, by The Wizard. I have looked for a flaw in the argument and will keep looking."
+trigger = &"mirror_insult"

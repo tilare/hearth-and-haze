@@ -1,0 +1,222 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_body.res" id="made_cat_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_head.res" id="made_cat_head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_whiskers.res" id="made_cat_whiskers"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_nose.res" id="made_cat_nose"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_ear_l.res" id="made_cat_ear_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_ear_r.res" id="made_cat_ear_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_iris.res" id="made_cat_iris"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_slit.res" id="made_cat_slit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_glint.res" id="made_cat_glint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_lid.res" id="made_cat_lid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_paw_l.res" id="made_cat_paw_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_paw_r.res" id="made_cat_paw_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cat_tail.res" id="made_cat_tail"]
+[ext_resource type="Material" path="res://materials/eyelid.tres" id="eyelid"]
+[ext_resource type="PackedScene" path="res://props/petting_hand.tscn" id="petting_hand"]
+[ext_resource type="Script" path="res://props/cat.gd" id="1_8nl2p"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/cat_meow.wav" id="2_o3irc"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/cat_chirp.wav" id="3_o5jil"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="11_w08nx"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="12_lha0i"]
+[ext_resource type="Script" path="res://interaction/waterable.gd" id="13_brh1q"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/cat_purr.wav" id="14_2sfuv"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_paw.wav" id="15_d5v7b"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cat_land.wav" id="16_00cwp"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5tn5"]
+size = Vector3(0.44, 0.28, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_urdrp"]
+size = Vector3(0.62, 0.46, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eojyp"]
+size = Vector3(0.62, 0.46, 0.8)
+
+[node name="Cat" type="Node3D" unique_id=1542424881]
+script = ExtResource("1_8nl2p")
+meow = ExtResource("2_o3irc")
+chirp = ExtResource("3_o5jil")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1583632792]
+
+[node name="Torso" type="Node3D" parent="Visual" unique_id=1952219727]
+unique_name_in_owner = true
+
+[node name="Body" type="MeshInstance3D" parent="Visual/Torso" unique_id=1991254711]
+mesh = ExtResource("made_cat_body")
+
+[node name="Head" type="Node3D" parent="Visual" unique_id=561260885]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0.25)
+
+[node name="Skull" type="MeshInstance3D" parent="Visual/Head" unique_id=272417523]
+mesh = ExtResource("made_cat_head")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual/Head" unique_id=642541079]
+mesh = ExtResource("made_cat_nose")
+
+[node name="Ear" type="MeshInstance3D" parent="Visual/Head" unique_id=1674947906]
+unique_name_in_owner = true
+mesh = ExtResource("made_cat_ear_l")
+
+[node name="Whisker" type="MeshInstance3D" parent="Visual/Head" unique_id=949850470]
+mesh = ExtResource("made_cat_whiskers")
+
+[node name="Ear2" type="MeshInstance3D" parent="Visual/Head" unique_id=490199494]
+unique_name_in_owner = true
+mesh = ExtResource("made_cat_ear_r")
+
+[node name="OpenEyes" type="Node3D" parent="Visual/Head" unique_id=1096398862]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+
+[node name="LeftEye" type="Node3D" parent="Visual/Head/OpenEyes" unique_id=311900645]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -0.0453, 0, 0.0783)
+
+[node name="Iris" type="MeshInstance3D" parent="Visual/Head/OpenEyes/LeftEye" unique_id=750388442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.55, 0, 0, 0)
+mesh = ExtResource("made_cat_iris")
+
+[node name="LeftPupil" type="Node3D" parent="Visual/Head/OpenEyes/LeftEye" unique_id=230506558]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0085)
+
+[node name="Slit" type="MeshInstance3D" parent="Visual/Head/OpenEyes/LeftEye/LeftPupil" unique_id=1489367204]
+transform = Transform3D(0.32, 0, 0, 0, 1.05, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = ExtResource("made_cat_slit")
+
+[node name="Glint" type="MeshInstance3D" parent="Visual/Head/OpenEyes/LeftEye" unique_id=1445280254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.009, 0.0098)
+mesh = ExtResource("made_cat_glint")
+
+[node name="Lid" type="MeshInstance3D" parent="Visual/Head/OpenEyes/LeftEye"]
+material_override = ExtResource("eyelid")
+instance_shader_parameters/outer = -1.0
+mesh = ExtResource("made_cat_lid")
+
+[node name="RightEye" type="Node3D" parent="Visual/Head/OpenEyes" unique_id=138788855]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0.0453, 0, 0.0783)
+
+[node name="Iris" type="MeshInstance3D" parent="Visual/Head/OpenEyes/RightEye" unique_id=552510278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.55, 0, 0, 0)
+mesh = ExtResource("made_cat_iris")
+
+[node name="RightPupil" type="Node3D" parent="Visual/Head/OpenEyes/RightEye" unique_id=2015277135]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0085)
+
+[node name="Slit" type="MeshInstance3D" parent="Visual/Head/OpenEyes/RightEye/RightPupil" unique_id=440948703]
+transform = Transform3D(0.32, 0, 0, 0, 1.05, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = ExtResource("made_cat_slit")
+
+[node name="Glint" type="MeshInstance3D" parent="Visual/Head/OpenEyes/RightEye" unique_id=1222930194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.009, 0.0098)
+mesh = ExtResource("made_cat_glint")
+
+[node name="Lid" type="MeshInstance3D" parent="Visual/Head/OpenEyes/RightEye"]
+material_override = ExtResource("eyelid")
+instance_shader_parameters/outer = 1.0
+mesh = ExtResource("made_cat_lid")
+
+[node name="TuckedPaw" type="MeshInstance3D" parent="Visual" unique_id=251567331]
+mesh = ExtResource("made_cat_paw_l")
+
+[node name="Paw" type="Node3D" parent="Visual" unique_id=786469313]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.034, 0.245)
+
+[node name="Toes" type="MeshInstance3D" parent="Visual/Paw" unique_id=819040749]
+mesh = ExtResource("made_cat_paw_r")
+
+[node name="Tail" type="Node3D" parent="Visual" unique_id=859905932]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.045, -0.27)
+
+[node name="Fur" type="MeshInstance3D" parent="Visual/Tail" unique_id=423616679]
+mesh = ExtResource("made_cat_tail")
+
+[node name="PettingHand" parent="." instance=ExtResource("petting_hand")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=234780908]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=736644590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("BoxShape3D_i5tn5")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=644198220]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_w08nx")
+id = &"cat"
+prompt = "Pet the cat"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1380540384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.03)
+shape = SubResource("BoxShape3D_urdrp")
+
+[node name="LapInteractable" type="Area3D" parent="." unique_id=1351131340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.03)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_w08nx")
+id = &"cat_lap"
+prompt = "Pet the cat"
+leeway = 0.9948376736367679
+
+[node name="Shape" type="CollisionShape3D" parent="LapInteractable" unique_id=1371505750]
+shape = SubResource("BoxShape3D_eojyp")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=297770790 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(0.3786328, 0.7002267, -0.6052436, 0, 0.6539307, 0.7565545, 0.925547, -0.2864564, 0.2475996, -0.42, 0.74, 0.2)
+script = ExtResource("12_lha0i")
+interactable = NodePath("../Interactable")
+fov = 62
+hint = "[Left mouse]  Pet the cat, hold to keep going        [Right mouse]  Leave it in peace"
+
+[node name="Waterable" type="Node3D" parent="." unique_id=2066910783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+script = ExtResource("13_brh1q")
+refuses = true
+
+[node name="Purr" type="AudioStreamPlayer3D" parent="." unique_id=857444045]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+stream = ExtResource("14_2sfuv")
+volume_db = -50.0
+unit_size = 2.0
+max_db = -4.0
+bus = &"Voices"
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="." unique_id=646842312]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.25)
+stream = ExtResource("2_o3irc")
+volume_db = -6.0
+unit_size = 3.0
+bus = &"Voices"
+
+[node name="PawSound" type="AudioStreamPlayer3D" parent="." unique_id=512169724]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.3)
+stream = ExtResource("15_d5v7b")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="LandSound" type="AudioStreamPlayer3D" parent="." unique_id=396644658]
+unique_name_in_owner = true
+stream = ExtResource("16_00cwp")
+volume_db = -3.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.0
+volume_db = -14.0

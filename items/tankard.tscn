@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mug.res" id="made_mug"]
+[ext_resource type="Script" path="res://items/tankard.gd" id="1_5bvv1"]
+[ext_resource type="Shader" path="res://items/beer.gdshader" id="3_5bvv1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beer_top.res" id="4_6puej"]
+[ext_resource type="Shader" path="res://items/beer_lace.gdshader" id="5_yhe3f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beer_lace.res" id="6_yldv3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_gulp.wav" id="8_kfqq8"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_sigh.wav" id="9_rsrux"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5bvv1"]
+render_priority = 0
+shader = ExtResource("3_5bvv1")
+shader_parameter/deep = Color(0.6, 0.29, 0.06, 1)
+shader_parameter/amber = Color(0.98, 0.68, 0.2, 1)
+shader_parameter/cream = Color(0.97, 0.92, 0.8, 1)
+shader_parameter/foam = 0.6
+shader_parameter/level = 0.1
+shader_parameter/slosh = Vector2(0, 0)
+shader_parameter/stir = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6puej"]
+render_priority = 0
+shader = ExtResource("5_yhe3f")
+shader_parameter/cream = Color(0.95, 0.89, 0.76, 1)
+shader_parameter/mark = 0.0
+shader_parameter/sticks = 0.0
+shader_parameter/level = 0.1
+shader_parameter/slosh = Vector2(0, 0)
+shader_parameter/stir = 0.0
+
+[node name="Tankard" type="Node3D" unique_id=1500743866]
+script = ExtResource("1_5bvv1")
+hint = "Hold left mouse to drink     Right mouse to put away"
+rest_position = Vector3(0.235, -0.315, -0.5)
+rest_degrees = Vector3(4, -36, 0)
+mouth_position = Vector3(-0.02, -0.17, -0.29)
+mouth_degrees = Vector3(38, 6, 0)
+raise_seconds = 0.4
+
+[node name="Mug" parent="." unique_id=420022921 type="MeshInstance3D"]
+mesh = ExtResource("made_mug")
+
+[node name="Beer" type="Node3D" parent="." unique_id=474516685]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="BeerTop" type="MeshInstance3D" parent="Beer" unique_id=187947159]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_5bvv1")
+cast_shadow = 0
+mesh = ExtResource("4_6puej")
+
+[node name="Lace" type="MeshInstance3D" parent="." unique_id=657703605]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_6puej")
+cast_shadow = 0
+mesh = ExtResource("6_yldv3")
+
+[node name="GulpSound" type="AudioStreamPlayer3D" parent="." unique_id=2047439248]
+unique_name_in_owner = true
+stream = ExtResource("8_kfqq8")
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="SighSound" type="AudioStreamPlayer3D" parent="." unique_id=753960105]
+unique_name_in_owner = true
+stream = ExtResource("9_rsrux")
+volume_db = -6.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Hand" type="Node3D" parent="." unique_id=1665227846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.094, -0.002)
+
+[node name="Arm" type="Node3D" parent="Hand"]
+transform = Transform3D(0.7631, 0.0926, 0.6396, -0.0446, 0.9949, -0.0909, -0.6447, 0.0408, 0.7633, 0, 0.002, 0.0005)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(-0.17653, -0.34633, 0.91745)
+axis = Vector3(-0.0446, 0.9949, -0.0909)
+play = 0.1
+index = Vector2(0.987, 1.2348)
+fingers = Vector2(1.1721, 0.9608)
+thumb = Vector3(0.0584, -0.016, 0.7726)
+hold = Vector3(0.8455, -0.042, -0.0057)
+sleeve_back = -0.01
+

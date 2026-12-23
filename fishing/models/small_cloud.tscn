@@ -1,0 +1,57 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__small_cloud/000.res" id="round_000"]
+[ext_resource type="Script" path="res://fishing/small_cloud.gd" id="1_psds8"]
+[sub_resource type="Gradient" id="Gradient_8ev00"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hcm0u"]
+gradient = SubResource("Gradient_8ev00")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_eokla"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fnv47"]
+curve = SubResource("Curve_eokla")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_osfnf"]
+emission_shape = 1
+emission_sphere_radius = 0.09
+direction = Vector3(0, -1, 0)
+spread = 2.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.3
+gravity = Vector3(0, -3.2, 0)
+scale_min = 0.7
+scale_curve = SubResource("CurveTexture_fnv47")
+color_ramp = SubResource("GradientTexture1D_hcm0u")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c3a1"]
+shading_mode = 0
+albedo_color = Color(0.62352943, 0.8235294, 0.9098039, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a8tyg"]
+material = SubResource("StandardMaterial3D_3c3a1")
+size = Vector3(0.0035, 0.022, 0.0035)
+
+[node name="SmallCloud" type="Node3D" unique_id=481121478]
+script = ExtResource("1_psds8")
+
+[node name="Puffs" type="Node3D" parent="." unique_id=2006786453]
+unique_name_in_owner = true
+
+[node name="Model" type="MeshInstance3D" parent="Puffs" unique_id=1336756954]
+mesh = ExtResource("round_000")
+
+[node name="Rain" type="GPUParticles3D" parent="." unique_id=725127822]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+cast_shadow = 0
+emitting = false
+amount = 36
+lifetime = 0.62
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_osfnf")
+draw_pass_1 = SubResource("BoxMesh_a8tyg")

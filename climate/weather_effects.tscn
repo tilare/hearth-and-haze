@@ -1,0 +1,722 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_bird.res" id="made_valley_bird"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/008.res" id="round_008"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/009.res" id="round_009"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/010.res" id="round_010"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/011.res" id="round_011"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/012.res" id="round_012"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/014.res" id="round_014"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/015.res" id="round_015"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/022.res" id="round_022"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/023.res" id="round_023"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/024.res" id="round_024"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/025.res" id="round_025"]
+[ext_resource type="Shader" path="res://climate/precipitation.gdshader" id="90_fall"]
+[ext_resource type="Shader" path="res://climate/drifting.gdshader" id="91_drift"]
+[ext_resource type="Script" path="res://climate/weather_effects.gd" id="1_es3gk"]
+[ext_resource type="Shader" path="res://climate/bird.gdshader" id="2_sa6xr"]
+[ext_resource type="Material" path="res://materials/leaf_orange.tres" id="3_i04ye"]
+[ext_resource type="Material" path="res://materials/leaf_red.tres" id="4_4pefg"]
+[ext_resource type="Material" path="res://materials/leaf_gold.tres" id="5_33hbw"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/thunder.ogg" id="7_u14g1"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/rain.ogg" id="8_62gm5"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/rain_heavy.ogg" id="9_q2fcc"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/wind_loop.wav" id="10_gbh8h"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/birds.ogg" id="11_vwaf2"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/crickets.mp3" id="12_wjsra"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/meteor.wav" id="meteor_snd"]
+
+[sub_resource type="Curve" id="Curve_a70em"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xl5ac"]
+curve = SubResource("Curve_a70em")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fnhh2"]
+emission_shape = 3
+emission_box_extents = Vector3(17, 9, 17)
+direction = Vector3(0, -1, 0)
+spread = 1.0
+initial_velocity_min = 15.0
+initial_velocity_max = 18.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_xl5ac")
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_ynem4"]
+shader = ExtResource("90_fall")
+shader_parameter/around = Vector3(34, 18, 34)
+shader_parameter/tint = Color(0.72, 0.8, 0.95, 0.3)
+shader_parameter/fade_near = 1.5
+shader_parameter/fade_far = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_5uh1v"]
+material = SubResource("StandardMaterial3D_ynem4")
+size = Vector3(0.007, 0.42, 0.007)
+
+[sub_resource type="Curve" id="Curve_mle5n"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_78wpa"]
+curve = SubResource("Curve_mle5n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cj5fi"]
+emission_shape = 3
+emission_box_extents = Vector3(7, 4.5, 7)
+direction = Vector3(0, -1, 0)
+spread = 3.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_78wpa")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.12
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_g2xyr"]
+shader = ExtResource("90_fall")
+shader_parameter/around = Vector3(14, 9, 14)
+shader_parameter/tint = Color(0.93, 0.95, 1, 0.98)
+shader_parameter/fade_near = 0.5
+shader_parameter/fade_far = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_7ecwh"]
+material = SubResource("StandardMaterial3D_g2xyr")
+radius = 0.016
+height = 0.032
+radial_segments = 5
+rings = 3
+
+[sub_resource type="Curve" id="Curve_6ihvw"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gtqiq"]
+curve = SubResource("Curve_6ihvw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h0hfg"]
+emission_shape = 3
+emission_box_extents = Vector3(22, 12, 22)
+direction = Vector3(0, -1, 0)
+spread = 3.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_gtqiq")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.12
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_n12qo"]
+shader = ExtResource("90_fall")
+shader_parameter/around = Vector3(44, 24, 44)
+shader_parameter/tint = Color(0.9, 0.93, 1, 1)
+shader_parameter/fade_near = 0.5
+shader_parameter/fade_far = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wv4vi"]
+material = SubResource("StandardMaterial3D_n12qo")
+radius = 0.035
+height = 0.07
+radial_segments = 5
+rings = 3
+
+[sub_resource type="Gradient" id="Gradient_cc0y6"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.33, 0.66)
+colors = PackedColorArray(0.8509804, 0.46666667, 0.16862746, 1, 0.6901961, 0.2627451, 0.18039216, 1, 0.8784314, 0.65882355, 0.22745098, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_iljw3"]
+gradient = SubResource("Gradient_cc0y6")
+
+[sub_resource type="Curve" id="Curve_dyc8k"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_jepwv"]
+curve = SubResource("Curve_dyc8k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7f5wv"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(14, 6, 14)
+angle_max = 360.0
+direction = Vector3(0, -1, 0)
+spread = 3.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.2
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_jepwv")
+color_initial_ramp = SubResource("GradientTexture1D_iljw3")
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcjep"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+metallic_specular = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ijl11"]
+material = SubResource("StandardMaterial3D_lcjep")
+size = Vector2(0.1, 0.065)
+
+[sub_resource type="ShaderMaterial" id="Drift_leaf"]
+shader = ExtResource("91_drift")
+shader_parameter/around = Vector3(28, 12, 28)
+
+[sub_resource type="QuadMesh" id="QuadMesh_drift"]
+material = SubResource("Drift_leaf")
+size = Vector2(0.1, 0.065)
+
+[sub_resource type="Gradient" id="Gradient_fop75"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.33, 0.66)
+colors = PackedColorArray(0.8509804, 0.46666667, 0.16862746, 1, 0.6901961, 0.2627451, 0.18039216, 1, 0.8784314, 0.65882355, 0.22745098, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ffjcy"]
+gradient = SubResource("Gradient_fop75")
+
+[sub_resource type="Curve" id="Curve_6htek"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_qmaue"]
+curve = SubResource("Curve_6htek")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c40db"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(0.9, 0.7, 0.15)
+angle_max = 360.0
+direction = Vector3(0, 0.05, 1)
+spread = 22.0
+initial_velocity_min = 0.75
+initial_velocity_max = 0.9
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+gravity = Vector3(0, -0.16, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_qmaue")
+color_initial_ramp = SubResource("GradientTexture1D_ffjcy")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.12
+
+[sub_resource type="Curve" id="Curve_jacwt"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.35, 0.15), 0.0, 0.0, 0, 0, Vector2(0.55, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.1), 0.0, 0.0, 0, 0, Vector2(0.85, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_m1l28"]
+curve = SubResource("Curve_jacwt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r4sj1"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 2.2, 12)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.144
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_m1l28")
+turbulence_enabled = true
+turbulence_noise_strength = 1.4
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.2
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_6wpah"]
+shader = ExtResource("91_drift")
+shader_parameter/around = Vector3(24, 0, 24)
+shader_parameter/tint = Vector3(2.6, 2.9, 0.7)
+shader_parameter/shine = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_8pxbo"]
+material = SubResource("StandardMaterial3D_6wpah")
+radius = 0.018
+height = 0.036
+radial_segments = 16
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3640"]
+render_priority = 0
+shader = ExtResource("2_sa6xr")
+shader_parameter/tint = Color(0.12, 0.1, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5jkd"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(3.2, 3.4, 5, 0.99)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_rr8sj"]
+
+[sub_resource type="Image" id="Image_es3gk"]
+data = {
+"data": PackedByteArray("F19bwFK4LkDvj6nA36JcwFK4LkA8mq3Ae5pdwFK4LkDIqbHAl0VewFK4LkAsvbXA9qNewFK4LkAA07nAeLVewFK4LkDb6b3AGHpewFK4LkBUAMLA6vFdwFK4LkABFcbAHR1dwFK4LkB6JsrA+vtbwFK4LkBXM87A5Y5awFK4LkAyOtLAXNZYwFK4LkCoOdbA+NJWwFK4LkBWMNrAaoVUwFK4LkDfHN7Afe5RwFK4LkDo/eHAFw9PwFK4LkAa0uXANuhLwFK4LkAimOnA73pIwFK4LkC0Tu3Ac8hEwFK4LkCH9PDAB9JAwFK4LkBYiPTACpk8wFK4LkDsCPjA8R44wFK4LkANdfvAR2UzwFK4LkCMy/7Ar20uwFK4LkChBQHB3zkpwFK4LkCJmQLBpMsjwFK4LkDxIATB3CQewFK4LkBTmwXBfEcYwFK4LkAsCAfBiTUSwFK4LkD9ZgjBHfELwFK4LkBPtwnBYXwFwFK4LkCs+ArBILP9v1K4LkCnKgzB6BXwv1K4LkDUTA3BzSXiv1K4LkDRXg7BoOfTv1K4LkA+YA/BTGDFv1K4LkDCUBDB05S2v1K4LkAMMBHBUoqnv1K4LkDM/RHB+kWYv1K4LkC+uRLBEc2Iv1K4LkCeYxPB20lyv1K4LkA0+xPB7qVSv1K4LkBKgBTBSbkyv1K4LkCz8hTB8I4Sv1K4LkBGUhXB/mPkvlK4LkDknhXBQ1ujvlK4LkBy2BXBRjREvlK4LkDc/hXBk9yCvVK4LkAUEhbBk9yCPVK4LkAUEhbBRjREPlK4LkDc/hXBQ1ujPlK4LkBy2BXB/mPkPlK4LkDknhXB8I4SP1K4LkBGUhXBSbkyP1K4LkCz8hTB7qVSP1K4LkBKgBTB20lyP1K4LkA0+xPBEc2IP1K4LkCeYxPB+kWYP1K4LkC+uRLBUoqnP1K4LkDM/RHB05S2P1K4LkAMMBHBTGDFP1K4LkDCUBDBoOfTP1K4LkA+YA/BzSXiP1K4LkDRXg7B6BXwP1K4LkDUTA3BILP9P1K4LkCnKgzBYXwFQFK4LkCs+ArBHfELQFK4LkBPtwnBiTUSQFK4LkD9ZgjBfEcYQFK4LkAsCAfB3CQeQFK4LkBTmwXBpMsjQFK4LkDxIATB3zkpQFK4LkCJmQLBr20uQFK4LkChBQHBR2UzQFK4LkCMy/7A8R44QFK4LkANdfvACpk8QFK4LkDsCPjAB9JAQFK4LkBYiPTAc8hEQFK4LkCH9PDA73pIQFK4LkC0Tu3ANuhLQFK4LkAimOnAFw9PQFK4LkAa0uXAfe5RQFK4LkDo/eHAaoVUQFK4LkDfHN7A+NJWQFK4LkBWMNrAXNZYQFK4LkCoOdbA5Y5aQFK4LkAyOtLA+vtbQFK4LkBXM87AHR1dQFK4LkB6JsrA6vFdQFK4LkABFcbAGHpeQFK4LkBUAMLAeLVeQFK4LkDb6b3A9qNeQFK4LkAA07nAl0VeQFK4LkAsvbXAe5pdQFK4LkDIqbHA36JcQFK4LkA8mq3AF19bQFK4LkDvj6nA"),
+"format": "RGBFloat",
+"height": 1,
+"mipmaps": false,
+"width": 96
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_sa6xr"]
+image = SubResource("Image_es3gk")
+
+[sub_resource type="Curve" id="Curve_i04ye"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4pefg"]
+curve = SubResource("Curve_i04ye")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_33hbw"]
+emission_shape = 4
+emission_point_texture = SubResource("ImageTexture_sa6xr")
+emission_point_count = 96
+direction = Vector3(0, -1, 0)
+spread = 1.0
+initial_velocity_min = 0.4
+initial_velocity_max = 0.48000002
+gravity = Vector3(0, -11, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_4pefg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7pm5"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.78, 0.86, 0.98, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u14g1"]
+material = SubResource("StandardMaterial3D_y7pm5")
+size = Vector3(0.01, 0.1, 0.01)
+
+[node name="WeatherEffects" type="Node3D" unique_id=1661701058]
+script = ExtResource("1_es3gk")
+
+[node name="Rain" type="GPUParticles3D" parent="." unique_id=1975598883]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 9000
+lifetime = 0.85
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+transform_align = 2
+process_material = SubResource("ParticleProcessMaterial_fnhh2")
+draw_pass_1 = SubResource("BoxMesh_5uh1v")
+
+[node name="Snow" type="GPUParticles3D" parent="." unique_id=1536241137]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 4200
+lifetime = 3.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_cj5fi")
+draw_pass_1 = SubResource("SphereMesh_7ecwh")
+
+[node name="SnowFar" type="GPUParticles3D" parent="." unique_id=1802141071]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 9300
+lifetime = 4.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_h0hfg")
+draw_pass_1 = SubResource("SphereMesh_wv4vi")
+
+[node name="Leaves" type="GPUParticles3D" parent="." unique_id=754266957]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 500
+lifetime = 6.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_7f5wv")
+draw_pass_1 = SubResource("QuadMesh_drift")
+
+[node name="LeavesInside" type="GPUParticles3D" parent="." unique_id=1079152603]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.75)
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 4.5
+visibility_aabb = AABB(-12.9, -12.7, -12.15, 25.8, 25.4, 24.3)
+process_material = SubResource("ParticleProcessMaterial_c40db")
+draw_pass_1 = SubResource("QuadMesh_ijl11")
+
+[node name="Fireflies" type="GPUParticles3D" parent="." unique_id=663563613]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+cast_shadow = 0
+emitting = false
+amount = 170
+lifetime = 5.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_r4sj1")
+draw_pass_1 = SubResource("SphereMesh_8pxbo")
+
+[node name="Flock" type="Node3D" parent="." unique_id=1669282184]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -6, -62)
+
+[node name="Bird" type="MeshInstance3D" parent="Flock" unique_id=768136892]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 0, 0)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird2" type="MeshInstance3D" parent="Flock" unique_id=1108008693]
+transform = Transform3D(-0.9838437, 0, -0.17902972, 0, 1, 0, 0.17902972, 0, -0.9838437, 25.776705, 1.47, -4.6905746)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird3" type="MeshInstance3D" parent="Flock" unique_id=331126333]
+transform = Transform3D(-0.9358968, 0, -0.3522742, 0, 1, 0, 0.3522742, 0, -0.9358968, 26.57947, 2.94, -10.004588)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird4" type="MeshInstance3D" parent="Flock" unique_id=1494802125]
+transform = Transform3D(-0.92490906, 0, -0.38018838, 0, 1, 0, 0.38018838, 0, -0.92490906, 28.302217, 4.41, -11.633765)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird5" type="MeshInstance3D" parent="Flock" unique_id=1281824865]
+transform = Transform3D(-0.84190094, 0, -0.5396321, 0, 1, 0, 0.5396321, 0, -0.84190094, 20.205624, 5.88, -12.951169)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird6" type="MeshInstance3D" parent="Flock" unique_id=1810919202]
+transform = Transform3D(-0.731689, 0, -0.68163866, 0, 1, 0, 0.68163866, 0, -0.731689, 19.170248, 0.85, -17.858936)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird7" type="MeshInstance3D" parent="Flock" unique_id=1794252991]
+transform = Transform3D(-0.71091366, 0, -0.7032793, 0, 1, 0, 0.7032793, 0, -0.71091366, 20.189945, 2.32, -19.973135)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird8" type="MeshInstance3D" parent="Flock" unique_id=1633162482]
+transform = Transform3D(-0.57352006, 0, -0.8191915, 0, 1, 0, 0.8191915, 0, -0.57352006, 17.549711, 3.79, -25.067263)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Bird9" type="MeshInstance3D" parent="Flock" unique_id=1813316183]
+transform = Transform3D(-0.41759476, 0, -0.90863335, 0, 1, 0, 0.90863335, 0, -0.41759476, 10.022268, 5.26, -21.807203)
+material_override = SubResource("ShaderMaterial_i3640")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = ExtResource("made_valley_bird")
+
+[node name="Litter" type="Node3D" parent="." unique_id=1644361868]
+unique_name_in_owner = true
+
+[node name="Leaf" type="MeshInstance3D" parent="Litter" unique_id=114153435]
+transform = Transform3D(-0.08904469, -0.11180662, 0.831794, 0.04905482, 0.83433914, 0.11740011, -0.83783984, 0.060732536, -0.08152847, 1.2785994, 0.012, -6.94189)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_000")
+
+[node name="Leaf2" type="MeshInstance3D" parent="Litter" unique_id=873812815]
+transform = Transform3D(-0.9764022, 0.038576655, 0.35264018, 0.068218075, 1.0338311, 0.0757898, -0.34812292, 0.094390884, -0.97422034, 0.8659937, 0.012, -3.4551525)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_001")
+
+[node name="TerraceLeaf1" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(-0.9764022, 0.038576655, 0.35264018, 0.068218075, 1.0338311, 0.0757898, -0.34812292, 0.094390884, -0.97422034, -3.35, 0.016, -7)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_001")
+
+[node name="Leaf3" type="MeshInstance3D" parent="Litter" unique_id=1908718380]
+transform = Transform3D(0.23792265, 0.08619011, -0.7818329, -0.054975633, 0.81664175, 0.07329762, 0.7846458, 0.031082578, 0.24220525, -0.13946067, 0.012, -4.8429008)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_002")
+
+[node name="Leaf4" type="MeshInstance3D" parent="Litter" unique_id=406860239]
+transform = Transform3D(-0.8557346, -0.025271675, 0.26129815, -0.016332794, 0.8943382, 0.03300784, -0.26200882, 0.026788434, -0.85547113, -1.1543906, 0.012, -6.190235)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_003")
+
+[node name="Leaf5" type="MeshInstance3D" parent="Litter" unique_id=210681048]
+transform = Transform3D(0.1643447, -0.05429941, -0.8176347, 0.035014227, 0.8336204, -0.048323162, 0.8186873, -0.02475274, 0.16620012, 0.3892138, 0.012, -5.0023146)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_004")
+
+[node name="TerraceLeaf2" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(0.1643447, -0.05429941, -0.8176347, 0.035014227, 0.8336204, -0.048323162, 0.8186873, -0.02475274, 0.16620012, -3.6, 0.016, -8.3)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_004")
+
+[node name="Leaf6" type="MeshInstance3D" parent="Litter" unique_id=185200028]
+transform = Transform3D(-0.7482225, -0.038795035, 0.35991552, -0.06840276, 0.8266699, -0.053095214, -0.35547894, -0.07741437, -0.7473438, 0.3370698, 0.012, -4.8445687)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_005")
+
+[node name="Leaf7" type="MeshInstance3D" parent="Litter" unique_id=661644520]
+transform = Transform3D(0.36547798, -0.08172108, -0.741364, -0.04666534, 0.82146245, -0.1135555, 0.74439317, 0.0916197, 0.35687202, -0.91767657, 0.012, -7.1060925)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_006")
+
+[node name="Leaf8" type="MeshInstance3D" parent="Litter" unique_id=1109457220]
+transform = Transform3D(-0.51231194, 0.012016981, 0.8102183, 0.045392342, 0.957492, 0.01450088, -0.80903494, 0.046112172, -0.51224774, 0.11949425, 0.012, -4.849641)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_007")
+
+[node name="TerraceLeaf3" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(-0.51231194, 0.012016981, 0.8102183, 0.045392342, 0.957492, 0.01450088, -0.80903494, 0.046112172, -0.51224774, -3.15, 0.016, -6.2)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_007")
+
+[node name="Leaf9" type="MeshInstance3D" parent="Litter" unique_id=168814280]
+transform = Transform3D(-0.81416476, 0.0005941243, 0.2116045, 0.0005734578, 0.8412139, -0.00015546202, -0.21160455, -6.211799e-06, -0.814165, -0.6238472, 0.012, -4.316449)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_008")
+
+[node name="Leaf10" type="MeshInstance3D" parent="Litter" unique_id=1763972492]
+transform = Transform3D(0.77020484, -0.042899184, -0.21470334, 0.02918788, 0.79830956, -0.05480204, 0.21699293, 0.04488715, 0.7694496, -1.5696962, 0.012, -6.645768)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_009")
+
+[node name="Leaf11" type="MeshInstance3D" parent="Litter" unique_id=1325120211]
+transform = Transform3D(0.9518546, -0.05665356, -0.18816249, 0.04687879, 0.9692542, -0.05468634, 0.1908327, 0.04448135, 0.9519696, -0.18407951, 0.012, -4.569262)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_010")
+
+[node name="TerraceLeaf4" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(0.9518546, -0.05665356, -0.18816249, 0.04687879, 0.9692542, -0.05468634, 0.1908327, 0.04448135, 0.9519696, -4.35, 0.016, -8.85)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_010")
+
+[node name="Leaf12" type="MeshInstance3D" parent="Litter" unique_id=613787102]
+transform = Transform3D(-0.99896735, -0.037317123, -0.24705431, -0.07004593, 1.0191875, 0.12928519, 0.23983738, 0.14222704, -0.9912687, 0.9265154, 0.012, -3.9370751)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_011")
+
+[node name="Leaf13" type="MeshInstance3D" parent="Litter" unique_id=1204540964]
+transform = Transform3D(0.11557194, -0.05169087, -0.92250776, -0.117787674, 0.9212868, -0.066378914, 0.9164161, 0.12493257, 0.10780845, -1.5322661, 0.012, -7.1336308)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_012")
+
+[node name="Leaf14" type="MeshInstance3D" parent="Litter" unique_id=622662587]
+transform = Transform3D(-0.2772591, 0.010291783, 0.84067374, 0.12083638, 0.8765052, 0.0291221, -0.8320077, 0.123869315, -0.27591747, 0.22423467, 0.012, -3.3620093)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_013")
+
+[node name="TerraceLeaf5" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(-0.2772591, 0.010291783, 0.84067374, 0.12083638, 0.8765052, 0.0291221, -0.8320077, 0.123869315, -0.27591747, -3.9, 0.016, -5.5)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_013")
+
+[node name="Leaf15" type="MeshInstance3D" parent="Litter" unique_id=697808238]
+transform = Transform3D(1.0962937, 0.10209268, -0.2945567, -0.13011722, 1.1284674, -0.093151614, 0.28329504, 0.12322663, 1.0970896, -0.9930392, 0.012, -3.0894454)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_014")
+
+[node name="Leaf16" type="MeshInstance3D" parent="Litter" unique_id=77655783]
+transform = Transform3D(0.6803806, -0.060484115, -0.5216744, 0.10872803, 0.8514942, 0.043081585, 0.5137906, -0.10009734, 0.68170375, 1.0623883, 0.012, -6.542819)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_015")
+
+[node name="Leaf17" type="MeshInstance3D" parent="Litter" unique_id=1362168555]
+transform = Transform3D(0.62055486, 0.103930056, -0.60754, -0.034302194, 0.86660343, 0.113210246, 0.6154102, -0.056495495, 0.6189291, 0.22166435, 0.012, -4.248131)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_016")
+
+[node name="TerraceLeaf6" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(0.62055486, 0.103930056, -0.60754, -0.034302194, 0.86660343, 0.113210246, 0.6154102, -0.056495495, 0.6189291, -3, 0.016, -7.6)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_016")
+
+[node name="Leaf18" type="MeshInstance3D" parent="Litter" unique_id=1671298514]
+transform = Transform3D(1.086634, 0.014122415, 0.45531154, 0.042390697, 1.169442, -0.1374411, -0.45355383, 0.14313483, 1.0779995, -0.82221353, 0.012, -4.9577127)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_017")
+
+[node name="Leaf19" type="MeshInstance3D" parent="Litter" unique_id=1447416904]
+transform = Transform3D(0.68608767, -0.13595408, 0.81019443, 0.14858396, 1.0587026, 0.051831163, -0.8079736, 0.07924739, 0.697505, -1.1135877, 0.012, -7.031317)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_018")
+
+[node name="Leaf20" type="MeshInstance3D" parent="Litter" unique_id=1110638667]
+transform = Transform3D(-1.1582186, 0.100907244, -0.2686173, 0.08605656, 1.1877533, 0.07512772, 0.27373672, 0.05355029, -1.160176, -0.7198035, 0.012, -4.0078435)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_019")
+
+[node name="TerraceLeaf7" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(-1.1582186, 0.100907244, -0.2686173, 0.08605656, 1.1877533, 0.07512772, 0.27373672, 0.05355029, -1.160176, -4.6, 0.016, -5.25)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_019")
+
+[node name="Leaf21" type="MeshInstance3D" parent="Litter" unique_id=921381988]
+transform = Transform3D(1.1267303, -0.13715002, -0.06950848, 0.14127252, 1.1263369, 0.06760174, 0.060692944, -0.07561608, 1.133032, 0.6691993, 0.012, -4.1996703)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_020")
+
+[node name="Leaf22" type="MeshInstance3D" parent="Litter" unique_id=160299637]
+transform = Transform3D(1.0245819, 0.15250948, -0.22464986, -0.13055159, 1.0456362, 0.114438534, 0.23808189, -0.08295036, 1.0295296, -1.3057284, 0.012, -7.1253467)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_021")
+
+[node name="Leaf23" type="MeshInstance3D" parent="Litter" unique_id=1723345752]
+transform = Transform3D(0.886237, 0.08762758, -0.13884863, -0.09137567, 0.8965042, -0.017443484, 0.13641122, 0.031228108, 0.89038783, -0.0065682274, 0.012, -3.8339412)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_022")
+
+[node name="TerraceLeaf8" type="MeshInstance3D" parent="Litter"]
+transform = Transform3D(0.886237, 0.08762758, -0.13884863, -0.09137567, 0.8965042, -0.017443484, 0.13641122, 0.031228108, 0.89038783, -3.75, 0.016, -7.75)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_022")
+
+[node name="Leaf24" type="MeshInstance3D" parent="Litter" unique_id=2067191076]
+transform = Transform3D(0.15695105, -0.031097375, -1.1401587, 0.09265615, 1.1474465, -0.01854136, 1.1368129, -0.08922946, 0.15892419, 0.80118203, 0.012, -3.1130776)
+material_override = ExtResource("5_33hbw")
+mesh = ExtResource("round_023")
+
+[node name="Leaf25" type="MeshInstance3D" parent="Litter" unique_id=1108648977]
+transform = Transform3D(0.75861967, -0.007008036, -0.4323756, -0.04311517, 0.8675223, -0.08970822, 0.43027765, 0.099284284, 0.75332946, 0.88761103, 0.012, -7.1020646)
+material_override = ExtResource("3_i04ye")
+mesh = ExtResource("round_024")
+
+[node name="Leaf26" type="MeshInstance3D" parent="Litter" unique_id=101675333]
+transform = Transform3D(-0.7350692, 0.083374, 0.53206944, 0.06758267, 0.9074275, -0.048824307, -0.5343049, 7.618657e-05, -0.7381695, 0.4532189, 0.012, -5.0006094)
+material_override = ExtResource("4_4pefg")
+mesh = ExtResource("round_025")
+
+[node name="FlashLight" type="DirectionalLight3D" parent="." unique_id=1267283376]
+unique_name_in_owner = true
+light_color = Color(0.7254902, 0.76862746, 1, 1)
+light_energy = 0.0
+shadow_enabled = true
+sky_mode = 1
+directional_shadow_max_distance = 40.0
+
+[node name="Bolt" type="MeshInstance3D" parent="." unique_id=2043214145]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_y5jkd")
+cast_shadow = 0
+extra_cull_margin = 16000.0
+mesh = SubResource("ImmediateMesh_rr8sj")
+
+[node name="Thunder" type="AudioStreamPlayer" parent="." unique_id=2044210917]
+unique_name_in_owner = true
+stream = ExtResource("7_u14g1")
+max_polyphony = 3
+bus = &"Thunder"
+
+[node name="RainSound" type="AudioStreamPlayer3D" parent="." unique_id=1966676628]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7.2)
+stream = ExtResource("8_62gm5")
+volume_db = -60.0
+unit_size = 4.0
+bus = &"Outside"
+
+[node name="StormSound" type="AudioStreamPlayer3D" parent="." unique_id=509252611]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7.2)
+stream = ExtResource("9_q2fcc")
+volume_db = -60.0
+unit_size = 3.4
+bus = &"Outside"
+
+[node name="WindSound" type="AudioStreamPlayer3D" parent="." unique_id=1707039004]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7.2)
+stream = ExtResource("10_gbh8h")
+volume_db = -60.0
+unit_size = 4.0
+bus = &"Outside"
+
+[node name="BirdSound" type="AudioStreamPlayer3D" parent="." unique_id=1288580435]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7.2)
+stream = ExtResource("11_vwaf2")
+volume_db = -60.0
+unit_size = 6.0
+bus = &"Outside"
+
+[node name="CricketSound" type="AudioStreamPlayer3D" parent="." unique_id=211450169]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7.2)
+stream = ExtResource("12_wjsra")
+volume_db = -60.0
+unit_size = 4.5
+bus = &"Outside"
+
+[node name="Drips" type="GPUParticles3D" parent="." unique_id=1479444166]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 190
+lifetime = 0.72
+visibility_aabb = AABB(-4, -2, -10, 8, 5.5, 6)
+transform_align = 2
+process_material = SubResource("ParticleProcessMaterial_33hbw")
+draw_pass_1 = SubResource("BoxMesh_u14g1")
+
+[node name="MeteorSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("meteor_snd")
+volume_db = -13.0
+bus = &"Outside"

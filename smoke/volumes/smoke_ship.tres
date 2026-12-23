@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://smoke/smoke.gdshader" id="1_nhtn1"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="2_15wsj"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/ship.png" id="3_cdpj1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nhtn1")
+shader_parameter/volume = ExtResource("3_cdpj1")
+shader_parameter/noise = ExtResource("2_15wsj")
+shader_parameter/box_low = Vector3(-0.25, -0.22, -0.52)
+shader_parameter/box_size = Vector3(0.50479996, 0.81079996, 0.9936)
+shader_parameter/volume_low = Vector3(-0.19, -0.15, -0.46)
+shader_parameter/volume_size = Vector3(0.3848, 0.6708, 0.8736)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/thickness = 72.0
+shader_parameter/glow = 0.26
+shader_parameter/dissolve = 0.0
+shader_parameter/form = 1.0
+shader_parameter/age = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/bend = Vector3(0, 0, 0)
+shader_parameter/motion = 2
+shader_parameter/curl = 0.009
+shader_parameter/fray = 0.013
+shader_parameter/softness = 0.006
+shader_parameter/detail = 3.4
+shader_parameter/cloud_radius = 0.15
+shader_parameter/hoop_a = Vector2(0, 1)
+shader_parameter/hoop_b = Vector2(0, 1)

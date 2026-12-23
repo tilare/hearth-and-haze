@@ -1,0 +1,273 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__arch_ward/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__arch_ward/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__arch_ward/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__arch_ward/003.res" id="round_003"]
+[ext_resource type="Script" path="res://props/arch_ward.gd" id="1_ka1fb"]
+[ext_resource type="Shader" path="res://props/arch_ward.gdshader" id="2_mrjgw"]
+[ext_resource type="Shader" path="res://props/ward_rune.gdshader" id="3_7lilq"]
+[ext_resource type="Material" path="res://materials/leaf_orange.tres" id="4_v27ce"]
+[ext_resource type="Material" path="res://materials/leaf_red.tres" id="5_r4t6d"]
+[ext_resource type="Material" path="res://materials/leaf_gold.tres" id="6_cikr0"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="7_c1sia"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ward_spread.wav" id="8_1tsx2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ward_pop.wav" id="9_d8ed1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ward_cross.wav" id="10_7yv2q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8tcu"]
+render_priority = 0
+shader = ExtResource("2_mrjgw")
+shader_parameter/spread = 0.0
+shader_parameter/burst = 0.0
+shader_parameter/origin = Vector2(0, 1.5)
+shader_parameter/traced = 0.0
+shader_parameter/rim = 0.0
+shader_parameter/touches = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/visitor = Vector3(0, 0, 0)
+shader_parameter/rain = 0.0
+shader_parameter/edge_color = Color(0.25, 0.85, 0.78, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rc6hs"]
+size = Vector2(2.4, 3.4)
+subdivide_width = 12
+subdivide_depth = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lqe0i"]
+render_priority = 0
+shader = ExtResource("3_7lilq")
+shader_parameter/glow_color = Color(0.25, 0.85, 0.78, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nh7k8"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ip2jc"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_u4ptn"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_yaao6"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_se5uk"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f0sbs"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_8ck75"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_r7056"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_hvjge"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0vqf1"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0ijka"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0ic6n"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qgmic"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cmooj"]
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jmgxb"]
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nsdot"]
+size = Vector3(0.36, 0.4, 0.26)
+
+[node name="ArchWard" type="Node3D" unique_id=533801535]
+script = ExtResource("1_ka1fb")
+
+[node name="Film" type="MeshInstance3D" parent="." unique_id=989493049]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+material_override = SubResource("ShaderMaterial_o8tcu")
+cast_shadow = 0
+extra_cull_margin = 0.1
+mesh = SubResource("QuadMesh_rc6hs")
+
+[node name="Runes" type="Node3D" parent="." unique_id=1059679234]
+unique_name_in_owner = true
+
+[node name="Rune" type="MeshInstance3D" parent="Runes" unique_id=1307490823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 0.18, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 1.0
+mesh = SubResource("QuadMesh_nh7k8")
+
+[node name="Rune2" type="MeshInstance3D" parent="Runes" unique_id=1815376056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 0.9, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 3.0
+mesh = SubResource("QuadMesh_ip2jc")
+
+[node name="Rune3" type="MeshInstance3D" parent="Runes" unique_id=394928884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.98, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 6.0
+mesh = SubResource("QuadMesh_u4ptn")
+
+[node name="Rune4" type="MeshInstance3D" parent="Runes" unique_id=944387939]
+transform = Transform3D(0.38268343, -0.9238795, 0, 0.9238795, 0.38268343, 0, 0, 0, 1, -1.2564762, 2.7204494, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 8.0
+mesh = SubResource("QuadMesh_yaao6")
+
+[node name="Rune5" type="MeshInstance3D" parent="Runes" unique_id=1849915705]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -0.9616652, 3.1616652, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 9.0
+mesh = SubResource("QuadMesh_se5uk")
+
+[node name="Rune6" type="MeshInstance3D" parent="Runes" unique_id=308465413]
+transform = Transform3D(0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0, 0, 1, -0.52044946, 3.4564762, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 10.0
+mesh = SubResource("QuadMesh_f0sbs")
+
+[node name="Rune7" type="MeshInstance3D" parent="Runes" unique_id=1971514433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.327323e-17, 3.56, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 11.0
+mesh = SubResource("QuadMesh_8ck75")
+
+[node name="Rune8" type="MeshInstance3D" parent="Runes" unique_id=373677009]
+transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, 0.52044946, 3.4564762, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 12.0
+mesh = SubResource("QuadMesh_r7056")
+
+[node name="Rune9" type="MeshInstance3D" parent="Runes" unique_id=1122029291]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 0.9616652, 3.1616652, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 13.0
+mesh = SubResource("QuadMesh_hvjge")
+
+[node name="Rune10" type="MeshInstance3D" parent="Runes" unique_id=1215225572]
+transform = Transform3D(0.38268343, 0.9238795, 0, -0.9238795, 0.38268343, 0, 0, 0, 1, 1.2564762, 2.7204494, 0.517)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 14.0
+mesh = SubResource("QuadMesh_0vqf1")
+
+[node name="Rune11" type="MeshInstance3D" parent="Runes" unique_id=604299400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.98, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 16.0
+mesh = SubResource("QuadMesh_0ijka")
+
+[node name="Rune12" type="MeshInstance3D" parent="Runes" unique_id=494593045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.26, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 18.0
+mesh = SubResource("QuadMesh_0ic6n")
+
+[node name="Rune13" type="MeshInstance3D" parent="Runes" unique_id=490180939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.9, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 19.0
+mesh = SubResource("QuadMesh_qgmic")
+
+[node name="Rune14" type="MeshInstance3D" parent="Runes" unique_id=1326401785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.18, 0.537)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/sign_seed = 21.0
+mesh = SubResource("QuadMesh_cmooj")
+
+[node name="Aim" type="Node3D" parent="." unique_id=1873457076]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Leaves" type="Node3D" parent="." unique_id=994971280]
+unique_name_in_owner = true
+
+[node name="Leaf" type="MeshInstance3D" parent="Leaves" unique_id=1878057439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("4_v27ce")
+mesh = ExtResource("round_000")
+
+[node name="Leaf2" type="MeshInstance3D" parent="Leaves" unique_id=805696070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("5_r4t6d")
+mesh = ExtResource("round_001")
+
+[node name="Leaf3" type="MeshInstance3D" parent="Leaves" unique_id=913153804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("6_cikr0")
+mesh = ExtResource("round_002")
+
+[node name="Leaf4" type="MeshInstance3D" parent="Leaves" unique_id=1975966438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("4_v27ce")
+mesh = ExtResource("round_003")
+
+[node name="Touchstone" type="MeshInstance3D" parent="." unique_id=1418142414]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.26, 0.539)
+material_override = SubResource("ShaderMaterial_lqe0i")
+cast_shadow = 0
+instance_shader_parameters/power = 0.26
+instance_shader_parameters/sign_seed = 9.0
+mesh = SubResource("QuadMesh_jmgxb")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=143533459]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_c1sia")
+id = &"arch_ward"
+prompt = "Cast a ward across the arch"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=2051090571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.26, 0.43)
+shape = SubResource("BoxShape3D_nsdot")
+
+[node name="SpreadSound" type="AudioStreamPlayer3D" parent="." unique_id=2042369584]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("8_1tsx2")
+unit_size = 4.0
+max_db = 0.0
+bus = &"Effects"
+
+[node name="PopSound" type="AudioStreamPlayer3D" parent="." unique_id=1307230739]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("9_d8ed1")
+volume_db = 1.0
+unit_size = 4.0
+max_db = 0.0
+bus = &"Effects"
+
+[node name="CrossSound" type="AudioStreamPlayer3D" parent="." unique_id=1800082983]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("10_7yv2q")
+volume_db = -3.0
+unit_size = 3.0
+max_db = 0.0
+bus = &"Effects"

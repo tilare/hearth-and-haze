@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://smoke/smoke.gdshader" id="1_atxgr"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="2_rus6y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_atxgr")
+shader_parameter/noise = ExtResource("2_rus6y")
+shader_parameter/box_low = Vector3(-0.42, -0.42, -0.36)
+shader_parameter/box_size = Vector3(0.84, 0.84, 0.72)
+shader_parameter/volume_low = Vector3(-0.3, -0.3, -0.3)
+shader_parameter/volume_size = Vector3(0.6, 0.6, 0.6)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/thickness = 42.0
+shader_parameter/glow = 0.26
+shader_parameter/dissolve = 0.0
+shader_parameter/form = 1.0
+shader_parameter/age = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/bend = Vector3(0, 0, 0)
+shader_parameter/motion = 5
+shader_parameter/curl = 0.016
+shader_parameter/fray = 0.034
+shader_parameter/softness = 0.009
+shader_parameter/detail = 2.2
+shader_parameter/cloud_radius = 0.12
+shader_parameter/hoop_a = Vector2(0, 1)
+shader_parameter/hoop_b = Vector2(0, 1)

@@ -1,0 +1,231 @@
+extends Node
+## Watches what the player does and decides which Grimoire entries are found.
+##
+## Moments happen once and are counted. States hold for a while. Both are names that
+## entries refer to. New systems can send any moment with Events.happened.
+##
+## Moments: used:<interactable id>, sat:<seat>, fire_lit, fire_out, record,
+##   packed:<weed>, puffed, smoke:<shape>, full:<shape> (longest draw), outside:<shape>,
+##   thread:<shape>, dragon_puffed, beer_finished, joint_finished, time:<id>, weather:<id>,
+##   hourglass_agreed, sobered, sobered_for_nothing, read,
+##   trip:<id> (at its peak), trip_refused, came_back (from Toad Venom), vision:any, vision:<id>,
+##   cat_petted, cat_moved (and seen in its new place), cat_on_lap, cat_hunted, skull_impressed,
+##   plant_watered, plant_bloomed, raven_fed, raven_landed, letter, trinket, shelf_full,
+##   melody:<id>, jam (played along with a record), recital (all melodies in one sitting),
+##   constellation:<id>, constellation:own, sight:<id> (seen through the telescope), small_door,
+##   tea:<leaf> (cup finished), every_leaf, kettle_sang,
+##   bumped:toad, bumped:hearth, bumped:perch, bumped:small_door (walked into),
+##   picture (a video started on the magic lantern),
+##   ward_raised, ward_popped, ward_crossed, ward_smoke (smoke spread on it),
+##   caught_odd, caught_fish, caught:<id> (off the end of the line), fish_kept, globe_full,
+##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
+##   star_made (in the jar), sky_tapped, egg_wiggled, egg_glowed, egg_answered, egg_excited,
+##   saw:dragon, saw:witch (crossing the valley, in plain view).
+## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
+##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_here,
+##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch),
+##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), found:<progress id>. Props set their own states with set_state().
+
+## A moment happened, whichever system it came from. Characters react to these.
+signal moment_passed(moment: StringName)
+
+const ENTRIES_DIR: String = "res://codex/entries"
+const BALCONY_Z: float = -6.0
+const FULL_DRAW: float = 0.97
+const SEATED_KEY: String = "seated_seconds"
+const FOUND_PREFIX: String = "found:"
+
+## Every entry, by section and then order.
+var entries: Array[CodexEntry] = []
+var seated_seconds: float = 0.0
+
+var _states: Dictionary[StringName, bool] = {}
+## Name of the seat in use, or empty.
+var _seat: StringName
+var _record: StringName
+
+
+func _ready() -> void:
+	for file: String in ResourceLoader.list_directory(ENTRIES_DIR):
+		entries.append(load(ENTRIES_DIR.path_join(file)) as CodexEntry)
+	entries.sort_custom(func(a: CodexEntry, b: CodexEntry) -> bool:
+		return a.order < b.order if a.section == b.section else a.section < b.section)
+	seated_seconds = float(Progress.recall(SEATED_KEY, 0.0))
+	Progress.saving.connect(func() -> void: Progress.remember(SEATED_KEY, seated_seconds))
+	_states[_name("time", Climate.phase.id)] = true
+	_states[_name("weather", Climate.weather.id)] = true
+	_listen()
+	# Catches up on anything done before its entry existed.
+	_check.call_deferred(&"")
+
+
+func _process(delta: float) -> void:
+	if _seat:
+		seated_seconds += delta
+
+
+func is_found(entry: CodexEntry) -> bool:
+	return Progress.has(entry.progress_id())
+
+
+func in_section(section: CodexEntry.Section) -> Array[CodexEntry]:
+	return entries.filter(func(entry: CodexEntry) -> bool: return entry.section == section)
+
+
+## Found entries the player has not read yet.
+func unread() -> Array[CodexEntry]:
+	return entries.filter(func(entry: CodexEntry) -> bool:
+		return is_found(entry) and not Progress.has(entry.seen_id()))
+
+
+## Debug.
+func reveal_all() -> void:
+	for entry: CodexEntry in entries:
+		Progress.discover(entry.progress_id())
+
+
+## Debug.
+func forget_all() -> void:
+	for entry: CodexEntry in entries:
+		Progress.forget(entry.progress_id())
+		Progress.forget(entry.seen_id())
+
+
+func _listen() -> void:
+	Events.happened.connect(_happen)
+	Events.interacted.connect(func(id: StringName) -> void: _happen(_name("used", id)))
+	Events.fire_changed.connect(_on_fire_changed)
+	Events.seated_changed.connect(_on_seated_changed)
+	Events.record_started.connect(_on_record_started)
+	Events.record_stopped.connect(_on_record_stopped)
+	Events.pipe_packed.connect(func(weed: PipeweedData) -> void: _happen(_name("packed", _file_id(weed))))
+	Events.puffed.connect(_happen.bind(&"puffed"))
+	Events.smoke_exhaled.connect(_on_smoke_exhaled)
+	Events.smoke_threaded.connect(
+			func(shape: SmokeShape, _hoop: SmokeShape) -> void: _happen(_name("thread", shape.data.id)))
+	Events.smoke_shape_unlocked.connect(func(_data: SmokeShapeData) -> void: _check(&""))
+	Events.dragon_puffed.connect(func(_dragon: SmokeShape) -> void: _happen(&"dragon_puffed"))
+	Events.beer_finished.connect(_happen.bind(&"beer_finished"))
+	Events.joint_finished.connect(_happen.bind(&"joint_finished"))
+	Events.buzz_added.connect(
+			func(kind: StringName, _amount: float) -> void: set_state(_name("buzz", kind), true))
+	Events.buzz_worn_off.connect(func(kind: StringName) -> void: set_state(_name("buzz", kind), false))
+	Events.trip_started.connect(_on_trip_changed.bind(true))
+	Events.trip_ended.connect(_on_trip_changed.bind(false))
+	Events.trip_peaked.connect(func(trip: TripData) -> void: _happen(_name("trip", trip.id)))
+	Events.sober_requested.connect(_on_sober_requested)
+	Events.time_changed.connect(func(phase: TimePhase) -> void: _replace("time", phase.id))
+	Events.weather_changed.connect(func(weather: WeatherData) -> void: _replace("weather", weather.id))
+
+
+func _happen(moment: StringName) -> void:
+	Progress.add_to_count(moment)
+	_check(moment)
+	moment_passed.emit(moment)
+
+
+func _check(moment: StringName) -> void:
+	for entry: CodexEntry in entries:
+		if not is_found(entry) and _is_met(entry, moment):
+			Progress.discover(entry.progress_id())
+			Events.codex_entry_found.emit(entry)
+
+
+func _is_met(entry: CodexEntry, moment: StringName) -> bool:
+	if entry.trigger:
+		if entry.trigger != moment or Progress.count(moment) < entry.times:
+			return false
+	elif entry.needs.is_empty():
+		return false
+	return entry.needs.all(holds)
+
+
+## Whether something is true right now. Names are listed at the top.
+func holds(state: StringName) -> bool:
+	var text: String = String(state)
+	if text.begins_with(FOUND_PREFIX):
+		return Progress.has(text.trim_prefix(FOUND_PREFIX))
+	return _states.has(state)
+
+
+## Also used by props to report a state that others may care about.
+func set_state(state: StringName, holds: bool) -> void:
+	if holds == _states.has(state):
+		return
+	if holds:
+		_states[state] = true
+		_check(&"")
+	else:
+		_states.erase(state)
+
+
+## Swaps a state for another of the same group, such as one weather for the next.
+func _replace(group: String, id: StringName) -> void:
+	for state: StringName in _states.keys():
+		if String(state).begins_with(group + ":"):
+			_states.erase(state)
+	set_state(_name(group, id), true)
+	_happen(_name(group, id))
+
+
+func _on_fire_changed(lit: bool) -> void:
+	var now: StringName = &"fire_lit" if lit else &"fire_out"
+	var before: StringName = &"fire_out" if lit else &"fire_lit"
+	var changed: bool = _states.has(before)
+	set_state(before, false)
+	set_state(now, true)
+	# The hearth also reports its state when the room loads.
+	if changed:
+		_happen(now)
+
+
+func _on_seated_changed(seat: Seat) -> void:
+	if _seat:
+		set_state(_name("seated", _seat), false)
+	_seat = StringName(String(seat.get_parent().name).to_snake_case()) if seat else &""
+	set_state(&"seated", seat != null)
+	if _seat:
+		set_state(_name("seated", _seat), true)
+		_happen(_name("sat", _seat))
+
+
+func _on_record_started(record: RecordData) -> void:
+	_record = _name("record", _file_id(record))
+	set_state(&"music", true)
+	set_state(_record, true)
+	_happen(&"record")
+
+
+func _on_record_stopped() -> void:
+	set_state(&"music", false)
+	set_state(_record, false)
+
+
+func _on_smoke_exhaled(shape: SmokeShape, charge: float) -> void:
+	_happen(_name("smoke", shape.data.id))
+	if charge >= FULL_DRAW:
+		_happen(_name("full", shape.data.id))
+	if shape.global_position.z < BALCONY_Z:
+		_happen(_name("outside", shape.data.id))
+
+
+func _on_trip_changed(trip: TripData, active: bool) -> void:
+	set_state(&"tripping", active)
+	set_state(_name("tripping", trip.id), active)
+
+
+func _on_sober_requested() -> void:
+	var buzzed: bool = [&"buzz:beer", &"buzz:joint"].any(holds)
+	# Neither sobered nor sober.
+	if Trips.outlasts_bell() and not buzzed:
+		return
+	buzzed = buzzed or holds(&"tripping")
+	_happen(&"sobered" if buzzed else &"sobered_for_nothing")
+
+
+func _name(group: String, id: StringName) -> StringName:
+	return StringName("%s:%s" % [group, id])
+
+
+func _file_id(resource: Resource) -> StringName:
+	return StringName(resource.resource_path.get_file().get_basename())

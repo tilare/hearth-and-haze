@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/candle.tscn" id="1_dwh15"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_htb1o"]
+
+[resource]
+script = ExtResource("2_htb1o")
+id = &"candle"
+title = "A candle"
+text = "Still lit. Out of one world, through all that water, on a hook. You respect it."
+scene = ExtResource("1_dwh15")

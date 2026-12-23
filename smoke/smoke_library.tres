@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SmokeLibrary" format=3]
+
+[ext_resource type="Script" path="res://smoke/smoke_library.gd" id="1_fmnq6"]
+[ext_resource type="Script" path="res://smoke/smoke_shape_data.gd" id="2_7yhck"]
+[ext_resource type="Resource" path="res://smoke/shapes/ring.tres" id="3_cnwxe"]
+[ext_resource type="Resource" path="res://smoke/shapes/leapfrog.tres" id="4_qx8b7"]
+[ext_resource type="Resource" path="res://smoke/shapes/ship.tres" id="5_i32ub"]
+[ext_resource type="Resource" path="res://smoke/shapes/jellyfish.tres" id="6_4vgis"]
+[ext_resource type="Resource" path="res://smoke/shapes/dragon.tres" id="7_wvf7o"]
+
+[resource]
+script = ExtResource("1_fmnq6")
+shapes = Array[ExtResource("2_7yhck")]([ExtResource("3_cnwxe"), ExtResource("4_qx8b7"), ExtResource("5_i32ub"), ExtResource("6_4vgis"), ExtResource("7_wvf7o")])

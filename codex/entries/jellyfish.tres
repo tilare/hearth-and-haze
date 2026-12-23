@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"jellyfish"
+section = 0
+order = 4
+title = "The Jellyfish"
+riddle = "Lie down between two posts. Breathe in until there is no more in. Now let the sea out."
+text = "No brain, no bones, drifts wherever the air is going. The Wizard and the jellyfish got along at once."
+needs = Array[StringName]([&"found:smoke/jellyfish"])

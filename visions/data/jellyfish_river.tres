@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/jellyfish_river.tscn" id="1_ljt74"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_im3n6"]
+
+[resource]
+script = ExtResource("2_im3n6")
+id = &"jellyfish_river"
+text = "The northern jellyfish are going south for the winter.
+They are above the clouds and beyond criticism."
+scene = ExtResource("1_ljt74")
+needs = Array[StringName]([&"weather:aurora"])

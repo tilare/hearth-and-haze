@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_qybbk"]
+
+[resource]
+script = ExtResource("1_qybbk")
+id = &"sky_tapped"
+section = 5
+order = 41
+title = "The Other Side of the Glass"
+riddle = "In the smallest place in the jar somebody is home. It would be polite to knock."
+text = "The Wizard tapped on a very small sky. Shortly afterward, something tapped on theirs. They have been polite to the ceiling ever since."
+trigger = &"sky_tapped"

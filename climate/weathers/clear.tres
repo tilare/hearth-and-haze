@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_16j2r"]
+
+[resource]
+script = ExtResource("1_16j2r")
+id = &"clear"
+title = "Clear"
+remark = "The sky clears its throat and starts again."
+sand_color = Color(1, 0.78431374, 0.41960785, 1)
+clouds = 0.22

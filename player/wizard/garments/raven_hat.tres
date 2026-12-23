@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"raven_hat"
+slot = 2
+order = 27
+title = "The black hat"
+text = "It looks at you when you are not wearing it."
+found_by = "trinket/black_parcel"
+riddle = "Feed somebody well dressed, and be patient."
+color = Color(0.168627451, 0.164705882, 0.219607843, 1)
+shade = Color(0.0549019608, 0.0509803922, 0.0823529412, 1)
+band = Color(0.105882353, 0.101960784, 0.149019608, 1)
+metal = Color(0.788235294, 0.803921569, 0.909803922, 1)

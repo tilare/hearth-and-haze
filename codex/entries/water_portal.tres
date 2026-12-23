@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_lusca"]
+
+[resource]
+script = ExtResource("1_lusca")
+id = &"water_portal"
+section = 5
+order = 45
+title = "A Hole with Water in It"
+riddle = "The rod by the railing does not need a river. Swing back, let go, and stand clear of the air."
+text = "The Wizard cast a line at nothing, and the nothing opened. Behind it everything is water, including the weather. This explains the boots."
+trigger = &"portal_opened"

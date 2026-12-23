@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_clx1v"]
+
+[resource]
+script = ExtResource("1_clx1v")
+id = &"aurora"
+title = "Aurora"
+order = 7
+remark = "Someone left the heavens on."
+sand_color = Color(0.30980393, 0.9411765, 0.65882355, 1)
+night_only = true
+clouds = 0.05
+aurora = 1.0
+wind = 0.8
+cold = 0.3
+wildlife = 0.6

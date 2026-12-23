@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hat_plain"
+slot = 3
+order = 15
+title = "Nothing at all"
+text = "It draws attention to the face. Think it over."
+thread = Color(0.811764706, 0.764705882, 0.678431373, 1)
+pattern = 0

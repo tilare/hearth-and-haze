@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/007.res" id="round_007"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/008.res" id="round_008"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="1_jlfcg"]
+[ext_resource type="Material" path="res://materials/leather.tres" id="2_d63v5"]
+[ext_resource type="Script" path="res://interaction/item_home.gd" id="3_gjeib"]
+[ext_resource type="PackedScene" path="res://items/lute.tscn" id="4_dm03b"]
+[ext_resource type="Script" path="res://items/lute.gd" id="5_3lf8m"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_1.wav" id="6_00jc1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_2.wav" id="7_gqrfv"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_3.wav" id="8_ip50y"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_4.wav" id="9_i18gi"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_5.wav" id="10_q0d8w"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_6.wav" id="11_43lrs"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_7.wav" id="12_j4h6f"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/lute_8.wav" id="13_goiee"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="14_8yx0e"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_lute.wav" id="snd_bump_lute"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4cje"]
+size = Vector3(0.4, 0.3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jdxk2"]
+size = Vector3(0.56, 1.25, 0.56)
+
+[node name="Lute" type="Node3D" unique_id=7237520]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1195967269]
+
+[node name="FrontLeg" type="MeshInstance3D" parent="Visual" unique_id=345196501]
+transform = Transform3D(0.9702957, 0.2419219, 0, -0.23663533, 0.94909245, 0.2079117, 0.050298393, -0.20173584, 0.9781476, -0.13, 0.17, 0.05)
+material_override = ExtResource("1_jlfcg")
+mesh = ExtResource("round_000")
+
+[node name="Cradle" type="MeshInstance3D" parent="Visual" unique_id=644611801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.245, 0.11)
+material_override = ExtResource("2_d63v5")
+mesh = ExtResource("round_001")
+
+[node name="FrontLeg2" type="MeshInstance3D" parent="Visual" unique_id=320725248]
+transform = Transform3D(0.9702957, -0.2419219, 0, 0.23663533, 0.94909245, 0.2079117, -0.050298393, -0.20173584, 0.9781476, 0.13, 0.17, 0.05)
+material_override = ExtResource("1_jlfcg")
+mesh = ExtResource("round_002")
+
+[node name="Cradle2" type="MeshInstance3D" parent="Visual" unique_id=627707060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.245, 0.11)
+material_override = ExtResource("2_d63v5")
+mesh = ExtResource("round_003")
+
+[node name="BackLeg" type="MeshInstance3D" parent="Visual" unique_id=90216712]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, -0.2079117, 0, 0.2079117, 0.9781476, 0, 0.38, -0.115)
+material_override = ExtResource("1_jlfcg")
+mesh = ExtResource("round_004")
+
+[node name="Bar" type="MeshInstance3D" parent="Visual" unique_id=1410075766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.045)
+material_override = ExtResource("1_jlfcg")
+mesh = ExtResource("round_005")
+
+[node name="Rest" type="MeshInstance3D" parent="Visual" unique_id=554849075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.035)
+material_override = ExtResource("1_jlfcg")
+mesh = ExtResource("round_006")
+
+[node name="RestPad" type="MeshInstance3D" parent="Visual" unique_id=1481869738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052, 0.76, -0.012)
+material_override = ExtResource("2_d63v5")
+mesh = ExtResource("round_007")
+
+[node name="RestPad2" type="MeshInstance3D" parent="Visual" unique_id=1660857773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.76, -0.012)
+material_override = ExtResource("2_d63v5")
+mesh = ExtResource("round_008")
+
+[node name="Home" type="Node3D" parent="Visual" unique_id=308151652 node_paths=PackedStringArray("item", "interactable")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97437006, 0, 0.275, 0.115)
+script = ExtResource("3_gjeib")
+item = NodePath("Lute")
+interactable = NodePath("../../Interactable")
+
+[node name="Lute" type="Node3D" parent="Visual/Home" unique_id=1422059254 instance=ExtResource("4_dm03b")]
+script = ExtResource("5_3lf8m")
+notes = Array[AudioStream]([ExtResource("6_00jc1"), ExtResource("7_gqrfv"), ExtResource("8_ip50y"), ExtResource("9_i18gi"), ExtResource("10_q0d8w"), ExtResource("11_43lrs"), ExtResource("12_j4h6f"), ExtResource("13_goiee")])
+hint = "[1] to [8]  Play        [Left mouse]  Strum        [Right mouse]  Put away"
+rest_position = Vector3(0.37142187, -0.4318431, -0.4735358)
+rest_degrees = Vector3(-47.821426, 2.9788854, 66.293076)
+mouth_position = Vector3(0.35142183, -0.33684307, -0.4335358)
+mouth_degrees = Vector3(-44.821426, 2.9788854, 66.293076)
+raise_seconds = 0.45
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=377714298]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1104738207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_h4cje")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1399541629]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_8yx0e")
+id = &"lute"
+prompt = "Take the lute"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=994351798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_jdxk2")
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 2.2
+sound = ExtResource("snd_bump_lute")
+volume_db = -16.0

@@ -1,0 +1,9 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ordinary_fish_model.res" id="made_ordinary_fish_model"]
+[node name="OrdinaryFish" type="Node3D" unique_id=374842843]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1201116064]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.17, 0)
+mesh = ExtResource("made_ordinary_fish_model")
+

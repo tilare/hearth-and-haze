@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/marble.tscn" id="1_kpdq6"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_jua0h"]
+
+[resource]
+script = ExtResource("2_jua0h")
+id = &"marble"
+order = 3
+title = "A Marble with Weather In It"
+text = "It is raining in there. Somebody very small is annoyed about it."
+scene = ExtResource("1_kpdq6")

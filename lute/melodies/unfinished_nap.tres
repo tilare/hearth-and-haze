@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MelodyData" format=3]
+
+[ext_resource type="Script" path="res://lute/melody_data.gd" id="1_melody"]
+
+[resource]
+script = ExtResource("1_melody")
+id = &"unfinished_nap"
+title = "Song of the Unfinished Nap"
+phrases = PackedStringArray("5 6 7 8 <")
+remark = "You only meant to rest your eyes on the last note."
+

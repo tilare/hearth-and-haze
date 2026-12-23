@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_oj3y7"]
+
+[resource]
+script = ExtResource("1_oj3y7")
+id = &"cat_petted"
+section = 5
+order = 10
+title = "An Audience with the Cat"
+riddle = "By the warm place lies a small orange landlord. Pay in strokes. Seven will do."
+text = "The Wizard paid the rent. The cat has issued a receipt, in the form of hair, on everything that we own."
+trigger = &"cat_petted"
+times = 7

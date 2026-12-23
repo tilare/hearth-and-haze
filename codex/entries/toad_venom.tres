@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"toad_venom"
+section = 1
+order = 3
+title = "Toad Venom"
+riddle = "Earn the regard of the fat philosopher. Accept what is offered. Sit down before it is offered twice."
+text = "The room opened like an eye and I went through it. There is far more elsewhere than I had been led to believe, and toads behind most of it. I was told everything. I wrote it down. The page says: soup."
+trigger = &"trip:toad_venom"

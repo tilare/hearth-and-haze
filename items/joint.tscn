@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/joint.gd" id="1_fp6qu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/joint_filter.res" id="2_jf801"]
+[ext_resource type="Shader" path="res://items/joint_paper.gdshader" id="3_pq5gy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/joint_paper.res" id="4_ldkvb"]
+[ext_resource type="Shader" path="res://items/joint_ember.gdshader" id="5_c7dny"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/joint_ember.res" id="6_ab6ot"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/smoke_draw.wav" id="7_3bere"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jf801"]
+render_priority = 0
+shader = ExtResource("3_pq5gy")
+shader_parameter/front = -0.134
+shader_parameter/heat = 0.0
+shader_parameter/lit = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pq5gy"]
+render_priority = 0
+shader = ExtResource("5_c7dny")
+shader_parameter/emission_energy = 0.0
+
+[sub_resource type="Gradient" id="Gradient_4g8gd"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hqd1m"]
+gradient = SubResource("Gradient_4g8gd")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_vwe3v"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.3, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_5bvqb"]
+curve = SubResource("Curve_vwe3v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wjo4n"]
+emission_shape = 1
+emission_sphere_radius = 0.003
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.035
+gravity = Vector3(0, 0.09, 0)
+scale_min = 0.6
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_5bvqb")
+color_ramp = SubResource("GradientTexture1D_hqd1m")
+turbulence_enabled = true
+turbulence_noise_strength = 0.12
+turbulence_noise_scale = 1.6
+
+[sub_resource type="Gradient" id="Gradient_d3p83"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nkdoe"]
+gradient = SubResource("Gradient_d3p83")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6v62"]
+transparency = 1
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.13)
+albedo_texture = SubResource("GradientTexture2D_nkdoe")
+metallic_specular = 0.0
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.08
+
+[sub_resource type="QuadMesh" id="QuadMesh_wey3w"]
+material = SubResource("StandardMaterial3D_e6v62")
+size = Vector2(0.035, 0.035)
+
+[node name="Joint" type="Node3D" unique_id=35015612]
+script = ExtResource("1_fp6qu")
+hint = "Hold left mouse to draw, release to exhale     Right mouse to put away"
+rest_position = Vector3(0.17, -0.17, -0.4)
+rest_degrees = Vector3(-3, 73, 0)
+mouth_position = Vector3(0, -0.099, -0.145)
+mouth_degrees = Vector3(-3, 7, 0)
+raise_seconds = 0.45
+
+[node name="Filter" type="MeshInstance3D" parent="." unique_id=540248242]
+mesh = ExtResource("2_jf801")
+
+[node name="Paper" type="MeshInstance3D" parent="." unique_id=1112385788]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_jf801")
+mesh = ExtResource("4_ldkvb")
+
+[node name="Ember" type="MeshInstance3D" parent="." unique_id=1456172839]
+unique_name_in_owner = true
+transform = Transform3D(0.0109, 0, 0, 0, 0.0109, 0, 0, 0, 0.0109, 0, 0, -0.119)
+material_override = SubResource("ShaderMaterial_pq5gy")
+mesh = ExtResource("6_ab6ot")
+
+[node name="Hand" type="Node3D" parent="." unique_id=1786737721]
+
+[node name="Arm" type="Node3D" parent="Hand"]
+transform = Transform3D(0.8918, -0.4498, -0.05, 0.0168, 0.1434, -0.9895, 0.4522, 0.8816, 0.1354, 0, 0, -0.031)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(0.798, 0.18738, 0.54599)
+axis = Vector3(0.4522, 0.8816, 0.1354)
+play = 2.0
+index = Vector2(1.0271, 0.2998)
+fingers = Vector2(0.639, 0.64)
+thumb = Vector3(1.0457, 1.2635, 0.5353)
+hold = Vector3(0.8609, -0.0547, 0.0467)
+sleeve_back = 0.0
+
+[node name="DrawSound" type="AudioStreamPlayer3D" parent="." unique_id=542602742]
+unique_name_in_owner = true
+stream = ExtResource("7_3bere")
+volume_db = -50.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Curl" type="GPUParticles3D" parent="." unique_id=1851699494]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.124)
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 2.6
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_wjo4n")
+draw_pass_1 = SubResource("QuadMesh_wey3w")

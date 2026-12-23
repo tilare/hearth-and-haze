@@ -1,0 +1,174 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wardrobe_case.res" id="made_wardrobe_case"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wardrobe_clothes.res" id="made_wardrobe_clothes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wardrobe_door_l.res" id="made_wardrobe_door_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wardrobe_door_r.res" id="made_wardrobe_door_r"]
+[ext_resource type="Script" path="res://props/wardrobe.gd" id="1_lm5cw"]
+[ext_resource type="PackedScene" path="res://player/wizard/wizard_body.tscn" id="16_e2bfv"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="18_mkpa2"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="19_uyrtx"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/cabinet_door.wav" id="20_81qji"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/letter.wav" id="21_sm0m3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_down.wav" id="22_p5u8t"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="Gradient" id="Gradient_k682w"]
+colors = PackedColorArray(1, 0.9019608, 0.65882355, 1, 0.7882353, 0.6431373, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sble5"]
+gradient = SubResource("Gradient_k682w")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_yt2kg"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_oq30g"]
+curve = SubResource("Curve_yt2kg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q36px"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0.12, 0)
+damping_min = 0.3
+damping_max = 0.3
+scale_min = 0.5
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_oq30g")
+color_ramp = SubResource("GradientTexture1D_sble5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfu7k"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_c32sc"]
+material = SubResource("StandardMaterial3D_sfu7k")
+radius = 0.012
+height = 0.024
+radial_segments = 16
+rings = 9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ekymm"]
+size = Vector3(0.77, 1.86, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_diek5"]
+size = Vector3(0.79, 1.82, 0.62)
+
+[node name="Wardrobe" type="Node3D" unique_id=657222991]
+script = ExtResource("1_lm5cw")
+
+[node name="Visual" type="Node3D" parent="." unique_id=976375157]
+
+[node name="Case" type="MeshInstance3D" parent="Visual" unique_id=1849727793]
+mesh = ExtResource("made_wardrobe_case")
+
+[node name="Others" type="MeshInstance3D" parent="Visual" unique_id=1265166006]
+cast_shadow = 0
+mesh = ExtResource("made_wardrobe_clothes")
+
+[node name="LeftDoor" type="Node3D" parent="Visual" unique_id=1846691253]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.352, 0.93, 0.238)
+
+[node name="Leaf" type="MeshInstance3D" parent="Visual/LeftDoor" unique_id=688195445]
+mesh = ExtResource("made_wardrobe_door_l")
+
+[node name="RightDoor" type="Node3D" parent="Visual" unique_id=807323916]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.352, 0.93, 0.238)
+
+[node name="Leaf" type="MeshInstance3D" parent="Visual/RightDoor" unique_id=1027226038]
+mesh = ExtResource("made_wardrobe_door_r")
+
+[node name="Nobody" parent="Visual" unique_id=656165578 instance=ExtResource("16_e2bfv")]
+unique_name_in_owner = true
+transform = Transform3D(-0.6, 0, -5.2453668e-08, 0, 0.6, 0, 5.2453668e-08, 0, -0.6, 0, 0.142, 0.015)
+visible = false
+layers = 1
+is_empty = true
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=707172870]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.3, 0.5)
+visible = false
+light_color = Color(1, 0.8627451, 0.65882355, 1)
+light_energy = 1.1
+light_specular = 0.3
+omni_range = 1.45
+omni_attenuation = 0.8
+
+[node name="Motes" type="GPUParticles3D" parent="." unique_id=1206763844]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.12)
+cast_shadow = 0
+emitting = false
+amount = 46
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.85
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_q36px")
+draw_pass_1 = SubResource("SphereMesh_c32sc")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1559973372]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1780095119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+shape = SubResource("BoxShape3D_ekymm")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=690290302]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("18_mkpa2")
+id = &"wardrobe"
+prompt = "Open the wardrobe"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=498309019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0.02)
+shape = SubResource("BoxShape3D_diek5")
+
+[node name="LeanIn" type="Node3D" parent="." unique_id=322709454 node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0.95, 1.3)
+script = ExtResource("19_uyrtx")
+interactable = NodePath("../Interactable")
+hint = "A and D choose a piece     Wheel to go through them     Click to wear it     Mouse to turn it around     Space to step back"
+fov = 60.0
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=149091319]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.25)
+stream = ExtResource("20_81qji")
+volume_db = -13.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="FlipSound" type="AudioStreamPlayer3D" parent="." unique_id=1125902858]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
+stream = ExtResource("21_sm0m3")
+volume_db = -20.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="WearSound" type="AudioStreamPlayer3D" parent="." unique_id=1109607629]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
+stream = ExtResource("22_p5u8t")
+volume_db = -13.0
+unit_size = 3.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 0.5
+sound = ExtResource("snd_bump_wood")
+volume_db = -14.0

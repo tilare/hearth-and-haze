@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ConstellationData" format=3]
+
+[ext_resource type="Script" path="res://stars/constellation_data.gd" id="1_6281b"]
+
+[resource]
+script = ExtResource("1_6281b")
+id = &"the_ascending_toad"
+title = "The Ascending Toad"
+remark = "Wide, low and enormously high. It appears to be wearing a hat."
+stars = PackedVector2Array(2.7680001, 31.784, 11.232, 31.784, 7, 29.392, -2.1999998, 25.528, 16.2, 25.528, 0.928, 20.928, 13.0720005, 20.928, 7, 20.376)
+sizes = PackedFloat32Array(1, 1, 0.75, 0.85, 0.85, 0.8, 0.8, 0.85)
+links = PackedInt32Array(0, 2, 2, 1, 0, 3, 3, 5, 5, 7, 7, 6, 6, 4, 4, 1)
+strokes = Array[PackedVector2Array]([PackedVector2Array(1.112, 30.68, 1.48, 33.072, 2.9519997, 33.808, 4.424, 32.888, 5.16, 31.232, 7, 30.864, 8.84, 31.232, 9.576, 32.888, 11.048, 33.808, 12.52, 33.072, 12.8880005, 30.68), PackedVector2Array(1.48, 28.84, 4.24, 27.184, 7, 26.723999, 9.76, 27.184, 12.52, 28.84), PackedVector2Array(1.112, 30.68, -2.5679998, 27.552, -3.488, 23.872, -2.5679998, 20.376, 0.55999994, 19.64, 7, 19.272, 13.440001, 19.64, 16.568, 20.376, 17.487999, 23.872, 16.568, 27.552, 12.8880005, 30.68), PackedVector2Array(0.19199991, 34.544, 5.528, 34.912003), PackedVector2Array(0.928, 34.728, 2.0319996, 37.12, 4.608, 40.064, 4.24, 37.12, 4.792, 34.912003)])

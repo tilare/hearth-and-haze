@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_3nbjb"]
+
+[resource]
+script = ExtResource("1_3nbjb")
+id = &"small_door"
+section = 5
+order = 16
+title = "The Downstairs Neighbor"
+riddle = "Under the shelf there is a door for somebody. Become somebody."
+text = "The neighbor is very small, very polite, and has been keeping a list. The Wizard has promised to stomp less."
+trigger = &"small_door"

@@ -1,0 +1,192 @@
+extends Node
+## Time of day and weather, independent of each other. Everything that shows them
+## reads the blended values here; nothing else decides what time it is.
+
+const TIMES_DIR: String = "res://climate/times"
+const WEATHERS_DIR: String = "res://climate/weathers"
+## A full day. Lounging makes it pass faster.
+const DAY_SECONDS: float = 3000.0
+const LOUNGING_SPEED: float = 4.0
+const SWEEP_SECONDS: float = 5.0
+const WEATHER_SECONDS: float = 6.0
+const SETTLE_SECONDS: float = 80.0
+const MELT_SECONDS: float = 50.0
+const NIGHT: StringName = &"night"
+
+## Position in the day, from 0 (dawn) to 1 (next dawn).
+var clock: float = 0.0
+var phase: TimePhase
+var weather: WeatherData
+## Blended values for this moment. Read these; do not change them.
+var look: TimePhase = TimePhase.new()
+var air: WeatherData = WeatherData.new()
+## What the weather leaves behind, from 0 to 1.
+var snow_cover: float = 0.0
+var wetness: float = 0.0
+var leaf_litter: float = 0.0
+## The same for the leaves that found their way into the room.
+var indoor_litter: float = 0.0
+## Debug: multiplies the passing of time.
+var speed: float = 1.0
+
+var times: Array[TimePhase] = []
+var weathers: Array[WeatherData] = []
+
+var _lounging: bool = false
+var _sweep: Tween
+var _air_from: WeatherData = WeatherData.new()
+var _air_mix: float = 1.0
+var _phase_fields: Array[StringName] = _blendable(TimePhase.new())
+var _air_fields: Array[StringName] = _blendable(WeatherData.new())
+
+
+func _ready() -> void:
+	for file: String in ResourceLoader.list_directory(TIMES_DIR):
+		times.append(load(TIMES_DIR.path_join(file)) as TimePhase)
+	times.sort_custom(func(a: TimePhase, b: TimePhase) -> bool: return a.center < b.center)
+	for file: String in ResourceLoader.list_directory(WEATHERS_DIR):
+		weathers.append(load(WEATHERS_DIR.path_join(file)) as WeatherData)
+	weathers.sort_custom(func(a: WeatherData, b: WeatherData) -> bool: return a.order < b.order)
+	_recall()
+	Progress.saving.connect(_remember)
+	_blend(weather, weather, air, _air_fields, 1.0)
+	_update_phase()
+	Events.seated_changed.connect(func(seat: Seat) -> void: _lounging = seat != null)
+	Events.slow_changes_skipped.connect(_settle.bind(INF))
+
+
+func _process(delta: float) -> void:
+	if not is_sweeping():
+		clock = fposmod(clock + days(delta), 1.0)
+	_update_phase()
+	if weather.night_only and phase.id != NIGHT and not is_sweeping():
+		set_weather(weathers[0])
+	if _air_mix < 1.0:
+		_air_mix = minf(_air_mix + delta / WEATHER_SECONDS, 1.0)
+		_blend(_air_from, weather, air, _air_fields, smoothstep(0.0, 1.0, _air_mix))
+	Wind.strength = air.wind
+	_settle(delta)
+
+
+## How much of a day passes in this many seconds. For anything that grows or dries.
+func days(seconds: float) -> float:
+	return seconds * speed * (LOUNGING_SPEED if _lounging else 1.0) / DAY_SECONDS
+
+
+## The first launch is a clear sunset. After that, the sky is as the player left it.
+func _recall() -> void:
+	clock = clampf(float(Progress.recall("clock", find_time(&"sunset").center)), 0.0, 0.9999)
+	weather = weathers[0]
+	var last: String = Progress.recall("weather", "")
+	for entry: WeatherData in weathers:
+		if entry.id == last:
+			weather = entry
+	snow_cover = float(Progress.recall("snow_cover", 0.0))
+	wetness = float(Progress.recall("wetness", 0.0))
+	leaf_litter = float(Progress.recall("leaf_litter", 0.0))
+	indoor_litter = float(Progress.recall("indoor_litter", leaf_litter))
+
+
+func _remember() -> void:
+	Progress.remember("clock", clock)
+	Progress.remember("weather", String(weather.id))
+	Progress.remember("snow_cover", snow_cover)
+	Progress.remember("wetness", wetness)
+	Progress.remember("leaf_litter", leaf_litter)
+	Progress.remember("indoor_litter", indoor_litter)
+
+
+## Lets part of a day slip by at once.
+func skip_ahead(part: float) -> void:
+	if not is_sweeping():
+		clock = fposmod(clock + part, 1.0)
+
+
+func find_time(id: StringName) -> TimePhase:
+	return times[times.find_custom(func(entry: TimePhase) -> bool: return entry.id == id)]
+
+
+func find_weather(id: StringName) -> WeatherData:
+	return weathers[weathers.find_custom(func(entry: WeatherData) -> bool: return entry.id == id)]
+
+
+func is_sweeping() -> bool:
+	return _sweep != null and _sweep.is_running()
+
+
+## Runs the sky forward to a time of day.
+func sweep_to(target: TimePhase) -> void:
+	if target == phase and not is_sweeping():
+		return
+	if _sweep:
+		_sweep.kill()
+	var end: float = clock + fposmod(target.center - clock, 1.0)
+	_sweep = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_sweep.tween_method(func(value: float) -> void: clock = fposmod(value, 1.0), clock, end, SWEEP_SECONDS)
+
+
+func set_weather(target: WeatherData) -> void:
+	if target == weather:
+		return
+	_blend(air, air, _air_from, _air_fields, 1.0)
+	_air_mix = 0.0
+	weather = target
+	Events.weather_changed.emit(weather)
+
+
+## Progress through the current phase, from 0 to 1.
+func phase_progress() -> float:
+	var index: int = times.find(phase)
+	var before: float = fposmod(phase.center - times[index - 1].center, 1.0) * 0.5
+	var after: float = fposmod(times[(index + 1) % times.size()].center - phase.center, 1.0) * 0.5
+	return clampf(fposmod(clock - phase.center + before, 1.0) / (before + after), 0.0, 1.0)
+
+
+func is_clear_night() -> bool:
+	return phase.id == NIGHT and air.overcast < 0.4 and air.fog_on_sky < 0.4
+
+
+func _update_phase() -> void:
+	var next: int = 0
+	while next < times.size() and times[next].center <= clock:
+		next += 1
+	var from: TimePhase = times[next - 1]
+	var to: TimePhase = times[next % times.size()]
+	var span: float = fposmod(to.center - from.center, 1.0)
+	var along: float = fposmod(clock - from.center, 1.0) / span
+	# Each phase holds for a while before giving way to the next.
+	_blend(from, to, look, _phase_fields, smoothstep(0.25, 0.75, along))
+	var nearest: TimePhase = from if along < 0.5 else to
+	if nearest != phase:
+		phase = nearest
+		Events.time_changed.emit(phase)
+
+
+## Snow, puddles and leaves build up and go away slowly.
+func _settle(delta: float) -> void:
+	snow_cover = _drift(snow_cover, air.snow > 0.2, delta, SETTLE_SECONDS / maxf(air.snow, 0.2))
+	wetness = _drift(wetness, air.rain > 0.2, delta, SETTLE_SECONDS * 0.2)
+	leaf_litter = _drift(leaf_litter, air.leaves > 0.2, delta, SETTLE_SECONDS)
+	indoor_litter = _drift(indoor_litter, air.leaves > 0.2 and Wind.sealed < 0.5, delta, SETTLE_SECONDS)
+	RenderingServer.global_shader_parameter_set(&"snow_cover", snow_cover)
+	RenderingServer.global_shader_parameter_set(&"wetness", wetness)
+
+
+func _drift(value: float, building: bool, delta: float, build_seconds: float) -> float:
+	return move_toward(value, 1.0 if building else 0.0, delta / (build_seconds if building else MELT_SECONDS))
+
+
+## Names of a resource's numbers and colors, which are the parts that can blend.
+func _blendable(resource: Resource) -> Array[StringName]:
+	var fields: Array[StringName] = []
+	for property: Dictionary in resource.get_property_list():
+		var usage: int = property["usage"]
+		var type: int = property["type"]
+		if usage & PROPERTY_USAGE_SCRIPT_VARIABLE and (type == TYPE_FLOAT or type == TYPE_COLOR):
+			fields.append(StringName(str(property["name"])))
+	return fields
+
+
+func _blend(from: Resource, to: Resource, into: Resource, fields: Array[StringName], weight: float) -> void:
+	for field: StringName in fields:
+		into.set(field, lerp(from.get(field), to.get(field), weight))

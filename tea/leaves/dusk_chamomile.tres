@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TeaData" format=3]
+
+[ext_resource type="Script" path="res://tea/tea_data.gd" id="1_cmtuc"]
+
+[resource]
+script = ExtResource("1_cmtuc")
+id = &"dusk_chamomile"
+title = "Dusk Chamomile"
+remark = "Picked at the hour when flowers stop pretending to be busy."
+finished = "The cup is empty, and so, pleasantly, are you."
+liquid = Color(0.65882355, 0.5058824, 0.18431373, 1)
+steam = Color(0.8509804, 0.8117647, 0.93333334, 1)
+tint = Color(0.6431373, 0.54509807, 0.8784314, 1)
+motes = 0.12

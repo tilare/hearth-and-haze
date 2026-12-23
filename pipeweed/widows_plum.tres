@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PipeweedData" format=3]
+
+[ext_resource type="Script" path="res://pipeweed/pipeweed_data.gd" id="1_33ueg"]
+
+[resource]
+script = ExtResource("1_33ueg")
+title = "Widow's Plum"
+remark = "Sweet, dark, and slightly ahead of you in conversation."
+smoke_color = Color(0.76862746, 0.5411765, 0.8392157, 1)

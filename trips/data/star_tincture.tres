@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TripData" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_data.gd" id="1_nytmi"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/trip_star_tincture.wav" id="2_bttmj"]
+
+[resource]
+script = ExtResource("1_nytmi")
+id = &"star_tincture"
+title = "Star Tincture"
+effects = Dictionary[StringName, float]({
+&"cosmos": 1.0,
+&"echo": 0.55,
+&"softness": 0.35,
+&"stardust": 1.0,
+&"sway": 0.45,
+&"warble": 0.2
+})
+tint = Color(0.92, 0.93, 1.12, 1)
+sound = ExtResource("2_bttmj")
+taken_line = "Three drops. The third one was still twinkling."
+lines = Array[String](["The roof has resigned. It leaves behind a good view.", "Something with rings is passing overhead, in no hurry whatsoever.", "Try the hammock. The sky has the late shift.", "One of those stars is looking at a small lit tower, thinking the same thing.", "The rafters are returning, one by one, like embarrassed guests."])
+end_line = "The ceiling is back. It does not want to talk about where it was."
+refusals = Array[String](["One universe at a time. It is a small room.", "The dropper refuses. It has seen what is already in there."])

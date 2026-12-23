@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://grimoire/page_view.gd" id="1_w0wyh"]
+[ext_resource type="Theme" path="res://grimoire/page_theme.tres" id="2_xnegs"]
+[ext_resource type="Script" path="res://grimoire/section_emblem.gd" id="3_w6epi"]
+
+[node name="PageView" type="SubViewport" unique_id=1260588852]
+disable_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(1024, 1422)
+render_target_update_mode = 0
+script = ExtResource("1_w0wyh")
+
+[node name="Page" type="MarginContainer" parent="." unique_id=1524965019]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_xnegs")
+theme_override_constants/margin_left = 124
+theme_override_constants/margin_top = 104
+theme_override_constants/margin_right = 124
+theme_override_constants/margin_bottom = 150
+
+[node name="Rows" type="VBoxContainer" parent="Page" unique_id=1887726613]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Heading" type="Label" parent="Page/Rows" unique_id=1323495288]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageHeading"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Emblem" type="Control" parent="Page/Rows" unique_id=1526921029]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 280)
+layout_mode = 2
+script = ExtResource("3_w6epi")
+
+[node name="Body" type="RichTextLabel" parent="Page/Rows" unique_id=797691302]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Title1" type="Label" parent="Page/Rows" unique_id=1026047951]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Text1" type="Label" parent="Page/Rows" unique_id=1467709218]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageText"
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Divider" type="Label" parent="Page/Rows" unique_id=633058815]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_type_variation = &"PageHeading"
+text = "~"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Title2" type="Label" parent="Page/Rows" unique_id=1719182579]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Text2" type="Label" parent="Page/Rows" unique_id=606112429]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageText"
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Number" type="Label" parent="." unique_id=1617896098]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_top = 0.905
+anchor_right = 1.0
+anchor_bottom = 0.955
+theme = ExtResource("2_xnegs")
+theme_type_variation = &"PageNumber"
+horizontal_alignment = 1

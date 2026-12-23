@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/parcel.tscn" id="1_7spwe"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_3qitq"]
+
+[resource]
+script = ExtResource("2_3qitq")
+id = &"sock_parcel"
+order = 3
+title = "A parcel with two stockings"
+text = "One is amber and one is teal. The raven insists that they are a pair. They go in the wardrobe."
+scene = ExtResource("1_7spwe")
+wearable = true

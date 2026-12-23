@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3]
+
+[ext_resource type="PackedScene" path="res://trinkets/scenes/snail.tscn" id="1_mdssx"]
+[ext_resource type="Script" path="res://trinkets/trinket_data.gd" id="2_tqoep"]
+
+[resource]
+script = ExtResource("2_tqoep")
+id = &"snail"
+order = 7
+title = "A Clockwork Snail"
+text = "Fully wound. It has been crossing this shelf since before it was a shelf. Do not cheer. It gets nervous."
+scene = ExtResource("1_mdssx")

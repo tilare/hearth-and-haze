@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TeaData" format=3]
+
+[ext_resource type="Script" path="res://tea/tea_data.gd" id="1_jp3k3"]
+
+[resource]
+script = ExtResource("1_jp3k3")
+id = &"starflower"
+title = "Starflower"
+remark = "Opens at night, closes when complimented."
+finished = "A few of them did not dissolve. They are going around you now."
+order = 2
+liquid = Color(0.18431373, 0.30980393, 0.6039216, 1)
+steam = Color(0.7372549, 0.8235294, 1, 1)
+tint = Color(0.37254903, 0.5254902, 1, 1)
+motes = 1.0

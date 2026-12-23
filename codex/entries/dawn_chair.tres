@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"dawn_chair"
+section = 5
+order = 3
+title = "Accidentally Morning"
+riddle = "Sit through the dark until it gives up. Do not turn the glass."
+text = "The sun came up and found The Wizard already seated. It assumed an early riser. I have not corrected it."
+trigger = &"time:morning"
+needs = Array[StringName]([&"seated"])

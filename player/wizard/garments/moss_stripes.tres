@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"moss_stripes"
+slot = 4
+order = 29
+title = "Moss, with cream stripes"
+text = "Warm, loud and nobody can see them. Almost nobody."
+color = Color(0.207843137, 0.325490196, 0.184313725, 1)
+band = Color(0.901960784, 0.862745098, 0.752941176, 1)
+striped = true

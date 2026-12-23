@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"storm_hammock"
+section = 5
+order = 2
+title = "Front Row to the Weather"
+riddle = "When the sky is shouting, answer it lying down."
+text = "Thunder, rain, wind, and The Wizard gently swinging. The storm lost interest first."
+needs = Array[StringName]([&"seated:hammock", &"weather:thunderstorm"])

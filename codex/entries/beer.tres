@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"beer"
+section = 2
+order = 0
+title = "Beer, Tower Style"
+riddle = "It sleeps in oak and wakes up in your hand. See it through to the bottom."
+text = "Notes of bread, honey and Tuesday. The Wizard finished it in five gulps and pronounced it \"a drink\"."
+trigger = &"beer_finished"

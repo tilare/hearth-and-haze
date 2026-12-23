@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TimePhase" format=3]
+
+[ext_resource type="Script" path="res://climate/time_phase.gd" id="1_83bgr"]
+
+[resource]
+script = ExtResource("1_83bgr")
+id = &"night"
+title = "Night"
+center = 0.8
+top_color = Color(0.043137256, 0.0627451, 0.1882353, 1)
+horizon_color = Color(0.16862746, 0.18431373, 0.36078432, 1)
+ground_color = Color(0.0627451, 0.07058824, 0.16470589, 1)
+ground_horizon_color = Color(0.13725491, 0.14901961, 0.2901961, 1)
+cloud_color = Color(0.17254902, 0.1882353, 0.32941177, 1)
+stars = 1.0
+sun_color = Color(1, 0.69803923, 0.47843137, 1)
+sun_energy = 0.0
+ambient_color = Color(0.2901961, 0.30980393, 0.54901963, 1)
+ambient_energy = 0.75
+fog_color = Color(0.17254902, 0.19215687, 0.3764706, 1)
+haze = 0.008
+village_lights = 1.0
+crickets = 1.0
+fireflies = 1.0
+daylight = 0.3
+candles = 0.88
+valley_mist = 0.35

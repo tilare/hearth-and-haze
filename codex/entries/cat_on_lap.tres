@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_t65fm"]
+
+[resource]
+script = ExtResource("1_t65fm")
+id = &"cat_on_lap"
+section = 5
+order = 12
+title = "Pinned"
+riddle = "Sit in the good chair and look at anything but your knees."
+text = "The Wizard cannot get up. The Wizard has explained this to the kettle, the door and the Council. It is a matter of law."
+trigger = &"cat_on_lap"

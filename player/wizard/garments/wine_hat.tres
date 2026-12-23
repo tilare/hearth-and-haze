@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardGarment" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wine_hat"
+slot = 2
+order = 25
+title = "The wine hat"
+text = "It arrives at parties before you do."
+color = Color(0.48627451, 0.137254902, 0.219607843, 1)
+shade = Color(0.219607843, 0.062745098, 0.109803922, 1)
+band = Color(0.333333333, 0.0901960784, 0.160784314, 1)
+metal = Color(0.878431373, 0.690196078, 0.345098039, 1)

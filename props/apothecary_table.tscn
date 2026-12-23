@@ -1,0 +1,756 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg.res" id="made_keg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="made_keg_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="made_keg_handle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tray_buds.res" id="made_tray_buds"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism_tin.res" id="made_prism_tin"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism.res" id="made_prism"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_glass.res" id="made_venom_glass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_liquid.res" id="made_venom_liquid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_fittings.res" id="made_venom_fittings"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_stopper.res" id="made_venom_stopper"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_eyes.res" id="made_venom_eyes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_thread.res" id="made_venom_thread"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/drop.res" id="made_drop"]
+[ext_resource type="Script" path="res://trips/venom_dose.gd" id="venom_dose"]
+[ext_resource type="Script" path="res://trips/tab_dose.gd" id="tab_dose"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism_tab.res" id="made_prism_tab"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/venom_pull.wav" id="snd_pull"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/venom_shut.wav" id="snd_shut"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tab_loose.wav" id="snd_tab"]
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="tinted37"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/small_bottles.res" id="made_small_bottles"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wine_bottle.res" id="made_wine_bottle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/potion_flask.res" id="made_potion_flask"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_stack.res" id="made_book_stack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_1.res" id="made_scroll_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pouch.res" id="made_pouch"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/003.res" id="round_003"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/004.res" id="round_004"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/006.res" id="round_006"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/013.res" id="round_013"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/016.res" id="round_016"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/018.res" id="round_018"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/019.res" id="round_019"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/020.res" id="round_020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/021.res" id="round_021"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/026.res" id="round_026"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/027.res" id="round_027"]
+[ext_resource type="Script" path="res://props/apothecary_table.gd" id="1_4rvdb"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_qkimh"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_u1mxb"]
+[ext_resource type="Script" path="res://props/beer_tap.gd" id="5_koj5i"]
+[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="7_0snqh"]
+[ext_resource type="Material" path="res://materials/beer.tres" id="8_hllva"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_pour.wav" id="9_oqwg1"]
+[ext_resource type="PackedScene" path="res://props/star_tincture.tscn" id="10_ft0f0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tray.res" id="17_vvyc2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tray_things.res" id="18_0xnal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ashtray.res" id="19_fmtpp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/moon_caps.res" id="20_dsfts"]
+[ext_resource type="Material" path="res://materials/teal_glow.tres" id="21_0xnal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ash.res" id="21_4evb8"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="23_dsfts"]
+[ext_resource type="Material" path="res://materials/venom.tres" id="24_1f086"]
+[ext_resource type="Script" path="res://interaction/item_home.gd" id="24_4evb8"]
+[ext_resource type="PackedScene" path="res://items/tankard.tscn" id="25_2k88c"]
+[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="26_1f086"]
+[ext_resource type="PackedScene" path="res://items/joint.tscn" id="27_hftyi"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/roll_paper.wav" id="29_ul6ib"]
+[ext_resource type="Script" path="res://trips/dose.gd" id="31_54fm5"]
+[ext_resource type="Resource" path="res://trips/data/moon_caps.tres" id="32_rnf2r"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/trip_moon_caps.wav" id="33_n60qe"]
+[ext_resource type="Resource" path="res://trips/data/star_tincture.tres" id="34_vvyc2"]
+[ext_resource type="Material" path="res://materials/flame_core.tres" id="35_0xnal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/moon_cap_one.res" id="35_2k88c"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/trip_star_tincture.wav" id="36_fmtpp"]
+[ext_resource type="Resource" path="res://trips/data/prism_tabs.tres" id="37_dsfts"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/trip_prism_tabs.wav" id="40_ntnib"]
+[ext_resource type="Resource" path="res://trips/data/toad_venom.tres" id="41_hftyi"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/trip_toad_venom.wav" id="42_5gxu4"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_glass.wav" id="snd_bump_glass"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eyes37"]
+shader = ExtResource("tinted37")
+shader_parameter/albedo = Color(0.8509804, 0.5803922, 0.24705882, 1)
+shader_parameter/roughness = 0.25
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.72, 0.28, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/stuff = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahm6m"]
+render_priority = 0
+shader = ExtResource("7_0snqh")
+shader_parameter/beer = Color(0.9, 0.56, 0.12, 1)
+shader_parameter/glint = Color(1, 0.86, 0.52, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kqb56"]
+top_radius = 0.0078
+bottom_radius = 0.0052
+height = 1.0
+radial_segments = 20
+rings = 14
+
+[sub_resource type="Gradient" id="Gradient_ngeed"]
+colors = PackedColorArray(0.96862745, 0.9254902, 0.8156863, 1, 0.9137255, 0.6901961, 0.30588236, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jxfkt"]
+gradient = SubResource("Gradient_ngeed")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_no6ah"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5erke"]
+curve = SubResource("Curve_no6ah")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r2q02"]
+emission_shape = 1
+emission_sphere_radius = 0.012
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 62.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.32
+gravity = Vector3(0, -2.6, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_5erke")
+color_ramp = SubResource("GradientTexture1D_jxfkt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7dwti"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_c42mf"]
+material = SubResource("StandardMaterial3D_7dwti")
+radius = 0.0045
+height = 0.009
+radial_segments = 16
+rings = 9
+
+[sub_resource type="Gradient" id="Gradient_qhb88"]
+colors = PackedColorArray(1.6, 4, 2.2, 1, 3, 2.4, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w6o8d"]
+gradient = SubResource("Gradient_qhb88")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_wr31t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_s223j"]
+curve = SubResource("Curve_wr31t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4fcmf"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0.2, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_s223j")
+color_ramp = SubResource("GradientTexture1D_w6o8d")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxi22"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_netbw"]
+material = SubResource("StandardMaterial3D_xxi22")
+radius = 0.006
+height = 0.012
+radial_segments = 16
+rings = 9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r67d3"]
+size = Vector3(2.2, 0.82, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmt55"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_371v3"]
+size = Vector3(0.56, 0.66, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q1vvj"]
+size = Vector3(0.22, 0.24, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3p8hn"]
+size = Vector3(0.36, 0.14, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1j0kj"]
+size = Vector3(0.28, 0.24, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e74bf"]
+size = Vector3(0.2, 0.28, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_76vyn"]
+size = Vector3(0.2, 0.12, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ymvm"]
+size = Vector3(0.18, 0.2, 0.2)
+
+[node name="ApothecaryTable" type="Node3D" unique_id=1306969556]
+script = ExtResource("1_4rvdb")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1182805566]
+
+[node name="Part" type="MeshInstance3D" parent="Visual" unique_id=267174488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
+material_override = ExtResource("2_qkimh")
+mesh = ExtResource("round_000")
+
+[node name="Part2" type="MeshInstance3D" parent="Visual" unique_id=574784565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_001")
+
+[node name="Part3" type="MeshInstance3D" parent="Visual" unique_id=736766370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.365, -0.3)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_002")
+
+[node name="Part4" type="MeshInstance3D" parent="Visual" unique_id=395651712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.365, 0.3)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_003")
+
+[node name="Part5" type="MeshInstance3D" parent="Visual" unique_id=1062706966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.365, -0.3)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_004")
+
+[node name="Part6" type="MeshInstance3D" parent="Visual" unique_id=2043222322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.365, 0.3)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_005")
+
+[node name="Part7" type="MeshInstance3D" parent="Visual" unique_id=1590938989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.845, -0.15)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_006")
+
+[node name="Keg" parent="Visual" unique_id=1395316436 type="MeshInstance3D"]
+mesh = ExtResource("made_keg")
+
+[node name="Tap" type="Node3D" parent="Visual" unique_id=895509850]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.118, 0.075)
+script = ExtResource("5_koj5i")
+
+[node name="Part" type="MeshInstance3D" parent="Visual/Tap" unique_id=269823627]
+mesh = ExtResource("made_keg_tap")
+
+[node name="Handle" type="Node3D" parent="Visual/Tap" unique_id=1187225163]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0.12)
+
+[node name="Part" type="MeshInstance3D" parent="Visual/Tap/Handle" unique_id=1405485761]
+mesh = ExtResource("made_keg_handle")
+
+[node name="Spout" type="Node3D" parent="Visual/Tap" unique_id=2054710181]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057, 0.12)
+
+[node name="Stream" type="Node3D" parent="Visual/Tap/Spout" unique_id=587129136]
+unique_name_in_owner = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual/Tap/Spout/Stream" unique_id=1798315793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("ShaderMaterial_ahm6m")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_kqb56")
+
+[node name="Drip" type="Node3D" parent="Visual/Tap/Spout" unique_id=1332850751]
+unique_name_in_owner = true
+
+[node name="Part" type="MeshInstance3D" parent="Visual/Tap/Spout/Drip" unique_id=977171939]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("8_hllva")
+mesh = ExtResource("round_013")
+
+[node name="Splash" type="GPUParticles3D" parent="Visual/Tap/Spout" unique_id=1514604041]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+cast_shadow = 0
+amount = 22
+lifetime = 0.38
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_r2q02")
+draw_pass_1 = SubResource("SphereMesh_c42mf")
+
+[node name="PourSound" type="AudioStreamPlayer3D" parent="Visual/Tap" unique_id=1996376113]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.12)
+stream = ExtResource("9_oqwg1")
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="StarTincture" parent="Visual" unique_id=533736855 instance=ExtResource("10_ft0f0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.82, -0.2)
+
+[node name="SmallBottles1" parent="Visual" unique_id=656814984 type="MeshInstance3D"]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 0.62, 0.82, -0.24)
+mesh = ExtResource("made_small_bottles")
+
+[node name="Bottle1" parent="Visual" unique_id=1703606 type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.82, -0.26)
+mesh = ExtResource("made_wine_bottle")
+
+[node name="Potion2" parent="Visual" unique_id=1225838518 type="MeshInstance3D"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.4, 0.82, -0.22)
+mesh = ExtResource("made_potion_flask")
+
+[node name="PouchLarge" parent="Visual" unique_id=1216125873 type="MeshInstance3D"]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0.45, 0.275, 0.02)
+mesh = ExtResource("made_pouch")
+
+[node name="BookStack1" parent="Visual" unique_id=179731269 type="MeshInstance3D"]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -0.35, 0.275, 0)
+mesh = ExtResource("made_book_stack")
+
+[node name="Scroll1" parent="Visual" unique_id=16503812 type="MeshInstance3D"]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.05, 0.275, 0.1)
+mesh = ExtResource("made_scroll_1")
+
+[node name="RollingTray" type="MeshInstance3D" parent="Visual" unique_id=1080249778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.82, 0.18)
+mesh = ExtResource("17_vvyc2")
+
+[node name="TrayThings" type="MeshInstance3D" parent="Visual" unique_id=912790530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.82, 0.18)
+mesh = ExtResource("18_0xnal")
+
+[node name="TrayBuds" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.82, 0.18)
+cast_shadow = 0
+mesh = ExtResource("made_tray_buds")
+
+[node name="Ashtray" type="MeshInstance3D" parent="Visual" unique_id=1696319502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.82, 0.2)
+mesh = ExtResource("19_fmtpp")
+
+[node name="MoonCaps" type="MeshInstance3D" parent="Visual" unique_id=178307239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.205)
+cast_shadow = 0
+mesh = ExtResource("20_dsfts")
+
+[node name="Ash" type="MeshInstance3D" parent="Visual" unique_id=1131598028]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.8258, 0.2)
+mesh = ExtResource("21_4evb8")
+
+[node name="TabTin" type="MeshInstance3D" parent="Visual" unique_id=863248535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.82, 0.2)
+mesh = ExtResource("made_prism_tin")
+
+[node name="Tabs" type="Node3D" parent="Visual/TabTin"]
+unique_name_in_owner = true
+
+[node name="Tab1" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, -0.05582, 0, 1, 0, 0.05582, 0, 0.99844, -0.04960, 0.0138, -0.03680)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab2" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.02480, 0.0138, -0.03680)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab3" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, 0.05582, 0, 1, 0, -0.05582, 0, 0.99844, 0.00000, 0.0138, -0.03680)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab4" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, -0.02792, 0, 1, 0, 0.02792, 0, 0.99961, 0.02480, 0.0138, -0.03680)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab5" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, 0.02792, 0, 1, 0, -0.02792, 0, 0.99961, 0.04960, 0.0138, -0.03680)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab6" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, -0.05582, 0, 1, 0, 0.05582, 0, 0.99844, -0.04960, 0.0138, -0.01230)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab7" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.02480, 0.0138, -0.01230)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab8" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, 0.05582, 0, 1, 0, -0.05582, 0, 0.99844, 0.00000, 0.0138, -0.01230)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab9" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, -0.02792, 0, 1, 0, 0.02792, 0, 0.99961, 0.02480, 0.0138, -0.01230)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab10" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, 0.02792, 0, 1, 0, -0.02792, 0, 0.99961, 0.04960, 0.0138, -0.01230)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab11" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, -0.05582, 0, 1, 0, 0.05582, 0, 0.99844, -0.04960, 0.0138, 0.01220)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab12" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.02480, 0.0138, 0.01220)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab13" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, 0.05582, 0, 1, 0, -0.05582, 0, 0.99844, 0.00000, 0.0138, 0.01220)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab14" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, -0.02792, 0, 1, 0, 0.02792, 0, 0.99961, 0.02480, 0.0138, 0.01220)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab15" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99961, 0, 0.02792, 0, 1, 0, -0.02792, 0, 0.99961, 0.04960, 0.0138, 0.01220)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab16" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, -0.05582, 0, 1, 0, 0.05582, 0, 0.99844, -0.04960, 0.0138, 0.03670)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab17" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -0.02480, 0.0138, 0.03670)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Tab18" type="MeshInstance3D" parent="Visual/TabTin/Tabs"]
+transform = Transform3D(0.99844, 0, 0.05582, 0, 1, 0, -0.05582, 0, 0.99844, 0.00000, 0.0138, 0.03670)
+mesh = ExtResource("made_prism_tab")
+
+[node name="Part18" type="MeshInstance3D" parent="Visual" unique_id=586881152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.82, 0.2)
+mesh = ExtResource("made_prism")
+
+[node name="BeerRings" type="Node3D" parent="Visual" unique_id=715728797]
+unique_name_in_owner = true
+
+[node name="Ring" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=570856674]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.33, 0.8195, 0.31)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_016")
+
+[node name="Ring2" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=697411038]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.2, 0.8195, 0.24)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_017")
+
+[node name="Ring3" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=143879180]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.45, 0.8195, 0.33)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_018")
+
+[node name="Ring4" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=1868746318]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.12, 0.8195, 0.33)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_019")
+
+[node name="Ring5" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=395889502]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0.66, 0.8195, 0.05)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_020")
+
+[node name="Ring6" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=1288325453]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.24, 0.8195, 0.35)
+material_override = ExtResource("3_u1mxb")
+mesh = ExtResource("round_021")
+
+[node name="PourSpot" type="Node3D" parent="Visual" unique_id=893344791]
+unique_name_in_owner = true
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -0.74, 0.822, 0.195)
+
+[node name="Sparkle" type="GPUParticles3D" parent="Visual" unique_id=1542761156]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.95, 0.18)
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.3
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_4fcmf")
+draw_pass_1 = SubResource("SphereMesh_netbw")
+
+[node name="VenomVial" type="Node3D" parent="Visual" unique_id=178911927]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.82, 0.16)
+
+[node name="Glass" type="MeshInstance3D" parent="Visual/VenomVial" unique_id=994696502]
+cast_shadow = 0
+mesh = ExtResource("made_venom_glass")
+
+[node name="Venom" type="MeshInstance3D" parent="Visual/VenomVial" unique_id=973427715]
+mesh = ExtResource("made_venom_liquid")
+
+[node name="Cork" type="MeshInstance3D" parent="Visual/VenomVial" unique_id=924139184]
+mesh = ExtResource("made_venom_fittings")
+
+[node name="Stopper" type="MeshInstance3D" parent="Visual/VenomVial"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083, 0)
+mesh = ExtResource("made_venom_stopper")
+
+[node name="Eyes" type="MeshInstance3D" parent="Visual/VenomVial/Stopper"]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_eyes37")
+mesh = ExtResource("made_venom_eyes")
+
+[node name="Thread" type="MeshInstance3D" parent="Visual/VenomVial"]
+unique_name_in_owner = true
+visible = false
+material_override = ExtResource("24_1f086")
+cast_shadow = 0
+mesh = ExtResource("made_venom_thread")
+
+[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("26_1f086")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.8, 1.07, 0.19)
+part = 1
+wakes_at = 0.55
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1711739301]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1134265981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("BoxShape3D_r67d3")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body" unique_id=550580738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.12, -0.17)
+shape = SubResource("BoxShape3D_vmt55")
+
+[node name="Keg" type="Area3D" parent="." unique_id=205180652]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"keg"
+prompt = "Pour a beer"
+
+[node name="Shape" type="CollisionShape3D" parent="Keg" unique_id=317809218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.15, -0.1)
+shape = SubResource("BoxShape3D_371v3")
+
+[node name="TankardSpot" type="Area3D" parent="." unique_id=1831216108]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"tankard"
+prompt = "Take the tankard"
+
+[node name="Shape" type="CollisionShape3D" parent="TankardSpot" unique_id=316237109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.93, 0.2)
+shape = SubResource("BoxShape3D_q1vvj")
+
+[node name="Tray" type="Area3D" parent="." unique_id=463271178]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"rolling_tray"
+prompt = "Roll a joint"
+
+[node name="Shape" type="CollisionShape3D" parent="Tray" unique_id=540368968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.88, 0.18)
+shape = SubResource("BoxShape3D_3p8hn")
+
+[node name="MoonCaps" type="Area3D" parent="." unique_id=903579943]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"moon_caps"
+prompt = "Eat a Moon Cap"
+
+[node name="Shape" type="CollisionShape3D" parent="MoonCaps" unique_id=1371140696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.93, -0.21)
+shape = SubResource("BoxShape3D_1j0kj")
+
+[node name="StarTincture" type="Area3D" parent="." unique_id=788710534]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"star_tincture"
+prompt = "Take three drops of Star Tincture"
+
+[node name="Shape" type="CollisionShape3D" parent="StarTincture" unique_id=2010186988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.95, -0.2)
+shape = SubResource("BoxShape3D_e74bf")
+
+[node name="PrismTabs" type="Area3D" parent="." unique_id=1709606890]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"prism_tabs"
+prompt = "Take a Prism Tab"
+
+[node name="Shape" type="CollisionShape3D" parent="PrismTabs" unique_id=1104727287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.87, 0.2)
+shape = SubResource("BoxShape3D_76vyn")
+
+[node name="TankardHome" type="Node3D" parent="." unique_id=311329407 node_paths=PackedStringArray("item", "interactable")]
+unique_name_in_owner = true
+transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, -0.33, 0.822, 0.2)
+script = ExtResource("24_4evb8")
+item = NodePath("Tankard")
+interactable = NodePath("../TankardSpot")
+
+[node name="Tankard" parent="TankardHome" unique_id=390542675 instance=ExtResource("25_2k88c")]
+
+[node name="JointHome" type="Node3D" parent="." unique_id=665914120 node_paths=PackedStringArray("item")]
+unique_name_in_owner = true
+transform = Transform3D(0.42261824, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.42261824, 0.084, 0.8434, 0.191)
+script = ExtResource("24_4evb8")
+item = NodePath("Joint")
+
+[node name="Joint" parent="JointHome" unique_id=1210900266 instance=ExtResource("27_hftyi")]
+
+[node name="RollSound" type="AudioStreamPlayer3D" parent="." unique_id=219172194]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.2)
+stream = ExtResource("29_ul6ib")
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="MoonCapsDose" type="Node3D" parent="." unique_id=300890020 node_paths=PackedStringArray("interactable", "morsel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.82, -0.15)
+script = ExtResource("31_54fm5")
+trip = ExtResource("32_rnf2r")
+interactable = NodePath("../MoonCaps")
+morsel = NodePath("Morsel")
+shows_at_rest = true
+
+[node name="Morsel" type="Node3D" parent="MoonCapsDose" unique_id=1355217561]
+
+[node name="Cap" type="MeshInstance3D" parent="MoonCapsDose/Morsel" unique_id=2006109564]
+mesh = ExtResource("35_2k88c")
+
+[node name="Sound" type="AudioStreamPlayer" parent="MoonCapsDose" unique_id=1040979526]
+stream = ExtResource("33_n60qe")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="StarTinctureDose" type="Node3D" parent="." unique_id=728772908 node_paths=PackedStringArray("interactable", "morsel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.07, -0.2)
+script = ExtResource("31_54fm5")
+trip = ExtResource("34_vvyc2")
+interactable = NodePath("../StarTincture")
+morsel = NodePath("Morsel")
+
+[node name="Morsel" type="Node3D" parent="StarTinctureDose" unique_id=34922297]
+
+[node name="Drop" type="MeshInstance3D" parent="StarTinctureDose/Morsel" unique_id=1749376053]
+material_override = ExtResource("21_0xnal")
+mesh = ExtResource("made_drop")
+
+[node name="Star" type="MeshInstance3D" parent="StarTinctureDose/Morsel" unique_id=1437891024]
+transform = Transform3D(1, 0, 0, 0, 3.4, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("35_0xnal")
+mesh = ExtResource("round_026")
+
+[node name="Star2" type="MeshInstance3D" parent="StarTinctureDose/Morsel" unique_id=814859604]
+transform = Transform3D(3.4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("35_0xnal")
+mesh = ExtResource("round_027")
+
+[node name="Sound" type="AudioStreamPlayer" parent="StarTinctureDose" unique_id=331135634]
+stream = ExtResource("36_fmtpp")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="PrismTabsDose" type="Node3D" parent="." unique_id=1888213667 node_paths=PackedStringArray("interactable", "morsel", "tabs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.875, 0.2)
+script = ExtResource("tab_dose")
+trip = ExtResource("37_dsfts")
+interactable = NodePath("../PrismTabs")
+morsel = NodePath("Morsel")
+tabs = NodePath("../Visual/TabTin/Tabs")
+
+[node name="Morsel" type="Node3D" parent="PrismTabsDose" unique_id=1295507472]
+
+[node name="Tab" type="MeshInstance3D" parent="PrismTabsDose/Morsel"]
+mesh = ExtResource("made_prism_tab")
+
+[node name="LooseSound" type="AudioStreamPlayer3D" parent="PrismTabsDose"]
+stream = ExtResource("snd_tab")
+volume_db = -10
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="Sound" type="AudioStreamPlayer" parent="PrismTabsDose" unique_id=1741427020]
+stream = ExtResource("40_ntnib")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="ToadVenom" type="Area3D" parent="." unique_id=552711855]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("23_dsfts")
+id = &"toad_venom"
+prompt = "Take one drop of Toad Venom"
+
+[node name="Shape" type="CollisionShape3D" parent="ToadVenom" unique_id=734887255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.89, 0.16)
+shape = SubResource("BoxShape3D_0ymvm")
+
+[node name="ToadVenomDose" type="Node3D" parent="." unique_id=1411459658 node_paths=PackedStringArray("interactable", "morsel", "flask", "stopper", "eyes", "thread")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.96, 0.16)
+script = ExtResource("venom_dose")
+trip = ExtResource("41_hftyi")
+interactable = NodePath("../ToadVenom")
+morsel = NodePath("Morsel")
+flask = NodePath("../Visual/VenomVial")
+stopper = NodePath("../Visual/VenomVial/Stopper")
+eyes = NodePath("../Visual/VenomVial/Stopper/Eyes")
+thread = NodePath("../Visual/VenomVial/Thread")
+
+[node name="Morsel" type="Node3D" parent="ToadVenomDose" unique_id=1349289818]
+
+[node name="Drop" type="MeshInstance3D" parent="ToadVenomDose/Morsel" unique_id=1395081332]
+material_override = ExtResource("24_1f086")
+mesh = ExtResource("made_drop")
+
+[node name="PullSound" type="AudioStreamPlayer3D" parent="ToadVenomDose"]
+stream = ExtResource("snd_pull")
+volume_db = -8
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="ShutSound" type="AudioStreamPlayer3D" parent="ToadVenomDose"]
+stream = ExtResource("snd_shut")
+volume_db = -10
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="Sound" type="AudioStreamPlayer" parent="ToadVenomDose" unique_id=1697673752]
+stream = ExtResource("42_5gxu4")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattles")]
+script = ExtResource("bump_script")
+tilt = 0.6
+rattles = [NodePath("../Visual/SmallBottles1"), NodePath("../Visual/Bottle1"), NodePath("../Visual/Potion2"), NodePath("../Visual/StarTincture")]
+sound = ExtResource("snd_bump_glass")
+volume_db = -15.0

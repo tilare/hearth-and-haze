@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_vvlkc"]
+
+[resource]
+script = ExtResource("1_vvlkc")
+id = &"globe_full"
+section = 5
+order = 27
+title = "The Complete Pond"
+riddle = "One for the night, one for the snow, one for the storm. One that cannot be, at a time when things have corners."
+text = "Every kind of fish that there is, and one that there is not. They swim in circles around a very small tower. I find it hard to look at for long."
+trigger = &"globe_full"

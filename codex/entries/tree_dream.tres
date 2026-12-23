@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"tree_dream"
+section = 5
+order = 6
+title = "Do Not Bring It Up"
+riddle = "Play the tower its dream while the leaves are leaving."
+text = "The beams creaked. A leaf came in through the arch and lay down in the middle of the floor. We said nothing."
+needs = Array[StringName]([&"record:the_tower_dreams_of_being_a_tree", &"weather:autumn_wind"])

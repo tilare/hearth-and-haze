@@ -1,0 +1,114 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/teacup.res" id="made_teacup"]
+[ext_resource type="Shader" path="res://materials/steam.gdshader" id="steam_shader"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__teacup/001.res" id="round_001"]
+[ext_resource type="Shader" path="res://items/tea.gdshader" id="tea_shader"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_top.res" id="made_tea_top"]
+[ext_resource type="Script" path="res://items/teacup.gd" id="1_ve0ep"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="6_du1uv"]
+[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tea37"]
+resource_local_to_scene = true
+shader = ExtResource("tea_shader")
+
+[sub_resource type="Gradient" id="Gradient_on6dg"]
+colors = PackedColorArray(1, 1, 1, 0.2, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_p5djo"]
+gradient = SubResource("Gradient_on6dg")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_wn3u6"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.45, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sy0vk"]
+curve = SubResource("Curve_wn3u6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_45fgx"]
+resource_local_to_scene = true
+emission_shape = 1
+emission_sphere_radius = 0.022
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 14.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_sy0vk")
+color_ramp = SubResource("GradientTexture1D_p5djo")
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 1.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steam37"]
+shader = ExtResource("steam_shader")
+
+[sub_resource type="SphereMesh" id="SphereMesh_l8bsb"]
+material = SubResource("ShaderMaterial_steam37")
+radius = 0.017
+height = 0.034
+radial_segments = 16
+rings = 9
+
+[node name="Teacup" type="Node3D" unique_id=1904889925]
+script = ExtResource("1_ve0ep")
+hint = "Hold left mouse to sip     Right mouse to put away"
+rest_position = Vector3(0.225, -0.27, -0.47)
+rest_degrees = Vector3(4, 8, 0)
+mouth_position = Vector3(-0.01, -0.145, -0.25)
+mouth_degrees = Vector3(38, 6, 0)
+raise_seconds = 0.45
+
+[node name="Cup" type="MeshInstance3D" parent="." unique_id=1821250672]
+mesh = ExtResource("made_teacup")
+
+[node name="Tea" type="MeshInstance3D" parent="." unique_id=1131389939]
+unique_name_in_owner = true
+custom_aabb = AABB(-0.06, 0, -0.06, 0.12, 0.12, 0.12)
+material_override = SubResource("ShaderMaterial_tea37")
+cast_shadow = 0
+mesh = ExtResource("made_tea_top")
+
+[node name="Dregs" type="MeshInstance3D" parent="." unique_id=112359953]
+unique_name_in_owner = true
+mesh = ExtResource("round_001")
+
+[node name="CupSteam" type="GPUParticles3D" parent="." unique_id=1686119957]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+amount = 16
+lifetime = 1.7
+visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
+process_material = SubResource("ParticleProcessMaterial_45fgx")
+draw_pass_1 = SubResource("SphereMesh_l8bsb")
+
+[node name="SipSound" type="AudioStreamPlayer3D" parent="." unique_id=1429492386]
+unique_name_in_owner = true
+stream = ExtResource("6_du1uv")
+volume_db = -7.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"
+
+[node name="Hand" type="Node3D" parent="." unique_id=1665227846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0.052, -0.002)
+
+[node name="Arm" type="Node3D" parent="Hand"]
+transform = Transform3D(0.9845, -0.0989, 0.1447, 0.0664, 0.9746, 0.214, -0.1621, -0.2011, 0.9661, -0.008, 0, 0.002)
+script = ExtResource("arm29")
+side = 1
+forearm = Vector3(0.25592, -0.61175, 0.74377)
+axis = Vector3(0.0664, 0.9746, 0.214)
+play = 0.1
+index = Vector2(1.3383, 0.4918)
+fingers = Vector2(0.9303, 1.241)
+thumb = Vector3(0.4967, 0.5135, 0.7306)
+hold = Vector3(0.8569, -0.0397, -0.0051)
+sleeve_back = -0.01
+

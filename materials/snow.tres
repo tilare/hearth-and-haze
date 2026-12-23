@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="1_q61p7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_q61p7")
+shader_parameter/albedo = Color(0.8352941, 0.827451, 0.9019608, 1)
+shader_parameter/roughness = 0.9
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/stuff = 6

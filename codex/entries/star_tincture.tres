@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"star_tincture"
+section = 1
+order = 2
+title = "Star Tincture"
+riddle = "There is a night kept in glass. It does not mind being let out."
+text = "The roof resigned. The Wizard lay on the floor and thanked several stars by name. They were the wrong names."
+trigger = &"trip:star_tincture"

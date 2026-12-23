@@ -1,0 +1,129 @@
+class_name JarUniverse
+extends Node3D
+## A jar with a universe in it, on a stand of its own. Lean in and the wheel goes from its
+## galaxy down to one small world. A tap on the glass is not without consequences.
+
+enum Depth { GALAXY, SUN, WORLD }
+
+const STARS_KEY: String = "jar_stars"
+const MOST_STARS: int = 24
+const SINKING: float = 2.6
+const TURN_SPEED: float = 0.05
+const MOUSE_TURN: float = 0.004
+const SWIRL_FADE: float = 0.9
+const LIGHT: float = 0.22
+## From a tap on the small world until somebody taps on this one.
+const REPLY_SECONDS: float = 2.4
+const TEXTS: Array[String] = [
+	"A galaxy, one previous owner. The label says not to open it.\nIt does not say who wrote the label.",
+	"One of its suns. Six worlds go around it, unsupervised.",
+	"A small world with a tower on it. Somebody is home.\nOn their table, too small to be sure, stands a jar.",
+]
+const STAR_LINES: Array[String] = [
+	"A tap, and there is one star more. It seems that this is how it works.",
+	"Another star. Somewhere in there, a calendar is now wrong.",
+	"One more. Nobody in there ordered it.",
+]
+const FULL_LINE: String = "It is full. The rest of the night will have to go somewhere else."
+const SUN_LINE: String = "The planets wobble, all six, and then pretend that they did not."
+const REPLY_LINE: String = "Something very large just tapped on the sky."
+
+var stars: int = 0
+var level: Depth = Depth.GALAXY
+
+var _turn: float = 0.0
+var _swirl: float = 0.0
+var _depth: float = 0.0
+var _newest: float = 100.0
+var _pulse: float = 0.0
+## Counts down to the answer; below zero nobody is going to.
+var _reply_in: float = -1.0
+var _window: float = 1.0
+
+@onready var _lean: LeanIn = $LeanIn
+@onready var _glass: ShaderMaterial = (%Glass as MeshInstance3D).material_override
+@onready var _light: OmniLight3D = %JarLight
+@onready var _tap: AudioStreamPlayer3D = %TapSound
+@onready var _star_sound: AudioStreamPlayer3D = %StarSound
+@onready var _sky_sound: AudioStreamPlayer = %SkySound
+
+
+func _ready() -> void:
+	stars = clampi(int(Progress.recall(STARS_KEY, 0)), 0, MOST_STARS)
+	Progress.saving.connect(func() -> void: Progress.remember(STARS_KEY, stars))
+	_lean.entered.connect(_describe)
+	_lean.left.connect(func() -> void: level = Depth.GALAXY)
+	_lean.wheel_turned.connect(_go)
+	_lean.side_pressed.connect(func(step: int) -> void: _swirl += step * 0.8)
+	_lean.looked.connect(func(motion: Vector2) -> void: _turn += motion.x * MOUSE_TURN * Settings.mouse_sensitivity)
+	_lean.confirmed.connect(tap)
+	Events.note_played.connect(func(_string: int, _from: Vector3) -> void: _pulse = 1.0)
+	($Bump as Bump).bumped.connect(func(_push: Vector3, strength: float) -> void: _swirl += 3.0 * strength)
+
+
+func _process(delta: float) -> void:
+	_swirl *= exp(-SWIRL_FADE * delta)
+	_turn += (TURN_SPEED + _swirl) * delta
+	_depth = lerpf(_depth, float(level), 1.0 - exp(-SINKING * delta))
+	_newest += delta
+	_pulse = move_toward(_pulse, 0.0, delta * 1.2)
+	_window = lerpf(_window, 1.0, 1.0 - exp(-1.5 * delta))
+	if _reply_in > 0.0:
+		_reply_in -= delta
+		if _reply_in <= 0.0:
+			_answer()
+	var bright: float = 1.0 + 0.35 * _pulse + 0.5 * Trips.amount(&"cosmos")
+	_glass.set_shader_parameter("spun", _turn)
+	_glass.set_shader_parameter("depth", _depth)
+	_glass.set_shader_parameter("born", stars)
+	_glass.set_shader_parameter("newest", _newest)
+	_glass.set_shader_parameter("brightness", bright)
+	_glass.set_shader_parameter("window_glow", _window)
+	_light.light_energy = LIGHT * (bright + 1.6 * exp(-_newest * 1.8))
+
+
+## A click on the glass: what happens depends on how closely one was looking.
+func tap() -> void:
+	_tap.play()
+	match level:
+		Depth.GALAXY:
+			_add_star()
+		Depth.SUN:
+			_swirl += 1.6
+			Events.lean_described.emit(SUN_LINE)
+		Depth.WORLD:
+			if _reply_in <= 0.0:
+				_reply_in = REPLY_SECONDS
+			# Whoever lives there comes between the lamp and the door.
+			_window = 0.05
+
+
+func _add_star() -> void:
+	if stars >= MOST_STARS:
+		Events.lean_described.emit(FULL_LINE)
+		return
+	stars += 1
+	_newest = 0.0
+	_star_sound.pitch_scale = randf_range(0.9, 1.12)
+	_star_sound.play()
+	Events.lean_described.emit(STAR_LINES[(stars - 1) % STAR_LINES.size()])
+	Events.happened.emit(&"star_made")
+
+
+## Exactly what was done to them.
+func _answer() -> void:
+	_sky_sound.play()
+	Events.remarked.emit(REPLY_LINE)
+	Events.happened.emit(&"sky_tapped")
+
+
+func _go(step: int) -> void:
+	var next: int = clampi(level + step, Depth.GALAXY, Depth.WORLD)
+	if next != level:
+		level = next as Depth
+		_describe()
+
+
+func _describe() -> void:
+	if _lean.active:
+		Events.lean_described.emit(TEXTS[level])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MelodyData" format=3]
+
+[ext_resource type="Script" path="res://lute/melody_data.gd" id="1_melody"]
+
+[resource]
+script = ExtResource("1_melody")
+id = &"toads_waltz"
+title = "The Toad's Waltz"
+phrases = PackedStringArray("* ^ ^ @ ^ ^")
+remark = "The candles take their partners. The toad looks at the wall."
+

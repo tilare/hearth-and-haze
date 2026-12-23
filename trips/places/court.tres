@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TripPlace" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = &"court"
+part = 1
+slot = 2
+revelations = Array[String](["They show you the thing. You understand the thing. You will not be able to carry the thing home.", "The Toad has three eyes. One for what is. One for what might be. One for snacks.", "You came with a question. The Toad has already eaten it. It says the question was the good part.", "Nobody is in charge of the universe. There is a rota, and tonight it was your turn, and you did fine.", "They are not applauding you. They are applauding the fact of you.", "Everything they juggle is you, at different ages. They have never dropped one.", "The joke is eleven billion years long, and you have just walked in at the end of it. Laugh anyway. It is polite.", "They have been expecting you. There is a banner. The banner is also expecting you.", "The large one is the Toad. It was always the Toad. The one in the tower is a postcard.", "Everybody here is juggling, and everybody has stopped pretending it is for fun."])

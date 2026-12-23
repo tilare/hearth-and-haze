@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisionData" format=3]
+
+[ext_resource type="PackedScene" path="res://visions/scenes/smaller_wizard.tscn" id="1_ot4sw"]
+[ext_resource type="Script" path="res://visions/vision_data.gd" id="2_kawfg"]
+
+[resource]
+script = ExtResource("2_kawfg")
+id = &"smaller_wizard"
+text = "A very small wizard is pondering a very small orb.
+You decide not to make any sudden movements."
+scene = ExtResource("1_ot4sw")

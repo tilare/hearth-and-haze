@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"polite_glass"
+section = 5
+order = 7
+title = "Agreeing with the Sand"
+riddle = "Ask the sand for exactly what you already have."
+text = "The Wizard demanded the present moment, and received it. The hourglass has described this as its easiest shift."
+trigger = &"hourglass_agreed"
