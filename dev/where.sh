@@ -4,6 +4,8 @@
 #   BLENDER="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 _dev=$(dirname "${BASH_SOURCE[0]}")
 [ -f "$_dev/local.sh" ] && . "$_dev/local.sh"
+# a downloaded release brings its own Godot and Git
+_own="$(cd "$_dev/.." && pwd -W)/tools"; [ -z "$GODOT" ] && [ -f "$_own/godot/Godot_v4.8-stable_win64_console.exe" ] && GODOT="$_own/godot/Godot_v4.8-stable_win64_console.exe"
 export GODOT="${GODOT:-F:/Godot/Godot_v4.8-stable_win64_console.exe}"
 export BLENDER="${BLENDER:-D:/Blender 5.3/blender.exe}"
 G=$GODOT

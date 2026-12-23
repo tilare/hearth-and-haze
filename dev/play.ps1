@@ -19,6 +19,8 @@ function Find-Godot {
 			if (Test-Path -LiteralPath $path) { return $path }
 		}
 	}
+	$own = Join-Path $root 'tools/godot/Godot_v4.8-stable_win64_console.exe'
+	if (Test-Path -LiteralPath $own) { return $own }
 	$usual = 'F:/Godot/Godot_v4.8-stable_win64_console.exe'
 	if (Test-Path -LiteralPath $usual) { return $usual }
 	Say 'Please choose Godot_v4.8-stable_win64_console.exe (asked only once).' 'Yellow'
@@ -64,6 +66,17 @@ function Update-Game {
 		Say 'Your work is untouched. Commit it, then start this again. Starting the version that is here.' 'Yellow'; return
 	}
 	Say 'Updated.' 'Green'
+}
+
+# A downloaded release brings its own Git. One that is installed goes first.
+$git = Join-Path $root 'tools/git/cmd'
+if (-not (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $git)) { $env:PATH = "$git;$env:PATH" }
+# It leaves out Git's second copy of every large file. Looking at the files once makes it again, so that
+# an update does not download everything anew.
+if ((Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath "$root/.git") -and -not (Test-Path -LiteralPath "$root/.git/lfs/objects")) {
+	Say 'Unpacking for the first time. This takes a minute...'
+	git lfs install --local 2>&1 | Out-Null
+	git status --short 2>&1 | Out-Null
 }
 
 $simple = $Simple -or $Editor -or $NoStart

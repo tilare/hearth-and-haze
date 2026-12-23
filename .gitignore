@@ -9,6 +9,9 @@
 /*.dll
 /*.pak
 
+# Godot and Git as they come with a release
+/tools/
+
 # Settings of one computer
 dev/local.sh
 .claude/settings.local.json

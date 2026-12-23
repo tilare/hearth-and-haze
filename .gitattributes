@@ -11,5 +11,7 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.ttf filter=lfs diff=lfs merge=lfs -text
+# but not the pictures of the readme, which GitHub should show at once
+docs/*.jpg -filter -diff -merge -text
 dev/props36/in/*.json filter=lfs diff=lfs merge=lfs -text
 addons/godot_cef/bin/** filter=lfs diff=lfs merge=lfs -text

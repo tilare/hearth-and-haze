@@ -1,6 +1,11 @@
 # Working on Hearth & Haze together
 
-## Once, on a new computer (Windows)
+## The short way
+Download the zip from the latest release, unpack it and double-click `Play.bat`. Godot and Git are inside, and the launcher keeps everything up to date. That is enough for playing.
+
+It is a full copy of the project, so one can work in it too. For that, install Git as in step 2 below and do step 4; everything else is there.
+
+## Once, on a new computer (Windows), without the release
 1. Accept the invitation to the repository on GitHub.
 2. Install [Git for Windows](https://git-scm.com/download/win) with its default options. It includes Git LFS, which fetches models and sounds.
 3. Download [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/) (Windows x86_64, the standard version, not .NET) and unpack both files somewhere permanent.
