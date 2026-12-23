@@ -104,3 +104,11 @@ func live46(_a) -> void:
 	S.put(&"upscaler", 2); S.put(&"frame_generation", true)
 	for m in [2,0,1,2]: S.put(&"window_mode", m); await secs(1.6); print("MODE ", m, " ", root.size, " ", L.get_frame_generation_status())
 	paused = true; await secs(1); paused = false; print("SWITCHED ", n, " odd ", bad, " film ", N("MagicLantern").get_node("Picture").playing); quit()
+# tip46 <tab> <setting> [key=value]: a tooltip. caps46 <text size>: prompt, hints and note with their keys, then a close-up's panel
+func tip46(a) -> void:
+	var S = root.get_node("Settings"); var m = main.get_node("PauseMenu"); var p = m._settings_page; for one in a.slice(2): S.put(StringName(one.get_slice("=", 0)), str_to_var(one.get_slice("=", 1)))
+	m.set_open(true); m._show_page(p, p.back); p.open_tab(StringName(a[0])); await secs(.4); var r: Control = p._keys.get(StringName(a[1]), p._rows.get(StringName(a[1]))); var e := InputEventMouseMotion.new(); e.position = root.get_final_transform() * (r.get_global_rect().get_center()); e.global_position = e.position; root.push_input(e); await secs(.8); print("TIP ", p._tip.visible, " ", p._tip.get_global_rect()); await snap("tip_" + a[1])
+func caps46(a) -> void:
+	await calm("sunset","clear"); var S = root.get_node("Settings"); S.put(&"text_size", float(a[0])); if a.size() > 1: S.put(&"text_backing", true)
+	var H = main.get_node("Hud"); var E = root.get_node("Events"); var k = N("RecordPlayer"); await cam33(k.to_global(V(.3,1.5,2.0)),k.to_global(V(0,1,0)),70); H._on_focus_changed(k.find_children("*","Area3D",true,false)[0]); H._on_codex_entry_found(null); H._seat_tween = H._flash(H._seat_hint, null, 5.0); E.hinted.emit("[1] to [8]  Play        [{use_item}]  Strum        [Wheel]  Smoke shape        [{put_away}]  Put away"); H.show(); await secs(.6); await process_frame; root.get_texture().get_image().save_png(out+"caps_%s%d.png" % [a[0],a.size()])
+	E.focus_changed.emit(null); var L = N("Hourglass").find_children("*","",true,false).filter(func(n): return "hint" in n and "[Wheel]" in n.hint)[0]; H._on_lean_changed(L); H._lean_text.text = "Sunset"; await secs(.4); root.get_texture().get_image().save_png(out+"lean_%s%d.png" % [a[0],a.size()])

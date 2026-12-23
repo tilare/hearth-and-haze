@@ -23,6 +23,8 @@ func _process(_delta: float) -> void:
 	var width: float = _label.size.x if _label.autowrap_mode != TextServer.AUTOWRAP_OFF else -1.0
 	var words: Vector2 = _label.get_theme_font("font").get_multiline_string_size(
 			_label.text, HORIZONTAL_ALIGNMENT_CENTER, width, _label.get_theme_font_size("font_size"))
+	if _label is KeyText:
+		words = (_label as KeyText).words_size()
 	size = words + PLATE.get_minimum_size()
 	position = (_label.size - size) * 0.5
 	if _label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT:

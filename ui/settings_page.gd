@@ -1,12 +1,17 @@
 class_name SettingsPage
 extends CenterContainer
 ## The settings in five tabs. Every row is built from the list in Settings, so a new setting
-## needs nothing here. Pointing at a row explains it at the bottom; what cannot be changed right
-## now is pale and says why.
+## needs nothing here. Resting on a row shows a tooltip about it; what cannot be changed right now
+## is pale, and the tooltip says why.
 
 const TITLE_WIDTH: float = 330.0
 const VALUE_WIDTH: float = 80.0
 const ROW_HEIGHT: float = 44.0
+## How long the pointer rests on a row before its tooltip appears, and how wide that gets.
+const TIP_DELAY: float = 0.35
+const TIP_WIDTH: float = 440.0
+## From the tip of the pointer.
+const TIP_OFFSET: Vector2 = Vector2(16.0, 26.0)
 const PALE: Color = Color(1.0, 1.0, 1.0, 0.6)
 ## A picture that may be gone afterwards has to be confirmed within this time.
 const KEEP_SECONDS: float = 10.0
@@ -30,13 +35,21 @@ var _risked: StringName = &""
 var _before: Variant
 var _keep_left: float = 0.0
 var _filling: bool = false
+## What the tooltip of a row says at the moment.
+var _tips: Dictionary[Control, Callable] = {}
+## The row under the pointer, and how much longer it has to stay there.
+var _pointed: Control
+var _pointer: Vector2 = Vector2.ZERO
+var _tip_wait: float = 0.0
 
 @onready var back: Button = %SettingsBack
 @onready var _panel: Control = %SettingsPanel
 @onready var _tab_row: HBoxContainer = %Tabs
 @onready var _body: ScrollContainer = %Body
 @onready var _pages_box: VBoxContainer = %Pages
-@onready var _help: Label = %Help
+@onready var _tip: Control = %Tip
+@onready var _tip_text: Label = %TipText
+@onready var _reset: Button = %ResetTab
 @onready var _keep: Control = %Keep
 @onready var _keep_text: Label = %KeepText
 
@@ -49,9 +62,9 @@ func _ready() -> void:
 		_add_setting(setting)
 	_add_install()
 	_add_keys()
-	(%ResetTab as Button).pressed.connect(func() -> void:
+	_reset.pressed.connect(func() -> void:
 		Settings.reset(tab)
-		_say("%s is as it was on the first day." % tab))
+		_say(_reset, "%s is as it was on the first day." % tab))
 	(%KeepYes as Button).pressed.connect(_answer.bind(true))
 	(%KeepNo as Button).pressed.connect(_answer.bind(false))
 	Settings.changed.connect(func(_key: StringName) -> void: _fill())
@@ -67,6 +80,7 @@ func _exit_tree() -> void:
 
 func _process(delta: float) -> void:
 	if not _risked:
+		_point(delta)
 		return
 	_keep_left -= delta
 	_keep_text.text = "Can you see this?\nGoing back in %d." % ceili(_keep_left)
@@ -78,6 +92,10 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
+	if event is InputEventMouse:
+		_pointer = (event as InputEventMouse).position
+	if event is InputEventMouseButton and event.is_pressed():
+		_hide_tip()
 	if _risked and event.is_action_pressed("pause"):
 		_answer(false)
 		get_viewport().set_input_as_handled()
@@ -103,7 +121,7 @@ func open_tab(which: StringName) -> void:
 		_pages[other].visible = other == which
 	_tabs[which].button_pressed = true
 	_body.scroll_vertical = 0
-	_say("")
+	_hide_tip()
 	_fill()
 
 
@@ -119,13 +137,13 @@ func key_button(action: StringName) -> Button:
 
 func _on_visibility_changed() -> void:
 	_stop_waiting()
+	_hide_tip()
 	if _risked:
 		_answer(false)
 	if is_visible_in_tree():
 		Settings.refresh_choices()
 		for key: StringName in [&"monitor", &"output_device"]:
 			_list_choices(Settings.find(key))
-		_say("")
 		_fill()
 
 
@@ -247,11 +265,11 @@ func _add_row(page: Node, title: String, width: float = TITLE_WIDTH) -> HBoxCont
 
 
 func _explain(row: Control, handle: Control, text: Callable) -> void:
-	var tell: Callable = func() -> void:
-		if not _waiting:
-			_say(text.call())
-	row.mouse_entered.connect(tell)
-	handle.focus_entered.connect(tell)
+	_tips[row] = text
+	# Whoever moves about with the keyboard has no pointer to rest.
+	handle.focus_entered.connect(func() -> void:
+		if not _waiting and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_say(row, text.call()))
 
 
 func _list_choices(setting: Setting) -> void:
@@ -264,8 +282,56 @@ func _list_choices(setting: Setting) -> void:
 
 #region Showing and changing
 
-func _say(text: String) -> void:
-	_help.text = text if text else "Point at something to read what it does."
+## Follows the pointer from row to row. What was said about a row stays until it leaves.
+func _point(delta: float) -> void:
+	if _waiting or not is_visible_in_tree():
+		return
+	var row: Control = get_viewport().gui_get_hovered_control()
+	while row and row not in _tips:
+		row = row.get_parent() as Control
+	if row != _pointed:
+		_hide_tip()
+		_pointed = row
+		_tip_wait = TIP_DELAY
+	elif row and _tip_wait > 0.0:
+		_tip_wait -= delta
+		if _tip_wait <= 0.0:
+			_show_tip(_tips[row].call(), _pointer + TIP_OFFSET, TIP_OFFSET.y * 1.5)
+
+
+func _hide_tip() -> void:
+	_tip.hide()
+	_tip_wait = 0.0
+
+
+## Says something about a row or button at once, just below it.
+func _say(about: Control, text: String) -> void:
+	_tip_wait = 0.0
+	var place: Rect2 = about.get_global_rect()
+	_show_tip(text, Vector2(place.position.x + place.size.x * 0.32, place.end.y + 6.0), place.size.y + 12.0)
+
+
+## Broken here instead of by the label, which would know its height only a frame later.
+func _break_lines(text: String) -> String:
+	var paragraph: TextParagraph = TextParagraph.new()
+	paragraph.width = TIP_WIDTH
+	paragraph.add_string(text, _tip_text.get_theme_font(&"font"), _tip_text.get_theme_font_size(&"font_size"))
+	var lines: PackedStringArray = []
+	for index: int in paragraph.get_line_count():
+		var place: Vector2i = paragraph.get_line_range(index)
+		lines.append(text.substr(place.x, place.y - place.x).strip_edges())
+	return "\n".join(lines)
+
+
+## "above" is how far up it moves, besides its own height, where there is no room below.
+func _show_tip(text: String, at: Vector2, above: float) -> void:
+	_tip_text.text = _break_lines(text)
+	_tip.show()
+	_tip.reset_size()
+	var screen: Vector2 = get_viewport_rect().size
+	if at.y + _tip.size.y > screen.y:
+		at.y -= above + _tip.size.y
+	_tip.global_position = at.clamp(Vector2.ZERO, (screen - _tip.size).max(Vector2.ZERO))
 
 
 func _fill() -> void:
@@ -344,9 +410,9 @@ func _choose(key: StringName, value: Variant) -> void:
 	var before: Variant = Settings.value_of(key)
 	Settings.put(key, value)
 	if key == &"upscaler" and Graphics.dlss_problem():
-		_say(Graphics.dlss_problem())
+		_say(_rows[key], Graphics.dlss_problem())
 	if key == &"frame_generation" and Graphics.frames_wait():
-		_say(NEXT_START)
+		_say(_rows[key], NEXT_START)
 	if key in RISKY and value != before:
 		_risked = key
 		_before = before
@@ -369,7 +435,7 @@ func _answer(is_kept: bool) -> void:
 
 func _wait_for_key(action: StringName) -> void:
 	_waiting = action
-	_say("Press the new key for \"%s\". Esc leaves it as it is." % Settings.ACTIONS[action])
+	_say(_keys[action], "Press the new key for \"%s\". Esc leaves it as it is." % Settings.ACTIONS[action])
 	_fill()
 
 
@@ -383,13 +449,13 @@ func _take_key(event: InputEvent) -> void:
 	var action: StringName = _waiting
 	if event.is_action("pause"):
 		_stop_waiting()
-		_say(KEYS_HELP)
+		_hide_tip()
 	elif not Settings.can_bind(event):
-		_say("%s has a meaning of its own. Another one, please." % KeyNames.of_event(event))
+		_say(_keys[action], "%s has a meaning of its own. Another one, please." % KeyNames.of_event(event))
 	else:
 		_waiting = &""
 		Settings.bind(action, event)
-		_say("\"%s\" is on %s now." % [Settings.ACTIONS[action], KeyNames.of_action(action)])
+		_say(_keys[action], "\"%s\" is on %s now." % [Settings.ACTIONS[action], KeyNames.of_action(action)])
 		_fill()
 
 
@@ -406,7 +472,7 @@ func _open_installer() -> void:
 		# The license was read and accepted; what happens next stands on the page.
 		if is_done:
 			dialog.hide()
-		_say(RESTART if is_done else "That did not work: %s" % message)
+		_say(_install, RESTART if is_done else "That did not work: %s" % message)
 		_fill())
 	dialog.visibility_changed.connect(func() -> void:
 		if not dialog.visible:

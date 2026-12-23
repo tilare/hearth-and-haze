@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_rbyyf"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_276te"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill_note.wav" id="3_546lt"]
+[ext_resource type="Script" path="res://ui/key_text.gd" id="4_keys"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_276te"]
 content_margin_left = 22.4
@@ -40,6 +41,7 @@ vertical_alignment = 1
 
 [node name="Prompt" type="Label" parent="." unique_id=709113713]
 unique_name_in_owner = true
+script = ExtResource("4_keys")
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.54
@@ -54,6 +56,7 @@ vertical_alignment = 1
 
 [node name="SeatHint" type="Label" parent="."]
 unique_name_in_owner = true
+script = ExtResource("4_keys")
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.73
@@ -98,6 +101,7 @@ vertical_alignment = 1
 
 [node name="Controls" type="Label" parent="." unique_id=1251779735]
 unique_name_in_owner = true
+script = ExtResource("4_keys")
 anchors_preset = -1
 anchor_left = 0.1
 anchor_top = 0.93
@@ -143,6 +147,7 @@ horizontal_alignment = 1
 
 [node name="LeanHint" type="Label" parent="LeanPanel/Panel/Rows" unique_id=8870351]
 unique_name_in_owner = true
+script = ExtResource("4_keys")
 modulate = Color(1, 1, 1, 0.75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
@@ -150,6 +155,7 @@ horizontal_alignment = 1
 
 [node name="Note" type="Label" parent="." unique_id=2033821622]
 unique_name_in_owner = true
+script = ExtResource("4_keys")
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.03

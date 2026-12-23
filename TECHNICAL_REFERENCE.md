@@ -1478,6 +1478,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`key_names.gd`** KeyNames < RefCounted: What keys are called, read from the input map, so no text can be wrong about them. Texts name actions in braces: "[{interact}] Pet the cat".
 - Methods: `of_action(action: StringName) -> String`, `of_event(event: InputEvent) -> String`, `fill(text: String) -> String`
 
+**`key_text.gd`** KeyText < Label: A line of text whose keys look like keys: whatever stands in square brackets, such as "[E] Pet the cat", is drawn as the same cap that the settings and the list of keys use. Everything else about it is a label, so whoever writes into it need not know.
+- Methods: `words_size() -> Vector2`
+- Tuning: `CAP_SHARE = 0.86`
+
 **`nap.gd`** Nap < CanvasLayer: The Song of the Unfinished Nap: the eyes close, the afternoon moves on without the player, and something falls over to end it.
 - Tuning: `CLOSE_SECONDS = 1.7`, `ASLEEP_SECONDS = 1.7`, `OPEN_SECONDS = 0.9`, `MISSED = 0.06`
 
@@ -1491,10 +1495,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `set_open(open: bool) -> void`
 - Tuning: `GOODBYE_SECONDS = 0.7`
 
-**`settings_page.gd`** SettingsPage < CenterContainer: The settings in five tabs. Every row is built from the list in Settings, so a new setting needs nothing here. Pointing at a row explains it at the bottom; what cannot be changed right now is pale and says why.
+**`settings_page.gd`** SettingsPage < CenterContainer: The settings in five tabs. Every row is built from the list in Settings, so a new setting needs nothing here. Resting on a row shows a tooltip about it; what cannot be changed right now is pale, and the tooltip says why.
 - Methods: `open_tab(which: StringName) -> void`, `control(key: StringName) -> Control`, `key_button(action: StringName) -> Button`
 - State: `tab: StringName`
-- Tuning: `TITLE_WIDTH = 330.0`, `VALUE_WIDTH = 80.0`, `ROW_HEIGHT = 44.0`, `KEEP_SECONDS = 10.0`
+- Tuning: `TITLE_WIDTH = 330.0`, `VALUE_WIDTH = 80.0`, `ROW_HEIGHT = 44.0`, `TIP_DELAY = 0.35`, `TIP_WIDTH = 440.0`, `TIP_OFFSET = Vector2(16.0, 26.0)`, `KEEP_SECONDS = 10.0`
 
 **`text_backing.gd`** TextBacking < Panel: A dark plate behind a label, just as large as its words. For whoever switched it on in the settings. Fades with the label, being its child.
 
@@ -1668,4 +1672,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-159 scripts, 140 scenes, 63 shaders, 63 interactables, 261 data files.
+160 scripts, 140 scenes, 63 shaders, 63 interactables, 261 data files.
