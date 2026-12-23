@@ -70,6 +70,10 @@ var upscaler: Upscaler:
 	get: return _values[&"upscaler"]
 var upscale_quality: int:
 	get: return _values[&"upscale_quality"]
+var frame_generation: bool:
+	get: return _values[&"frame_generation"]
+var reflex: int:
+	get: return _values[&"reflex"]
 var sharpness: float:
 	get: return _values[&"sharpness"]
 var antialiasing: int:
@@ -223,6 +227,8 @@ func _describe() -> void:
 		[0, "None"], [30, "30"], [60, "60"], [90, "90"], [120, "120"], [144, "144"], [165, "165"], [240, "240"], [360, "360"]])
 	_add(&"fps_away", DISPLAY, "video", "Limit in the background", 0, "While another window is in front. The fire keeps burning, only less often.").from([
 		[0, "Same as above"], [60, "60"], [30, "30"], [15, "15"]])
+	_add(&"reflex", DISPLAY, "video", "NVIDIA Reflex", 0, "The view follows your hand a little sooner. Boost also keeps the graphics card at full speed, which makes it warmer.").from([
+		[0, "Off"], [1, "On"], [2, "On + Boost"]])
 	_add(&"brightness", DISPLAY, "video", "Brightness", 1.0, "How bright the whole picture is.").between(0.7, 1.4, 0.05)
 	_add(&"field_of_view", DISPLAY, "video", "Field of view", 75.0, "How much of the room you see at once.").between(60.0, 95.0, 1.0, "%d°", 1.0)
 	_add(&"show_fps", DISPLAY, "video", "Show frames per second", false, "A small number in the corner.")
@@ -231,8 +237,9 @@ func _describe() -> void:
 		[Quality.LOW, "Low"], [Quality.MEDIUM, "Medium"], [Quality.HIGH, "High"], [Quality.MAX_BEAUTY, "Max Beauty"], [Quality.CUSTOM, "Custom"]])
 	_add(&"upscaler", GRAPHICS, "video", "Upscaling", Upscaler.OFF, "Draws fewer pixels and works out the rest, which is much faster. DLSS looks best and needs an NVIDIA RTX card, FSR 2 works on every card.").from([
 		[Upscaler.OFF, "Off"], [Upscaler.DLSS, "NVIDIA DLSS"], [Upscaler.FSR2, "AMD FSR 2"]])
-	_add(&"upscale_quality", GRAPHICS, "video", "Upscaling quality", 1, "Native draws every pixel and only smooths edges. Performance draws a quarter of them.").from([
-		[0, "Native"], [1, "Quality"], [2, "Balanced"], [3, "Performance"]])
+	_add(&"upscale_quality", GRAPHICS, "video", "Upscaling quality", 1, "Native draws every pixel and only smooths edges; with DLSS that is called DLAA. Performance draws a quarter of them.").from([
+		[0, "Native (DLAA)"], [1, "Quality"], [2, "Balanced"], [3, "Performance"]])
+	_add(&"frame_generation", GRAPHICS, "video", "Frame Generation", false, "DLSS adds a picture between every two, so everything moves more smoothly. It does not react sooner. Keeps Reflex on and VSync off.")
 	_add(&"sharpness", GRAPHICS, "video", "Sharpness", 0.9, "How crisp FSR 2 makes the picture. DLSS decides for itself.").between(0.0, 1.0, 0.05)
 	_add(&"antialiasing", GRAPHICS, "graphics", "Smooth edges", 2, "Takes the stairs out of slanted lines. Upscaling does this by itself.").from([
 		[0, "Off"], [1, "SMAA"], [2, "MSAA 2x"], [3, "MSAA 4x"], [4, "MSAA 8x"]])
@@ -289,10 +296,14 @@ func _apply(key: StringName, is_new: bool) -> void:
 			if is_new:
 				_apply_window(key)
 		&"vsync":
-			if is_new and DisplayServer.get_name() != "headless":
-				DisplayServer.window_set_vsync_mode(_values[&"vsync"])
-		&"fps_limit", &"fps_away":
 			if is_new:
+				_apply_vsync()
+		&"fps_limit", &"fps_away", &"reflex":
+			if is_new:
+				_apply_pace()
+		&"upscaler", &"frame_generation":
+			if is_new:
+				_apply_vsync()
 				_apply_pace()
 		&"output_device":
 			if is_new:
@@ -315,7 +326,16 @@ func _is_hushed() -> bool:
 func _apply_pace() -> void:
 	var limit: int = _values[&"fps_limit"]
 	var away: int = _values[&"fps_away"]
-	Engine.max_fps = away if _away and away > 0 and (limit == 0 or away < limit) else limit
+	Graphics.apply_pace(away if _away and away > 0 and (limit == 0 or away < limit) else limit)
+
+
+## Frame Generation decides itself when a picture is shown, so it cannot wait for the screen.
+func _apply_vsync() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var mode: DisplayServer.VSyncMode = DisplayServer.VSYNC_DISABLED if Graphics.makes_frames() else _values[&"vsync"]
+	if DisplayServer.window_get_vsync_mode() != mode:
+		DisplayServer.window_set_vsync_mode(mode)
 
 
 func _apply_window(key: StringName) -> void:

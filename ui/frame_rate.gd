@@ -11,4 +11,6 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if visible:
-		_number.text = "%d fps" % int(Engine.get_frames_per_second())
+		var drawn: int = int(Engine.get_frames_per_second())
+		var shown: int = drawn * Graphics.shown_per_frame()
+		_number.text = "%d fps" % drawn if shown == drawn else "%d fps, %d drawn" % [shown, drawn]

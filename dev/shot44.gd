@@ -65,3 +65,42 @@ func switch44(_a) -> void:
 func start44(_a) -> void:
 	var S = root.get_node("Settings"); S.quality = 1; S.put(&"upscaler", 2); await sky("night","clear"); N("MagicLantern").get_node("Picture").address = FILM; N("MagicLantern").get_node("CordUse").interact(); await secs(3.0); for i in 40: if not N("MagicLantern").get_node("Picture").playing: await secs(.25)
 	await secs(1.5); print("RUN ", lu().get_dlss_status(), " film ", N("MagicLantern").get_node("Picture").playing); quit()
+# gen44 <text|hold Class|snow|smoke|trip id> <name>: turns the head while Windows' own view of the window is grabbed (grab46.ps1)
+func gen44(a) -> void:
+	var S = root.get_node("Settings"); S.quality = 1; var L = lu(); var what: String = a[0]; var T = root.get_node("Trips"); var E = root.get_node("Events")
+	await calm("day" if what == "snow" else "sunset", "blizzard" if what == "snow" else "clear"); at(V(.4,.02,-7.0) if what == "snow" else V(-1.6,.02,2.2), 10 if what == "snow" else 60, -4)
+	main.get_node("Hud").show(); pl.get_node("Head/Camera/Hands").show(); var mark := CanvasLayer.new(); root.add_child(mark); var bar := ColorRect.new(); mark.add_child(bar); bar.size = Vector2(60,60); bar.position.y = 8
+	if what == "hold": E.item_requested.emit(hold(a[2])); await secs(1.9)
+	if what == "smoke":
+		for n in ["ring","puff","ship"]: var s = load("res://smoke/shapes/%s.tscn" % n).instantiate(); root.add_child(s); var c = pl.get_node("Head/Camera"); s.global_position = c.global_position - c.global_basis.z * 1.8 + c.global_basis.x * randf_range(-.6,.6)
+	if not what in ["text","hold","snow","smoke"]: T.begin(T.all.filter(func(t): return str(t.id) == what)[0]); await secs(.3); T._elapsed = 60.0; await secs(3)
+	E.remarked.emit("The kettle sings of somewhere warmer."); E.hinted.emit("Hold [{use}] to draw, let go to blow"); await secs(1.2); var f = L.get_frame_generation_status()
+	var h := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE); var p := OS.create_process("pwsh", ["-NoProfile","-File",ProjectSettings.globalize_path("res://dev/grab46.ps1"),str(h),ProjectSettings.globalize_path("res://dev/")+"g_"+a[1]+"_","14"])
+	var t0 := Time.get_ticks_msec(); var y0: float = pl.rotation.y
+	while OS.is_process_running(p) and Time.get_ticks_msec()-t0 < 15000: pl.rotation.y = y0 + 1.05 * sin((Time.get_ticks_msec()-t0) * .003); bar.position.x = 700 + 300 * (Engine.get_process_frames() % 2); await process_frame
+	print("GEN ", f, " rec ", L.is_frame_generation_recomposing()); quit()
+# These start with Frame Generation as saved (fg46.sh). start46: a film, then out again
+func film46() -> void:
+	N("MagicLantern").get_node("Picture").address = FILM; N("MagicLantern").get_node("CordUse").interact(); await secs(3.0); for i in 40: if not N("MagicLantern").get_node("Picture").playing: await secs(.25)
+func start46(_a) -> void:
+	await sky("night","clear"); await film46(); await secs(1.5); print("RUN ", lu().get_frame_generation_status(), " film ", N("MagicLantern").get_node("Picture").playing); quit()
+# pace46: frame limits, Reflex, latency, with Frame Generation on and off
+func pace46(_a) -> void:
+	var S = root.get_node("Settings"); var L = lu(); await calm("sunset","clear"); L.set("reflex_auto_stats", true)
+	for f in [true, false]:
+		S.put(&"frame_generation", f)
+		for r in [0,1,2]:
+			S.put(&"reflex", r)
+			for l in [0,60]:
+				S.put(&"fps_limit", l); await secs(3.2); var t = L.get_latency_stats(); print("PACE gen %s reflex %d limit %d | drawn %d | sim to gpu end %.1f ms | mode %s max_fps %d vsync %d | %s" % [f, r, l, Engine.get_frames_per_second(), t.get("sim_start_to_gpu_end_ms",-1.0), L.reflex_mode, Engine.max_fps, DisplayServer.window_get_vsync_mode(), L.get_frame_generation_status()])
+	quit()
+# live46: everything switched while a film runs
+func live46(_a) -> void:
+	var S = root.get_node("Settings"); var L = lu(); await sky("sunset","clear"); await film46(); var n := 0; var bad := 0
+	for round in 8:
+		for u in [2,1,0,2]:
+			S.put(&"upscaler", u); S.put(&"frame_generation", n % 3 != 2); S.put(&"reflex", n % 3); S.put(&"upscale_quality", (n * 3) % 4); await secs(.3); root.size = [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(1601,901)][n % 3]; await secs(.3); S.quality = [1,2,0,3][n % 4]; await secs(.9); n += 1
+			var want: bool = S.frame_generation and u == 2; if want != L.is_frame_generation_active(): bad += 1; print("ODD ", want, " ", L.get_frame_generation_status())
+	S.put(&"upscaler", 2); S.put(&"frame_generation", true)
+	for m in [2,0,1,2]: S.put(&"window_mode", m); await secs(1.6); print("MODE ", m, " ", root.size, " ", L.get_frame_generation_status())
+	paused = true; await secs(1); paused = false; print("SWITCHED ", n, " odd ", bad, " film ", N("MagicLantern").get_node("Picture").playing); quit()

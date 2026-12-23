@@ -12,6 +12,7 @@ const PALE: Color = Color(1.0, 1.0, 1.0, 0.6)
 const KEEP_SECONDS: float = 10.0
 const RISKY: Array[StringName] = [&"window_mode", &"monitor"]
 const RESTART: String = "DLSS is installed. Leave the tower and come back, then you can choose it."
+const NEXT_START: String = "Frame Generation begins the next time you enter the tower."
 const KEYS_HELP: String = "Click a key, then press the new one. If it is taken, the two trade places."
 
 var tab: StringName = Settings.DISPLAY
@@ -187,6 +188,8 @@ func _add_setting(setting: Setting) -> void:
 	_rows[key] = row
 	_explain(row, _controls[key], func() -> String:
 		var problem: String = _problem(key)
+		if key == &"frame_generation" and Graphics.frames_wait():
+			return NEXT_START
 		return problem if problem else setting.help)
 
 
@@ -295,8 +298,15 @@ func _fill() -> void:
 	var dlss: int = _index_of(&"upscaler", Settings.Upscaler.DLSS)
 	upscalers.set_item_disabled(dlss, not Graphics.has_dlss())
 	upscalers.set_item_tooltip(dlss, Graphics.dlss_problem())
+	# Frame Generation keeps it on, whatever was chosen.
+	var reflex: OptionButton = _controls[&"reflex"] as OptionButton
+	reflex.set_item_disabled(0, Graphics.makes_frames())
+	if Graphics.makes_frames():
+		reflex.select(maxi(Settings.reflex, 1))
 	_rows[&"install"].visible = Graphics.can_install_dlss()
 	_install.disabled = Graphics.is_installed
+	# Both never matter at once, and there is room for one.
+	_rows[&"frame_generation"].visible = not _rows[&"install"].visible
 	for action: StringName in _keys:
 		_keys[action].text = "Press a key" if action == _waiting else KeyNames.of_action(action)
 	_filling = false
@@ -313,6 +323,12 @@ func _problem(key: StringName) -> String:
 			return "There is only one screen." if DisplayServer.get_screen_count() < 2 else ""
 		&"window_height":
 			return "Only in a window." if Settings.value_of(&"window_mode") != Settings.WindowMode.WINDOW else ""
+		&"vsync":
+			return "Frame Generation needs this to be off." if Graphics.makes_frames() else ""
+		&"reflex":
+			return "" if Graphics.has_reflex() else "Reflex needs an NVIDIA card."
+		&"frame_generation":
+			return Graphics.frames_problem()
 		&"upscale_quality":
 			return "Upscaling is off." if Settings.upscaler == Settings.Upscaler.OFF else ""
 		&"sharpness":
@@ -329,6 +345,8 @@ func _choose(key: StringName, value: Variant) -> void:
 	Settings.put(key, value)
 	if key == &"upscaler" and Graphics.dlss_problem():
 		_say(Graphics.dlss_problem())
+	if key == &"frame_generation" and Graphics.frames_wait():
+		_say(NEXT_START)
 	if key in RISKY and value != before:
 		_risked = key
 		_before = before

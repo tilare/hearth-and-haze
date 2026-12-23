@@ -12,10 +12,18 @@ index 3f5710e..8f97369 100644
  	project = project_id; // Streamline may keep the pointer
  	pref.projectId = project.c_str(); // per project: latency_upscaling/dlss/project_id or derived from its name
 diff --git a/src/godot/bootstrap.cpp b/src/godot/bootstrap.cpp
-index 81e0c12..aedd0d9 100644
+index 81e0c12..2ae5db2 100644
 --- a/src/godot/bootstrap.cpp
 +++ b/src/godot/bootstrap.cpp
-@@ -50,6 +50,12 @@ bool vulkan_rendering_expected(std::string &why, bool *forward_plus = nullptr) {
+@@ -13,6 +13,7 @@
+ #include "upscale/upscale_feature.h"
+ #include "vk/dispatch.h"
+ 
++#include <godot_cpp/classes/config_file.hpp>
+ #include <godot_cpp/classes/engine.hpp>
+ #include <godot_cpp/classes/os.hpp>
+ #include <godot_cpp/classes/project_settings.hpp>
+@@ -50,6 +51,12 @@ bool vulkan_rendering_expected(std::string &why, bool *forward_plus = nullptr) {
  			driver = next;
  		}
  	}
@@ -28,7 +36,36 @@ index 81e0c12..aedd0d9 100644
  	if (method == "gl_compatibility" || method == "dummy") {
  		why = std::string("the ") + method.utf8().get_data() + " renderer does not use Vulkan";
  		return false;
-@@ -326,9 +332,9 @@ void bootstrap_core() {
+@@ -194,6 +201,20 @@ SettingsLayer project_layer(std::vector<std::string> &warnings) {
+ 	return layer;
+ }
+ 
++// Hearth & Haze: the player's own choice on the settings page. Frame Generation has to be prepared
++// before any script of the game runs, so it is read here, straight from the game's settings file.
++SettingsLayer player_layer() {
++	SettingsLayer layer;
++	layer.name = "user://settings.cfg";
++	Ref<ConfigFile> file;
++	file.instantiate();
++	if (file->load("user://settings.cfg") == OK && bool(file->get_value("video", "frame_generation", false))) {
++		layer.values[keys::FG_ENABLED] = 1.0;
++		layer.values[keys::FG_MODE] = 1.0;
++	}
++	return layer;
++}
++
+ #ifdef DEBUG_ENABLED
+ std::vector<std::string> split_list(const String &text) {
+ 	std::vector<std::string> out;
+@@ -282,6 +303,7 @@ void bootstrap_core() {
+ 	g_state.addon_defaults = resolve_settings({}).settings; // built-in defaults, for the editor UI
+ 	std::vector<SettingsLayer> layers;
+ 	layers.push_back(project_layer(read_warnings));
++	layers.push_back(player_layer());
+ 	const String env_settings = os->get_environment(ENV_SETTINGS);
+ 	if (!env_settings.is_empty()) {
+ 		layers.push_back(parse_settings_override(std::string("environment variable ") + ENV_SETTINGS,
+@@ -326,9 +348,9 @@ void bootstrap_core() {
  	if (!settings.enabled) {
  		const auto it = g_state.resolved.source_of.find(keys::ENABLED);
  		g_state.hook_reason = "disabled by " + (it != g_state.resolved.source_of.end() ? it->second : std::string("settings"));

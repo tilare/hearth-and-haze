@@ -798,8 +798,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`events.gd`** (no class) < Node: Central event bus. Systems emit here so the codex, characters and room can react without knowing about each other.
 
 **`graphics.gd`** Graphics < RefCounted: What the graphics settings mean to the renderer, and the presets made of them. Room, mirror, smoke and breakthrough ask here; the values themselves are in Settings.
-- Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_problem() -> String`
-- Tuning: `CUSTOM = 4`
+- Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `apply_pace(limit: int) -> void`, `has_reflex() -> bool`, `makes_frames() -> bool`, `shown_per_frame() -> int`, `frames_problem() -> String`, `frames_wait() -> bool`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_problem() -> String`
+- Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting.
 - Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`
@@ -811,7 +811,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`settings.gd`** (no class) < Node: Player preferences, saved to user://settings.cfg shortly after a change. _describe() lists every one of them; the settings page is built from that list. Keys are here too.
 - Methods: `find(key: StringName) -> Setting`, `value_of(key: StringName) -> Variant`, `put(key: StringName, value: Variant) -> void`, `get_volume(bus: StringName) -> float`, `get_loudness(bus: StringName) -> float`, `set_volume(bus: StringName, volume: float) -> void`, `reset(tab: StringName = &"") -> void`, `bind(action: StringName, event: InputEvent) -> void`, `can_bind(event: InputEvent) -> bool`, `refresh_choices() -> void`
-- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`
+- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `frame_generation: bool`, `reflex: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`
 - Tuning: `SAVE_DELAY = 0.5`, `DEFAULT_VOLUME = 0.8`, `NORMAL_WINDOW = 0`
 
 **`wind.gd`** (no class) < Node: Air movement anywhere in the tower. A breeze enters by the balcony arch and fades with distance. The weather changes `strength` from stage 4.

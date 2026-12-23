@@ -12,7 +12,7 @@ func other(setting) -> Variant:
 	for c in setting.choices: if c[0] != S.value_of(setting.key): return c[0]
 	return S.value_of(setting.key)
 func t_setup() -> void:
-	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 35, "%d settings" % S.all.size()); var names := {}
+	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 37, "%d settings" % S.all.size()); var names := {}
 	for s in S.all:
 		names[s.key] = 1; if not s.title or not s.help.ends_with(".") or s.tab not in S.TABS or s.fit(s.fallback) != s.fallback: ok(false, "incomplete: %s" % s.key)
 	ok(names.size() == S.all.size(), "each its own name")
@@ -39,6 +39,8 @@ func t_setup() -> void:
 	# upscaling
 	S.quality = 1; S.put(&"upscaler", 1); ok(root.scaling_3d_mode == 2 and is_equal_approx(root.scaling_3d_scale, .667) and root.msaa_3d == 0 and S.quality == 1, "FSR 2 in place of MSAA, and still Max Beauty"); S.put(&"upscale_quality", 3); ok(root.scaling_3d_scale == .5, "half"); S.put(&"sharpness", 1.0); ok(root.fsr_sharpness == 0.0, "sharpest")
 	S.put(&"upscaler", 2); ok(G.upscaler() == (2 if G.has_dlss() else 1), "without DLSS it is FSR 2"); S.put(&"upscaler", 0); ok(root.scaling_3d_scale == 1.0 and root.msaa_3d == 2 and root.scaling_3d_mode == 0, "off again")
+	# Reflex and Frame Generation: nothing to run them on here, so nothing may change
+	S.put(&"frame_generation", true); S.put(&"reflex", 2); S.put(&"upscaler", 2); S.put(&"fps_limit", 90); ok(not G.makes_frames() and G.shown_per_frame() == 1 and G.frames_problem() != "" and not G.frames_wait() and Engine.max_fps == 90, "without the card the limit still holds"); S.reset(); ok(Engine.max_fps == 0, "none again")
 	S.put(&"brightness", 1.3); ok(env.adjustment_enabled and is_equal_approx(env.adjustment_brightness, 1.3), "brighter"); S.put(&"brightness", 1.0); ok(not env.adjustment_enabled, "costs nothing at 100")
 	# in the background
 	S.put(&"fps_limit", 120); S.put(&"fps_away", 30); S.put(&"mute_away", true); ok(Engine.max_fps == 120, "limit"); S.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT); ok(Engine.max_fps == 30 and AudioServer.is_bus_mute(0) and S.get_loudness(&"Master") == 0.0, "calm and silent behind another window"); S.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN); ok(Engine.max_fps == 120 and not AudioServer.is_bus_mute(0) and S.get_loudness(&"Master") == 1.0, "and back"); S.put(&"mute_away", false); S.put(&"fps_limit", 0); S.put(&"fps_away", 0); ok(Engine.max_fps == 0, "no limit")
@@ -47,7 +49,7 @@ func t_page() -> void:
 	for s in S.all: if not p._controls.has(s.key): ok(false, "no row for %s" % s.key)
 	var tall := 0.0; for t in p._pages: p.open_tab(t); await process_frame; tall = maxf(tall, p._pages[t].get_combined_minimum_size().y)
 	ok(tall <= p._body.size.y + 1, "every tab fits without scrolling: %d of %d" % [tall, p._body.size.y]); ok(p._panel.size.y < 1080, "on the screen %d" % p._panel.size.y)
-	p.open_tab(&"Graphics"); ok(p.control(&"upscale_quality").disabled and not p.control(&"antialiasing").disabled, "pale without upscaling"); p.control(&"upscaler").item_selected.emit(2); await process_frame; ok(S.upscaler == 1 and not p.control(&"upscale_quality").disabled and p.control(&"antialiasing").disabled and p.control(&"sharpness").editable, "FSR 2 from the list"); p._rows[&"antialiasing"].mouse_entered.emit(); ok("Upscaling" in p._help.text, "says why: " + p._help.text)
+	p.open_tab(&"Graphics"); ok(p.control(&"frame_generation").disabled and p.control(&"reflex").disabled and p._rows[&"frame_generation"].visible != p._rows[&"install"].visible, "pale without the card, one row for the two"); ok(p.control(&"upscale_quality").disabled and not p.control(&"antialiasing").disabled, "pale without upscaling"); p.control(&"upscaler").item_selected.emit(2); await process_frame; ok(S.upscaler == 1 and not p.control(&"upscale_quality").disabled and p.control(&"antialiasing").disabled and p.control(&"sharpness").editable, "FSR 2 from the list"); p._rows[&"antialiasing"].mouse_entered.emit(); ok("Upscaling" in p._help.text, "says why: " + p._help.text)
 	p.control(&"shadows").item_selected.emit(0); await process_frame; ok(p.control(&"quality").text == "Custom" and S.shadows == 0, "Custom"); p.control(&"reflections").toggled.emit(true); ok(S.reflections, "a switch"); p.get_node("%ResetTab").pressed.emit(); await process_frame; ok(p.control(&"quality").text == "High" and S.upscaler == 0 and S.shadows == 2, "reset")
 	# the question after changing the window
 	p.open_tab(&"Display"); p.control(&"window_mode").item_selected.emit(2); await process_frame; ok(p._keep.visible and not p._panel.visible and S.value_of(&"window_mode") == 2, "asked"); p.get_node("%KeepYes").pressed.emit(); ok(p._panel.visible and S.value_of(&"window_mode") == 2 and not p.control(&"window_height").disabled, "kept")

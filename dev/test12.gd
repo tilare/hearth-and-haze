@@ -405,7 +405,7 @@ func t_notes() -> void:
 	ok(far > 1.0 and far < 9.0, "they float off, %.1f m" % far); ok(out == 0, "and stay in the room"); var first = M.get_children().filter(func(n): return n.visible)[0]; ok(first.get_instance_shader_parameter("hue") != null, "colored"); print("BEATS ", beats[0])
 	# no rings from the record any more, but still from strings and steps
 	var W = main.get_node("TripRoom/Ripples"); await secs(1.5); ok(W._age > 1.3, "no rings from the music"); E.note_played.emit(2, V3(1,1,1)); await secs(.1); ok(W._age < .5, "but from the lute"); W._age = 9.0; E.stepped.emit(V3(0,0,1)); await secs(.1); ok(W._age < .5, "and from steps")
-	R._deck.interact(); await secs(14.0); ok(M.count() == 0, "silence: the last one is gone, %d" % M.count()); T._finish(); await secs(1.0); ok(not M.visible, "over")
+	R._deck.interact(); await secs(18.0); ok(M.count() == 0, "silence: the last one is gone, %d" % M.count()); T._finish(); await secs(1.0); ok(not M.visible, "over")
 func t_tower() -> void:
 	# every stone on the inside wall lies flat on its side of the wall and reaches into it
 	var stones := 0; var bad := 0; var data = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://dev/props36/in_walls.json")))

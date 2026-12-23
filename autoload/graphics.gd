@@ -35,6 +35,9 @@ const MIRROR_SCALE: Array[float] = [0.5, 0.7, 1.0]
 ## Share of the window's width and height that is really drawn, per upscaling quality.
 const RENDER_SCALE: Array[float] = [1.0, 0.667, 0.588, 0.5]
 
+## Pictures shown per picture drawn with Frame Generation. More is possible from the 50 series on,
+## but nobody has looked at that.
+const FRAMES: int = 2
 const DLSS: StringName = &"LatencyUpscaling"
 const DLSS_DIALOG: String = "res://addons/latency_upscaling/nvidia_runtime_dialog.gd"
 
@@ -103,6 +106,47 @@ static func _apply_upscaler(view: Viewport) -> void:
 	view.scaling_3d_scale = RENDER_SCALE[Settings.upscale_quality] if smooth else 1.0
 
 
+## The frame limit, together with Reflex and Frame Generation. While Reflex runs, the limit has to
+## be its own, or it cannot tell when to begin a frame.
+static func apply_pace(limit: int) -> void:
+	var add_on: Object = _add_on()
+	var with_reflex: bool = has_reflex() and (Settings.reflex > 0 or makes_frames())
+	if add_on:
+		add_on.set(&"frame_generation", int(makes_frames()))
+		add_on.set(&"mfg_multiplier", FRAMES)
+		add_on.set(&"reflex_mode", maxi(Settings.reflex, 1) if with_reflex else 0)
+		add_on.set(&"reflex_fps_limit", float(limit) if with_reflex else 0.0)
+	Engine.max_fps = 0 if with_reflex else limit
+
+
+static func has_reflex() -> bool:
+	var add_on: Object = _add_on()
+	return add_on != null and bool(add_on.call(&"is_reflex_supported"))
+
+
+## Whether Frame Generation is chosen and was prepared when the game started.
+static func makes_frames() -> bool:
+	return (Settings.frame_generation and Settings.upscaler == Settings.Upscaler.DLSS and has_dlss()
+			and bool(_frames_status().get("available", false)))
+
+
+## How many pictures reach the screen for each one that is really drawn.
+static func shown_per_frame() -> int:
+	return FRAMES if makes_frames() and bool(_add_on().call(&"is_frame_generation_active")) else 1
+
+
+## Why Frame Generation cannot be chosen, or nothing if it can.
+static func frames_problem() -> String:
+	if not has_dlss() or not bool(_add_on().call(&"is_frame_generation_supported")):
+		return "Frame Generation needs DLSS and an RTX card of the 40 series or newer."
+	return "" if Settings.upscaler == Settings.Upscaler.DLSS else "Only together with DLSS."
+
+
+## Chosen, but too late for this time.
+static func frames_wait() -> bool:
+	return Settings.frame_generation and not frames_problem() and not makes_frames()
+
+
 static func has_dlss() -> bool:
 	var add_on: Object = _add_on()
 	return add_on != null and bool(add_on.call(&"is_dlss_supported"))
@@ -133,6 +177,11 @@ static func dlss_problem() -> String:
 static func _dlss_status() -> Dictionary:
 	var status: Dictionary = _add_on().call(&"get_status")
 	return (status.get("upscaling", {}) as Dictionary).get("dlss", {})
+
+
+static func _frames_status() -> Dictionary:
+	var status: Dictionary = _add_on().call(&"get_status")
+	return (status.get("upscaling", {}) as Dictionary).get("frame_generation", {})
 
 
 static func _add_on() -> Object:
