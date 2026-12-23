@@ -1016,6 +1016,20 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `is_pouring() -> bool`
 - Tuning: `REACH = 2.5`, `AIM = 0.82`, `SILENT_DB = -50.0`, `FLOOR_SECONDS = 1.6`, `SPILL = Vector2(0.35, -0.9)`
 
+### `launcher/`
+
+**`launcher.gd`** (no class) < Control: The window: what is here, what is new, and one big button. The work itself is in repo.gd. Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>.
+- Methods: `check() -> void`, `update() -> void`, `play(editor: bool = false) -> void`, `close() -> void`
+- State: `repo: RefCounted`, `known: Dictionary`, `working: bool`
+- Tuning: `CHECK_EVERY = 300.0`, `CHECK_PAUSE_MSEC = 20000`, `MARGIN = 56.0`, `COLUMN = 600.0`
+
+**`notes.gd`** (no class) < RefCounted: Patch notes, read from the history of the project. The history is the archive. A change is a title and "- " lines saying what is different in the game. The line "Kind: technical" folds it away under "Behind the scenes".
+- Methods: `read(history: String) -> Array[Dictionary]`, `date(when: int) -> String`
+
+**`repo.gd`** (no class) < RefCounted: Everything the launcher does with Git. All of it blocks, so it is called on a thread. It only ever moves forward: no reset, no stash, no force. Whoever has edited something keeps it.
+- Methods: `look(ask_github: bool = true) -> Dictionary`, `collisions() -> PackedStringArray`, `update() -> Dictionary`, `head() -> String`, `is_prepared() -> bool`, `prepare() -> bool`, `is_open() -> bool`, `is_open_in(command_lines: String) -> bool`, `history() -> String`, `between(from: String, to: String) -> PackedStringArray`, `downloaded(diary: String) -> int`
+- State: `root: String`, `godot: String`, `progressed: Callable`
+
 ### `letters/`
 
 **`letter_data.gd`** LetterData < Resource: A letter from the raven. Save it in letters/data/ and it will be delivered.
@@ -1481,6 +1495,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `items/joint_ember.gdshader` | The burning end: gray ash with the fire in its cracks, brighter with every draw. | emission_energy |
 | `items/joint_paper.gdshader` | Rolled paper that burns from the tip. Everything beyond `front` (along -Z) is gone; before it the paper glows, then is black, then brown. | front, heat, lit |
 | `items/tea.gdshader` | Tea in the cup: level with the world however the cup is held, clear at the edge where the glaze shines through and deep in the middle, with a few petals adrift on it. The mesh is a flat disc; this bends it into the cup and keeps its rim on the inside of the wall. | liquid, petal, glitter, fizz, level, slosh, stir |
+| `launcher/backdrop.gdshader` | The valley, drifting slowly, darker where there is something to read. | drift, room |
+| `launcher/title.gdshader` | Letters that gather out of smoke, and go back to it. | shown, gone |
 | `lute/note_mote.gdshader` | A small colored light. |  |
 | `materials/blown_glass.gdshader` | Thin blown glass: hardly there from the front, clear at the edge, with a bright reflection. | tint, body, edge |
 | `materials/candle_flame.gdshader` | A small flame on a wick: blue at its foot, clear around the wick, white and gold above, with a tip that wanders. Every flame is four points that all lie on the wick; this spreads them out toward whoever looks. UV is the corner (0 to 1), UV2 the width and height in meters. | white, gold, tip, foot, energy |
@@ -1619,4 +1635,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-148 scripts, 136 scenes, 60 shaders, 61 interactables, 261 data files.
+151 scripts, 137 scenes, 62 shaders, 61 interactables, 261 data files.

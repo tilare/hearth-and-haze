@@ -1,0 +1,632 @@
+extends Control
+## The window: what is here, what is new, and one big button. The work itself is in repo.gd.
+## Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>.
+
+const Repo: GDScript = preload("res://repo.gd")
+const Notes: GDScript = preload("res://notes.gd")
+
+const CHECK_EVERY: float = 300.0
+## Coming back to the window looks again, but not at every click.
+const CHECK_PAUSE_MSEC: int = 20000
+const MARGIN: float = 56.0
+const COLUMN: float = 600.0
+
+# The colors of the game's menus, see ui/theme.tres
+const CREAM: Color = Color(0.965, 0.902, 0.784)
+const AMBER: Color = Color(1.0, 0.816, 0.541)
+const BRASS: Color = Color(0.851, 0.58, 0.247)
+const PLUM: Color = Color(0.165, 0.102, 0.204, 0.90)
+const PLUM_LIGHT: Color = Color(0.29, 0.173, 0.314)
+const EDGE: Color = Color(0.42, 0.247, 0.424)
+const NIGHT: Color = Color(0.106, 0.063, 0.133)
+const GREEN: Color = Color(0.62, 0.86, 0.60)
+const ROSE: Color = Color(0.95, 0.58, 0.55)
+const QUIET: Color = Color(0.80, 0.72, 0.74)
+
+const LINES: Array[String] = [
+	"Nothing is due today.",
+	"The cat has been in charge. It went fine.",
+	"Everything is where you left it, except the cat.",
+	"The kettle remembers you.",
+	"There is weather, and you are above most of it.",
+	"The chair has kept your shape.",
+]
+
+var repo: RefCounted
+## What is known about the project, see Repo.look().
+var known: Dictionary = {state = Repo.State.CHECKING}
+## An update or a start is under way.
+var working: bool = false
+
+var _task: int = -1
+var _closing: bool = false
+var _placing: bool = false
+var _last_check: int = 0
+var _entries: Array[Dictionary] = []
+var _incoming: PackedStringArray = []
+var _unread: PackedStringArray = []
+var _unfolded: Dictionary[String, bool] = {}
+var _memory: ConfigFile = ConfigFile.new()
+var _time: float = 0.0
+
+var _regular: FontFile
+var _capitals: FontFile
+var _italic: FontFile
+var _backdrop: TextureRect
+var _dot: Panel
+var _status: Label
+var _detail: Label
+var _main_button: Button
+var _skip: Button
+var _again: Button
+var _editor: Button
+var _bar: ProgressBar
+var _notes: RichTextLabel
+var _close: Button
+
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	repo = Repo.new(_argument("--root", ProjectSettings.globalize_path("res://").path_join("..").simplify_path()))
+	repo.progressed = func(step: int, done: int, all: int) -> void: _show_progress.call_deferred(step, done, all)
+	_memory.load(_memory_path())
+	_regular = _load_font("IMFellEnglish-Regular.ttf")
+	_capitals = _load_font("IMFellEnglishSC-Regular.ttf")
+	_italic = _load_font("IMFellEnglish-Italic.ttf")
+	_fit_window()
+	_build()
+	_show_state()
+	check()
+	var timer: Timer = Timer.new()
+	timer.wait_time = CHECK_EVERY
+	timer.timeout.connect(check)
+	add_child(timer)
+	timer.start()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	var drift: Vector2 = Vector2(sin(_time * 0.045), sin(_time * 0.031) * 0.7)
+	(_backdrop.material as ShaderMaterial).set_shader_parameter("drift", drift)
+	if known.state == Repo.State.CHECKING or working:
+		_dot.modulate.a = 0.6 + 0.4 * sin(_time * 4.0)
+	else:
+		_dot.modulate.a = 1.0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		close()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and repo and _last_check > 0:
+		if Time.get_ticks_msec() - _last_check > CHECK_PAUSE_MSEC:
+			check()
+
+
+## Looks at GitHub, without holding up the window.
+func check() -> void:
+	if working or _task != -1:
+		return
+	_last_check = Time.get_ticks_msec()
+	_run(func() -> void:
+		# What is here first: it is known at once, and it can be read meanwhile.
+		if _entries.is_empty():
+			_take_notes.call_deferred(repo.history(), PackedStringArray(), _since_read())
+		var found: Dictionary = repo.look()
+		var incoming: PackedStringArray = repo.between("HEAD", Repo.NEWEST)
+		var history: String = repo.history()
+		var unread: PackedStringArray = _since_read()
+		_take_look.call_deferred(found, history, incoming, unread))
+
+
+func update() -> void:
+	if working or _task != -1:
+		return
+	working = true
+	_show_progress(-1, 0, 0)
+	_run(func() -> void:
+		var result: Dictionary = repo.update()
+		_finish_update.call_deferred(result))
+
+
+## Starts the game, or the editor, and leaves.
+func play(editor: bool = false) -> void:
+	if working or _task != -1 and known.state != Repo.State.CHECKING:
+		return
+	working = true
+	_show_progress(Repo.Step.PREPARING, 0, 0)
+	_run(func() -> void:
+		var ready_to_go: bool = repo.prepare()
+		_start.call_deferred(ready_to_go, editor))
+
+
+func close() -> void:
+	if _placing:
+		# Files are being put in their places. That takes seconds, and has to be whole.
+		_detail.text = "One moment, the files are being put in their places. Closing right after."
+		_closing = true
+		return
+	_remember_read()
+	if working:
+		# Only a download can be running. It may break off at any point; nothing here has changed yet.
+		OS.kill(OS.get_process_id())
+		return
+	hide()
+	get_window().hide()
+	get_tree().quit()
+
+
+func _run(work: Callable) -> void:
+	_wait_for_task()
+	_task = WorkerThreadPool.add_task(work)
+
+
+func _wait_for_task() -> void:
+	if _task != -1:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+
+
+func _take_look(found: Dictionary, history: String, incoming: PackedStringArray, unread: PackedStringArray) -> void:
+	_wait_for_task()
+	known = found
+	_show_state()
+	_take_notes(history, incoming, unread)
+
+
+func _take_notes(history: String, incoming: PackedStringArray, unread: PackedStringArray) -> void:
+	_entries = Notes.read(history)
+	_incoming = incoming
+	_unread = unread
+	_write_notes()
+
+
+func _finish_update(result: Dictionary) -> void:
+	_wait_for_task()
+	working = false
+	_placing = false
+	if _closing:
+		close()
+		return
+	if result.launcher_changed and result.state == Repo.State.CURRENT:
+		# This very program is newer now. What is unread stays unread.
+		OS.create_process(OS.get_executable_path(), _own_arguments())
+		get_tree().quit()
+		return
+	if result.state == Repo.State.CURRENT:
+		known.state = Repo.State.CHECKING
+		_show_state()
+		check()
+		return
+	if not str(result.trouble).is_empty():
+		push_warning(str(result.trouble))
+	known.state = result.state
+	known.trouble = str(result.trouble)
+	_show_state()
+
+
+func _start(ready_to_go: bool, editor: bool) -> void:
+	_wait_for_task()
+	working = false
+	_placing = false
+	if not ready_to_go:
+		known.state = Repo.State.FAILED
+		known.trouble = "Godot could not prepare the files."
+		_show_state()
+		return
+	var arguments: PackedStringArray = ["--path", repo.root]
+	if editor:
+		arguments.append("--editor")
+	if OS.create_process(repo.godot, arguments) == -1:
+		known.state = Repo.State.FAILED
+		known.trouble = "The game did not start."
+		_show_state()
+		return
+	close()
+
+
+# ---- What is shown
+
+func _show_state() -> void:
+	var state: int = known.state
+	var behind: int = known.get("behind", 0)
+	var ahead: int = known.get("ahead", 0)
+	var build: int = known.get("build", 0)
+	var color: Color = AMBER
+	var status: String = ""
+	var detail: String = ""
+	match state:
+		Repo.State.CHECKING:
+			status = "Looking for news"
+			color = QUIET
+		Repo.State.CURRENT:
+			status = "Up to date"
+			detail = "Build %d, the newest there is." % build
+			color = GREEN
+		Repo.State.BEHIND:
+			status = "%s behind" % _amount(behind, "update")
+			detail = "You have build %d. The newest is %d." % [build, known.newest]
+		Repo.State.COLLIDING:
+			status = "Your changes are in the way"
+			detail = "%s waiting, but %s edited here too: %s. Commit your work, or ask Claude to join the two. Nothing was touched." % [
+					_amount(behind, "update"), _amount(known.files.size(), "file was", "files were"), _some(known.files)]
+			color = ROSE
+		Repo.State.AHEAD:
+			status = "%s not shared yet" % _amount(ahead, "change")
+			detail = "You have everything from GitHub, and commits of your own that are not there yet."
+		Repo.State.SPLIT:
+			status = "Two versions to join"
+			detail = "%s waiting, and you have %s not shared yet. Join them first: git pull --rebase, or ask Claude." % [
+					_amount(behind, "update"), _amount(ahead, "change")]
+			color = ROSE
+		Repo.State.BRANCH:
+			status = "On a branch of its own"
+			detail = "You are on \"%s\", so nothing is updated. Switch back to main for updates." % known.branch \
+					if known.branch != "HEAD" else "Git is in the middle of something, so nothing is updated."
+		Repo.State.OFFLINE:
+			status = "GitHub cannot be reached"
+			detail = "Build %d is here and ready to play." % build
+			color = QUIET
+		Repo.State.REFUSED:
+			status = "GitHub wants you to sign in"
+			detail = "Try again and sign in when a window opens. Your account also has to be invited to the project."
+			color = ROSE
+		Repo.State.NO_GIT:
+			status = "Git is missing"
+			detail = "Without Git and Git LFS there are no updates. GETTING_STARTED.md says where to get them."
+			color = ROSE
+		Repo.State.BUSY:
+			status = "The game is still open"
+			detail = "Close the game and the Godot editor first, then update."
+		Repo.State.FAILED:
+			status = "That did not work"
+			detail = _first_line(known.get("trouble", "")) + " You can still play what is here."
+			color = ROSE
+	_status.text = status
+	_detail.text = detail
+	_dot.self_modulate = color
+	_status.add_theme_color_override("font_color", color)
+	var offers_update: bool = state == Repo.State.BEHIND or state == Repo.State.BUSY
+	_bar.hide()
+	_main_button.show()
+	_main_button.text = "Update" if offers_update else "Play"
+	_main_button.disabled = state == Repo.State.CHECKING
+	_skip.visible = offers_update
+	_again.visible = state in [Repo.State.OFFLINE, Repo.State.REFUSED, Repo.State.FAILED, Repo.State.NO_GIT,
+			Repo.State.COLLIDING, Repo.State.SPLIT, Repo.State.BRANCH]
+	_editor.show()
+
+
+func _show_progress(step: int, done: int, all: int) -> void:
+	if not working:
+		return
+	_main_button.hide()
+	_skip.hide()
+	_again.hide()
+	_editor.hide()
+	_bar.show()
+	_placing = step == Repo.Step.PLACING or step == Repo.Step.PREPARING
+	_bar.indeterminate = step != Repo.Step.DOWNLOADING or all == 0
+	_dot.self_modulate = AMBER
+	_status.add_theme_color_override("font_color", AMBER)
+	_status.text = "Updating"
+	match step:
+		Repo.Step.DOWNLOADING:
+			_detail.text = "Downloading %s of %s" % [_megabytes(done), _megabytes(all)] if all > 0 else "Downloading"
+			_bar.max_value = maxf(all, 1.0)
+			_bar.value = done
+		Repo.Step.PLACING:
+			_detail.text = "Putting everything in its place"
+		Repo.Step.PREPARING:
+			_status.text = "Preparing"
+			_detail.text = "Godot is getting the new files ready. On a fresh copy this takes a few minutes."
+		_:
+			_detail.text = "Asking GitHub"
+
+
+func _write_notes() -> void:
+	var place: float = _notes.get_v_scroll_bar().value
+	var groups: Array[Dictionary] = [
+		{name = "New in this update", id = "incoming", entries = [] as Array[Dictionary]},
+		{name = "New since you last looked", id = "unread", entries = [] as Array[Dictionary]},
+		{name = "Earlier", id = "earlier", entries = [] as Array[Dictionary]},
+	]
+	for entry: Dictionary in _entries:
+		groups[0 if _incoming.has(entry.id) else 1 if _unread.has(entry.id) else 2].entries.append(entry)
+	_notes.clear()
+	for group: Dictionary in groups:
+		if group.entries.is_empty():
+			continue
+		var name: String = group.name
+		if group.id == "earlier" and groups[0].entries.is_empty() and groups[1].entries.is_empty():
+			name = "All changes"
+		_write(name + "\n", _capitals, 27, BRASS if group.id == "earlier" else AMBER)
+		_write("\n", _regular, 8, CREAM)
+		var hidden: Array[Dictionary] = []
+		for entry: Dictionary in group.entries:
+			if entry.technical:
+				hidden.append(entry)
+			else:
+				_write_entry(entry, CREAM)
+		if not hidden.is_empty():
+			var open: bool = _unfolded.get(group.id, false)
+			_notes.push_meta(group.id, RichTextLabel.META_UNDERLINE_ON_HOVER)
+			_write("Behind the scenes: %s  %s\n" % [_amount(hidden.size(), "change"), "(hide)" if open else "(show)"], _italic, 19, QUIET)
+			_notes.pop()
+			_write("\n", _regular, 8, CREAM)
+			if open:
+				for entry: Dictionary in hidden:
+					_write_entry(entry, QUIET)
+		_write("\n", _regular, 12, CREAM)
+	await get_tree().process_frame
+	_notes.get_v_scroll_bar().value = place
+
+
+func _write_entry(entry: Dictionary, color: Color) -> void:
+	_write(entry.title + "\n", _regular, 23, color)
+	_write("%s, %s, build %d\n" % [entry.who, Notes.date(entry.when), entry.build], _italic, 17, QUIET)
+	for line: String in entry.lines:
+		_write("  \u2022  " + line + "\n", _regular, 19, color.lerp(QUIET, 0.35))
+	_write("\n", _regular, 11, color)
+
+
+## Plain text, never markup: whatever somebody wrote into a change is shown as it is.
+func _write(text: String, font: Font, font_size: int, color: Color) -> void:
+	_notes.push_font(font, font_size)
+	_notes.push_color(color)
+	_notes.add_text(text)
+	_notes.pop()
+	_notes.pop()
+
+
+# ---- What was read already
+
+func _memory_path() -> String:
+	return "user://launcher.cfg"
+
+
+## Changes here that came after the launcher was last closed. Called on the thread.
+func _since_read() -> PackedStringArray:
+	var last: String = _memory.get_value("notes", repo.root, "")
+	return PackedStringArray() if last.is_empty() else repo.between(last, "HEAD")
+
+
+func _remember_read() -> void:
+	if _entries.is_empty():
+		return
+	_memory.set_value("notes", repo.root, repo.head())
+	_memory.save(_memory_path())
+
+
+# ---- Building the window
+
+func _fit_window() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var screen: Rect2i = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+	var larger: float = clampf(screen.size.y / 1040.0, 0.6, 2.5)
+	get_window().size = Vector2i(Vector2(1280.0, 720.0) * larger)
+	get_window().position = screen.position + (screen.size - get_window().size) / 2
+	# Past the window node, which adds "(DEBUG)"
+	DisplayServer.window_set_title.call_deferred("Hearth & Haze")
+	var icon: Image = Image.load_from_file(ProjectSettings.globalize_path("res://icon.png"))
+	if icon:
+		DisplayServer.set_icon(icon)
+
+
+func _build() -> void:
+	theme = Theme.new()
+	theme.default_font = _regular
+	theme.default_font_size = 21
+	theme.set_color("font_color", "Label", CREAM)
+
+	_backdrop = TextureRect.new()
+	_backdrop.set_anchors_preset(PRESET_FULL_RECT)
+	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	_backdrop.mouse_filter = MOUSE_FILTER_IGNORE
+	var picture: Image = Image.load_from_file(ProjectSettings.globalize_path("res://pictures/%s.jpg" % _time_of_day()))
+	if picture:
+		picture.generate_mipmaps()
+		_backdrop.texture = ImageTexture.create_from_image(picture)
+	_backdrop.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_backdrop.material = _material("res://backdrop.gdshader")
+	add_child(_backdrop)
+
+	# The window has no frame of its own: it is moved by whatever is no button.
+	gui_input.connect(func(event: InputEvent) -> void:
+		var click: InputEventMouseButton = event as InputEventMouseButton
+		if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			get_window().start_drag())
+
+	var title: Label = _label(Vector2(MARGIN, 64), Vector2(COLUMN, 120), _capitals, 92, Color(1, 0.88, 0.66))
+	title.text = "Hearth & Haze"
+	_shade(title)
+	title.material = _material("res://title.gdshader")
+	var gather: Callable = func(shown: float) -> void: (title.material as ShaderMaterial).set_shader_parameter("shown", shown)
+	gather.call(0.0)
+	create_tween().tween_method(gather, 0.0, 1.0, 1.8).set_delay(0.2)
+	var line: Label = _label(Vector2(MARGIN + 4, 176), Vector2(COLUMN, 40), _italic, 25, Color(0.97, 0.91, 0.8))
+	line.text = LINES.pick_random()
+	_shade(line)
+
+	_dot = Panel.new()
+	_dot.position = Vector2(MARGIN + 2, 453)
+	_dot.size = Vector2(14, 14)
+	_dot.add_theme_stylebox_override("panel", _box(Color.WHITE, Color.TRANSPARENT, 0, 7))
+	add_child(_dot)
+	_status = _label(Vector2(MARGIN + 28, 436), Vector2(COLUMN - 28, 46), _capitals, 34, CREAM)
+	_shade(_status)
+	_detail = _label(Vector2(MARGIN + 2, 486), Vector2(COLUMN - 40, 84), _regular, 20, CREAM)
+	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_shade(_detail)
+
+	_main_button = _button("Play", Vector2(MARGIN, 600), Vector2(270, 72), 38)
+	_main_button.add_theme_font_override("font", _capitals)
+	_main_button.add_theme_color_override("font_color", NIGHT)
+	_main_button.add_theme_color_override("font_hover_color", NIGHT)
+	_main_button.add_theme_color_override("font_pressed_color", NIGHT)
+	_main_button.add_theme_color_override("font_focus_color", NIGHT)
+	_main_button.add_theme_color_override("font_disabled_color", Color(NIGHT, 0.6))
+	_main_button.add_theme_stylebox_override("normal", _box(Color(0.93, 0.66, 0.32), Color(1, 0.86, 0.6), 2, 14))
+	_main_button.add_theme_stylebox_override("hover", _box(Color(1, 0.76, 0.42), Color(1, 0.93, 0.75), 2, 14))
+	_main_button.add_theme_stylebox_override("pressed", _box(BRASS, AMBER, 2, 14))
+	_main_button.add_theme_stylebox_override("disabled", _box(Color(0.55, 0.45, 0.42), Color(0.62, 0.52, 0.5), 2, 14))
+	_main_button.pressed.connect(func() -> void:
+		if _main_button.text == "Update":
+			update()
+		else:
+			play())
+	_bar = ProgressBar.new()
+	_bar.position = Vector2(MARGIN, 622)
+	_bar.size = Vector2(COLUMN - 40, 28)
+	_bar.show_percentage = false
+	_bar.add_theme_stylebox_override("background", _box(Color(NIGHT, 0.85), EDGE, 1, 14))
+	_bar.add_theme_stylebox_override("fill", _box(Color(0.93, 0.66, 0.32), Color(1, 0.86, 0.6), 1, 14))
+	add_child(_bar)
+
+	_editor = _button("Open in Godot", Vector2(MARGIN + 290, 600), Vector2(170, 44), 20)
+	_editor.pressed.connect(play.bind(true))
+	_again = _button("Try again", Vector2(MARGIN + 470, 600), Vector2(120, 44), 20)
+	_again.pressed.connect(func() -> void:
+		if _task == -1 and not working:
+			known.state = Repo.State.CHECKING
+			_show_state()
+			check())
+	_skip = _button("Play without updating", Vector2(MARGIN + 286, 648), Vector2(210, 28), 18)
+	_skip.flat = true
+	_skip.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_skip.add_theme_font_override("font", _italic)
+	_skip.pressed.connect(play)
+
+	var panel: Panel = Panel.new()
+	panel.position = Vector2(704, 64)
+	panel.size = Vector2(520, 608)
+	panel.add_theme_stylebox_override("panel", _box(PLUM, EDGE, 2, 16))
+	add_child(panel)
+	_notes = RichTextLabel.new()
+	_notes.position = Vector2(30, 22)
+	_notes.size = Vector2(474, 566)
+	_notes.add_theme_constant_override("line_separation", 2)
+	var grabber: StyleBoxFlat = _box(BRASS, Color.TRANSPARENT, 0, 4)
+	var groove: StyleBoxFlat = _box(Color(NIGHT, 0.6), Color.TRANSPARENT, 0, 4)
+	groove.content_margin_left = 4
+	groove.content_margin_right = 4
+	var scroll: VScrollBar = _notes.get_v_scroll_bar()
+	scroll.add_theme_stylebox_override("scroll", groove)
+	for look: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		scroll.add_theme_stylebox_override(look, grabber)
+	_notes.meta_clicked.connect(func(id: Variant) -> void:
+		_unfolded[str(id)] = not _unfolded.get(str(id), false)
+		_write_notes())
+	panel.add_child(_notes)
+
+	_close = _button("\u00d7", Vector2(1232, 10), Vector2(38, 38), 28)
+	_close.pressed.connect(close)
+	var small: Button = _button("\u2013", Vector2(1188, 10), Vector2(38, 38), 24)
+	small.pressed.connect(func() -> void: get_window().mode = Window.MODE_MINIMIZED)
+
+
+func _button(text: String, place: Vector2, extent: Vector2, font_size: int) -> Button:
+	var button: Button = Button.new()
+	button.text = text
+	button.position = place
+	button.size = extent
+	button.add_theme_font_size_override("font_size", font_size)
+	button.add_theme_color_override("font_color", CREAM)
+	button.add_theme_color_override("font_focus_color", CREAM)
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", AMBER)
+	button.add_theme_color_override("font_disabled_color", Color(CREAM, 0.4))
+	button.add_theme_stylebox_override("normal", _box(Color(PLUM_LIGHT, 0.85), EDGE, 1, 9))
+	button.add_theme_stylebox_override("hover", _box(Color(0.39, 0.227, 0.4), BRASS, 1, 9))
+	button.add_theme_stylebox_override("pressed", _box(Color(0.22, 0.122, 0.251), BRASS, 2, 9))
+	button.add_theme_stylebox_override("disabled", _box(Color(PLUM_LIGHT, 0.4), Color(EDGE, 0.5), 1, 9))
+	button.add_theme_stylebox_override("focus", _box(Color.TRANSPARENT, Color(AMBER, 0.8), 2, 9))
+	add_child(button)
+	return button
+
+
+func _label(place: Vector2, extent: Vector2, font: Font, font_size: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.position = place
+	label.size = extent
+	label.mouse_filter = MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	add_child(label)
+	return label
+
+
+func _shade(label: Label) -> void:
+	label.add_theme_color_override("font_shadow_color", Color(0.05, 0.02, 0.08, 0.55))
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	label.add_theme_constant_override("shadow_outline_size", 9)
+
+
+func _box(fill: Color, edge: Color, width: int, corner: int) -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = fill
+	box.border_color = edge
+	box.set_border_width_all(width)
+	box.set_corner_radius_all(corner)
+	box.corner_detail = 10
+	return box
+
+
+func _material(path: String) -> ShaderMaterial:
+	var material_made: ShaderMaterial = ShaderMaterial.new()
+	material_made.shader = load(path)
+	return material_made
+
+
+func _load_font(file: String) -> FontFile:
+	var font: FontFile = FontFile.new()
+	font.load_dynamic_font(ProjectSettings.globalize_path("res://").path_join("../assets/fonts/im_fell_english").simplify_path().path_join(file))
+	return font
+
+
+func _time_of_day() -> String:
+	var hour: int = Time.get_datetime_dict_from_system().hour
+	var now: String = "morning" if hour >= 5 and hour < 10 else "day" if hour >= 10 and hour < 17 \
+			else "sunset" if hour >= 17 and hour < 21 else "night"
+	return _argument("--time", now)
+
+
+func _own_arguments() -> PackedStringArray:
+	var arguments: PackedStringArray = ["--path", ProjectSettings.globalize_path("res://").trim_suffix("/")]
+	if not OS.get_cmdline_user_args().is_empty():
+		arguments.append("--")
+		arguments.append_array(OS.get_cmdline_user_args())
+	return arguments
+
+
+func _argument(name: String, fallback: String) -> String:
+	var given: PackedStringArray = OS.get_cmdline_user_args()
+	var at: int = given.find(name)
+	return given[at + 1] if at >= 0 and at + 1 < given.size() else fallback
+
+
+# ---- Words
+
+static func _amount(count: int, one: String, many: String = "") -> String:
+	return "%d %s" % [count, one if count == 1 else many if not many.is_empty() else one + "s"]
+
+
+static func _megabytes(bytes: int) -> String:
+	return "%.1f MB" % (bytes / 1048576.0) if bytes < 10485760 else "%d MB" % roundi(bytes / 1048576.0)
+
+
+static func _some(files: PackedStringArray) -> String:
+	if files.size() <= 2:
+		return ", ".join(files)
+	return "%s and %d more" % [files[0], files.size() - 1]
+
+
+static func _first_line(text: String) -> String:
+	for line: String in text.split("\n", false):
+		if not line.strip_edges().is_empty():
+			return line.strip_edges().left(140).trim_suffix(".") + "."
+	return "Something went wrong."

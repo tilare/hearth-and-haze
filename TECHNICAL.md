@@ -4,7 +4,7 @@ For Claude, in every future session. This file explains structure, connections a
 
 **Keep it true.** Any change to the game includes, in the same turn: update the sections here that it touches, then run `python dev/doc.py`. The check (`python dev/doc.py --check`, last step of `dev/tests.sh`) fails when the reference is stale, or when this file does not mention a script, shader or data folder, or names a path that is gone. It cannot tell whether an explanation is still right; that is up to you.
 
-Contents: 1 The idea · 2 Big picture · 3 Autoloads · 4 Scenes and geometry · 5 Interaction · 6 Player · 7 Held items · 8 Smoke · 9 Buzz and trips · 10 Time, weather, light · 11 Balcony · 12 Characters · 13 Music, lute, sound · 14 Stars and telescope · 15 Orb · 16 Grimoire and codex · 17 Menus and saving · 18 Look and performance · 19 What causes what · 20 Recipes · 21 Traps · 22 Kitchen and tea · 23 Bumps · 24 Magic lantern · 25 Chessboard · 26 Opening · 27 Wand · 28 Ward · 29 Fishing · 30 Aquarium · 31 Mirror · 32 The wizard's body · 33 Wardrobe · 34 Jar and egg · 35 Passers-by · 36 Painted models · **37 Art style (read before making any model)** · 38 Hot tub and terrace
+Contents: 1 The idea · 2 Big picture · 3 Autoloads · 4 Scenes and geometry · 5 Interaction · 6 Player · 7 Held items · 8 Smoke · 9 Buzz and trips · 10 Time, weather, light · 11 Balcony · 12 Characters · 13 Music, lute, sound · 14 Stars and telescope · 15 Orb · 16 Grimoire and codex · 17 Menus and saving · 18 Look and performance · 19 What causes what · 20 Recipes · 21 Traps · 22 Kitchen and tea · 23 Bumps · 24 Magic lantern · 25 Chessboard · 26 Opening · 27 Wand · 28 Ward · 29 Fishing · 30 Aquarium · 31 Mirror · 32 The wizard's body · 33 Wardrobe · 34 Jar and egg · 35 Passers-by · 36 Painted models · **37 Art style (read before making any model)** · 38 Hot tub and terrace · 39 Launcher
 
 ## 1. The idea
 
@@ -21,9 +21,9 @@ Godot 4.8, Forward+, GDScript with static types. Four ideas carry the project:
 
 The path of nearly everything: player input → `Interactor` finds an `Interactable` → its prop acts → `Events` → `Codex`, characters, room and HUD react → `Progress` remembers.
 
-Folders: `autoload/` shared services · `interaction/` components · `player/` body, hands, eyes · `items/` things held · `props/` one scene per interactable · `room/` shell, decoration, light, valley · `climate/` time and weather · `smoke/`, `trips/`, `stars/`, `lute/`, `records/`, `visions/`, `codex/`, `grimoire/`, `characters/`, `letters/`, `trinkets/`, `pipeweed/`, `tea/`, `fishing/` systems with their data · `ui/` · `debug/` · `materials/` · `assets/` · `addons/godot_cef/` the browser behind the magic lantern (third party, do not edit) · `dev/` tools and tests (Godot ignores it).
+Folders: `autoload/` shared services · `interaction/` components · `player/` body, hands, eyes · `items/` things held · `props/` one scene per interactable · `room/` shell, decoration, light, valley · `climate/` time and weather · `smoke/`, `trips/`, `stars/`, `lute/`, `records/`, `visions/`, `codex/`, `grimoire/`, `characters/`, `letters/`, `trinkets/`, `pipeweed/`, `tea/`, `fishing/` systems with their data · `ui/` · `launcher/` a project of its own (39) · `debug/` · `materials/` · `assets/` · `addons/godot_cef/` the browser behind the magic lantern (third party, do not edit) · `dev/` tools and tests (Godot ignores it).
 
-**Shared through GitHub:** `Play.bat` runs `dev/play.ps1`, which only ever moves forward to the latest `main`, imports when the version changed (`.godot/imported_version`) and starts the game. Models, sounds, pictures and the browser of the magic lantern are in Git LFS (`.gitattributes`); caches, output of the dev tools and `dev/local.sh` stay out (`.gitignore`). `dev/props36/in/` is shared because its originals no longer exist.
+**Shared through GitHub:** `Play.bat` opens the launcher (39), which only ever moves forward to the latest `main`, imports when the version changed (`.godot/imported_version`) and starts the game. Models, sounds, pictures and the browser of the magic lantern are in Git LFS (`.gitattributes`); caches, output of the dev tools and `dev/local.sh` stay out (`.gitignore`). `dev/props36/in/` is shared because its originals no longer exist.
 
 Outside the project: exported games in `F:/Hearth & Haze Builds/`, backups in `F:/Hearth & Haze Archive/`. An export into the project folder would put about 650 MB of loose files beside the sources.
 
@@ -537,3 +537,15 @@ By request of the user, who wanted to sit in a hot tub on a cold night. A round 
 - Sounds: job `tub` in `dev/audio.js`; loudness `dev/meter39.gd`. Bubbles are on the bus Outside and end after 9 m, so the room does not hear them.
 - Cost at 2560x1440 on Max Beauty (`dev/perf39.gd`, 2026-12-23): 5.3 ms a frame in the tub, 5.7 on the terrace, 0.3 ms for the open portal; the room is unchanged.
 - Pictures: `tub39 <time> [weather]`, `portal39 <time>`, `fungi39` and `round40 <time> <weather>` (weather in every direction) in `dev/shot36.gd`. Tests: `tub`, `around` (weather), `portal`, `fungi` in `dev/test12.gd`.
+
+## 39. Launcher
+
+`launcher/` is a small Godot project of its own, run with the same Godot, by request of the user. The game ignores the folder because it has a `project.godot`. `Play.bat` runs `dev/play.ps1`, which finds Godot (asked once, kept in `dev/local.sh`) and opens it.
+
+- **Nothing in it may need importing,** or it could not open on a fresh copy: fonts come from `assets/fonts/` and pictures from `launcher/pictures/` by reading the files, there is no `class_name`, and nothing of the game is loaded.
+- `launcher/repo.gd`: all Git work, blocking, so only on a thread. `look()` gives one `State`; `update()` fetches, downloads large files (Git LFS), merges with `--ff-only`, and lets Godot import, in this order, so a broken download changes nothing. **No reset, stash or force, ever.** It refuses while the game or editor is open (`is_open()`), and when files edited here would be overwritten (`collisions()`).
+- `launcher/notes.gd`: patch notes from `git log`, so the history is the archive. A title and `- ` lines; `Kind: technical` folds a change away. The number of a build is the number of commits.
+- `launcher/launcher.gd` in `launcher/launcher.tscn`: the window, built in code; colors as in `ui/theme.tres`. It looks at GitHub on opening, every 5 minutes and on coming back. After an update that changed `launcher/` it starts itself anew. Up to where notes were read is kept in its own `user://launcher.cfg`, not in the save.
+- `launcher/backdrop.gdshader` drifts and darkens the picture, `launcher/title.gdshader` is a copy of `ui/opening.gdshader`. The four pictures are the main menu's view: `printf 'menuview41 day\n' | SIZE=1920x1080 bash dev/snap.sh`, take them anew when the valley changes.
+- **If a broken launcher was ever shared,** `Play.bat -Simple` updates and starts without it. Keep that working.
+- Tests: `dev/launcher.sh` with `dev/launcher41.gd`, against repositories in `dev/isolated/launcher/`. Pictures: `dev/launchershots.sh`.

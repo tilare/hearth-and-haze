@@ -14,21 +14,30 @@
    git lfs install
    git clone https://github.com/tilare/hearth-and-haze.git "Hearth & Haze"
    ```
-6. Double-click `Play.bat`. The first time it asks where Godot is and prepares the files, which takes a few minutes.
+6. Double-click `Play.bat`. The first time it asks where Godot is; choose the file ending in `_console.exe`. Then the launcher opens. The first Play prepares the files, which takes a few minutes.
 
 ## Every day
-- **`Play.bat`** gets the latest version and starts the game. It never overwrites your work: if it cannot update, it says why and starts what you have.
-- `Play.bat -Editor` does the same and opens the Godot editor.
+- **`Play.bat`** opens the launcher. It says whether you have the newest version, shows what is new, and has one button: Update or Play. It never overwrites your work: if it cannot update, it says why, and you can play what you have.
+- "Open in Godot" in the launcher opens the project in the editor.
+- If the launcher itself is ever broken: `Play.bat -Simple` updates and starts the game without it.
 - Your save, settings and Grimoire are yours alone. They are not in the project.
 
 ## Sharing a change
 ```
 git pull --rebase
 git add -A
-git commit -m "What changed, in one line"
+git commit
 git push
 ```
-Run the tests before that, from Git Bash: `bash dev/tests.sh` (needs Python; about 25 seconds, silent). Every line should end in `FAILS 0`.
+What you write there is the patch note the other one reads in the launcher: a title, an empty line, then what is different in the game.
+```
+A softer cat
+
+- The cat is softer.
+- It purrs for longer.
+```
+If nothing changed in the game itself, add the line `Kind: technical`; the launcher folds it away.
+Run the tests before that, from Git Bash: `bash dev/tests.sh` (needs Python; about a minute and a half, silent). Every line should end in `FAILS 0`.
 
 Claude Code does all of this by itself after each finished change; the rules are in `CLAUDE.md`.
 

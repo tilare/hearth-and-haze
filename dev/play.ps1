@@ -1,7 +1,8 @@
-# Gets the latest version, imports what is new and starts the game. Started by Play.bat.
+# Opens the launcher (launcher/). Started by Play.bat, which stays the thing to double-click.
+# Play.bat -Simple does without the launcher: it updates, imports and starts the game by itself. That is the
+# way out if a broken launcher was ever shared. -Editor opens the Godot editor that way, -NoStart only updates.
 # It never overwrites or removes anybody's work: Git only moves forward, or not at all.
-# Play.bat -Editor opens the Godot editor instead, -NoStart only updates.
-param([switch]$Editor, [switch]$NoStart)
+param([switch]$Simple, [switch]$Editor, [switch]$NoStart)
 $ErrorActionPreference = 'Continue'
 $env:GIT_MERGE_AUTOEDIT = 'no'
 $root = Split-Path $PSScriptRoot -Parent
@@ -65,9 +66,17 @@ function Update-Game {
 	Say 'Updated.' 'Green'
 }
 
-Update-Game
+$simple = $Simple -or $Editor -or $NoStart
+if ($simple) { Update-Game }
 $godot = Find-Godot
 if (-not $godot) { Say 'Without Godot 4.8 the game cannot start.' 'Red'; exit 1 }
+$window = $godot -replace '_console\.exe$', '.exe'
+if (-not (Test-Path -LiteralPath $window)) { $window = $godot }
+
+if (-not $simple) {
+	Start-Process -FilePath $window -ArgumentList @('--path', "`"$root\launcher`"")
+	exit 0
+}
 
 # Import only when the version differs from the one imported last.
 $stamp = Join-Path $root '.godot/imported_version'
@@ -81,8 +90,6 @@ if ($now -ne $last) {
 }
 if ($NoStart) { exit 0 }
 
-$window = $godot -replace '_console\.exe$', '.exe'
-if (-not (Test-Path -LiteralPath $window)) { $window = $godot }
 $list = @('--path', "`"$root`"")
 if ($Editor) { $list += '--editor' }
 Start-Process -FilePath $window -ArgumentList $list
