@@ -9,7 +9,9 @@ func _initialize() -> void:
 	print("LOOK took ", Time.get_ticks_msec()-t, " ms"); await create_timer(.5).timeout; await snap("real_"+win._time_of_day())
 	if OS.get_cmdline_user_args().has("--update"):
 		# presses the button, for real
-		var said := []; var last := ""; print("BEFORE ", win.known); win._main_button.pressed.emit(); t = Time.get_ticks_msec(); var n := 0
+		var said := []; var last := ""; print("BEFORE ", win.known)
+		if win._main_button.text != "Update": print("NOTHING TO UPDATE"); quit(); return
+		win._main_button.pressed.emit(); t = Time.get_ticks_msec(); var n := 0
 		while win.working or win.known.state == S.CHECKING:
 			await create_timer(.1).timeout
 			var now: String = win._status.text+" | "+win._detail.text

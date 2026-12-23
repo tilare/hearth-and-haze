@@ -1,5 +1,5 @@
 # release.sh <version>: packs what is on GitHub into one zip that needs nothing installed: the game, Godot, Git, ready
-# to update itself. Into "../Hearth & Haze Builds/". Then, by hand:  gh release create v<version> <zip> --title ... --notes-file ...
+# to update itself. Into "../Hearth & Haze Builds/". Then, by hand:  gh release create v<version> <zip> --target <full commit id> --title ... --notes-file ...
 # Needs parts/godot.zip, parts/git.7z.exe (PortableGit) and Godot's two license files there, from the official releases.
 cd "$(dirname "$0")" || exit 1; . ./where.sh; V=${1:?version}; HERE=$(cd .. && pwd); B="$HERE/../Hearth & Haze Builds"; T="$B/package-$V/Hearth & Haze"
 [ -e "$B/package-$V" ] && { echo "$B/package-$V is there already"; exit 1; }
