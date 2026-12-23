@@ -172,18 +172,19 @@ func _physics_process(delta: float) -> void:
 		steady = _float(delta) or steady
 	elif not steady:
 		velocity.y -= _gravity * _tiny_scale(TINY_GRAVITY) * delta
-	var jumps: bool = Input.is_action_just_pressed("jump") and not crouching and not _reading and not adrift
+	var jumps: bool = Input.is_action_just_pressed("jump") and not crouching and not _reading and not adrift and not Party.in_menu
 	if steady and jumps:
 		velocity.y = (WADE_JUMP if is_wading() else JUMP_VELOCITY) * spring
 
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if _reading or adrift:
+	if _reading or adrift or Party.in_menu:
 		input = Vector2.ZERO
 	var heading: Basis = Basis(Vector3.UP, global_rotation.y + _head.rotation.y)
 	var target: Vector3 = heading * Vector3(input.x, 0.0, input.y) * _target_speed()
+	target += Party.push_at(global_position)
 	var rate: float = AIR_ACCELERATION
 	if steady:
-		rate = DECELERATION if input.is_zero_approx() else ACCELERATION
+		rate = DECELERATION if target.is_zero_approx() else ACCELERATION
 	var flat: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(target, rate * delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
@@ -540,7 +541,7 @@ func _eye_height() -> float:
 
 
 func _update_height() -> void:
-	if Input.is_action_pressed("crouch"):
+	if Input.is_action_pressed("crouch") and not Party.in_menu:
 		crouching = true
 	elif crouching and _has_room(STAND_HEIGHT * size):
 		crouching = false

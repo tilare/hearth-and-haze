@@ -53,6 +53,8 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `landed(place: Vector3, speed: float)` | player.gd | bump.gd, floating_candle.gd, sway.gd |
 | `note_played(string: int, from: Vector3)` | lute.gd | aquarium.gd, jar_universe.gd, mysterious_egg.gd, floating_candle.gd, ripples.gd |
 | `melody_played(melody: MelodyData)` | debug_menu.gd, lute.gd | cat.gd, fireplace.gd, mysterious_egg.gd, raven_perch.gd, toad.gd, floating_candle.gd, nap.gd |
+| `clothes_changed(worn: Dictionary)` | wardrobe.gd | party.gd |
+| `menu_opened(open: bool)` | party.gd, pause_menu.gd | party.gd, hud.gd |
 | `codex_entry_found(entry: CodexEntry)` | codex.gd | wardrobe.gd, hud.gd |
 | `reading_changed(reading: bool)` | grimoire.gd | talker.gd, hands.gd, interactor.gd, player.gd, hud.gd |
 | `view_covered_changed(covered: bool)` | letter.gd | interactor.gd |
@@ -81,6 +83,8 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
 | interaction/seat.gd | `occupied_changed(occupied: bool)` |
 | interaction/waterable.gd | `watered(seconds: float)`, `refused` |
+| net/link.gd | `opened(peer: MultiplayerPeer)`, `found(peer: MultiplayerPeer)`, `failed(why: String)` |
+| net/party.gd | `changed`, `told(text: String)` |
 | props/kitchen.gd | `_stove_caught` |
 | props/lantern_picture.gd | `playing_changed(playing: bool)`, `failed` |
 | props/record_crate.gd | `picked(record: RecordData)` |
@@ -96,6 +100,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | climate/climate.gd | `clock`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
+| net/party.gd | `wearing` |
 | props/apothecary_table.gd | `beer_rings`, `ash`, `tankard_fill`, `joint_left` |
 | props/arch_ward.gd | `ward` |
 | props/cat.gd | `cat_spot` |
@@ -801,8 +806,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `apply_pace(limit: int) -> void`, `has_reflex() -> bool`, `makes_frames() -> bool`, `shown_per_frame() -> int`, `frames_problem() -> String`, `frames_wait() -> bool`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_problem() -> String`
 - Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
-**`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting.
-- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`
+**`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting. In somebody else's tower everything about the room comes from them and is forgotten on leaving. What belongs to the wizard is still read from and written to the own file.
+- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
 - Tuning: `AUTOSAVE_SECONDS = 20.0`
 
 **`setting.gd`** Setting < RefCounted: One line of the settings page: what it is called, which values it may have, and where it is saved. The list of all of them is in Settings; the page, saving and resetting follow from it.
@@ -855,7 +860,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `climate/`
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
-- Methods: `days(seconds: float) -> float`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
+- Methods: `start_over() -> void`, `days(seconds: float) -> float`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
 - State: `clock: float`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
 - Tuning: `DAY_SECONDS = 3000.0`, `LOUNGING_SPEED = 4.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`
 
@@ -877,7 +882,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `codex/`
 
 **`codex.gd`** (no class) < Node: Watches what the player does and decides which Grimoire entries are found. Moments happen once and are counted. States hold for a while. Both are names that entries refer to. New systems can send any moment with Events.happened.
-- Methods: `is_found(entry: CodexEntry) -> bool`, `in_section(section: CodexEntry.Section) -> Array[CodexEntry]`, `unread() -> Array[CodexEntry]`, `reveal_all() -> void`, `forget_all() -> void`, `holds(state: StringName) -> bool`, `set_state(state: StringName, holds: bool) -> void`
+- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `in_section(section: CodexEntry.Section) -> Array[CodexEntry]`, `unread() -> Array[CodexEntry]`, `reveal_all() -> void`, `forget_all() -> void`, `holds(state: StringName) -> bool`, `set_state(state: StringName, holds: bool) -> void`
 - State: `entries: Array[CodexEntry]`, `seated_seconds: float`
 - Tuning: `BALCONY_Z = -6.0`, `FULL_DRAW = 0.97`
 
@@ -1063,6 +1068,33 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `beats(along: float) -> float`, `lift(along: float) -> float`
 - Tuning: `SECONDS = 24.0`, `BEATS = 48.0`
 
+### `net/`
+
+**`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
+- Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `push_at(place: Vector3) -> Vector3`
+- State: `wizard_name: String`
+- Tuning: `DELAY = 120.0`, `KEPT = 32`, `JUMP = 2.0`, `ELBOW_ROOM = 0.55`, `PUSH = 2.2`, `NAME_REACH = 4.5`, `NAME_ANGLE = 0.22`, `NAME_ABOVE = 0.62`, `STRIDE = 1.45`
+
+**`link.gd`** PartyLink < Node: How the computers reach each other. SteamLink does it over Steam, LocalLink on one computer.
+- Methods: `open(_code: String) -> void`, `search(_code: String) -> void`, `close() -> void`, `own_name() -> String`
+
+**`local_link.gd`** LocalLink < PartyLink: Towers on one and the same computer, for tests: one computer can only have one Steam account.
+- Methods: `open(_code: String) -> void`, `search(_code: String) -> void`, `own_name() -> String`
+- State: `port: int`, `player_name: String`
+
+**`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
+- Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `own_player() -> Player`, `push_at(place: Vector3) -> Vector3`
+- State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`
+- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 1`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`
+
+**`steam_link.gd`** SteamLink < PartyLink: Steam finds the other computer and carries everything between the two, whatever routers are in the way. The add-on GodotSteam is spoken to by name, so the game also runs without it. The host makes a lobby nobody sees, with the code written on it, and a visitor asks Steam for the lobby with that code. If Steam does not find it, the code may still be on a friend.
+- Methods: `is_possible() -> bool`, `open(code: String) -> void`, `search(code: String) -> void`, `close() -> void`, `own_name() -> String`
+- Tuning: `APP_ID = 480`, `INVISIBLE = 3`, `WORLDWIDE = 3`, `EQUAL = 0`, `SUCCESS = 1`, `ALL_FRIENDS = 4`, `TRIES = 8`, `TRY_SECONDS = 1.5`, `PATIENCE = 15.0`
+
+**`veil.gd`** Veil < CanvasLayer: The dark between two towers, with a line to read meanwhile. Building a room takes a moment.
+- Methods: `close(text: String) -> void`, `open() -> void`
+- Tuning: `FADE_SECONDS = 0.6`, `LAYER = 20`
+
 ### `pipeweed/`
 
 **`pipeweed_data.gd`** PipeweedData < Resource: One jar of pipeweed.
@@ -1091,11 +1123,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `state: State`, `crouching: bool`, `adrift: bool`, `seat: Seat`, `lean_in: LeanIn`, `lean: Vector3`, `haste: float`, `spring: float`, `size: float`, `water_level: float`
 - Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.34`, `TINY_SPEED = 0.5`, `TINY_GRAVITY = 0.45`, `TINY_FOV = 13.0`, `MIN_BODY_HEIGHT = 0.62`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `LOUNGE_FOV = 68.0`
 
-**`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z.
-- Exports: `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `book: Node3D`
-- Methods: `speak(mouth: float, rude: bool) -> void`
-- State: `watched: bool`
-- Tuning: `SCALE = 1.03`, `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `SWAY = 0.075`, `BLINK_GAP = Vector2(2.2, 6.5)`, `BLINK_SECONDS = 0.18`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `NOD = Vector2(-0.34, 0.6)`, `STRAFE_TURN = 0.8`, `WALK_PACE = 1.45`, `RUN_PACE = 3.9`, `RUNS_ABOVE = 2.8`, `WALKS_ABOVE = 0.15`, `CROUCH_DROP = 0.36`, `CROUCH_LEAN = 0.5`, `SEATED = Vector2(0.58, 1.30)`, `SEAT_BELOW_EYES = 0.68`, `LYING_TILT = 1.13`, `LYING_FEET_TILT = 1.80`, `LYING_CLOTH = 0.47`, `BOOK_SCALE = 1.2`, `BOOK_TILT = -0.80`, `ITEM_SCALE = 1.18`, `CUP_TIP = Vector2(38.0, 34.0)`, `TANKARD_TIP = 42.0`, `PIPE_LENGTH = 0.42`, `PIPE_BOWL = 0.535`, `LUTE_SCALE = 0.82`
+**`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody.
+- Exports: `is_guest: bool = false`, `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `book: Node3D`
+- Methods: `dress(outfit: WizardOutfit) -> void`, `speak(mouth: float, rude: bool) -> void`
+- State: `watched: bool`, `state: WizardState`
+- Tuning: `SCALE = 1.03`, `GUEST_LAYERS = 1`, `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `SWAY = 0.075`, `BLINK_GAP = Vector2(2.2, 6.5)`, `BLINK_SECONDS = 0.18`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `NOD = Vector2(-0.34, 0.6)`, `STRAFE_TURN = 0.8`, `WALK_PACE = 1.45`, `RUN_PACE = 3.9`, `RUNS_ABOVE = 2.8`, `WALKS_ABOVE = 0.15`, `CROUCH_DROP = 0.36`, `CROUCH_LEAN = 0.5`, `SEATED = Vector2(0.58, 1.30)`, `SEAT_BELOW_EYES = 0.68`, `LYING_TILT = 1.13`, `LYING_FEET_TILT = 1.80`, `LYING_CLOTH = 0.47`, `BOOK_SCALE = 1.2`, `BOOK_TILT = -0.80`, `ITEM_SCALE = 1.18`, `CUP_TIP = Vector2(38.0, 34.0)`, `TANKARD_TIP = 42.0`, `PIPE_LENGTH = 0.42`, `PIPE_BOWL = 0.535`, `LUTE_SCALE = 0.82`
 
 **`smoke_tricks.gd`** SmokeTricks < Node3D: Chooses and blows smoke shapes, and notices when a new trick is discovered. Every breath is a plain puff unless a shape was chosen for it on the wheel. Sits under the camera; its position is where smoke leaves the mouth.
 - Exports: `library: SmokeLibrary`, `puff: SmokeShapeData`, `player: Player`
@@ -1126,18 +1158,18 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `FINGERS_TOGETHER = 0.86`, `WRIST = 0.745`, `MOST_BEND = 0.62`, `TURN_RATE = 14.0`, `ARM_LENGTH = 0.36`
 
 **`wizard_body.gd`** WizardBody < Node3D: The wizard as a figure: model, clips, clothes, face and swinging cloth. It faces -Z. Whoever uses it sets `pose` and `play`; the reflection in the mirror does. The model is made by dev/wizard28/make.py on a skeleton and clips by KayKit.
-- Exports: `layers: int = LAYERS`, `is_empty: bool = false`
-- Methods: `play(clip: StringName, speed: float = 1.0) -> void`, `show_outfit(outfit: WizardOutfit) -> void`, `playing() -> StringName`
+- Exports: `layers: int = LAYERS`, `is_empty: bool = false`, `own_clothes: bool = false`
+- Methods: `play(clip: StringName, speed: float = 1.0) -> void`, `show_outfit(outfit: WizardOutfit) -> void`, `own_materials() -> Dictionary[StringName, ShaderMaterial]`, `playing() -> StringName`
 - State: `awake: bool`, `pose: WizardPose`, `swing: WizardSwing`
 - Tuning: `LAYERS = 32`, `EYE_HEIGHT = 1.554`, `BLEND = 0.35`, `SWELL = 0.5`
 
 **`wizard_clothes.gd`** WizardClothes < RefCounted: The materials of the wizard, one set for the whole game: whatever is worn or happens to it shows on the reflection and on the arms the player sees. Clothes that nobody wears yet, as in the wardrobe, have a set of their own.
-- Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
+- Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
 - Tuning: `STRIPES = 4`, `CLOTH_SHARE = Vector2(0.12, 1.0)`
 
 **`wizard_garment.gd`** WizardGarment < Resource: One thing to choose in the wardrobe. Save it in player/wizard/garments/ and it hangs there, or shows as a riddle until `found_by` is in Progress. The first of each slot, by `order`, is what the wizard wears in the beginning.
 - Exports: `id: StringName`, `slot: Slot = Slot.ROBE`, `order: int = 0`, `title: String`, `text: String`, `found_by: String`, `riddle: String`, `color: Color`, `shade: Color`, `band: Color`, `lining: Color`, `metal: Color`, `thread: Color`, `pattern: WizardOutfit.Pattern = WizardOutfit.Pattern.PLAIN`, `striped: bool = false`
-- Methods: `all() -> Array[WizardGarment]`, `of_slot(wanted: Slot) -> Array[WizardGarment]`, `is_found() -> bool`, `is_new() -> bool`, `seen_id() -> String`, `put_on(outfit: WizardOutfit) -> void`
+- Methods: `all() -> Array[WizardGarment]`, `of_slot(wanted: Slot) -> Array[WizardGarment]`, `worn_from(kept: Dictionary) -> Array[WizardGarment]`, `outfit_of(worn: Array[WizardGarment]) -> WizardOutfit`, `is_found() -> bool`, `is_new() -> bool`, `seen_id() -> String`, `put_on(outfit: WizardOutfit) -> void`
 
 **`wizard_hang.gd`** WizardHang < SkeletonModifier3D: Clothes with nobody in them: the sleeves hang down beside the robe instead of holding the arms out.
 - Tuning: `DOWN = 0.24`, `FORWARD = 0.10`
@@ -1149,8 +1181,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `drop: float`, `lean: float`, `twist: float`, `head: Vector3`, `gaze: Vector2`, `lids: float`, `blink: float`, `anger: float`, `talk: float`, `purse: float`, `third_eye: float`, `grin: float`, `floor_y: float`, `stretched: float`, `feet_at: Array[Transform3D]`, `reach: PackedFloat32Array`, `reach_at: PackedVector3Array`, `reach_axis: PackedVector3Array`, `grip: Array[WizardArm]`, `grip_at: Array[Transform3D]`, `grip_scale: float`, `before_arms: Callable`
 - Tuning: `LEFT = 0`, `RIGHT = 1`, `STRETCH = 1.15`, `ELBOW_PLAY = 1.1`, `ELBOW_COST = 0.10`, `TURN_COST = 0.03`, `FOREARM_ROLL = 0.5`, `FIST = Vector2(1.2, 0.9)`, `LID_OPEN = -0.95`, `LID_SHUT = 0.38`, `LOW_LID_OPEN = 1.02`
 
+**`wizard_state.gd`** WizardState < RefCounted: Everything one has to know about a wizard to draw them: read from the player for the mirror, or received from another computer for a visitor.
+- Methods: `read(player: Player, levels: Buzz) -> void`, `numbers() -> PackedFloat32Array`, `flags() -> int`, `accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat) -> bool`, `blend(from: WizardState, to: WizardState, weight: float) -> void`
+- State: `feet: Vector3`, `eyes: Vector3`, `yaw: float`, `pitch: float`, `velocity: Vector3`, `size: float`, `buzz: float`, `beer: float`, `redness: float`, `sway: float`, `walking: bool`, `leaning: bool`, `on_floor: bool`, `adrift: bool`, `seat: Seat`
+- Tuning: `WALKING = 1`, `LEANING = 2`, `ON_FLOOR = 4`, `ADRIFT = 8`, `NUMBERS = 16`, `FARTHEST = 40.0`, `FASTEST = 30.0`
+
 **`wizard_swing.gd`** WizardSwing < SkeletonModifier3D: Lets cloth, beard and hat tip hang and follow. Each chain is a row of bones whose ends are simulated in the world, pulled back toward their resting shape and down by gravity, and pushed out of the legs and the body.
-- State: `floor_y: float`, `seat_y: float`, `lying: bool`, `aside: float`, `gravity: float`, `fresh: bool`
+- State: `floor_y: float`, `seat_y: float`, `lying: bool`, `aside: float`, `gravity: float`, `size: float`, `fresh: bool`
 - Tuning: `SKIRTS = 12`, `FASTEST = 6.0`, `TICK = Vector2(0.001, 0.034)`, `LEG = Vector2(0.110, 0.105)`, `SPINE = Vector2(0.185, 0.17)`, `BELL = 0.86`, `SLEEVE_ROOM = 0.20`, `BEARD_ROOM = 0.24`, `HAT_ROOM = 0.065`, `ASIDE = 0.13`, `FRESH_AFTER = 0.8`
 
 ### `props/`
@@ -1457,7 +1494,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GROUP_SIZE = 8`
 
 **`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
-- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData) -> void`, `skip_stage() -> void`
+- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData) -> void`, `start_over() -> void`, `skip_stage() -> void`
 - State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`
 - Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`
 
@@ -1466,6 +1503,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `COME_SECONDS = 0.75`, `PULL_SECONDS = 0.95`, `HOLD_SECONDS = 0.55`, `GO_SECONDS = 0.8`, `AHEAD = 0.44`, `BELOW = 0.15`, `REACH = 0.60`, `PULL_HEIGHT = 0.115`, `TIP = -0.0585`, `VENOM_TOP = 0.0455`, `THREAD_RADIUS = 0.0042`, `EYE_GLOW = 2.6`
 
 ### `ui/`
+
+**`company_page.gd`** CompanyPage < PanelContainer: Opening the tower to others, visiting theirs, and who is here.
+- Methods: `first_button() -> Button`
 
 **`controls_page.gd`** ControlsPage < PanelContainer: Every key in the game, under the names it has at the moment. They are changed in the settings.
 - Tuning: `KEYS_WIDTH = 172.0`
@@ -1491,7 +1531,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `stage: Stage`
 - Tuning: `FADE_SECONDS = 2.6`, `TITLE_DELAY = 1.1`, `TITLE_SECONDS = 2.2`, `ASK_DELAY = 3.6`, `GLIDE_SECONDS = 6.0`, `LEAVE_SECONDS = 1.5`, `TITLE_FOV = 62.0`, `NOTE_GAP = 0.62`
 
-**`pause_menu.gd`** PauseMenu < CanvasLayer: Pauses the game: a small first page, settings, and every key. Esc goes back one page, and from the first page back to the room. Processes even while paused.
+**`pause_menu.gd`** PauseMenu < CanvasLayer: Pauses the game: a small first page, company, settings, and every key. With others in the tower nothing stops, and only the player stands still. Esc goes back one page, and from the first page back to the room. Processes even while paused.
 - Methods: `set_open(open: bool) -> void`
 - Tuning: `GOODBYE_SECONDS = 0.7`
 
@@ -1672,4 +1712,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-160 scripts, 140 scenes, 63 shaders, 63 interactables, 261 data files.
+168 scripts, 141 scenes, 63 shaders, 63 interactables, 261 data files.

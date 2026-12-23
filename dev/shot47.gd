@@ -1,0 +1,35 @@
+extends "shot44.gd"
+# Visitors, without a network: guests47 <time>  poses47 <time>  company47 <alone|busy|host|visit>  SHOT=shot47 bash dev/snap.sh
+var stood: Array = []
+func outfits() -> Array:
+	var all: Array = load("res://player/wizard/wizard_garment.gd").all(); var o: Array = [{}, {}, {}]
+	for i in 3: for slot in 6: var fit: Array = all.filter(func(g): return g.slot == slot); o[i][slot] = str(fit[(i*2+3) % fit.size()].id)
+	return o
+func guest47(called: String, worn: Dictionary, feet: Vector3, yaw: float, more := {}) -> Node:
+	var P = root.get_node("Party"); for id in worn.values(): root.get_node("Progress").discover("garment/" + id)
+	var g = load("res://net/guest.tscn").instantiate(); main.add_child(g); g.introduce(called, worn)
+	var s = load("res://player/wizard/wizard_state.gd").new(); s.feet = feet; s.yaw = yaw; s.eyes = feet + Vector3.UP * 1.6
+	for k in more: s.set(k, more[k])
+	if s.walking and not more.has("eyes"): s.eyes = feet + Vector3.UP * more.get("tall", 1.6) * s.size
+	stood.append([g, s]); return g
+func _process(_d: float) -> bool:
+	for one in stood: one[0].receive(Time.get_ticks_msec(), one[1])
+	return false
+func guests47(a) -> void:
+	await calm(a[0], "clear"); var o := outfits(); var n: String = "_" + a[0]
+	guest47("Vera", o[0], V(.6,0,-.6), 2.6); guest47("Vito", o[1], V(-.7,0,.3), -2.6, {"velocity": V(-.6,0,1.2)}); guest47("Vic", o[2], V(1.7,0,.9), 1.2, {"redness": .9, "buzz": .5}); await secs(2.0)
+	await cam33(V(-.6,1.6,3.4),V(.5,1.05,0),60,"g_all"+n); await cam33(V(.1,1.5,.75),V(.6,1.25,-.6),42,"g_near"+n); await cam33(V(3.2,1.6,-2.2),V(0,1.0,.2),62,"g_back"+n)
+	at(V(-3.0,.02,2.2),0,0); var m = N("Mirror"); var mt: Transform3D = m.global_transform.orthonormalized(); stood[0][1].feet = mt*V(.35,0,1.5); stood[0][1].eyes = stood[0][1].feet+V(0,1.6,0); await secs(1.0); await cam33(mt*V(-.35,1.6,2.2),mt*V(0,1.2,0),60,"g_mirror"+n)
+func poses47(a) -> void:
+	await calm(a[0], "clear"); var o := outfits(); var tiny: float = load("res://player/player.gd").TINY_SIZE; var P = main.get_node("TowerRoom/Props")
+	guest47("Tiny", o[0], V(.2,0,.2), 3.1, {"size": tiny}); guest47("Low", o[1], V(1.0,0,.2), 3.1, {"tall": 1.0}); guest47("Adrift", o[2], V(-.9,0,.2), 3.1, {"adrift": true}); await secs(2.0)
+	await cam33(V(0,1.3,3.0),V(0,.6,.2),52,"p_floor"); await cam33(V(.2,.45,1.1),V(.2,.15,.2),40,"p_tiny")
+	for one in [["Armchair", "p_chair"], ["Hammock", "p_hammock"]]:
+		var seat = P.get_node(one[0]).find_children("*", "", true, false).filter(func(x): return "eye" in x and "exit" in x)[0]; var s = stood[1][1]; s.seat = seat; s.walking = false; s.yaw = seat.facing_yaw(); s.eyes = seat.eye.global_position; await secs(1.8)
+		var e: Vector3 = seat.eye.global_position; var f := Basis(Vector3.UP, seat.facing_yaw()); await cam33(e+f*V(.9,.35,-1.9),e+V(0,-.45,0),56,one[1])
+func company47(a) -> void:
+	var P = root.get_node("Party"); await calm("sunset","clear"); var m = main.get_node("PauseMenu"); P.code = "K7QM"; var who: Dictionary = {1: {"name": "Tilly", "worn": {}}, 2: {"name": "Rowan", "worn": {}}, 3: {"name": "Somebody with a long name", "worn": {}}} if a[0] in ["host", "visit"] else {}
+	for id in who: P.members[id] = who[id]
+	P.stage = {"alone": 0, "main": 0, "busy": 3, "host": 2, "visit": 5}[a[0]]; P.set_process(false); m.set_open(true)
+	if a[0] != "main": m._show_page(m._company_page, m._company_page.first_button()); P.changed.emit()
+	await secs(.5); await snap("c_"+a[0])

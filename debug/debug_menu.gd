@@ -32,12 +32,17 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
-	if key and key.pressed and not key.echo and key.keycode == KEY_F1 and not get_tree().paused:
+	if key and key.pressed and not key.echo and key.keycode == KEY_F1 and _is_allowed():
 		set_open(not _panel.visible)
 		get_viewport().set_input_as_handled()
 	elif _panel.visible and event.is_action_pressed("pause"):
 		set_open(false)
 		get_viewport().set_input_as_handled()
+
+
+## Not over the pause menu, and not in somebody else's tower.
+func _is_allowed() -> bool:
+	return _panel.visible or not (get_tree().paused or Party.is_visiting() or Party.in_menu)
 
 
 func set_open(open: bool) -> void:

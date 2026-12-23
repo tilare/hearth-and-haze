@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 		_end()
 		return
 	_was_through = _was_through or cover >= 0.99
-	var lean: Vector2 = Input.get_vector("move_left", "move_right", "move_back", "move_forward")
+	var lean: Vector2 = Input.get_vector("move_left", "move_right", "move_back", "move_forward") if not Party.in_menu else Vector2.ZERO
 	_wander = _wander.lerp(Vector2(lean.x, 0.0), 1.0 - exp(-LEAN_RATE * delta))
 	_travel += delta * TRAVEL_SPEED * (1.0 + 0.6 * lean.y)
 	_show()

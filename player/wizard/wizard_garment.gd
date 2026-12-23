@@ -45,6 +45,24 @@ static func of_slot(wanted: Slot) -> Array[WizardGarment]:
 	return all().filter(func(garment: WizardGarment) -> bool: return garment.slot == wanted)
 
 
+## What is worn, one of each slot, from a dictionary of slot to id. Anything unknown becomes the first.
+static func worn_from(kept: Dictionary) -> Array[WizardGarment]:
+	var worn: Array[WizardGarment] = []
+	for wanted: int in Slot.size():
+		var choices: Array[WizardGarment] = of_slot(wanted as Slot)
+		var found: int = choices.find_custom(func(choice: WizardGarment) -> bool:
+			return choice.id == StringName(str(kept.get(wanted, ""))))
+		worn.append(choices[maxi(found, 0)])
+	return worn
+
+
+static func outfit_of(worn: Array[WizardGarment]) -> WizardOutfit:
+	var outfit: WizardOutfit = WizardClothes.FIRST_OUTFIT.duplicate() as WizardOutfit
+	for each: WizardGarment in worn:
+		each.put_on(outfit)
+	return outfit
+
+
 func is_found() -> bool:
 	return found_by.is_empty() or Progress.has(found_by)
 

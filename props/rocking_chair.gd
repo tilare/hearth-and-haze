@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	var step: float = minf(delta, 0.05)
 	var push: float = WIND_PUSH * maxf(Climate.air.wind - 1.2, 0.0) * sin(_time * 2.3)
-	if _seat.occupied:
+	if _seat.occupied and not Party.in_menu:
 		push = Input.get_axis("move_back", "move_forward") * LEAN
 	var before: float = _speed
 	_speed += (push - PULL * _tilt - DAMPING * _speed) * step

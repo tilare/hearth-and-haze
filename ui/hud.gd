@@ -57,6 +57,8 @@ func _ready() -> void:
 	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note]:
 		TextBacking.new(label)
 	Events.focus_changed.connect(_on_focus_changed)
+	Events.menu_opened.connect(func(open: bool) -> void: visible = not open)
+	Party.told.connect(_on_remarked)
 	Events.seated_changed.connect(_on_seated_changed)
 	Events.remarked.connect(_on_remarked)
 	Events.hinted.connect(_on_hinted)

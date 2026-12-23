@@ -1,0 +1,121 @@
+class_name Guest
+extends Node3D
+## Another player's wizard. What arrives over the network comes in jerks, so it is shown a
+## moment late and drawn as what lies between two messages.
+
+## How late, in milliseconds: two messages may get lost before anything stutters.
+const DELAY: float = 120.0
+const KEPT: int = 32
+## Further than this in one step is not walking.
+const JUMP: float = 2.0
+## Two wizards closer than this give way.
+const ELBOW_ROOM: float = 0.55
+const PUSH: float = 2.2
+const NAME_REACH: float = 4.5
+const NAME_ANGLE: float = 0.22
+const NAME_ABOVE: float = 0.62
+const STRIDE: float = 1.45
+
+var wizard_name: String = ""
+
+var _times: PackedFloat64Array = PackedFloat64Array()
+var _states: Array[WizardState] = []
+## How far this clock is ahead of theirs, counting the quickest message so far.
+var _ahead: float = INF
+var _walked: float = 0.0
+var _was_at: Vector3
+var _named: float = 0.0
+
+@onready var body: Reflection = $Reflection
+@onready var _name_label: Label3D = $Name
+@onready var _step_sound: AudioStreamPlayer3D = $StepSound
+@onready var _seen: VisibleOnScreenNotifier3D = $Seen
+
+
+func _ready() -> void:
+	# Nothing is known yet about where they are.
+	hide()
+
+
+func introduce(called: String, worn: Dictionary) -> void:
+	wizard_name = called
+	_name_label.text = called
+	body.dress(WizardGarment.outfit_of(WizardGarment.worn_from(worn)))
+
+
+func receive(at: int, state: WizardState) -> void:
+	if not _times.is_empty() and at <= _times[-1]:
+		return
+	_ahead = minf(_ahead, Time.get_ticks_msec() - at)
+	_times.append(at)
+	_states.append(state)
+	if _states.size() > KEPT:
+		_times.remove_at(0)
+		_states.remove_at(0)
+
+
+func _process(delta: float) -> void:
+	if _states.is_empty():
+		return
+	show()
+	_show_at(Time.get_ticks_msec() - _ahead - DELAY)
+	# The clocks drift apart a little, and a road may become longer.
+	_ahead += delta * 0.5
+	var state: WizardState = body.state
+	global_position = state.feet
+	_seen.global_position = state.eyes
+	body.watched = _seen.is_on_screen()
+	_walk(state)
+	_show_name(delta)
+
+
+func _show_at(moment: float) -> void:
+	var next: int = 0
+	while next < _times.size() and _times[next] < moment:
+		next += 1
+	if next == 0 or next == _times.size():
+		var only: WizardState = _states[mini(next, _states.size() - 1)]
+		body.state.blend(only, only, 1.0)
+		return
+	var from: WizardState = _states[next - 1]
+	var to: WizardState = _states[next]
+	var weight: float = inverse_lerp(_times[next - 1], _times[next], moment)
+	if from.feet.distance_to(to.feet) > JUMP:
+		weight = 1.0
+	body.state.blend(from, to, weight)
+
+
+func _walk(state: WizardState) -> void:
+	var step: float = Vector2(state.feet.x - _was_at.x, state.feet.z - _was_at.z).length()
+	_was_at = state.feet
+	if not state.walking or not state.on_floor or step > JUMP:
+		return
+	_walked += step
+	if _walked > STRIDE * state.size:
+		_walked = 0.0
+		_step_sound.pitch_scale = lerpf(1.5, 1.0, inverse_lerp(Player.TINY_SIZE, 1.0, state.size))
+		_step_sound.play()
+
+
+## Only for whoever looks at them from nearby.
+func _show_name(delta: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var above: Vector3 = body.state.eyes + Vector3.UP * NAME_ABOVE * body.state.size
+	var toward: Vector3 = body.state.eyes - camera.global_position
+	var looked_at: bool = toward.length() < NAME_REACH and toward.angle_to(-camera.global_basis.z) < NAME_ANGLE
+	_named = move_toward(_named, 1.0 if looked_at else 0.0, delta * 4.0)
+	_name_label.visible = _named > 0.0
+	_name_label.global_position = above
+	_name_label.modulate.a = _named
+	_name_label.outline_modulate.a = _named
+
+
+func push_at(place: Vector3) -> Vector3:
+	var state: WizardState = body.state
+	if not visible or not state.walking or absf(place.y - state.feet.y) > 1.2:
+		return Vector3.ZERO
+	var away: Vector3 = Vector3(place.x - state.feet.x, 0.0, place.z - state.feet.z)
+	var near: float = 1.0 - away.length() / (ELBOW_ROOM * state.size)
+	if near <= 0.0:
+		return Vector3.ZERO
+	return (away.normalized() if away.length() > 0.01 else Vector3.RIGHT) * near * PUSH

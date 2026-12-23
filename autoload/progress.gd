@@ -4,6 +4,9 @@ extends Node
 ##
 ## A prop that wants to be remembered calls `recall` in _ready, and `remember` when
 ## `saving` is emitted: every 20 seconds, on pausing and on quitting.
+##
+## In somebody else's tower everything about the room comes from them and is forgotten on
+## leaving. What belongs to the wizard is still read from and written to the own file.
 
 signal saving
 
@@ -13,9 +16,21 @@ const DRAFT_PATH: String = "user://progress.tmp"
 const AUTOSAVE_SECONDS: float = 20.0
 const ROOM: String = "room"
 const COUNTS: String = "counts"
+## What belongs to the wizard and not to the room, wherever they are: keys, and beginnings of ids.
+const OWN_KEYS: Array[String] = ["seated_seconds", "wearing", "venom_waiting", "venom_thoughts"]
+const OWN_IDS: Array[String] = ["codex/", "seen/", "smoke/", "garment/", "vision_seen:", "tea/", "opening"]
+## Everybody has these to themselves for as long as the visit lasts, and begins with nothing in them.
+const KEYS_OF_A_VISIT: Array[String] = ["tankard_fill", "joint_left", "teacup_leaf", "teacup_fill", "pipe_weed"]
+## The only things counted that are in the room.
+const ROOM_COUNTS: String = "fish/"
 
 var _found: Dictionary[String, bool] = {}
 var _file: ConfigFile = ConfigFile.new()
+## The room of whoever is being visited.
+var _visiting: bool = false
+var _host_room: Dictionary = {}
+var _host_found: Dictionary[String, bool] = {}
+var _host_counts: Dictionary = {}
 
 
 func _ready() -> void:
@@ -41,44 +56,104 @@ func _notification(what: int) -> void:
 
 
 func has(id: String) -> bool:
-	return _found.has(id)
+	return _finds(id).has(id)
 
 
 ## Returns true if this is the first time.
 func discover(id: String) -> bool:
 	if has(id):
 		return false
-	_found[id] = true
+	_finds(id)[id] = true
 	_write()
 	return true
 
 
 func forget(id: String) -> void:
-	if _found.erase(id):
+	if _finds(id).erase(id):
 		_write()
 
 
 ## Something remembered about the room, or the fallback if there is nothing usable.
 func recall(key: String, fallback: Variant) -> Variant:
 	var value: Variant = _file.get_value(ROOM, key, fallback)
+	if _visiting and key not in OWN_KEYS:
+		value = _host_room.get(key, fallback)
 	return value if typeof(value) == typeof(fallback) else fallback
 
 
 func remember(key: String, value: Variant) -> void:
+	if _visiting and key not in OWN_KEYS:
+		_host_room[key] = value
+		return
 	_file.set_value(ROOM, key, value)
 
 
 func count(key: String) -> int:
+	if _visiting and key.begins_with(ROOM_COUNTS):
+		return int(_host_counts.get(key, 0))
 	return int(_file.get_value(COUNTS, key, 0))
 
 
 func add_to_count(key: String) -> void:
+	if _visiting and key.begins_with(ROOM_COUNTS):
+		_host_counts[key] = count(key) + 1
+		return
 	_file.set_value(COUNTS, key, count(key) + 1)
 
 
 func save() -> void:
 	saving.emit()
 	_write()
+
+
+## Everything a visitor needs to build this room, and nothing that is only the wizard's.
+func room_to_share() -> Dictionary:
+	saving.emit()
+	var room: Dictionary = {}
+	if _file.has_section(ROOM):
+		for key: String in _file.get_section_keys(ROOM):
+			if key not in OWN_KEYS and key not in KEYS_OF_A_VISIT:
+				room[key] = _file.get_value(ROOM, key)
+	var counts: Dictionary = {}
+	if _file.has_section(COUNTS):
+		for key: String in _file.get_section_keys(COUNTS):
+			if key.begins_with(ROOM_COUNTS):
+				counts[key] = _file.get_value(COUNTS, key)
+	var found: Array[String] = _found.keys().filter(func(id: String) -> bool: return not _is_own(id))
+	return {"room": room, "found": PackedStringArray(found), "counts": counts}
+
+
+## From now on the room is somebody else's. Only while no room is loaded, or its props would
+## mix up the two.
+func visit(shared: Dictionary) -> void:
+	_visiting = true
+	_host_room = shared.get("room", {})
+	_host_counts = shared.get("counts", {})
+	_host_found.clear()
+	for id: String in shared.get("found", PackedStringArray()):
+		_host_found[id] = true
+
+
+## Back to the own room, under the same condition.
+func go_home() -> void:
+	_visiting = false
+	_host_room = {}
+	_host_counts = {}
+	_host_found.clear()
+
+
+func is_visiting() -> bool:
+	return _visiting
+
+
+func _finds(id: String) -> Dictionary[String, bool]:
+	return _host_found if _visiting and not _is_own(id) else _found
+
+
+## Clothes belong to whoever found them, by whatever way they came.
+func _is_own(id: String) -> bool:
+	return OWN_IDS.any(func(beginning: String) -> bool: return id.begins_with(beginning)) \
+			or WizardGarment.all().any(func(garment: WizardGarment) -> bool: return garment.found_by == id)
 
 
 func _read(path: String) -> bool:

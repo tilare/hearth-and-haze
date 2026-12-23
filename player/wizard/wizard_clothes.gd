@@ -52,12 +52,13 @@ static func material(part: StringName) -> ShaderMaterial:
 	return _materials[part]
 
 
-static func show_trip(faces: float, cosmos: float, red: float) -> void:
+static func show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void:
 	_prepare()
-	for part: StringName in _materials:
-		_materials[part].set_shader_parameter("toad", faces)
-	_materials[EYES].set_shader_parameter("glow", cosmos)
-	_materials[EYES].set_shader_parameter("red", red)
+	var on: Dictionary[StringName, ShaderMaterial] = own if not own.is_empty() else _materials
+	for part: StringName in on:
+		on[part].set_shader_parameter("toad", faces)
+	on[EYES].set_shader_parameter("glow", cosmos)
+	on[EYES].set_shader_parameter("red", red)
 
 
 static func _prepare() -> void:

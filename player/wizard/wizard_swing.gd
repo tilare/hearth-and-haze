@@ -50,6 +50,8 @@ var lying: bool = false
 var aside: float = 0.0
 ## How much gravity there is: none for somebody lying down.
 var gravity: float = 1.0
+## How large the wizard is: all measures here are those of a grown one.
+var size: float = 1.0
 ## Starts over from the resting shape.
 var fresh: bool = true
 
@@ -154,7 +156,7 @@ func _lifted(angle: float, out: Vector3, up: Vector3, legs: PackedVector3Array) 
 func _swing(chain: Chain, j: int, pose: Transform3D, delta: float, hips: Vector3, out: Vector3, turn: Basis,
 		legs: PackedVector3Array, trunk: PackedVector3Array, ahead: Vector3) -> Vector3:
 	var root: Vector3 = pose.origin
-	var length: float = chain.lengths[j]
+	var length: float = chain.lengths[j] * size
 	var aim: Vector3 = pose.basis.y.normalized()
 	var goal: Vector3 = root + aim * length
 	if fresh:
@@ -166,22 +168,22 @@ func _swing(chain: Chain, j: int, pose: Transform3D, delta: float, hips: Vector3
 	var next: Vector3 = root + (at + speed * delta - root).normalized() * length
 	var free: Vector3 = next
 	if chain.skirt:
-		var fallen_in: float = chain.bell[j] * BELL - (next - hips).dot(out)
+		var fallen_in: float = chain.bell[j] * BELL * size - (next - hips).dot(out)
 		if fallen_in > 0.0 and not lying:
 			next += out * fallen_in
 		for leg: int in 2:
-			next = _held_off(next, legs[leg * 3], legs[leg * 3 + 1], LEG.x + chain.clearance, out)
-			next = _held_off(next, legs[leg * 3 + 1], legs[leg * 3 + 2], LEG.y + chain.clearance, out)
+			next = _held_off(next, legs[leg * 3], legs[leg * 3 + 1], (LEG.x + chain.clearance) * size, out)
+			next = _held_off(next, legs[leg * 3 + 1], legs[leg * 3 + 2], (LEG.y + chain.clearance) * size, out)
 		if next.y < seat_y and (lying or out.dot(turn.z) < 0.75):
 			next.y = seat_y
 	elif chain.beard:
-		next = _held_off(next, trunk[0], trunk[1], SPINE.x + chain.clearance, ahead)
-		next = _held_off(next, trunk[1], trunk[2], SPINE.y + chain.clearance, ahead)
+		next = _held_off(next, trunk[0], trunk[1], (SPINE.x + chain.clearance) * size, ahead)
+		next = _held_off(next, trunk[1], trunk[2], (SPINE.y + chain.clearance) * size, ahead)
 		# It may lift off the chest, but not sink into it.
 		var sunk: float = (goal - next).dot(ahead)
 		if sunk > 0.0:
 			next += ahead * sunk
-	next.y = maxf(next.y, floor_y + 0.02)
+	next.y = maxf(next.y, floor_y + 0.02 * size)
 	next = root + (next - root).normalized() * length
 	if is_finite(chain.room):
 		var way: Vector3 = (next - root).normalized()

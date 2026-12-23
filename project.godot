@@ -23,6 +23,7 @@ Progress="*res://autoload/progress.gd"
 Climate="*res://climate/climate.gd"
 Trips="*res://trips/trips.gd"
 Codex="*res://codex/codex.gd"
+Party="*res://net/party.gd"
 
 [debug]
 

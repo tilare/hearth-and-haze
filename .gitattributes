@@ -16,3 +16,4 @@ docs/*.jpg -filter -diff -merge -text
 dev/props36/in/*.json filter=lfs diff=lfs merge=lfs -text
 addons/godot_cef/bin/** filter=lfs diff=lfs merge=lfs -text
 addons/latency_upscaling/bin/*.dll filter=lfs diff=lfs merge=lfs -text
+addons/godotsteam/win64/*.dll filter=lfs diff=lfs merge=lfs -text

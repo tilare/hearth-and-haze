@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	# Fixed limit keeps the swing stable after a long frame.
 	var step: float = minf(delta, 0.05)
 	var push: float = IDLE_DRIFT * sin(_time * 1.9)
-	if _seat.occupied:
+	if _seat.occupied and not Party.in_menu:
 		push += Input.get_axis("move_left", "move_right") * LEAN
 	var before: float = _speed
 	_speed += (push - PULL * _angle - DAMPING * _speed) * step

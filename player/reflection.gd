@@ -3,9 +3,12 @@ extends Node3D
 ## The wizard as the mirror shows them. It copies the player: head, step, seat and
 ## whatever the hands do. It is not always punctual, and trips bring out its own nature.
 ## Only the mirror's camera sees it, and only then does it move. All of it faces -Z.
+## The wizards of other players (net/guest.gd) are the same thing, seen by everybody.
 
 const GROUP: StringName = &"reflection"
 const SCALE: float = 1.03
+## Visitors are seen by everybody, the mirror included.
+const GUEST_LAYERS: int = 1
 const EYE_HEIGHT: float = 1.6
 ## How quickly it copies the player, sober and with everything the cellar offers.
 const PROMPT: float = 45.0
@@ -79,6 +82,8 @@ const LUTE_AT: Vector3 = Vector3(0.11, 0.81, -0.42)
 const LUTE_TURN: Vector3 = Vector3(0.0, 180.0, -62.0)
 const LUTE_SCALE: float = 0.82
 
+## Somebody else's wizard: nothing of the player's is copied, `state` is set from outside.
+@export var is_guest: bool = false
 @export var player: Player
 @export var buzz: Buzz
 @export var hands: Hands
@@ -87,6 +92,8 @@ const LUTE_SCALE: float = 0.82
 
 ## Set by the mirror: whether anybody can see this.
 var watched: bool = false
+## What the wizard is doing.
+var state: WizardState = WizardState.new()
 
 var _eyes_at: Vector3
 var _yaw: float = 0.0
@@ -118,8 +125,17 @@ var _seat_yaw: float = 0.0
 @onready var _casting: HeldTwin = %Casting
 
 
+## Before the body dresses.
+func _enter_tree() -> void:
+	if is_guest:
+		var body: WizardBody = $Body as WizardBody
+		body.layers = GUEST_LAYERS
+		body.own_clothes = true
+
+
 func _ready() -> void:
-	add_to_group(GROUP)
+	if not is_guest:
+		add_to_group(GROUP)
 	top_level = true
 	_body.scale = Vector3.ONE * SCALE
 	_pose.before_arms = _fill_hands
@@ -127,9 +143,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	_choose_things()
+	if not is_guest:
+		state.read(player, buzz)
+		_choose_things()
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
-	WizardClothes.show_trip(Trips.amount(&"faces"), Trips.amount(&"cosmos"), buzz.redness())
+	WizardClothes.show_trip(Trips.amount(&"faces"), Trips.amount(&"cosmos"), state.redness, _body.own_materials())
 	_copy_player(delta)
 	_body.awake = watched
 	_body.visible = watched
@@ -143,6 +161,11 @@ func _process(delta: float) -> void:
 	_show_trip()
 
 
+## A visitor's clothes.
+func dress(outfit: WizardOutfit) -> void:
+	_body.show_outfit(outfit)
+
+
 ## Called by the mirror: how far the mouth is open, and whether that was uncalled for.
 func speak(mouth: float, rude: bool) -> void:
 	_mouth = mouth
@@ -151,10 +174,15 @@ func speak(mouth: float, rude: bool) -> void:
 
 ## How far it is from being the player's equal in size: 1 when the player is tiny.
 func _towering() -> float:
-	return clampf(remap(player.size, 1.0, Player.TINY_SIZE, 0.0, 1.0), 0.0, 1.0)
+	# A visitor who is tiny really is.
+	if is_guest:
+		return 0.0
+	return clampf(remap(state.size, 1.0, Player.TINY_SIZE, 0.0, 1.0), 0.0, 1.0)
 
 
 func _item() -> HeldItem:
+	if not hands:
+		return null
 	return hands.home.item if hands.home and hands.home.item.held else null
 
 
@@ -165,27 +193,29 @@ func _choose_things() -> void:
 
 
 func _copy_player(delta: float) -> void:
-	var drunk: float = clampf(buzz.total() + Trips.amount(&"sway") * 0.4, 0.0, 1.0)
+	var drunk: float = clampf(state.buzz + state.sway * 0.4, 0.0, 1.0)
 	var rate: float = 1.0 - exp(-lerpf(PROMPT, TARDY, sqrt(drunk)) * delta)
-	var eyes: Vector3 = player.head_position()
-	var look: Vector2 = _look()
-	if player.lean_in:
+	if is_guest:
+		# Late enough already.
+		rate = 1.0
+	var eyes: Vector3 = state.eyes
+	if state.leaning:
 		# The eyes went closer to something, the wizard did not.
-		eyes = player.global_position + Vector3.UP * EYE_HEIGHT
-	elif player.state == Player.State.WALKING:
+		eyes = state.feet + Vector3.UP * EYE_HEIGHT
+	elif state.walking:
 		# A tiny wizard has a reflection that did not take any caps.
-		eyes.y = player.global_position.y + (eyes.y - player.global_position.y) / player.size
+		eyes.y = state.feet.y + (eyes.y - state.feet.y) / state.size
 	if _fresh or eyes.distance_to(_eyes_at) > 1.5:
 		_fresh = false
 		_eyes_at = eyes
-		_yaw = look.y
-		_pitch = look.x
-		_body_yaw = look.y
+		_yaw = state.yaw
+		_pitch = state.pitch
+		_body_yaw = state.yaw
 	_eyes_at = _eyes_at.lerp(eyes, rate)
-	_yaw = lerp_angle(_yaw, look.y, rate)
-	_pitch = lerpf(_pitch, look.x, rate)
-	var seat: Seat = player.seat
-	var seated: bool = seat != null and player.state != Player.State.GETTING_UP
+	_yaw = lerp_angle(_yaw, state.yaw, rate)
+	_pitch = lerpf(_pitch, state.pitch, rate)
+	var seat: Seat = state.seat
+	var seated: bool = seat != null
 	_sitting = move_toward(_sitting, 1.0 if seated and not seat.lying else 0.0, delta * 1.1)
 	_lying = move_toward(_lying, 1.0 if seated and seat.lying else 0.0, delta * 1.0)
 	if seated:
@@ -208,24 +238,17 @@ func _copy_player(delta: float) -> void:
 	_body_yaw = lerp_angle(_body_yaw, goal, 1.0 - exp(-TURN_RATE * delta))
 
 
-## Pitch and yaw of the player's head, without the sway.
-func _look() -> Vector2:
-	var aim: Vector3 = -player.get_viewport_camera().global_basis.z
-	if absf(aim.y) > 0.98:
-		return Vector2(asin(clampf(aim.y, -1.0, 1.0)), _yaw)
-	return Vector2(asin(aim.y), atan2(-aim.x, -aim.z))
-
-
 ## Speed over the floor. A tiny player hurries where the reflection strolls.
 func _going() -> Vector2:
-	if player.state != Player.State.WALKING or player.adrift:
+	if not state.walking or state.adrift:
 		return Vector2.ZERO
-	return Vector2(player.velocity.x, player.velocity.z)
+	return Vector2(state.velocity.x, state.velocity.z)
 
 
 func _place_body(delta: float) -> void:
-	var floor_y: float = player.global_position.y
-	var roll: float = sin(_time * 0.61) * SWAY * buzz.total() * 2.0
+	var floor_y: float = state.feet.y
+	var grown: float = SCALE * (state.size if is_guest else 1.0)
+	var roll: float = sin(_time * 0.61) * SWAY * state.buzz * 2.0
 	var stand: Vector3 = Vector3(_eyes_at.x, floor_y, _eyes_at.z)
 	var facing: Basis = Basis(Vector3.UP, _body_yaw)
 	var sat: float = smoothstep(0.0, 1.0, _sitting)
@@ -236,9 +259,10 @@ func _place_body(delta: float) -> void:
 	if lay > 0.0:
 		var flat: Vector3 = _seat_at + facing * LYING_AT - turn * Vector3(0.0, WizardBody.EYE_HEIGHT * SCALE, 0.0)
 		place_at = place_at.lerp(flat, lay)
-	_body.global_transform = Transform3D(turn.scaled(Vector3.ONE * SCALE), place_at)
+	_body.global_transform = Transform3D(turn.scaled(Vector3.ONE * grown), place_at)
 	_pose.floor_y = floor_y if lay < 0.5 else -INF
 	_body.swing.floor_y = floor_y
+	_body.swing.size = state.size if is_guest else 1.0
 	_body.swing.gravity = 1.0 - lay
 	_body.swing.seat_y = _seat_at.y - SEAT_BELOW_EYES if sat > 0.6 else _seat_at.y - LYING_CLOTH if lay > 0.8 else -INF
 	_body.swing.lying = lay > 0.8
@@ -248,7 +272,7 @@ func _place_body(delta: float) -> void:
 			var foot: Vector3 = LYING_FEET * Vector3(-1.0 if side == WizardPose.LEFT else 1.0, 1.0, 1.0)
 			_pose.feet_at[side] = Transform3D(facing * Basis(Vector3.RIGHT, LYING_FEET_TILT), _seat_at + facing * foot)
 	var crouch: float = 0.0
-	if _sitting + _lying <= 0.0 and not player.adrift:
+	if _sitting + _lying <= 0.0 and not state.adrift:
 		crouch = clampf((EYE_HEIGHT - (_eyes_at.y - floor_y)) / 0.7, 0.0, 1.0)
 	_pose.drop = lerpf(_pose.drop, crouch * CROUCH_DROP, 1.0 - exp(-12.0 * delta))
 	_pose.lean = lerpf(_pose.lean, crouch * CROUCH_LEAN, 1.0 - exp(-12.0 * delta))
@@ -264,11 +288,11 @@ func _place_body(delta: float) -> void:
 func _move(_delta: float) -> void:
 	var going: Vector2 = _going()
 	var speed: float = going.length()
-	if player.adrift:
+	if state.adrift:
 		_body.play(&"Sit_Floor_Idle")
 	elif _sitting > 0.35:
 		_body.play(&"Sit_Chair_Idle")
-	elif player.state == Player.State.WALKING and not player.is_on_floor() and absf(player.velocity.y) > 0.8:
+	elif state.walking and not state.on_floor and absf(state.velocity.y) > 0.8:
 		_body.play(&"Jump_Idle")
 	elif speed > WALKS_ABOVE:
 		var ahead: Vector2 = Vector2(-sin(_body_yaw), -cos(_body_yaw))
@@ -286,8 +310,8 @@ func _move(_delta: float) -> void:
 func _fill_hands(lips: Transform3D) -> void:
 	var delta: float = get_process_delta_time()
 	lips = lips.orthonormalized()
-	var casting: bool = wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
-	var reading: bool = book.is_visible_in_tree()
+	var casting: bool = wand != null and wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
+	var reading: bool = book != null and book.is_visible_in_tree()
 	var item: HeldItem = _item()
 	_stowed = move_toward(_stowed, 1.0 if casting else 0.0, delta * 5.0)
 	_pose.reach[WizardPose.LEFT] = move_toward(_pose.reach[WizardPose.LEFT], 1.0 if reading or item is Lute and not casting else _rests_hand(), delta * 3.5)
@@ -302,6 +326,8 @@ func _fill_hands(lips: Transform3D) -> void:
 		_hands_on_hips()
 	elif _lying > 0.0:
 		_hands_on_belly()
+	if is_guest:
+		return
 	var chest: Transform3D = Transform3D(_body.global_basis.orthonormalized(), _body.global_transform * CHEST)
 	var eyes: Transform3D = player.get_viewport_camera().global_transform.affine_inverse()
 	if reading:
@@ -456,7 +482,7 @@ func _move_face(delta: float) -> void:
 		_puff = 1.0
 	_was_drawing = drawing
 	_puff = move_toward(_puff, 0.0, delta / 1.4)
-	var tired: float = 0.30 * buzz.redness() + 0.22 * float(buzz.levels[&"beer"]) + (0.30 if drawing else 0.0)
+	var tired: float = 0.30 * state.redness + 0.22 * state.beer + (0.30 if drawing else 0.0)
 	var faces: float = Trips.amount(&"faces")
 	_pose.lids = lerpf(_pose.lids, clampf(0.20 + tired + 0.30 * _anger - 0.45 * faces, -0.3, 0.72), 1.0 - exp(-8.0 * delta))
 	_pose.blink = _blink

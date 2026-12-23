@@ -64,6 +64,15 @@ func _process(delta: float) -> void:
 		seated_seconds += delta
 
 
+## Another room begins: whatever was true in the last one is not any more.
+func start_over() -> void:
+	_states.clear()
+	_seat = &""
+	_record = &""
+	_states[_name("time", Climate.phase.id)] = true
+	_states[_name("weather", Climate.weather.id)] = true
+
+
 func is_found(entry: CodexEntry) -> bool:
 	return Progress.has(entry.progress_id())
 

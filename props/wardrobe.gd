@@ -93,23 +93,15 @@ func looked_at() -> WizardGarment:
 
 
 func _recall() -> void:
-	var kept: Dictionary = Progress.recall(SAVE_KEY, {})
+	worn = WizardGarment.worn_from(Progress.recall(SAVE_KEY, {}))
 	for slot: int in PIECES.size():
-		var choices: Array[WizardGarment] = WizardGarment.of_slot(slot)
-		var garment: WizardGarment = choices[0]
-		for choice: WizardGarment in choices:
-			if choice.id == StringName(str(kept.get(slot, ""))):
-				garment = choice
-		worn.append(garment)
-		chosen.append(choices.find(garment))
+		chosen.append(WizardGarment.of_slot(slot).find(worn[slot]))
 	WizardClothes.wear(_outfit_with(null))
 
 
 ## What the wizard would look like with something else on.
 func _outfit_with(garment: WizardGarment) -> WizardOutfit:
-	var outfit: WizardOutfit = WizardClothes.FIRST_OUTFIT.duplicate() as WizardOutfit
-	for each: WizardGarment in worn:
-		each.put_on(outfit)
+	var outfit: WizardOutfit = WizardGarment.outfit_of(worn)
 	if garment:
 		garment.put_on(outfit)
 	return outfit
@@ -161,6 +153,7 @@ func _wear() -> void:
 	for slot: int in worn.size():
 		kept[slot] = String(worn[slot].id)
 	Progress.remember(SAVE_KEY, kept)
+	Events.clothes_changed.emit(kept)
 	_wear_sound.play()
 	_motes.restart()
 	Events.happened.emit(&"dressed")

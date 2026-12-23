@@ -114,6 +114,15 @@ func begin(trip: TripData) -> void:
 	Events.trip_started.emit(trip)
 
 
+## Over at once, without a word: another room begins.
+func start_over() -> void:
+	stage = Stage.NONE
+	strength = 0.0
+	afterglow = 0.0
+	current = null
+	_update_shaders()
+
+
 ## Debug: jumps to the end of the current stage.
 func skip_stage() -> void:
 	match stage:

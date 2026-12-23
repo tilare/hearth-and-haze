@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://ui/controls_page.gd" id="4_controls"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Italic.ttf" id="5_italic"]
 [ext_resource type="PackedScene" path="res://ui/settings_page.tscn" id="6_settings"]
+[ext_resource type="Script" path="res://ui/company_page.gd" id="7_company"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("3_blur")
@@ -42,6 +43,7 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Center/MainPage/Menu"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "Chilling, Paused"
@@ -63,6 +65,13 @@ custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Resume"
+
+[node name="OpenCompany" type="Button" parent="Center/MainPage/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Company"
 
 [node name="OpenSettings" type="Button" parent="Center/MainPage/Menu"]
 unique_name_in_owner = true
@@ -124,6 +133,139 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+text = "Back"
+
+[node name="CompanyPage" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("7_company")
+
+[node name="Menu" type="VBoxContainer" parent="Center/CompanyPage"]
+layout_mode = 2
+custom_minimum_size = Vector2(560, 0)
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/CompanyPage/Menu"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Company"
+horizontal_alignment = 1
+
+[node name="Line" type="HSeparator" parent="Center/CompanyPage/Menu"]
+layout_mode = 2
+
+[node name="Alone" type="VBoxContainer" parent="Center/CompanyPage/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Open" type="Button" parent="Center/CompanyPage/Menu/Alone"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "Open the tower"
+
+[node name="Or" type="Label" parent="Center/CompanyPage/Menu/Alone"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "or visit a friend"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Center/CompanyPage/Menu/Alone"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Typed" type="LineEdit" parent="Center/CompanyPage/Menu/Alone/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+placeholder_text = "Code"
+alignment = 1
+
+[node name="Visit" type="Button" parent="Center/CompanyPage/Menu/Alone/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 52)
+text = "Visit the tower"
+
+[node name="Busy" type="VBoxContainer" parent="Center/CompanyPage/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 14
+
+[node name="BusyLine" type="Label" parent="Center/CompanyPage/Menu/Busy"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+theme_override_fonts/font = ExtResource("5_italic")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[node name="Cancel" type="Button" parent="Center/CompanyPage/Menu/Busy"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "Never mind"
+
+[node name="Together" type="VBoxContainer" parent="Center/CompanyPage/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 12
+
+[node name="Where" type="Label" parent="Center/CompanyPage/Menu/Together"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+horizontal_alignment = 1
+
+[node name="CodeRow" type="HBoxContainer" parent="Center/CompanyPage/Menu/Together"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Code" type="Label" parent="Center/CompanyPage/Menu/Together/CodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.5411765, 1)
+theme_override_font_sizes/font_size = 52
+
+[node name="Copy" type="Button" parent="Center/CompanyPage/Menu/Together/CodeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(120, 48)
+size_flags_vertical = 4
+text = "Copy"
+
+[node name="List" type="VBoxContainer" parent="Center/CompanyPage/Menu/Together"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LeaveCompany" type="Button" parent="Center/CompanyPage/Menu/Together"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+text = "Close the tower"
+
+[node name="Status" type="Label" parent="Center/CompanyPage/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(540, 62)
+theme_override_fonts/font = ExtResource("5_italic")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CompanyBack" type="Button" parent="Center/CompanyPage/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
 text = "Back"
 
 [node name="Night" type="ColorRect" parent="."]

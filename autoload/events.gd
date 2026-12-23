@@ -90,6 +90,11 @@ signal note_played(string: int, from: Vector3)
 ## The room recognized a melody. Props that care react by its id.
 signal melody_played(melody: MelodyData)
 
+## The player put something else on: slot to garment id, as it is saved.
+signal clothes_changed(worn: Dictionary)
+## The pause menu is open while the room carries on, because others are there.
+signal menu_opened(open: bool)
+
 signal codex_entry_found(entry: CodexEntry)
 ## The player opened or closed the Grimoire.
 signal reading_changed(reading: bool)

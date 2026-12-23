@@ -18,6 +18,8 @@ const FLESH: Array[StringName] = [&"skin", &"beard", &"mouth", &"eye"]
 
 @export_flags_3d_render var layers: int = LAYERS
 @export var is_empty: bool = false
+## Another player's wizard, dressed by themselves. Set before this enters the tree.
+@export var own_clothes: bool = false
 
 ## Nobody looks: neither clips nor cloth are worth computing.
 var awake: bool = true:
@@ -54,6 +56,10 @@ func _ready() -> void:
 		swing.active = false
 		_skeleton.add_child(WizardHang.new())
 		_undress()
+	elif own_clothes:
+		_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_own = WizardClothes.new_set(WizardClothes.FIRST_OUTFIT)
+		WizardClothes.dress(_mesh, _own)
 	else:
 		WizardClothes.dress(_mesh)
 	_mesh.set_instance_shader_parameter(&"swell", SWELL)
@@ -68,9 +74,14 @@ func play(clip: StringName, speed: float = 1.0) -> void:
 		_clips.play(clip, BLEND)
 
 
-## Shows an outfit without wearing it. Only for clothes with nobody in them.
+## Changes what is worn. Only for those who do not wear what the player does.
 func show_outfit(outfit: WizardOutfit) -> void:
 	WizardClothes.color(_own, outfit)
+
+
+## Empty for whoever wears what the player wears.
+func own_materials() -> Dictionary[StringName, ShaderMaterial]:
+	return _own
 
 
 func _undress() -> void:

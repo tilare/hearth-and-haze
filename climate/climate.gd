@@ -68,6 +68,17 @@ func _process(delta: float) -> void:
 	_settle(delta)
 
 
+## Another room begins, with a sky of its own in Progress.
+func start_over() -> void:
+	if _sweep:
+		_sweep.kill()
+	_lounging = false
+	_recall()
+	_air_mix = 1.0
+	_blend(weather, weather, air, _air_fields, 1.0)
+	_update_phase()
+
+
 ## How much of a day passes in this many seconds. For anything that grows or dries.
 func days(seconds: float) -> float:
 	return seconds * speed * (LOUNGING_SPEED if _lounging else 1.0) / DAY_SECONDS
