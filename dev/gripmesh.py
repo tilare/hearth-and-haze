@@ -1,6 +1,6 @@
 # Fits the wizard's real skinned hand (handmesh.py) to the real shape of a thing: the pads have to touch, nothing may
 # sink in by more than the flesh gives, and thumb and index finger press from opposite sides. Prints the grips as
-# numbers for dev/arms29.py. Run: python gripmesh.py [names]   (needs numpy; about ten seconds per grip)
+# numbers for dev/arms29.py. Run: bash np.sh gripmesh.py [names]   (needs numpy; about ten seconds per grip)
 import sys,math,time
 import numpy as np
 from handmesh import Hand,rot

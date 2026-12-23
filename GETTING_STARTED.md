@@ -40,4 +40,4 @@ Git cannot merge models and sounds, and Godot scenes only badly.
 - If `TECHNICAL_REFERENCE.md` conflicts, do not merge it by hand: run `python dev/doc.py`, which writes it anew.
 
 ## Only for building models
-Blender 5.3 and Python with numpy. Put their places into `dev/local.sh`, which is not shared; the names are explained in `dev/where.sh`.
+[Blender 5.3](https://www.blender.org/download/), which builds all models, the wizard included. Put its place into `dev/local.sh`, which is not shared; `dev/where.sh` shows how.

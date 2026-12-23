@@ -1,9 +1,9 @@
-# The wizard of the mirror. Build it with: bash go.sh (python make.py kaykit_mage.glb <out.glb>, with bpy 4.5)
+# The wizard of the mirror. Build it with: bash go.sh (blender --background --python make.py -- kaykit_mage.glb <out.glb>, with Blender 5.3)
 # Skeleton and clips: KayKit Adventurers by Kay Lousberg (CC0). Everything else is made here. Z is up, it faces -Y.
 import bpy, sys, math, random
 from mathutils import Vector as V, Matrix
 from math import sin, cos, pi, tau, exp
-src, out = sys.argv[1:3]
+src, out = sys.argv[sys.argv.index('--')+1:][:2]
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src)
 rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 for o in list(bpy.data.objects):
@@ -83,9 +83,10 @@ def part(k):
     kinds.append((len(vs), k))
 bpy.ops.object.mode_set(mode='OBJECT')
 for a in bpy.data.actions:
-    for f in list(a.fcurves):
+  for bag in [g for l in a.layers for t in l.strips for g in t.channelbags]:
+    for f in list(bag.fcurves):
         n = f.data_path.split('"')[1] if '"' in f.data_path else ''
-        if n in gone or 'scale' in f.data_path: a.fcurves.remove(f); continue
+        if n in gone or 'scale' in f.data_path: bag.fcurves.remove(f); continue
         if n == 'hips' and 'location' in f.data_path:
             for q in f.keyframe_points: q.co.y *= K*.96; q.handle_left.y *= K*.96; q.handle_right.y *= K*.96
 # --- materials: solid colors, as in the room
