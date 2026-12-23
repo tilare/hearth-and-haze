@@ -71,7 +71,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Script | Signals |
 |---|---|
 | autoload/progress.gd | `saving` |
-| autoload/settings.gd | `quality_changed` |
+| autoload/settings.gd | `changed(key: StringName)`, `quality_changed` |
 | characters/raven.gd | `landed`, `departed` |
 | characters/talker.gd | `started`, `finished` |
 | codex/codex.gd | `moment_passed(moment: StringName)` |
@@ -192,6 +192,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Opening | . | ui/opening.tscn |  |
 | PauseMenu | . | ui/pause_menu.tscn |  |
 | DebugMenu | . | debug/debug_menu.tscn |  |
+| FrameRate | . | ui/frame_rate.tscn |  |
 
 ### `room/tower_room.tscn`
 
@@ -796,14 +797,22 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`events.gd`** (no class) < Node: Central event bus. Systems emit here so the codex, characters and room can react without knowing about each other.
 
+**`graphics.gd`** Graphics < RefCounted: What the graphics settings mean to the renderer, and the presets made of them. Room, mirror, smoke and breakthrough ask here; the values themselves are in Settings.
+- Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_problem() -> String`
+- Tuning: `CUSTOM = 4`
+
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting.
 - Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`
 - Tuning: `AUTOSAVE_SECONDS = 20.0`
 
-**`settings.gd`** (no class) < Node: Player preferences, saved to user://settings.cfg shortly after a change.
-- Methods: `get_volume(bus: StringName) -> float`, `get_loudness(bus: StringName) -> float`, `set_volume(bus: StringName, volume: float) -> void`, `reset() -> void`
-- State: `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `field_of_view: float`, `fullscreen: bool`, `quality: Quality`
-- Tuning: `SAVE_DELAY = 0.5`, `DEFAULT_VOLUME = 0.8`
+**`setting.gd`** Setting < RefCounted: One line of the settings page: what it is called, which values it may have, and where it is saved. The list of all of them is in Settings; the page, saving and resetting follow from it.
+- Methods: `between(p_low: float, p_high: float, p_step: float, p_format: String = "%d%%", p_factor: float = 100.0) -> Setting`, `from(p_choices: Array[Array], p_is_open: bool = false) -> Setting`, `fit(value: Variant) -> Variant`, `describe(value: float) -> String`
+- State: `key: StringName`, `tab: StringName`, `section: String`, `kind: Kind`, `title: String`, `help: String`, `fallback: Variant`, `low: float`, `high: float`, `step: float`, `format: String`, `factor: float`, `choices: Array[Array]`, `is_open: bool`
+
+**`settings.gd`** (no class) < Node: Player preferences, saved to user://settings.cfg shortly after a change. _describe() lists every one of them; the settings page is built from that list. Keys are here too.
+- Methods: `find(key: StringName) -> Setting`, `value_of(key: StringName) -> Variant`, `put(key: StringName, value: Variant) -> void`, `get_volume(bus: StringName) -> float`, `get_loudness(bus: StringName) -> float`, `set_volume(bus: StringName, volume: float) -> void`, `reset(tab: StringName = &"") -> void`, `bind(action: StringName, event: InputEvent) -> void`, `can_bind(event: InputEvent) -> bool`, `refresh_choices() -> void`
+- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`
+- Tuning: `SAVE_DELAY = 0.5`, `DEFAULT_VOLUME = 0.8`, `NORMAL_WINDOW = 0`
 
 **`wind.gd`** (no class) < Node: Air movement anywhere in the tower. A breeze enters by the balcony arch and fades with distance. The weather changes `strength` from stage 4.
 - Methods: `at(point: Vector3) -> Vector3`
@@ -841,7 +850,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `character: CharacterData`, `idle_gap: Vector2 = Vector2(120.0, 280.0)`
 - Methods: `say(text: String) -> void`, `say_about(topic: StringName, values: Dictionary = {}) -> bool`, `hush() -> void`, `is_room_quiet(seconds: float) -> bool`, `can_be_heard() -> bool`
 - State: `present: bool`, `talking: bool`, `mouth: float`, `quiet_seconds: float`
-- Tuning: `LETTERS_PER_SECOND = 30.0`, `LINE_LETTERS = 32`, `LINGER_SECONDS = 1.7`, `LINGER_PER_LETTER = 0.045`, `FADE_SECONDS = 0.5`, `QUIET_FOR_REACTION = 5.0`, `QUIET_FOR_IDLE = 25.0`, `REACTION_DELAY = Vector2(0.9, 1.9)`, `EARSHOT = 8.5`, `TEXT_SCALE = 0.00092`, `TEXT_DISTANCE = Vector2(0.7, 5.0)`
+- Tuning: `LETTERS_PER_SECOND = 30.0`, `LINE_LETTERS = 32`, `LINGER_SECONDS = 1.7`, `LINGER_PER_LETTER = 0.045`, `FADE_SECONDS = 0.5`, `QUIET_FOR_REACTION = 5.0`, `QUIET_FOR_IDLE = 25.0`, `REACTION_DELAY = Vector2(0.9, 1.9)`, `EARSHOT = 8.5`, `OUTLINE = 18`, `BACKED_OUTLINE = 44`, `TEXT_SCALE = 0.00092`, `TEXT_DISTANCE = Vector2(0.7, 5.0)`
 
 ### `climate/`
 
@@ -1027,7 +1036,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `repo: RefCounted`, `known: Dictionary`, `working: bool`
 - Tuning: `CHECK_EVERY = 300.0`, `CHECK_PAUSE_MSEC = 20000`, `MARGIN = 56.0`, `COLUMN = 600.0`
 
-**`notes.gd`** (no class) < RefCounted: Patch notes, read from the history of the project. The history is the archive. A change is a title and "- " lines saying what is different in the game. The line "Kind: technical" folds it away under "Behind the scenes".
+**`notes.gd`** (no class) < RefCounted: Patch notes, read from the history of the project. The history is the archive. A change is a title and "- " lines saying what is different in the game, sorted under the headings "Added:", "Changed:", "Fixed:" and "Removed:". Lines without one count as changed. The line "Kind: technical" folds it away under "Behind the scenes".
 - Methods: `read(history: String) -> Array[Dictionary]`, `date(when: int) -> String`
 
 **`repo.gd`** (no class) < RefCounted: Everything the launcher does with Git. All of it blocks, so it is called on a thread. It only ever moves forward: no reset, no stash, no force. Whoever has edited something keeps it.
@@ -1216,7 +1225,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
 - State: `watched: bool`
-- Tuning: `GLASS = Vector2(0.80, 1.74)`, `REFLECTION_LAYER = 6`, `OWN_EYES_LAYER = 7`, `FARTHEST = 10.0`, `NEAREST = 0.04`, `SHARPNESS = 1.04`, `SLACK = 0.85`, `TALLEST = 2000.0`, `SHADOWS_FROM = 0.5`, `BOUNCE_CELL = 0.2`, `BEAUTY_SCALE = 0.7`, `INSULT_SHARE = 0.25`, `PROMPT_SECONDS = 2.5`
+- Tuning: `GLASS = Vector2(0.80, 1.74)`, `REFLECTION_LAYER = 6`, `OWN_EYES_LAYER = 7`, `FARTHEST = 10.0`, `NEAREST = 0.04`, `SHARPNESS = 1.04`, `SLACK = 0.85`, `TALLEST = 2000.0`, `SHADOWS_FROM = 0.5`, `BOUNCE_CELL = 0.2`, `INSULT_SHARE = 0.25`, `PROMPT_SECONDS = 2.5`
 
 **`moody_plant.gd`** MoodyPlant < Node3D: Wants water, but not too much; company, but not too eagerly. Treated well for about a day it blooms, and the flower takes on the color of the smoke blown at it.
 - Methods: `is_healthy() -> bool`
@@ -1315,7 +1324,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `height: float = 0.12`, `speed: float = 0.45`
 - Tuning: `FLARE_SECONDS = 0.9`, `FLARE_HOP = 0.09`, `FLARE_GLOW = 1.1`, `DROWSY_GLOW = 0.3`, `CALM_GLOW = 0.55`, `FILM_GLOW = 0.3`, `WALTZ_HOP = 0.14`, `SHY_REACH = 0.95`, `SHY_STEP = 0.55`, `LANDING_REACH = 4.0`
 
-**`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the quality preset.
+**`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
 - Tuning: `MOON_ENERGY = 0.55`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`
 
@@ -1458,12 +1467,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `ui/`
 
-**`controls_page.gd`** ControlsPage < PanelContainer: Every key in the game. Names of keys come from the input map, so they cannot lie.
-- Methods: `key_name(action: StringName) -> String`
+**`controls_page.gd`** ControlsPage < PanelContainer: Every key in the game, under the names it has at the moment. They are changed in the settings.
 - Tuning: `KEYS_WIDTH = 172.0`
 
+**`frame_rate.gd`** (no class) < CanvasLayer: Frames per second in the corner, over every menu, so a setting shows at once what it costs.
+
 **`hud.gd`** Hud < CanvasLayer: Crosshair, interaction prompt, control hints and short remarks.
-- Tuning: `REMARK_SECONDS = 4.5`, `HINT_SECONDS = 5.0`, `SHAPE_SECONDS = 1.6`, `NOTE_SECONDS = 6.0`, `FOCUS_SECONDS = 0.12`
+- Tuning: `REMARK_SECONDS = 4.5`, `HINT_SECONDS = 5.0`, `SHAPE_SECONDS = 1.6`, `NOTE_SECONDS = 6.0`, `FOCUS_SECONDS = 0.12`, `LEAN_SIZE = 24.0`
+
+**`key_names.gd`** KeyNames < RefCounted: What keys are called, read from the input map, so no text can be wrong about them. Texts name actions in braces: "[{interact}] Pet the cat".
+- Methods: `of_action(action: StringName) -> String`, `of_event(event: InputEvent) -> String`, `fill(text: String) -> String`
 
 **`nap.gd`** Nap < CanvasLayer: The Song of the Unfinished Nap: the eyes close, the afternoon moves on without the player, and something falls over to end it.
 - Tuning: `CLOSE_SECONDS = 1.7`, `ASLEEP_SECONDS = 1.7`, `OPEN_SECONDS = 0.9`, `MISSED = 0.06`
@@ -1477,6 +1490,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`pause_menu.gd`** PauseMenu < CanvasLayer: Pauses the game: a small first page, settings, and every key. Esc goes back one page, and from the first page back to the room. Processes even while paused.
 - Methods: `set_open(open: bool) -> void`
 - Tuning: `GOODBYE_SECONDS = 0.7`
+
+**`settings_page.gd`** SettingsPage < CenterContainer: The settings in five tabs. Every row is built from the list in Settings, so a new setting needs nothing here. Pointing at a row explains it at the bottom; what cannot be changed right now is pale and says why.
+- Methods: `open_tab(which: StringName) -> void`, `control(key: StringName) -> Control`, `key_button(action: StringName) -> Button`
+- State: `tab: StringName`
+- Tuning: `TITLE_WIDTH = 330.0`, `VALUE_WIDTH = 80.0`, `ROW_HEIGHT = 44.0`, `KEEP_SECONDS = 10.0`
+
+**`text_backing.gd`** TextBacking < Panel: A dark plate behind a label, just as large as its words. For whoever switched it on in the settings. Fades with the label, being its child.
 
 ### `visions/`
 
@@ -1513,7 +1533,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `materials/blown_glass.gdshader` | Thin blown glass: hardly there from the front, clear at the edge, with a bright reflection. | tint, body, edge |
 | `materials/candle_flame.gdshader` | A small flame on a wick: blue at its foot, clear around the wick, white and gold above, with a tip that wanders. Every flame is four points that all lie on the wick; this spreads them out toward whoever looks. UV is the corner (0 to 1), UV2 the width and height in meters. | white, gold, tip, foot, energy |
 | `materials/eyelid.gdshader` | The cat's eyelids: one furry shell around each eyeball, with an almond-shaped opening cut into it. To blink, its upper edge slides down to the lower one. |  |
-| `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
+| `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
 | `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, size, bar |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
 | `materials/prism_glass.gdshader` | A cut prism: its faces stay flat and crisp, because that is what a prism is. Every face shows other colors, and they wander as one walks past. |  |
@@ -1541,7 +1561,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, noise |
 | `room/water.gdshader` | River and lake, seen from high above: sky on the surface and slow glitter. | deep, sky_color, sun_color, glitter, seconds, **snow_cover** |
 | `room/window_drops.gdshader` | Raindrops on the pane: some sit still, some run down and leave a trail. | amount, size |
-| `smoke/smoke.gdshader` | Smoke with real thickness. The mesh is only a box; every pixel walks through it and adds up the smoke on the way. Puffs and rings are formulas, the other shapes are distance fields baked by dev/smoke.js. Curls bend the space the shape is read from, so a shape grows out of a cloud and comes apart in wisps instead of fading. | volume, noise, depth_texture, box_low, box_size, volume_low, volume_size, tint, thickness, glow, dissolve, form, age, seed, bend, motion, curl, fray, softness, detail, cloud_radius, hoop_a, hoop_b |
+| `smoke/smoke.gdshader` | Smoke with real thickness. The mesh is only a box; every pixel walks through it and adds up the smoke on the way. Puffs and rings are formulas, the other shapes are distance fields baked by dev/smoke.js. Curls bend the space the shape is read from, so a shape grows out of a cloud and comes apart in wisps instead of fading. | **volume_detail**, volume, noise, depth_texture, box_low, box_size, volume_low, volume_size, tint, thickness, glow, dissolve, form, age, seed, bend, motion, curl, fray, softness, detail, cloud_radius, hoop_a, hoop_b |
 | `stars/eyepiece.gdshader` | The inside of a telescope: a round view with a brass rim, and a small mark in the middle. | radius, on_star, stargazing |
 | `stars/star.gdshader` | One star of the dome. INSTANCE_CUSTOM holds its size, twinkle, warmth and highlight. |  |
 | `stars/star_line.gdshader` | Lines between the stars of the dome. |  |
@@ -1648,4 +1668,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-153 scripts, 138 scenes, 63 shaders, 63 interactables, 261 data files.
+159 scripts, 140 scenes, 63 shaders, 63 interactables, 261 data files.

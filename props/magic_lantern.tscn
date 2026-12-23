@@ -230,7 +230,7 @@ shape = SubResource("BoxShape3D_6y60y")
 transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, -0.24341537, 2.33, 2.9973078)
 script = ExtResource("16_5wal6")
 interactable = NodePath("../SheetUse")
-hint = "Mouse to point, click and scroll     Keys to type     Alt + Left to go back     Right mouse to sit back"
+hint = "[Mouse]  Point, click and scroll        [Keys]  Type        [Alt] [Left]  Back one page        [Esc]  Sit back"
 fov = 54.0
 from_seat = true
 

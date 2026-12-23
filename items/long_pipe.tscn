@@ -80,7 +80,7 @@ size = Vector2(0.035, 0.035)
 [node name="LongPipe" type="Node3D" unique_id=824516379]
 script = ExtResource("1_gwjsh")
 weed = ExtResource("2_qdj8q")
-hint = "Hold left mouse to draw, release to exhale     Mouse wheel for a smoke shape     Right mouse to put away"
+hint = "[{use_item}]  Hold to draw, let go to exhale        [Wheel]  Smoke shape        [{put_away}]  Put away"
 rest_position = Vector3(0.13, -0.2, -0.3)
 rest_degrees = Vector3(-4, -24, 0)
 mouth_position = Vector3(0.0, -0.275, 0.07)

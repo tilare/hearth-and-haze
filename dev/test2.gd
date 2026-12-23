@@ -64,14 +64,14 @@ func run() -> void:
 	if part == "settings":
 		var S := root.get_node("Settings"); var pm = main.get_node("PauseMenu"); var b := FileAccess.get_file_as_string(S.PATH)
 		print("  loaded: sens ", S.mouse_sensitivity, " head bob ", S.head_bob, " music ", S.get_volume(&"Music"))
-		await act("pause"); ok(paused and pm.visible, "pause opens")
-		pm.get_node("%Sensitivity").value = 1.7; pm.get_node("%Music").value = .4; pm.get_node("%Voices").value = 0; pm.get_node("%Master").value = .5; pm.get_node("%Flashing").value = .2
+		await act("pause"); ok(paused and pm.visible, "pause opens"); pm.get_node("%OpenSettings").pressed.emit()
+		pm._settings_page.control(&"mouse_sensitivity").value = 1.7; pm._settings_page.control(&"Music").value = .4; pm._settings_page.control(&"Voices").value = 0; pm._settings_page.control(&"Master").value = .5; pm._settings_page.control(&"flashing").value = .2
 		ok(absf(AudioServer.get_bus_volume_db(0) - linear_to_db(.25)) < .1 and is_equal_approx(S.flashing, .2), "master and flash sliders")
 		ok(is_equal_approx(S.mouse_sensitivity, 1.7) and AudioServer.is_bus_mute(AudioServer.get_bus_index("Voices")), "sliders apply")
 		await create_timer(1.0).timeout
 		var c := ConfigFile.new(); c.load(S.PATH); ok(is_equal_approx(c.get_value("controls","mouse_sensitivity"),1.7) and is_equal_approx(c.get_value("audio","Music"),.4), "saved while paused")
 		S._ready(); ok(is_equal_approx(S.get_volume(&"Music"), .4), "reloads")
-		await act("pause"); ok(not paused, "resumes")
+		await act("pause"); await act("pause"); ok(not paused, "resumes")
 		var h: float = pl.get_node("Head").rotation.y; Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		var m := InputEventMouseMotion.new(); m.relative = Vector2(100,0); pl._unhandled_input(m); print("  turned ", h - pl.get_node("Head").rotation.y, " (needs captured mouse; ", Input.mouse_mode, ")")
 		await create_timer(1.0).timeout

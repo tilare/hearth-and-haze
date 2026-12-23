@@ -35,3 +35,9 @@ __pycache__/
 *.tmp
 Thumbs.db
 desktop.ini
+
+# NVIDIA's own files for DLSS: everybody accepts the license and downloads them themselves
+addons/latency_upscaling/bin/nvidia/
+addons/latency_upscaling/bin/.lu_nvidia_download/
+# Copies Godot makes of libraries in use
+~*.dll

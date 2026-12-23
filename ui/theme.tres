@@ -1,6 +1,9 @@
 [gd_resource type="Theme" format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="1_fell"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Italic.ttf" id="2_italic"]
+[ext_resource type="Texture2D" path="res://ui/switch_on.svg" id="3_on"]
+[ext_resource type="Texture2D" path="res://ui/switch_off.svg" id="4_off"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key"]
 content_margin_left = 10.0
@@ -286,20 +289,68 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sheet"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.105882354, 0.0627451, 0.13333334, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.16470589, 0.101960786, 0.20392157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.41960785, 0.24705882, 0.42352942, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 16.0
+expand_margin_top = 44.0
+expand_margin_right = 16.0
+expand_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flat"]
+bg_color = Color(0.16470589, 0.101960786, 0.20392157, 1)
+
 [resource]
 default_font_size = 22
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_flat")
 Button/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
 Button/colors/font_focus_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(1, 0.8156863, 0.5411765, 1)
+Button/colors/font_disabled_color = Color(0.9647059, 0.9019608, 0.78431374, 0.6)
+Button/styles/disabled = SubResource("StyleBoxFlat_jf26r")
 Button/styles/focus = SubResource("StyleBoxFlat_denks")
 Button/styles/hover = SubResource("StyleBoxFlat_rqugq")
 Button/styles/normal = SubResource("StyleBoxFlat_jf26r")
 Button/styles/pressed = SubResource("StyleBoxFlat_6lx7k")
+CheckBox/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+CheckBox/colors/font_hover_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_pressed_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+CheckBox/icons/checked = ExtResource("3_on")
+CheckBox/icons/unchecked = ExtResource("4_off")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_iqtc0")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_7any1")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_7any1")
+CheckBox/styles/normal = SubResource("StyleBoxFlat_7any1")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_7any1")
 CheckButton/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
 CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
 CheckButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 CheckButton/colors/font_pressed_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+CheckButton/icons/checked = ExtResource("3_on")
+CheckButton/icons/checked_disabled = ExtResource("3_on")
+CheckButton/icons/unchecked = ExtResource("4_off")
+CheckButton/icons/unchecked_disabled = ExtResource("4_off")
 CheckButton/styles/focus = SubResource("StyleBoxFlat_iqtc0")
 CheckButton/styles/hover = SubResource("StyleBoxFlat_7any1")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxFlat_3fgq6")
@@ -311,24 +362,43 @@ HSlider/styles/grabber_area = SubResource("StyleBoxFlat_2j8s8")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_mo6nk")
 HSlider/styles/slider = SubResource("StyleBoxFlat_qijjd")
 Label/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+HelpLabel/base_type = &"Label"
+HelpLabel/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 0.8)
+HelpLabel/fonts/font = ExtResource("2_italic")
+HelpLabel/font_sizes/font_size = 23
 KeyLabel/base_type = &"Label"
 KeyLabel/font_sizes/font_size = 18
 KeyLabel/styles/normal = SubResource("StyleBoxFlat_key")
+LineEdit/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+LineEdit/styles/normal = SubResource("StyleBoxFlat_sheet")
 OptionButton/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
 OptionButton/colors/font_focus_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
 OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
 OptionButton/colors/font_pressed_color = Color(1, 0.8156863, 0.5411765, 1)
+OptionButton/colors/font_disabled_color = Color(0.9647059, 0.9019608, 0.78431374, 0.6)
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_qxik8")
 OptionButton/styles/focus = SubResource("StyleBoxFlat_de4b7")
 OptionButton/styles/hover = SubResource("StyleBoxFlat_yipae")
 OptionButton/styles/normal = SubResource("StyleBoxFlat_qxik8")
 OptionButton/styles/pressed = SubResource("StyleBoxFlat_iag4h")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_8v3t1")
 PopupMenu/colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+PopupMenu/colors/font_disabled_color = Color(0.9647059, 0.9019608, 0.78431374, 0.4)
+PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_rqugq")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_0xrcv")
 SectionLabel/base_type = &"Label"
 SectionLabel/colors/font_color = Color(1, 0.8156863, 0.5411765, 1)
 SectionLabel/fonts/font = ExtResource("1_fell")
 SectionLabel/font_sizes/font_size = 30
+TabButton/base_type = &"Button"
+TabButton/font_sizes/font_size = 24
+TabButton/fonts/font = ExtResource("1_fell")
 TitleLabel/base_type = &"Label"
 TitleLabel/font_sizes/font_size = 56
 TitleLabel/fonts/font = ExtResource("1_fell")
+TextEdit/colors/font_readonly_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+TextEdit/styles/read_only = SubResource("StyleBoxFlat_sheet")
+Window/colors/title_color = Color(1, 0.8156863, 0.5411765, 1)
+Window/styles/embedded_border = SubResource("StyleBoxFlat_frame")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_frame")

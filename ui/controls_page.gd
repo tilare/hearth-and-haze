@@ -1,6 +1,6 @@
 class_name ControlsPage
 extends PanelContainer
-## Every key in the game. Names of keys come from the input map, so they cannot lie.
+## Every key in the game, under the names it has at the moment. They are changed in the settings.
 
 ## Section title, then rows: keys (input actions, or plain text) and what they do.
 const SECTIONS: Array[Array] = [
@@ -33,17 +33,13 @@ const SECTIONS: Array[Array] = [
 	["Magic lantern", [
 		[["Mouse", "Keys"], "Go to the page while leaning in"],
 		[["Alt", "←"], "Back one page"],
-		[[&"put_away"], "Sit back and watch"],
+		[[&"pause"], "Sit back and watch"],
 	]],
 	["The rest", [
 		[[&"pause"], "This menu, or out of anything"],
 		[["F1"], "Time, weather and other cheating"],
 	]],
 ]
-const BUTTON_NAMES: Dictionary[int, String] = {
-	MOUSE_BUTTON_LEFT: "Left mouse", MOUSE_BUTTON_RIGHT: "Right mouse",
-	MOUSE_BUTTON_WHEEL_UP: "Wheel", MOUSE_BUTTON_WHEEL_DOWN: "Wheel",
-}
 const KEYS_WIDTH: float = 172.0
 
 @onready var back: Button = %ControlsBack
@@ -51,25 +47,21 @@ const KEYS_WIDTH: float = 172.0
 
 
 func _ready() -> void:
+	_build()
+	Settings.changed.connect(func(key: StringName) -> void:
+		if key == Settings.KEYS:
+			_build())
+
+
+func _build() -> void:
+	for column: Node in _columns.get_children():
+		for line: Node in column.get_children():
+			column.remove_child(line)
+			line.queue_free()
 	for index: int in SECTIONS.size():
 		# Two long sections share the first column, the short ones the second.
 		var column: VBoxContainer = _columns.get_child(0 if index < 2 else 1) as VBoxContainer
 		_add_section(column, SECTIONS[index])
-
-
-static func key_name(action: StringName) -> String:
-	for event: InputEvent in InputMap.action_get_events(action):
-		var key: InputEventKey = event as InputEventKey
-		var button: InputEventMouseButton = event as InputEventMouseButton
-		if key:
-			var code: Key = key.keycode
-			if code == KEY_NONE:
-				code = DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode) \
-						if DisplayServer.get_name() != "headless" else key.physical_keycode
-			return OS.get_keycode_string(code).replace("Escape", "Esc")
-		if button:
-			return BUTTON_NAMES.get(button.button_index, "Mouse")
-	return "?"
 
 
 func _add_section(column: VBoxContainer, section: Array) -> void:
@@ -86,7 +78,7 @@ func _add_section(column: VBoxContainer, section: Array) -> void:
 		keys.add_theme_constant_override("separation", 5)
 		for key: Variant in row[0]:
 			var cap: Label = Label.new()
-			cap.text = key_name(key) if key is StringName else str(key)
+			cap.text = KeyNames.of_action(key) if key is StringName else str(key)
 			if cap.text != "–":
 				cap.theme_type_variation = &"KeyLabel"
 			keys.add_child(cap)

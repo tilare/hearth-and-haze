@@ -5,7 +5,9 @@ render_mode blend_mix, cull_front, depth_draw_never, depth_test_disabled, diffus
 // distance fields baked by dev/smoke.js. Curls bend the space the shape is read from,
 // so a shape grows out of a cloud and comes apart in wisps instead of fading.
 
+// Steps at full detail; Graphics takes fewer on weaker cards.
 const int STEPS = 38;
+global uniform float volume_detail;
 /// Distance at which the baked fields end.
 const float BAND = 0.05;
 const float RING_RADIUS = 0.2;
@@ -180,14 +182,15 @@ void fragment() {
 	}
 
 	vec3 up = normalize((inverse(MODEL_MATRIX) * vec4(0.25, 1.0, 0.3, 0.0)).xyz);
-	float smallest = (end - start) / float(STEPS);
+	int steps = int(float(STEPS) * volume_detail);
+	float smallest = (end - start) / float(steps);
 	float jitter = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	float t = start + smallest * jitter;
 	float clear = 1.0;
 	float light = 0.0;
 	float seen = 0.0;
 	float seen_at = 0.0;
-	for (int i = 0; i < STEPS; i++) {
+	for (int i = 0; i < steps; i++) {
 		vec3 p = local_camera + along * t;
 		float billow;
 		float d = smoke(p, billow);

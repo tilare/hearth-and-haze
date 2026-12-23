@@ -272,4 +272,4 @@ func _spare_the_room(hidden: bool) -> void:
 
 
 func _apply_quality() -> void:
-	_place.set_shader_parameter("passage_steps", 80 if Settings.quality == Settings.Quality.MAX_BEAUTY else 54)
+	_place.set_shader_parameter("passage_steps", Graphics.PASSAGE_STEPS[Settings.smoke])

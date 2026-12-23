@@ -4,7 +4,9 @@ render_mode unshaded, blend_mix, cull_front, depth_draw_never, depth_test_disabl
 // walks through it and adds up flame. The fire is one body whose top is torn into tongues
 // by noise that climbs through it. Its floor is y = 0 of the mesh.
 
+// Steps at full detail; Graphics takes fewer on weaker cards.
 const int STEPS = 30;
+global uniform float volume_detail;
 
 uniform sampler3D noise : filter_linear, repeat_enable;
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
@@ -79,12 +81,13 @@ void fragment() {
 		discard;
 	}
 
-	float stride = (end - start) / float(STEPS);
+	int steps = int(float(STEPS) * volume_detail);
+	float stride = (end - start) / float(steps);
 	float jitter = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	float t = start + stride * jitter;
 	float clear = 1.0;
 	vec3 light = vec3(0.0);
-	for (int i = 0; i < STEPS; i++) {
+	for (int i = 0; i < steps; i++) {
 		vec3 p = local_camera + along * t;
 		float warm = heat(p);
 		float amount = smoothstep(0.0, 0.10, warm);

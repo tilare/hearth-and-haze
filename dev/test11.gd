@@ -33,7 +33,7 @@ func t_opening() -> void:
 	o._curve = Curve3D.new(); o._time = 0; o._glide = 0; o._notes_played = 0; hints.clear(); o.begin(); await secs(.3); ok(o._line.text in o.LINES, "another line the next time"); await key(KEY_W); await secs(1.5); await key(KEY_W); ok(o.stage == 3 and hints.is_empty(), "a second key skips the glide, no hint again")
 func t_menu() -> void:
 	var m = main.get_node("PauseMenu"); var S = root.get_node("Settings"); await act("pause"); ok(paused and m._main_page.visible and not m._settings_page.visible, "first page"); ok("of 80" in m._now.text, m._now.text.replace("\n", " / "))
-	m.get_node("%OpenSettings").pressed.emit(); ok(m._settings_page.visible and not m._main_page.visible, "settings"); m.get_node("%FieldOfView").value = 90; m.get_node("%Sensitivity").value = 2.0; ok(S.field_of_view == 90.0, "field of view"); await act("pause"); ok(paused and m._main_page.visible, "Esc goes back one page")
+	m.get_node("%OpenSettings").pressed.emit(); ok(m._settings_page.visible and not m._main_page.visible, "settings"); m._settings_page.control(&"field_of_view").value = 90; m._settings_page.control(&"mouse_sensitivity").value = 2.0; ok(S.field_of_view == 90.0, "field of view"); await act("pause"); ok(paused and m._main_page.visible, "Esc goes back one page")
 	m.get_node("%OpenControls").pressed.emit(); ok(m._controls_page.visible, "controls"); var caps := []
 	for l in m._controls_page.find_children("*","Label",true,false): caps.append(l.text)
 	ok("E" in caps and "Shift" in caps and "Space" in caps and "Esc" in caps and "Right mouse" in caps and not "?" in caps, "real key names"); await act("pause"); await act("pause"); ok(not paused and not m.visible, "and out"); await secs(12); ok(absf(pl._camera.fov - 90) < 1, "wider view %.1f" % pl._camera.fov)
@@ -51,7 +51,7 @@ func t_venom() -> void:
 	T.begin(trip); T._elapsed = 29.9; await secs(1); T._elapsed = 134.9; await secs(1); T._elapsed = 25.0; await secs(2); ok(not &"came_back" in seen, "nobody comments at once"); await secs(8); ok(&"came_back" in seen and not pl.adrift and not b.visible, "came back by itself"); T._elapsed = 59.9; await secs(.5); ok(not T.is_active(), "over")
 	N("Armchair").get_node("Interactable").interact(); await secs(1.6); T.begin(trip); T._elapsed = 29.9; await secs(1); await act("jump"); ok(pl.state == 2 and b.cover == 1.0, "stays in the chair"); T._finish(); await secs(1); await act("jump"); await secs(1.2); ok(pl.state == 0, "gets up afterwards")
 	var Pr = root.get_node("Progress"); Pr._found["toad_nectar_given"] = true; Pr._found["codex/toad_nectar"] = true; Pr._write(); Pr._found.clear(); Pr._ready(); ok(Pr.has("toad_venom_given") and Pr.has("codex/toad_venom"), "an old save keeps its vial")
-	ok(root.get_node("Settings").fullscreen and main.get_node("PauseMenu").get_node("%Fullscreen").text == "Fullscreen", "fullscreen by default")
+	ok(root.get_node("Settings").value_of(&"window_mode") == 0, "fullscreen by default")
 
 # Which places come, what is understood there, and that both are remembered.
 func t_places() -> void:

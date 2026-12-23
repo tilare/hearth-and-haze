@@ -33,6 +33,7 @@ Everything included is CC0, under an open font or open source license, or made f
 | [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) (Kay Lousberg), the Mage's skeleton and animations only | The wizard in the mirror; the model itself is made for this project | CC0 | `player/wizard/wizard.glb`, source in `dev/wizard28/` |
 | [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) (Igino Marini), regular, italic and small caps | Grimoire text | SIL Open Font License (file included); may be shared with the game, not sold alone | `assets/fonts/im_fell_english/` |
 | [Godot CEF](https://github.com/dsh0416/godot-cef) 2.2.1 (Delton Ding) | Browser of the magic lantern; contains Chromium | MIT (license file included); Chromium: BSD and other open source licenses | `addons/godot_cef/` |
+| [Godot Latency & Upscaling](https://github.com/M-Rocchinotti/godot-latency-upscaling) 1.0.0 (M. Rocchinotti), adapted to Godot 4.8 | DLSS | MIT (license file included). NVIDIA's own files are not part of the project; everybody downloads them in the settings after accepting NVIDIA's license | `addons/latency_upscaling/` |
 
 All models in the game are made for this project; the stock models it began with (Quaternius, KayKit) are gone.
 

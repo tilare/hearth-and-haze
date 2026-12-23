@@ -186,7 +186,7 @@ shape = SubResource("SphereShape3D_nrmcx")
 transform = Transform3D(1, 0, 0, 0, 0.9951975, 0.097888276, 0, -0.097888276, 0.9951975, 0, 1.23, 1.22)
 script = ExtResource("22_3q8gk")
 interactable = NodePath("../Interactable")
-hint = "Wheel to choose a fish     Click to tap the glass     Right mouse to step back"
+hint = "[Wheel]  Choose a fish        [{use_item}]  Tap the glass        [{put_away}]  Step back"
 fov = 50.0
 
 [node name="SplashSound" type="AudioStreamPlayer3D" parent="." unique_id=464796024]

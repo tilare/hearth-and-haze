@@ -1,7 +1,10 @@
 extends SceneTree
 var out := ProjectSettings.globalize_path("res://dev/s4_")
 var pl; var main: Node; var tr; var C; var P := "TowerRoom/Props/"
-func _initialize() -> void: run()
+# --windowed is not enough: the project's own fullscreen wins over it, on the user's screen
+func aside() -> void:
+	var size := OS.get_environment("SIZE"); root.mode = Window.MODE_WINDOWED; root.size = Vector2i(int(size.get_slice("x",0)), int(size.get_slice("x",1))) if size else Vector2i(1280,720); root.position = Vector2i(-5000,200)
+func _initialize() -> void: aside(); run()
 func secs(s: float) -> void: await create_timer(s).timeout
 func snap(n: String) -> void:
 	await process_frame; await process_frame

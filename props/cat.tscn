@@ -177,7 +177,7 @@ transform = Transform3D(0.3786328, 0.7002267, -0.6052436, 0, 0.6539307, 0.756554
 script = ExtResource("12_lha0i")
 interactable = NodePath("../Interactable")
 fov = 62
-hint = "[Left mouse]  Pet the cat, hold to keep going        [Right mouse]  Leave it in peace"
+hint = "[{use_item}]  Pet the cat, hold to keep going        [{put_away}]  Leave it in peace"
 
 [node name="Waterable" type="Node3D" parent="." unique_id=2066910783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)

@@ -122,7 +122,7 @@ The first time, GitHub asks you to sign in, because the project is private. From
 | `G` | The Grimoire |
 | `Esc` | Settings and all controls |
 
-The settings can soften trips, flashing and swaying, or turn them off. If the game runs slowly, choose the quality **High** there.
+The settings can soften trips, flashing and swaying, or turn them off. If the game runs slowly, choose a lower preset there, or switch on upscaling: FSR 2 works on every card, DLSS on NVIDIA RTX cards.
 
 ## Working on it
 

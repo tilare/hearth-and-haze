@@ -8,6 +8,7 @@ const SHAPE_SECONDS: float = 1.6
 const NOTE_SECONDS: float = 6.0
 ## The prompt and crosshair ease in and out instead of blinking.
 const FOCUS_SECONDS: float = 0.12
+const LEAN_SIZE: float = 24.0
 
 var _tween: Tween
 var _seat_tween: Tween
@@ -36,6 +37,10 @@ var _at_ease: bool = false
 @onready var _lean_panel: Control = %LeanPanel
 @onready var _lean_text: RichTextLabel = %LeanText
 @onready var _lean_hint: Label = %LeanHint
+@onready var _get_up_text: String = _seat_hint.text
+@onready var _note_text: String = _note.text
+## Everything that grows with the text size, and how large it is in the scene.
+@onready var _first_sizes: Dictionary[Label, int] = _measure()
 
 
 func _ready() -> void:
@@ -46,6 +51,11 @@ func _ready() -> void:
 	_note.modulate.a = 0.0
 	_lean_panel.hide()
 	_refresh()
+	Settings.changed.connect(_on_setting_changed)
+	for key: StringName in [&"text_size", Settings.KEYS]:
+		_on_setting_changed(key)
+	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note]:
+		TextBacking.new(label)
 	Events.focus_changed.connect(_on_focus_changed)
 	Events.seated_changed.connect(_on_seated_changed)
 	Events.remarked.connect(_on_remarked)
@@ -65,6 +75,26 @@ func _notification(what: int) -> void:
 		show()
 
 
+func _measure() -> Dictionary[Label, int]:
+	var sizes: Dictionary[Label, int] = {}
+	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note, _lean_hint]:
+		sizes[label] = label.get_theme_font_size("font_size")
+	return sizes
+
+
+func _on_setting_changed(key: StringName) -> void:
+	match key:
+		&"text_size":
+			for label: Label in _first_sizes:
+				label.add_theme_font_size_override("font_size", roundi(_first_sizes[label] * Settings.text_size))
+			for style: String in ["normal", "bold"]:
+				_lean_text.add_theme_font_size_override(style + "_font_size", roundi(LEAN_SIZE * Settings.text_size))
+		Settings.KEYS:
+			_seat_hint.text = KeyNames.fill(_get_up_text)
+			_note.text = KeyNames.fill(_note_text)
+			_refresh()
+
+
 func _on_focus_changed(interactable: Interactable) -> void:
 	_focused = interactable
 	_refresh()
@@ -79,7 +109,7 @@ func _on_lean_changed(lean: LeanIn) -> void:
 	_leaning = lean != null
 	_lean_panel.visible = _leaning
 	if lean:
-		_lean_hint.text = lean.hint
+		_lean_hint.text = KeyNames.fill(lean.hint)
 		# The panel takes the place of whatever was being said.
 		if _tween:
 			_tween.kill()
@@ -131,7 +161,7 @@ func _refresh() -> void:
 	_focus_tween.tween_property(_crosshair, "modulate:a", brightness, FOCUS_SECONDS)
 	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.prompt else 0.0, FOCUS_SECONDS)
 	if _focused and _focused.prompt:
-		_prompt.text = "[E]  %s" % _focused.prompt
+		_prompt.text = "[%s]  %s" % [KeyNames.of_action(&"interact"), _focused.prompt]
 	else:
 		_focus_tween.chain().tween_callback(func() -> void: _prompt.text = "")
 		if _at_ease:
@@ -164,7 +194,7 @@ func _on_remarked(text: String) -> void:
 func _on_hinted(text: String) -> void:
 	if _adrift:
 		return
-	_controls.text = text
+	_controls.text = KeyNames.fill(text)
 	_controls_tween = _flash(_controls, _controls_tween, HINT_SECONDS)
 
 

@@ -23,6 +23,14 @@ const GREEN: Color = Color(0.62, 0.86, 0.60)
 const ROSE: Color = Color(0.95, 0.58, 0.55)
 const QUIET: Color = Color(0.80, 0.72, 0.74)
 
+## How each kind of change is called and colored.
+const KINDS: Dictionary[String, Array] = {
+	"added": ["New", Color(1.0, 0.816, 0.541)],
+	"changed": ["Changed", Color(0.80, 0.68, 0.93)],
+	"fixed": ["Fixed", Color(0.62, 0.86, 0.60)],
+	"removed": ["Removed", Color(0.95, 0.58, 0.55)],
+}
+
 const LINES: Array[String] = [
 	"Nothing is due today.",
 	"The cat has been in charge. It went fine.",
@@ -45,7 +53,9 @@ var _last_check: int = 0
 var _entries: Array[Dictionary] = []
 var _incoming: PackedStringArray = []
 var _unread: PackedStringArray = []
+## What was opened or closed by hand, and what is open right now.
 var _unfolded: Dictionary[String, bool] = {}
+var _open: Dictionary[String, bool] = {}
 var _memory: ConfigFile = ConfigFile.new()
 var _time: float = 0.0
 
@@ -333,6 +343,8 @@ func _write_notes() -> void:
 	for entry: Dictionary in _entries:
 		groups[0 if _incoming.has(entry.id) else 1 if _unread.has(entry.id) else 2].entries.append(entry)
 	_notes.clear()
+	var plain: Array[Dictionary] = _entries.filter(func(entry: Dictionary) -> bool: return not entry.technical)
+	var latest: Dictionary = plain[0] if not plain.is_empty() else {}
 	for group: Dictionary in groups:
 		if group.entries.is_empty():
 			continue
@@ -346,27 +358,59 @@ func _write_notes() -> void:
 			if entry.technical:
 				hidden.append(entry)
 			else:
-				_write_entry(entry, CREAM)
+				# What is new lies open. Of the old, only the latest, if there is nothing newer.
+				_write_entry(entry, CREAM, group.id != "earlier" or name == "All changes" and entry == latest)
 		if not hidden.is_empty():
 			var open: bool = _unfolded.get(group.id, false)
+			_open[group.id] = open
 			_notes.push_meta(group.id, RichTextLabel.META_UNDERLINE_ON_HOVER)
 			_write("Behind the scenes: %s  %s\n" % [_amount(hidden.size(), "change"), "(hide)" if open else "(show)"], _italic, 19, QUIET)
 			_notes.pop()
 			_write("\n", _regular, 8, CREAM)
 			if open:
 				for entry: Dictionary in hidden:
-					_write_entry(entry, QUIET)
+					_write_entry(entry, QUIET, false)
 		_write("\n", _regular, 12, CREAM)
 	await get_tree().process_frame
 	_notes.get_v_scroll_bar().value = place
 
 
-func _write_entry(entry: Dictionary, color: Color) -> void:
-	_write(entry.title + "\n", _regular, 23, color)
-	_write("%s, %s, build %d\n" % [entry.who, Notes.date(entry.when), entry.build], _italic, 17, QUIET)
-	for line: String in entry.lines:
-		_write("  \u2022  " + line + "\n", _regular, 19, color.lerp(QUIET, 0.35))
-	_write("\n", _regular, 11, color)
+## A change: its title opens and closes it. Closed, it says in one line how much is in it.
+func _write_entry(entry: Dictionary, color: Color, is_open: bool) -> void:
+	var sections: Dictionary[String, PackedStringArray] = entry.sections
+	is_open = _unfolded.get(entry.id, is_open)
+	_open[entry.id] = is_open
+	_notes.push_meta(entry.id, RichTextLabel.META_UNDERLINE_ON_HOVER)
+	_write(entry.title + "\n", _regular, 24, color)
+	_notes.pop()
+	_write("%s  \u00b7  build %d  \u00b7  %s\n" % [Notes.date(entry.when), entry.build, entry.who], _italic, 17, QUIET)
+	if is_open:
+		for kind: String in sections:
+			_write("\n", _regular, 6, color)
+			_write(KINDS[kind][0] + "\n", _capitals, 20, KINDS[kind][1])
+			# Two columns, so that long lines stay clear of the bullets.
+			_notes.push_table(2)
+			_notes.set_table_column_expand(0, false)
+			_notes.set_table_column_expand(1, true)
+			for line: String in sections[kind]:
+				_notes.push_cell()
+				_write("\u2022", _regular, 19, KINDS[kind][1])
+				_notes.pop()
+				_notes.push_cell()
+				_write(line, _regular, 18, color.lerp(QUIET, 0.25))
+				_notes.pop()
+			_notes.pop()
+			_write("\n", _regular, 4, color)
+	elif not sections.is_empty():
+		var first: bool = true
+		for kind: String in sections:
+			var text: String = "%d %s" % [sections[kind].size(), str(KINDS[kind][0]).to_lower()]
+			_write(text if first else "     " + text, _regular, 17, KINDS[kind][1])
+			first = false
+		_write("\n", _regular, 17, color)
+	_write("\n", _regular, 7, color)
+	_notes.add_hr(100, 1, Color(EDGE, 0.8))
+	_write("\n", _regular, 9, color)
 
 
 ## Plain text, never markup: whatever somebody wrote into a change is shown as it is.
@@ -508,6 +552,8 @@ func _build() -> void:
 	_notes.position = Vector2(30, 22)
 	_notes.size = Vector2(474, 566)
 	_notes.add_theme_constant_override("line_separation", 2)
+	_notes.add_theme_constant_override("table_h_separation", 10)
+	_notes.add_theme_constant_override("table_v_separation", 5)
 	var grabber: StyleBoxFlat = _box(BRASS, Color.TRANSPARENT, 0, 4)
 	var groove: StyleBoxFlat = _box(Color(NIGHT, 0.6), Color.TRANSPARENT, 0, 4)
 	groove.content_margin_left = 4
@@ -517,7 +563,7 @@ func _build() -> void:
 	for look: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		scroll.add_theme_stylebox_override(look, grabber)
 	_notes.meta_clicked.connect(func(id: Variant) -> void:
-		_unfolded[str(id)] = not _unfolded.get(str(id), false)
+		_unfolded[str(id)] = not _open.get(str(id), false)
 		_write_notes())
 	panel.add_child(_notes)
 

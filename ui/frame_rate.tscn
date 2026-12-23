@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/frame_rate.gd" id="1_rate"]
+
+[node name="FrameRate" type="CanvasLayer"]
+process_mode = 3
+layer = 11
+script = ExtResource("1_rate")
+
+[node name="Number" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 120.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22

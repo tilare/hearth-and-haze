@@ -14,7 +14,7 @@ const BULGE: float = 0.012
 ## How far below its reading position the book starts.
 const DROP: float = 0.36
 const HALF_PAGE: float = 0.09
-const HINT: String = "Mouse wheel to turn the page     A / D for the next section     Right mouse to close"
+const HINT: String = "[Wheel]  Turn the page        [{move_left}] [{move_right}]  Next section        [{put_away}]  Close"
 
 @export var player: Player
 

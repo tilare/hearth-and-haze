@@ -54,7 +54,7 @@ rings = 9
 
 [node name="WateringCan" type="Node3D" unique_id=1308018630]
 script = ExtResource("1_v5dku")
-hint = "[Left mouse]  Hold to pour        [Right mouse]  Put away"
+hint = "[{use_item}]  Hold to pour        [{put_away}]  Put away"
 rest_position = Vector3(0.27, -0.36, -0.52)
 rest_degrees = Vector3(6, 10, 0)
 mouth_position = Vector3(0.15, -0.28, -0.56)

@@ -57,7 +57,7 @@ rings = 9
 
 [node name="Teacup" type="Node3D" unique_id=1904889925]
 script = ExtResource("1_ve0ep")
-hint = "Hold left mouse to sip     Right mouse to put away"
+hint = "[{use_item}]  Hold to sip        [{put_away}]  Put away"
 rest_position = Vector3(0.225, -0.27, -0.47)
 rest_degrees = Vector3(4, 8, 0)
 mouth_position = Vector3(-0.01, -0.145, -0.25)

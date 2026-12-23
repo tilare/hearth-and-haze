@@ -18,23 +18,16 @@ var _sections: Array[VBoxContainer] = []
 @onready var _panel: Control = %Panel
 @onready var _columns: HBoxContainer = %Columns
 @onready var _scroll: ScrollContainer = %Scroll
-@onready var _fps: Label = %Fps
 
 
 func _ready() -> void:
 	_panel.hide()
-	_fps.hide()
 	if not OS.is_debug_build():
 		queue_free()
 		return
 	_build()
 	_arrange()
 	get_viewport().size_changed.connect(_arrange)
-
-
-func _process(_delta: float) -> void:
-	if _fps.visible:
-		_fps.text = "%d fps" % int(Engine.get_frames_per_second())
 
 
 func _input(event: InputEvent) -> void:
@@ -65,7 +58,7 @@ func press(text: String) -> void:
 
 func _build() -> void:
 	_add_section("General")
-	_add_button("Show fps", func() -> void: _fps.visible = not _fps.visible)
+	_add_button("Show fps", func() -> void: Settings.show_fps = not Settings.show_fps)
 	_add_button("Switch quality", _switch_quality)
 	_add_button("Reset position", func() -> void: player.respawn())
 	_add_button("Finish slow changes", func() -> void: Events.slow_changes_skipped.emit())
@@ -183,8 +176,9 @@ func _forget_post() -> void:
 
 
 func _switch_quality() -> void:
-	Settings.quality = ((Settings.quality + 1) % Settings.Quality.size()) as Settings.Quality
-	Events.remarked.emit("Quality: %s" % ["High", "Max Beauty"][Settings.quality])
+	var is_high: bool = Settings.quality == Settings.Quality.HIGH
+	Settings.quality = Settings.Quality.MAX_BEAUTY if is_high else Settings.Quality.HIGH
+	Events.remarked.emit("Quality: %s" % ("Max Beauty" if is_high else "High"))
 
 
 func _switch_time_speed() -> void:

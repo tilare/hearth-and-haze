@@ -158,7 +158,7 @@ shape = SubResource("BoxShape3D_ud2dv")
 transform = Transform3D(1, 0, 0, 0, 0.73994005, 0.67267287, 0, -0.67267287, 0.73994005, 0, 1.2, 0.64)
 script = ExtResource("7_s7h0d")
 interactable = NodePath("../Interactable")
-hint = "Mouse wheel to flip     A / D to change style     Click to play     Right mouse to step back"
+hint = "[Wheel]  Flip        [{move_left}] [{move_right}]  Change style        [{use_item}]  Play        [{put_away}]  Step back"
 
 [node name="FlipSound" type="AudioStreamPlayer3D" parent="." unique_id=2131076750]
 unique_name_in_owner = true

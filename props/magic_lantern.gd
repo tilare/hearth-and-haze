@@ -122,7 +122,9 @@ func _input(event: InputEvent) -> void:
 		return
 	var key: InputEventKey = event as InputEventKey
 	var button: InputEventMouseButton = event as InputEventMouseButton
-	if event.is_action_pressed("put_away") or event.is_action_pressed("pause"):
+	# If putting away was given a letter, that letter still has to reach the page.
+	var is_typed: bool = key != null and not event.is_action("pause")
+	if (event.is_action_pressed("put_away") and not is_typed) or event.is_action_pressed("pause"):
 		_lean.leave()
 	elif button and button.button_index == MOUSE_BUTTON_XBUTTON1:
 		if button.pressed:
@@ -130,7 +132,7 @@ func _input(event: InputEvent) -> void:
 	elif key and key.keycode == KEY_LEFT and key.alt_pressed:
 		if key.pressed:
 			_picture.go_back()
-	elif not event.is_action("put_away"):
+	elif is_typed or not event.is_action("put_away"):
 		_picture.take_input(event)
 	get_viewport().set_input_as_handled()
 

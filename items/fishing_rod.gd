@@ -43,10 +43,10 @@ const FULL_LINES: Array[String] = [
 	"You have one like it already. It understands, and goes home.",
 	"The globe is full of those. This one gets to go home.",
 ]
-const CAST_HINT: String = "Hold left mouse to reel in     Right mouse to leave the rod in its holder"
-const BITE_HINT: String = "Hold left mouse to reel it in"
-const KEEP_HINT: String = "Left mouse to keep it"
-const RETURN_HINT: String = "Left mouse to send it back"
+const CAST_HINT: String = "[{use_item}]  Hold to reel in        [{put_away}]  Leave the rod in its holder"
+const BITE_HINT: String = "[{use_item}]  Hold to reel it in"
+const KEEP_HINT: String = "[{use_item}]  Keep it"
+const RETURN_HINT: String = "[{use_item}]  Send it back"
 
 @export_group("Showing a catch")
 @export var show_position: Vector3 = Vector3(0.2, -0.38, -0.42)

@@ -22,6 +22,6 @@ func _initialize() -> void:
 	if OS.get_cmdline_user_args().has("--all"):
 		var k := {build=54, newest=57, behind=3, ahead=2, files=PackedStringArray(["room/tower_room.tscn","props/cat.tscn","main.tscn"]), branch="idea", trouble="batch response: This repository exceeded its LFS budget. The account responsible should purchase more data packs"}
 		for n in S: if n not in ["CHECKING","UPDATING"]: win.known = k.merged({state=S[n]}); win._show_state(); await snap(n.to_lower())
-		win._unfolded.merge({"incoming":true,"unread":true,"earlier":true}, true); win._write_notes(); await snap("unfolded")
+		win._unfolded.merge({"incoming":true,"unread":true,"earlier":true}, true); win._write_notes(); await snap("unfolded"); win._unfolded.clear(); win._write_notes(); await process_frame; await process_frame; win._notes.get_v_scroll_bar().value = 9999; await snap("bottom"); win._unread = PackedStringArray([win._entries[0].id]); win._write_notes(); win._notes.get_v_scroll_bar().value = 0; await snap("unread")
 		win.working = true; win._show_progress(0, 126000000, 356000000); await snap("downloading"); win._show_progress(2,0,0); await snap("preparing"); win.working = false
 	quit()

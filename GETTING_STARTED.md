@@ -27,6 +27,8 @@ It is a full copy of the project, so one can work in it too. For that, install G
 - If the launcher itself is ever broken: `Play.bat -Simple` updates and starts the game without it.
 - Your save, settings and Grimoire are yours alone. They are not in the project.
 
+- **DLSS** (NVIDIA RTX cards only): in the game, Esc, Settings, Graphics, "Install DLSS". It shows NVIDIA's license, downloads about 280 MB once you accept it, and works from the next start on. Without it, FSR 2 does nearly the same on every card.
+
 ## Sharing a change
 ```
 git pull --rebase
@@ -34,11 +36,14 @@ git add -A
 git commit
 git push
 ```
-What you write there is the patch note the other one reads in the launcher: a title, an empty line, then what is different in the game.
+What you write there is the patch note the other one reads in the launcher: a title, an empty line, then what is different in the game, one short line each, sorted under `Added:`, `Changed:`, `Fixed:` and `Removed:` (only those you need).
 ```
 A softer cat
 
-- The cat is softer.
+Added:
+- The cat can be scratched behind the ears.
+
+Changed:
 - It purrs for longer.
 ```
 If nothing changed in the game itself, add the line `Kind: technical`; the launcher folds it away.

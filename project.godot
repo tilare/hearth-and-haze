@@ -352,12 +352,20 @@ shape_previous={
 
 common/physics_interpolation=true
 
+[latency_upscaling]
+
+reflex/mode=0
+
 [rendering]
 
 anti_aliasing/quality/msaa_3d=1
 
 [shader_globals]
 
+volume_detail={
+"type": "float",
+"value": 1.0
+}
 snow_cover={
 "type": "float",
 "value": 0.0

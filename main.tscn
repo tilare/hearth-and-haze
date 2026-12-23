@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/frame_rate.tscn" id="frame_rate"]
 [ext_resource type="PackedScene" path="res://room/environment.tscn" id="1_efxa6"]
 [ext_resource type="PackedScene" path="res://climate/weather_effects.tscn" id="2_272bh"]
 [ext_resource type="PackedScene" path="res://room/tower_room.tscn" id="3_ycdy4"]
@@ -61,3 +62,5 @@ hud = NodePath("../Hud")
 player = NodePath("../Player")
 tricks = NodePath("../Player/Head/Camera/Mouth")
 weather_effects = NodePath("../WeatherEffects")
+
+[node name="FrameRate" parent="." instance=ExtResource("frame_rate")]

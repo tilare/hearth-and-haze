@@ -6,7 +6,7 @@ import os, re, sys, glob, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SKIP = ('dev/', '.godot/', 'assets/')
+SKIP = ('dev/', '.godot/', 'assets/', 'addons/latency_upscaling/')
 
 
 def files(pattern):

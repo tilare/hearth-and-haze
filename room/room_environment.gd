@@ -1,6 +1,6 @@
 class_name RoomEnvironment
 extends Node3D
-## Sky, sun, moon and fog, following Climate. Also applies the quality preset.
+## Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 
 ## Where the sun and moon are during the day: clock, compass angle east of north,
 ## and height above the horizon, the last two in degrees.
@@ -37,6 +37,10 @@ func _ready() -> void:
 	Events.lightning_flashed.connect(_on_lightning)
 	Events.meteor_passed.connect(_on_meteor)
 	_apply_quality()
+	Settings.changed.connect(func(key: StringName) -> void:
+		if key == &"brightness":
+			_apply_brightness())
+	_apply_brightness()
 
 
 func _process(delta: float) -> void:
@@ -139,20 +143,9 @@ func _on_meteor(head: Vector3, tail: Vector3, strength: float) -> void:
 
 
 func _apply_quality() -> void:
-	var beauty: bool = Settings.quality == Settings.Quality.MAX_BEAUTY
-	_environment.ssil_enabled = beauty
-	_environment.ssr_enabled = beauty
+	Graphics.apply(_environment, get_viewport())
 
-	RenderingServer.gi_set_use_half_resolution(not beauty)
-	RenderingServer.environment_set_sdfgi_ray_count(
-			RenderingServer.ENV_SDFGI_RAY_COUNT_64 if beauty else RenderingServer.ENV_SDFGI_RAY_COUNT_16)
-	RenderingServer.environment_set_volumetric_fog_volume_size(160 if beauty else 96, 128 if beauty else 64)
-	RenderingServer.directional_shadow_atlas_set_size(4096, true)
-	var filter: RenderingServer.ShadowQuality = (
-			RenderingServer.SHADOW_QUALITY_SOFT_HIGH if beauty else RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM)
-	RenderingServer.directional_soft_shadow_filter_set_quality(filter)
-	RenderingServer.positional_soft_shadow_filter_set_quality(filter)
 
-	var viewport: Viewport = get_viewport()
-	viewport.positional_shadow_atlas_size = 4096
-	viewport.msaa_3d = Viewport.MSAA_4X if beauty else Viewport.MSAA_2X
+func _apply_brightness() -> void:
+	_environment.adjustment_enabled = not is_equal_approx(Settings.brightness, 1.0)
+	_environment.adjustment_brightness = Settings.brightness

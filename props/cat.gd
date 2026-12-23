@@ -63,7 +63,7 @@ const MOVED_LINES: Array[String] = [
 	"A cat, in a new place, in an old position.",
 	"You did not hear it move. It would like you to think about that.",
 ]
-const LAP_HINT: String = "[E]  Pet the cat, hold to keep going"
+const LAP_HINT: String = "[{interact}]  Pet the cat, hold to keep going"
 const LAP_LINE: String = "There is a cat on you. You live here now."
 const HUNT_LINES: Array[String] = [
 	"The cat has caught it. The cat has caught nothing. The cat is satisfied.",

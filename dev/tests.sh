@@ -9,6 +9,7 @@ D="isolated/save/Godot/app_userdata/Hearth & Haze"
 { go test6 save1 save; go test6 save2 save; echo "garbage [[[" > "$D/progress.cfg"; go test6 save3 save; } &
 { go test8 keep1 keep; go test8 keep2 keep; } &
 { go test9 skeep1 skeep; go test9 skeep2 skeep; } &
+each test13 setup page keys texts
 each test12 rod catches keepsakes globe mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower
 each test11 lantern board meteors opening menu venom places wand ward small
 each test7 course doses tiny edge orb toad
@@ -21,7 +22,7 @@ each test3 items unlock dragon
 each test2 fire seats records settings
 each test walls balcony moves props
 wait
-for p in walls balcony moves props fire seats records settings items unlock dragon clock weathers glass tap debug codex book course doses tiny edge orb toad cat skull raven plant voices keep1 keep2 lute phrases stars door skeep1 skeep2 hang daylight vale clear porch tea sips bumps brush smoke lantern board meteors opening menu venom places wand ward small rod catches keepsakes globe mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|user dir" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done
+for p in walls balcony moves props fire seats records settings items unlock dragon clock weathers glass tap debug codex book course doses tiny edge orb toad cat skull raven plant voices keep1 keep2 lute phrases stars door skeep1 skeep2 hang daylight vale clear porch tea sips bumps brush smoke lantern board meteors opening menu venom places wand ward small rod catches keepsakes globe mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower setup page keys texts; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|user dir" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done
 
 # saving: three real launches on one save, the last with a damaged file
 for p in save1 save2 save3; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|WARNING: Progress" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done

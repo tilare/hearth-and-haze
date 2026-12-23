@@ -32,7 +32,7 @@ const LINES: Array[String] = [
 	"There is weather, and you are above most of it.",
 	"The chair has kept your shape.",
 ]
-const FIRST_HINT: String = "W A S D to wander     E to use things     G for the Grimoire     Esc for everything else"
+const FIRST_HINT: String = "[{move_forward}] [{move_left}] [{move_back}] [{move_right}]  Wander        [{interact}]  Use things        [{grimoire}]  Grimoire        [Esc]  Everything else"
 
 var stage: Stage = Stage.WAITING
 

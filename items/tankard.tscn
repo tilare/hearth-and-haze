@@ -33,7 +33,7 @@ shader_parameter/stir = 0.0
 
 [node name="Tankard" type="Node3D" unique_id=1500743866]
 script = ExtResource("1_5bvv1")
-hint = "Hold left mouse to drink     Right mouse to put away"
+hint = "[{use_item}]  Hold to drink        [{put_away}]  Put away"
 rest_position = Vector3(0.235, -0.315, -0.5)
 rest_degrees = Vector3(4, -36, 0)
 mouth_position = Vector3(-0.02, -0.17, -0.29)

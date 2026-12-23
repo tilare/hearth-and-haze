@@ -82,7 +82,7 @@ size = Vector2(0.035, 0.035)
 
 [node name="Joint" type="Node3D" unique_id=35015612]
 script = ExtResource("1_fp6qu")
-hint = "Hold left mouse to draw, release to exhale     Right mouse to put away"
+hint = "[{use_item}]  Hold to draw, let go to exhale        [{put_away}]  Put away"
 rest_position = Vector3(0.17, -0.17, -0.4)
 rest_degrees = Vector3(-3, 73, 0)
 mouth_position = Vector3(0, -0.099, -0.145)

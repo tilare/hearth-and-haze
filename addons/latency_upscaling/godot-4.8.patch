@@ -1,0 +1,69 @@
+diff --git a/src/dlss/streamline.cpp b/src/dlss/streamline.cpp
+index 3f5710e..8f97369 100644
+--- a/src/dlss/streamline.cpp
++++ b/src/dlss/streamline.cpp
+@@ -245,7 +245,7 @@ bool Streamline::load(const std::wstring &runtime_dir, const std::string &projec
+ 	pref.featuresToLoad = features.data();
+ 	pref.numFeaturesToLoad = static_cast<uint32_t>(features.size());
+ 	pref.engine = sl::EngineType::eCustom;
+-	pref.engineVersion = "Godot 4.7";
++	pref.engineVersion = "Godot 4.8";
+ 	static std::string project;
+ 	project = project_id; // Streamline may keep the pointer
+ 	pref.projectId = project.c_str(); // per project: latency_upscaling/dlss/project_id or derived from its name
+diff --git a/src/godot/bootstrap.cpp b/src/godot/bootstrap.cpp
+index 81e0c12..aedd0d9 100644
+--- a/src/godot/bootstrap.cpp
++++ b/src/godot/bootstrap.cpp
+@@ -50,6 +50,12 @@ bool vulkan_rendering_expected(std::string &why, bool *forward_plus = nullptr) {
+ 			driver = next;
+ 		}
+ 	}
++	// Godot 4.8 keeps the arguments it used itself out of get_cmdline_args().
++	const std::wstring whole = GetCommandLineW();
++	if (whole.find(L" --headless") != std::wstring::npos) {
++		why = "headless: no Vulkan device, nothing to upscale";
++		return false;
++	}
+ 	if (method == "gl_compatibility" || method == "dummy") {
+ 		why = std::string("the ") + method.utf8().get_data() + " renderer does not use Vulkan";
+ 		return false;
+@@ -326,9 +332,9 @@ void bootstrap_core() {
+ 	if (!settings.enabled) {
+ 		const auto it = g_state.resolved.source_of.find(keys::ENABLED);
+ 		g_state.hook_reason = "disabled by " + (it != g_state.resolved.source_of.end() ? it->second : std::string("settings"));
+-	} else if (major != 4 || minor != 7) {
+-		// The hook depends on 4.7 internals (volk's loader call, device-creation order).
+-		g_state.hook_reason = "Godot " + g_state.godot_version + " is not supported: this build targets Godot 4.7.x";
++	} else if (major != 4 || minor != 8) {
++		// The hook depends on 4.8 internals (volk's loader call, device-creation order).
++		g_state.hook_reason = "Godot " + g_state.godot_version + " is not supported: this build targets Godot 4.8.x";
+ 	} else if (g_state.late_load) {
+ 		g_state.hook_reason =
+ 				"the addon was loaded after the Vulkan device was created (added while the editor was running): restart the editor to activate it";
+diff --git a/src/godot/upscaler.cpp b/src/godot/upscaler.cpp
+index fb8bffa..db742f9 100644
+--- a/src/godot/upscaler.cpp
++++ b/src/godot/upscaler.cpp
+@@ -48,10 +48,10 @@ const StringName &upscaled_name() {
+ 	return name;
+ }
+ 
+-// Scene UBO offsets in Godot 4.7.2 (float build, MAX_RENDER_VIEWS 2): RenderSceneDataRD::UBO,
++// Scene UBO offsets in Godot 4.8 (16 more than in 4.7, for reflection_color; float build, MAX_RENDER_VIEWS 2): RenderSceneDataRD::UBO,
+ // render_scene_data_rd.h:118-184. taa_frame_count is Godot's frame_number % phase_count.
+-constexpr uint32_t UBO_TAA_FRAME_COUNT_OFFSET = 2820;
+-constexpr uint32_t UBO_TAA_JITTER_OFFSET = 2824;
++constexpr uint32_t UBO_TAA_FRAME_COUNT_OFFSET = 2836;
++constexpr uint32_t UBO_TAA_JITTER_OFFSET = 2840;
+ 
+ // Godot's geometric conventions, proven by tests/upscaler_tests.gd: a projection jitter of +j
+ // render pixels (texture orientation, Y down) moves the rendered content by +j, and velocity is
+@@ -121,6 +121,7 @@ Ref<Compositor> world_environment_compositor(Window *root) {
+ LatencyUpscalingEffect::LatencyUpscalingEffect() {
+ 	set_effect_callback_type(EFFECT_CALLBACK_TYPE_POST_TRANSPARENT);
+ 	set_needs_motion_vectors(true);
++	set_access_resolved_depth(true); // since 4.8 the resolved depth only reaches effects that ask for it
+ }
+ 
+ void LatencyUpscalingEffect::_render_callback(int32_t p_effect_callback_type, RenderData *p_render_data) {

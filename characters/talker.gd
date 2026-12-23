@@ -23,6 +23,9 @@ const QUIET_FOR_IDLE: float = 25.0
 const REACTION_DELAY: Vector2 = Vector2(0.9, 1.9)
 const EARSHOT: float = 8.5
 ## The text keeps the same size on screen up to this far away.
+## Text floating in the room gets a thick dark rim instead of a backing.
+const OUTLINE: int = 18
+const BACKED_OUTLINE: int = 44
 const TEXT_SCALE: float = 0.00092
 const TEXT_DISTANCE: Vector2 = Vector2(0.7, 5.0)
 
@@ -252,7 +255,8 @@ func _lay_out(text: String) -> void:
 func _place_label() -> void:
 	var camera: Camera3D = _camera()
 	var distance: float = global_position.distance_to(camera.global_position)
-	var size: float = TEXT_SCALE * clampf(distance, TEXT_DISTANCE.x, TEXT_DISTANCE.y) / _label.pixel_size
+	var size: float = TEXT_SCALE * clampf(distance, TEXT_DISTANCE.x, TEXT_DISTANCE.y) / _label.pixel_size * Settings.text_size
+	_label.outline_size = BACKED_OUTLINE if Settings.text_backing else OUTLINE
 	_label.global_transform = Transform3D(camera.global_basis.orthonormalized().scaled(Vector3.ONE * size), global_position)
 
 

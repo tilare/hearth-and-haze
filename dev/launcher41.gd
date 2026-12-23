@@ -22,9 +22,11 @@ func _initialize() -> void:
 	r = at("behind"); f = r.look(); ok("behind by two", f.state == S.BEHIND and f.behind == 2 and f.build == 1 and f.newest == 3, f)
 	var all := Notes.read(r.history()); ok("all notes known before updating", all.size() == 3, all)
 	var e: Dictionary = all[1]; ok("title, person, build", e.title == "A softer cat" and e.who == "Tester" and e.build == 2, e)
-	ok("two lines, wrapped one joined, no trailer", e.lines == PackedStringArray(["The cat is softer.", "It purrs, and goes on purring for longer."]), e.lines)
+	ok("two lines, wrapped one joined, no trailer", e.sections.changed == PackedStringArray(["The cat is softer.", "It purrs, and goes on purring for longer."]), e.sections)
 	ok("technical one marked", all[0].technical and not all[1].technical and not all[2].technical, all)
-	ok("brackets stay as written", all[0].lines[0] == "Nothing to see [b]here[/b].", all[0].lines)
+	ok("brackets stay as written", all[0].sections.changed[0] == "Nothing to see [b]here[/b].", all[0].sections)
+	var sorted: Dictionary = Notes.read("\u001eabc\u001f\u001fTester\u001f0\u001fMore\u001fFixed:\n- One.\n\nAdded:\n- Two, on\n  two rows.\n- Three.\n\nCo-Authored-By: S <s@example.invalid>")[0].sections
+	ok("sorted under headings, new things first", sorted.keys() == ["added", "fixed"] and sorted.added == PackedStringArray(["Two, on two rows.", "Three."]) and sorted.fixed == PackedStringArray(["One."]), sorted)
 	ok("changes between two versions", r.between("HEAD", Repo.NEWEST).size() == 2 and r.between("HEAD", Repo.NEWEST).has(all[0].id))
 	var steps: Array = []; r.progressed = func(s, d, a): steps.append([s, d, a])
 	var old := r.head(); f = r.update(); ok("updates", f.state == S.CURRENT and not f.launcher_changed, f)

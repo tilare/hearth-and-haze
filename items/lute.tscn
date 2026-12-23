@@ -92,7 +92,7 @@ mesh = SubResource("SphereMesh_kh8mi")
 [node name="Lute" type="Node3D" unique_id=1422059254]
 script = ExtResource("1_d76k0")
 notes = Array[AudioStream]([ExtResource("2_81y7i"), ExtResource("3_w7l7a"), ExtResource("4_ye17d"), ExtResource("5_yv7jq"), ExtResource("6_2qws1"), ExtResource("7_bk2bv"), ExtResource("8_gn037"), ExtResource("9_iwpt2")])
-hint = "[1] to [8]  Play        [Left mouse]  Strum        [Right mouse]  Put away"
+hint = "[1] to [8]  Play        [{use_item}]  Strum        [{put_away}]  Put away"
 rest_position = Vector3(0.37142187, -0.4318431, -0.4735358)
 rest_degrees = Vector3(-47.821426, 2.9788854, 66.293076)
 mouth_position = Vector3(0.35142183, -0.33684307, -0.4335358)

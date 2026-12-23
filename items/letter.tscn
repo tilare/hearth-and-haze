@@ -20,7 +20,7 @@ shader_parameter/emission_energy = 0.0
 
 [node name="Letter" type="Node3D" unique_id=2034925676]
 script = ExtResource("1_s47r2")
-hint = "[Left mouse]  Hold closer or lower        [Wheel]  Other letters        [Right mouse]  Put away"
+hint = "[{use_item}]  Hold closer or lower        [Wheel]  Other letters        [{put_away}]  Put away"
 rest_position = Vector3(0.17, -0.2, -0.42)
 rest_degrees = Vector3(-24, -14, -4)
 mouth_position = Vector3(0, -0.012, -0.27)

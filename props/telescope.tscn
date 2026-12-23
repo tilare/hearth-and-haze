@@ -240,7 +240,7 @@ shape = SubResource("BoxShape3D_52pxr")
 transform = Transform3D(-1, 0, 0, 0, 0.99503714, -0.09950374, 0, -0.09950374, -0.99503714, 0, 1.4, 1.3)
 script = ExtResource("10_mxlgp")
 interactable = NodePath("../Interactable")
-hint = "[Mouse]  Look around     [Wheel]  Zoom     [Left mouse]  Join stars     [Space]  Wipe the lens     [Right mouse]  Step back"
+hint = "[Mouse]  Look around     [Wheel]  Zoom     [{use_item}]  Join stars     [{jump}]  Wipe the lens     [{put_away}]  Step back"
 fov = 26.0
 
 [node name="Eyepiece" type="CanvasLayer" parent="." unique_id=324510117]

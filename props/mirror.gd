@@ -34,18 +34,16 @@ const BOUNCE_CELL: float = 0.2
 const SOLID: Array[StringName] = [&"Fireplace", &"Armchair", &"OrbAlcove", &"Wardrobe", &"Shell", &"Floor", &"Roof"]
 ## Places on the glass, by column and row, that are looked for behind solid things.
 const PLACES: Vector2i = Vector2i(3, 5)
-## On the most beautiful setting the picture is drawn smaller and blown up again.
-const BEAUTY_SCALE: float = 0.7
 ## One line in this many is an insult, and never two in a row.
 const INSULT_SHARE: float = 0.25
 ## The prompt stays this long, and then leaves the view to whoever is in it.
 const PROMPT_SECONDS: float = 2.5
 const CHAT: StringName = &"chat"
 const INSULT: StringName = &"insult"
-## Look and weather change these while the game runs.
+## Look, weather and settings change these while the game runs.
 const COPIED: Array[StringName] = [
 	&"ambient_light_color", &"ambient_light_energy", &"fog_light_color", &"fog_density",
-	&"fog_sky_affect",
+	&"fog_sky_affect", &"sdfgi_enabled", &"ssao_enabled",
 ]
 
 ## Whether the picture is being drawn.
@@ -172,6 +170,8 @@ func _copy_air() -> void:
 		_air.ssr_enabled = false
 		_air.ssil_enabled = false
 		_air.volumetric_fog_enabled = false
+		# The view it ends up in is brightened already.
+		_air.adjustment_enabled = false
 		_air.sdfgi_cascades = 1
 		_air.sdfgi_min_cell_size = BOUNCE_CELL
 		_eye.environment = _air
@@ -198,7 +198,7 @@ func _choose_size(camera: Camera3D) -> void:
 func _fit() -> void:
 	var height: float = minf(get_tree().root.size.y * SHARPNESS * SIZES[_size], TALLEST)
 	_view.size = PROPORTION * maxi(roundi(height / PROPORTION.y), 1)
-	_view.scaling_3d_scale = BEAUTY_SCALE if Settings.quality == Settings.Quality.MAX_BEAUTY and _size == SIZES.size() - 1 else 1.0
+	_view.scaling_3d_scale = Graphics.MIRROR_SCALE[Settings.mirror] if _size == SIZES.size() - 1 else 1.0
 	_view.positional_shadow_atlas_size = SHADOWS.y if SIZES[_size] >= SHADOWS_FROM else SHADOWS.x
 
 

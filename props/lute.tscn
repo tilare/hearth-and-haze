@@ -91,7 +91,7 @@ interactable = NodePath("../../Interactable")
 [node name="Lute" type="Node3D" parent="Visual/Home" unique_id=1422059254 instance=ExtResource("4_dm03b")]
 script = ExtResource("5_3lf8m")
 notes = Array[AudioStream]([ExtResource("6_00jc1"), ExtResource("7_gqrfv"), ExtResource("8_ip50y"), ExtResource("9_i18gi"), ExtResource("10_q0d8w"), ExtResource("11_43lrs"), ExtResource("12_j4h6f"), ExtResource("13_goiee")])
-hint = "[1] to [8]  Play        [Left mouse]  Strum        [Right mouse]  Put away"
+hint = "[1] to [8]  Play        [{use_item}]  Strum        [{put_away}]  Put away"
 rest_position = Vector3(0.37142187, -0.4318431, -0.4735358)
 rest_degrees = Vector3(-47.821426, 2.9788854, 66.293076)
 mouth_position = Vector3(0.35142183, -0.33684307, -0.4335358)
