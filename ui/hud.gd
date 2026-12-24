@@ -187,7 +187,7 @@ func _refresh_seat_hint() -> void:
 
 ## News of the room does not reach whoever is elsewhere.
 func _on_remarked(text: String) -> void:
-	if _adrift:
+	if _adrift or Party.shown.is_echo:
 		return
 	_remark.text = text
 	_tween = _flash(_remark, _tween, REMARK_SECONDS)

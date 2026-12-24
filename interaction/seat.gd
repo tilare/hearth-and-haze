@@ -15,6 +15,12 @@ signal occupied_changed(occupied: bool)
 ## For the reflection in the mirror: stretched out rather than sitting up.
 @export var lying: bool = false
 
+## Sitting on something flat, with the legs folded, instead of on a chair.
+@export var cross_legged: bool = false
+
+## Returns why nobody can sit here right now, or nothing. Set by the prop.
+var refusal: Callable
+
 var occupied: bool = false:
 	set(value):
 		if occupied == value:
@@ -25,8 +31,21 @@ var occupied: bool = false:
 
 
 func _ready() -> void:
-	interactable.interacted.connect(func() -> void: Party.room.claim(self, Events.seat_requested.emit.bind(self)))
+	interactable.interacted.connect(_on_interacted)
 	Party.room.share_use(self)
+
+
+func _on_interacted() -> void:
+	var why: String = refusal.call() if refusal.is_valid() else ""
+	if why:
+		Events.remarked.emit(why)
+		return
+	Party.room.claim(self, Events.seat_requested.emit.bind(self))
+
+
+## Whether the player or another wizard sits here.
+func is_busy() -> bool:
+	return occupied or interactable.taken
 
 
 ## Whether the player is using it. See SharedRoom.
@@ -36,7 +55,11 @@ func is_used() -> bool:
 
 ## Another wizard began or stopped using it.
 func set_taken(taken: bool) -> void:
+	if interactable.taken == taken:
+		return
 	interactable.taken = taken
+	# The cushion gives way under anybody.
+	Party.shown.echo(occupied_changed.emit.bind(taken))
 
 
 ## Yaw that faces along the eye point's -Z.

@@ -87,6 +87,11 @@ func _process(delta: float) -> void:
 				_arrive_home()
 
 
+## Nothing in it, on its way to it, or in front of it.
+func is_free() -> bool:
+	return state == State.EMPTY and not _is_occupied()
+
+
 func take(new_home: ItemHome) -> void:
 	if new_home == home:
 		return

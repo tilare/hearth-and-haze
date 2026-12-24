@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/garden_chair.res" id="made_garden_chair"]
+[ext_resource type="Script" path="res://props/plain_seat.gd" id="1"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interaction/seat.gd" id="3"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="BoxShape3D" id="solid0"]
+size = Vector3(0.5, 0.44, 0.48)
+
+[sub_resource type="BoxShape3D" id="solid1"]
+size = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="BoxShape3D" id="use"]
+size = Vector3(0.66, 0.96, 0.6)
+
+[node name="GardenChair" type="Node3D"]
+script = ExtResource("1")
+lines = Array[String](["The other chair. It does not rock, and is at peace with that.", "A chair for company. Today the company is you.", "Two chairs, one lantern, one valley. The arithmetic of a good evening."])
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Chair" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("made_garden_chair")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.22, 0)
+shape = SubResource("solid0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.69, -0.22)
+shape = SubResource("solid1")
+
+[node name="Use" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+id = &"garden_chair"
+prompt = "Sit in the other chair"
+reach = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.48, 0)
+shape = SubResource("use")
+
+[node name="Seat" type="Node3D" parent="." node_paths=PackedStringArray("eye", "exit", "interactable")]
+script = ExtResource("3")
+eye = NodePath("../Eye")
+exit = NodePath("../Exit")
+interactable = NodePath("../Use")
+yaw_limit = 3.14159
+rest_pitch = -0.10472
+
+[node name="Eye" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 0, 1.16, 0)
+
+[node name="Exit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.02, 0.62)
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 2.0
+sound = ExtResource("snd_bump_wood")
+volume_db = -16.0

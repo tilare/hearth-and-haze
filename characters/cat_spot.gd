@@ -13,6 +13,8 @@ const LIKED: float = 4.0
 @export var hates: Array[StringName] = []
 ## A lap is only there while somebody sits, so the cat never wanders to it by itself.
 @export var is_lap: bool = false
+## A seat in the same place. Whoever comes first has it.
+@export var seat: Seat
 
 
 func _ready() -> void:
@@ -21,6 +23,6 @@ func _ready() -> void:
 
 
 func appeal() -> float:
-	if hates.any(Codex.holds):
+	if hates.any(Codex.holds) or seat and seat.is_busy():
 		return 0.0
 	return charm * (LIKED if likes.any(Codex.holds) else 1.0)

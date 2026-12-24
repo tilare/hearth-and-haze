@@ -202,7 +202,7 @@ func _load_record(record: RecordData) -> void:
 
 ## The needle jumps a groove. The record forgives, but repeats itself.
 func _skip_groove(_push: Vector3, strength: float) -> void:
-	if not _busy and _music.playing:
+	if not _busy and _music.playing and not Party.shown.is_echo:
 		Party.room.ask(self, &"skip", [strength])
 
 

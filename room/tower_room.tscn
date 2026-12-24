@@ -74,7 +74,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/084.res" id="round_084"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/085.res" id="round_085"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/086.res" id="round_086"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/087.res" id="round_087"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/088.res" id="round_088"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/089.res" id="round_089"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/090.res" id="round_090"]
@@ -83,10 +82,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/093.res" id="round_093"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/094.res" id="round_094"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/095.res" id="round_095"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/096.res" id="round_096"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/097.res" id="round_097"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/098.res" id="round_098"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/099.res" id="round_099"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/108.res" id="round_108"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/109.res" id="round_109"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/111.res" id="round_111"]
@@ -134,7 +129,6 @@
 [ext_resource type="Material" path="res://materials/leather.tres" id="12_cpqg3"]
 [ext_resource type="Script" path="res://room/window_drops.gd" id="12_qnil1"]
 [ext_resource type="Shader" path="res://trips/rug.gdshader" id="13_4604h"]
-[ext_resource type="Material" path="res://materials/wood_light.tres" id="13_ep12e"]
 [ext_resource type="PackedScene" path="res://props/fireplace.tscn" id="14_j2orv"]
 [ext_resource type="PackedScene" path="res://props/armchair.tscn" id="16_r7wqv"]
 [ext_resource type="PackedScene" path="res://props/cat.tscn" id="17_wpjlu"]
@@ -160,9 +154,12 @@
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="37_yrjju"]
 [ext_resource type="PackedScene" path="res://props/small_door.tscn" id="39_qnil1"]
 [ext_resource type="Script" path="res://characters/cat_spot.gd" id="42_jo22s"]
-[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
 [ext_resource type="PackedScene" path="res://props/wardrobe.tscn" id="wardrobe_30"]
+[ext_resource type="PackedScene" path="res://props/stool.tscn" id="stool_48"]
+[ext_resource type="PackedScene" path="res://props/hearth_cushion.tscn" id="hearth_cushion_48"]
+[ext_resource type="PackedScene" path="res://props/garden_chair.tscn" id="garden_chair_48"]
+[ext_resource type="PackedScene" path="res://props/window_seat.tscn" id="window_seat_48"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_sage.res" id="cushion_sage_48"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhn1t"]
 size = Vector3(1.5, 1.7, 0.02)
@@ -197,9 +194,6 @@ shader_parameter/color_1 = Color(0.64705884, 0.48235294, 0.65882355, 1)
 shader_parameter/color_2 = Color(0.2627451, 0.13725491, 0.2627451, 1)
 shader_parameter/color_3 = Color(0.8509804, 0.5803922, 0.24705882, 1)
 shader_parameter/color_4 = Color(0.41960785, 0.20784314, 0.3764706, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_flaqh"]
-size = Vector3(0.42, 0.42, 0.42)
 
 [node name="TowerRoom" type="Node3D" unique_id=346103529]
 physics_interpolation_mode = 2
@@ -243,6 +237,12 @@ material = ExtResource("2_pucur")
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.101219, 1.95, -4.101219)
 operation = 2
 size = Vector3(1.5, 1.7, 2)
+material = ExtResource("2_pucur")
+
+[node name="NicheCut" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.79716, 0.78, -3.79716)
+operation = 2
+size = Vector3(1.5, 0.68, 1.2)
 material = ExtResource("2_pucur")
 
 [node name="WindowCut2" type="CSGBox3D" parent="Shell"]
@@ -594,7 +594,7 @@ material_override = ExtResource("2_pucur")
 mesh = ExtResource("round_080")
 
 [node name="Window" type="Node3D" parent="." unique_id=353568007]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9597979, 1.95, -3.9597979)
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.22850, 1.95, -4.22850)
 
 [node name="Glass" type="MeshInstance3D" parent="Window" unique_id=792618463]
 material_override = ExtResource("8_qnil1")
@@ -629,11 +629,6 @@ mesh = ExtResource("round_085")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_086")
-
-[node name="Sill" type="MeshInstance3D" parent="Window" unique_id=873844362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0.2)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_087")
 
 [node name="Body" type="StaticBody3D" parent="Window" unique_id=949161110]
 collision_mask = 0
@@ -734,34 +729,6 @@ mesh = ExtResource("made_rug")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.014, -0.45)
 material_override = ExtResource("12_cpqg3")
 mesh = ExtResource("round_095")
-
-[node name="Stool" type="StaticBody3D" parent="Decor" unique_id=1185728988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 3)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Decor/Stool" unique_id=1767077061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-shape = SubResource("BoxShape3D_flaqh")
-
-[node name="Part" type="MeshInstance3D" parent="Decor/Stool" unique_id=2104353913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0)
-material_override = ExtResource("13_ep12e")
-mesh = ExtResource("round_096")
-
-[node name="Part2" type="MeshInstance3D" parent="Decor/Stool" unique_id=71712660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.14)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_097")
-
-[node name="Part3" type="MeshInstance3D" parent="Decor/Stool" unique_id=701464435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12124356, 0.18, -0.07)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_098")
-
-[node name="Part4" type="MeshInstance3D" parent="Decor/Stool" unique_id=210575930]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12124356, 0.18, -0.07)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_099")
 
 [node name="Chandelier" parent="Decor" unique_id=1632907070 type="MeshInstance3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, 0)
@@ -1102,16 +1069,17 @@ charm = 1.2
 likes = Array[StringName]([&"fire_lit", &"weather:snowfall", &"weather:blizzard"])
 
 [node name="WindowSill" type="Marker3D" parent="CatSpots" unique_id=1557497490]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -3.8, 1.097, -3.8)
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -3.4083, 0.525, -4.0871)
 gizmo_extents = 0.3
 script = ExtResource("42_jo22s")
 likes = Array[StringName]([&"weather:rain", &"weather:snowfall", &"time:morning"])
 
-[node name="Stool" type="Marker3D" parent="CatSpots" unique_id=198605947]
+[node name="Stool" type="Marker3D" parent="CatSpots" unique_id=198605947 node_paths=PackedStringArray("seat")]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 1.6, 0.42, 3)
 gizmo_extents = 0.3
 script = ExtResource("42_jo22s")
 charm = 0.8
+seat = NodePath("../../Props/Stool/Seat")
 likes = Array[StringName]([&"buzz:beer"])
 
 [node name="Wardrobe" type="Marker3D" parent="CatSpots" unique_id=984544169]
@@ -1153,10 +1121,10 @@ likes = Array[StringName]([&"fish"])
 [node name="Furnishings" parent="." instance=ExtResource("90_furn")]
 
 [node name="RockingChair" parent="Props" instance=ExtResource("91_chair")]
-transform = Transform3D(-0.99619, 0, 0.08716, 0, 1, 0, -0.08716, 0, -0.99619, 1.6, 0, -7)
+transform = Transform3D(-0.99619, 0, 0.08716, 0, 1, 0, -0.08716, 0, -0.99619, 1.35, 0, -7)
 
 [node name="TableLantern" parent="Props" instance=ExtResource("92_lantern")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0, -6.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -7.25)
 
 [node name="Outside" parent="." instance=ExtResource("outside_43")]
 
@@ -1194,10 +1162,20 @@ transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 4.36, 0.
 [node name="Mirror" parent="Props" instance=ExtResource("mirror_27")]
 transform = Transform3D(-0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, -0.906308, -2.08351, 0, 4.4681)
 
-[node name="Bump" type="Node3D" parent="Decor/Stool" node_paths=PackedStringArray("body")]
-script = ExtResource("bump_script")
-body = NodePath("..")
-rocks_body_meshes = true
-tilt = 2.4
-sound = ExtResource("snd_bump_wood")
-volume_db = -16.0
+[node name="Stool" parent="Props" node_paths=PackedStringArray("cat_spot") instance=ExtResource("stool_48")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 1.6, 0, 3)
+cat_spot = NodePath("../../CatSpots/Stool")
+
+[node name="HearthCushion" parent="Props" instance=ExtResource("hearth_cushion_48")]
+transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, 3.05, 0.014, -0.98)
+
+[node name="HearthCushion2" parent="Props" instance=ExtResource("hearth_cushion_48")]
+transform = Transform3D(-0.0697565, 0, 0.997564, 0, 1, 0, -0.997564, 0, -0.0697565, 3.05, 0.014, 0.16)
+other_look = ExtResource("cushion_sage_48")
+other_id = &"hearth_cushion_2"
+
+[node name="GardenChair" parent="Props" instance=ExtResource("garden_chair_48")]
+transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.939693, 2.42, 0, -6.62)
+
+[node name="WindowSeat" parent="Props" instance=ExtResource("window_seat_48")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9597979, 0, -3.9597979)

@@ -106,7 +106,7 @@ func t_bumps() -> void:
 	var v: Node3D = chair.get_node("Visual"); var most := [0.0]; Input.action_press("move_forward")
 	for i in 90: await process_frame; most[0] = maxf(most[0], v.rotation.length())
 	Input.action_release("move_forward"); ok(got.size() >= 1 and got[0][0] == chair.get_node("Body"), "walking into the armchair counts, %d" % got.size()); ok(got.size() <= 2, "but only once"); ok(rad_to_deg(most[0]) > .4 and rad_to_deg(most[0]) < 4.0, "it rocks %.2f degrees" % rad_to_deg(most[0])); await secs(2.5); ok(v.rotation.is_zero_approx(), "and stands exactly as before")
-	pl.global_position = Vector3(0,.05,0); var all := main.find_children("*", "Bump", true, false); ok(all.size() == 31, "31 things notice, found %d" % all.size()); var bad := []; var loud := 0
+	pl.global_position = Vector3(0,.05,0); var all := main.find_children("*", "Bump", true, false); ok(all.size() == 35, "35 things notice, found %d" % all.size()); var bad := []; var loud := 0
 	for b in all:
 		if not b.body or not b.body is CollisionObject3D: bad.append(b.get_parent().name); continue
 		if b.sound: loud += 1

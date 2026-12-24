@@ -146,10 +146,10 @@ func holds_back(from: Vector3, to: Vector3, depth: float) -> bool:
 
 
 ## Smoke spreads out on the film. Rings leave a ring of light of their own size.
-func catch_smoke(point: Vector3, radius: float) -> void:
+func catch_smoke(point: Vector3, radius: float, is_own: bool = true) -> void:
 	touch(point, 0.95, radius)
 	touch(point, 0.5)
-	if not _smoke_noted:
+	if not _smoke_noted and is_own:
 		_smoke_noted = true
 		Events.happened.emit(&"ward_smoke")
 

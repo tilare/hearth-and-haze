@@ -151,7 +151,7 @@ func is_dozing() -> bool:
 
 
 func _on_melody_played(melody: MelodyData) -> void:
-	if melody.id == &"lullaby":
+	if melody.id == &"lullaby" and not Party.shown.is_echo:
 		Party.room.ask(self, &"doze")
 
 

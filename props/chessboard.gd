@@ -40,7 +40,8 @@ func _ready() -> void:
 ## From one cushion the other is out of reach without getting up first.
 func _on_occupied_changed(occupied: bool, seat: Seat, cushion: Node3D, lines: Array[String]) -> void:
 	var other: Seat = _black if seat == _white else _white
-	other.interactable.enabled = not occupied
+	if not Party.shown.is_echo:
+		other.interactable.enabled = not occupied
 	if _squash.has(cushion):
 		_squash[cushion].kill()
 	var tween: Tween = create_tween()

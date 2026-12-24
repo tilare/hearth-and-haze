@@ -33,3 +33,16 @@ func company47(a) -> void:
 	P.stage = {"alone": 0, "main": 0, "busy": 3, "host": 2, "visit": 5}[a[0]]; P.set_process(false); m.set_open(true)
 	if a[0] != "main": m._show_page(m._company_page, m._company_page.first_button()); P.changed.emit()
 	await secs(.5); await snap("c_"+a[0])
+# Everything they hold: held47 <time>; a tiny one and a mirror: small47
+func held47(a) -> void:
+	await calm(a[0], "clear"); var o := outfits(); var P = main.get_node("TowerRoom/Props"); var n := 0; P.get_node("ApothecaryTable")._show_venom(false)
+	for one in [["PipeStand", "long_pipe"], ["ApothecaryTable", "tankard"], ["ApothecaryTable", "joint"], ["Kitchen", "teacup"], ["Lute", "lute"], ["MoodyPlant", "watering_can"], ["TrinketShelf", "letter"], ["", "book"]]:
+		for up in [false, true]:
+			for g in stood: g[0].queue_free()
+			stood.clear(); var more := {"raised": up, "amount": .7, "variety": "starflower" if one[1] == "teacup" else ""}
+			if one[1] == "book": more["reading"] = true
+			else: for x in P.get_node(one[0]).find_children("*", "", true, false): if x.has_method("is_away") and x.item.scene_file_path.get_file() == one[1] + ".tscn": more["held"] = x
+			var g = guest47("Vera", o[n % 3], V(0,0,0), PI, more); await secs(1.9 if one[1] != "tankard" else 1.4); await cam33(V(.45,1.4,1.5),V(0,1.05,0),44,"h_%s_%d_%s" % [one[1], int(up), a[0]])
+			if up and one[1] == "book": g.hands.cast(&"spark", V(1.5,1.0,2.0)); await secs(.75); await cam33(V(.45,1.4,1.5),V(0,1.05,0),44,"h_cast")
+			if up and one[1] == "long_pipe": g.breathe(&"ring", .7, Color(.7,.9,1)); await secs(1.2); await cam33(V(1.6,1.4,.9),V(0,1.2,.6),50,"h_ring")
+			n += 1

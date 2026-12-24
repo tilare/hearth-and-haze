@@ -45,6 +45,8 @@ const LYING_AT: Vector3 = Vector3(0.0, -0.03, 0.04)
 const LYING_FEET: Vector3 = Vector3(0.10, -0.10, -1.38)
 const LYING_FEET_TILT: float = 1.80
 const LYING_CLOTH: float = 0.47
+## With folded legs: how far the eyes are above whatever is sat on.
+const CROSSED_EYES: float = 0.84
 
 ## Things are held as the player holds them, around this place before the chest instead of the eyes.
 const CHEST: Vector3 = Vector3(0.05, 1.23, -0.12)
@@ -88,12 +90,16 @@ const LUTE_SCALE: float = 0.82
 @export var buzz: Buzz
 @export var hands: Hands
 @export var wand: Node3D
-@export var book: Node3D
+## Of somebody else's wizard, in place of the three around this.
+@export var others: GuestHands
+@export var book: Grimoire
 
 ## Set by the mirror: whether anybody can see this.
 var watched: bool = false
 ## What the wizard is doing.
 var state: WizardState = WizardState.new()
+## The mouth in the world, as of the last time anybody looked.
+var lips_at: Vector3
 
 var _eyes_at: Vector3
 var _yaw: float = 0.0
@@ -101,6 +107,7 @@ var _pitch: float = 0.0
 var _body_yaw: float = 0.0
 var _lying: float = 0.0
 var _sitting: float = 0.0
+var _crossed: float = 0.0
 var _time: float = 0.0
 var _blink_in: float = 3.0
 var _blink: float = 0.0
@@ -139,20 +146,26 @@ func _ready() -> void:
 	top_level = true
 	_body.scale = Vector3.ONE * SCALE
 	_pose.before_arms = _fill_hands
+	if is_guest:
+		_held.is_real = true
+		_casting.is_real = true
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	if not is_guest:
-		state.read(player, buzz)
-		_choose_things()
+		state.read(player, buzz, hands, book)
+	else:
+		wand = others.wand
+		book = others.book
+	_choose_things()
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
 	WizardClothes.show_trip(Trips.amount(&"faces"), Trips.amount(&"cosmos"), state.redness, _body.own_materials())
 	_copy_player(delta)
 	_body.awake = watched
 	_body.visible = watched
-	_held.visible = watched
-	_casting.visible = watched
+	_held.display(watched)
+	_casting.display(watched)
 	if not watched:
 		return
 	_place_body(delta)
@@ -181,14 +194,14 @@ func _towering() -> float:
 
 
 func _item() -> HeldItem:
-	if not hands:
-		return null
+	if is_guest:
+		return others.item if is_instance_valid(others.item) else null
 	return hands.home.item if hands.home and hands.home.item.held else null
 
 
 ## The real things leave the mirror even while nobody looks, or they would flash up.
 func _choose_things() -> void:
-	_held.follow(book if book.is_visible_in_tree() else _item())
+	_held.follow(book if book and (book.is_visible_in_tree() or is_guest and state.reading) else _item())
 	_casting.follow(wand)
 
 
@@ -216,7 +229,8 @@ func _copy_player(delta: float) -> void:
 	_pitch = lerpf(_pitch, state.pitch, rate)
 	var seat: Seat = state.seat
 	var seated: bool = seat != null
-	_sitting = move_toward(_sitting, 1.0 if seated and not seat.lying else 0.0, delta * 1.1)
+	_sitting = move_toward(_sitting, 1.0 if seated and not seat.lying and not seat.cross_legged else 0.0, delta * 1.1)
+	_crossed = move_toward(_crossed, 1.0 if seated and seat.cross_legged else 0.0, delta * 1.1)
 	_lying = move_toward(_lying, 1.0 if seated and seat.lying else 0.0, delta * 1.0)
 	if seated:
 		_seat_at = seat.eye.global_position
@@ -255,6 +269,10 @@ func _place_body(delta: float) -> void:
 	var lay: float = smoothstep(0.0, 1.0, _lying)
 	var ahead: Vector3 = Basis(Vector3.UP, _seat_yaw) * Vector3.FORWARD
 	var place_at: Vector3 = stand.lerp(_seat_at + ahead * SEATED.x + Vector3.DOWN * SEATED.y, sat)
+	if _crossed > 0.0:
+		var bottom: Vector3 = _seat_at + Vector3.DOWN * CROSSED_EYES
+		place_at = place_at.lerp(bottom, smoothstep(0.0, 1.0, _crossed))
+		floor_y = place_at.y
 	var turn: Basis = facing * Basis.from_euler(Vector3(LYING_TILT * lay, 0.0, roll * 0.4))
 	if lay > 0.0:
 		var flat: Vector3 = _seat_at + facing * LYING_AT - turn * Vector3(0.0, WizardBody.EYE_HEIGHT * SCALE, 0.0)
@@ -272,7 +290,7 @@ func _place_body(delta: float) -> void:
 			var foot: Vector3 = LYING_FEET * Vector3(-1.0 if side == WizardPose.LEFT else 1.0, 1.0, 1.0)
 			_pose.feet_at[side] = Transform3D(facing * Basis(Vector3.RIGHT, LYING_FEET_TILT), _seat_at + facing * foot)
 	var crouch: float = 0.0
-	if _sitting + _lying <= 0.0 and not state.adrift:
+	if _sitting + _lying + _crossed <= 0.0 and not state.adrift:
 		crouch = clampf((EYE_HEIGHT - (_eyes_at.y - floor_y)) / 0.7, 0.0, 1.0)
 	_pose.drop = lerpf(_pose.drop, crouch * CROUCH_DROP, 1.0 - exp(-12.0 * delta))
 	_pose.lean = lerpf(_pose.lean, crouch * CROUCH_LEAN, 1.0 - exp(-12.0 * delta))
@@ -288,7 +306,7 @@ func _place_body(delta: float) -> void:
 func _move(_delta: float) -> void:
 	var going: Vector2 = _going()
 	var speed: float = going.length()
-	if state.adrift:
+	if state.adrift or _crossed > 0.35:
 		_body.play(&"Sit_Floor_Idle")
 	elif _sitting > 0.35:
 		_body.play(&"Sit_Chair_Idle")
@@ -310,6 +328,10 @@ func _move(_delta: float) -> void:
 func _fill_hands(lips: Transform3D) -> void:
 	var delta: float = get_process_delta_time()
 	lips = lips.orthonormalized()
+	lips_at = lips.origin
+	# A tiny visitor holds tiny things.
+	var tiny: Vector3 = Vector3.ONE * (state.size if is_guest else 1.0)
+	lips.basis = lips.basis.scaled(tiny)
 	var casting: bool = wand != null and wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
 	var reading: bool = book != null and book.is_visible_in_tree()
 	var item: HeldItem = _item()
@@ -326,10 +348,8 @@ func _fill_hands(lips: Transform3D) -> void:
 		_hands_on_hips()
 	elif _lying > 0.0:
 		_hands_on_belly()
-	if is_guest:
-		return
-	var chest: Transform3D = Transform3D(_body.global_basis.orthonormalized(), _body.global_transform * CHEST)
-	var eyes: Transform3D = player.get_viewport_camera().global_transform.affine_inverse()
+	var chest: Transform3D = Transform3D(_body.global_basis.orthonormalized().scaled(tiny), _body.global_transform * CHEST)
+	var eyes: Transform3D = (others.global_transform if is_guest else player.get_viewport_camera().global_transform).affine_inverse()
 	if reading:
 		_read_book(eyes)
 	elif item:
@@ -358,10 +378,11 @@ func _hands_on_belly() -> void:
 
 func _hold(item: HeldItem, chest: Transform3D, eyes: Transform3D, lips: Transform3D, lifted: float) -> void:
 	var rest: Transform3D = Transform3D(Basis.from_euler(item.rest_degrees * (PI / 180.0)), item.rest_position)
-	var settled: bool = hands.state == Hands.State.HOLDING
+	var settled: bool = is_guest or hands.state == Hands.State.HOLDING
 	var at: Transform3D = chest * (rest if settled else eyes * item.global_transform)
 	var squeeze: float = 1.0
 	var size: float = ITEM_SCALE
+	var grown: float = state.size if is_guest else 1.0
 	var to_lips: Transform3D = at
 	if item is LongPipe:
 		# The stem is shorter than the player's, or the arm could not reach the bowl.
@@ -399,10 +420,12 @@ func _hold(item: HeldItem, chest: Transform3D, eyes: Transform3D, lips: Transfor
 			at.origin += chest.basis * ROD_SHIFT
 		to_lips = at
 	at = at.orthonormalized().interpolate_with(to_lips.orthonormalized(), lifted)
-	at.basis = at.basis.scaled(Vector3.ONE * size)
+	at.basis = at.basis.scaled(Vector3.ONE * size * grown)
+	if is_guest:
+		at = others.on_the_way(at)
 	at.origin += _body.global_basis * Vector3(0.1, -0.4, 0.25) * _stowed
 	_held.place(at, squeeze)
-	_held.visible = watched and _stowed < 0.9
+	_held.display(watched and _stowed < 0.9)
 	if _stowed < 0.5 and _towering() < 0.5:
 		var hand: Transform3D = at
 		# The bowl comes closer when the stem is shortened, and the hand with it.
@@ -422,7 +445,7 @@ func _read_book(eyes: Transform3D) -> void:
 	var middle: Vector3 = _body.global_transform * (BOOK_AT + Vector3(from_book.origin.x, minf(from_book.origin.y + 0.01, 0.0), 0.0))
 	var at: Transform3D = Transform3D(turn.scaled(Vector3.ONE * BOOK_SCALE), middle) * pages.transform.affine_inverse()
 	_held.place(at)
-	_held.visible = watched
+	_held.display(watched)
 	_grab_like(_arms_of(book), at, book)
 
 

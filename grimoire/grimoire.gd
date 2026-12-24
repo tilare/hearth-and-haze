@@ -18,6 +18,8 @@ const HINT: String = "[Wheel]  Turn the page        [{move_left}] [{move_right}]
 
 @export var player: Player
 
+## In another wizard's hands: it opens and closes with theirs, and its pages stay out of reach.
+var is_puppet: bool = false
 var state: State = State.CLOSED
 
 var _pages: Array[GrimoirePage] = []
@@ -53,6 +55,8 @@ func _ready() -> void:
 	_views.assign([%View1, %View2, %View3, %View4])
 	_leaf.hide()
 	hide()
+	set_process_input(not is_puppet)
+	set_process_unhandled_input(not is_puppet)
 
 
 func _process(delta: float) -> void:
@@ -60,6 +64,10 @@ func _process(delta: float) -> void:
 	var writing: bool = _quill_time > 0.0
 	if writing != _quill_sound.playing:
 		_quill_sound.playing = writing
+	if is_puppet:
+		if visible:
+			_pose()
+		return
 	if state == State.READING and player.adrift:
 		close()
 	if state != State.CLOSED:
@@ -89,6 +97,22 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("grimoire"):
 		open()
+
+
+func is_open() -> bool:
+	return state != State.CLOSED
+
+
+## Only for another wizard's: shows it opening or closing.
+func show_open(value: bool) -> void:
+	state = State.READING if value else State.CLOSED
+	if _motion:
+		_motion.kill()
+	if value:
+		show()
+	_move(1.0 if value else 0.0, OPEN_SECONDS if value else CLOSE_SECONDS)
+	if not value:
+		_motion.tween_callback(hide)
 
 
 func open() -> void:

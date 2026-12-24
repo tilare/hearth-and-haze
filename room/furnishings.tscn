@@ -331,16 +331,6 @@ mesh = ExtResource("round_036")
 transform = Transform3D(0.31810814, 0, 0.94805443, 0, 1, 0, -0.94805443, 0, 0.31810814, 0, 0, 0)
 mesh = ExtResource("round_037")
 
-[node name="WindowChest" type="MeshInstance3D" parent="." unique_id=729341431]
-mesh = ExtResource("round_038")
-
-[node name="WindowChestBody" type="StaticBody3D" parent="." unique_id=1150344944]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.3799706, 0.2125, -3.3799706)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="WindowChestBody" unique_id=850532739]
-shape = SubResource("BoxShape3D_e546i")
-
 [node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
 mesh = ExtResource("round_040")
 

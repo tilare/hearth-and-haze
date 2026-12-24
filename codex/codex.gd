@@ -11,7 +11,7 @@ extends Node
 ##   trip:<id> (at its peak), trip_refused, came_back (from Toad Venom), vision:any, vision:<id>,
 ##   cat_petted, cat_moved (and seen in its new place), cat_on_lap, cat_hunted, skull_impressed,
 ##   plant_watered, plant_bloomed, raven_fed, raven_landed, letter, trinket, shelf_full,
-##   melody:<id>, jam (played along with a record), recital (all melodies in one sitting),
+##   joint_shared, melody:<id>, jam (played along with a record), recital (all melodies in one sitting),
 ##   constellation:<id>, constellation:own, sight:<id> (seen through the telescope), small_door,
 ##   tea:<leaf> (cup finished), every_leaf, kettle_sang,
 ##   bumped:toad, bumped:hearth, bumped:perch, bumped:small_door (walked into),
@@ -128,6 +128,8 @@ func _listen() -> void:
 
 
 func _happen(moment: StringName) -> void:
+	if Party.shown.is_echo:
+		return
 	Progress.add_to_count(moment)
 	_check(moment)
 	moment_passed.emit(moment)

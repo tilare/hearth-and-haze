@@ -16,6 +16,7 @@ P={
  'wardrobe':(.5,'bump_wood',-14,''),
  'jar_universe':(1.6,'bump_wood',-16,''),
  'mysterious_egg':(.6,'',-14,''),
+ 'stool':(2.4,'bump_wood',-16,''),'hearth_cushion':(2.0,'bump_soft',-18,''),'garden_chair':(2.0,'bump_wood',-16,''),'window_seat':(0,'bump_wood',-17,''),
  'mirror':(.5,'bump_glass',-18,'','bumped:mirror'),
  'small_door':(0,'small_knock',-14,'','bumped:small_door'),'trinket_shelf':(0,'bump_glass',-18,'Slots'),
 }
@@ -44,8 +45,5 @@ def edit(p,f):
     s=open(p,encoding='utf8',newline='').read(); crlf='\r\n' in s; s=f(s.replace('\r\n','\n')); s=re.sub(r'\n{3,}','\n\n',s); s=re.sub(r' load_steps=\d+','',s,count=1)
     open(p,'w',encoding='utf8',newline='').write(s.replace('\n','\r\n') if crlf else s)
 for n,a in P.items(): edit('props/%s.tscn'%n,lambda s:node(s,'Bump','.',*a))
-def room(s):
-    return node(s,'Bump','Decor/Stool',2.4,'bump_wood',-16,'',body='..',meshes=True)
-edit('room/tower_room.tscn',room)
 edit('room/balcony.tscn',lambda s:node(s,'LemonBump','.',2.6,'bump_clay',-15,'',body='../LemonTreeBody',target='../LemonTree'))
-print('bumps',len(P)+2)
+print('bumps',len(P)+1)

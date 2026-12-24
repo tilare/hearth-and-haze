@@ -114,6 +114,18 @@ func _held_process(delta: float) -> void:
 		Events.remarked.emit(FINISHED_LINES.pick_random())
 
 
+func amount() -> float:
+	return fill
+
+
+func imitate(shown: float, _variety: String) -> void:
+	if shown < fill - 0.02 and raised and not _gulp_sound.playing:
+		_gulp_sound.play()
+		_slosh.stir = 1.0
+	if not is_equal_approx(shown, fill):
+		fill = shown
+
+
 func _lower() -> void:
 	raised = false
 	_sigh_sound.play()

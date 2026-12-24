@@ -235,6 +235,8 @@ func _all_seats() -> Array[Seat]:
 
 ## One seat at a time; the others do not call while somebody is comfortable.
 func _on_occupied_changed(occupied: bool, seat: Seat) -> void:
+	if Party.shown.is_echo:
+		return
 	for other: Seat in _all_seats():
 		other.interactable.enabled = not occupied
 	if not occupied:

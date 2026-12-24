@@ -64,6 +64,12 @@ func _process(delta: float) -> void:
 	_ember_material.set_shader_parameter("emission_energy", _ember_energy)
 
 
+func _puppet_process(_delta: float) -> void:
+	if not raised:
+		charge = 0.0
+	_curl.emitting = _can_draw()
+
+
 func _can_draw() -> bool:
 	return true
 

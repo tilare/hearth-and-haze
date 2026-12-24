@@ -237,13 +237,6 @@ prompt = "Consider the position"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 shape = SubResource("BoxShape3D_atblv")
 
-[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattling_groups")]
-script = ExtResource("bump_script")
-tilt = 1.4
-rattling_groups = [NodePath("../Visual/Pieces")]
-sound = ExtResource("snd_bump_wood")
-volume_db = -17.0
-
 [node name="WhiteSeat" type="Node3D" parent="." node_paths=PackedStringArray("eye", "exit", "interactable")]
 unique_name_in_owner = true
 script = ExtResource("seat_43")
@@ -252,6 +245,7 @@ exit = NodePath("Exit")
 interactable = NodePath("Use")
 yaw_limit = 2.6179938779914944
 rest_pitch = -0.6
+cross_legged = true
 
 [node name="Use" type="Area3D" parent="WhiteSeat"]
 collision_layer = 2
@@ -280,6 +274,7 @@ exit = NodePath("Exit")
 interactable = NodePath("Use")
 yaw_limit = 2.6179938779914944
 rest_pitch = -0.6
+cross_legged = true
 
 [node name="Use" type="Area3D" parent="BlackSeat"]
 collision_layer = 2
@@ -299,3 +294,10 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.9, -0.62)
 
 [node name="Exit" type="Marker3D" parent="BlackSeat"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -1.116)
+
+[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattling_groups")]
+script = ExtResource("bump_script")
+tilt = 1.4
+rattling_groups = [NodePath("../Visual/Pieces")]
+sound = ExtResource("snd_bump_wood")
+volume_db = -17.0

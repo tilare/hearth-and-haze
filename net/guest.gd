@@ -15,7 +15,11 @@ const NAME_REACH: float = 4.5
 const NAME_ANGLE: float = 0.22
 const NAME_ABOVE: float = 0.62
 const STRIDE: float = 1.45
+## Lower than the eyes, if nobody has looked at the mouth yet.
+const MOUTH_BELOW: float = 0.14
+const HAND_OVER: String = "Pass the joint to %s"
 
+var id: int = 0
 var wizard_name: String = ""
 
 var _times: PackedFloat64Array = PackedFloat64Array()
@@ -27,6 +31,9 @@ var _was_at: Vector3
 var _named: float = 0.0
 
 @onready var body: Reflection = $Reflection
+@onready var hands: GuestHands = $Hands
+@onready var _reach: Interactable = $Reach
+@onready var _exhale: AudioStreamPlayer3D = $Exhale
 @onready var _name_label: Label3D = $Name
 @onready var _step_sound: AudioStreamPlayer3D = $StepSound
 @onready var _seen: VisibleOnScreenNotifier3D = $Seen
@@ -35,11 +42,13 @@ var _named: float = 0.0
 func _ready() -> void:
 	# Nothing is known yet about where they are.
 	hide()
+	_reach.interacted.connect(func() -> void: Party.shown.pass_joint(id))
 
 
 func introduce(called: String, worn: Dictionary) -> void:
 	wizard_name = called
 	_name_label.text = called
+	_reach.prompt = HAND_OVER % called
 	body.dress(WizardGarment.outfit_of(WizardGarment.worn_from(worn)))
 
 
@@ -63,8 +72,12 @@ func _process(delta: float) -> void:
 	_ahead += delta * 0.5
 	var state: WizardState = body.state
 	global_position = state.feet
+	hands.update(state, delta)
+	if state.seat and state.seat.get_parent().has_method(&"follow_swing"):
+		state.seat.get_parent().call(&"follow_swing", state.swing)
 	_seen.global_position = state.eyes
 	body.watched = _seen.is_on_screen()
+	_offer_reach(state)
 	_walk(state)
 	_show_name(delta)
 
@@ -83,6 +96,23 @@ func _show_at(moment: float) -> void:
 	if from.feet.distance_to(to.feet) > JUMP:
 		weight = 1.0
 	body.state.blend(from, to, weight)
+
+
+## Smoke leaves the mouth one sees, in the direction they look.
+func breathe(shape: StringName, charge: float, tint: Color) -> void:
+	var mouth: Vector3 = body.lips_at
+	if mouth.distance_to(body.state.eyes) > 1.0:
+		mouth = body.state.eyes + Vector3.DOWN * MOUTH_BELOW * body.state.size
+	_exhale.global_position = mouth
+	_exhale.pitch_scale = lerpf(1.25, 0.9, charge)
+	_exhale.play()
+	Party.own_player().tricks().blow_for(shape, charge, tint, Transform3D(hands.global_basis, mouth))
+
+
+## Only somebody with a joint in their hand has a reason to reach out.
+func _offer_reach(state: WizardState) -> void:
+	_reach.global_position = state.eyes + Vector3.DOWN * 0.45 * state.size
+	_reach.enabled = visible and Party.shown.has_joint() and not state.held and not state.reading and not state.adrift
 
 
 func _walk(state: WizardState) -> void:

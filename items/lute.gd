@@ -126,6 +126,10 @@ func play(string: int) -> void:
 	_count_along()
 
 
+func _puppet_process(delta: float) -> void:
+	_move_hands(delta)
+
+
 func _held_process(delta: float) -> void:
 	_silence += delta
 	raised = _silence < LOWER_AFTER
@@ -138,6 +142,12 @@ func _held_process(delta: float) -> void:
 func _sound_string(string: int, volume_db: float = 0.0) -> void:
 	if not held:
 		return
+	ring(string, volume_db)
+	Party.shown.note(string, volume_db)
+
+
+## Also in the hands of another wizard.
+func ring(string: int, volume_db: float) -> void:
 	if not _sound.playing:
 		_sound.play()
 	var strings: AudioStreamPlaybackPolyphonic = _sound.get_stream_playback() as AudioStreamPlaybackPolyphonic

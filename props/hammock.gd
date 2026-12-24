@@ -48,6 +48,16 @@ func _process(delta: float) -> void:
 		_creak.play()
 
 
+## How far it is swinging, for others to see.
+func swing() -> float:
+	return _angle
+
+
+func follow_swing(angle: float) -> void:
+	_speed = 0.0
+	_angle = clampf(angle, -MAX_SWING, MAX_SWING)
+
+
 ## An empty hammock swings away from whoever walks into it.
 func _on_bumped(push: Vector3, _strength: float) -> void:
 	var across: float = (global_basis.orthonormalized().inverse() * push).z

@@ -4,6 +4,8 @@ extends HeldItem
 
 var _letters: Array[LetterData] = []
 var _index: int = 0
+## In another wizard's hands: which letter it is.
+var _shown: String = ""
 var _covering: bool = false
 
 @onready var _text: Label3D = %Text
@@ -11,9 +13,22 @@ var _covering: bool = false
 @onready var _rustle: AudioStreamPlayer3D = %Rustle
 
 
+func variety() -> String:
+	return String(_letters[_index].id) if _index < _letters.size() else ""
+
+
+func imitate(_amount: float, which: String) -> void:
+	if which == _shown:
+		return
+	_shown = which
+	for letter: LetterData in RavenPost.letters():
+		if String(letter.id) == which:
+			show_letter(letter)
+
+
 func _process(delta: float) -> void:
 	super(delta)
-	var covering: bool = held and raised
+	var covering: bool = held and raised and not is_puppet
 	if covering != _covering:
 		_covering = covering
 		Events.view_covered_changed.emit(covering)

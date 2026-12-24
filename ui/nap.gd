@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _on_melody_played(melody: MelodyData) -> void:
-	if melody.id != &"unfinished_nap" or _asleep:
+	if melody.id != &"unfinished_nap" or _asleep or Party.shown.is_echo:
 		return
 	_asleep = true
 	_show_lids(0.0)

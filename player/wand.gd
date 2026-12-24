@@ -13,6 +13,10 @@ const POKE: StringName = &"poke"
 const EMBER: StringName = &"ember"
 const PINCH: StringName = &"pinch"
 
+const SPELLS: Array[StringName] = [SPARK, GUST, WARD, POKE, EMBER, PINCH]
+## Other wizards' spells are this much quieter, and more so from afar.
+const PUPPET_DB: float = -5.0
+
 const HIDDEN: Array = [Vector3(0.36, -0.62, -0.26), Vector3(-30.0, 12.0, 0.0)]
 ## Out, back over the shoulder, a flick.
 const SPARK_POSES: Array[Array] = [
@@ -111,6 +115,9 @@ const SPARK_ARC: float = 0.10
 const GUST_WIDTH: Vector2 = Vector2(0.05, 0.34)
 const GUST_WINDS: float = 1.6
 
+## In another wizard's hand: it casts when told, and nothing else notices.
+var is_puppet: bool = false
+
 var _spell: StringName = &""
 var _poses: Array[Array] = []
 var _time: float = 0.0
@@ -124,6 +131,7 @@ var _flight: float = -1.0
 var _flying: StringName = &""
 var _flight_seconds: float = 1.0
 var _origin: Vector3
+var _volumes: Dictionary[AudioStreamPlayer, float] = {}
 
 @onready var _grip: Node3D = %Grip
 @onready var _tip: Node3D = %Tip
@@ -159,7 +167,8 @@ func _ready() -> void:
 	_gust.top_level = true
 	_set_streaks(false)
 	_ribbon.emitting = false
-	Events.spell_requested.connect(cast)
+	if not is_puppet:
+		Events.spell_requested.connect(cast)
 
 
 func _process(delta: float) -> void:
@@ -184,6 +193,8 @@ func cast(spell: StringName, target: Node3D, landed: Callable) -> void:
 	_landed = landed
 	_released = false
 	_time = 0.0
+	if is_puppet:
+		_hush()
 	match spell:
 		SPARK:
 			_poses = SPARK_POSES
@@ -214,7 +225,8 @@ func cast(spell: StringName, target: Node3D, landed: Callable) -> void:
 	_ribbon.clear()
 	_pose()
 	_grip.show()
-	Events.casting_changed.emit(true)
+	if not is_puppet:
+		Events.casting_changed.emit(true)
 
 
 func _put_away() -> void:
@@ -222,7 +234,17 @@ func _put_away() -> void:
 	_grip.hide()
 	_ribbon.emitting = false
 	_tip_sparks.emitting = false
-	Events.casting_changed.emit(false)
+	if not is_puppet:
+		Events.casting_changed.emit(false)
+
+
+## Its sounds have no place, so the distance is worked out here.
+func _hush() -> void:
+	var away: float = global_position.distance_to(get_viewport().get_camera_3d().global_position)
+	for sound: AudioStreamPlayer in [_spark_sound, _gust_sound, _ward_sound, _poke_sound, _ember_sound, _pinch_sound]:
+		if not _volumes.has(sound):
+			_volumes[sound] = sound.volume_db
+		sound.volume_db = _volumes[sound] + PUPPET_DB - linear_to_db(maxf(away * 0.5, 1.0))
 
 
 func _pose() -> void:

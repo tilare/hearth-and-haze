@@ -12,6 +12,10 @@ func scroll(step: int) -> void:
 	tricks.select(step)
 
 
+func variety() -> String:
+	return weed.resource_path.get_file().get_basename()
+
+
 func _exhale(amount: float) -> void:
 	tricks.exhale(amount, weed.smoke_color)
 	Events.buzz_added.emit(&"joint", BUZZ_PER_DRAW * amount)

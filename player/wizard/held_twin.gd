@@ -10,6 +10,8 @@ const HANDS: Array[StringName] = [&"Hand", &"LeftHand", &"RightHand", &"Arm"]
 ## Lines and trails have their ends out in the world.
 const LEFT_OUT: Array[StringName] = [&"Line", &"Lure", &"Float"]
 
+## In the hands of another player's wizard: no twin, the thing itself goes there.
+var is_real: bool = false
 var source: Node3D
 
 var _originals: Array[MeshInstance3D] = []
@@ -23,7 +25,7 @@ func follow(thing: Node3D) -> void:
 		return
 	_let_go()
 	source = thing
-	if not thing:
+	if not thing or is_real:
 		return
 	for node: Node in [thing as Node] + thing.find_children("*", "VisualInstance3D", true, false):
 		var part: VisualInstance3D = node as VisualInstance3D
@@ -42,10 +44,19 @@ func follow(thing: Node3D) -> void:
 			add_child(twin)
 
 
+func display(shown: bool) -> void:
+	visible = shown
+	if is_real and is_instance_valid(source):
+		source.visible = shown
+
+
 ## Puts the twin in a place in the world. `squeeze` shortens it along its length, without
 ## making whatever sits at the end any smaller.
 func place(at: Transform3D, squeeze: float = 1.0) -> void:
 	if not source:
+		return
+	if is_real:
+		source.global_transform = at
 		return
 	global_transform = at
 	var back: Transform3D = source.global_transform.affine_inverse()

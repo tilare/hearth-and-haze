@@ -3,6 +3,7 @@ extends Node3D
 ## Sleeps, tolerates being stroked, and hunts smoke. It changes places only while
 ## nobody is looking, so no one has ever seen it walk.
 
+const GROUP: StringName = &"cat"
 const SPOT_KEY: String = "cat_spot"
 const MOVE_GAP: Vector2 = Vector2(80.0, 200.0)
 const RETRY_SECONDS: float = 4.0
@@ -138,6 +139,7 @@ var _flick: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	for ear: Node3D in _ears:
 		_ear_rests.append(ear.transform)
 	_offer(_lap_use, false)
@@ -184,6 +186,10 @@ func stroke() -> void:
 	_scratching = _strokes % SCRATCH_EVERY == 0
 	_hand.depart(_camera().global_transform)
 	awake = maxf(awake, AWAKE_SECONDS)
+
+
+func lies_on(spot: CatSpot) -> bool:
+	return _spot == spot and not on_lap
 
 
 ## Walked into. It does not move. It looks at you.

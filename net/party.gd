@@ -16,7 +16,7 @@ signal told(text: String)
 const MOST: int = 4
 const HOST: int = 1
 ## Change this whenever the messages between the computers change.
-const PROTOCOL: int = 2
+const PROTOCOL: int = 3
 ## Started with this, two windows on one computer find each other without Steam: dev/two.bat.
 const TRIAL: String = "two-windows"
 const TRIAL_PORT: int = 27183
@@ -56,6 +56,8 @@ var in_menu: bool = false
 var is_there: bool = false
 ## Keeps the room the same for all.
 var room: SharedRoom = SharedRoom.new()
+## What wizards see and hear of each other.
+var shown: Shown = Shown.new()
 
 var _guests: Dictionary[int, Guest] = {}
 var _told_ago: float = 0.0
@@ -78,6 +80,8 @@ func _ready() -> void:
 	add_child(_veil)
 	room.name = "Room"
 	add_child(room)
+	shown.name = "Shown"
+	add_child(shown)
 	room.share(Climate, Climate.ACTIONS)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
@@ -119,6 +123,11 @@ func is_visiting() -> bool:
 
 func guests() -> Array[Guest]:
 	return _guests.values()
+
+
+## Another wizard by the number of their computer, or null.
+func guest(id: int) -> Guest:
+	return _guests[id] if is_there and _guests.has(id) and is_instance_valid(_guests[id]) else null
 
 
 func own_id() -> int:
@@ -526,6 +535,7 @@ func _receive_guest(id: int) -> void:
 	var guest: Guest = (load(GUEST) as PackedScene).instantiate() as Guest
 	_guests[id] = guest
 	main.add_child(guest)
+	guest.id = id
 	guest.introduce(members[id]["name"], members[id]["worn"])
 
 
@@ -536,15 +546,17 @@ func _tell_where() -> void:
 	if not player or not is_there or members.size() < 2:
 		return
 	var body: Reflection = player.get_node("Reflection") as Reflection
-	var seat: String = str(_main().get_path_to(body.state.seat)) if body.state.seat else ""
+	var state: WizardState = body.state
+	var seat: String = str(_main().get_path_to(state.seat)) if state.seat else ""
+	var held: String = str(_main().get_path_to(state.held)) if state.held else ""
 	# One by one: whoever has not been let in yet sees nothing.
 	for id: int in members:
 		if id != own_id():
-			_be_seen.rpc_id(id, Time.get_ticks_msec(), body.state.numbers(), body.state.flags(), seat)
+			_be_seen.rpc_id(id, Time.get_ticks_msec(), state.numbers(), state.flags(), seat, held, state.variety)
 
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
-func _be_seen(at: int, numbers: PackedFloat32Array, flags: int, seat: String) -> void:
+func _be_seen(at: int, numbers: PackedFloat32Array, flags: int, seat: String, held: String, variety: String) -> void:
 	var id: int = multiplayer.get_remote_sender_id()
 	if not is_connected_up() or not members.has(id):
 		return
@@ -552,12 +564,14 @@ func _be_seen(at: int, numbers: PackedFloat32Array, flags: int, seat: String) ->
 		_silent[id] = 0.0
 	if not _guests.has(id) or not is_instance_valid(_guests[id]):
 		return
-	var sits_on: Seat = null
-	if seat and seat.length() < 200:
-		sits_on = _main().get_node_or_null(NodePath(seat)) as Seat
 	var state: WizardState = WizardState.new()
-	if state.accept(numbers, flags, sits_on):
+	if state.accept(numbers, flags, _find(seat) as Seat, _find(held) as ItemHome, variety):
 		_guests[id].receive(at, state)
+
+
+## Something in the room by its path, as another computer sent it.
+func _find(path: String) -> Node:
+	return _main().get_node_or_null(NodePath(path)) if path and path.length() < 200 else null
 
 
 func _on_clothes_changed(worn: Dictionary) -> void:

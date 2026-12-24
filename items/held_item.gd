@@ -17,6 +17,8 @@ var in_use: bool = false
 ## Whether the item should be at the mouth, and how far it has come (0 to 1).
 var raised: bool = false
 var lift: float = 0.0
+## In the hands of another wizard: it only shows what its owner's does. See GuestHands.
+var is_puppet: bool = false
 ## Set by the player's hands.
 var tricks: SmokeTricks
 
@@ -25,7 +27,9 @@ var tricks: SmokeTricks
 
 func _process(delta: float) -> void:
 	lift = move_toward(lift, 1.0 if raised and held else 0.0, delta / raise_seconds)
-	if held:
+	if held and is_puppet:
+		_puppet_process(delta)
+	elif held:
 		_held_process(delta)
 
 
@@ -63,5 +67,28 @@ func handle_key(_event: InputEventKey) -> void:
 	pass
 
 
+## What others need to know to see the same thing: how much there is of it, and which kind.
+func amount() -> float:
+	return 1.0
+
+
+func variety() -> String:
+	return ""
+
+
+## The other side of the two above.
+func imitate(_amount: float, _variety: String) -> void:
+	pass
+
+
+## The eyes of whoever holds it.
+func eyes() -> Transform3D:
+	return (get_parent() as Node3D).global_transform if is_puppet else get_viewport().get_camera_3d().global_transform
+
+
 func _held_process(_delta: float) -> void:
+	pass
+
+
+func _puppet_process(_delta: float) -> void:
 	pass

@@ -59,6 +59,14 @@ func _held_process(delta: float) -> void:
 		left -= BURN_PER_DRAW * delta / FULL_DRAW_SECONDS
 
 
+func amount() -> float:
+	return left
+
+
+func imitate(shown: float, _variety: String) -> void:
+	left = shown
+
+
 func _can_draw() -> bool:
 	return not is_finished()
 

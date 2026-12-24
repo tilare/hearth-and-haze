@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/stool.res" id="made_stool"]
+[ext_resource type="Script" path="res://props/plain_seat.gd" id="1"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interaction/seat.gd" id="3"]
+[ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="BoxShape3D" id="solid0"]
+size = Vector3(0.4, 0.42, 0.4)
+
+[sub_resource type="BoxShape3D" id="use"]
+size = Vector3(0.46, 0.3, 0.46)
+
+[node name="Stool" type="Node3D"]
+script = ExtResource("1")
+lines = Array[String](["A stool. It supports you, which is more than can be said for most advisers.", "Three legs, no opinions. You sit.", "From here the apothecary table looks like a career."])
+cat_lines = Array[String](["The cat has the stool. The cat has always had the stool.", "You could ask the cat to move. You could also ask the mountains."])
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Stool" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("made_stool")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.21, 0)
+shape = SubResource("solid0")
+
+[node name="Use" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+id = &"stool"
+prompt = "Sit on the stool"
+reach = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.36, 0)
+shape = SubResource("use")
+
+[node name="Seat" type="Node3D" parent="." node_paths=PackedStringArray("eye", "exit", "interactable")]
+script = ExtResource("3")
+eye = NodePath("../Eye")
+exit = NodePath("../Exit")
+interactable = NodePath("../Use")
+yaw_limit = 3.14159
+rest_pitch = -0.10472
+
+[node name="Eye" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 0, 1.12, 0)
+
+[node name="Exit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.02, 0.62)
+
+[node name="Bump" type="Node3D" parent="."]
+script = ExtResource("bump_script")
+tilt = 2.4
+sound = ExtResource("snd_bump_wood")
+volume_db = -16.0

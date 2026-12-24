@@ -29,6 +29,8 @@ const HOOPS: Array[StringName] = [&"hoop_a", &"hoop_b"]
 @export var kind: Kind = Kind.RING
 
 var data: SmokeShapeData
+## Blown by the player. What others blow teaches the player nothing.
+var is_mine: bool = true
 var tint: Color = Color.WHITE
 
 var _age: float = 0.0
@@ -143,7 +145,7 @@ func _meet_ward(next: Vector3) -> void:
 	var depth: float = (0.05 if hoop_radius() > 0.0 else BODY_RADIUS * 0.6) * scale.x
 	if ward and ward.holds_back(global_position, next, depth):
 		_ward = ward
-		ward.catch_smoke(Vector3(next.x, next.y, ward.global_position.z), hoop_radius())
+		ward.catch_smoke(Vector3(next.x, next.y, ward.global_position.z), hoop_radius(), is_mine)
 
 
 ## Spreads out against the ward and is gone.
@@ -170,7 +172,9 @@ func _animate() -> void:
 		Kind.DRAGON:
 			if _age > DRAGON_PUFF_AGE and not _puffed:
 				_puffed = true
-				Events.dragon_puffed.emit(self)
+				(get_parent() as SmokeTricks).puff_from(self)
+				if is_mine:
+					Events.dragon_puffed.emit(self)
 
 
 func _check_surroundings(delta: float) -> void:
@@ -192,7 +196,8 @@ func _check_surroundings(delta: float) -> void:
 			if hearth.lit and hearth.fire_position().distance_to(global_position) < HEARTH_REACH:
 				_touched_fire = true
 				_decay += 0.35
-				Events.smoke_touched_fire.emit(self)
+				if is_mine:
+					Events.smoke_touched_fire.emit(self)
 	_check_hoops()
 
 
@@ -214,7 +219,7 @@ func _check_hoops() -> void:
 		var reach: float = hoop.hoop_radius()
 		if kind != Kind.RING:
 			reach += BODY_RADIUS * scale.x
-		if before * side < 0.0 and fits and off_center < reach:
+		if before * side < 0.0 and fits and off_center < reach and is_mine:
 			Events.smoke_threaded.emit(self, hoop)
 
 

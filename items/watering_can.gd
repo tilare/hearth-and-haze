@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 ## Stays level with the room while pouring, wherever the player looks.
 func pose() -> Transform3D:
 	var held_pose: Transform3D = super()
-	var pitch: float = get_viewport().get_camera_3d().global_rotation.x
+	var pitch: float = eyes().basis.get_euler().x
 	held_pose.basis = Basis(Vector3.RIGHT, -pitch * smoothstep(0.0, 1.0, lift)) * held_pose.basis
 	return held_pose
 
@@ -81,6 +81,11 @@ func _held_process(delta: float) -> void:
 		target.watered.emit(delta)
 
 
+func _puppet_process(_delta: float) -> void:
+	if is_pouring():
+		_aim(_find_target())
+
+
 ## It is that kind of can: the water always arrives where it was meant to go.
 func _aim(target: Waterable) -> void:
 	var from: Vector3 = _water.global_position
@@ -98,7 +103,7 @@ func _aim(target: Waterable) -> void:
 
 ## The thing closest to the middle of the view.
 func _find_target() -> Waterable:
-	var camera: Transform3D = get_viewport().get_camera_3d().global_transform
+	var camera: Transform3D = eyes()
 	var best: Waterable = null
 	var best_aim: float = AIM
 	for node: Node in get_tree().get_nodes_in_group(Waterable.GROUP):

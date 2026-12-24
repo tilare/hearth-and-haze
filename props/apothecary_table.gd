@@ -101,6 +101,17 @@ func _use_tray() -> void:
 	_set_busy(false)
 
 
+## Somebody hands the player theirs, from where their hands are. It takes the place of the own one.
+func receive_joint(left: float, from: Vector3) -> bool:
+	if _busy or _joint_home.is_away():
+		return false
+	_joint.left = left
+	_joint.visible = true
+	_joint.global_position = from
+	_joint_home.request()
+	return true
+
+
 func _bring_home(home: ItemHome) -> void:
 	var away: bool = home.is_away()
 	# Also cancels an item that is waiting for the hand to be free.

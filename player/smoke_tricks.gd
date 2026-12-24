@@ -23,7 +23,6 @@ var selected: int = 0
 func _ready() -> void:
 	Events.smoke_threaded.connect(_on_threaded)
 	Events.smoke_touched_fire.connect(_on_touched_fire)
-	Events.dragon_puffed.connect(_on_dragon_puffed)
 
 
 func unlocked() -> Array[SmokeShapeData]:
@@ -58,6 +57,7 @@ func exhale(charge: float, tint: Color) -> void:
 	_exhale_sound.pitch_scale = lerpf(1.25, 0.9, charge)
 	_exhale_sound.play()
 	blow(puff, charge, tint, global_transform)
+	Party.shown.breathe(&"" if charge < PUFF_CHARGE else current().id, charge, tint)
 	if charge < PUFF_CHARGE:
 		return
 	var shape: SmokeShape = blow(current(), charge, tint, global_transform)
@@ -73,16 +73,32 @@ func exhale(charge: float, tint: Color) -> void:
 
 func exhale_cloud(charge: float, tint: Color) -> void:
 	Events.puffed.emit()
+	Party.shown.breathe(&"", charge, tint)
 	_exhale_sound.pitch_scale = 1.05
 	_exhale_sound.play()
+	_blow_cloud(charge, tint, global_transform, true)
+
+
+## What another wizard breathes out. An unknown shape is a cloud.
+func blow_for(id: StringName, charge: float, tint: Color, from: Transform3D) -> void:
+	var data: SmokeShapeData = library.find(id)
+	if not data:
+		_blow_cloud(charge, tint, from, false)
+		return
+	blow(puff, charge, tint, from, false)
+	blow(data, charge, tint, from, false)
+
+
+func _blow_cloud(charge: float, tint: Color, from: Transform3D, is_mine: bool) -> void:
 	for index: int in 1 + int(charge * 2.99):
-		blow(puff, clampf(charge + index * 0.15, 0.0, 1.0), tint, global_transform)
+		blow(puff, clampf(charge + index * 0.15, 0.0, 1.0), tint, from, is_mine)
 
 
-func blow(data: SmokeShapeData, charge: float, tint: Color, from: Transform3D) -> SmokeShape:
+func blow(data: SmokeShapeData, charge: float, tint: Color, from: Transform3D, is_mine: bool = true) -> SmokeShape:
 	var shape: SmokeShape = data.scene.instantiate() as SmokeShape
 	shape.data = data
 	shape.tint = tint
+	shape.is_mine = is_mine
 	# Lives here but moves on its own.
 	shape.top_level = true
 	add_child(shape)
@@ -121,7 +137,8 @@ func _on_touched_fire(shape: SmokeShape) -> void:
 		unlock(&"dragon")
 
 
-func _on_dragon_puffed(dragon: SmokeShape) -> void:
+## A dragon blows a ring of its own.
+func puff_from(dragon: SmokeShape) -> void:
 	var from: Transform3D = Transform3D(dragon.global_basis.orthonormalized(), dragon.global_position)
 	from.origin -= from.basis.z * 0.2 * dragon.scale.x
-	blow(library.find(&"ring"), 0.0, dragon.tint, from)
+	blow(library.find(&"ring"), 0.0, dragon.tint, from, dragon.is_mine)

@@ -5,6 +5,7 @@ extends HeldItem
 ## The tea stays level while the cup does not, like the beer in the tankard. Each leaf leaves
 ## its own petals on it, and its own light in it.
 
+const LEAVES: String = "res://tea/leaves"
 const SIPS: float = 5.0
 const SIP_SECONDS: float = 1.15
 const EMPTY_Y: float = 0.014
@@ -92,6 +93,24 @@ func _held_process(delta: float) -> void:
 		raised = false
 		Events.happened.emit(tea.state())
 		Events.remarked.emit(tea.finished)
+
+
+func amount() -> float:
+	return fill
+
+
+func variety() -> String:
+	return tea.resource_path.get_file().get_basename() if tea else ""
+
+
+func imitate(shown: float, leaf: String) -> void:
+	if leaf != variety() and "%s.tres" % leaf in ResourceLoader.list_directory(LEAVES):
+		tea = load(LEAVES.path_join(leaf + ".tres")) as TeaData
+	if shown < fill - 0.02 and raised and not _sip_sound.playing:
+		_sip_sound.play()
+		_slosh.stir = 1.0
+	if not is_equal_approx(shown, fill):
+		fill = shown
 
 
 ## Something fell into it.

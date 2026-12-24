@@ -7,7 +7,10 @@ const WALKING: int = 1
 const LEANING: int = 2
 const ON_FLOOR: int = 4
 const ADRIFT: int = 8
-const NUMBERS: int = 16
+const RAISED: int = 16
+const READING: int = 32
+const NUMBERS: int = 18
+const LONGEST_VARIETY: int = 40
 ## Nobody can be further from the middle of the room than this.
 const FARTHEST: float = 40.0
 const FASTEST: float = 30.0
@@ -29,9 +32,18 @@ var on_floor: bool = true
 var adrift: bool = false
 ## Null while standing, and as soon as they get up.
 var seat: Seat
+## What is in the hand is told by where it came from: whether it is at the mouth, how much there
+## is of it, and which kind. Nothing is held while this is null.
+var held: ItemHome
+var raised: bool = false
+var amount: float = 0.0
+var variety: String = ""
+var reading: bool = false
+## How far the seat is swinging, if it can.
+var swing: float = 0.0
 
 
-func read(player: Player, levels: Buzz) -> void:
+func read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void:
 	feet = player.global_position
 	eyes = player.head_position()
 	var aim: Vector3 = -player.get_viewport_camera().global_basis.z
@@ -50,20 +62,28 @@ func read(player: Player, levels: Buzz) -> void:
 	on_floor = player.is_on_floor()
 	adrift = player.adrift
 	seat = player.seat if player.state != Player.State.GETTING_UP else null
+	held = hands.home if hands.state != Hands.State.RETURNING else null
+	raised = held != null and held.item.raised
+	amount = held.item.amount() if held else 0.0
+	variety = held.item.variety() if held else ""
+	reading = book.is_open()
+	swing = float(seat.get_parent().call(&"swing")) if seat and seat.get_parent().has_method(&"swing") else 0.0
 
 
 func numbers() -> PackedFloat32Array:
 	return PackedFloat32Array([feet.x, feet.y, feet.z, eyes.x, eyes.y, eyes.z, yaw, pitch,
-			velocity.x, velocity.y, velocity.z, size, buzz, beer, redness, sway])
+			velocity.x, velocity.y, velocity.z, size, buzz, beer, redness, sway,
+			amount, swing])
 
 
 func flags() -> int:
 	return (WALKING if walking else 0) | (LEANING if leaning else 0) \
-			| (ON_FLOOR if on_floor else 0) | (ADRIFT if adrift else 0)
+			| (ON_FLOOR if on_floor else 0) | (ADRIFT if adrift else 0) \
+			| (RAISED if raised else 0) | (READING if reading else 0)
 
 
 ## Takes what another computer sent. Returns false, and changes nothing, if it makes no sense.
-func accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat) -> bool:
+func accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat, sent_held: ItemHome, sent_variety: String) -> bool:
 	if sent.size() != NUMBERS:
 		return false
 	for number: float in sent:
@@ -84,6 +104,12 @@ func accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat) -> bool:
 	on_floor = sent_flags & ON_FLOOR != 0
 	adrift = sent_flags & ADRIFT != 0
 	seat = sent_seat
+	held = sent_held
+	raised = sent_flags & RAISED != 0
+	reading = sent_flags & READING != 0
+	amount = clampf(sent[16], 0.0, 1.0)
+	swing = clampf(sent[17], -1.0, 1.0)
+	variety = sent_variety.left(LONGEST_VARIETY)
 	return true
 
 
@@ -104,3 +130,9 @@ func blend(from: WizardState, to: WizardState, weight: float) -> void:
 	on_floor = to.on_floor
 	adrift = to.adrift
 	seat = to.seat
+	held = to.held
+	raised = to.raised
+	reading = to.reading
+	variety = to.variety
+	amount = to.amount
+	swing = lerpf(from.swing, to.swing, weight)

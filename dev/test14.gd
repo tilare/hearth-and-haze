@@ -94,7 +94,7 @@ func t_drop() -> void:
 # Nonsense from another computer.
 func t_nonsense() -> void:
 	if role == "v1":
-		ok(await go_in(), "came in"); var n: PackedFloat32Array = PackedFloat32Array(); n.resize(16); n.fill(NAN); P._be_seen.rpc(9999999, n, 0, ""); P._be_seen.rpc(9999999, PackedFloat32Array([1, 2]), 255, "../../../.."); P._dress.rpc({0: 5, "x": [1], 1: "no_such_robe"}); P._be_seen.rpc(1, PackedFloat32Array(), -1, "Player"); P._welcome.rpc_id(1, {}, {}); P._farewell.rpc_id(1, "x"); P._part.rpc_id(1, 1); P._knock.rpc_id(1, "", "", {}); await secs(1.0); mark("sent"); await marked("seen"); return
+		ok(await go_in(), "came in"); var n: PackedFloat32Array = PackedFloat32Array(); n.resize(18); n.fill(NAN); P._be_seen.rpc(9999999, n, 0, "", "", ""); P._be_seen.rpc(9999999, PackedFloat32Array([1, 2]), 255, "../../../..", "../../..", "none"); P.shown._breathed.rpc(&"nothing", NAN, Color(9, 9, 9)); P.shown._cast.rpc(&"nothing", Vector3(1e9, 0, 0)); P.shown._stumbled.rpc("../../..", Vector3.ZERO, Vector3.INF); P.shown._offered.rpc(-5.0); P._dress.rpc({0: 5, "x": [1], 1: "no_such_robe"}); P._be_seen.rpc(1, PackedFloat32Array(), -1, "Player", "Player", ""); P._welcome.rpc_id(1, {}, {}); P._farewell.rpc_id(1, "x"); P._part.rpc_id(1, 1); P._knock.rpc_id(1, "", "", {}); await secs(1.0); mark("sent"); await marked("seen"); return
 	await open_up(); await marked("sent"); ok(P.stage == P.Stage.HOSTING and P.members.size() == 2, "still open"); var g = P.guests()[0]; ok(g.visible and g.body.state.feet.is_finite(), "still a wizard"); mark("seen")
 
 # One room for both: whoever does something, both see it, whoever comes late finds it, and what exists once is used by one.
@@ -161,3 +161,48 @@ func t_room() -> void:
 	if not host: can.request(); await secs(1.0); ok(can.is_away(), "the can in hand"); mark("can"); await marked("cantaken"); P.leave(); await alone(); ok(not N("Fireplace")._busy and N("Fireplace").lit and N("JarUniverse").stars == 0 and not N("TableLantern").lit, "home, where nothing happened"); mark("over"); return
 	await marked("can"); ok(await until(func(): return can.interactable.taken and not can.item.visible), "somebody has the can"); mark("cantaken"); ok(await until(func(): return P.members.size() == 1), "gone"); await secs(.2); ok(can.item.visible and not can.interactable.taken, "it floats home"); await marked("over")
 	P.leave(); ok(await alone(), "closed"); fire.toggle(); await secs(4.0); ok(not fire.lit and not fire._busy, "alone, all as ever")
+# Being together: what the other holds, blows, plays, casts and hands over.
+func home(prop: String, item: String) -> Node:
+	for x in N(prop).find_children("*", "", true, false): if x.has_method("is_away") and x.item and x.item.scene_file_path.get_file() == item + ".tscn": return x
+	return null
+func smoke() -> Array: return get_nodes_in_group("smoke")
+func t_together() -> void:
+	var E = root.get_node("Events"); var host := role == "host"
+	if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: ok(await go_in(), "came in")
+	me().global_position = Vector3(.8, .02, .5) if host else Vector3(-.8, .02, .5); await secs(.5); var g = P.guests()[0]; var hands = me().get_node("Head/Camera/Hands")
+	var pipe = home("PipeStand", "long_pipe"); if host: pipe.request()
+	await step("pipe"); await secs(1.2)
+	if host: ok(pipe.item.held and g.hands.item == null, "the pipe is mine"); pipe.item.raised = true
+	else: ok(g.hands.item != null and g.hands.item.get_script() == pipe.item.get_script() and g.hands.item != pipe.item and not pipe.is_away(), "they hold a pipe, mine is still there"); ok(await until(func(): return g.hands.item.lift > .9 and g.hands.item.charge > .2), "at the mouth, drawing")
+	await step("drawn"); E.put_away_requested.emit(); hands.tricks.selected = 1; var before: int = Pr.count("smoke:ring")
+	if host: var c: float = .8; hands.tricks.exhale(c, Color.AQUAMARINE)
+	await both("a ring in the air", func(): return smoke().any(func(x): return x.kind == 1 and x.is_mine == host)); ok(Pr.count("smoke:ring") == before + (1 if host else 0), "a trick of whoever blew it")
+	hands.tricks.selected = 0; await both("hands empty", func(): return hands.state == 0 and g.hands.item == null); var mug = home("ApothecaryTable", "tankard"); mug.item.fill = .6 if host else 0.0
+	if host: mug.request()
+	await secs(1.2); await both("beer", func(): return (g.hands.item != null and absf(g.hands.item.fill - .6) < .02 and mug.item.fill == 0.0) if not host else mug.item.held)
+	E.put_away_requested.emit(); await secs(1.2); var heard: Array = []; E.note_played.connect(func(s, _f): heard.append(s)); var lute = home("Lute", "lute")
+	if host: await secs(2.5); lute.request()
+	await both("a lute", func(): return (g.hands.item != null and g.hands.item.has_method("ring")) if not host else lute.item.held); var tunes: Array = []; E.melody_played.connect(func(m): tunes.append(m.id)); var m0: int = Pr.count("melody:lullaby")
+	if host: for s in [0, 3, 5]: lute.item.play(s); await secs(.1)
+	if host: lute.item._perform(lute.item.melodies.filter(func(m): return m.id == &"lullaby")[0])
+	await both("three notes", func(): return heard == [0, 3, 5]); await both("a melody", func(): return tunes == [&"lullaby"] and N("Fireplace").is_dozing()); ok(Pr.count("melody:lullaby") == m0 + (1 if host else 0), "learned by whoever played")
+	E.put_away_requested.emit(); await secs(1.2); var L = N("TableLantern"); if not host: L._cast()
+	if host: ok(await until(func(): return g.hands.wand != null and g.hands.wand._grip.visible), "their wand comes out"); ok(not me().get_node("Head/Camera/Wand")._grip.visible, "mine does not")
+	await both("lit by them", func(): return L.lit); var bump = N("HotTub").get_node("Bump"); var rack = N("PipeStand").find_children("Bump", "", true, false)
+	bump = N("SelfTurningBook").get_node("Bump"); var hits: Array = []; bump.bumped.connect(func(_p, _s): hits.append(1)); var steps: int = Pr.count("bumped:toad")
+	if host: E.bumped.emit(bump.body, Vector3(1, 1, 1), Vector3(2, 0, 0)); E.bumped.emit(N("Toad").get_node("Bump").body, Vector3(1, .3, 1), Vector3(2, 0, 0))
+	await both("it rocks for both", func(): return hits.size() == 1); await secs(.3); ok(Pr.count("bumped:toad") == steps + (1 if host else 0), "their own fault")
+	var ham = N("Hammock"); if host: ham.get_node("Interactable").interact(); await secs(1.5); ham._angle = .3; ham._speed = 0.0
+	if not host: await secs(1.6); ok(await until(func(): return absf(ham._angle) > .12), "it swings with them"); ok(ham.get_node("Seat").interactable.taken, "taken")
+	await step("swung"); if host: me().get_up()
+	var G = me().get_node("Head/Camera/Grimoire"); if not host: await secs(1.0); G.open()
+	await both("a book", func(): return (g.hands.book != null and g.hands.book._openness > .9) if host else G.is_open()); if not host: await until(func(): return G.state == 2); G.close()
+	await both("shut", func(): return (not g.hands.book.visible) if host else not G.is_open()); await secs(1.0); var joint = home("ApothecaryTable", "joint")
+	if host: joint.item.left = .7; joint.item.visible = true; joint.request()
+	else: joint.item.left = 0.0
+	await secs(1.3); if host: ok(g._reach.enabled and "Vera" in g._reach.prompt, "may pass it"); g._reach.interact()
+	else: ok(not g._reach.enabled, "nothing to pass")
+	await both("handed over", func(): return joint.item.left < .02 and not joint.is_away() if host else joint.item.held and absf(joint.item.left - .7) < .02); ok(Pr.count("joint_shared") == 1, "both remember")
+	if not host: ok(await until(func(): return hands.state == 2), "in hand"); await secs(.3); var c2: float = joint.item.left; joint.item.raised = true; await secs(.8); Input.action_release("use_item"); ok(joint.item.left <= c2, "and burning")
+	E.put_away_requested.emit(); await step("end")

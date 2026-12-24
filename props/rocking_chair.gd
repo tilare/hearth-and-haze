@@ -54,6 +54,16 @@ func _roll() -> void:
 	_rocker.transform = Transform3D(turned, center + Vector3(0.0, 0.0, RUNNER_RADIUS * _tilt) - turned * center)
 
 
+## How far it is swinging, for others to see.
+func swing() -> float:
+	return _tilt
+
+
+func follow_swing(angle: float) -> void:
+	_speed = 0.0
+	_tilt = clampf(angle, -MAX_TILT, MAX_TILT)
+
+
 func _on_bumped(push: Vector3, _strength: float) -> void:
 	var along: float = (global_basis.orthonormalized().inverse() * push).z
 	_speed += clampf(along, -1.0, 1.0) * 0.4

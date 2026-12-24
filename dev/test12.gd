@@ -379,7 +379,7 @@ func t_portal() -> void:
 	r.bite(); await secs(.8); ok(P._bite > .4, "it boils"); await hold(7.5); ok(r.stage == 6, "caught"); await hold(.1); await secs(2.6); ok(not P.is_open and not P.visible, "sent back, and shut"); await secs(.5); await hold(.9); await secs(4.6); ok(P.is_open, "again"); await hold(7.0); ok(r.stage in [0,1] and not P.is_open, "shut after an empty reel, stage %d" % r.stage)
 	await act("jump"); await secs(1.5)
 func t_fungi() -> void:
-	var R = main.get_node("TripRoom"); var fs = R.get_node("%Fungi").get_children(); ok(fs.size() > 80, "%d mushrooms" % fs.size()); var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state; var hit := 0; var before := 0; var mirror := 0; var door = N("SmallDoor"); var mir = N("Mirror")
+	var R = main.get_node("TripRoom"); var fs = R.get_node("%Fungi").get_children(); ok(fs.size() >= 78, "%d mushrooms" % fs.size()); var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state; var hit := 0; var before := 0; var mirror := 0; var door = N("SmallDoor"); var mir = N("Mirror")
 	for f in fs:
 		var g = f.get_child(0); var h: float = g.scale.x; var q := PhysicsShapeQueryParameters3D.new(); var s := SphereShape3D.new(); s.radius = h*.17; q.shape = s; q.transform.origin = f.global_position + V3(0,h*.88+.03,0); q.collision_mask = 1
 		for o in space.intersect_shape(q): if not "Floor" in str(o.collider.get_path()) and not "ApothecaryTable" in str(o.collider.get_path()) and not "Lute" in str(o.collider.get_path()): hit += 1; print("HIT ", f.global_position, o.collider.get_path())

@@ -462,6 +462,10 @@ func get_viewport_camera() -> Camera3D:
 	return _camera
 
 
+func tricks() -> SmokeTricks:
+	return $Head/Camera/Mouth as SmokeTricks
+
+
 ## Where the eyes are, for things that hang in the way.
 func head_position() -> Vector3:
 	return _head.global_position
