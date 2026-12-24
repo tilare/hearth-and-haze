@@ -78,6 +78,7 @@ func run() -> void:
 					var rq := PhysicsRayQueryParameters3D.create(eye, eye+(t-eye).normalized()*2.2, 3); rq.collide_with_areas = true
 					var h := space.intersect_ray(rq)
 					if h and h.collider == a: spots += 1; spot = q
+			if a.id == &"stool" and main.get_node("TowerRoom/Props/Cat").global_position.distance_to(t) < .8: continue # the cat had it first
 			if a.id == &"cat_lap": pl.respawn(); continue # only while the cat is on a seated player
 			ok(spots > 0, "%s reachable from %d spots" % [a.id, spots])
 			if spots:

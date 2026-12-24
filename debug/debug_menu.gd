@@ -94,6 +94,7 @@ func _build() -> void:
 	_add_section("Passers-by")
 	_add_button("Send the dragon", func() -> void: get_tree().call_group(PassersBy.GROUP, "send", PassersBy.DRAGON))
 	_add_button("Send the witch", func() -> void: get_tree().call_group(PassersBy.GROUP, "send", PassersBy.WITCH))
+	_add_button("Fireworks over the village", func() -> void: get_tree().call_group(Fireworks.GROUP, "start"))
 	_add_button("Stir the egg", func() -> void: get_tree().call_group(MysteriousEgg.GROUP, "stir"))
 
 	_add_section("Fishing")

@@ -6,13 +6,18 @@ extends Node3D
 
 ## Within this distance from the middle of the room one is inside the wall.
 const INDOORS: float = 5.7
+## Until the smoke has followed the fire.
+const SMOKE_SECONDS: float = 9.0
 ## Above this one is over the ceiling, not under it.
 const CEILING: float = 4.3
 
 @export var far: Node3D
+## Out of the chimney of the hearth, while there is a fire.
+@export var smoke: ChimneySmoke
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	smoke.strength = move_toward(smoke.strength, 1.0 if Codex.holds(&"fire_lit") else 0.0, delta / SMOKE_SECONDS)
 	var eyes: Camera3D = get_viewport().get_camera_3d()
 	if eyes == null:
 		return

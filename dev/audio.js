@@ -641,4 +641,22 @@ jobs.doses = () => {
   out('venom_shut', .7, .30, b => { mix(b, noiseHit(.05, 60, 200, 1500), 0, .6); mix(b, brass(.4, .5), .05, 1); mix(b, brass(.25, .2), .13, .7); }, .10, .4);
   out('tab_loose', .7, .24, b => { for (let k = 0; k < 16; k++) mix(b, noiseHit(.006, 420, 1200, 6500), .01 + k * .014 + rnd() * .006, .2 + rnd() * .3); mix(b, mono(.05, t => Math.sin(TAU * 1250 * t) * Math.exp(-t * 120)), .27, .5); mix(b, air(.35, t => hump(t, 0, .1, .35), t => 1800 + 3000 * t, 3), .28, .10); }, .08, .4);
 };
+// Fireworks over the village, as they sound from two hundred meters away: thumps with the hills behind them, no cracks.
+jobs.fireworks = () => {
+  const { hump, air, out } = kit27();
+  const boom = (f, k) => mono(1.6, t => Math.sin(TAU * (f * t + 14 * (1 - Math.exp(-t * 9)) / 9)) * Math.exp(-t * k) * Math.min(1, t * 90));
+  const roll = (d, c) => lp(mono(d, t => nz() * hump(t, 0, .05, d) ** 2), c);
+  [[58, 5.0], [49, 4.2], [66, 5.6]].forEach(([f, k], n) => out('fireworks_burst_' + (n + 1), 4.6, .42, b => {
+    mix(b, boom(f, k), 0, 1); mix(b, roll(.5, 700), 0, .9);
+    for (const [t, g, c, p] of [[.55, .30, 420, -.6], [1.05, .20, 320, .6], [1.8, .12, 240, -.2]]) { mix(b, boom(f * .9, k * .8), t, g, p); mix(b, roll(1.1, c), t, g * 1.4, p); }
+    // sparks that crackle on their way down
+    if (n) for (let i = 0; i < (n === 1 ? 26 : 90); i++) { const u = rnd(); mix(b, lp(noiseHit(.004 + rnd() * .006, 260, 900, 5200), 3600), .5 + 1.9 * Math.sqrt(u), .20 * (1 - u * .7) * (.3 + rnd()), rnd() * 1.6 - .8); }
+  }, .5, 1.4));
+  out('fireworks_rise', 1.9, .10, b => { mix(b, air(1.7, t => hump(t, 0, .15, 1.7), t => 900 + 900 * t, 9), 0, 1); mix(b, mono(1.6, t => Math.sin(TAU * (760 * t + 190 * t * t) + 2 * Math.sin(TAU * 7 * t)) * hump(t, 0, .3, 1.6) * .10), .02, 1); }, .4, 1.0);
+  // a small crowd that is pleased
+  out('fireworks_cheer', 5.0, .16, b => {
+    for (let i = 0; i < 26; i++) { const p = 150 + 210 * rnd(), d = .7 + 1.1 * rnd(); mix(b, throat(d, u => p * (1 + .30 * Math.sin(Math.PI * Math.min(1, u * 1.3))), between('e', 'a', .95 + .25 * rnd(), [110, 160, 240], [1, .7, .25]), { breath: .25, rough: .05, sub: .1, a: .12, r: .4 }), .05 + 1.1 * rnd() ** 1.5, .16, rnd() * 1.4 - .7); }
+    for (let i = 0; i < 260; i++) mix(b, noiseHit(.005, 260, 900, 3000), .5 + 3.2 * rnd() ** .8, .07 * rnd(), rnd() * 1.6 - .8); for (const c of b) c.set(lp(Float32Array.from(c), 1900));
+  }, .5, 1.3);
+};
 jobs[job]();

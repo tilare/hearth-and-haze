@@ -12,6 +12,8 @@ const SIDES: PackedStringArray = ["l", "r"]
 const LIPS: Vector3 = Vector3(0.0, 1.350, 0.335)
 ## How far the shoulder gives when something is out of reach.
 const STRETCH: float = 1.15
+## The hand itself may be this much further out than that, and never more.
+const MOST_REACH: float = 1.05
 ## Radians an empty fist bends, see WizardArm.
 ## How far the elbow may swing out of its usual place, and what bending costs compared to it.
 const ELBOW_PLAY: float = 1.1
@@ -227,6 +229,10 @@ func _reach(side: int) -> void:
 		turn = Basis(Quaternion(now.basis.orthonormalized()).slerp(Quaternion(held.basis.orthonormalized()), amount))
 		goal = (now * wrist_rest).lerp(held * wrist_rest, amount)
 		pole = _elbow_way(out, goal, shoulder, _shown[side].y)
+	# Whatever floats toward the hand may still be across the room. The arm stays an arm.
+	var longest: float = (_s.get_bone_rest(_s.find_bone("lowerarm." + name_)).origin.length() + _length_below("lowerarm." + name_)) * STRETCH * MOST_REACH
+	var beyond: float = maxf(goal.distance_to(shoulder) - longest, 0.0)
+	goal = shoulder + (goal - shoulder).limit_length(longest)
 	_bend("upperarm." + name_, "lowerarm." + name_, goal, goal, pole, STRETCH)
 	# A turned hand turns the forearm as well, and the wrist lies halfway between the two.
 	var lower: int = _s.find_bone("lowerarm." + name_)
@@ -246,7 +252,7 @@ func _reach(side: int) -> void:
 	_s.set_bone_global_pose(wrist, Transform3D(between, goal - between * wrist_rest) * _s.get_bone_global_rest(wrist))
 	_s.set_bone_global_pose(hand, Transform3D(turn, goal - turn * wrist_rest) * hand_rest)
 	if grip[side]:
-		WizardArm.close(_s, grip[side], amount)
+		WizardArm.close(_s, grip[side], amount * lerpf(1.0, WizardArm.OPEN_FIST, smoothstep(0.0, WizardArm.OPEN_FROM, beyond)))
 	else:
 		WizardArm.bend(_s, side == LEFT, FIST * amount, FIST * amount, FIST_THUMB * amount)
 

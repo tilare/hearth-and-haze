@@ -32,7 +32,7 @@ func t_opening() -> void:
 	await act("pause"); ok(paused, "keys belong to the game again"); await act("pause"); var c := 0
 	o._curve = Curve3D.new(); o._time = 0; o._glide = 0; o._notes_played = 0; hints.clear(); o.begin(); await secs(.3); ok(o._line.text in o.LINES, "another line the next time"); await key(KEY_W); await secs(1.5); await key(KEY_W); ok(o.stage == 3 and hints.is_empty(), "a second key skips the glide, no hint again")
 func t_menu() -> void:
-	var m = main.get_node("PauseMenu"); var S = root.get_node("Settings"); await act("pause"); ok(paused and m._main_page.visible and not m._settings_page.visible, "first page"); ok("of 80" in m._now.text, m._now.text.replace("\n", " / "))
+	var m = main.get_node("PauseMenu"); var S = root.get_node("Settings"); await act("pause"); ok(paused and m._main_page.visible and not m._settings_page.visible, "first page"); ok("of %d" % root.get_node("Codex").entries.size() in m._now.text, m._now.text.replace("\n", " / "))
 	m.get_node("%OpenSettings").pressed.emit(); ok(m._settings_page.visible and not m._main_page.visible, "settings"); m._settings_page.control(&"field_of_view").value = 90; m._settings_page.control(&"mouse_sensitivity").value = 2.0; ok(S.field_of_view == 90.0, "field of view"); await act("pause"); ok(paused and m._main_page.visible, "Esc goes back one page")
 	m.get_node("%OpenControls").pressed.emit(); ok(m._controls_page.visible, "controls"); var caps := []
 	for l in m._controls_page.find_children("*","Label",true,false): caps.append(l.text)

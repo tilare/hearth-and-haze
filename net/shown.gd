@@ -165,9 +165,13 @@ func _offered(left: float) -> void:
 	if not guest or not is_finite(left):
 		return
 	var table: ApothecaryTable = Party.own_player().owner.find_child("ApothecaryTable", true, false) as ApothecaryTable
-	var takes: bool = table != null and _hands().is_free() and table.receive_joint(clampf(left, 0.05, 1.0), guest.hands.global_position)
+	var takes: bool = table != null and _hands().is_free() and table.receive_joint(clampf(left, 0.05, 1.0), guest.hands.place_of_item())
 	_answered.rpc_id(id, takes)
 	if takes:
+		guest.hands.give()
+		for other: int in Party.members:
+			if other != Party.own_id() and other != id:
+				_handed_over.rpc_id(other, id)
 		Events.remarked.emit(RECEIVED % guest.wizard_name)
 		Events.happened.emit(&"joint_shared")
 
@@ -181,11 +185,20 @@ func _answered(taken: bool) -> void:
 	if not taken:
 		Events.remarked.emit(ARMS_FULL % guest.wizard_name)
 		return
-	joint.left = 0.0
-	joint.hide()
-	Events.put_away_requested.emit()
+	guest.hands.expect(joint.global_transform)
+	joint.give()
 	Events.remarked.emit(PASSED)
 	Events.happened.emit(&"joint_shared")
+
+
+## Whoever sends this got a joint from somebody else, before the eyes of the player.
+@rpc("any_peer", "call_remote", "reliable")
+func _handed_over(from: int) -> void:
+	var taker: Guest = _sender()
+	var giver: Guest = Party.guest(from)
+	if taker and giver and taker != giver:
+		taker.hands.expect(giver.hands.place_of_item())
+		giver.hands.give()
 
 
 ## Whether the player has one in hand that is worth passing on.

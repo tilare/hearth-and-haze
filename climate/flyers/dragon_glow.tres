@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://climate/flyer.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/tint = Color(0.735357, 0.735357, 0.735357, 1)
+shader_parameter/own_light = 0.8
+shader_parameter/shoulder = 1.25
+shader_parameter/trail = 0.9
+shader_parameter/trail_from = 3.0
+shader_parameter/trail_length = 8.5

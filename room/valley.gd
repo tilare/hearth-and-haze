@@ -1,8 +1,7 @@
 class_name Valley
 extends Node3D
-## Slow life far below: chimney smoke, a windmill, morning mist and somebody's balloon.
+## Slow life far below: a windmill, morning mist and somebody's balloon.
 
-const SMOKE_RISE: float = 1.9
 const MILL_SPEED: float = 0.35
 const BALLOON_SECONDS: float = 900.0
 ## Half the width of the balloon's path, and its height above the valley floor.
@@ -10,11 +9,9 @@ const BALLOON_REACH: float = 260.0
 const BALLOON_HEIGHT: float = 92.0
 const BALLOON_DISTANCE: float = -270.0
 
-@export var chimneys: Array[GPUParticles3D] = []
 @export var mill: Node3D
 @export var balloon: Node3D
 @export var balloon_glow: ShaderMaterial
-@export var smoke_material: StandardMaterial3D
 @export var mist: ShaderMaterial
 @export var water: ShaderMaterial
 
@@ -34,7 +31,6 @@ func _process(delta: float) -> void:
 	var look: TimePhase = Climate.look
 	var air: WeatherData = Climate.air
 	mill.rotate_object_local(Vector3.BACK, delta * MILL_SPEED * clampf(air.wind, 0.2, 4.0))
-	_show_smoke(look, air)
 	_fly(delta, look, air)
 	mist.set_shader_parameter("amount", maxf(look.valley_mist * (1.0 - air.overcast * 0.6), air.fog_on_sky * 0.5))
 	mist.set_shader_parameter("color", look.fog_color.lerp(look.horizon_color, 0.45))
@@ -43,16 +39,6 @@ func _process(delta: float) -> void:
 	water.set_shader_parameter("sun_color", look.sun_color if look.stars < 0.5 else Color(0.75, 0.82, 1.0))
 	water.set_shader_parameter("glitter", air.sunlight * lerpf(1.0, 0.45, look.stars))
 	water.set_shader_parameter("seconds", _time)
-
-
-func _show_smoke(look: TimePhase, air: WeatherData) -> void:
-	var drift: Vector3 = Vector3(air.wind * 0.9, SMOKE_RISE, -air.wind * 0.2)
-	var process: ParticleProcessMaterial = chimneys[0].process_material as ParticleProcessMaterial
-	process.direction = drift.normalized()
-	process.initial_velocity_min = drift.length() * 0.8
-	process.initial_velocity_max = drift.length() * 1.1
-	var shade: Color = look.fog_color.lerp(look.cloud_color, 0.5)
-	smoke_material.albedo_color = Color(shade, 0.42 * (1.0 - 0.7 * air.snow))
 
 
 ## The balloon crosses the valley in fair weather and stays home otherwise.

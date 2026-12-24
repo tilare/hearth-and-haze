@@ -227,7 +227,7 @@ func t_trip() -> void:
 	await secs(.5); other = float(await share("again", str(T.seconds_in() - Time.get_unix_time_from_system()))); ok(absf(other - (T.seconds_in() - Time.get_unix_time_from_system())) < .35, "also after one hung for a moment")
 	if host: root.get_node("Events").sober_requested.emit()
 	await secs(3.0); ok(T.is_active() == (not host), "the bell is only for whoever rings it"); await step("bell"); var before := remarks.size()
-	if host: dose(&"star_tincture").interactable.hold()
+	if host: await secs(.6); dose(&"star_tincture").interactable.hold()
 	await both("who trips cannot join", func(): return C.trip == null and (host or remarks.size() > before), 6.0); ok(not host or not T.is_active(), "so nobody does"); root.get_node("Events").sober_requested.emit(); await secs(3.0); ok(not T.is_active(), "sober"); await step("sober")
 	me().owner.find_child("Breakthrough", true, false); var B = me().owner.find_child("Breakthrough", true, false)
 	dose(&"toad_venom").interactable.enabled = true; await step("unlocked")

@@ -7,7 +7,7 @@ func arr(v: PackedVector3Array) -> Array:
 	return o
 func _initialize() -> void:
 	var out := []; var places := []; var seen := {}
-	var scenes: Array = ["climate/passers_by","props/aquarium","items/fishing_rod"]
+	var scenes: Array = ["props/aquarium","items/fishing_rod"]
 	for f in DirAccess.get_files_at("res://fishing/models"): if f.ends_with(".tscn"): scenes.append("fishing/models/"+f.get_basename())
 	for sc in scenes:
 		var r: Node = load("res://"+sc+".tscn").instantiate(PackedScene.GEN_EDIT_STATE_MAIN)

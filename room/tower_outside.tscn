@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://climate/chimney_smoke.gd" id="smoke_50"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_n.res" id="made_tower_wall_n"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_e.res" id="made_tower_wall_e"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_s.res" id="made_tower_wall_s"]
@@ -10,9 +11,10 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_roof.res" id="made_tower_roof"]
 [ext_resource type="Script" path="res://room/tower_outside.gd" id="1_out"]
 
-[node name="TowerOutside" type="Node3D" node_paths=PackedStringArray("far")]
+[node name="TowerOutside" type="Node3D" node_paths=PackedStringArray("far", "smoke")]
 script = ExtResource("1_out")
 far = NodePath("Far")
+smoke = NodePath("Far/Smoke")
 
 [node name="Far" type="Node3D" parent="."]
 
@@ -56,3 +58,10 @@ cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_tower_frames")
 
+[node name="Smoke" type="MultiMeshInstance3D" parent="Far"]
+script = ExtResource("smoke_50")
+pots = PackedVector3Array(5, 9.38, -0.25, 5, 9.24, 0.26)
+single = true
+mouth = 0.19
+widest = 1.7
+thickness = 0.62

@@ -10,6 +10,8 @@ signal interacted(id: StringName)
 signal happened(moment: StringName)
 ## The player is looking at a different interactable. Null when looking at nothing.
 signal focus_changed(interactable: Interactable)
+## The key is held down for something that wants it held: how far along that is, from 0 (let go) to 1.
+signal hold_changed(share: float)
 ## A short line of text should appear on screen.
 signal remarked(text: String)
 

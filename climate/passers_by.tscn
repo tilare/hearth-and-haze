@@ -1,8 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/passers_by_dragonbody.res" id="made_passers_by_dragonbody"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/passers_by_witchbody.res" id="made_passers_by_witchbody"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/passers_by_witchcloth.res" id="made_passers_by_witchcloth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dragon_body.res" id="made_dragon_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/witch_body.res" id="made_witch_body"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/witch_cloth.res" id="made_witch_cloth"]
 [ext_resource type="Script" path="res://climate/passers_by.gd" id="1_y325j"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/dragon_call.wav" id="3_r8w3h"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/witch_laugh.wav" id="4_ewj6v"]
@@ -98,7 +98,7 @@ unique_name_in_owner = true
 cast_shadow = 0
 extra_cull_margin = 6.0
 gi_mode = 0
-mesh = ExtResource("made_passers_by_dragonbody")
+mesh = ExtResource("made_dragon_body")
 
 [node name="DragonFire" type="GPUParticles3D" parent="Dragon" unique_id=1627654110]
 unique_name_in_owner = true
@@ -129,14 +129,14 @@ unique_name_in_owner = true
 cast_shadow = 0
 extra_cull_margin = 6.0
 gi_mode = 0
-mesh = ExtResource("made_passers_by_witchbody")
+mesh = ExtResource("made_witch_body")
 
 [node name="WitchCloth" type="MeshInstance3D" parent="Witch" unique_id=47779436]
 unique_name_in_owner = true
 cast_shadow = 0
 extra_cull_margin = 6.0
 gi_mode = 0
-mesh = ExtResource("made_passers_by_witchcloth")
+mesh = ExtResource("made_witch_cloth")
 
 [node name="Lantern" type="OmniLight3D" parent="Witch" unique_id=1514322812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -4.6)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"saw_fireworks"
+section = 5
+order = 48
+title = "Somebody Else's Occasion"
+riddle = "On a clear night, wait until the village has something to celebrate."
+text = "There were fireworks over the village. The Wizard was not invited, and had the best seat."
+trigger = &"saw:fireworks"

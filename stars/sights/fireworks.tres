@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_57ogf"]
+
+[resource]
+script = ExtResource("1_57ogf")
+id = &"fireworks"
+text = "Fireworks. From in here they are much too close and exactly the right size."
+place = Vector3(0, -500, 0)
+reach = 9.0
+needs = Array[StringName]([&"fireworks"])

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://climate/chimney_smoke.gd" id="smoke_50"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s2.res" id="made_mountains_south_far_s2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s3.res" id="made_mountains_south_far_s3"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s4.res" id="made_mountains_south_far_s4"]
@@ -182,24 +183,6 @@ instance_count = 11
 mesh = ExtResource("made_tree_c")
 buffer = PackedFloat32Array(2.0557, 0, 8.3947, -102.02, 0, 8.6427, 0, 0, -8.3947, 0, 2.0557, 65.09, -2.4928, 0, -5.4645, -186.64, 0, 6.0062, 0, 1.8865, 5.4645, 0, -2.4928, 105.33, 4.2406, 0, -6, -270.19, 0, 7.3473, 0, 0, 6, 0, 4.2406, 125.69, 10.344, 0, -2.9108, -169.63, 0, 10.746, 0, 5.0744, 2.9108, 0, 10.344, 237.05, -6.1103, 0, 0.71409, -269.47, 0, 6.1519, 0, 0, -0.71409, 0, -6.1103, 164.01, -4.3903, 0, 7.1644, -82.346, 0, 8.4026, 0, 0, -7.1644, 0, -4.3903, 93.6, 9.9814, 0, -1.345, -221.59, 0, 10.072, 0, 0, 1.345, 0, 9.9814, 234.31, -4.5036, 0, -7.1636, -109.95, 0, 8.4616, 0, 0, 7.1636, 0, -4.5036, 85.154, -8.8158, 0, -1.8734, -178.62, 0, 9.0126, 0, 0.71583, 1.8734, 0, -8.8158, 249.24, -1.4289, 0, -7.516, -265.92, 0, 7.6506, 0, 0, 7.516, 0, -1.4289, 121.54, -4.6871, 0, 10.036, -132.69, 0, 11.077, 0, 0, -10.036, 0, -4.6871, 271.35)
 
-[sub_resource type="Gradient" id="Gradient_12ul0"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_a22kl"]
-gradient = SubResource("Gradient_12ul0")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cplse"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = SubResource("GradientTexture2D_a22kl")
-disable_receive_shadows = true
-billboard_mode = 3
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_d55kh"]
 frequency = 0.012
 fractal_octaves = 4
@@ -330,40 +313,6 @@ instance_count = 6
 mesh = ExtResource("made_tree_c")
 buffer = PackedFloat32Array(-3.931301, 0, 6.191559, -131.44641, 0, 7.11033, 0, 0, -6.191559, 0, -3.931301, -211.36842, 4.17917, 0, 5.970486, -161.14653, 0, 8.380271, 0, 0, -5.970486, 0, 4.17917, -143.19705, 1.3210301, 0, -9.042, -103.20516, 0, 8.416534, 0, 0, 9.042, 0, 1.3210301, -206.99742, -4.281786, 0, 9.213147, -107.016624, 0, 9.101735, 0, 0, -9.213147, 0, -4.281786, -89.790306, -1.0255852, 0, 8.018322, -150.3624, 0, 8.015628, 0, 0, -8.018322, 0, -1.0255852, -123.91236, -2.6857617, 0, 11.51407, -207.7211, 0, 13.258756, 0, 0, -11.51407, 0, -2.6857617, -95.25609)
 
-[sub_resource type="Gradient" id="Gradient_j34a6"]
-offsets = PackedFloat32Array(0, 0.1, 0.5, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_tjp6d"]
-gradient = SubResource("Gradient_j34a6")
-
-[sub_resource type="Curve" id="Curve_5pvcq"]
-_data = [Vector2(0, 0.22), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_05mr6"]
-curve = SubResource("Curve_5pvcq")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_n6qj4"]
-direction = Vector3(0.3, 1, 0)
-spread = 5.0
-initial_velocity_min = 1.6
-initial_velocity_max = 2.2
-gravity = Vector3(0, -0.06, 0)
-scale_min = 0.8
-scale_max = 1.3
-scale_curve = SubResource("CurveTexture_05mr6")
-color_ramp = SubResource("GradientTexture1D_tjp6d")
-turbulence_enabled = true
-turbulence_noise_strength = 0.4
-turbulence_noise_scale = 6.0
-turbulence_influence_min = 0.02
-turbulence_influence_max = 0.06
-
-[sub_resource type="QuadMesh" id="QuadMesh_d3jc1"]
-material = SubResource("StandardMaterial3D_cplse")
-size = Vector2(7, 7)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_5i0uw"]
 size = Vector2(1300, 1300)
 
@@ -375,13 +324,15 @@ size = Vector2(1300, 1300)
 
 [node name="ValleyLife" type="Node3D" unique_id=354373049 node_paths=PackedStringArray("chimneys", "mill", "balloon")]
 script = ExtResource("1_kkg5f")
-chimneys = [NodePath("Smoke"), NodePath("Smoke2"), NodePath("Smoke3"), NodePath("Smoke4"), NodePath("Smoke5"), NodePath("Smoke6")]
 mill = NodePath("Mill")
 balloon = NodePath("Balloon")
 balloon_glow = ExtResource("2_t8xjw")
-smoke_material = SubResource("StandardMaterial3D_cplse")
 mist = SubResource("ShaderMaterial_4ly78")
 water = SubResource("ShaderMaterial_mfymb")
+
+[node name="ChimneySmoke" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("smoke_50")
+pots = PackedVector3Array(-60.173, 22.972, -205.147, -44.545, 20.796, -176.809, -29.060, 20.796, -168.881, -56.710, 22.716, -175.888, -42.290, 22.332, -167.144, -69.244, 22.204, -195.927, -23.131, 20.604, -183.316, -50.015, 21.436, -214.394, -22.526, 21.052, -194.807, -32.272, 21.820, -179.416, -38.693, 22.844, -215.064, -51.871, 21.692, -184.999, -34.828, 23.484, -203.573, -52.566, 21.052, -205.336, -28.542, 21.052, -210.240, -64.328, 22.332, -184.380, -106.208, 7.588, -142.686, -39.647, 7.588, -140.723, 84.653, 7.588, 121.221, -76.639, 7.588, 118.626, 25.445, 7.588, 176.013, 146.515, 7.588, 82.181)
 
 [node name="Land" type="MeshInstance3D" parent="." unique_id=910454269]
 cast_shadow = 0
@@ -500,66 +451,6 @@ multimesh = SubResource("MultiMesh_cdmjt_s6")
 cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("MultiMesh_cdmjt_s7")
-
-[node name="Smoke" type="GPUParticles3D" parent="." unique_id=1566894568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.161, 23.00164, -205.15451)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
-
-[node name="Smoke2" type="GPUParticles3D" parent="." unique_id=1779691343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.74331, 22.681717, -175.89067)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
-
-[node name="Smoke3" type="GPUParticles3D" parent="." unique_id=760635406]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.160496, 20.581266, -183.33818)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
-
-[node name="Smoke4" type="GPUParticles3D" parent="." unique_id=95238379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.49631, 21.80731, -180.12181)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
-
-[node name="Smoke5" type="GPUParticles3D" parent="." unique_id=2020199046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.83925, 23.411013, -203.61389)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
-
-[node name="Smoke6" type="GPUParticles3D" parent="." unique_id=1382487327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.30735, 22.32522, -184.39685)
-cast_shadow = 0
-amount = 16
-lifetime = 13.0
-preprocess = 13.0
-visibility_aabb = AABB(-60, -5, -60, 120, 60, 120)
-process_material = SubResource("ParticleProcessMaterial_n6qj4")
-draw_pass_1 = SubResource("QuadMesh_d3jc1")
 
 [node name="Chimneys" type="MeshInstance3D" parent="." unique_id=927023077]
 cast_shadow = 0

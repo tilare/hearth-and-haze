@@ -1121,10 +1121,10 @@ likes = Array[StringName]([&"fish"])
 [node name="Furnishings" parent="." instance=ExtResource("90_furn")]
 
 [node name="RockingChair" parent="Props" instance=ExtResource("91_chair")]
-transform = Transform3D(-0.99619, 0, 0.08716, 0, 1, 0, -0.08716, 0, -0.99619, 1.35, 0, -7)
+transform = Transform3D(-1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, -1.000000, 1.36, 0, -6.72)
 
 [node name="TableLantern" parent="Props" instance=ExtResource("92_lantern")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -7.25)
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 1.87, 0, -6.5)
 
 [node name="Outside" parent="." instance=ExtResource("outside_43")]
 
@@ -1175,7 +1175,7 @@ other_look = ExtResource("cushion_sage_48")
 other_id = &"hearth_cushion_2"
 
 [node name="GardenChair" parent="Props" instance=ExtResource("garden_chair_48")]
-transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.939693, 2.42, 0, -6.62)
+transform = Transform3D(-0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, -0.906308, 2.36, 0, -6.64)
 
 [node name="WindowSeat" parent="Props" instance=ExtResource("window_seat_48")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9597979, 0, -3.9597979)

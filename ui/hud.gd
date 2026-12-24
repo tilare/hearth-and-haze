@@ -26,7 +26,7 @@ var _note_waits: bool = false
 var _at_ease: bool = false
 
 @onready var _crosshair: Label = %Crosshair
-@onready var _prompt: Label = %Prompt
+@onready var _prompt: KeyText = %Prompt
 ## How to get up has a place of its own, so it never replaces a prompt.
 @onready var _seat_hint: Label = %SeatHint
 @onready var _remark: Label = %Remark
@@ -60,6 +60,7 @@ func _ready() -> void:
 	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note, _offer]:
 		TextBacking.new(label)
 	Events.focus_changed.connect(_on_focus_changed)
+	Events.hold_changed.connect(_on_hold_changed)
 	Events.menu_opened.connect(func(open: bool) -> void: visible = not open)
 	Party.told.connect(_on_remarked)
 	Events.seated_changed.connect(_on_seated_changed)
@@ -104,6 +105,14 @@ func _on_setting_changed(key: StringName) -> void:
 func _on_focus_changed(interactable: Interactable) -> void:
 	_focused = interactable
 	_refresh()
+
+
+## The ring around the key closes while it is held down.
+func _on_hold_changed(share: float) -> void:
+	if share >= 1.0:
+		_prompt.complete_ring()
+	else:
+		_prompt.ring = share
 
 
 func _on_seated_changed(seat: Seat) -> void:
@@ -167,9 +176,11 @@ func _refresh() -> void:
 	_focus_tween.tween_property(_crosshair, "modulate:a", brightness, FOCUS_SECONDS)
 	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.shown_prompt() else 0.0, FOCUS_SECONDS)
 	if _focused and _focused.shown_prompt():
+		_prompt.ringed = -1
 		_prompt.text = "[%s]  %s" % [KeyNames.of_action(&"interact"), _focused.prompt] if not _focused.taken else _focused.shown_prompt()
 		if _focused.held_prompt and not _focused.taken:
-			_prompt.text += "          Hold [%s]  %s" % [KeyNames.of_action(&"interact"), _focused.held_prompt]
+			_prompt.text += "          Hold  [%s]  %s" % [KeyNames.of_action(&"interact"), _focused.held_prompt]
+			_prompt.ringed = 1
 	else:
 		_focus_tween.chain().tween_callback(func() -> void: _prompt.text = "")
 		if _at_ease:

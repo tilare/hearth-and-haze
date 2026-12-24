@@ -9,6 +9,8 @@ const WAND: PackedScene = preload("res://player/wand.tscn")
 const ARRIVE_SECONDS: float = 0.55
 const LEAVE_SECONDS: float = 0.8
 const ARC: float = 0.12
+## News that something is handed over may come this much before or after the rest, in milliseconds.
+const NEWS_LASTS: int = 1500
 
 var item: HeldItem
 var book: Grimoire
@@ -19,6 +21,10 @@ var _home: ItemHome
 var _arrived: float = 1.0
 var _from: Transform3D
 var _target: Node3D
+## Handed over by somebody: where the next thing comes from, and when that was said.
+var _expected: Transform3D
+var _expected_at: int = -NEWS_LASTS
+var _gave_at: int = -NEWS_LASTS
 
 
 func _ready() -> void:
@@ -34,7 +40,11 @@ func update(state: WizardState, delta: float) -> void:
 			_take(state.held)
 	if item:
 		item.raised = state.raised
-		item.imitate(state.amount, state.variety)
+		if item is Joint and _just_gave():
+			# Only the hand is still there.
+			(item as Joint).hand_out()
+		else:
+			item.imitate(state.amount, state.variety)
 		item.global_transform = global_transform * item.pose()
 		_arrived = minf(_arrived + delta / ARRIVE_SECONDS, 1.0)
 	if state.reading != (book != null and book.is_open()):
@@ -43,6 +53,28 @@ func update(state: WizardState, delta: float) -> void:
 		book.global_transform = global_transform
 	if wand:
 		wand.global_transform = global_transform
+
+
+## Where the thing they hold is, or where it would be.
+func place_of_item() -> Transform3D:
+	return item.global_transform.orthonormalized() if is_instance_valid(item) else global_transform
+
+
+## Somebody hands them something, which is here at the moment.
+func expect(from: Transform3D) -> void:
+	_expected = from.orthonormalized()
+	_expected_at = Time.get_ticks_msec()
+	if item and _arrived < 1.0:
+		_from = _expected
+
+
+## They hand on what they hold. It does not float home, for it is somebody else's now.
+func give() -> void:
+	_gave_at = Time.get_ticks_msec()
+
+
+func _just_gave() -> bool:
+	return Time.get_ticks_msec() - _gave_at < NEWS_LASTS
 
 
 ## Where the thing is right now, if it belongs there in the end.
@@ -82,7 +114,7 @@ func _take(home: ItemHome) -> void:
 	add_child(item)
 	item.set_held(true)
 	_hide_arms(item)
-	_from = home.global_transform
+	_from = _expected if Time.get_ticks_msec() - _expected_at < NEWS_LASTS else home.global_transform
 	_arrived = 0.0
 
 
@@ -95,7 +127,7 @@ func _let_go() -> void:
 	if not is_instance_valid(gone):
 		return
 	gone.set_held(false)
-	if not is_instance_valid(home) or not is_visible_in_tree():
+	if not is_instance_valid(home) or not is_visible_in_tree() or gone is Joint and _just_gave():
 		gone.queue_free()
 		return
 	gone.show()

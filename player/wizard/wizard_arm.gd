@@ -28,6 +28,13 @@ const MOST_BEND: float = 0.62
 const TURN_RATE: float = 14.0
 ## From the wrist to where the sleeve ends, at this size.
 const ARM_LENGTH: float = 0.36
+## The longest it is ever stretched. Whatever is further away than that has not arrived yet:
+## the open hand reaches out for it, not quite as far, and closes when it gets there.
+const MOST_STRETCH: float = 0.55
+const REACHING_STRETCH: float = 0.22
+## How far away a thing is, beyond that, when the hand is wide open.
+const OPEN_FROM: float = 0.35
+const OPEN_FIST: float = 0.3
 
 @export var side: Which = Which.RIGHT
 ## Where the forearm goes from the wrist.
@@ -60,6 +67,8 @@ var stretch: float = 0.0
 
 @onready var _model: Node3D = MODELS[side].instantiate()
 var _skeleton: Skeleton3D
+## From whatever is held to the hand, in this node's own directions. Zero once it is held.
+var _apart: Vector3
 ## How far the hand has turned around what it holds.
 var _swivel: float = 0.0
 var _is_fresh: bool = true
@@ -109,7 +118,10 @@ func _come_from(from: Vector3, delta: float) -> void:
 	var way: Vector3 = from - _wrist_at(out, _swivel)
 	var bent: float = back.angle_to(way)
 	forearm = back.slerp(way.normalized(), minf(MOST_BEND / maxf(bent, 0.001), 1.0))
-	stretch = maxf(way.length() - ARM_LENGTH, 0.0)
+	var beyond: float = maxf(way.length() - ARM_LENGTH - MOST_STRETCH, 0.0)
+	var most: float = lerpf(MOST_STRETCH, REACHING_STRETCH, smoothstep(0.0, OPEN_FROM * 2.0, beyond))
+	stretch = clampf(way.length() - ARM_LENGTH, 0.0, most)
+	_apart = way.normalized() * maxf(way.length() - ARM_LENGTH - most, 0.0)
 	arrange()
 
 
@@ -127,7 +139,7 @@ func arrange() -> void:
 	var out: float = 1.0 if side == Which.LEFT else -1.0
 	var wrist: Vector3 = _bend_point()
 	var turn: Basis = _hand_turn(out, _swivel)
-	_model.transform = Transform3D(turn.scaled(Vector3.ONE * size), -(turn * _held_at(out, wrist.y)) * size)
+	_model.transform = Transform3D(turn.scaled(Vector3.ONE * size), _apart - (turn * _held_at(out, wrist.y)) * size)
 	# The arm hangs on the hand, not the other way round.
 	var back: Vector3 = turn.inverse() * forearm.normalized()
 	var bend: Basis = Basis(Quaternion(Vector3(-out, 0.0, 0.0), back))
@@ -141,7 +153,7 @@ func arrange() -> void:
 	# The wrist itself takes half of the bend.
 	_put("wrist." + suffix, _about(wrist, Basis(Quaternion.IDENTITY.slerp(Quaternion(bend), 0.5))))
 	_put("hand." + suffix, Transform3D.IDENTITY)
-	close(_skeleton, self, 1.0)
+	close(_skeleton, self, lerpf(1.0, OPEN_FIST, smoothstep(0.0, OPEN_FROM, _apart.length())))
 
 
 ## Where the hand of a whole wizard belongs, holding the same thing the same way: the
@@ -186,6 +198,11 @@ static func _turn_of(out: float) -> Basis:
 
 func _held_at(out: float, height: float) -> Vector3:
 	return Vector3(out * hold.x, height + hold.y, hold.z)
+
+
+## Whether whatever it holds is still on its way to it.
+func is_reaching() -> bool:
+	return not _apart.is_zero_approx()
 
 
 ## Where the wrist is in the world.

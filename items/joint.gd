@@ -14,6 +14,9 @@ const STUB: float = 0.18
 ## The twist at the end burns first.
 const TIP: float = -0.131
 const LIGHT_SECONDS: float = 0.5
+const GIVE_SECONDS: float = 0.7
+## How far the hand goes along with a joint that is passed on.
+const GIVE_REACH: Vector3 = Vector3(-0.10, 0.05, -0.20)
 
 const FINISHED_LINES: Array[String] = [
 	"Down to the roach. It served with distinction.",
@@ -27,6 +30,9 @@ var left: float = 0.0:
 		left = clampf(value, 0.0, 1.0)
 		if is_node_ready():
 			_show_length()
+
+## Handed to somebody: from 0 to 1 while the empty hand is still out there.
+var _given: float = -1.0
 
 ## A joint that was just rolled is lit once it is in the hand.
 var _lit: float = 0.0
@@ -48,6 +54,42 @@ func _process(delta: float) -> void:
 	_paper.set_shader_parameter("heat", _ember_energy)
 	_paper.set_shader_parameter("lit", _lit)
 	_ember.visible = _lit > 0.0
+	if _given >= 0.0:
+		_given += delta / GIVE_SECONDS
+		if _given >= 1.0 and held:
+			Events.put_away_requested.emit()
+
+
+## Passed on. The hand goes along a little and comes back empty.
+func give() -> void:
+	left = 0.0
+	_given = 0.0
+	hand_out()
+
+
+## Nothing is left but the hand.
+func hand_out() -> void:
+	_curl.emitting = false
+	for part: Node in get_children():
+		if part is Node3D and part != _hand:
+			(part as Node3D).hide()
+
+
+func set_held(value: bool) -> void:
+	super(value)
+	if _given >= 0.0 and not value:
+		_given = -1.0
+		hide()
+		for part: Node in get_children():
+			if part is Node3D and part != _hand:
+				(part as Node3D).show()
+
+
+func pose() -> Transform3D:
+	var at: Transform3D = super()
+	if _given >= 0.0:
+		at.origin += GIVE_REACH * sin(minf(_given, 1.0) * PI)
+	return at
 
 
 func is_finished() -> bool:

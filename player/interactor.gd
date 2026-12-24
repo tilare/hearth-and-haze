@@ -6,8 +6,9 @@ extends RayCast3D
 const TINY_ENOUGH: float = 0.3
 ## The ray itself goes this far, for the few things that can be used from a chair.
 const FARTHEST: float = 7.0
-## A press longer than this is a hold.
-const HOLD_SECONDS: float = 0.45
+## A press longer than this is a hold. Long enough to see the ring around the key fill, and to
+## change one's mind.
+const HOLD_SECONDS: float = 0.9
 
 var focused: Interactable
 
@@ -57,12 +58,17 @@ func _wait_for_hold(delta: float) -> void:
 	_pressed_for += delta
 	if _pressed != focused or Party.in_menu:
 		_pressed = null
+		Events.hold_changed.emit(0.0)
 	elif _pressed_for >= HOLD_SECONDS:
 		_pressed = null
+		Events.hold_changed.emit(1.0)
 		focused.hold()
 	elif not Input.is_action_pressed("interact"):
 		_pressed = null
+		Events.hold_changed.emit(0.0)
 		focused.interact()
+	else:
+		Events.hold_changed.emit(_pressed_for / HOLD_SECONDS)
 
 
 ## Something close by that does not need to be aimed at exactly, or null.

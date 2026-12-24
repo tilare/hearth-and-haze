@@ -15,6 +15,8 @@ uniform float shoulder = 0.8;
 uniform float trail = 0.0;
 uniform float trail_from = 0.0;
 uniform float trail_length = 4.0;
+/// How much sunlight comes through thin skin or cloth.
+uniform float see_through = 0.0;
 
 void vertex() {
 	float out_there = max(abs(VERTEX.x) - shoulder, 0.0);
@@ -25,6 +27,9 @@ void vertex() {
 	VERTEX.y += out_there * sin(angle) + tip * flap * 0.35 * sin(beat - 1.3);
 	VERTEX.x = side * (min(abs(VERTEX.x), shoulder) + out_there * cos(angle));
 	VERTEX.y -= flap * 0.35 * sin(beat) * step(0.001, flap);
+	// The light has to turn with the wings.
+	float turned = side * angle * smoothstep(0.0, 0.6, out_there);
+	NORMAL.xy = mat2(vec2(cos(turned), sin(turned)), vec2(-sin(turned), cos(turned))) * NORMAL.xy;
 	float behind = max(VERTEX.z - trail_from, 0.0) / trail_length;
 	VERTEX.x += trail * behind * behind * sin(TIME * 2.1 - behind * 3.0);
 	VERTEX.y += trail * behind * 0.6 * sin(TIME * 2.9 - behind * 4.0);
@@ -36,4 +41,5 @@ void fragment() {
 	ALBEDO = tint * paint;
 	ROUGHNESS = 0.8;
 	EMISSION = emission + tint * paint * own_light;
+	BACKLIGHT = tint * paint * see_through;
 }
