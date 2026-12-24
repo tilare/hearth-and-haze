@@ -6,6 +6,8 @@ extends RayCast3D
 const TINY_ENOUGH: float = 0.3
 ## The ray itself goes this far, for the few things that can be used from a chair.
 const FARTHEST: float = 7.0
+## A press longer than this is a hold.
+const HOLD_SECONDS: float = 0.45
 
 var focused: Interactable
 
@@ -15,6 +17,9 @@ var _covered: bool = false
 ## Far from the room, where nothing can be reached.
 var _adrift: bool = false
 var _shown_prompt: String = ""
+## What the key is being held down for, and for how long.
+var _pressed: Interactable
+var _pressed_for: float = 0.0
 
 @onready var _usual_mask: int = collision_mask
 @onready var _arm: float = -target_position.z
@@ -28,7 +33,7 @@ func _ready() -> void:
 	Events.view_covered_changed.connect(func(covered: bool) -> void: _covered = covered)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	collision_mask = Interactable.LAYER if Trips.amount(&"shrink") > TINY_ENOUGH else _usual_mask
 	var found: Interactable = get_collider() as Interactable if is_colliding() else null
 	if found and (not found.enabled or global_position.distance_to(get_collision_point()) > maxf(found.reach, _arm)):
@@ -43,6 +48,21 @@ func _physics_process(_delta: float) -> void:
 		focused = found
 		_shown_prompt = prompt
 		Events.focus_changed.emit(focused)
+	_wait_for_hold(delta)
+
+
+func _wait_for_hold(delta: float) -> void:
+	if not _pressed:
+		return
+	_pressed_for += delta
+	if _pressed != focused or Party.in_menu:
+		_pressed = null
+	elif _pressed_for >= HOLD_SECONDS:
+		_pressed = null
+		focused.hold()
+	elif not Input.is_action_pressed("interact"):
+		_pressed = null
+		focused.interact()
 
 
 ## Something close by that does not need to be aimed at exactly, or null.
@@ -63,4 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and is_instance_valid(focused):
 		# Keeps the same key press from also ending what it starts.
 		get_viewport().set_input_as_handled()
+		if focused.held_prompt and not focused.taken:
+			_pressed = focused
+			_pressed_for = 0.0
+			return
 		focused.interact()

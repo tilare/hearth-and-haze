@@ -29,6 +29,10 @@ func _ready() -> void:
 	Progress.saving.connect(func() -> void: Progress.remember(LEFT_KEY, left))
 
 
+func _fetch_seconds() -> float:
+	return LOOSE_SECONDS
+
+
 ## It works itself loose, rises out of its place and shows itself from both sides.
 func _fetch() -> void:
 	var tab: Node3D = tabs.get_child(left - 1) as Node3D

@@ -32,6 +32,10 @@ const EYE_GLOW: float = 2.6
 @onready var _shut_sound: AudioStreamPlayer3D = $ShutSound
 
 
+func _fetch_seconds() -> float:
+	return COME_SECONDS + PULL_SECONDS + HOLD_SECONDS
+
+
 func _fetch() -> void:
 	_flask_home = flask.transform
 	var near: Transform3D = _near_player()

@@ -11,7 +11,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
 | `happened(moment: StringName)` | passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd |
@@ -78,13 +78,14 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | characters/talker.gd | `started`, `finished` |
 | codex/codex.gd | `moment_passed(moment: StringName)` |
 | interaction/bump.gd | `bumped(push: Vector3, strength: float)` |
-| interaction/interactable.gd | `interacted` |
+| interaction/interactable.gd | `interacted`, `held` |
 | interaction/item_home.gd | `taken`, `returned` |
 | interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
 | interaction/seat.gd | `occupied_changed(occupied: bool)` |
 | interaction/waterable.gd | `watered(seconds: float)`, `refused` |
 | net/link.gd | `opened(peer: MultiplayerPeer)`, `found(peer: MultiplayerPeer)`, `failed(why: String)` |
 | net/party.gd | `changed`, `told(text: String)` |
+| net/trip_circle.gd | `changed` |
 | props/kitchen.gd | `_stove_caught` |
 | props/lantern_picture.gd | `playing_changed(playing: bool)`, `failed` |
 | props/record_crate.gd | `picked(record: RecordData)` |
@@ -968,8 +969,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`interactable.gd`** Interactable < Area3D: Makes its parent usable. Add as a child with a collision shape slightly larger than the parent's solid shapes, so the player's ray reaches it first.
 - Exports: `id: StringName`, `prompt: String`, `enabled: bool = true`, `reach: float = 0.0`, `leeway: float = 0.0`
-- Methods: `shown_prompt() -> String`, `interact() -> void`
-- State: `taken: bool`
+- Methods: `shown_prompt() -> String`, `hold() -> void`, `interact() -> void`
+- State: `taken: bool`, `held_prompt: String`
 - Tuning: `LAYER = 2`
 
 **`item_home.gd`** ItemHome < Node3D: Where a held item rests. The item is this node's child until it is taken.
@@ -1082,7 +1083,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `net/`
 
 **`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
-- Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `breathe(shape: StringName, charge: float, tint: Color) -> void`, `push_at(place: Vector3) -> Vector3`
+- Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `breathe(shape: StringName, charge: float, tint: Color) -> void`, `mouth() -> Vector3`, `push_at(place: Vector3) -> Vector3`
 - State: `id: int`, `wizard_name: String`
 - Tuning: `DELAY = 120.0`, `KEPT = 32`, `JUMP = 2.0`, `ELBOW_ROOM = 0.55`, `PUSH = 2.2`, `NAME_REACH = 4.5`, `NAME_ANGLE = 0.22`, `NAME_ABOVE = 0.62`, `STRIDE = 1.45`, `MOUTH_BELOW = 0.14`
 
@@ -1100,8 +1101,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
 - Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `own_player() -> Player`, `seated_share(me: bool) -> float`, `push_at(place: Vector3) -> Vector3`
-- State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`
-- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 3`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`
+- State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`
+- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 4`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`
 
 **`shared_room.gd`** SharedRoom < Node: Keeps one room the same on every computer. The host decides, everybody performs. A prop registers with share() and names its actions. Then ask(prop, action, args) something happens to the room: the host says when, and all perform it tell(prop, action, args) it already happened here, and the others follow and the prop has perform(action, args, mine). Only the one who did it gets remarks and moments for the Grimoire, hence `mine`. Alone, ask() is a plain call and tell() is nothing. Optional: may(action, args, who) refuses on the host; shared_state() and take_state(state) for what is not in the save; drift() and follow(state) for numbers that creep apart. What exists only once (seats, lute, rod, can, some close-ups) is claimed before it is used.
 - Methods: `share(prop: Node, actions: Dictionary) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
@@ -1115,6 +1116,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`steam_link.gd`** SteamLink < PartyLink: Steam finds the other computer and carries everything between the two, whatever routers are in the way. The add-on GodotSteam is spoken to by name, so the game also runs without it. The host makes a lobby nobody sees, with the code written on it, and a visitor asks Steam for the lobby with that code. If Steam does not find it, the code may still be on a friend.
 - Methods: `is_possible() -> bool`, `open(code: String) -> void`, `search(code: String) -> void`, `close() -> void`, `own_name() -> String`
 - Tuning: `APP_ID = 480`, `INVISIBLE = 3`, `WORLDWIDE = 3`, `EQUAL = 0`, `SUCCESS = 1`, `ALL_FRIENDS = 4`, `TRIES = 8`, `TRY_SECONDS = 1.5`, `PATIENCE = 15.0`
+
+**`trip_circle.gd`** TripCircle < Node: Taking the same thing at the same time. Somebody offers it to everyone, everyone decides for themselves within half a minute, and then it floats to all who said yes at once. The host keeps the list; nobody is ever given anything they did not ask for.
+- Methods: `line() -> String`, `offer(what: TripData) -> void`, `reply(yes: bool) -> void`, `finish() -> void`
+- State: `trip: TripData`, `answer: Answer`
+- Tuning: `SECONDS_TO_DECIDE = 30.0`, `GRACE = 1.5`
 
 **`veil.gd`** Veil < CanvasLayer: The dark between two towers, with a line to read meanwhile. Building a room takes a moment.
 - Methods: `close(text: String) -> void`, `open() -> void`
@@ -1141,7 +1147,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`interactor.gd`** Interactor < RayCast3D: Finds the interactable the player is looking at. World geometry blocks the ray.
 - State: `focused: Interactable`
-- Tuning: `TINY_ENOUGH = 0.3`, `FARTHEST = 7.0`
+- Tuning: `TINY_ENOUGH = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.45`
 
 **`player.gd`** Player < CharacterBody3D: First-person movement: a slow, weighty stroll, and even slower sitting. The body moves in physics steps; the head turns every frame, uninterpolated.
 - Methods: `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `get_viewport_camera() -> Camera3D`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
@@ -1485,13 +1491,14 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`breakthrough.gd`** Breakthrough < ColorRect: The far side of Toad Venom. When the effect "breakthrough" is strong enough the room gives way, and the wizard travels through five places without moving a foot: the flower first, the warm light last, and between them three of the others. Those not seen for the longest come first, and nothing that is understood there is understood twice until all of it has been. There is no way out but through; it is short enough to wait for.
 - Exports: `player: Player`
-- Methods: `stop_at(along: float) -> int`, `plan() -> void`, `set_route(middle: Array[TripPlace]) -> void`, `find(id: StringName) -> TripPlace`
+- Methods: `stop_at(along: float) -> int`, `plan() -> void`, `make_plan() -> Dictionary`, `checked_plan(sent: Dictionary) -> Dictionary`, `follow_plan(made: Dictionary) -> void`, `set_route(middle: Array[TripPlace]) -> void`, `find(id: StringName) -> TripPlace`
 - State: `cover: float`, `route: Array[TripPlace]`
 - Tuning: `OPENS = 0.42`, `FULL = 0.8`, `LETS_GO = 0.12`, `STOPS = 3`, `SLOTS = 8`, `REVELATION_AT = 8.0`, `REVELATION_SECONDS = 10.0`, `QUIET_RETURN = 8.0`, `REVELATION_IN = 2.2`, `REVELATION_OUT = 1.8`, `TRAVEL_SPEED = 1.5`, `LEAN_RATE = 1.6`
 
 **`dose.gd`** Dose < Node3D: Starts a trip: a morsel floats to the player's mouth and the trip begins. Place it where the morsel rests, with the morsel as its child. How the morsel is come by is up to whoever extends this: see VenomDose and TabDose.
 - Exports: `trip: TripData`, `interactable: Interactable`, `morsel: Node3D`, `shows_at_rest: bool = false`
-- Tuning: `FLIGHT_SECONDS = 1.1`, `REGROW_SECONDS = 6.0`
+- Methods: `hand_out(with: Array[Guest], for_player: bool, plan: Dictionary) -> void`, `take(plan: Dictionary = {}, together: bool = false) -> void`
+- Tuning: `FLIGHT_SECONDS = 1.1`, `ARM = 2.4`, `BEFORE_EYES = 0.9`, `REGROW_SECONDS = 6.0`
 
 **`music_notes.gd`** MusicNotes < Node3D: Music one can see: while a trip has "ripples", colored notes float out of the horn of the record player, a few on every beat and single ones in between. They drift through the room on the air, bob in time, and dissolve.
 - Methods: `count() -> int`, `send() -> void`
@@ -1532,9 +1539,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GROUP_SIZE = 8`
 
 **`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
-- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData) -> void`, `start_over() -> void`, `skip_stage() -> void`
-- State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`
-- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`
+- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
+- State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`, `shared_plan: Dictionary`
+- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `MOST_BEHIND = 0.15`
 
 **`venom_dose.gd`** VenomDose < Dose: The flask comes to the player. Its brass toad wakes up, climbs out with the dipper, draws a thread of venom that snaps, holds out the drop, and goes back to being a stopper.
 - Exports: `flask: Node3D`, `stopper: Node3D`, `eyes: MeshInstance3D`, `thread: MeshInstance3D`
@@ -1750,4 +1757,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-172 scripts, 145 scenes, 63 shaders, 67 interactables, 261 data files.
+173 scripts, 145 scenes, 63 shaders, 67 interactables, 261 data files.

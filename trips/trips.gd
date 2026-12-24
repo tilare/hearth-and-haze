@@ -12,6 +12,7 @@ const SOBER_SECONDS: float = 2.0
 ## The peak comes in slow waves, so it never feels like a fixed filter.
 const WAVE_SECONDS: float = 45.0
 const WAVE_DEPTH: float = 0.18
+const MOST_BEHIND: float = 0.15
 ## Effects that shaders read as global uniforms called trip_<name>.
 const SHADER_EFFECTS: Array[StringName] = [&"cosmos", &"breathing", &"geometry", &"flow", &"ripples"]
 
@@ -21,6 +22,8 @@ var stage: Stage = Stage.NONE
 ## How strong the trip is right now, and how much afterglow there is, from 0 to 1.
 var strength: float = 0.0
 var afterglow: float = 0.0
+## Where a trip taken together leads, as Breakthrough.make_plan() has it. Empty when alone.
+var shared_plan: Dictionary = {}
 
 ## Seconds into the current stage.
 var _elapsed: float = 0.0
@@ -28,6 +31,9 @@ var _fade_from: float = 0.0
 var _glow_from: float = 0.0
 var _lines_said: int = 0
 var _peak_reached: float = 0.0
+## When a trip that several share began, in milliseconds, or 0. A computer that hangs for a
+## moment catches up with the others.
+var _together_since: int = 0
 
 
 func _ready() -> void:
@@ -37,10 +43,17 @@ func _ready() -> void:
 	Events.slow_changes_skipped.connect(skip_stage)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
+		# Nobody else is here any more, or nothing could have paused.
+		_together_since = 0
+
+
 func _process(delta: float) -> void:
 	if stage == Stage.NONE:
 		return
 	_elapsed += delta
+	_keep_together()
 	match stage:
 		Stage.BUILD:
 			strength = smoothstep(0.0, 1.0, _elapsed / current.build_seconds)
@@ -104,14 +117,34 @@ func offer(trip: TripData) -> bool:
 	return false
 
 
-func begin(trip: TripData) -> void:
+func begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void:
 	current = trip
+	shared_plan = plan
+	_together_since = Time.get_ticks_msec() if together else 0
 	strength = 0.0
 	afterglow = 0.0
 	_lines_said = 0
 	_peak_reached = 0.0
 	_enter(Stage.BUILD)
 	Events.trip_started.emit(trip)
+
+
+## Seconds since it was swallowed.
+func seconds_in() -> float:
+	match stage:
+		Stage.PEAK:
+			return current.build_seconds + _elapsed
+		Stage.AFTERGLOW:
+			return current.build_seconds + current.peak_seconds + _elapsed
+	return _elapsed
+
+
+func _keep_together() -> void:
+	if _together_since == 0 or stage == Stage.SOBERING:
+		return
+	var behind: float = (Time.get_ticks_msec() - _together_since) / 1000.0 - seconds_in()
+	if behind > MOST_BEHIND:
+		_elapsed += behind
 
 
 ## Over at once, without a word: another room begins.
@@ -125,6 +158,7 @@ func start_over() -> void:
 
 ## Debug: jumps to the end of the current stage.
 func skip_stage() -> void:
+	_together_since = 0
 	match stage:
 		Stage.BUILD:
 			_elapsed = current.build_seconds

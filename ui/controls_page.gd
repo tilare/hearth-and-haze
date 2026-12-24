@@ -35,6 +35,10 @@ const SECTIONS: Array[Array] = [
 		[["Alt", "←"], "Back one page"],
 		[[&"pause"], "Sit back and watch"],
 	]],
+	["Company", [
+		[[&"join_in"], "Say yes to what somebody offers"],
+		[[&"not_now"], "Say no"],
+	]],
 	["The rest", [
 		[[&"pause"], "This menu, or out of anything"],
 		[["F1"], "Time, weather and other cheating"],
@@ -59,8 +63,8 @@ func _build() -> void:
 			column.remove_child(line)
 			line.queue_free()
 	for index: int in SECTIONS.size():
-		# Two long sections share the first column, the short ones the second.
-		var column: VBoxContainer = _columns.get_child(0 if index < 2 else 1) as VBoxContainer
+		# The long sections share the first column with the smoke, the short ones the second.
+		var column: VBoxContainer = _columns.get_child(0 if index < 3 else 1) as VBoxContainer
 		_add_section(column, SECTIONS[index])
 
 

@@ -17,3 +17,9 @@ func seats48(a) -> void:
 func nook48(a) -> void:
 	await calm(a[0], "clear"); var f := func(p: Vector3) -> Vector3: return Transform3D(Basis(V(.70710677,0,-.70710677),V(0,1,0),V(.70710677,0,.70710677)),V(-3.9598,0,-3.9598))*p
 	await cam33(f.call(V(0,1.5,1.7)),f.call(V(0,.9,0)),60,"no_a"); await cam33(f.call(V(.35,1.3,.9)),f.call(V(-.5,.6,.0)),60,"no_b"); await cam33(f.call(V(-.4,1.25,.9)),f.call(V(.5,.6,.0)),60,"no_c"); await cam33(f.call(V(0,.9,2.2)),f.call(V(0,1.6,0)),70,"no_d")
+func whole48(n: String) -> void: main.get_node("Hud").show(); await secs(.5); await process_frame; root.get_texture().get_image().save_png(out+n+".png")
+func offer48(a) -> void:
+	await calm(a[0], "clear"); var o := outfits(); var P = root.get_node("Party"); guest47("Rowan", o[1], V(1.0,.02,2.2), 2.4, {}); var hud = main.get_node("Hud"); P.circle.set_process(false)
+	P.members.assign({1:{"name":"Hilda","worn":{}},2:{"name":"Rowan","worn":{}}}); P.circle._host_of_it = 2; P.circle.trip = root.get_node("Trips").all[0]; P.circle.changed.emit()
+	var t = N("ApothecaryTable").get_node("MoonCaps"); t.held_prompt = "Offer it to everyone"; await cam33(V(1.9,1.6,2.7),V(2.6,1.0,3.9),70); hud._on_focus_changed(t); await whole48("of_a"); P.circle.answer = 1; P.circle.changed.emit(); await whole48("of_b")
+	var pm = main.get_node("PauseMenu"); P.circle.finish(); pm.set_open(true); pm._show_page(pm._controls_page, pm._controls_page.back); await secs(.6); await process_frame; root.get_texture().get_image().save_png(out+"of_c.png")

@@ -147,19 +147,50 @@ func stop_at(along: float) -> int:
 
 ## Chooses the places of a trip. Those that have waited longest go first, in any order.
 func plan() -> void:
-	var chosen: Array[TripPlace] = []
-	_waiting.shuffle()
-	while chosen.size() < STOPS:
-		if _waiting.is_empty():
-			for place: TripPlace in _part(TripPlace.Part.MIDDLE):
-				if place not in chosen:
-					_waiting.append(String(place.id))
-			_waiting.shuffle()
-		var next: TripPlace = find(StringName(_waiting.pop_back()))
-		if next and next not in chosen:
-			chosen.append(next)
+	follow_plan(make_plan())
+
+
+## Places, colors and petals of a trip that has not begun. Several may travel by the same one.
+func make_plan() -> Dictionary:
+	var waiting: Array[String] = []
+	var others: Array[String] = []
+	for place: TripPlace in _part(TripPlace.Part.MIDDLE):
+		(waiting if String(place.id) in _waiting else others).append(String(place.id))
+	waiting.shuffle()
+	others.shuffle()
+	var chosen: Array[String] = waiting + others
+	chosen = chosen.slice(0, STOPS)
 	chosen.shuffle()
+	return {"places": chosen, "palette": randf(), "petals": PETALS.pick_random()}
+
+
+## What another computer sent, or nothing if it makes no sense.
+static func checked_plan(sent: Dictionary) -> Dictionary:
+	if not sent.get("places") is Array or not sent.get("palette") is float or not sent.get("petals") is float:
+		return {}
+	var places: Array = sent["places"]
+	for place: Variant in places:
+		if not place is String or places.count(place) > 1 or not ResourceLoader.exists(PLACES_DIR.path_join("%s.tres" % (place as String).get_file())):
+			return {}
+	if places.size() != STOPS or not is_finite(sent["palette"] as float) or sent["petals"] not in PETALS:
+		return {}
+	return sent
+
+
+func follow_plan(made: Dictionary) -> void:
+	var chosen: Array[TripPlace] = []
+	var ran_out: bool = false
+	for id: String in made["places"]:
+		chosen.append(find(StringName(id)))
+		ran_out = ran_out or id not in _waiting
+		_waiting.erase(id)
+	if ran_out and _waiting.is_empty():
+		for place: TripPlace in _part(TripPlace.Part.MIDDLE):
+			if place not in chosen:
+				_waiting.append(String(place.id))
 	set_route(chosen)
+	_place.set_shader_parameter("palette", made["palette"])
+	_place.set_shader_parameter("petals", made["petals"])
 
 
 ## Also for tests: the places between the opening and the light.
@@ -196,9 +227,7 @@ func _remember() -> void:
 func _on_trip_started(trip: TripData) -> void:
 	if not trip.effects.has(EFFECT):
 		return
-	plan()
-	_place.set_shader_parameter("palette", randf())
-	_place.set_shader_parameter("petals", PETALS.pick_random())
+	follow_plan(Trips.shared_plan if Trips.shared_plan else make_plan())
 
 
 ## Every place has one thing to say.

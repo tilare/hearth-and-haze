@@ -4,6 +4,8 @@ extends Area3D
 ## than the parent's solid shapes, so the player's ray reaches it first.
 
 signal interacted
+## The key was held down, for things with a `held_prompt`.
+signal held
 
 ## Physics layer 2 (as a mask).
 const LAYER: int = 2
@@ -24,6 +26,8 @@ const TAKEN: String = "Somebody is using it"
 
 ## Another wizard has it at the moment.
 var taken: bool = false
+## What holding the key does, if that is something else. Then a short press counts on release.
+var held_prompt: String = ""
 
 
 func _ready() -> void:
@@ -34,6 +38,11 @@ func _ready() -> void:
 ## What to show to somebody who looks at it.
 func shown_prompt() -> String:
 	return TAKEN if taken else prompt
+
+
+func hold() -> void:
+	if enabled and not taken:
+		held.emit()
 
 
 func interact() -> void:

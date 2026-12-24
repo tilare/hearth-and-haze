@@ -28,7 +28,7 @@ const ACTIONS: Dictionary[StringName, String] = {
 	&"move_forward": "Forward", &"move_back": "Back", &"move_left": "Left", &"move_right": "Right",
 	&"hurry": "Hurry", &"jump": "Jump, get up", &"crouch": "Crouch",
 	&"interact": "Use, sit, lean in", &"use_item": "Use what you hold", &"put_away": "Put away, step back",
-	&"grimoire": "Grimoire",
+	&"grimoire": "Grimoire", &"join_in": "Join in", &"not_now": "Not now",
 }
 const DEFAULT_DEVICE: String = "Default"
 const NORMAL_WINDOW: int = 0

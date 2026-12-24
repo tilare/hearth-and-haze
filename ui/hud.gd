@@ -33,6 +33,8 @@ var _at_ease: bool = false
 @onready var _shape: Label = %Shape
 @onready var _controls: Label = %Controls
 @onready var _note: Label = %Note
+## What is being offered to everybody. It stays until it is answered.
+@onready var _offer: Label = %Offer
 @onready var _note_sound: AudioStreamPlayer = %NoteSound
 @onready var _lean_panel: Control = %LeanPanel
 @onready var _lean_text: RichTextLabel = %LeanText
@@ -51,10 +53,11 @@ func _ready() -> void:
 	_note.modulate.a = 0.0
 	_lean_panel.hide()
 	_refresh()
+	Party.circle.changed.connect(_show_offer)
 	Settings.changed.connect(_on_setting_changed)
 	for key: StringName in [&"text_size", Settings.KEYS]:
 		_on_setting_changed(key)
-	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note]:
+	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note, _offer]:
 		TextBacking.new(label)
 	Events.focus_changed.connect(_on_focus_changed)
 	Events.menu_opened.connect(func(open: bool) -> void: visible = not open)
@@ -79,7 +82,7 @@ func _notification(what: int) -> void:
 
 func _measure() -> Dictionary[Label, int]:
 	var sizes: Dictionary[Label, int] = {}
-	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note, _lean_hint]:
+	for label: Label in [_prompt, _seat_hint, _remark, _shape, _controls, _note, _offer, _lean_hint]:
 		sizes[label] = label.get_theme_font_size("font_size")
 	return sizes
 
@@ -94,6 +97,7 @@ func _on_setting_changed(key: StringName) -> void:
 		Settings.KEYS:
 			_seat_hint.text = KeyNames.fill(_get_up_text)
 			_note.text = KeyNames.fill(_note_text)
+			_show_offer()
 			_refresh()
 
 
@@ -164,6 +168,8 @@ func _refresh() -> void:
 	_focus_tween.tween_property(_prompt, "modulate:a", 1.0 if _focused and _focused.shown_prompt() else 0.0, FOCUS_SECONDS)
 	if _focused and _focused.shown_prompt():
 		_prompt.text = "[%s]  %s" % [KeyNames.of_action(&"interact"), _focused.prompt] if not _focused.taken else _focused.shown_prompt()
+		if _focused.held_prompt and not _focused.taken:
+			_prompt.text += "          Hold [%s]  %s" % [KeyNames.of_action(&"interact"), _focused.held_prompt]
 	else:
 		_focus_tween.chain().tween_callback(func() -> void: _prompt.text = "")
 		if _at_ease:
@@ -198,6 +204,10 @@ func _on_hinted(text: String) -> void:
 		return
 	_controls.text = KeyNames.fill(text)
 	_controls_tween = _flash(_controls, _controls_tween, HINT_SECONDS)
+
+
+func _show_offer() -> void:
+	_offer.text = KeyNames.fill(Party.circle.line())
 
 
 func _on_shape_selected(data: SmokeShapeData, index: int, count: int) -> void:

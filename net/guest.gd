@@ -100,13 +100,18 @@ func _show_at(moment: float) -> void:
 
 ## Smoke leaves the mouth one sees, in the direction they look.
 func breathe(shape: StringName, charge: float, tint: Color) -> void:
-	var mouth: Vector3 = body.lips_at
-	if mouth.distance_to(body.state.eyes) > 1.0:
-		mouth = body.state.eyes + Vector3.DOWN * MOUTH_BELOW * body.state.size
-	_exhale.global_position = mouth
+	var lips: Vector3 = mouth()
+	_exhale.global_position = lips
 	_exhale.pitch_scale = lerpf(1.25, 0.9, charge)
 	_exhale.play()
-	Party.own_player().tricks().blow_for(shape, charge, tint, Transform3D(hands.global_basis, mouth))
+	Party.own_player().tricks().blow_for(shape, charge, tint, Transform3D(hands.global_basis, lips))
+
+
+## Where the mouth is, also while nobody looks at it.
+func mouth() -> Vector3:
+	if body.lips_at.distance_to(body.state.eyes) < 1.0:
+		return body.lips_at
+	return body.state.eyes + Vector3.DOWN * MOUTH_BELOW * body.state.size
 
 
 ## Only somebody with a joint in their hand has a reason to reach out.

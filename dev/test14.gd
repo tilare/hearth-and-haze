@@ -206,3 +206,36 @@ func t_together() -> void:
 	await both("handed over", func(): return joint.item.left < .02 and not joint.is_away() if host else joint.item.held and absf(joint.item.left - .7) < .02); ok(Pr.count("joint_shared") == 1, "both remember")
 	if not host: ok(await until(func(): return hands.state == 2), "in hand"); await secs(.3); var c2: float = joint.item.left; joint.item.raised = true; await secs(.8); Input.action_release("use_item"); ok(joint.item.left <= c2, "and burning")
 	E.put_away_requested.emit(); await step("end")
+# Trips together: offered, declined, joined, ignored, refused, and all on one clock.
+func dose(id: StringName) -> Node: return get_nodes_in_group("doses").filter(func(d): return d.trip.id == id)[0]
+func share(name: String, text: String) -> String: mark(role + name, text); await marked(("v1" if role == "host" else "host") + name); await secs(.1); return FileAccess.get_file_as_string(board + ("v1" if role == "host" else "host") + name)
+func act(action: String) -> void: var e := InputEventAction.new(); e.action = action; e.pressed = true; root.push_input(e); await process_frame
+func t_trip() -> void:
+	var T = root.get_node("Trips"); var host := role == "host"; var C = P.circle; var remarks: Array = []; root.get_node("Events").remarked.connect(func(x): remarks.append(x))
+	if host: ok(dose(&"moon_caps").interactable.held_prompt == "", "alone there is nobody to offer it to"); await open_up(); await until(func(): return P.members.size() == 2, 25.0); await process_frame
+	else: ok(await go_in(), "came in")
+	me().global_position = Vector3(1.2, .02, 3.6) if host else Vector3(-2, .02, -1); await secs(.4); var moon = dose(&"moon_caps"); ok(moon.interactable.held_prompt != "", "may be offered"); var hud = me().owner.get_node("Hud"); await step("in")
+	if host: moon.interactable.hold()
+	await both("offered", func(): return C.trip != null and C.trip.id == &"moon_caps"); ok(("Waiting" in hud._offer.text) if host else ("Hilda offers Moon Caps" in hud._offer.text and "[F]" in hud._offer.text and "[X]" in hud._offer.text), hud._offer.text); await step("read")
+	if not host: await act("not_now")
+	await both("declined, nobody takes any", func(): return C.trip == null and hud._offer.text == ""); await secs(1.5); ok(not T.is_active() and (not host or C.NOBODY in remarks), "back where it was"); await step("none")
+	if not host: C.offer(moon.trip)
+	await until(func(): return C.trip != null); await secs(.3); if host: ok(C.answer == 0, "asked"); await act("join_in")
+	await both("both on it", func(): return T.is_active() and T.current.id == &"moon_caps"); await secs(1.0); ok(T.shared_plan.is_empty() and T._together_since > 0, "together")
+	var other := float(await share("at", str(T.seconds_in() - Time.get_unix_time_from_system()))); ok(absf(other - (T.seconds_in() - Time.get_unix_time_from_system())) < .35, "at the same point, %.2f s apart" % absf(other - (T.seconds_in() - Time.get_unix_time_from_system())))
+	if not host: OS.delay_msec(1500)
+	await secs(.5); other = float(await share("again", str(T.seconds_in() - Time.get_unix_time_from_system()))); ok(absf(other - (T.seconds_in() - Time.get_unix_time_from_system())) < .35, "also after one hung for a moment")
+	if host: root.get_node("Events").sober_requested.emit()
+	await secs(3.0); ok(T.is_active() == (not host), "the bell is only for whoever rings it"); await step("bell"); var before := remarks.size()
+	if host: dose(&"star_tincture").interactable.hold()
+	await both("who trips cannot join", func(): return C.trip == null and (host or remarks.size() > before), 6.0); ok(not host or not T.is_active(), "so nobody does"); root.get_node("Events").sober_requested.emit(); await secs(3.0); ok(not T.is_active(), "sober"); await step("sober")
+	me().owner.find_child("Breakthrough", true, false); var B = me().owner.find_child("Breakthrough", true, false)
+	dose(&"toad_venom").interactable.enabled = true; await step("unlocked")
+	if host: C.offer(dose(&"toad_venom").trip)
+	await until(func(): return C.trip != null); if not host: await act("join_in")
+	await both("Toad Venom for both", func(): return T.is_active() and T.current.id == &"toad_venom"); var route := str(B.route.map(func(x): return x.id)) + str(B._place.get_shader_parameter("palette")).left(6) + str(B._place.get_shader_parameter("petals")); ok(await share("route", route) == route, "the same way there: " + route)
+	T.start_over(); C._left = 1.0; await step("over"); if not host: C.offer(moon.trip)
+	await until(func(): return C.trip != null); await secs(.3); if host: C._left = .5
+	await both("no answer is a no", func(): return C.trip == null); await secs(1.3); ok(not T.is_active(), "nobody was given anything")
+	if not host: C.offer(moon.trip); await secs(.4); ok(C.trip != null, "one more"); mark("offered"); P.leave(); ok(await alone(), "home"); ok(C.trip == null and dose(&"moon_caps").interactable.held_prompt == "", "all as ever"); return
+	await marked("offered"); ok(await until(func(): return P.members.size() == 1 and C.trip == null), "called off when they left"); await secs(.3); ok(not T.is_active() and moon.interactable.held_prompt == "", "nothing happened")

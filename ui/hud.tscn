@@ -169,6 +169,21 @@ text = "The Grimoire is writing something down     [{grimoire}]"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="Offer" type="Label" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_keys")
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.13
+anchor_right = 0.85
+anchor_bottom = 0.19
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.9647059, 0.9019608, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.12, 0.8)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="NoteSound" type="AudioStreamPlayer" parent="." unique_id=1882013384]
 unique_name_in_owner = true
 stream = ExtResource("3_546lt")
