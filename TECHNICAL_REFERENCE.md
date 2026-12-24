@@ -65,7 +65,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `dragon_puffed(dragon: SmokeShape)` | smoke_shape.gd | codex.gd |
 | `line_cast` | fishing_rod.gd | **nobody** |
 | `line_bitten` | fishing_rod.gd | **nobody** |
-| `catch_landed(data: CatchData, from: Vector3)` | fishing_rod.gd | keepsake.gd, aquarium.gd, wardrobe.gd |
+| `catch_landed(data: CatchData, from: Vector3)` | fishing_rod.gd, fishing_spot.gd | keepsake.gd, aquarium.gd, wardrobe.gd |
 | `passer_near(kind: StringName)` | passers_by.gd | mysterious_egg.gd |
 
 ## Other signals
@@ -83,11 +83,12 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
 | interaction/seat.gd | `occupied_changed(occupied: bool)` |
 | interaction/waterable.gd | `watered(seconds: float)`, `refused` |
+| items/fishing_rod.gd | `line_changed`, `parted(data: CatchData, from: Vector3, kept: bool)` |
 | net/link.gd | `opened(peer: MultiplayerPeer)`, `found(peer: MultiplayerPeer)`, `failed(why: String)` |
 | net/party.gd | `changed`, `told(text: String)` |
 | net/trip_circle.gd | `changed` |
 | props/kitchen.gd | `_stove_caught` |
-| props/lantern_picture.gd | `playing_changed(playing: bool)`, `failed` |
+| props/lantern_picture.gd | `playing_changed(playing: bool)`, `failed`, `film_changed` |
 | props/record_crate.gd | `picked(record: RecordData)` |
 | trips/music_notes.gd | `beat` |
 | ui/opening.gd | `finished` |
@@ -851,7 +852,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `QUICKNESS = 1.8`
 
 **`raven.gd`** Raven < Node3D: The bird itself: flying in and out, pecking, and looking at things sharply. The perch decides why.
-- Methods: `arrive() -> void`, `leave() -> void`, `ruffle() -> void`
+- Methods: `arrive() -> void`, `leave() -> void`, `sit_down() -> void`, `ruffle() -> void`
 - State: `state: State`, `pecking: bool`
 - Tuning: `ARRIVE_SECONDS = 6.5`, `LEAVE_SECONDS = 6.0`, `GLANCE_GAP = Vector2(0.5, 2.6)`
 
@@ -863,8 +864,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `topic: StringName`, `text: String`, `needs: Array[StringName] = []`
 
 **`talker.gd`** Talker < Node3D: Gives its parent a voice: text floats at this node while the character mumbles. If the player is looking elsewhere, the line also appears at the bottom of the screen. Characters comment on moments they have lines for, and now and then on nothing at all, but never over each other.
-- Exports: `character: CharacterData`, `idle_gap: Vector2 = Vector2(120.0, 280.0)`
-- Methods: `say(text: String) -> void`, `say_about(topic: StringName, values: Dictionary = {}) -> bool`, `hush() -> void`, `is_room_quiet(seconds: float) -> bool`, `can_be_heard() -> bool`
+- Exports: `character: CharacterData`, `idle_gap: Vector2 = Vector2(120.0, 280.0)`, `is_private: bool = false`
+- Methods: `say(text: String) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `say_about(topic: StringName, values: Dictionary = {}) -> bool`, `hush() -> void`, `is_room_quiet(seconds: float) -> bool`, `can_be_heard() -> bool`, `has_listeners() -> bool`
 - State: `present: bool`, `talking: bool`, `mouth: float`, `quiet_seconds: float`
 - Tuning: `LETTERS_PER_SECOND = 30.0`, `LINE_LETTERS = 32`, `LINGER_SECONDS = 1.7`, `LINGER_PER_LETTER = 0.045`, `FADE_SECONDS = 0.5`, `QUIET_FOR_REACTION = 5.0`, `QUIET_FOR_IDLE = 25.0`, `REACTION_DELAY = Vector2(0.9, 1.9)`, `EARSHOT = 8.5`, `OUTLINE = 18`, `BACKED_OUTLINE = 44`, `TEXT_SCALE = 0.00092`, `TEXT_DISTANCE = Vector2(0.7, 5.0)`
 
@@ -876,7 +877,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `DAY_SECONDS = 3000.0`, `LOUNGING_SPEED = 4.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`
 
 **`passers_by.gd`** PassersBy < Node3D: Now and then somebody crosses the valley: a dragon by day, a witch on a broom by night. They are on their way somewhere else. Whether anybody was looking is up to the player.
-- Methods: `send(kind: StringName) -> void`
+- Methods: `send(kind: StringName) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 - State: `who: StringName`
 - Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SIDE = 330.0`, `FAR = Vector2(-250.0, -190.0)`, `HEIGHT = Vector2(16.0, 34.0)`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`, `SIZE = 1.5`
 
@@ -887,7 +888,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `id: StringName`, `title: String`, `order: int`, `remark: String`, `sand_color: Color = Color.WHITE`, `night_only: bool = false`, `overcast: float = 0.0`, `clouds: float = 0.25`, `aurora: float = 0.0`, `meteors: float = 0.0`, `sunlight: float = 1.0`, `ambient: float = 1.0`, `fog_density: float = 0.18`, `fog_on_sky: float = 0.0`, `wind: float = 1.0`, `rain: float = 0.0`, `snow: float = 0.0`, `leaves: float = 0.0`, `lightning: float = 0.0`, `cold: float = 0.0`, `rain_sound: float = 0.0`, `storm_sound: float = 0.0`, `wind_sound: float = 0.12`, `wildlife: float = 1.0`
 
 **`weather_effects.gd`** WeatherEffects < Node3D: Rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
-- Methods: `send_meteor() -> void`, `strike() -> void`
+- Methods: `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `strike() -> void`
 - Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(150.0, 420.0)`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`
 
 ### `codex/`
@@ -928,7 +929,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `FLIGHT_SECONDS = 3.4`
 
 **`portal.gd`** FishingPortal < Node3D: A round hole in the air off the balcony. Behind it is a world that is all water. A cast opens it, the line goes in, and it stays for as long as there is a line in it.
-- Methods: `open(from: Vector3, ahead: Vector3) -> void`, `close() -> void`, `touch(where: Vector3, strength: float, heavy: bool = false) -> void`, `has_room(from: Vector3, ahead: Vector3) -> bool`
+- Methods: `open(from: Vector3, ahead: Vector3) -> void`, `close() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`, `touch(where: Vector3, strength: float, heavy: bool = false) -> void`, `has_room(from: Vector3, ahead: Vector3) -> bool`
 - State: `is_open: bool`, `amount: float`, `bite: bool`
 - Tuning: `OPEN_SECONDS = 0.75`, `CLOSE_SECONDS = 0.9`, `HEIGHT = 1.12`, `LEAN = -0.36`, `NEAREST = 4.4`, `FARTHEST = 10.0`, `TOWER = 6.3`, `TOUCHES = 6`, `LIGHT = 1.5`, `HUM_DB = -17.0`, `SILENT_DB = -55.0`
 
@@ -994,7 +995,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`fishing_rod.gd`** FishingRod < HeldItem: Hold to swing back, release to cast, wait, and hold to reel in. The cast opens a portal to a world of water, where everything is that ever fell into some. The line stays out when the rod rests in its holder, and whatever took the hook waits: nothing escapes.
 - Exports: `show_position: Vector3 = Vector3(0.2, -0.38, -0.42)`, `show_degrees: Vector3 = Vector3(-42.0, 0.0, 0.0)`
-- Methods: `set_held(value: bool) -> void`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `bite() -> void`, `make_next_a_fish() -> void`
+- Methods: `set_held(value: bool) -> void`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `bite() -> void`, `make_next_a_fish() -> void`, `follow(now: int, line: float, id: String) -> void`, `amount() -> float`, `variety() -> String`, `imitate(line: float, what: String) -> void`, `placed() -> void`, `throw_back(data: CatchData, from: Vector3) -> void`, `count_catch(data: CatchData) -> void`
 - State: `portal: FishingPortal`, `stage: Stage`, `caught: CatchData`, `out: float`
 - Tuning: `LENGTH = 1.9`, `CAST_SECONDS = 4.2`, `REEL_SECONDS = 6.5`, `BITE_GAP = Vector2(25.0, 80.0)`, `CALM_HASTE = 1.6`, `BALCONY_Z = -5.9`, `INDOORS_Z = -5.2`, `LEAST_SWING = 0.45`, `SURFACES_AT = 0.42`, `HANG = 0.42`, `THROW_SECONDS = 1.0`, `ARC = 1.2`, `STIFFNESS = 170.0`, `DAMPING = 8.0`, `MOST_BEND = 0.55`
 
@@ -1100,16 +1101,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `port: int`, `player_name: String`
 
 **`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
-- Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `own_player() -> Player`, `seated_share(me: bool) -> float`, `push_at(place: Vector3) -> Vector3`
+- Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `own_player() -> Player`, `heads() -> Array[Vector3]`, `nearest_eyes(place: Vector3) -> Vector3`, `others_see(place: Vector3) -> bool`, `path_of(node: Node) -> String`, `find(path: String) -> Node`, `seated_share(me: bool) -> float`, `push_at(place: Vector3) -> Vector3`
 - State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`
-- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 4`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`
+- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 5`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
 
 **`shared_room.gd`** SharedRoom < Node: Keeps one room the same on every computer. The host decides, everybody performs. A prop registers with share() and names its actions. Then ask(prop, action, args) something happens to the room: the host says when, and all perform it tell(prop, action, args) it already happened here, and the others follow and the prop has perform(action, args, mine). Only the one who did it gets remarks and moments for the Grimoire, hence `mine`. Alone, ask() is a plain call and tell() is nothing. Optional: may(action, args, who) refuses on the host; shared_state() and take_state(state) for what is not in the save; drift() and follow(state) for numbers that creep apart. What exists only once (seats, lute, rod, can, some close-ups) is claimed before it is used.
-- Methods: `share(prop: Node, actions: Dictionary) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
-- Tuning: `DRIFT_SECONDS = 2.0`, `CLAIM_SECONDS = 2.0`, `LONGEST_TEXT = 200`, `MOST_ENTRIES = 1000`, `MOST_WAITING = 500`
+- Methods: `share(prop: Node, actions: Dictionary, reserved: Array[StringName] = []) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
+- Tuning: `DRIFT_SECONDS = 2.0`, `CLAIM_SECONDS = 2.0`, `LONGEST_TEXT = 400`, `MOST_ENTRIES = 1000`, `MOST_WAITING = 500`
 
 **`shown.gd`** Shown < Node: What wizards see and hear of each other in a single moment: a breath of smoke, a note, a spell, a stumble, a joint handed over. Whatever lasts (walking, sitting, holding) is in WizardState. Things that touch the room (steps, notes, melodies, bumps) are sent through Events again on the other computers, with `is_echo` set. Then furniture rattles and candles answer, but no remark appears and the Grimoire counts nothing, because somebody else did it.
-- Methods: `echo(what: Callable) -> void`, `breathe(id: StringName, charge: float, tint: Color) -> void`, `note(string: int, volume_db: float) -> void`, `pass_joint(to: int) -> void`, `has_joint() -> bool`
+- Methods: `echo(what: Callable) -> void`, `breathe(id: StringName, charge: float, tint: Color) -> void`, `note(string: int, volume_db: float) -> void`, `is_place(place: Vector3) -> bool`, `pass_joint(to: int) -> void`, `has_joint() -> bool`
 - State: `is_echo: bool`
 - Tuning: `LONGEST_PATH = 200`, `FARTHEST = 40.0`, `FASTEST = 20.0`, `MOST_PER_SECOND = 40`
 
@@ -1229,6 +1230,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `POUR_SECONDS = 1.9`, `MOVE_SECONDS = 0.45`, `ASH_PER_JOINT = 0.18`, `VENOM_SECONDS = 2.2`
 
 **`aquarium.gd`** Aquarium < Node3D: A globe of water for whatever fish the valley gives up. Lean in to get to know them, and click to tap the glass, which they do not care for.
+- Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`
 - State: `fish: Array[Fish]`
 - Tuning: `FLIGHT_SECONDS = 3.6`, `GATHER_SECONDS = 3.5`, `SLOSH_SECONDS = 4.0`, `MOST_SLOSH = 0.22`
 
@@ -1250,9 +1252,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`cat.gd`** Cat < Node3D: Sleeps, tolerates being stroked, and hunts smoke. It changes places only while nobody is looking, so no one has ever seen it walk.
 - Exports: `meow: AudioStream`, `chirp: AudioStream`
-- Methods: `stroke() -> void`, `lies_on(spot: CatSpot) -> bool`
+- Methods: `stroke() -> void`, `lies_on(spot: CatSpot) -> bool`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `awake: float`, `content: float`, `on_lap: bool`
-- Tuning: `MOVE_GAP = Vector2(80.0, 200.0)`, `RETRY_SECONDS = 4.0`, `PRIVACY = 1.3`, `LAP_AFTER = 25.0`, `CALM_HASTE = 3.0`, `LAP_PATIENCE = 25.0`, `HOP_SECONDS = 0.75`, `HOP_HEIGHT = 0.55`, `SMOKE_SIGHT = 4.5`, `PAW_REACH = 0.95`, `AWAKE_SECONDS = 6.0`, `STROKE_SECONDS = 1.35`, `REACH_SECONDS = 0.5`, `WITHDRAW_SECONDS = 0.5`, `SCRATCH_EVERY = 3`, `SCRATCH_SECONDS = 0.9`, `SCRATCH_SIZE = 0.011`, `FIRST_STROKE_AFTER = 0.4`, `STROKE_FROM = 0.225`, `STROKE_TO = -0.22`, `STROKE_SIDE = 0.035`, `ENOUGH_STROKES = 12`, `CONTENT_PER_STROKE = 0.3`, `CONTENT_SECONDS = 40.0`, `SILENT_DB = -50.0`, `PURR_DB = -16.0`
+- Tuning: `MOVE_GAP = Vector2(80.0, 200.0)`, `RETRY_SECONDS = 4.0`, `PRIVACY = 1.3`, `LAP_AFTER = 25.0`, `ON_ROBE = Vector2(0.24, 0.14)`, `CALM_HASTE = 3.0`, `LAP_PATIENCE = 25.0`, `HOP_SECONDS = 0.75`, `HOP_HEIGHT = 0.55`, `SMOKE_SIGHT = 4.5`, `PAW_REACH = 0.95`, `AWAKE_SECONDS = 6.0`, `STROKE_SECONDS = 1.35`, `REACH_SECONDS = 0.5`, `WITHDRAW_SECONDS = 0.5`, `SCRATCH_EVERY = 3`, `SCRATCH_SECONDS = 0.9`, `SCRATCH_SIZE = 0.011`, `FIRST_STROKE_AFTER = 0.4`, `STROKE_FROM = 0.225`, `STROKE_TO = -0.22`, `STROKE_SIDE = 0.035`, `ENOUGH_STROKES = 12`, `THEIR_NEXT = 5.0`, `CONTENT_PER_STROKE = 0.3`, `CONTENT_SECONDS = 40.0`, `SILENT_DB = -50.0`, `PURR_DB = -16.0`
 
 **`chessboard.gd`** Chessboard < Node3D: A game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. Only to look at for now. Every piece is its own node and knows its square (metadata "square", empty when taken), so it could be played one day. There is a cushion on either side to sit on.
 
@@ -1263,15 +1265,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GUST_SECONDS = 0.12`, `EMBER_COOL_SECONDS = 25.0`, `EMBER_GLOW = 1.6`, `EMBER_AFTERGLOW = 0.55`, `LOUD_DB = -10.0`, `DOUSE_SECONDS = 0.6`, `DOZE_SECONDS = 100.0`, `DOZE_INTENSITY = 0.3`
 
 **`fishing_spot.gd`** FishingSpot < Node3D: A holder on the railing for a rod, and the hole in the air that its line goes into.
+- Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 
 **`hammock.gd`** Hammock < Node3D: Swings like a slow pendulum. Getting in and out nudges it, and leaning with the left and right movement keys rocks it.
 - Methods: `swing() -> float`, `follow_swing(angle: float) -> void`
 - Tuning: `PULL = 4.6`, `DAMPING = 0.32`, `LEAN = 0.5`, `MAX_SWING = 0.42`, `IDLE_DRIFT = 0.05`, `CREAK_SWING = 0.16`
 
 **`hot_tub.gd`** HotTub < Node3D: A round tub on the open end of the balcony, wide enough to walk around in. Up the steps and over the edge, or in with a jump. Pillows on the rim mark where one can sit in the water; there is also a place on the edge and a bench. The stove heats the water. A duck lives here.
-- Methods: `squeeze() -> void`, `perform(_action: StringName, args: Array, mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`
+- Methods: `squeeze() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`
 - State: `lit: bool`, `heat: float`
-- Tuning: `HEAT_SECONDS = 45.0`, `COOL_SECONDS = 300.0`, `WARM = 0.55`, `SOAK_SECONDS = 10.0`, `RINGS = 8`, `DUCK_ROOM = 0.98`, `DUCK_MANNERS = 0.40`, `DUCK_FLOATS = -0.018`, `INSIDE = 1.15`, `SPLASH_SPEED = 2.6`, `WADE_STRIDE = 0.5`, `EMBER_GLOW = 2.4`, `WATER_LAMP = 1.15`, `STOVE_LAMP = 1.1`, `NIGHT = 0.3`, `NOON = 2.0`, `BUBBLES_DB = -16.0`, `SILENT_DB = -50.0`
+- Tuning: `HEAT_SECONDS = 45.0`, `COOL_SECONDS = 300.0`, `WARM = 0.55`, `SOAK_SECONDS = 10.0`, `RINGS = 8`, `DUCK_ROOM = 0.98`, `DUCK_MANNERS = 0.40`, `DUCK_FLOATS = -0.018`, `INSIDE = 1.15`, `SPLASH_SPEED = 2.6`, `WADE_STRIDE = 0.5`, `EMBER_GLOW = 2.4`, `WATER_LAMP = 1.15`, `STOVE_LAMP = 1.1`, `NIGHT = 0.3`, `NOON = 2.0`, `BUBBLES_DB = -16.0`, `SILENT_DB = -50.0`, `OWN = 0`, `MOST_BATHERS = 4`, `DUCK_AGREES = 1.5`
 
 **`hourglass.gd`** Hourglass < Node3D: Sets the time of day and the weather. Lean in, dial with A/D and the wheel, then click to flip the glass. The sand is the color of the weather and runs with the day. A sun stands on one end and a moon on the other, so every flip leaves the other one up.
 - Methods: `may(_action: StringName, args: Array, _who: int) -> bool`, `perform(_action: StringName, args: Array, mine: bool) -> void`
@@ -1289,13 +1292,14 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `HEAT_SECONDS = 16.0`, `SING_SECONDS = 28.0`, `HOT_SECONDS = 240.0`, `POUR_SECONDS = 2.0`, `MOVE_SECONDS = 0.7`, `DOOR_SECONDS = 0.8`, `DOOR_ANGLE = deg_to_rad(108.0)`, `EMBERS_LIGHT = 0.32`, `FIRE_LIGHT = 0.8`, `BARS_GLOW = Vector2(0.22, 1.0)`, `LOW_FIRE = 0.45`, `CATCH_SECONDS = 0.35`, `BURN_DOWN_SECONDS = 9.0`, `FLOAT_SECONDS = 0.85`, `FLOAT_ARC = 0.09`, `TIP_SECONDS = 0.4`, `SHAKE_SECONDS = 0.8`, `CAP_LIFT = 0.07`, `TIN_HEIGHT = 0.125`, `POUR_TILT = deg_to_rad(116.0)`, `LID_LEAN = deg_to_rad(-72.0)`, `SILENT_DB = -60.0`, `WHISTLE_DB = -13.0`, `SIMMER_DB = -9.0`, `THEIR_SPARK_SECONDS = 1.1`
 
 **`lantern_picture.gd`** LanternPicture < Node: The page the magic lantern shows: YouTube, in a browser nobody sees (the Godot CEF add-on). It hands out the picture as a texture, takes the mouse and keys, and reports what is going on. Without the add-on, or headless, it stays dark. The browser plays its own sound, past Godot's buses: handed over through the add-on it crackles on fast sound cards. The page itself sets loudness, side and muffling instead.
-- Methods: `is_possible() -> bool`, `open() -> void`, `close() -> void`, `get_picture() -> Texture2D`, `hold() -> void`, `go_back() -> void`, `sound_like(volume: float, pan: float, tone: float) -> void`, `show_film(wanted: bool) -> void`, `focus() -> void`, `take_input(event: InputEvent) -> void`
-- State: `playing: bool`, `color: Color`, `ready_to_show: bool`, `cursor: Vector2`, `address: String`
-- Tuning: `ZOOM = 1.6`, `CURSOR_SPEED = 1.25`
+- Methods: `is_possible() -> bool`, `open() -> void`, `close() -> void`, `get_picture() -> Texture2D`, `hold() -> void`, `go_back() -> void`, `follow(name_of_film: String, at: float, plays: bool) -> void`, `go_own_way() -> void`, `sound_like(volume: float, pan: float, tone: float) -> void`, `show_film(wanted: bool) -> void`, `focus() -> void`, `take_input(event: InputEvent) -> void`
+- State: `playing: bool`, `color: Color`, `ready_to_show: bool`, `cursor: Vector2`, `address: String`, `film: String`, `film_at: float`, `in_ad: bool`
+- Tuning: `APART = 1.5`, `JUMP_PAUSE = 4.0`, `LOAD_PATIENCE = 12.0`, `ZOOM = 1.6`, `CURSOR_SPEED = 1.25`
 
 **`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
+- Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `running: bool`
-- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`
+- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
 - State: `watched: bool`
@@ -1307,9 +1311,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `DRY_DAYS = 1.1`, `BLOOM_DAYS = 0.8`, `POUR_RATE = 0.2`, `THIRSTY = 0.22`, `SOGGY = 0.95`, `FULLEST = 1.2`, `MUSIC_BOOST = 1.4`, `SMOKE_REACH = 1.3`, `DYE_RATE = 0.16`, `BUD_AT = 0.45`, `OPEN_AT = 0.88`, `SIP_SECONDS = 0.25`
 
 **`mysterious_egg.gd`** MysteriousEgg < Node3D: An egg on the hearthstone. Nobody has said whose. It keeps still most of the time, and warm if somebody sees to the fire. It answers when knocked on.
-- Methods: `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `wiggle(strength: float = 1.0) -> void`, `glow() -> void`, `stir() -> void`, `knock() -> void`
+- Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `wiggle(strength: float = 1.0) -> void`, `glow() -> void`, `stir() -> void`, `knock() -> void`
 - State: `warmth: float`
-- Tuning: `WARMING_SECONDS = 240.0`, `COOLING_SECONDS = 600.0`, `RESTLESS_GAP = Vector2(45.0, 130.0)`, `COLD_PATIENCE = 2.5`, `WIGGLE_SECONDS = 1.9`, `WIGGLE_ANGLE = 0.15`, `GLOW_SECONDS = 5.5`, `KNOCK_GAP = 0.26`, `REPLY_WAIT = 1.1`, `LIGHT = 0.7`
+- Tuning: `WARMING_SECONDS = 240.0`, `COOLING_SECONDS = 600.0`, `RESTLESS_GAP = Vector2(45.0, 130.0)`, `COLD_PATIENCE = 2.5`, `WIGGLE_SECONDS = 1.9`, `WIGGLE_ANGLE = 0.15`, `GLOW_SECONDS = 5.5`, `KNOCK_GAP = 0.26`, `REPLY_WAIT = 1.1`, `LIGHT = 0.7`, `COLD = -1`
 
 **`orb_alcove.gd`** OrbAlcove < Node3D: Lean in and the orb shows something that depends on the state of things. Click or scroll to look deeper.
 - Methods: `choose() -> VisionData`
@@ -1331,7 +1335,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `PRESS_AFTER = 0.7`, `PRESS_SECONDS = 0.35`, `RISE_SECONDS = 1.6`
 
 **`raven_perch.gd`** RavenPerch < Node3D: Leave crumbs and the raven pays for them, with post or with something shiny. It also drops by unasked, to look at the empty bowl.
-- Methods: `is_fair_weather() -> bool`, `call_raven() -> void`
+- Methods: `is_fair_weather() -> bool`, `call_raven() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `state: State`, `crumbs: float`
 - Tuning: `FIRST_VISIT = 140.0`, `VISIT_GAP = Vector2(420.0, 660.0)`, `HURRY = 2.5`, `PATIENCE = 50.0`, `LOOK_SECONDS = 2.0`, `EAT_SECONDS = 5.5`, `PAY_SECONDS = 1.4`, `STAY_SECONDS = 30.0`, `STORM_WIND = 2.4`
 
@@ -1357,7 +1361,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `IDLE_SECONDS = Vector2(7.0, 16.0)`
 
 **`skull.gd`** Skull < Node3D: A critic. Rates every smoke shape it can see and keeps the best score on a slate.
-- Methods: `score(shape: StringName, charge: float) -> int`
+- Methods: `score(shape: StringName, charge: float) -> int`, `perform(_action: StringName, args: Array, _mine: bool) -> void`
 - Tuning: `JUDGE_SECONDS = 1.7`, `SHORT_SECONDS = 6.0`, `BALCONY_Z = -5.4`, `IMPRESSED = 8`, `HIGHEST = 9`, `THREAD_POINTS = 2`, `THREAD_BASE = 5`, `JAW_OPEN = 0.38`, `EYE_GLOW = 1.4`
 
 **`small_door.gd`** SmallDoor < Node3D: Somebody lives behind the wall. They only receive visitors of a reasonable size.
@@ -1373,6 +1377,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `TURN_LIMIT = 88.0`, `PITCH_LIMITS = Vector2(-30.0, 87.0)`, `TURN_SPEED = 0.0018`, `FOV_LIMITS = Vector2(9.0, 42.0)`, `ZOOM_STEP = 1.18`, `EYE_OFFSET = Vector2(1.35, 0.12)`, `STAR_REACH = 0.085`, `SIGHT_SECONDS = 0.9`, `ROOF_LAYER = 3`
 
 **`toad.gd`** Toad < Node3D: A fat philosopher, formerly of somewhere. Gives away its venom once, to those who keep asking.
+- Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`
 - Tuning: `GIFT_VISIT = 3`, `CROAK_GAP = Vector2(14.0, 40.0)`, `CROAK_SECONDS = 0.8`, `FLY_GAP = Vector2(35.0, 90.0)`, `FLY_SECONDS = 6.0`, `TONGUE_SECONDS = 0.24`, `WATER_SECONDS = 0.7`, `BLINK_SECONDS = 0.5`, `WALTZ_LEAN = 0.13`, `UNWATCHED = 0.88`
 
 **`trinket_shelf.gd`** TrinketShelf < Node3D: Shows off what the raven brought, and keeps its letters in a rack.
@@ -1642,10 +1647,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/egg.gdshader` | The shell of the egg: scales in rows, and now and then a light behind them with something curled up in it. | shell_dark, shell_pale, speck, ember, glow, stir, tall |
 | `props/jar_universe.gdshader` | A jar with a universe in it. The mesh is only the glass: every pixel looks through it. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, window_glow, middle, reach |
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
-| `props/lantern_sheet.gdshader` | An old bedsheet that unrolls, stirs in the draft, and carries the lantern's picture. UV runs from 0 to 1 across and down the whole cloth. | picture, cloth, cloth_size, picture_size, picture_top, drop, lamp, page, brightness, wind, cursor, head |
+| `props/lantern_sheet.gdshader` | An old bedsheet that unrolls, stirs in the draft, and carries the lantern's picture. UV runs from 0 to 1 across and down the whole cloth. | picture, cloth, cloth_size, picture_size, picture_top, drop, lamp, page, brightness, wind, cursor, heads |
 | `props/mirror.gdshader` | The glass of the mirror: the picture turned around, old silver, and what trips do to it. | picture, facets, rings, wobble, silver |
 | `props/tub_steam.gdshader` | Steam over the hot tub: soft torn puffs that always face the camera. As bright as the sky lets it be. | tint, strength, depth_texture |
-| `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, body, shallow, deep_color, wood, lamp |
+| `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, bodies, shallow, deep_color, wood, lamp |
 | `props/ward_rune.gdshader` | One sign cut into an arch stone: a stave with a few strokes, chosen by `sign_seed`. It is faintly there by day and glows while the ward stands. | glow_color |
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, noise |
 | `room/water.gdshader` | River and lake, seen from high above: sky on the surface and slow glitter. | deep, sky_color, sun_color, glitter, seconds, **snow_cover** |

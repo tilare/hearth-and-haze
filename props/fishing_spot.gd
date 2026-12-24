@@ -16,6 +16,37 @@ const PROMPTS: Dictionary[FishingRod.Stage, String] = {
 
 func _ready() -> void:
 	_rod.portal = %Portal
+	Party.room.share(self, {&"line": [TYPE_INT, TYPE_FLOAT, TYPE_STRING], &"parted": [TYPE_STRING, TYPE_VECTOR3, TYPE_BOOL]})
+	_rod.line_changed.connect(func() -> void: Party.room.tell(self, &"line", _line()))
+	_rod.parted.connect(func(data: CatchData, from: Vector3, kept: bool) -> void:
+		Party.room.tell(self, &"parted", [String(data.id), from, kept]))
+
+
+func _line() -> Array:
+	return [_rod.stage, _rod.out, String(_rod.caught.id) if _rod.caught else ""]
+
+
+## What another wizard does with the rod, and what becomes of their catch.
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	if action == &"line":
+		_rod.follow(args[0], args[1], args[2])
+		return
+	var data: CatchData = CatchLibrary.find(StringName(args[0] as String))
+	if not data:
+		return
+	_rod.count_catch(data)
+	if args[2]:
+		Party.shown.echo(Events.catch_landed.emit.bind(data, args[1]))
+	else:
+		_rod.throw_back(data, args[1])
+
+
+func shared_state() -> Array:
+	return _line()
+
+
+func take_state(now: Array) -> void:
+	perform(&"line", now, false)
 
 
 func _process(_delta: float) -> void:

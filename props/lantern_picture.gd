@@ -10,8 +10,17 @@ extends Node
 ## A video started or stopped.
 signal playing_changed(playing: bool)
 signal failed
+## Another video, or it was stopped or started again.
+signal film_changed
 
 const HOME: String = "https://www.youtube.com/"
+## What a video is called on YouTube. Nothing else is ever taken from another computer.
+const FILM_NAME: String = "^[A-Za-z0-9_-]{11}$"
+const WATCH: String = "https://www.youtube.com/watch?v=%s&t=%ds"
+## The film may be this far from the leader's, in seconds, before it jumps.
+const APART: float = 1.5
+const JUMP_PAUSE: float = 4.0
+const LOAD_PATIENCE: float = 12.0
 const PAGE_SIZE: Vector2i = Vector2i(1920, 1080)
 ## Larger letters, because the page is read from across a room.
 const ZOOM: float = 1.6
@@ -73,7 +82,11 @@ setInterval(() => {
 		const dots = pen.getImageData(0, 0, 2, 2).data;
 		for (let i = 0; i < 16; i++) if (i % 4 < 3) color[i % 4] += dots[i] / 1020;
 	} catch (e) {}
+	const here = new URL(location.href);
+	const film = here.pathname === '/watch' ? here.searchParams.get('v') : here.pathname.startsWith('/shorts/') ? here.pathname.split('/')[2] : '';
 	if (window.sendIpcMessage) window.sendIpcMessage(JSON.stringify({
+		name: film || '', at: video && isFinite(video.currentTime) ? video.currentTime : 0, over: !!video && video.ended,
+		ad: !!document.querySelector('#movie_player.ad-showing'),
 		playing, color, volume: heard.volume, watching: !!video && location.pathname.startsWith('/watch'), film: root.classList.contains('wizfilm')}));
 }, 200);
 })()"""
@@ -87,9 +100,23 @@ var ready_to_show: bool = false
 var cursor: Vector2 = Vector2(0.5, 0.5)
 ## Where the page opens.
 var address: String = HOME
+## The video on the page, or nothing, and how far into it, in seconds.
+var film: String = ""
+var film_at: float = 0.0
+var in_ad: bool = false
 
 ## The add-on's CefTexture node, untyped because the add-on may be missing.
 var _page: TextureRect
+## What the leader's lantern shows, and when that was known. See MagicLantern.
+var _follows: bool = false
+var _goal: String = ""
+var _goal_at: float = 0.0
+var _goal_plays: bool = false
+var _told: float = 0.0
+var _over: bool = false
+## When it last jumped, or was sent to another page.
+var _jumped: float = -INF
+var _sent: float = -INF
 var _wants_film: bool = false
 var _resumes: bool = false
 ## Loudness from 0 to 1, side from -1 to 1, and the highest pitch that comes through.
@@ -122,7 +149,8 @@ func open() -> void:
 		return
 	_page = ClassDB.instantiate(&"CefTexture") as TextureRect
 	_page.set(&"preload_script", SPY)
-	_page.set(&"url", address)
+	_sent = _now()
+	_page.set(&"url", WATCH % [_goal, int(_goal_now())] if _follows and _goal else address)
 	_page.size = Vector2(PAGE_SIZE)
 	_page.connect(&"ipc_message", _on_report)
 	_page.connect(&"load_finished", _on_loaded)
@@ -153,6 +181,53 @@ func hold() -> void:
 func go_back() -> void:
 	if _page:
 		_page.call(&"go_back")
+
+
+## Shows what somebody else's lantern shows. An empty name means that they are still choosing.
+func follow(name_of_film: String, at: float, plays: bool) -> void:
+	if name_of_film and not _is_film(name_of_film):
+		return
+	_follows = true
+	_goal = name_of_film
+	_goal_at = maxf(at, 0.0)
+	_goal_plays = plays
+	_told = _now()
+
+
+func go_own_way() -> void:
+	_follows = false
+
+
+static func _is_film(called: String) -> bool:
+	return RegEx.create_from_string(FILM_NAME).search(called) != null
+
+
+static func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+func _goal_now() -> float:
+	return _goal_at + (_now() - _told if _goal_plays else 0.0)
+
+
+## Called with every report of the page.
+func _keep_up() -> void:
+	var now: float = _now()
+	if _goal.is_empty():
+		if playing:
+			hold()
+	elif film != _goal:
+		if now - _sent > LOAD_PATIENCE or film and now - _sent > JUMP_PAUSE:
+			_sent = now
+			_run("location.href = '%s'" % (WATCH % [_goal, int(_goal_now())]))
+	elif in_ad or _over or now - _jumped < JUMP_PAUSE:
+		return
+	elif playing != _goal_plays:
+		_jumped = now - JUMP_PAUSE + 1.0
+		_run("window.wizVideo && window.wizVideo()?.%s()" % ("play" if _goal_plays else "pause"))
+	elif absf(film_at - _goal_now()) > APART:
+		_jumped = now
+		_run("{ const video = window.wizVideo && window.wizVideo(); if (video) video.currentTime = %f; }" % _goal_now())
 
 
 ## How the video sounds from where the player is.
@@ -208,13 +283,24 @@ func _on_report(message: String) -> void:
 	var report: Dictionary = json.data
 	var parts: Array = report["color"]
 	color = Color(float(parts[0]), float(parts[1]), float(parts[2]))
+	var called: String = str(report.get("name", ""))
+	called = called if _is_film(called) else ""
+	var changed: bool = called != film or playing != bool(report["playing"])
+	film = called
+	film_at = float(report.get("at", 0.0))
+	in_ad = bool(report.get("ad", false))
+	_over = bool(report.get("over", false))
 	_set_playing(bool(report["playing"]))
+	if changed:
+		film_changed.emit()
+	if _follows:
+		_keep_up()
 	# The page forgets all it was told whenever it loads anew.
 	if absf(float(report["volume"]) - _hearing.x) > 0.001:
 		_tell_hearing()
-	var film: bool = _wants_film and bool(report["watching"])
-	if film != bool(report["film"]):
-		_dress(film)
+	var fills: bool = _wants_film and bool(report["watching"])
+	if fills != bool(report["film"]):
+		_dress(fills)
 
 
 func _tell_hearing() -> void:

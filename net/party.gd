@@ -16,7 +16,7 @@ signal told(text: String)
 const MOST: int = 4
 const HOST: int = 1
 ## Change this whenever the messages between the computers change.
-const PROTOCOL: int = 4
+const PROTOCOL: int = 5
 ## Started with this, two windows on one computer find each other without Steam: dev/two.bat.
 const TRIAL: String = "two-windows"
 const TRIAL_PORT: int = 27183
@@ -35,6 +35,8 @@ const MAIN: String = "res://main.tscn"
 const GUEST: String = "res://net/guest.tscn"
 const COMMIT_FILES: Array[String] = ["res://.git/HEAD", "res://.godot/imported_version"]
 ## Where visitors arrive: just inside the arch, looking at the room.
+## Half of what a wizard sees at once, corners included, with some to spare.
+const SIGHT_ANGLE: float = 1.15
 const DOORSTEP: Array[Vector3] = [Vector3(0.0, 0.02, -4.3), Vector3(-0.65, 0.02, -4.1), Vector3(0.6, 0.02, -3.9)]
 const REFUSED_FULL: String = "The tower is full. Four wizards are the most it can bear."
 const REFUSED_CODE: String = "That code opens nothing here."
@@ -575,7 +577,50 @@ func _be_seen(at: int, numbers: PackedFloat32Array, flags: int, seat: String, he
 		_guests[id].receive(at, state)
 
 
+## Where the wizards' eyes are, the player's own first.
+func heads() -> Array[Vector3]:
+	var all: Array[Vector3] = []
+	var player: Player = own_player()
+	if player:
+		all.append(player.head_position())
+	for guest: Guest in _guests.values():
+		if is_instance_valid(guest) and guest.visible:
+			all.append(guest.body.state.eyes)
+	return all
+
+
+## The eyes that whatever is here would look at: those of the nearest wizard.
+func nearest_eyes(place: Vector3) -> Vector3:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var nearest: Vector3 = camera.global_position if camera else Vector3.ZERO
+	for guest: Guest in _guests.values():
+		if is_instance_valid(guest) and guest.visible and guest.body.state.eyes.distance_to(place) < nearest.distance_to(place):
+			nearest = guest.body.state.eyes
+	return nearest
+
+
+## Whether another wizard might have this in view. Walls are not considered.
+func others_see(place: Vector3) -> bool:
+	for guest: Guest in _guests.values():
+		if not is_instance_valid(guest) or not guest.visible:
+			continue
+		var toward: Vector3 = place - guest.hands.global_position
+		if toward.length() < 0.6 or toward.angle_to(-guest.hands.global_basis.z) < SIGHT_ANGLE:
+			return true
+	return false
+
+
+## The way to something in the room, which is the same on every computer.
+func path_of(node: Node) -> String:
+	var main: Node = _main()
+	return str(main.get_path_to(node)) if main and node and main.is_ancestor_of(node) else ""
+
+
 ## Something in the room by its path, as another computer sent it.
+func find(path: String) -> Node:
+	return _find(path)
+
+
 func _find(path: String) -> Node:
 	return _main().get_node_or_null(NodePath(path)) if path and path.length() < 200 else null
 

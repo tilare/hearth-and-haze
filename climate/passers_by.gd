@@ -55,6 +55,7 @@ var _sights: Dictionary[StringName, SightData] = {
 func _ready() -> void:
 	add_to_group(GROUP)
 	_next = randf_range(80.0, 200.0)
+	Party.room.share(self, {&"cross": [TYPE_STRING, TYPE_FLOAT, TYPE_VECTOR3, TYPE_VECTOR3, TYPE_VECTOR3]}, [&"cross"])
 	_fire.emitting = false
 	_sparks.emitting = false
 	for flyer: Node3D in _flyers.values():
@@ -67,6 +68,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if who:
 		_fly(delta)
+		return
+	if Party.is_visiting():
 		return
 	_next -= delta
 	if _next <= 0.0:
@@ -90,19 +93,49 @@ func _willing() -> StringName:
 func send(kind: StringName) -> void:
 	if who:
 		return
-	who = kind
-	_along = 0.0
-	_seen = 0.0
-	_passed = false
 	var side: float = [-1.0, 1.0].pick_random()
-	_from = Vector3(SIDE * side, randf_range(HEIGHT.x, HEIGHT.y), randf_range(FAR.x, FAR.y))
-	_to = Vector3(-SIDE * side, randf_range(HEIGHT.x, HEIGHT.y) + 14.0, randf_range(FAR.x, FAR.y))
+	var from: Vector3 = Vector3(SIDE * side, randf_range(HEIGHT.x, HEIGHT.y), randf_range(FAR.x, FAR.y))
+	var to: Vector3 = Vector3(-SIDE * side, randf_range(HEIGHT.x, HEIGHT.y) + 14.0, randf_range(FAR.x, FAR.y))
 	var angle: float = randf_range(-0.35, 0.35)
 	var away: float = randf_range(NEAR[kind].x, NEAR[kind].y)
-	_over = Vector3(sin(angle) * away, randf_range(HEIGHT.x, HEIGHT.y), -cos(angle) * away)
+	var over: Vector3 = Vector3(sin(angle) * away, randf_range(HEIGHT.x, HEIGHT.y), -cos(angle) * away)
 	var moon: Vector3 = _moon()
 	if kind == WITCH and moon != Vector3.ZERO:
-		_over = EYES + moon * away
+		over = EYES + moon * away
+	_set_out(kind, 0.0, from, over, to)
+	Party.room.tell(self, &"cross", _course())
+
+
+## Everything about this crossing, for the others.
+func _course() -> Array:
+	return [String(who), _along, _from, _over, _to]
+
+
+func perform(_action: StringName, args: Array, _mine: bool) -> void:
+	var kind: StringName = StringName(args[0] as String)
+	if kind not in _flyers:
+		return
+	if who:
+		_arrive()
+	_set_out(kind, clampf(args[1], 0.0, 0.99), args[2], args[3], args[4])
+
+
+func shared_state() -> Array:
+	return _course()
+
+
+func take_state(now: Array) -> void:
+	perform(&"cross", now, false)
+
+
+func _set_out(kind: StringName, along: float, from: Vector3, over: Vector3, to: Vector3) -> void:
+	who = kind
+	_along = along
+	_seen = 0.0
+	_passed = along > 0.47
+	_from = from
+	_over = over
+	_to = to
 	_flyers[kind].show()
 	_fly(0.0)
 	_flyers[kind].reset_physics_interpolation()

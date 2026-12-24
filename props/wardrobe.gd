@@ -198,7 +198,8 @@ func _describe(garment: WizardGarment) -> void:
 
 
 func _on_catch_landed(data: CatchData, from: Vector3) -> void:
-	if data.kind == CatchData.Kind.CLOTHES:
+	# Clothes belong to whoever reeled them in.
+	if data.kind == CatchData.Kind.CLOTHES and not Party.shown.is_echo:
 		Progress.discover(data.progress_id())
 		_receive(data.scene, from)
 

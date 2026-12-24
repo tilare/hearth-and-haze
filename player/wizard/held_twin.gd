@@ -57,6 +57,8 @@ func place(at: Transform3D, squeeze: float = 1.0) -> void:
 		return
 	if is_real:
 		source.global_transform = at
+		if source is FishingRod:
+			(source as FishingRod).placed()
 		return
 	global_transform = at
 	var back: Transform3D = source.global_transform.affine_inverse()

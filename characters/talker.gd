@@ -22,6 +22,8 @@ const QUIET_FOR_REACTION: float = 5.0
 const QUIET_FOR_IDLE: float = 25.0
 const REACTION_DELAY: Vector2 = Vector2(0.9, 1.9)
 const EARSHOT: float = 8.5
+## Everybody has these at the same time, and one answer to them is enough: the host's.
+const OF_THE_ROOM: Array[StringName] = [&"raven_landed", &"egg_wiggled", &"egg_glowed", &"egg_excited", &"picture"]
 ## The text keeps the same size on screen up to this far away.
 ## Text floating in the room gets a thick dark rim instead of a backing.
 const OUTLINE: int = 18
@@ -32,6 +34,9 @@ const TEXT_DISTANCE: Vector2 = Vector2(0.7, 5.0)
 @export var character: CharacterData
 ## Seconds between unprompted remarks.
 @export var idle_gap: Vector2 = Vector2(120.0, 280.0)
+
+## Speaks to the player alone, even in company.
+@export var is_private: bool = false
 
 ## Off while the character is not there.
 var present: bool = true
@@ -60,6 +65,8 @@ var _recent: Array[SpokenLine] = []
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	if not is_private:
+		Party.room.share(self, {&"say": [TYPE_STRING]})
 	_label.hide()
 	_label.top_level = true
 	_label.modulate = character.color
@@ -85,6 +92,18 @@ func _process(delta: float) -> void:
 
 ## Says something now, over whoever is talking.
 func say(text: String) -> void:
+	_utter(text, true)
+	if not is_private:
+		Party.room.tell(self, &"say", [text])
+
+
+## Somebody made it talk, on another computer.
+func perform(_action: StringName, args: Array, _mine: bool) -> void:
+	if present and args[0]:
+		_utter(args[0], can_be_heard())
+
+
+func _utter(text: String, matters: bool) -> void:
 	for other: Talker in _others():
 		other.hush()
 	_text = text
@@ -98,7 +117,7 @@ func say(text: String) -> void:
 	_lay_out(_wrap(text))
 	_label.show()
 	_place_label()
-	if not _is_in_view():
+	if matters and not _is_in_view():
 		Events.remarked.emit("%s:  %s" % [character.title, text])
 	started.emit()
 
@@ -131,6 +150,12 @@ func is_room_quiet(seconds: float) -> bool:
 func can_be_heard() -> bool:
 	return present and not _busy_player and not _player_adrift \
 			and global_position.distance_to(_camera().global_position) < EARSHOT
+
+
+## Whether any wizard at all is near enough.
+func has_listeners() -> bool:
+	return can_be_heard() or present and Party.guests().any(func(guest: Guest) -> bool:
+		return is_instance_valid(guest) and guest.body.state.eyes.distance_to(global_position) < EARSHOT)
 
 
 func _speak(delta: float) -> void:
@@ -177,9 +202,10 @@ func _consider_speaking(delta: float) -> void:
 				say_about(topic)
 		return
 	_idle_in -= delta
-	if _idle_in > 0.0:
+	# What is said without a reason is up to the host.
+	if _idle_in > 0.0 or Party.is_visiting() and not is_private:
 		return
-	if can_be_heard() and is_room_quiet(QUIET_FOR_IDLE) and say_about(IDLE_TOPIC):
+	if has_listeners() and is_room_quiet(QUIET_FOR_IDLE) and say_about(IDLE_TOPIC):
 		_idle_in = randf_range(idle_gap.x, idle_gap.y)
 	else:
 		_idle_in = 5.0
@@ -188,7 +214,7 @@ func _consider_speaking(delta: float) -> void:
 func _on_moment_passed(moment: StringName) -> void:
 	if talking or _reaction or not can_be_heard() or randf() > character.chattiness:
 		return
-	if character.about(moment).is_empty():
+	if character.about(moment).is_empty() or Party.is_visiting() and moment in OF_THE_ROOM:
 		return
 	_reaction = moment
 	_reaction_in = randf_range(REACTION_DELAY.x, REACTION_DELAY.y)

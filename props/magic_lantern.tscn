@@ -233,6 +233,7 @@ interactable = NodePath("../SheetUse")
 hint = "[Mouse]  Point, click and scroll        [Keys]  Type        [Alt] [Left]  Back one page        [Esc]  Sit back"
 fov = 54.0
 from_seat = true
+only_one = true
 
 [node name="Picture" type="Node" parent="." unique_id=407344772]
 script = ExtResource("17_xaayp")

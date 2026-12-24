@@ -68,6 +68,11 @@ const LIT_LINES: Array[String] = [
 const OUT_LINES: Array[String] = [
 	"The stove goes out. The water keeps its warmth a while, out of loyalty.",
 ]
+## The player among those in the water; the others go by the number of their computer.
+const OWN: int = 0
+const MOST_BATHERS: int = 4
+## How quickly the duck comes to where the host's is.
+const DUCK_AGREES: float = 1.5
 const DUCK_LINES: Array[String] = [
 	"Squeak.",
 	"The duck has heard your theory and has one remark.",
@@ -84,17 +89,19 @@ var _waiting: bool = false
 var _flare: float = 0.0
 var _stir: float = 0.0
 var _soaked: float = 0.0
-var _waded: float = 0.0
 var _next_ring: int = 0
 var _rings: Array[Vector4] = []
 var _duck_at: Vector2 = Vector2(0.38, -0.12)
 var _duck_speed: Vector2 = Vector2.ZERO
 var _duck_turn: float = 0.6
 var _squeezed: float = 0.0
-## Where somebody is in the water, and how much of them.
-var _body_at: Vector2 = Vector2.ZERO
-var _body: float = 0.0
-var _in_water: bool = false
+## How far the duck still has to go to be where the host's is.
+var _duck_off: Vector2 = Vector2.ZERO
+var _bathers: Dictionary[int, Bather] = {OWN: Bather.new()}
+## Whether the player is in the water.
+var _in_water: bool:
+	get:
+		return _bathers[OWN].inside
 var _player: Player
 var _time: float = 0.0
 
@@ -126,7 +133,7 @@ func _ready() -> void:
 	lit = bool(Progress.recall(LIT_KEY, true))
 	heat = clampf(float(Progress.recall(HEAT_KEY, 1.0)), 0.0, 1.0)
 	Progress.saving.connect(_remember)
-	Party.room.share(self, {&"set": [TYPE_BOOL]})
+	Party.room.share(self, {&"set": [TYPE_BOOL], &"squeeze": [TYPE_VECTOR2]})
 	for index: int in RINGS:
 		_rings.append(NO_RING)
 	_stove_use.prompt = _stove_prompt()
@@ -143,7 +150,8 @@ func _process(delta: float) -> void:
 	heat = move_toward(heat, 1.0 if lit else 0.0, delta / (HEAT_SECONDS if lit else COOL_SECONDS))
 	Codex.set_state(&"tub_warm", heat > WARM)
 	_flare = move_toward(_flare, 1.0 if lit else 0.0, delta / 1.2)
-	_stir = move_toward(_stir, 0.10 if _in_water else 0.0, delta * 0.5)
+	var anybody: bool = _bathers.values().any(func(bather: Bather) -> bool: return bather.inside)
+	_stir = move_toward(_stir, 0.10 if anybody else 0.0, delta * 0.5)
 	for index: int in RINGS:
 		_rings[index].z += delta
 	_soak(delta)
@@ -153,16 +161,23 @@ func _process(delta: float) -> void:
 
 ## A pinch of duck.
 func squeeze() -> void:
+	Party.room.ask(self, &"squeeze", [Vector2(randf_range(-0.2, 0.2), randf_range(-0.2, 0.2))])
+
+
+func _squeeze_duck(push: Vector2, mine: bool) -> void:
 	_squeezed = 1.0
-	_duck_speed += Vector2(randf_range(-0.2, 0.2), randf_range(-0.2, 0.2))
+	_duck_speed += push.limit_length(0.4)
 	_ring(_duck_at, 0.7)
 	_squeak.pitch_scale = randf_range(0.92, 1.12)
 	_squeak.play()
+	if not mine:
+		return
 	Events.remarked.emit(DUCK_LINES.pick_random())
 	Events.happened.emit(&"duck_squeezed")
 
 
 func _physics_process(_delta: float) -> void:
+	_mind_guests()
 	if not _player:
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 		return
@@ -175,49 +190,82 @@ func _physics_process(_delta: float) -> void:
 	for seat: Seat in _water_seats:
 		if seat.occupied:
 			var eyes: Vector3 = to_local(seat.eye.global_position)
-			here = Vector2(eyes.x, eyes.z)
-			_set_in_water(true, 0.0)
-			_body_at = here
+			_move_bather(OWN, true, Vector2(eyes.x, eyes.z), 0.0, true)
 			return
-	_set_in_water(wades, -_player.velocity.y, here)
-	if wades:
-		_waded += here.distance_to(_body_at)
-		_body_at = here
-		if _waded > WADE_STRIDE:
-			_waded = 0.0
+	_move_bather(OWN, wades, here, -_player.velocity.y)
+
+
+## The same for everybody else, going by what one sees of them.
+func _mind_guests() -> void:
+	var present: Array[int] = [OWN]
+	for guest: Guest in Party.guests():
+		if not is_instance_valid(guest) or not guest.visible:
+			continue
+		present.append(guest.id)
+		var state: WizardState = guest.body.state
+		var feet: Vector3 = to_local(state.feet)
+		if state.seat in _water_seats:
+			var eyes: Vector3 = to_local(state.seat.eye.global_position)
+			_move_bather(guest.id, true, Vector2(eyes.x, eyes.z), 0.0, true)
+		else:
+			var wades: bool = state.walking and Vector2(feet.x, feet.z).length() < INSIDE and feet.y < _water.position.y - 0.05
+			_move_bather(guest.id, wades, Vector2(feet.x, feet.z), -state.velocity.y)
+	for id: int in _bathers.keys():
+		if id not in present:
+			_move_bather(id, false, _bathers[id].at, 0.0)
+			if _bathers[id].amount <= 0.0:
+				_bathers.erase(id)
+
+
+func _move_bather(id: int, inside: bool, where: Vector2, falling: float, sits: bool = false) -> void:
+	if not _bathers.has(id):
+		_bathers[id] = Bather.new()
+	var bather: Bather = _bathers[id]
+	if bather.inside != inside:
+		_get_wet(bather, inside, falling, where, id == OWN)
+	if not inside:
+		return
+	if not sits:
+		bather.waded += where.distance_to(bather.at)
+		if bather.waded > WADE_STRIDE:
+			bather.waded = 0.0
 			_stir = minf(_stir + 0.14, 0.7)
-			_ring(here, 0.8)
+			_ring(where, 0.8)
 			_step_sound.pitch_scale = randf_range(0.95, 1.25)
 			_step_sound.play()
+	bather.at = where
 
 
 ## The first moment in the water, and the last.
-func _set_in_water(value: bool, falling: float, where: Vector2 = _body_at) -> void:
-	if _in_water == value:
-		return
-	_in_water = value
-	_soaked = 0.0
-	_waded = 0.0
+func _get_wet(bather: Bather, value: bool, falling: float, where: Vector2, own: bool) -> void:
+	bather.inside = value
+	bather.waded = 0.0
+	if own:
+		_soaked = 0.0
 	var plunge: bool = value and falling > SPLASH_SPEED
 	if value:
-		_body_at = where
+		bather.at = where
+	else:
+		where = bather.at
 	_stir = 1.0 if plunge else 0.6
 	_ring(where, 1.6 if plunge else 1.0)
 	_duck_speed += (_duck_at - where).normalized() * (0.9 if plunge else 0.3)
 	if plunge:
 		_splash_sound.play()
 		_spray_at(Vector3(where.x, 0.0, where.y), 1.0)
-		Events.remarked.emit(SPLASH_LINES.pick_random())
-		Events.happened.emit(&"tub_splash")
+		if own:
+			Events.remarked.emit(SPLASH_LINES.pick_random())
+			Events.happened.emit(&"tub_splash")
 		return
 	_step_sound.pitch_scale = 0.95 if value else 0.85
 	_step_sound.play()
-	if value:
+	if value and own:
 		Events.remarked.emit(_line())
 
 
 func _soak(delta: float) -> void:
-	_body = move_toward(_body, 1.0 if _in_water else 0.0, delta * 1.6)
+	for bather: Bather in _bathers.values():
+		bather.amount = move_toward(bather.amount, 1.0 if bather.inside else 0.0, delta * 1.6)
 	if not _in_water or heat < WARM:
 		return
 	var before: float = _soaked
@@ -280,14 +328,17 @@ func _float_duck(delta: float) -> void:
 	# The bubbles turn everything slowly around the middle.
 	_duck_speed += Vector2(-_duck_at.y, _duck_at.x) * 0.10 * heat * step
 	_duck_speed -= _duck_speed * 0.8 * step
-	_duck_at += _duck_speed * step
+	var agreed: Vector2 = _duck_off * (1.0 - exp(-DUCK_AGREES * step))
+	_duck_off -= agreed
+	_duck_at += _duck_speed * step + agreed
 	if _duck_at.length() > DUCK_ROOM:
 		var out: Vector2 = _duck_at.normalized()
 		_duck_at = out * DUCK_ROOM
 		_duck_speed -= out * maxf(_duck_speed.dot(out), 0.0) * 1.5
-	if _in_water:
-		_keep_from(_body_at, DUCK_MANNERS)
-		_duck_at = _duck_at.limit_length(DUCK_ROOM)
+	for bather: Bather in _bathers.values():
+		if bather.inside:
+			_keep_from(bather.at, DUCK_MANNERS)
+			_duck_at = _duck_at.limit_length(DUCK_ROOM)
 	_duck_turn += (0.10 * heat + _duck_speed.length() * 0.9) * step
 	_squeezed = move_toward(_squeezed, 0.0, delta * 3.2)
 	var press: float = sin(_squeezed * PI) * 0.22
@@ -310,7 +361,12 @@ func _show(delta: float) -> void:
 	_surface.set_shader_parameter("heat", heat)
 	_surface.set_shader_parameter("stir", _stir)
 	_surface.set_shader_parameter("rain", Climate.air.rain)
-	_surface.set_shader_parameter("body", Vector3(_body_at.x, _body_at.y, _body))
+	var bodies: PackedVector3Array = PackedVector3Array()
+	for bather: Bather in _bathers.values():
+		if bodies.size() < MOST_BATHERS:
+			bodies.append(Vector3(bather.at.x, bather.at.y, bather.amount))
+	bodies.resize(MOST_BATHERS)
+	_surface.set_shader_parameter("bodies", bodies)
 	var flicker: float = 0.85 + 0.15 * sin(_time * 7.0) * sin(_time * 4.3)
 	_glow.set_shader_parameter("emission_energy", EMBER_GLOW * _flare * flicker + 0.12 * heat)
 	_stove_light.intensity = STOVE_LAMP * _flare
@@ -336,7 +392,10 @@ func _cast() -> void:
 	Events.spell_requested.emit(Wand.PINCH if lit else Wand.EMBER, _ember, Party.room.ask.bind(self, &"set", [not lit]))
 
 
-func perform(_action: StringName, args: Array, mine: bool) -> void:
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	if action == &"squeeze":
+		_squeeze_duck(args[0], mine)
+		return
 	if mine:
 		_waiting = false
 	if lit == args[0]:
@@ -349,11 +408,13 @@ func perform(_action: StringName, args: Array, mine: bool) -> void:
 
 
 func drift() -> Dictionary:
-	return {"heat": heat}
+	return {"heat": heat, "duck": _duck_at, "duck_speed": _duck_speed}
 
 
 func follow(state: Dictionary) -> void:
 	heat = clampf(state["heat"], 0.0, 1.0)
+	_duck_off = (state["duck"] as Vector2).limit_length(DUCK_ROOM) - _duck_at
+	_duck_speed = (state["duck_speed"] as Vector2).limit_length(1.0)
 
 
 func _stove_prompt() -> String:
@@ -363,3 +424,13 @@ func _stove_prompt() -> String:
 func _remember() -> void:
 	Progress.remember(LIT_KEY, lit)
 	Progress.remember(HEAT_KEY, heat)
+
+
+## Somebody in the water.
+class Bather:
+	var inside: bool = false
+	## Across the tub, from its middle.
+	var at: Vector2 = Vector2.ZERO
+	## How much of them there is to see, from 0 to 1.
+	var amount: float = 0.0
+	var waded: float = 0.0

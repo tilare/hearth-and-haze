@@ -22,6 +22,8 @@ const REPLIES: Array[String] = [
 	"It thinks about that, and glows.",
 	"Something in there turned over to listen.",
 ]
+## In place of a reply.
+const COLD: int = -1
 const COLD_LINE: String = "Nothing. The shell is cold. It was happier with the fire on."
 const FIRST_LINE: String = "Warm, heavy, and faintly offended. It knocked back."
 
@@ -50,7 +52,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	warmth = clampf(float(Progress.recall(WARMTH_KEY, warmth)), 0.0, 1.0)
 	Progress.saving.connect(func() -> void: Progress.remember(WARMTH_KEY, warmth))
-	Party.room.share(self, {})
+	Party.room.share(self, {&"sign": [TYPE_BOOL], &"answer": [TYPE_INT, TYPE_INT]}, [&"sign"])
 	_fire = Codex.holds(&"fire_lit") or not Codex.holds(&"fire_out")
 	Events.fire_changed.connect(func(lit: bool) -> void: _fire = lit)
 	Events.slow_changes_skipped.connect(func() -> void: warmth = 1.0 if _fire else 0.0)
@@ -68,10 +70,8 @@ func _process(delta: float) -> void:
 	_next_sign -= delta / lerpf(COLD_PATIENCE, 1.0, warmth)
 	if _next_sign <= 0.0:
 		_next_sign = randf_range(RESTLESS_GAP.x, RESTLESS_GAP.y)
-		if randf() < 0.5:
-			wiggle()
-		else:
-			glow()
+		if not Party.is_visiting():
+			Party.room.ask(self, &"sign", [randf() < 0.5])
 	_wiggle = move_toward(_wiggle, 0.0, delta / WIGGLE_SECONDS)
 	_glow = move_toward(_glow, 0.0, delta / GLOW_SECONDS)
 	# Two or three pushes from inside rather than one long shiver.
@@ -83,6 +83,15 @@ func _process(delta: float) -> void:
 	_shell.set_shader_parameter("stir", sin(_stir) * 1.2)
 	_light.light_energy = LIGHT * shown
 	_light.visible = shown > 0.01
+
+
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	if action == &"answer":
+		_converse(clampi(args[0], 1, 3), clampi(args[1], COLD, REPLIES.size() - 1))
+	elif args[0]:
+		wiggle()
+	else:
+		glow()
 
 
 func drift() -> Dictionary:
@@ -119,21 +128,28 @@ func stir() -> void:
 func knock() -> void:
 	if _busy:
 		return
-	_busy = true
 	var knocks: int = randi_range(1, 3)
+	var first: bool = Progress.count("egg_answers") == 0
+	var line: int = 0 if first else randi_range(0, REPLIES.size() - 1)
+	if warmth < 0.15:
+		line = COLD
+	Party.room.tell(self, &"answer", [knocks, line])
+	await _converse(knocks, line)
+	if line == COLD:
+		Events.remarked.emit(COLD_LINE)
+		return
+	Progress.add_to_count("egg_answers")
+	Events.remarked.emit(FIRST_LINE if first else REPLIES[line])
+	Events.happened.emit(&"egg_answered")
+
+
+## The knocks and what comes back, for everybody to hear.
+func _converse(knocks: int, line: int) -> void:
+	if _busy:
+		return
+	_busy = true
 	await _rap(_knock, knocks)
 	await get_tree().create_timer(REPLY_WAIT, false).timeout
-	if warmth < 0.15:
-		Events.remarked.emit(COLD_LINE)
-	else:
-		await _reply_to(knocks)
-	_busy = false
-
-
-func _reply_to(knocks: int) -> void:
-	var first: bool = Progress.count("egg_answers") == 0
-	Progress.add_to_count("egg_answers")
-	var line: int = 0 if first else randi_range(0, REPLIES.size() - 1)
 	match line:
 		0, 1:
 			_wiggle = 0.6
@@ -143,8 +159,7 @@ func _reply_to(knocks: int) -> void:
 			glow()
 		3:
 			wiggle(0.8)
-	Events.remarked.emit(FIRST_LINE if first else REPLIES[line])
-	Events.happened.emit(&"egg_answered")
+	_busy = false
 
 
 func _rap(player: AudioStreamPlayer3D, times: int) -> void:

@@ -33,6 +33,11 @@ const STOP_LINES: Array[String] = [
 	"The picture folds itself up. The moth goes back to sleep.",
 	"The sheet rolls up and is, once more, nearly clean.",
 ]
+## In company one lantern leads and the others keep up: that of whoever chose the video last.
+const TELL_SECONDS: float = 3.0
+## The host takes over if nothing was heard for this long.
+const LEADERLESS_SECONDS: float = 12.0
+const MOST_HEADS: int = 4
 const BROKEN_LINE: String = "The lantern shows only dust. It cannot find the outside world from here."
 
 var running: bool = false
@@ -49,6 +54,9 @@ var _waiting: bool = false
 ## The spark sitting in the lens, from 0 to 1.
 var _ember: float = 0.0
 var _motion: Tween
+var _leads: bool = true
+var _tell_in: float = 0.0
+var _heard_ago: float = 0.0
 var _player: Player
 var _sheet_material: ShaderMaterial
 var _beam_material: ShaderMaterial
@@ -85,6 +93,8 @@ func _ready() -> void:
 	_use.interacted.connect(_cast.bind(_lens))
 	_cord_use.interacted.connect(_cast.bind(_cord_use))
 	_leap.hide()
+	Party.room.share(self, {&"set": [TYPE_BOOL, TYPE_BOOL], &"film": [TYPE_STRING, TYPE_FLOAT, TYPE_BOOL]})
+	_picture.film_changed.connect(func() -> void: _tell_in = 0.0)
 	_lean.entered.connect(_on_lean_entered)
 	_lean.left.connect(_picture.show_film.bind(true))
 	_picture.playing_changed.connect(_on_playing_changed)
@@ -114,6 +124,8 @@ func _process(delta: float) -> void:
 		_sheet_material.set_shader_parameter("picture", texture)
 	_update_sound(delta)
 	_show()
+	if running and Party.is_connected_up():
+		_keep_together(delta)
 
 
 ## While leaning in, everything belongs to the page, except the ways back.
@@ -142,28 +154,74 @@ func _cast(at: Node3D) -> void:
 	if _waiting or _motion and _motion.is_running():
 		return
 	_waiting = true
-	Events.spell_requested.emit(Wand.PINCH if running else Wand.EMBER, at, _toggle.bind(at))
+	Events.spell_requested.emit(Wand.PINCH if running else Wand.EMBER, at, Party.room.ask.bind(self, &"set", [not running, at == _lens]))
 
 
-func _toggle(at: Node3D) -> void:
-	_waiting = false
-	running = not running
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	if action == &"film":
+		_heard_ago = 0.0
+		_leads = false
+		_picture.follow(args[0], args[1], args[2])
+		return
+	if mine:
+		_waiting = false
+	if running != args[0]:
+		_lead(mine)
+		_switch(args[0], args[1], mine)
+
+
+func shared_state() -> Dictionary:
+	return {"running": running, "film": _picture.film, "at": _picture.film_at, "playing": _picture.playing}
+
+
+func take_state(now: Dictionary) -> void:
+	_lead(false)
+	if now["running"]:
+		_picture.follow(now["film"], now["at"], now["playing"])
+		_switch(true, true, false)
+
+
+func _lead(value: bool) -> void:
+	_leads = value
+	_heard_ago = 0.0
+	if value:
+		_picture.go_own_way()
+
+
+## The film runs in a browser of its own on every computer, so they have to agree now and then.
+func _keep_together(delta: float) -> void:
+	if not _leads:
+		_heard_ago += delta
+		if _heard_ago > LEADERLESS_SECONDS and not Party.is_visiting():
+			_lead(true)
+		return
+	_tell_in -= delta
+	# During an advertisement nobody knows where the film is.
+	if _tell_in > 0.0 or _picture.in_ad:
+		return
+	_tell_in = TELL_SECONDS
+	Party.room.tell(self, &"film", [_picture.film, _picture.film_at, _picture.playing])
+
+
+func _switch(on: bool, at_lens: bool, mine: bool) -> void:
+	running = on
 	_pull_cord()
 	if running:
 		_start()
-		if at == _lens:
+		if at_lens:
 			_ember = 1.0
 		else:
-			_send_light(at.global_position)
+			_send_light(_cord_use.global_position)
 	else:
 		_stop()
+	if mine:
+		Events.remarked.emit((START_LINES if running else STOP_LINES).pick_random())
 	_use.prompt = "Put out the magic lantern" if running else "Light the magic lantern"
 	_cord_use.prompt = "Roll up the sheet" if running else "Pull down the sheet"
 	Codex.set_state(&"lantern", running)
 
 
 func _start() -> void:
-	Events.remarked.emit(START_LINES.pick_random())
 	_down_sound.play()
 	_motion = create_tween()
 	_motion.tween_property(self, "_drop", 1.0, DROP_SECONDS).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -195,7 +253,6 @@ func _stop() -> void:
 	_sheet_use.enabled = false
 	_picture.close()
 	_off_sound.play()
-	Events.remarked.emit(STOP_LINES.pick_random())
 	_motion = create_tween()
 	_motion.tween_interval(LIGHT_SECONDS * 0.6)
 	_motion.tween_callback(_up_sound.play)
@@ -210,6 +267,7 @@ func _pull_cord() -> void:
 
 
 func _on_lean_entered() -> void:
+	_lead(true)
 	_picture.show_film(false)
 	_picture.focus()
 	Events.lean_described.emit("")
@@ -259,15 +317,25 @@ func _show() -> void:
 
 ## Whoever stands in the beam is on the picture, hat included.
 func _cast_shadow() -> void:
-	var place: Vector3 = Vector3(0.0, 0.0, -1.0)
+	var heads: PackedVector3Array = PackedVector3Array()
 	if not _player:
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if _player and not _lean.active and _lamp > 0.0:
-		var lens: Vector3 = _sheet.to_local(_lens.global_position)
-		var head: Vector3 = _sheet.to_local(_player.head_position())
-		if head.z > 0.1 and head.z < lens.z - 0.25:
-			var grown: float = lens.z / (lens.z - head.z)
-			var at: Vector3 = lens + (head - lens) * grown
-			var corner: Vector2 = Vector2(at.x + _picture_size.x * 0.5, -at.y - _picture_top)
-			place = Vector3(corner.x, corner.y, HEAD_RADIUS * grown * _player.size)
-	_sheet_material.set_shader_parameter("head", place)
+		heads.append(_shadow_of(_player.head_position(), _player.size))
+	if _lamp > 0.0:
+		for guest: Guest in Party.guests():
+			if is_instance_valid(guest) and guest.visible and not guest.body.state.leaning and heads.size() < MOST_HEADS:
+				heads.append(_shadow_of(guest.body.state.eyes, guest.body.state.size))
+	heads.resize(MOST_HEADS)
+	_sheet_material.set_shader_parameter("heads", heads)
+
+
+## Where on the picture, and how large. No radius means none.
+func _shadow_of(eyes: Vector3, size: float) -> Vector3:
+	var lens: Vector3 = _sheet.to_local(_lens.global_position)
+	var head: Vector3 = _sheet.to_local(eyes)
+	if head.z <= 0.1 or head.z >= lens.z - 0.25:
+		return Vector3.ZERO
+	var grown: float = lens.z / (lens.z - head.z)
+	var at: Vector3 = lens + (head - lens) * grown
+	return Vector3(at.x + _picture_size.x * 0.5, -at.y - _picture_top, HEAD_RADIUS * grown * size)

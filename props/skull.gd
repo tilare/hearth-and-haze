@@ -43,6 +43,7 @@ func _ready() -> void:
 	_best = int(Progress.recall(BEST_KEY, 0))
 	Progress.saving.connect(func() -> void: Progress.remember(BEST_KEY, _best))
 	_show_best()
+	Party.room.share(self, {&"best": [TYPE_INT]})
 	var eyes: Array[Node] = %Eyes.get_children()
 	_eye_material = (eyes[0] as MeshInstance3D).material_override.duplicate() as ShaderMaterial
 	for eye: Node in eyes:
@@ -59,7 +60,7 @@ func _process(delta: float) -> void:
 		if _judge_in <= 0.0:
 			_give_verdict()
 	var smoke: SmokeShape = Gaze.nearest_smoke(get_tree(), global_position, 7.0)
-	var target: Vector3 = smoke.global_position if smoke else get_viewport().get_camera_3d().global_position
+	var target: Vector3 = smoke.global_position if smoke else Party.nearest_eyes(global_position)
 	Gaze.follow(_head, target, Vector2(0.95, 0.4), 1.6, delta)
 	_jaw.rotation.x = _talker.mouth * JAW_OPEN
 	_flare = move_toward(_flare, 0.0, delta * 0.4)
@@ -100,14 +101,21 @@ func _give_verdict() -> void:
 		_flare = 1.0
 		Events.happened.emit(&"skull_impressed")
 	if _score > _best:
-		_best = _score
-		_show_best()
-		_chalk.play()
+		perform(&"best", [_score], true)
+		Party.room.tell(self, &"best", [_score])
 	if _since_verdict < SHORT_SECONDS and _score < IMPRESSED:
 		_talker.say("%s." % number)
 	else:
 		_talker.say_about(_verdict_topic(), {"score": number})
 	_since_verdict = 0.0
+
+
+func perform(_action: StringName, args: Array, _mine: bool) -> void:
+	var better: int = clampi(args[0], 0, HIGHEST)
+	if better > _best:
+		_best = better
+		_show_best()
+		_chalk.play()
 
 
 func _verdict_topic() -> StringName:

@@ -47,6 +47,8 @@ var _meteor: Tween
 func _ready() -> void:
 	_bolt.hide()
 	_flash_light.hide()
+	var lights: Array[StringName] = [&"strike", &"meteor"]
+	Party.room.share(self, {&"strike": [TYPE_FLOAT, TYPE_VECTOR3], &"meteor": [TYPE_VECTOR3, TYPE_VECTOR3]}, lights)
 
 
 func _process(delta: float) -> void:
@@ -72,6 +74,9 @@ func _process(delta: float) -> void:
 	_flock.visible = look.birds * air.wildlife > 0.3
 	_flock.rotation.y -= delta * 0.09
 	_update_sound(delta, air, look)
+	# The sky is the same for all, so only the host decides when something happens in it.
+	if Party.is_visiting():
+		return
 	_strike_in -= delta * air.lightning
 	if _strike_in <= 0.0 and air.lightning > 0.5:
 		_strike_in = randf_range(STRIKE_GAP.x, STRIKE_GAP.y)
@@ -87,6 +92,17 @@ func send_meteor() -> void:
 	var side: float = [-1.0, 1.0].pick_random()
 	var from: Vector3 = Vector3(randf_range(-0.7, 0.1) * side, randf_range(0.55, 0.8), -1.0)
 	var to: Vector3 = from + Vector3(randf_range(0.6, 1.0) * side, randf_range(-0.42, -0.28), 0.0)
+	Party.room.ask(self, &"meteor", [from, to])
+
+
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	if action == &"meteor":
+		_send_meteor(args[0], args[1])
+	else:
+		_strike_at(clampf(args[0], BOLT_DISTANCE.x, BOLT_DISTANCE.y), args[1])
+
+
+func _send_meteor(from: Vector3, to: Vector3) -> void:
 	if _meteor:
 		_meteor.kill()
 	_meteor_sound.pitch_scale = randf_range(0.85, 1.1)
@@ -111,6 +127,10 @@ func _move_meteor(along: float, from: Vector3, to: Vector3) -> void:
 func strike() -> void:
 	var distance: float = randf_range(BOLT_DISTANCE.x, BOLT_DISTANCE.y)
 	var direction: Vector3 = Vector3(randf_range(-0.55, 0.55), 0.16, -1.0).normalized()
+	Party.room.ask(self, &"strike", [distance, direction])
+
+
+func _strike_at(distance: float, direction: Vector3) -> void:
 	var brightness: float = Settings.flashing
 	if brightness > 0.0:
 		_draw_bolt(direction * distance, distance)

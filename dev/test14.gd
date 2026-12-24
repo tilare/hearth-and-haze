@@ -239,3 +239,95 @@ func t_trip() -> void:
 	await both("no answer is a no", func(): return C.trip == null); await secs(1.3); ok(not T.is_active(), "nobody was given anything")
 	if not host: C.offer(moon.trip); await secs(.4); ok(C.trip != null, "one more"); mark("offered"); P.leave(); ok(await alone(), "home"); ok(C.trip == null and dose(&"moon_caps").interactable.held_prompt == "", "all as ever"); return
 	await marked("offered"); ok(await until(func(): return P.members.size() == 1 and C.trip == null), "called off when they left"); await secs(.3); ok(not T.is_active() and moon.interactable.held_prompt == "", "nothing happened")
+# What lives here, the rod, the tub and the magic lantern: the host decides, both see the same.
+# Without a window the mouse is never caught, and the hands would let go at once.
+func grab(on: bool) -> void:
+	var h = me().get_node("Head/Camera/Hands"); h.set_process(not on)
+	if on: h.home.item.use()
+	else: h.home.item.stop_using()
+func hold(seconds: float) -> void: grab(true); await secs(seconds); grab(false); await secs(.1)
+func t_living() -> void:
+	var E = root.get_node("Events"); var C = root.get_node("Climate"); var host := role == "host"; var remarks: Array = []; var talk: Array = []; E.remarked.connect(func(x): if not P.shown.is_echo: remarks.append(x))
+	var cat0 = N("Cat"); if host: cat0._settle_at(cat0._spots()[3]); N("RavenPerch").crumbs = 1.0; N("RavenPerch").call_raven(); await until(func(): return N("RavenPerch").state == 2, 20.0); await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: ok(await go_in(), "came in")
+	var cat = N("Cat"); var raven = N("RavenPerch"); var toad = N("Toad"); var skull = N("Skull"); raven._timer = 999.0
+	ok(raven._is_here() and raven._raven.visible and raven._raven.state == 2, "late: the raven sits there"); await both("late: the cat", func(): return cat._spot != null and cat._spot == cat._spots()[3])
+	me().global_position = Vector3(1.2, .02, 2.6) if host else Vector3(1.6, .02, -7.2); await secs(.5); await step("placed")
+	# the toad, three visits by two wizards
+	if host: toad.get_node("Interactable").interact()
+	await both("one visit", func(): return toad._visits == 1 and toad._talker.talking); mark(role + "line", toad._talker._text); await marked("hostline"); await marked("v1line"); await secs(.1); ok(FileAccess.get_file_as_string(board + "hostline") == FileAccess.get_file_as_string(board + "v1line"), "the same words: " + toad._talker._text.left(50)); toad._talker.hush()
+	if not host: toad.get_node("Interactable").interact(); await secs(.3); toad.get_node("Interactable").interact()
+	await both("the gift", func(): return toad._visits == 3 and Pr.has("toad_venom_given"), 14.0); ok((toad.GIFT_REMARK in remarks) == (not host), "told to whoever asked"); toad._talker.hush()
+	if not host: skull.perform(&"best", [8], true); P.room.tell(skull, &"best", [8])
+	await both("the best on the slate", func(): return skull._best == 8)
+	# the cat
+	var spot = cat._spots()[5]; if host: cat._settle_at(spot); cat._tell_move(spot, false)
+	await both("the cat moved", func(): return cat._spot == spot and cat.global_position.distance_to(spot.global_position) < .05); cat.content = 0.0
+	if not host: cat.stroke()
+	await both("purrs for both", func(): return cat.content > .2); ok(Pr.count("cat_petted") == (0 if host else 1), "petted by whoever did"); await secs(1.0)
+	var chair = N("Armchair"); if not host: chair.get_node("Interactable").interact(); await secs(1.6)
+	await step("sat"); await until(func(): return cat._lap != null if host else true); cat._lap_in = -30.0; cat._petted = 0.0
+	await both("on the visitor's lap", func(): return cat.on_lap and cat._lap_of != 1, 14.0); ok(cat._lap_use.enabled == (not host), "theirs to pet"); ok((cat.LAP_LINE in remarks) == (not host) and Pr.count("cat_on_lap") == (0 if host else 1), "and they know it"); await step("lap")
+	if not host: me().get_up()
+	await both("and off again", func(): return not cat.on_lap and not cat._hopping and cat._floor_use.enabled); ok(cat.global_position.distance_to(cat._spot.global_position) < .05, "at " + cat._spot.name); mark(role + "spot", cat._spot.name); await marked("hostspot"); await marked("v1spot"); await secs(.1); ok(FileAccess.get_file_as_string(board + "hostspot") == FileAccess.get_file_as_string(board + "v1spot"), "the same spot")
+	# the raven pays, the visitor takes it
+	var letters: int = N("TrinketShelf")._letter.count(); var things: int = N("TrinketShelf")._shown.size(); await step("count")
+	if host: raven._timer = -1.0; raven.crumbs = .02; raven.state = 3; raven._become(3)
+	await both("a parcel", func(): return raven._parcel != null and raven.state == 2, 12.0);
+	if not host: P.room.ask(raven, &"take")
+	await both("opened, on both shelves", func(): return raven._parcel == null and N("TrinketShelf")._letter.count() + N("TrinketShelf")._shown.size() == letters + things + 1); await secs(1.5); ok(N("TrinketShelf")._letter.held == (not host) or things + 1 == N("TrinketShelf")._shown.size(), "read by whoever took it"); E.put_away_requested.emit(); await secs(1.2)
+	if host: raven._timer = 60.0; raven._leave(&"goodbye")
+	await both("gone", func(): return not raven._is_here(), 14.0)
+	# egg, passers, sky
+	var egg = N("MysteriousEgg"); var knocks: int = Pr.count("egg_answers"); if not host: egg.warmth = 1.0; egg.knock()
+	await until(func(): return egg._busy); await both("the egg answers", func(): return not egg._busy, 12.0); await secs(.3); ok(Pr.count("egg_answers") == knocks + (0 if host else 1), "to whoever knocked")
+	var by = me().owner.get_node("PassersBy"); if by.who: by._arrive()
+	await step("sky")
+	if host: by.send(&"dragon")
+	await both("a dragon", func(): return by.who == &"dragon"); await secs(.4); var at0: String = await share("dragon", "%.2f %.2f %.2f" % [by._over.x, by._over.y, by._over.z]); ok(at0 == "%.2f %.2f %.2f" % [by._over.x, by._over.y, by._over.z], "the same way across " + at0); await step("d2"); by._arrive()
+	var sky = me().owner.get_node("WeatherEffects"); if host: sky.send_meteor()
+	await both("a meteor", func(): return sky._meteor != null and sky._meteor.is_running()); var bolts := [0]; sky._flash_light.visibility_changed.connect(func(): bolts[0] += 1)
+	if host: await secs(.3); sky.strike()
+	await both("lightning", func(): return bolts[0] > 0)
+	# fishing: the visitor casts, both see it, the rod stays with the line out, the host reels in
+	var spot2 = N("FishingSpot"); var rod = spot2._rod; var g = P.guests()[0]; me().global_position = Vector3(3.4, .02, 1.0) if host else Vector3(1.4, .02, -8.0); me().get_node("Head").global_rotation = Vector3(0, -.3, 0); await secs(.4)
+	if not host: spot2._home.request(); await secs(1.4); await hold(.9)
+	await both("the portal opens", func(): return rod.portal.is_open and rod.portal.amount > .9); if host: ok(await until(func(): return g.hands.item != null and g.hands.item.stage == 2 or g.hands.item.stage == 3) and not rod.visible, "their rod, their line"); ok(await until(func(): return g.hands.item.out > .9), "in the water")
+	mark(role + "portal", str(rod.portal.global_position.snapped(Vector3.ONE * .01))); await marked("hostportal"); await marked("v1portal"); await secs(.1); ok(FileAccess.get_file_as_string(board + "hostportal") == FileAccess.get_file_as_string(board + "v1portal"), "in the same place"); await until(func(): return rod.stage == 3, 8.0)
+	await step("cast"); if not host: E.put_away_requested.emit()
+	await both("left with the line out", func(): return rod.visible and not spot2._use.taken and rod.stage == 3 and rod.out > .95 and not rod.held); ok(K.holds(&"line_out"), "both know")
+	if host: rod.make_next_a_fish(); rod.bite()
+	await both("something bites", func(): return rod.stage == 4 and rod.caught != null and K.holds(&"bite")); me().global_position = Vector3(1.4, .02, -8.0) if host else Vector3(2.4, .02, 2.0); await secs(.3); var fish: int = N("Aquarium").fish.size()
+	if host: spot2._home.request(); await secs(1.4); grab(true); await until(func(): return rod.stage == 6, 14.0); grab(false); ok(rod.stage == 6, "reeled in " + str(rod.caught.id)); mark("reeled"); await secs(.6); await hold(.1)
+	else: await marked("reeled"); ok(await until(func(): return g.hands.item.stage == 6 and g.hands.item._model != null), "they show their fish")
+	await both("a fish in both globes", func(): return N("Aquarium").fish.size() == fish + 1, 9.0); ok(Pr.count("caught_fish") == (1 if host else 0), "caught by one"); await until(func(): return not rod.portal.visible); ok(not rod.portal.visible, "shut"); E.put_away_requested.emit(); await secs(1.4)
+	if host: N("Aquarium")._on_tapped()
+	await step("tapped"); var lib = load("res://fishing/catch_library.gd"); var keep = lib.of_kind(1).filter(func(x): return x.is_wanted())[0]
+	if not host: E.catch_landed.emit(keep, Vector3(0, 1, -9)); rod.parted.emit(keep, Vector3(0, 1, -9), true)
+	await both("a keepsake for the room", func(): return not keep.is_wanted()); var clothes: Array = lib.all().filter(func(x): return x.kind == 3 and x.is_wanted())
+	if not host: E.catch_landed.emit(clothes[0], Vector3(0, 1, -9)); rod.parted.emit(clothes[0], Vector3(0, 1, -9), true); await secs(.5)
+	await secs(.5); ok(clothes[0].is_wanted() == host, "clothes for whoever caught them"); await step("clothes")
+	# the tub
+	var tub = N("HotTub"); if not host: me().global_position = tub.to_global(Vector3(.3, .3, .1))
+	await both("somebody bathes", func(): return tub._bathers.size() == 2 and tub._bathers.values()[1].inside if host else tub._in_water); ok(host != tub._in_water, "and the other is dry"); if host: tub._duck_at = Vector2(-.6, .3); tub._duck_speed = Vector2.ZERO
+	await secs(5.0); var duck: String = await share("duck", "%f %f" % [tub._duck_at.x, tub._duck_at.y]); ok(Vector2(float(duck.split(" ")[0]), float(duck.split(" ")[1])).distance_to(tub._duck_at) < .25, "one duck, %.2f apart" % Vector2(float(duck.split(" ")[0]), float(duck.split(" ")[1])).distance_to(tub._duck_at))
+	if not host: tub.squeeze()
+	await both("squeak", func(): return tub._squeezed > 0.0, 4.0); ok(Pr.count("duck_squeezed") == (0 if host else 1), "by one"); me().global_position = Vector3(0, .02, 1.0) if host else Vector3(0, .02, 2.6); await both("dry again", func(): return not tub._bathers.values().any(func(b): return b.inside))
+	# the magic lantern, without a page
+	var ml = N("MagicLantern"); var pic = ml.get_node("Picture"); if not host: ml.get_node("CordUse").interact()
+	await both("the sheet comes down", func(): return ml.running and ml._drop > .98 and ml._sheet_use.enabled, 12.0); ok(ml._leads == (not host), "led by whoever lit it")
+	if not host: pic.film = "dQw4w9WgXcQ"; pic.film_at = 42.0; pic.playing = true; ml._tell_in = 0.0
+	else: ok(await until(func(): return pic._goal == "dQw4w9WgXcQ" and pic._goal_plays) and pic._goal_now() > 41.9 and pic._goal_now() < 47.0, "told what runs, at %.1f" % pic._goal_now())
+	await step("film"); if not host: P.room._asked.rpc_id(1, P.room._key(ml), &"film", ["https://bad.example", 1.0, true], true); P.room._asked.rpc_id(1, P.room._key(ml), &"film", ["x');alert(1)//", 1.0, true], true); await secs(.5)
+	else: await secs(.8); ok(pic._goal == "dQw4w9WgXcQ", "nothing but names of videos")
+	await step("bad"); if host: ml._lean.interactable.interact()
+	await secs(1.0); if host: ok(ml._lean.active and ml._leads, "the host chooses now")
+	else: ok(ml._sheet_use.taken, "one at a time"); ml._heard_ago = 0.0
+	if host: ml._tell_in = 0.0
+	await both("roles change", func(): return ml._leads == host); if host: ml._lean.leave(); await secs(.8); ml.get_node("CordUse").interact()
+	await both("rolled up", func(): return not ml.running and ml._drop < .02, 12.0)
+	# reserved for the host
+	if not host: P.room._asked.rpc_id(1, P.room._key(cat), &"move", ["TowerRoom/Props/Toad", 1, false], true); P.room._asked.rpc_id(1, P.room._key(raven), &"become", [1, 0.0], true); P.room._asked.rpc_id(1, P.room._key(sky), &"strike", [1.0, Vector3.UP], true); await secs(.4)
+	await step("nonsense"); if host: ok(raven.state == 0 or raven.state == 5, "a visitor cannot order the raven around")
+	if not host: spot2._home.request(); await secs(.2); me().global_position = Vector3(1.4, .02, -8.0); await secs(1.4); me().get_node("Head").global_rotation = Vector3(0, -.3, 0); await hold(.9); await until(func(): return rod.stage == 3, 9.0); mark("gone"); await secs(.4); P.leave(); ok(await alone(), "home"); ok(not N("FishingSpot")._rod.portal.visible and N("Toad")._visits == 0 and N("Aquarium").fish.is_empty(), "nothing of it at home"); return
+	await marked("gone"); await until(func(): return P.members.size() == 1); await secs(.5); ok(rod.visible and rod.stage == 3 and rod.portal.is_open, "their line is still out"); rod._bite_in = .1; ok(await until(func(): return rod.stage == 4), "and the host's to reel in")

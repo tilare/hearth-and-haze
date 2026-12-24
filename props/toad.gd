@@ -48,7 +48,8 @@ var _dancing: float = 0.0
 func _ready() -> void:
 	_visits = int(Progress.recall(VISITS_KEY, 0))
 	Progress.saving.connect(func() -> void: Progress.remember(VISITS_KEY, _visits))
-	($Interactable as Interactable).interacted.connect(_on_consulted)
+	Party.room.share(self, {&"consult": []})
+	($Interactable as Interactable).interacted.connect(func() -> void: Party.room.ask(self, &"consult"))
 	($Waterable as Waterable).watered.connect(_on_watered)
 	Events.melody_played.connect(_on_melody_played)
 	_croak_in = randf_range(CROAK_GAP.x, CROAK_GAP.y)
@@ -59,7 +60,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	Gaze.follow(_head, get_viewport().get_camera_3d().global_position, Vector2(0.5, 0.22), 1.0, delta)
+	Gaze.follow(_head, Party.nearest_eyes(_head.global_position), Vector2(0.5, 0.22), 1.0, delta)
 	_sing(delta)
 	_blink(delta)
 	_not_dance(delta)
@@ -73,12 +74,12 @@ func _process(delta: float) -> void:
 	_sac.scale = Vector3.ONE * (0.55 + 0.85 * sin(_croak * PI) + 0.16 * _talker.mouth)
 
 
-## The first three visits are one conversation, which ends in a gift.
-func _on_consulted() -> void:
+## The first three visits are one conversation, which ends in a gift. Anybody may carry it on.
+func perform(_action: StringName, _args: Array, mine: bool) -> void:
 	_visits += 1
-	if _visits > GIFT_VISIT or not _talker.say_about(StringName("visit_%d" % _visits)):
+	if mine and (_visits > GIFT_VISIT or not _talker.say_about(StringName("visit_%d" % _visits))):
 		_talker.say_about(&"chat")
-	if _visits == GIFT_VISIT:
+	if mine and _visits == GIFT_VISIT:
 		Events.remarked.emit(GIFT_REMARK)
 	if _visits >= GIFT_VISIT:
 		# Ignored if the vial is already on the table.
@@ -99,7 +100,7 @@ func _on_melody_played(melody: MelodyData) -> void:
 	if _waltz >= 1.0:
 		_waltz = 0.0
 		_waltz_music.play()
-	if _talker.can_be_heard():
+	if _talker.can_be_heard() and not Party.shown.is_echo:
 		_talker.say_about(WALTZ_TOPIC)
 
 

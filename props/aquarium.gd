@@ -32,6 +32,7 @@ var _slosh: float = 0.0
 
 func _ready() -> void:
 	_bubble.hide()
+	Party.room.share(self, {&"tap": [TYPE_VECTOR3]})
 	for data: CatchData in CatchLibrary.of_kind(CatchData.Kind.FISH):
 		for index: int in Progress.count(data.count_key()):
 			_add(data, Vector3(0.1 * index, 0.0, 0.18))
@@ -99,10 +100,15 @@ func _describe() -> void:
 
 
 func _on_tapped() -> void:
+	Party.room.ask(self, &"tap", [_lean.global_position])
+
+
+func perform(_action: StringName, args: Array, mine: bool) -> void:
 	_tap.play()
 	for one: Fish in fish:
-		one.startle(_water.to_local(_lean.global_position))
-	Events.happened.emit(&"glass_tapped")
+		one.startle(_water.to_local(args[0]))
+	if mine:
+		Events.happened.emit(&"glass_tapped")
 
 
 func _on_bumped(push: Vector3, strength: float) -> void:

@@ -130,6 +130,11 @@ func _show_buttons() -> void:
 ## A new letter goes straight to the player's hand; later it lives in the rack.
 func _on_letter_taken(letter: LetterData, from: Vector3) -> void:
 	Progress.discover(letter.progress_id())
+	if Party.shown.is_echo:
+		# Somebody else reads it first.
+		if not _letter_home.is_away():
+			_refresh_letters()
+		return
 	_letter.refresh()
 	_letter.show_letter(letter)
 	Events.happened.emit(&"letter")

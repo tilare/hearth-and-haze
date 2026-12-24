@@ -92,7 +92,7 @@ func _sender() -> Guest:
 	return Party.guest(id) if _sent[id] <= MOST_PER_SECOND else null
 
 
-static func _is_place(place: Vector3) -> bool:
+static func is_place(place: Vector3) -> bool:
 	return place.is_finite() and place.length() < FARTHEST
 
 
@@ -126,13 +126,13 @@ func _performed(id: StringName) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _cast(spell: StringName, target: Vector3) -> void:
 	var guest: Guest = _sender()
-	if guest and spell in Wand.SPELLS and _is_place(target):
+	if guest and spell in Wand.SPELLS and is_place(target):
 		guest.hands.cast(spell, target)
 
 
 @rpc("any_peer", "call_remote", "unreliable")
 func _stumbled(path: String, place: Vector3, velocity: Vector3) -> void:
-	if not _sender() or path.is_empty() or path.length() > LONGEST_PATH or not _is_place(place) or not velocity.is_finite():
+	if not _sender() or path.is_empty() or path.length() > LONGEST_PATH or not is_place(place) or not velocity.is_finite():
 		return
 	var body: Node3D = Party.own_player().owner.get_node_or_null(NodePath(path)) as Node3D
 	if body:
@@ -141,7 +141,7 @@ func _stumbled(path: String, place: Vector3, velocity: Vector3) -> void:
 
 @rpc("any_peer", "call_remote", "unreliable")
 func _came_down(place: Vector3, speed: float) -> void:
-	if _sender() and _is_place(place) and is_finite(speed):
+	if _sender() and is_place(place) and is_finite(speed):
 		echo(Events.landed.emit.bind(place, clampf(speed, 0.0, FASTEST)))
 
 

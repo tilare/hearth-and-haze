@@ -3,6 +3,7 @@ extends Node3D
 ## A round hole in the air off the balcony. Behind it is a world that is all water. A cast opens it,
 ## the line goes in, and it stays for as long as there is a line in it.
 
+const GROUP: StringName = &"fishing_portal"
 const OPEN_SECONDS: float = 0.75
 const CLOSE_SECONDS: float = 0.9
 ## It hangs at this height and leans back a little, so that one looks into it from above.
@@ -42,6 +43,8 @@ var _bite: float = 0.0
 
 func _ready() -> void:
 	top_level = true
+	add_to_group(GROUP)
+	Party.room.share(self, {&"open": [TYPE_TRANSFORM3D], &"close": []})
 	for index: int in TOUCHES:
 		_touches.append(Vector4(0.0, 0.0, 99.0, 0.0))
 	_show()
@@ -62,19 +65,46 @@ func open(from: Vector3, ahead: Vector3) -> void:
 	var way: Vector3 = Vector3(ahead.x, 0.0, ahead.z).normalized()
 	var place: Vector3 = _free_place(from, way)
 	# Its front, +Z, looks back at the caster and a little up.
-	global_transform = Transform3D(Basis(Vector3.UP, atan2(-way.x, -way.z)) * Basis(Vector3.RIGHT, LEAN), place)
+	_open_at(Transform3D(Basis(Vector3.UP, atan2(-way.x, -way.z)) * Basis(Vector3.RIGHT, LEAN), place))
+	Party.room.tell(self, &"open", [global_transform])
+	Events.happened.emit(&"portal_opened")
+
+
+func _open_at(at: Transform3D) -> void:
+	global_transform = at
 	is_open = true
 	bite = false
 	amount = 0.0
 	reset_physics_interpolation()
 	_open_sound.play()
 	_hum.play()
-	Events.happened.emit(&"portal_opened")
 
 
 func close() -> void:
-	if not is_open:
-		return
+	if is_open:
+		_shut()
+		Party.room.tell(self, &"close")
+
+
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	if action == &"open":
+		var at: Transform3D = args[0]
+		if Shown.is_place(at.origin) and not is_zero_approx(at.basis.determinant()):
+			_open_at(at.orthonormalized())
+	elif is_open:
+		_shut()
+
+
+func shared_state() -> Dictionary:
+	return {"open": is_open, "at": global_transform}
+
+
+func take_state(now: Dictionary) -> void:
+	if now["open"]:
+		_open_at(now["at"])
+
+
+func _shut() -> void:
 	is_open = false
 	bite = false
 	_close_sound.play()

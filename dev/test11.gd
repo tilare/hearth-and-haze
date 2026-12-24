@@ -10,7 +10,7 @@ func t_lantern() -> void:
 	l.get_node("SheetUse").interact(); await secs(1.0); ok(pl.state == 5 and l.get_node("LeanIn").active, "leans in from the chair"); await act("put_away"); await secs(1.0); ok(pl.state == 2 and N("Armchair").get_node("Seat").occupied, "and is back in the chair"); ok(pl.get_node("Head").global_position.distance_to(N("Armchair").get_node("Eye").global_position) < .03, "at the right height")
 	l.get_node("SheetUse").interact(); await secs(1.0); await act("pause"); await secs(1.0); ok(pl.state == 2 and not paused, "Esc only leans back"); await act("jump"); await secs(1.2); ok(pl.state == 0, "can get up")
 	var r = N("RecordPlayer"); r.play(r.current); await secs(3.0); ok(r.playing, "a record plays"); p.playing_changed.emit(true); await secs(2.5); ok(not r.playing and K.holds(&"picture"), "a video lifts the needle"); p.playing_changed.emit(false)
-	pl.global_position = V3(1.6,0,1.0); await secs(.4); l._cast_shadow(); ok(l._sheet_material.get_shader_parameter("head").z > 0, "whoever stands in the beam casts a shadow")
+	pl.global_position = V3(1.6,0,1.0); await secs(.4); l._cast_shadow(); ok(l._sheet_material.get_shader_parameter("heads")[0].z > 0, "whoever stands in the beam casts a shadow")
 	l.get_node("SheetUse").interact(); await secs(1.0); pl.respawn(); await secs(.4); ok(pl.state == 0 and not l.get_node("LeanIn").active, "reset is safe"); l.get_node("Interactable").interact(); await secs(3.4); ok(not l.running and l._drop == 0.0 and not l.get_node("%Sheet").visible and not l.get_node("%Beam").visible and not l.get_node("SheetUse").enabled and not K.holds(&"lantern"), "rolled up again, dark")
 func V3(x: float, y: float, z: float) -> Vector3: return Vector3(x,y,z)
 func t_board() -> void:

@@ -4,6 +4,10 @@ extends HeldItem
 ## world of water, where everything is that ever fell into some. The line stays out
 ## when the rod rests in its holder, and whatever took the hook waits: nothing escapes.
 
+## For the other wizards: what the line does, and where a catch went. See FishingSpot.
+signal line_changed
+signal parted(data: CatchData, from: Vector3, kept: bool)
+
 enum Stage { IDLE, SWINGING, CASTING, WAITING, BITE, REELING, SHOWING }
 
 const GROUP: StringName = &"fishing_rod"
@@ -56,13 +60,23 @@ const RETURN_HINT: String = "[{use_item}]  Send it back"
 var portal: FishingPortal
 var stage: Stage = Stage.IDLE:
 	set(value):
+		if is_puppet:
+			stage = value
+			return
 		stage = value
 		Codex.set_state(&"line_out", stage in [Stage.CASTING, Stage.WAITING, Stage.BITE, Stage.REELING])
 		Codex.set_state(&"bite", stage == Stage.BITE)
+		if not _follows:
+			line_changed.emit()
 var caught: CatchData
 ## How much of the line is out, from 0 to 1.
 var out: float = 0.0
 
+## Being told what somebody else did with it.
+var _follows: bool = false
+var _imitated: String = ""
+## Frames since the wizard who holds this one put it in its place.
+var _unplaced: int = 0
 var _fishless: int = 0
 var _fish_is_next: bool = false
 var _bite_in: float = 0.0
@@ -91,12 +105,15 @@ var _ripple_in: float = 0.0
 
 
 func _ready() -> void:
-	add_to_group(GROUP)
-	_fishless = int(Progress.recall(FISHLESS_KEY, 0))
 	_line.top_level = true
 	_line.global_transform = Transform3D.IDENTITY
 	_lure.top_level = true
 	_hook = _tip()
+	if is_puppet:
+		portal = get_tree().get_first_node_in_group(FishingPortal.GROUP) as FishingPortal
+		return
+	add_to_group(GROUP)
+	_fishless = int(Progress.recall(FISHLESS_KEY, 0))
 	Events.seated_changed.connect(func(seat: Seat) -> void: _calm = seat != null)
 	Events.slow_changes_skipped.connect(bite)
 
@@ -104,31 +121,57 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	_time += delta
+	# In somebody else's hands there is a second one, see GuestHands.
+	if not visible and not is_puppet:
+		return
 	_showing = move_toward(_showing, 1.0 if stage == Stage.SHOWING and held else 0.0, delta / 0.5)
+	if not is_puppet:
+		_run_line(delta)
+	_make_reel_sound(delta)
+	_bend_rod(delta)
+	_unplaced += 1
+	if not is_puppet or _unplaced > 2:
+		_place_line(delta)
+
+
+## Whoever holds the rod runs it, and while it rests the host does.
+func _runs() -> bool:
+	return held or visible and not Party.is_visiting() and not is_puppet
+
+
+func _run_line(delta: float) -> void:
 	match stage:
 		Stage.CASTING:
 			var flying: bool = out < SURFACES_AT
 			out = minf(out + delta / CAST_SECONDS, 1.0)
 			if flying and out >= SURFACES_AT:
 				portal.touch(_spot, 1.2, true)
-			if out >= 1.0:
+			if out >= 1.0 and _runs():
 				_wait()
 		Stage.WAITING:
 			out = minf(out + delta / CAST_SECONDS, 1.0)
 			_bite_in -= delta * (CALM_HASTE if _calm else 1.0)
-			if _bite_in <= 0.0:
+			if _bite_in <= 0.0 and _runs():
 				bite()
 		Stage.REELING:
-			_reel(delta)
-	_make_reel_sound(delta)
-	_bend_rod(delta)
-	_place_line(delta)
+			if held:
+				_reel(delta)
+	if not held and _runs():
+		_come_to_rest()
 
 
 func set_held(value: bool) -> void:
 	super(value)
-	if value:
+	if is_puppet:
+		_line.visible = value
+		_lure.visible = value
 		return
+	if not value:
+		_come_to_rest()
+
+
+## Out of the hand, whoever's it was.
+func _come_to_rest() -> void:
 	match stage:
 		Stage.SWINGING:
 			stage = Stage.IDLE
@@ -171,7 +214,7 @@ func pose() -> Transform3D:
 
 ## Something takes the hook. Also used by the debug menu, which does not wait.
 func bite() -> void:
-	if stage != Stage.WAITING and stage != Stage.CASTING:
+	if stage != Stage.WAITING and stage != Stage.CASTING or not _runs():
 		return
 	out = 1.0
 	if not caught:
@@ -236,13 +279,7 @@ func _pause() -> void:
 func _reel(delta: float) -> void:
 	out = maxf(out - delta / REEL_SECONDS, 0.0)
 	_crank.rotate_x(-delta * 9.0)
-	if caught and not _model and out < SURFACES_AT:
-		_model = caught.scene.instantiate() as Node3D
-		add_child(_model)
-		_model.top_level = true
-		_show_only_to_eyes(_model)
-		portal.bite = false
-		portal.touch(_spot, 1.6, true)
+	_show_on_hook()
 	if out > 0.0:
 		return
 	if caught:
@@ -253,14 +290,102 @@ func _reel(delta: float) -> void:
 		Events.remarked.emit(EMPTY_LINE)
 
 
+## Whatever took the hook comes out of the water.
+func _show_on_hook() -> void:
+	if not caught and _model:
+		_model.queue_free()
+		_model = null
+	if not caught or _model or out >= SURFACES_AT:
+		return
+	_model = caught.scene.instantiate() as Node3D
+	add_child(_model)
+	_model.top_level = true
+	_show_only_to_eyes(_model)
+	portal.bite = false
+	portal.touch(_spot, 1.6, true)
+
+
+# ---- In somebody else's hands
+
+## Another wizard did something with the line.
+func follow(now: int, line: float, id: String) -> void:
+	_follows = true
+	out = clampf(line, 0.0, 1.0)
+	caught = CatchLibrary.find(StringName(id)) if id else null
+	stage = clampi(now, 0, Stage.size() - 1) as Stage
+	_follows = false
+	_spot = portal.global_position
+	portal.bite = stage == Stage.BITE and out >= SURFACES_AT
+	if stage == Stage.WAITING:
+		_bite_in = randf_range(BITE_GAP.x, BITE_GAP.y)
+	elif stage == Stage.BITE and visible:
+		_bite_sound.play()
+	_show_on_hook()
+
+
+func amount() -> float:
+	return out
+
+
+func variety() -> String:
+	return "%d %s" % [stage, caught.id if caught else &""]
+
+
+func imitate(line: float, what: String) -> void:
+	var before: float = out
+	out = lerpf(out, line, 0.35) if absf(line - out) < 0.2 else line
+	_spot = portal.global_position
+	if what != _imitated:
+		_imitated = what
+		var parts: PackedStringArray = what.split(" ")
+		var next: Stage = clampi(parts[0].to_int(), 0, Stage.size() - 1) as Stage
+		caught = CatchLibrary.find(StringName(parts[1])) if parts.size() == 2 and parts[1] else null
+		if next != stage:
+			_hear(next)
+		stage = next
+	if stage == Stage.CASTING and before < SURFACES_AT and out >= SURFACES_AT:
+		portal.touch(_spot, 1.2, true)
+	_show_on_hook()
+
+
+func _hear(next: Stage) -> void:
+	match next:
+		Stage.CASTING:
+			_bend_speed += Vector3(0.0, 0.0, 9.0)
+			_cast_sound.play()
+		Stage.BITE:
+			_bite_sound.play()
+		Stage.SHOWING:
+			_land_sound.play()
+
+
+## The wizard's body has just moved the rod, so the line has to begin at its tip again.
+func placed() -> void:
+	_unplaced = 0
+	_place_line(get_process_delta_time())
+
+
+## Somebody else sends theirs back.
+func throw_back(data: CatchData, from: Vector3) -> void:
+	var model: Node3D = data.scene.instantiate() as Node3D
+	portal.add_child(model)
+	model.top_level = true
+	_show_only_to_eyes(model)
+	_throw(model, from, false)
+
+
+func count_catch(data: CatchData) -> void:
+	_fishless = 0 if data.kind == CatchData.Kind.FISH else _fishless + 1
+	Progress.remember(FISHLESS_KEY, _fishless)
+	if data.kind != CatchData.Kind.KEEPSAKE and data.kind != CatchData.Kind.CLOTHES:
+		Progress.discover(data.progress_id())
+
+
 func _show_catch() -> void:
 	stage = Stage.SHOWING
 	_land_sound.play()
 	var is_fish: bool = caught.kind == CatchData.Kind.FISH
-	_fishless = 0 if is_fish else _fishless + 1
-	Progress.remember(FISHLESS_KEY, _fishless)
-	if caught.kind != CatchData.Kind.KEEPSAKE and caught.kind != CatchData.Kind.CLOTHES:
-		Progress.discover(caught.progress_id())
+	count_catch(caught)
 	Events.remarked.emit("%s.\n%s" % [caught.title, caught.text])
 	Events.hinted.emit(KEEP_HINT if caught.is_wanted() else RETURN_HINT)
 	Events.happened.emit(&"caught_fish" if is_fish else &"caught_odd")
@@ -269,13 +394,16 @@ func _show_catch() -> void:
 
 ## Off the hook: to its place in the tower, or back where it came from.
 func _let_go() -> void:
+	_show_on_hook()
 	var from: Vector3 = _model.global_position
 	var data: CatchData = caught
+	var kept: bool = data.is_wanted()
+	parted.emit(data, from, kept)
 	var model: Node3D = _model
 	caught = null
 	_model = null
 	stage = Stage.IDLE
-	if data.is_wanted():
+	if kept:
 		model.queue_free()
 		portal.close()
 		Events.catch_landed.emit(data, from)
@@ -285,7 +413,8 @@ func _let_go() -> void:
 	_throw(model, from)
 
 
-func _throw(model: Node3D, from: Vector3) -> void:
+## `closes` if the portal is up to this rod.
+func _throw(model: Node3D, from: Vector3, closes: bool = true) -> void:
 	_throw_sound.play()
 	var to: Vector3 = _spot
 	var fall: Tween = model.create_tween()
@@ -297,7 +426,8 @@ func _throw(model: Node3D, from: Vector3) -> void:
 		# Somebody quick may have cast again by now.
 		if stage == Stage.IDLE or stage == Stage.SWINGING:
 			portal.touch(to, 1.6, true)
-			portal.close())
+			if closes:
+				portal.close())
 
 
 ## On the layer of the balcony roof, so the telescope looks past it.

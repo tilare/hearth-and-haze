@@ -60,8 +60,10 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	_recall()
 	Progress.saving.connect(_remember)
+	Party.room.share(self, {&"become": [TYPE_INT, TYPE_FLOAT], &"parcel": [TYPE_STRING], &"feed": [], &"take": []},
+			[&"become", &"parcel"])
 	_perch.interacted.connect(_on_perch_used)
-	_tray.interacted.connect(_take_parcel)
+	_tray.interacted.connect(func() -> void: Party.room.ask(self, &"take"))
 	_raven.landed.connect(_on_landed)
 	_raven.departed.connect(_on_departed)
 	Events.melody_played.connect(_on_melody_played)
@@ -73,6 +75,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_timer -= delta
+	if Party.is_visiting():
+		if state == State.EATING:
+			crumbs = maxf(crumbs - delta / EAT_SECONDS, 0.0)
+			_show_crumbs()
+		_update_prompt()
+		return
 	match state:
 		State.AWAY:
 			_visit_in -= delta * (HURRY if crumbs > 0.0 else 1.0)
@@ -98,8 +106,61 @@ func is_fair_weather() -> bool:
 ## Also used by the debug menu, whatever the weather.
 func call_raven() -> void:
 	if state == State.AWAY:
-		state = State.ARRIVING
+		_become(State.ARRIVING)
 		_raven.arrive()
+
+
+## The host's raven makes the decisions, all others follow it.
+func _become(next: State) -> void:
+	state = next
+	Party.room.tell(self, &"become", [next, crumbs])
+
+
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	match action:
+		&"become":
+			_follow(clampi(args[0], 0, State.size() - 1) as State, clampf(args[1], 0.0, 1.0))
+		&"parcel":
+			_parcel = RavenPost.find(args[0])
+			_show_parcel()
+			_unwrap()
+		&"feed":
+			_feed(mine)
+		&"take":
+			_take_parcel(mine)
+
+
+func _follow(next: State, left: float) -> void:
+	crumbs = left
+	_show_crumbs()
+	_raven.pecking = next == State.EATING
+	match next:
+		State.ARRIVING:
+			_raven.arrive()
+		State.PAYING:
+			_raven.ruffle()
+		State.LEAVING:
+			_go()
+	state = next
+
+
+## For somebody who comes in while it is here.
+func shared_state() -> Dictionary:
+	return {"here": _is_here(), "state": state, "crumbs": crumbs, "parcel": RavenPost.key_of(_parcel)}
+
+
+func take_state(now: Dictionary) -> void:
+	crumbs = clampf(now["crumbs"], 0.0, 1.0)
+	_show_crumbs()
+	_parcel = RavenPost.find(now["parcel"])
+	_show_parcel()
+	if now["here"]:
+		state = now["state"]
+		_raven.sit_down()
+		_raven.pecking = state == State.EATING
+		Codex.set_state(&"raven_here", true)
+	elif now["state"] == State.ARRIVING:
+		_follow(State.ARRIVING, crumbs)
 
 
 func _on_bumped(_push: Vector3, _strength: float) -> void:
@@ -126,28 +187,32 @@ func _wait() -> void:
 	elif _talker.talking:
 		return
 	elif crumbs > 0.0 and _timer < PATIENCE - LOOK_SECONDS:
-		state = State.EATING
+		_become(State.EATING)
 		_raven.pecking = true
 	elif _timer <= 0.0:
 		_leave(&"goodbye")
 
 
 func _on_landed() -> void:
-	state = State.WAITING
 	_timer = PATIENCE
 	_caw.play()
 	Codex.set_state(&"raven_here", true)
 	Events.happened.emit(&"raven_landed")
+	if Party.is_visiting():
+		if state == State.ARRIVING:
+			state = State.WAITING
+		return
+	_become(State.WAITING)
 	if _was_called:
 		_was_called = false
 		_talker.say_about(COMPLAINT)
-	elif _talker.can_be_heard():
+	elif _talker.has_listeners():
 		_talker.say_about(&"dinner" if crumbs > 0.0 else &"empty_bowl")
 
 
 ## It comes at once, in any weather it can stand, to say that it does not sound like that.
 func _on_melody_played(melody: MelodyData) -> void:
-	if melody.moment() != COMPLAINT:
+	if melody.moment() != COMPLAINT or Party.is_visiting():
 		return
 	if _is_here():
 		_talker.say_about(COMPLAINT)
@@ -159,14 +224,11 @@ func _on_melody_played(melody: MelodyData) -> void:
 func _on_perch_used() -> void:
 	if not _is_here():
 		if crumbs <= 0.0:
-			_fill_bowl()
-			Events.remarked.emit(CRUMB_LINES.pick_random())
+			Party.room.ask(self, &"feed")
 		else:
 			Events.remarked.emit(WAIT_LINES.pick_random() if is_fair_weather() else STORM_LINE)
 	elif state == State.WAITING and crumbs <= 0.0:
-		_fill_bowl()
-		_timer = PATIENCE
-		_talker.say_about(&"fed")
+		Party.room.ask(self, &"feed")
 	else:
 		_talker.say_about(&"chat")
 
@@ -175,22 +237,29 @@ func _is_here() -> bool:
 	return state == State.WAITING or state == State.EATING or state == State.PAYING
 
 
-func _fill_bowl() -> void:
+func _feed(mine: bool) -> void:
 	crumbs = 1.0
+	_timer = PATIENCE
 	_show_crumbs()
 	_crumb_sound.play()
+	if not mine:
+		return
 	Events.happened.emit(&"raven_fed")
+	if _is_here():
+		_talker.say_about(&"fed")
+	else:
+		Events.remarked.emit(CRUMB_LINES.pick_random())
 
 
 func _finish_eating() -> void:
 	_raven.pecking = false
 	if _parcel:
 		# Nobody has collected the last one.
-		state = State.WAITING
+		_become(State.WAITING)
 		_timer = STAY_SECONDS
 		_talker.say_about(&"uncollected")
 		return
-	state = State.PAYING
+	_become(State.PAYING)
 	_timer = PAY_SECONDS
 	_raven.ruffle()
 
@@ -199,19 +268,29 @@ func _pay() -> void:
 	_parcel = RavenPost.next(_gifts)
 	_gifts += 1
 	_show_parcel()
+	Party.room.tell(self, &"parcel", [RavenPost.key_of(_parcel)])
+	_unwrap()
+	_talker.say_about(&"letter_gift" if _parcel is LetterData else &"trinket_gift")
+	_become(State.WAITING)
+	_timer = STAY_SECONDS
+
+
+func _unwrap() -> void:
 	var gift: Node3D = _envelope if _parcel is LetterData else _pouch
 	gift.scale = Vector3.ONE * 0.1
 	create_tween().tween_property(gift, "scale", Vector3.ONE, 0.4) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_talker.say_about(&"letter_gift" if _parcel is LetterData else &"trinket_gift")
-	state = State.WAITING
-	_timer = STAY_SECONDS
 
 
 func _leave(topic: StringName) -> void:
 	state = State.LEAVING
-	if _talker.can_be_heard() and _talker.say_about(topic):
+	if _talker.has_listeners() and _talker.say_about(topic):
 		await _talker.finished
+	_become(State.LEAVING)
+	_go()
+
+
+func _go() -> void:
 	_caw.play()
 	Codex.set_state(&"raven_here", false)
 	_raven.leave()
@@ -222,12 +301,20 @@ func _on_departed() -> void:
 	_visit_in = randf_range(VISIT_GAP.x, VISIT_GAP.y)
 
 
-func _take_parcel() -> void:
+## Letters and trinkets go to their places in the room whoever takes them. Clothes are for the one
+## who opens the parcel.
+func _take_parcel(mine: bool) -> void:
 	var from: Vector3 = _envelope.global_position
+	var opens: Callable = Callable()
 	if _parcel is LetterData:
-		Events.letter_taken.emit(_parcel as LetterData, from)
-	elif _parcel is TrinketData:
-		Events.trinket_taken.emit(_parcel as TrinketData, from)
+		opens = Events.letter_taken.emit.bind(_parcel as LetterData, from)
+	elif _parcel is TrinketData and (mine or not (_parcel as TrinketData).wearable):
+		opens = Events.trinket_taken.emit.bind(_parcel as TrinketData, from)
+	if opens.is_valid():
+		if mine:
+			opens.call()
+		else:
+			Party.shown.echo(opens)
 	_parcel = null
 	_show_parcel()
 

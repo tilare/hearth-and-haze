@@ -50,13 +50,20 @@ func _brush(step: float) -> void:
 	if not _player:
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 		return
+	_give_way(_player.head_position(), _player.velocity, step)
+	for guest: Guest in Party.guests():
+		if is_instance_valid(guest) and guest.visible:
+			_give_way(guest.body.state.eyes, guest.body.state.velocity, step)
+
+
+func _give_way(head: Vector3, velocity: Vector3, step: float) -> void:
 	var weight: Vector3 = global_position - global_basis.orthonormalized().y * length
-	var away: Vector3 = weight - _player.head_position()
+	var away: Vector3 = weight - head
 	var overlap: float = TOUCH_REACH - away.length()
 	if overlap <= 0.0:
 		return
 	away.y = 0.0
-	nudge((away.normalized() * TOUCH_PUSH * overlap + _player.velocity * 1.5) * step)
+	nudge((away.normalized() * TOUCH_PUSH * overlap + velocity * 1.5) * step)
 
 
 func _on_landed(place: Vector3, speed: float) -> void:

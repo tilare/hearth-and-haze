@@ -76,6 +76,15 @@ func leave() -> void:
 	_start(PATH_OUT, LEAVE_SECONDS, false)
 
 
+## It was here before anybody came.
+func sit_down() -> void:
+	state = State.PERCHED
+	transform = _home
+	_model.rotation = Vector3.ZERO
+	_talker.present = true
+	show()
+
+
 ## A shake of the feathers.
 func ruffle() -> void:
 	var shake: Tween = create_tween()
@@ -181,7 +190,7 @@ func _look_around(delta: float) -> void:
 		if randf() < 0.15:
 			_hop = 1.0
 	if _talker.talking or _glance.x > 0.35:
-		Gaze.follow(_head, get_viewport().get_camera_3d().global_position, Vector2(1.6, 0.5), 22.0, delta)
+		Gaze.follow(_head, Party.nearest_eyes(_head.global_position), Vector2(1.6, 0.5), 22.0, delta)
 	else:
 		Gaze.turn(_head, _glance.x, _glance.y, 22.0, delta)
 	_head.rotation.z = lerpf(_head.rotation.z, _glance.y * 0.9, 1.0 - exp(-18.0 * delta))

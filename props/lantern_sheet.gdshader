@@ -17,8 +17,8 @@ uniform float brightness = 1.7;
 uniform float wind : hint_range(0.0, 1.0) = 0.1;
 /// Where the pointer is on the picture. Negative for none.
 uniform vec2 cursor = vec2(-1.0);
-/// The head of whoever stands in the beam: place on the picture and radius, in meters.
-uniform vec3 head = vec3(0.0, 0.0, -1.0);
+/// The heads of whoever stands in the beam: place on the picture and radius, in meters. No radius, no head.
+uniform vec3 heads[4];
 #include "res://trips/reality.gdshaderinc"
 
 varying vec2 place;
@@ -50,7 +50,7 @@ vec3 look_up(vec2 uv) {
 }
 
 /// 1 inside the shadow of a head with a pointed hat on, and the shoulders below it.
-float wizard(vec2 p) {
+float wizard(vec2 p, vec3 head) {
 	p = (p - head.xy) / head.z;
 	float shape = length(p * vec2(1.0, 0.85)) - 1.0;
 	float brim = box(p, vec2(0.0, -0.62), vec2(2.1, 0.13), 0.05);
@@ -85,8 +85,10 @@ void fragment() {
 	float middle = 1.0 - 0.35 * dot(uv - 0.5, uv - 0.5);
 	vec3 blank = vec3(1.0, 0.82, 0.55) * 0.42 * middle * (0.94 + 0.06 * sin(uv.x * 7.0 + TIME) * sin(uv.y * 5.0 - TIME * 0.7));
 	vec3 light = mix(blank, look_up(clamp(uv, 0.0, 1.0)), page);
-	if (head.z > 0.0) {
-		light *= 1.0 - 0.93 * wizard(at);
+	for (int i = 0; i < 4; i++) {
+		if (heads[i].z > 0.0) {
+			light *= 1.0 - 0.93 * wizard(at, heads[i]);
+		}
 	}
 	if (cursor.x >= 0.0) {
 		// The pointer is a small star, as in the sky.

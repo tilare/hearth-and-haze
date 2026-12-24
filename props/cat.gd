@@ -10,6 +10,8 @@ const RETRY_SECONDS: float = 4.0
 ## It never appears this close to the player.
 const PRIVACY: float = 1.3
 const LAP_AFTER: float = 25.0
+## Whoever sits there sees no body of their own, but the others see a robe: up onto it, and toward the knees.
+const ON_ROBE: Vector2 = Vector2(0.24, 0.14)
 ## Nothing attracts a cat like somebody who has stopped moving on purpose.
 const CALMING: StringName = &"tea:dusk_chamomile"
 const CALM_HASTE: float = 3.0
@@ -38,6 +40,8 @@ const STROKE_TO: float = -0.22
 ## How far the palm lies down the side that faces the player.
 const STROKE_SIDE: float = 0.035
 const ENOUGH_STROKES: int = 12
+## After somebody else's stroke it waits this long for the next.
+const THEIR_NEXT: float = 5.0
 const CONTENT_PER_STROKE: float = 0.3
 const CONTENT_SECONDS: float = 40.0
 const SILENT_DB: float = -50.0
@@ -92,6 +96,14 @@ var _spot: CatSpot
 var _lap: CatSpot
 var _move_in: float
 var _lap_in: float = 0.0
+## Whose lap that is, by the number of their computer. The host's cat decides, all others follow.
+var _lap_of: int = 0
+var _own_seat: Seat
+var _seats_before: Dictionary[int, Seat] = {}
+var _hop: Tween
+## Somebody else strokes it: seconds since they began, and until it may walk off again.
+var _their_stroke: float = -1.0
+var _petted: float = 0.0
 ## Moved, but not seen in the new place yet.
 var _unseen_move: bool = false
 var _hopping: bool = false
@@ -150,7 +162,8 @@ func _ready() -> void:
 	_lean.confirmed.connect(stroke)
 	_lean.left.connect(_let_go)
 	($Waterable as Waterable).refused.connect(func() -> void: Events.remarked.emit(WATER_LINE))
-	Events.seated_changed.connect(_on_seated_changed)
+	Events.seated_changed.connect(func(seat: Seat) -> void: _own_seat = seat)
+	Party.room.share(self, {&"move": [TYPE_STRING, TYPE_INT, TYPE_BOOL], &"stroke": []}, [&"move"])
 	($Bump as Bump).bumped.connect(_on_bumped)
 	Events.melody_played.connect(_on_melody_played)
 	Events.slow_changes_skipped.connect(_on_slow_changes_skipped)
@@ -169,7 +182,7 @@ func _process(delta: float) -> void:
 	_update_purr(delta)
 	if on_lap and _lap:
 		# Some laps rock.
-		global_transform = _lap.global_transform.orthonormalized()
+		global_transform = _place_on(_lap)
 	if not _hopping:
 		_wander(delta)
 
@@ -186,10 +199,44 @@ func stroke() -> void:
 	_scratching = _strokes % SCRATCH_EVERY == 0
 	_hand.depart(_camera().global_transform)
 	awake = maxf(awake, AWAKE_SECONDS)
+	Party.room.tell(self, &"stroke")
 
 
 func lies_on(spot: CatSpot) -> bool:
 	return _spot == spot and not on_lap
+
+
+func perform(action: StringName, args: Array, _mine: bool) -> void:
+	if action == &"stroke":
+		_their_stroke = 0.0
+		_petted = THEIR_NEXT
+		awake = maxf(awake, AWAKE_SECONDS)
+		return
+	var spot: CatSpot = Party.find(args[0]) as CatSpot
+	if not spot:
+		return
+	if _lean.active:
+		_lean.leave()
+	_lap_of = args[1]
+	_lap = spot if _lap_of else null
+	if _lap and args[2]:
+		_leap()
+	elif _lap:
+		_appear_on_lap()
+	elif args[2]:
+		_jump_down(spot)
+	else:
+		_settle_at(spot)
+		_unseen_move = true
+
+
+func shared_state() -> Dictionary:
+	return {"spot": Party.path_of(_lap if on_lap else _spot), "lap_of": _lap_of if on_lap else 0}
+
+
+func take_state(now: Dictionary) -> void:
+	perform(&"move", [now["spot"], now["lap_of"], false], false)
+	_unseen_move = false
 
 
 ## Walked into. It does not move. It looks at you.
@@ -228,27 +275,60 @@ func _on_melody_played(melody: MelodyData) -> void:
 # ---- Being elsewhere
 
 func _wander(delta: float) -> void:
-	if on_lap or _lean.active or _stroke >= 0.0:
+	if not on_lap and _unseen_move and _is_noticed():
+		_unseen_move = false
+		Events.happened.emit(&"cat_moved")
+		if randf() < 0.5:
+			Events.remarked.emit(MOVED_LINES.pick_random())
+	if Party.is_visiting():
+		return
+	_look_for_lap()
+	if on_lap and not _lap:
+		_hop_off()
+	_petted -= delta
+	if on_lap or _hopping or _lean.active or _stroke >= 0.0 or _petted > 0.0:
 		return
 	if _lap:
 		_lap_in -= delta * (CALM_HASTE if Codex.holds(CALMING) else 1.0)
 		var unseen: bool = _is_hidden(global_position) and _is_hidden(_lap.global_position)
 		if _lap_in <= 0.0 and unseen:
-			global_transform = _lap.global_transform.orthonormalized()
-			_curl_up()
+			_tell_move(_lap, false)
+			_appear_on_lap()
 		elif _lap_in <= -LAP_PATIENCE:
-			_offer(_floor_use, false)
-			_solid.set_deferred(&"disabled", true)
-			_hop_to(_lap, _curl_up)
+			_tell_move(_lap, true)
+			_leap()
 		return
 	_move_in -= delta
 	if _move_in <= 0.0 and _is_hidden(global_position):
 		_move()
-	if _unseen_move and _is_noticed():
-		_unseen_move = false
-		Events.happened.emit(&"cat_moved")
-		if randf() < 0.5:
-			Events.remarked.emit(MOVED_LINES.pick_random())
+
+
+func _tell_move(spot: CatSpot, hops: bool) -> void:
+	Party.room.tell(self, &"move", [Party.path_of(spot), _lap_of, hops])
+
+
+## Anybody who sits may have a lap to offer. It stays with one for as long as that one sits.
+func _look_for_lap() -> void:
+	var seats: Dictionary[int, Seat] = {}
+	if _own_seat:
+		seats[Party.own_id()] = _own_seat
+	for guest: Guest in Party.guests():
+		if is_instance_valid(guest) and guest.body.state.seat:
+			seats[guest.id] = guest.body.state.seat
+	if seats == _seats_before:
+		return
+	var before: Dictionary[int, Seat] = _seats_before
+	_seats_before = seats
+	if _lap and seats.get(_lap_of) == before.get(_lap_of):
+		return
+	_lap = null
+	_lap_of = 0
+	_lap_in = LAP_AFTER
+	for id: int in seats:
+		_lap = seats[id].get_parent().find_child("CatLap", true, false) as CatSpot
+		if _lap:
+			_lap_of = id
+			return
 
 
 func _move() -> void:
@@ -257,6 +337,7 @@ func _move() -> void:
 		_move_in = RETRY_SECONDS
 		return
 	_settle_at(next)
+	_tell_move(next, false)
 	_unseen_move = true
 	_move_in = randf_range(MOVE_GAP.x, MOVE_GAP.y)
 
@@ -264,11 +345,11 @@ func _move() -> void:
 func _choose_spot() -> CatSpot:
 	var options: Array[CatSpot] = []
 	var weights: PackedFloat32Array = PackedFloat32Array()
-	var player: Vector3 = _camera().global_position
 	for spot: CatSpot in _spots():
 		var place: Vector3 = spot.global_position
+		var eyes: Vector3 = Party.nearest_eyes(place)
 		var is_here: bool = place.distance_to(global_position) < 0.3
-		var is_close: bool = Vector2(place.x - player.x, place.z - player.z).length() < PRIVACY
+		var is_close: bool = Vector2(place.x - eyes.x, place.z - eyes.z).length() < PRIVACY
 		if not is_here and not is_close and spot.appeal() > 0.0 and _is_hidden(place):
 			options.append(spot)
 			weights.append(spot.appeal())
@@ -290,7 +371,7 @@ func _settle_at(spot: CatSpot) -> void:
 	awake = 0.0
 
 
-## Whether the player cannot see this place, or anything close to it.
+## Whether nobody can see this place, or anything close to it.
 func _is_hidden(place: Vector3) -> bool:
 	var camera: Camera3D = _camera()
 	var side: Vector3 = camera.global_basis.x * 0.6
@@ -298,7 +379,7 @@ func _is_hidden(place: Vector3) -> bool:
 	for offset: Vector3 in [Vector3.ZERO, side, -side, up, -up]:
 		if camera.is_position_in_frustum(place + offset):
 			return false
-	return true
+	return not Party.others_see(place)
 
 
 func _is_noticed() -> bool:
@@ -307,51 +388,80 @@ func _is_noticed() -> bool:
 			and camera.global_position.distance_to(global_position) < 5.5
 
 
-func _on_seated_changed(seat: Seat) -> void:
-	_lap = seat.get_parent().find_child("CatLap", true, false) as CatSpot if seat else null
-	_lap_in = LAP_AFTER
-	if on_lap:
-		_hop_off()
+## Where the cat lies on a spot, or on somebody's lap.
+func _place_on(spot: CatSpot) -> Transform3D:
+	var place: Transform3D = spot.global_transform.orthonormalized()
+	if spot != _lap or _lap_of == Party.own_id():
+		return place
+	var guest: Guest = Party.guest(_lap_of)
+	var seat: Seat = guest.body.state.seat if guest else null
+	var yaw: float = seat.facing_yaw() if seat else 0.0
+	place.origin += Vector3(-sin(yaw) * ON_ROBE.y, ON_ROBE.x, -cos(yaw) * ON_ROBE.y)
+	return place
+
+
+func _appear_on_lap() -> void:
+	global_transform = _place_on(_lap)
+	_curl_up()
+
+
+func _leap() -> void:
+	_offer(_floor_use, false)
+	_solid.set_deferred(&"disabled", true)
+	_hop_to(_lap, _curl_up)
 
 
 func _curl_up() -> void:
 	_hopping = false
 	if not _lap:
-		# The player got up in the meantime.
-		_hop_off()
+		# They got up in the meantime. Elsewhere, the host will say where it goes.
+		if not Party.is_visiting():
+			_hop_off()
 		return
 	on_lap = true
 	_unseen_move = false
 	_offer(_floor_use, false)
-	_offer(_lap_use, true)
+	var is_ours: bool = _lap_of == Party.own_id()
+	_offer(_lap_use, is_ours)
 	_solid.set_deferred(&"disabled", true)
 	content = 1.0
 	_strokes = 0
 	_play_voice(chirp)
+	if not is_ours:
+		return
 	Events.happened.emit(&"cat_on_lap")
 	Events.remarked.emit(LAP_LINE)
 	Events.hinted.emit(LAP_HINT)
 
 
 func _hop_off() -> void:
+	_lap_of = 0
+	var spot: CatSpot = _nearest_spot()
+	_tell_move(spot, true)
+	_jump_down(spot)
+
+
+func _jump_down(spot: CatSpot) -> void:
 	on_lap = false
 	_let_go()
 	_offer(_lap_use, false)
-	_spot = _nearest_spot()
-	_hop_to(_spot, _land)
+	_spot = spot
+	_hop_to(spot, _land)
 
 
 ## The only way anybody gets to see it travel: a single leap, without uncurling.
 func _hop_to(spot: CatSpot, then: Callable) -> void:
 	_hopping = true
 	var from: Transform3D = global_transform
-	var to: Transform3D = spot.global_transform.orthonormalized()
-	var hop: Tween = create_tween()
-	hop.tween_method(func(along: float) -> void:
+	var to: Transform3D = _place_on(spot)
+	if _hop:
+		_hop.kill()
+	_hop = create_tween()
+	_hop.tween_method(func(along: float) -> void:
 		# Gathers itself, sails, and lands softly.
 		global_transform = from.interpolate_with(to, smoothstep(0.0, 1.0, along))
 		global_position.y += sin(smoothstep(0.0, 1.0, along) * PI) * HOP_HEIGHT, 0.0, 1.0, HOP_SECONDS)
-	hop.tween_callback(then)
+	_hop.tween_callback(then)
 
 
 ## The two areas overlap, so the one not in use must not be in the way of the other.
@@ -392,7 +502,7 @@ func _watch(delta: float) -> void:
 	var lively: float = smoothstep(0.0, 1.5, awake)
 	var purring: bool = content > 0.55 and not prey
 	if awake > 0.0 and not purring and _nuzzle <= 0.05:
-		var target: Vector3 = prey.global_position if prey else _camera().global_position
+		var target: Vector3 = prey.global_position if prey else Party.nearest_eyes(_head.global_position)
 		Gaze.follow(_head, target, Vector2(1.15, 0.75), 5.0, delta)
 	elif _nuzzle > 0.05:
 		# Nose up, into the palm, and a little toward whoever it belongs to.
@@ -429,8 +539,9 @@ func _hunt(prey: SmokeShape) -> void:
 	_hunt_in = 2.2
 	_paw_sound.play()
 	prey.swat(toward.normalized() * 0.5 + global_basis.x * 0.4)
-	Events.happened.emit(&"cat_hunted")
-	Events.remarked.emit(HUNT_LINES.pick_random())
+	if prey.is_mine:
+		Events.happened.emit(&"cat_hunted")
+		Events.remarked.emit(HUNT_LINES.pick_random())
 	var reach: Vector3 = _paw_rest + _visual.to_local(prey.global_position).normalized() * 0.16 + Vector3.UP * 0.1
 	var swipe: Tween = create_tween().set_trans(Tween.TRANS_SINE)
 	swipe.tween_property(_paw, "position", reach, 0.12)
@@ -474,7 +585,22 @@ func _update_stroke(delta: float) -> void:
 	elif _withdrawn < 1.0:
 		_withdrawn = minf(_withdrawn + delta / WITHDRAW_SECONDS, 1.0)
 		_hand.withdraw(_withdrawn, camera)
+	if _their_stroke >= 0.0:
+		touching = _enjoy_theirs(delta) or touching
 	_feel(delta, touching)
+
+
+## Somebody else's hand. One sees what it does to the cat.
+func _enjoy_theirs(delta: float) -> bool:
+	_their_stroke += delta
+	var progress: float = (_their_stroke - REACH_SECONDS) / STROKE_SECONDS
+	if progress >= 1.0:
+		_their_stroke = -1.0
+		content = minf(content + CONTENT_PER_STROKE, 1.0)
+		return false
+	if _stroke < 0.0:
+		_along = clampf(progress, 0.0, 1.0)
+	return progress > 0.0
 
 
 ## Reaches, perhaps scratches, then strokes. Returns whether the hand is on the cat.

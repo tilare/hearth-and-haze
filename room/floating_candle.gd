@@ -34,7 +34,6 @@ var _hushed: float = 0.0
 var _dodge: Vector3 = Vector3.ZERO
 ## Counts down from 1 after a heavy landing below.
 var _startled: float = 0.0
-var _player: Player
 
 @onready var _base: Vector3 = position
 @onready var _light: FlickerLight = get_node_or_null("Light") as FlickerLight
@@ -75,12 +74,12 @@ func _process(delta: float) -> void:
 
 
 func _step_aside(place: Vector3, delta: float) -> void:
-	if not _player:
-		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
-		return
-	var away: Vector3 = (get_parent() as Node3D).to_global(place) - _player.head_position()
-	var near: float = 1.0 - smoothstep(0.35, SHY_REACH, away.length())
-	_dodge = _dodge.lerp(away.normalized() * near * SHY_STEP, 1.0 - exp(-3.5 * delta))
+	var here: Vector3 = (get_parent() as Node3D).to_global(place)
+	var aside: Vector3 = Vector3.ZERO
+	for head: Vector3 in Party.heads():
+		var away: Vector3 = here - head
+		aside += away.normalized() * (1.0 - smoothstep(0.35, SHY_REACH, away.length()))
+	_dodge = _dodge.lerp(aside.limit_length(1.0) * SHY_STEP, 1.0 - exp(-3.5 * delta))
 
 
 func _on_landed(place: Vector3, _speed: float) -> void:

@@ -15,13 +15,15 @@ extends Node
 const DRIFT_SECONDS: float = 2.0
 ## Something claimed has this long to be really in use.
 const CLAIM_SECONDS: float = 2.0
-const LONGEST_TEXT: int = 200
+const LONGEST_TEXT: int = 400
 const MOST_ENTRIES: int = 1000
 const MOST_WAITING: int = 500
 
 ## The prop by its place in the room, which is the same everywhere.
 var _props: Dictionary[String, Node] = {}
 var _actions: Dictionary[String, Dictionary] = {}
+## Actions that nobody but the host may bring about, by prop.
+var _reserved: Dictionary[String, Array] = {}
 var _claimable: Dictionary[String, Node] = {}
 var _holders: Dictionary[String, int] = {}
 ## What the player wants to do as soon as the host agrees.
@@ -52,10 +54,12 @@ func _process(delta: float) -> void:
 # Doing things
 
 ## `actions` says what each action needs: names with lists of types, such as {&"set": [TYPE_BOOL]}.
-func share(prop: Node, actions: Dictionary) -> void:
+## Those in `reserved` are for the host alone, who runs whatever lives here.
+func share(prop: Node, actions: Dictionary, reserved: Array[StringName] = []) -> void:
 	var key: String = _key(prop)
 	_props[key] = prop
 	_actions[key] = actions
+	_reserved[key] = reserved
 	prop.tree_exited.connect(_forget.bind(key, prop))
 
 
@@ -78,7 +82,8 @@ func tell(prop: Node, action: StringName, args: Array = []) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _asked(key: String, action: StringName, args: Array, done: bool) -> void:
 	var who: int = multiplayer.get_remote_sender_id()
-	if Party.stage == Party.Stage.HOSTING and Party.members.has(who) and _makes_sense(key, action, args):
+	if Party.stage == Party.Stage.HOSTING and Party.members.has(who) \
+			and _makes_sense(key, action, args) and action not in _reserved[key]:
 		_decide(key, action, args, who, done)
 
 
@@ -113,7 +118,8 @@ func _makes_sense(key: String, action: StringName, args: Array) -> bool:
 		var value: Variant = args[index]
 		if typeof(value) != types[index]:
 			return false
-		if value is float and not is_finite(value as float) or value is Vector2 and not (value as Vector2).is_finite():
+		if value is float and not is_finite(value as float) or value is Vector2 and not (value as Vector2).is_finite() \
+				or value is Vector3 and not Shown.is_place(value as Vector3) or value is Transform3D and not (value as Transform3D).is_finite():
 			return false
 		if value is String and (value as String).length() > LONGEST_TEXT:
 			return false
@@ -316,5 +322,6 @@ func _forget(key: String, node: Node) -> void:
 	if _props.get(key) == node:
 		_props.erase(key)
 		_actions.erase(key)
+		_reserved.erase(key)
 	if _claimable.get(key) == node:
 		_claimable.erase(key)
