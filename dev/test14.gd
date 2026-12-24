@@ -331,3 +331,39 @@ func t_living() -> void:
 	await step("nonsense"); if host: ok(raven.state == 0 or raven.state == 5, "a visitor cannot order the raven around")
 	if not host: spot2._home.request(); await secs(.2); me().global_position = Vector3(1.4, .02, -8.0); await secs(1.4); me().get_node("Head").global_rotation = Vector3(0, -.3, 0); await hold(.9); await until(func(): return rod.stage == 3, 9.0); mark("gone"); await secs(.4); P.leave(); ok(await alone(), "home"); ok(not N("FishingSpot")._rod.portal.visible and N("Toad")._visits == 0 and N("Aquarium").fish.is_empty(), "nothing of it at home"); return
 	await marked("gone"); await until(func(): return P.members.size() == 1); await secs(.5); ok(rod.visible and rod.stage == 3 and rod.portal.is_open, "their line is still out"); rod._bite_in = .1; ok(await until(func(): return rod.stage == 4), "and the host's to reel in")
+# Three of them: whoever comes late finds everything in use, sees what the others do to each other, and somebody vanishes with their hands full.
+func all3(name: String, test: Callable, patience := 12.0) -> void:
+	ok(await until(test, patience), name); var n := name.left(14).replace(" ", "_"); mark(role + n)
+	for r in ["host", "v1", "v2"]: if r != role and not FileAccess.file_exists(board + "v1_gone"): await marked(r + n, 40.0)
+func t_crowd() -> void:
+	var host := role == "host"
+	if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	elif role == "v1": ok(await go_in(), "came in")
+	else: await marked("busy", 60.0); ok(await go_in(), "came in late")
+	var cat = N("Cat"); var S = N("FishingSpot"); var rod = S._rod; var ml = N("MagicLantern"); var pic = ml.get_node("Picture"); var chair = N("RockingChair"); if not chair: chair = me().owner.find_child("RockingChair", true, false)
+	var seat = chair.find_children("*", "", true, false).filter(func(x): return x.has_method("facing_yaw"))[0]
+	if role == "v1":
+		ml.get_node("CordUse").interact(); await until(func(): return ml.running); pic.film = "dQw4w9WgXcQ"; pic.film_at = 100.0; pic.playing = true; ml._tell_in = 0.0
+		S._home.request(); await secs(1.6); seat.interactable.interact(); await secs(2.0); ok(seat.occupied and rod.held, "in the rocking chair, rod in hand"); await hold(.9); ok(await until(func(): return rod.stage == 3), "the line is out"); mark("cast")
+	if host: await marked("cast", 40.0); await until(func(): return cat._lap != null); cat._lap_in = -30.0; cat._petted = 0.0; ok(await until(func(): return cat.on_lap, 14.0), "the cat on their lap"); mark("busy")
+	if role == "v1": await marked("busy")
+	await all3("three wizards", func(): return P.members.size() == 3 and P.guests().size() == 2 and P.guests().all(func(g): return g.visible), 40.0); await secs(.6)
+	await all3("chair taken", func(): return seat.is_busy()); await all3("cat on that lap", func(): return cat.on_lap and cat._lap_of > 1 and cat._lap_of != (0 if role == "v1" else P.own_id()))
+	var angler = null if role == "v1" else P.guest(cat._lap_of)
+	await all3("the line for all", func(): return rod.portal.is_open and rod.portal.amount > .9 and (rod.held if role == "v1" else not rod.visible and angler.hands.item != null and angler.hands.item.stage == 3 and angler.hands.item.out > .9))
+	await all3("the film for all", func(): return ml.running and (ml._leads if role == "v1" else pic._goal == "dQw4w9WgXcQ" and pic._goal_now() > 100.0))
+	# one visitor does, the other sees: everything between them goes by way of the host
+	var hands = me().get_node("Head/Camera/Hands"); var fire = N("Fireplace"); if role == "v2": me().global_position = Vector3(0, .02, 1.5); await secs(.3); hands.tricks.exhale(.8, Color.AQUAMARINE); fire.toggle()
+	await all3("smoke of another", func(): return smoke().any(func(x): return x.is_mine == (role == "v2"))); await all3("fire out for all", func(): return not fire.lit); if role == "v2": N("Toad").get_node("Interactable").interact()
+	await all3("the toad speaks", func(): return N("Toad")._talker.talking and N("Toad")._visits == 1)
+	# offered by a visitor: one joins, one does not
+	var C = P.circle; var T = root.get_node("Trips"); if role == "v2": C.offer(dose(&"star_tincture").trip)
+	await until(func(): return C.trip != null); await secs(.3); if role == "v1": await act("not_now")
+	if host: await act("join_in")
+	await all3("two of three", func(): return C.trip == null and T.is_active() == (role != "v1")); root.get_node("Events").sober_requested.emit(); await all3("sober again", func(): return not T.is_active())
+	await secs(.4); if role == "v1": mark("v1_gone"); print("FAILS ", fails); OS.kill(OS.get_process_id()); return
+	await marked("v1_gone"); ok(await until(func(): return P.members.size() == 2 and P.guests().size() == 1, 45.0), "one has vanished"); ok(await until(func(): return not cat.on_lap and not cat._hopping, 10.0), "the cat jumps down"); ok(await until(func(): return not seat.is_busy()), "the chair is free")
+	ok(await until(func(): return rod.visible and not S._use.taken and rod.stage == 3 and rod.portal.is_open), "the rod is back, its line still out"); if host: ok(await until(func(): return ml._leads, 20.0), "the host leads the film"); rod._bite_in = .1
+	ok(await until(func(): return rod.stage == 4, 20.0), "something bites for whoever comes"); await secs(.5); mark(role + "_bite"); await marked(("v2" if host else "host") + "_bite")
+	if not host: N("Telescope").find_children("*", "", true, false).filter(func(x): return x.has_method("handle_input"))[0].interactable.interact(); await secs(1.2); ok(me().lean_in != null, "at the telescope"); mark("leaning"); ok(await alone(), "shown out in the middle of it"); ok(P.SHOWN_OUT in said, "and told"); await secs(.4); ok(me().lean_in == null and me().state == 0 and not P.in_menu, "standing at home"); mark("home"); return
+	await marked("leaning"); P.show_out(P.members.keys().filter(func(i): return i != 1)[0]); ok(await until(func(): return P.members.size() == 1), "alone"); await marked("home", 40.0); ok(rod.stage == 4 and ml.running and not fire.lit, "and everything goes on")

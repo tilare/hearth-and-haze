@@ -124,7 +124,7 @@ The first time, GitHub asks you to sign in, because the project is private. From
 
 The settings can soften trips, flashing and swaying, or turn them off. If the game runs slowly, choose a lower preset there, or switch on upscaling: FSR 2 works on every card, DLSS on NVIDIA RTX cards.
 
-Friends can visit: with Steam running, press Esc, choose Company, open the tower and pass on the four characters. Up to four wizards fit. Everybody needs the same patch, and Steam will say you are playing "Spacewar". Everybody shares one room, and whoever holds the key on a remedy offers it to all, so that everybody can take it at the same moment.
+Friends can visit: with Steam running, press Esc, choose Company, open the tower and pass on the four characters. Up to four wizards fit. Everybody needs the same patch, and Steam will say you are playing "Spacewar". Everybody shares one room, and whoever holds the key on a remedy offers it to all, so that everybody can take it at the same moment. You can also fish, bathe and watch films together, and the cat may prefer your friend's lap.
 
 ## Working on it
 
