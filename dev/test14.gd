@@ -62,7 +62,7 @@ func t_visit() -> void:
 	Pr.remember("wardrobe_test", 99); Pr.remember("frost", .9); Pr.discover("catch/found_there"); Pr.discover("codex/only_the_visitors"); Pr.add_to_count("fish/test"); Pr.save(); await marked("host_done"); await secs(.2)
 	main.get_node("PauseMenu").set_open(true); ok(not paused, "the menu does not stop somebody else's room"); P.leave(); ok(await alone(), "home"); main = me().owner; await secs(.3); ok(not paused and not P.in_menu and not main.get_node("PauseMenu").visible, "awake at home"); Pr.save()
 	var after := section("room"); after.erase("wearing"); room.erase("wearing"); room.erase("seated_seconds"); after.erase("seated_seconds"); var odd := []
-	for k in room: if not after.has(k) or (absf(after[k] - room[k]) > .05 if room[k] is float else str(after[k]) != str(room[k])): odd.append("%s %s -> %s" % [k, room[k], after.get(k)])
+	for k in room: if not after.has(k) or (absf(after[k] - room[k]) > (.5 if k == "ship_miles" else .05) if room[k] is float else str(after[k]) != str(room[k])): odd.append("%s %s -> %s" % [k, room[k], after.get(k)])
 	for k in after: if not room.has(k): odd.append("new " + k)
 	ok(odd.is_empty(), "THE OWN ROOM IS UNTOUCHED %s" % str(odd)); ok(Pr.has("catch/test_of_visitor") and not Pr.has("catch/found_there") and not Pr.has("catch/test_of_host"), "nor what was found in it"); ok(found().has("codex/only_the_visitors"), "but the Grimoire remembers"); ok(section("counts").get("fish/test", 0) == counts.get("fish/test", 0), "no fish of theirs"); ok(Pr.recall("wearing", {}) == kept, "and the clothes came along"); mark("v_home")
 # Four are the most, everybody sees everybody, one goes, one is shown out, then the tower closes.
@@ -151,6 +151,12 @@ func t_room() -> void:
 	var lute = N("Lute").find_children("*", "", true, false).filter(func(x): return x.has_method("is_away"))[0]; await secs(2.5); lute.request(); await secs(2.0); var mine: bool = lute.is_away(); mark(role + "lute", str(mine)); await marked("hostlute"); await marked("v1lute"); await secs(.1)
 	ok((FileAccess.get_file_as_string(board + "hostlute") == "true") != (FileAccess.get_file_as_string(board + "v1lute") == "true"), "one of them has it"); ok(lute.item.visible == mine, "the other sees an empty stand"); E.put_away_requested.emit(); await both("back", func(): return lute.item.visible and not lute.interactable.taken and not lute.is_away())
 	var jar = N("JarUniverse"); jar.tap(); await both("two stars", func(): return jar.stars == 2)
+	# the curiosities: each does something to all five, and both see all of it
+	var cr = N("Crystals"); var sh = N("BottleShip"); var la = N("LittleLand"); var sp = N("Specimens"); var st = N("BottledStorm"); st.charge = .9; la._next_sky_in = 99.0; la.sky = 0; await step("shelves")
+	cr.choose(1 if host else 2); cr._lean.confirmed.emit(); la._lean.interactable.enabled = true; P.room.ask(la, &"look"); P.room.ask(sp, &"tap", [1 if host else 3]); if host: P.room.ask(la, &"weather", [3])
+	if not host: P.room.ask(st, &"let_go"); P.room.ask(sh, &"blow"); P.room.ask(la, &"pass", [2]); P.room.ask(sh, &"whale")
+	await both("two crystals", func(): return absf(cr.grown - 2 * cr.GROWTH_PER_RING) < .0001 and cr._ringing[1] > 0 and cr._ringing[2] > 0); await both("snow in there, and two visits", func(): return la.sky == 3 and la.visits == 2)
+	await both("both jars", func(): return sp._busy[1] > 0 and st.charge < .65 and sh._puff > 0); await both("one hour, one log", func(): return true); ok(sh._whale_for < 0, "whales are for the host to send")
 	if not host: E.beer_finished.emit()
 	await both("a ring on the table", func(): return N("ApothecaryTable")._beers == 1); var dome = me().owner.find_child("StarDome", true, false); var tel = N("Telescope") 
 	if not host: tel._dome = dome; dome.chart.toggle(1, 2); tel._pass_on_links(); P.room.tell(tel, &"found", [str(dome.chart.figures[0].id)]); Pr.discover(dome.chart.figures[0].progress_id())

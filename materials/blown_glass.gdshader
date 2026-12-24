@@ -5,12 +5,14 @@ render_mode cull_disabled, depth_draw_never, shadows_disabled;
 uniform vec3 tint : source_color = vec3(0.80, 0.90, 0.96);
 uniform float body : hint_range(0.0, 1.0) = 0.035;
 uniform float edge : hint_range(0.0, 1.0) = 0.50;
+/// How strongly lamps are reflected.
+uniform float shine : hint_range(0.0, 1.0) = 0.7;
 
 void fragment() {
 	float side = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	ALBEDO = tint;
 	ROUGHNESS = 0.06;
-	SPECULAR = 0.7;
+	SPECULAR = shine;
 	// The far wall is seen through the near one.
 	ALPHA = mix(body, edge, side * side * side) * (FRONT_FACING ? 1.0 : 0.45);
 }

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/crystals.gd" id="1_crystals"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_bed.res" id="2_crystal_bed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_0.res" id="3_crystal_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_1.res" id="4_crystal_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_2.res" id="5_crystal_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_3.res" id="6_crystal_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_4.res" id="7_crystal_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_5.res" id="8_crystal_5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_6.res" id="9_crystal_6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/crystal_7.res" id="10_crystal_7"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="11_interactable"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="12_lean_in"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.02, 0.32, 0.2)
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_2"]
+polyphony = 16
+
+[node name="Crystals" type="Node3D"]
+script = ExtResource("1_crystals")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Bed" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("2_crystal_bed")
+
+[node name="Row" type="Node3D" parent="Visual"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.011, 0)
+
+[node name="Crystal1" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.415, 0, 0.012)
+mesh = ExtResource("3_crystal_0")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.42, 0.2, 0.72, 1)
+
+[node name="Crystal2" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, -0, -0.642788, 0, 0.766044, -0.2964, 0, -0.012)
+mesh = ExtResource("4_crystal_1")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.1, 0.5, 0.26, 1)
+
+[node name="Crystal3" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, -0, -0.984808, 0, 0.173648, -0.1778, 0, 0.016)
+mesh = ExtResource("5_crystal_2")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.86, 0.42, 0.08, 1)
+
+[node name="Crystal4" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, -0, -0.866025, -0, -0.5, -0.0592, 0, -0.008)
+mesh = ExtResource("6_crystal_3")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.08, 0.42, 0.62, 1)
+
+[node name="Crystal5" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, -0, -0.34202, -0, -0.939693, 0.0594, 0, 0.01)
+mesh = ExtResource("7_crystal_4")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.82, 0.24, 0.42, 1)
+
+[node name="Crystal6" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(-0.939693, -0, -0.34202, 0, 1, -0, 0.34202, -0, -0.939693, 0.178, 0, -0.014)
+mesh = ExtResource("8_crystal_5")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.4, 0.52, 0.2, 1)
+
+[node name="Crystal7" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(-0.5, -0, -0.866025, 0, 1, -0, 0.866025, -0, -0.5, 0.2966, 0, 0.012)
+mesh = ExtResource("9_crystal_6")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.9, 0.66, 0.16, 1)
+
+[node name="Crystal8" type="MeshInstance3D" parent="Visual/Row"]
+transform = Transform3D(0.173648, -0, -0.984808, 0, 1, -0, 0.984808, 0, 0.173648, 0.4152, 0, -0.004)
+mesh = ExtResource("10_crystal_7")
+gi_mode = 0
+instance_shader_parameters/hue = Color(0.62, 0.74, 0.95, 1)
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_interactable")
+id = &"crystals"
+prompt = "Look at the crystals"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="LeanIn" type="Node3D" parent="." node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, -0, 0, 0, 0.992546, 0.121869, -0, -0.121869, 0.992546, 0, 0.19, 0.78)
+script = ExtResource("12_lean_in")
+interactable = NodePath("../Interactable")
+hint = "[Wheel]  Another one        [{use_item}]  Make it ring        [{put_away}]  Step back"
+fov = 42.0
+
+[node name="Ring" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.1, 0.05)
+stream = SubResource("AudioStreamPolyphonic_2")
+volume_db = -9.0
+unit_size = 2.5
+max_db = 0.0
+bus = &"Effects"

@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd |
@@ -21,7 +21,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
-| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, moody_plant.gd, mysterious_egg.gd, raven_perch.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
+| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, raven_perch.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
 | `item_requested(home: ItemHome)` | item_home.gd | hands.gd |
 | `put_away_requested` | fishing_rod.gd, joint.gd, player.gd, apothecary_table.gd, kitchen.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
@@ -41,7 +41,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `lean_requested(lean: LeanIn)` | lean_in.gd | player.gd |
 | `lean_ended` | lean_in.gd | player.gd |
 | `lean_changed(lean: LeanIn)` | player.gd | talker.gd, hands.gd, interactor.gd, hud.gd |
-| `lean_described(text: String)` | aquarium.gd, cat.gd, hourglass.gd, jar_universe.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
+| `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
 | `trip_started(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, trip_sound.gd |
 | `trip_peaked(trip: TripData)` | trips.gd | codex.gd |
 | `trip_ended(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, dose.gd |
@@ -52,7 +52,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `stepped(place: Vector3)` | player.gd | tea_mood.gd, ripples.gd |
 | `bumped(body: Node3D, place: Vector3, velocity: Vector3)` | shown.gd, player.gd | bump.gd, shown.gd |
 | `landed(place: Vector3, speed: float)` | shown.gd, player.gd | bump.gd, shown.gd, floating_candle.gd, sway.gd |
-| `note_played(string: int, from: Vector3)` | lute.gd | aquarium.gd, jar_universe.gd, mysterious_egg.gd, floating_candle.gd, ripples.gd |
+| `note_played(string: int, from: Vector3)` | lute.gd, crystals.gd | aquarium.gd, crystals.gd, jar_universe.gd, mysterious_egg.gd, floating_candle.gd, ripples.gd |
 | `melody_played(melody: MelodyData)` | debug_menu.gd, lute.gd, shown.gd | shown.gd, cat.gd, fireplace.gd, mysterious_egg.gd, raven_perch.gd, toad.gd, floating_candle.gd, nap.gd |
 | `clothes_changed(worn: Dictionary)` | wardrobe.gd | party.gd |
 | `menu_opened(open: bool)` | party.gd, pause_menu.gd | party.gd, hud.gd |
@@ -61,7 +61,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `view_covered_changed(covered: bool)` | letter.gd | interactor.gd |
 | `time_changed(phase: TimePhase)` | climate.gd | codex.gd |
 | `weather_changed(weather: WeatherData)` | climate.gd | codex.gd, hourglass.gd |
-| `lightning_flashed(direction: Vector3, strength: float)` | weather_effects.gd | room_environment.gd |
+| `lightning_flashed(direction: Vector3, strength: float)` | weather_effects.gd | bottled_storm.gd, room_environment.gd |
 | `meteor_passed(head: Vector3, tail: Vector3, strength: float)` | weather_effects.gd | room_environment.gd |
 | `dragon_puffed(dragon: SmokeShape)` | smoke_shape.gd | codex.gd |
 | `line_cast` | fishing_rod.gd | **nobody** |
@@ -106,11 +106,15 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | net/party.gd | `wearing` |
 | props/apothecary_table.gd | `beer_rings`, `ash`, `tankard_fill`, `joint_left` |
 | props/arch_ward.gd | `ward` |
+| props/bottle_ship.gd | `ship_miles` |
+| props/bottled_storm.gd | `storm_charge` |
 | props/cat.gd | `cat_spot` |
+| props/crystals.gd | `crystals_grown` |
 | props/fireplace.gd | `fire_lit` |
 | props/hot_tub.gd | `tub_lit`, `tub_heat` |
 | props/jar_universe.gd | `jar_stars` |
 | props/kitchen.gd | `teacup_leaf`, `teacup_fill`, `cabinet_open` |
+| props/little_land.gd | `land_visits` |
 | props/moody_plant.gd | `plant_water`, `plant_growth`, `plant_fondness`, `plant_color` |
 | props/mysterious_egg.gd | `egg_warmth` |
 | props/pipe_stand.gd | `pipe_weed` |
@@ -160,12 +164,16 @@ Discoveries are ids in the list `progress/found`:
 | player/tea_mood.gd | `EVERY_LEAF` |  |
 | props/aquarium.gd | `&"glass_tapped"`, `&"fish_kept"`, `&"globe_full"` | `&"fish"` |
 | props/arch_ward.gd | `&"ward_smoke"`, `&"ward_raised"`, `&"ward_popped"`, `&"ward_crossed"` |  |
+| props/bottle_ship.gd | `&"bottle_whale"`, `&"ship_blown"` |  |
+| props/bottled_storm.gd | `&"storm_let_go"`, `&"storm_fed"` |  |
 | props/cat.gd | `&"cat_moved"`, `&"cat_on_lap"`, `&"cat_hunted"`, `&"cat_petted"` |  |
+| props/crystals.gd | `&"crystal_rung"` |  |
 | props/fireplace.gd | `&"fire_lit" if lit else &"fire_out"` |  |
 | props/hot_tub.gd | `&"duck_squeezed"`, `&"tub_splash"`, `&"tub_soaked"` | `&"tub_warm"` |
 | props/hourglass.gd | `&"hourglass_agreed"` |  |
 | props/jar_universe.gd | `&"star_made"`, `&"sky_tapped"` |  |
 | props/kitchen.gd | `&"kettle_sang"` | `&"kettle_on"` |
+| props/little_land.gd | `&"land_statue"`, `&"land_weather"`, `&"land_waved"` |  |
 | props/magic_lantern.gd | `&"picture"` | `&"lantern"`, `&"picture"` |
 | props/mirror.gd | `&"mirror_insult"` |  |
 | props/moody_plant.gd | `&"plant_bloomed"`, `&"plant_watered"` | `&"plant_in_bloom"` |
@@ -175,6 +183,7 @@ Discoveries are ids in the list `progress/found`:
 | props/record_player.gd | `&"record"` |  |
 | props/skull.gd | `&"skull_impressed"` |  |
 | props/small_door.gd | `&"small_door"` |  |
+| props/specimens.gd | `MOMENTS[jar]` |  |
 | props/telescope.gd | `data.moment()`, `&"constellation:own"`, `StringName("sight:%s" % _sight.id)` |  |
 | props/trinket_shelf.gd | `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
 | props/wardrobe.gd | `&"dressed"`, `&"wardrobe_full"` |  |
@@ -281,6 +290,11 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | HearthCushion2 | Props | props/hearth_cushion.tscn | 3.05, 0.01, 0.16 |
 | GardenChair | Props | props/garden_chair.tscn | 2.36, 0.00, -6.64 |
 | WindowSeat | Props | props/window_seat.tscn | -3.96, 0.00, -3.96 |
+| BottleShip | Props | props/bottle_ship.tscn | 4.16, 1.60, 3.16 |
+| BottledStorm | Props | props/bottled_storm.tscn | 2.93, 1.60, 4.33 |
+| Crystals | Props | props/crystals.tscn | 4.14, 2.10, 3.18 |
+| LittleLand | Props | props/little_land.tscn | 3.33, 1.60, 4.01 |
+| Specimens | Props | props/specimens.tscn | 3.16, 2.10, 4.15 |
 
 ### `room/furnishings.tscn`
 
@@ -367,11 +381,14 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `aquarium` | Look into the aquarium | props/aquarium.tscn | Interactable |
 | `arch_ward` | Cast a ward across the arch | props/arch_ward.tscn | Interactable |
 | `armchair` | Sit in the armchair | props/armchair.tscn | Interactable |
+| `bottle_ship` | Look at the ship in the bottle | props/bottle_ship.tscn | Interactable |
+| `bottled_storm` | Look at the bottled lightning | props/bottled_storm.tscn | Interactable |
 | `cat_lap` | Pet the cat | props/cat.tscn | LapInteractable |
 | `cat` | Pet the cat | props/cat.tscn | Interactable |
 | `chess_black` | Sit down with Black | props/chessboard.tscn | Use |
 | `chess_white` | Sit down with White | props/chessboard.tscn | Use |
 | `chessboard` | Consider the position | props/chessboard.tscn | Interactable |
+| `crystals` | Look at the crystals | props/crystals.tscn | Interactable |
 | `fireplace` | Snuff the fire | props/fireplace.tscn | Interactable |
 | `fishing_rod` | Take the fishing rod | props/fishing_spot.tscn | Interactable |
 | `garden_chair` | Sit in the other chair | props/garden_chair.tscn | Use |
@@ -384,6 +401,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `kitchen_cabinet` | Open the cabinet | props/kitchen.tscn | CabinetUse |
 | `lantern_sheet` | Choose what to watch | props/magic_lantern.tscn | SheetUse |
 | `letter_rack` | Read the letters | props/trinket_shelf.tscn | Rack |
+| `little_land` | Look into the little land | props/little_land.tscn | Interactable |
 | `long_pipe` | Take the long pipe | props/pipe_stand.tscn | PipeSpot |
 | `lute` | Take the lute | props/lute.tscn | Interactable |
 | `magic_lantern` | Light the magic lantern | props/magic_lantern.tscn | Interactable |
@@ -408,6 +426,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `skull` | Address the skull | props/skull.tscn | Interactable |
 | `small_door` | Knock on the small door | props/small_door.tscn | Interactable |
 | `sober_bell` | Ring the brass bell | props/brass_bell.tscn | Interactable |
+| `specimens` | Look at the jars | props/specimens.tscn | Interactable |
 | `star_tincture` | Take three drops of Star Tincture | props/apothecary_table.tscn | StarTincture |
 | `stool` | Sit on the stool | props/stool.tscn | Use |
 | `table_lantern` | Light the lantern | props/table_lantern.tscn | Interactable |
@@ -440,10 +459,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `raven.tres` | title: Raven; 61 lines; topics: bumped:perch, caught_fish, caught_odd, chat, dinner, dressed, duck_squeezed, empty_bowl, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, storm, tea:starflower, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
-| `reflection.tres` | title: Reflection; 98 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, dressed, egg_answered, globe_full, idle, insult, keepsake, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
-| `skull.tres` | title: Skull; 122 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, dressed, duck_squeezed, egg_answered, egg_wiggled, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, tea:thunderleaf, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 89 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, constellation:the_ascending_toad, dressed, duck_squeezed, egg_answered, egg_glowed, globe_full, hourglass_agreed, idle, kettle_sang, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, tea:dusk_chamomile, tea:hearthroot, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `raven.tres` | title: Raven; 63 lines; topics: bumped:perch, caught_fish, caught_odd, chat, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `reflection.tres` | title: Reflection; 100 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, dressed, egg_answered, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
+| `skull.tres` | title: Skull; 126 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, crystal_rung, dressed, duck_squeezed, egg_answered, egg_wiggled, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, tea:thunderleaf, teeth_answered, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 92 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, constellation:the_ascending_toad, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, tea:dusk_chamomile, tea:hearthroot, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `climate/times/` (4)
 
@@ -468,17 +487,20 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (81)
+### `codex/entries/` (87)
 
 | File | Contents |
 |---|---|
 | `balanced_diet.tres` | title: A Balanced Diet; section: Elixirs; order: 7; needs: buzz:beer, buzz:joint |
 | `beer.tres` | title: Beer, Tower Style; section: Elixirs; order: 0; trigger: beer_finished |
+| `bottle_ship.tres` | title: Fair Wind, Smelling of Beer; section: Secrets; order: 50; trigger: ship_blown |
+| `bottle_whale.tres` | title: There She Blows, Quietly; section: Secrets; order: 51; trigger: bottle_whale |
 | `cat_hunted.tres` | title: Big Game; section: Secrets; order: 13; trigger: cat_hunted |
 | `cat_moved.tres` | title: It Was Over There; section: Secrets; order: 11; trigger: cat_moved; times: 3 |
 | `cat_on_lap.tres` | title: Pinned; section: Secrets; order: 12; trigger: cat_on_lap |
 | `cat_petted.tres` | title: An Audience with the Cat; section: Secrets; order: 10; trigger: cat_petted; times: 7 |
 | `cold_ponder.tres` | title: The Cold Ponder; section: Secrets; order: 0; trigger: vision:any; needs: fire_out |
+| `crystals.tres` | title: In Tune, More or Less; section: Secrets; order: 49; trigger: crystal_rung |
 | `dawn_chair.tres` | title: Accidentally Morning; section: Secrets; order: 3; trigger: time:morning; needs: seated |
 | `dragon.tres` | title: The Tiny Dragon; section: Smoke; order: 5; needs: found:smoke/dragon |
 | `dragon_ring.tres` | title: Professional Pride; section: Smoke; order: 6; trigger: dragon_puffed |
@@ -505,7 +527,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `keepsake.tres` | title: Finders, Keepers; section: Secrets; order: 25; trigger: keepsake |
 | `keepsakes_all.tres` | title: The Water Would Like a Word; section: Secrets; order: 26; trigger: keepsakes_all |
 | `leapfrog.tres` | title: A Ring Through a Ring; section: Smoke; order: 2; needs: found:smoke/leapfrog |
+| `little_land.tres` | title: Regarded Highly; section: Secrets; order: 52; trigger: land_statue |
 | `lullaby.tres` | title: Lullaby for a Fireplace; section: Melodies; order: 0; trigger: melody:lullaby |
+| `mandrake.tres` | title: It Said Not To; section: Secrets; order: 53; trigger: mandrake_woken |
 | `mirror_insult.tres` | title: An Honest Opinion; section: Secrets; order: 29; trigger: mirror_insult |
 | `moon_caps.tres` | title: Moon Caps; section: Visions; order: 1; trigger: trip:moon_caps |
 | `mossback.tres` | title: Mossback; section: Elixirs; order: 4; trigger: packed:mossback |
@@ -534,6 +558,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `sobered.tres` | title: The Clear Note; section: Visions; order: 5; trigger: sobered |
 | `star_tincture.tres` | title: Star Tincture; section: Visions; order: 2; trigger: trip:star_tincture |
 | `starflower.tres` | title: Starflower; section: Elixirs; order: 10; trigger: tea:starflower |
+| `storm_fed.tres` | title: Reduced Thunderstorm; section: Secrets; order: 54; trigger: storm_fed |
 | `storm_hammock.tres` | title: Front Row to the Weather; section: Secrets; order: 2; needs: seated:hammock, weather:thunderstorm |
 | `the_ascending_toad.tres` | title: The Ascending Toad; section: Constellations; order: 4; trigger: constellation:the_ascending_toad |
 | `the_idle_king.tres` | title: The Idle King; section: Constellations; order: 0; trigger: constellation:the_idle_king |
@@ -1262,6 +1287,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `pour(mug: Tankard, seconds: float) -> void`
 - Tuning: `HANDLE_OPEN = deg_to_rad(75.0)`, `HANDLE_SECONDS = 0.25`, `FALL_SECONDS = 0.16`
 
+**`bottle_ship.gd`** BottleShip < Node3D: A ship in a bottle, under way. Its sea follows the wind outside, a breath on the glass fills its sails, and now and then it passes a lighthouse, or somebody large comes up for air.
+- Methods: `height(x: float, z: float) -> float`, `perform(action: StringName, _args: Array, mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `light_passed() -> float`
+- State: `miles: float`, `rough: float`
+- Tuning: `LEVEL = 0.105`, `CALM_WIND = 0.4`, `STORM_WIND = 4.0`, `SPEED = Vector2(0.05, 0.16)`, `PUFF_SECONDS = 7.0`, `MILES_BETWEEN_LIGHTS = 26.0`, `MILES_IN_SIGHT = 5.0`, `LIGHT_FROM = 0.095`, `LIGHT_TO = -0.165`, `WHALE_GAP = Vector2(50.0, 130.0)`, `WHALE_FOR_WATCHERS = Vector2(12.0, 35.0)`, `WHALE_SECONDS = 6.0`
+
+**`bottled_storm.gd`** BottledStorm < Node3D: A flask with some lightning in it. The bolts follow a finger on the glass, it can be let go all at once, and only a real thunderstorm fills it up again.
+- Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`
+- State: `charge: float`
+- Tuning: `LEAST = 0.12`, `LEAK = 0.02`, `PER_LIGHTNING = 0.14`, `LET_GO = 0.30`, `REACH = Vector2(0.066, 0.066)`, `PIXELS = 0.00042`
+
 **`brass_bell.gd`** BrassBell < Node3D: Ringing it clears every effect: one clear note that washes over the room.
 - Methods: `perform(_action: StringName, _args: Array, _mine: bool) -> void`
 - Tuning: `WAVE_SIZE = 14.0`, `WAVE_SECONDS = 2.0`
@@ -1273,6 +1308,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `MOVE_GAP = Vector2(80.0, 200.0)`, `RETRY_SECONDS = 4.0`, `PRIVACY = 1.3`, `LAP_AFTER = 25.0`, `ON_ROBE = Vector2(0.24, 0.14)`, `CALM_HASTE = 3.0`, `LAP_PATIENCE = 25.0`, `HOP_SECONDS = 0.75`, `HOP_HEIGHT = 0.55`, `SMOKE_SIGHT = 4.5`, `PAW_REACH = 0.95`, `AWAKE_SECONDS = 6.0`, `STROKE_SECONDS = 1.35`, `REACH_SECONDS = 0.5`, `WITHDRAW_SECONDS = 0.5`, `SCRATCH_EVERY = 3`, `SCRATCH_SECONDS = 0.9`, `SCRATCH_SIZE = 0.011`, `FIRST_STROKE_AFTER = 0.4`, `STROKE_FROM = 0.225`, `STROKE_TO = -0.22`, `STROKE_SIDE = 0.035`, `ENOUGH_STROKES = 12`, `THEIR_NEXT = 5.0`, `CONTENT_PER_STROKE = 0.3`, `CONTENT_SECONDS = 40.0`, `SILENT_DB = -50.0`, `PURR_DB = -16.0`
 
 **`chessboard.gd`** Chessboard < Node3D: A game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. Only to look at for now. Every piece is its own node and knows its square (metadata "square", empty when taken), so it could be played one day. There is a cushion on either side to sit on.
+
+**`crystals.gd`** Crystals < Node3D: Eight crystals in a bed of pebbles, tuned like the strings of the lute. A touch makes one ring, the lute makes them all ring along, and they grow a little for the attention.
+- Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`, `choose(step: int) -> void`
+- State: `chosen: int`, `grown: float`
+- Tuning: `GROWTH_PER_RING = 0.004`, `SMALL = 1.2`, `LARGE = 1.5`, `FADE_SECONDS = 2.6`, `PIXELS_PER_STEP = 90.0`
 
 **`fireplace.gd`** Fireplace < Node3D: Lit by a spark from the wand and snuffed by a gust from it, or with water. Light, sound and embers follow the flames; the window frost listens to Events.fire_changed.
 - Exports: `lit: bool = true`
@@ -1311,6 +1351,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `is_possible() -> bool`, `open() -> void`, `close() -> void`, `get_picture() -> Texture2D`, `hold() -> void`, `go_back() -> void`, `follow(name_of_film: String, at: float, plays: bool) -> void`, `go_own_way() -> void`, `sound_like(volume: float, pan: float, tone: float) -> void`, `show_film(wanted: bool) -> void`, `focus() -> void`, `take_input(event: InputEvent) -> void`
 - State: `playing: bool`, `color: Color`, `ready_to_show: bool`, `cursor: Vector2`, `address: String`, `film: String`, `film_at: float`, `in_ad: bool`
 - Tuning: `APART = 1.5`, `JUMP_PAUSE = 4.0`, `LOAD_PATIENCE = 12.0`, `ZOOM = 1.6`, `CURSOR_SPEED = 1.25`
+
+**`little_land.gd`** LittleLand < Node3D: A little land under glass, with a day of four minutes, weather of its own and seven inhabitants. They have noticed that somebody very large looks in from time to time, and are building something.
+- Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `daylight() -> float`, `statue_parts() -> int`, `path(place: float) -> Vector3`, `ground(x: float, z: float) -> float`
+- State: `hour: float`, `sky: Weather`, `visits: int`
+- Tuning: `DAY_SECONDS = 240.0`, `WHEEL_STEP = 0.035`, `SKY_GAP = Vector2(45.0, 110.0)`, `SECONDS_BETWEEN_VISITS = 20.0`, `WAVE_AFTER = 1.3`, `WAVE_SECONDS = 4.5`, `WALK_SPEED = 0.016`, `BRIDGE = Vector2(0.158, 0.362)`, `HURRY = 0.020`
 
 **`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
 - Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
@@ -1382,6 +1427,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`small_door.gd`** SmallDoor < Node3D: Somebody lives behind the wall. They only receive visitors of a reasonable size.
 - Tuning: `SMALL_ENOUGH = 0.45`, `ANSWER_SECONDS = 1.1`, `VISIT_SECONDS = 9.0`, `PEEK_ANGLE = -0.22`, `OPEN_ANGLE = -1.9`, `WINDOW_GLOW = 2.2`
+
+**`specimens.gd`** Specimens < Node3D: Five jars with labels. Hardly anything in them agrees with being a specimen.
+- Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `choose(step: int) -> void`
+- State: `chosen: Jar`
+- Tuning: `PIXELS_PER_STEP = 160.0`, `GLIDE = 5.0`, `CHATTER_GAP = Vector2(70.0, 200.0)`
 
 **`table_lantern.gd`** TableLantern < Node3D: The lantern on the balcony table. A flick of the wand lights it and puts it out, nothing else does, and it stays that way.
 - Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`
@@ -1643,7 +1693,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `launcher/backdrop.gdshader` | The valley, drifting slowly, darker where there is something to read. | drift, room |
 | `launcher/title.gdshader` | Letters that gather out of smoke, and go back to it. | shown, gone |
 | `lute/note_mote.gdshader` | A small colored light. |  |
-| `materials/blown_glass.gdshader` | Thin blown glass: hardly there from the front, clear at the edge, with a bright reflection. | tint, body, edge |
+| `materials/blown_glass.gdshader` | Thin blown glass: hardly there from the front, clear at the edge, with a bright reflection. | tint, body, edge, shine |
 | `materials/candle_flame.gdshader` | A small flame on a wick: blue at its foot, clear around the wick, white and gold above, with a tip that wanders. Every flame is four points that all lie on the wick; this spreads them out toward whoever looks. UV is the corner (0 to 1), UV2 the width and height in meters. | white, gold, tip, foot, energy |
 | `materials/eyelid.gdshader` | The cat's eyelids: one furry shell around each eyeball, with an almond-shaped opening cut into it. To blink, its upper edge slides down to the lower one. |  |
 | `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
@@ -1663,6 +1713,20 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. The middle of the globe is the origin of the mesh. | screen, water, globe_radius, level, slosh, slosh_way |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
+| `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
+| `props/curiosities/crystal.gdshader` | A crystal one can almost look into: cloudy at the foot, clear at the tip, with a light of its own that swells when it rings. Each has its color per instance. |  |
+| `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. |  |
+| `props/curiosities/little_cloud.gdshader` | A cloud for the little land, soft at the edge. `there` lets it gather and dissolve. |  |
+| `props/curiosities/little_land.gdshader` | The little land and everybody in it, in the light of its own sun. The room's light only just reaches it. White paint takes the color of a coat. |  |
+| `props/curiosities/little_pond.gdshader` | The pond of the little land: sky in it, rings from the rain, ice when it snows. |  |
+| `props/curiosities/little_rain.gdshader` | One drop of rain, or one flake of snow, over the little land. | color, round_, bright |
+| `props/curiosities/little_sky.gdshader` | The far side of the glass, where the sky of the little land is. The near side stays clear. |  |
+| `props/curiosities/little_star.gdshader` | Sun and moon of the little land. | color, strength |
+| `props/curiosities/little_window.gdshader` | Windows of the little land: dark glass by day, lamps behind them in the evening. |  |
+| `props/curiosities/specimen.gdshader` | Soft things in jars, which have not been told that they are specimens. Whatever hangs low sways. |  |
+| `props/curiosities/specimen_liquid.gdshader` | Whatever they are kept in. Darker where one looks through more of it. |  |
+| `props/curiosities/storm.gdshader` | Lightning in a flask. One quad that faces the eyes; every bolt runs from the knob in the middle to the glass, and most of them prefer the finger on the other side of it. | charge, finger, touched, burst, clock |
+| `props/curiosities/tuesday.gdshader` | Last Tuesday, as far as it could be saved: a gray afternoon with a little rain, turning slowly. One quad that faces the eyes, cut to the shape of the jar. |  |
 | `props/egg.gdshader` | The shell of the egg: scales in rows, and now and then a light behind them with something curled up in it. | shell_dark, shell_pale, speck, ember, glow, stir, tall |
 | `props/jar_universe.gdshader` | A jar with a universe in it. The mesh is only the glass: every pixel looks through it. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, window_glow, middle, reach |
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
@@ -1781,4 +1845,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-176 scripts, 145 scenes, 65 shaders, 67 interactables, 263 data files.
+181 scripts, 150 scenes, 79 shaders, 72 interactables, 269 data files.

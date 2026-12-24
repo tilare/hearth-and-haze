@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"storm_fed"
+section = 5
+order = 54
+title = "Reduced Thunderstorm"
+riddle = "There is a flask that runs dry in good weather. Give it bad weather."
+text = "The storm outside went on until the one on the shelf was full. The Wizard now owns more lightning than anybody should who sits that close to a keg."
+trigger = &"storm_fed"

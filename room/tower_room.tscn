@@ -160,6 +160,11 @@
 [ext_resource type="PackedScene" path="res://props/garden_chair.tscn" id="garden_chair_48"]
 [ext_resource type="PackedScene" path="res://props/window_seat.tscn" id="window_seat_48"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_sage.res" id="cushion_sage_48"]
+[ext_resource type="PackedScene" path="res://props/bottle_ship.tscn" id="bottle_ship_50"]
+[ext_resource type="PackedScene" path="res://props/bottled_storm.tscn" id="bottled_storm_50"]
+[ext_resource type="PackedScene" path="res://props/crystals.tscn" id="crystals_50"]
+[ext_resource type="PackedScene" path="res://props/little_land.tscn" id="little_land_50"]
+[ext_resource type="PackedScene" path="res://props/specimens.tscn" id="specimens_50"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhn1t"]
 size = Vector3(1.5, 1.7, 0.02)
@@ -1179,3 +1184,18 @@ transform = Transform3D(-0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, -0.906308
 
 [node name="WindowSeat" parent="Props" instance=ExtResource("window_seat_48")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9597979, 0, -3.9597979)
+
+[node name="BottleShip" parent="Props" instance=ExtResource("bottle_ship_50")]
+transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.15507, 1.6, 3.16309)
+
+[node name="BottledStorm" parent="Props" instance=ExtResource("bottled_storm_50")]
+transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 2.93484, 1.6, 4.33399)
+
+[node name="Crystals" parent="Props" instance=ExtResource("crystals_50")]
+transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.1413, 2.1, 3.17774)
+
+[node name="LittleLand" parent="Props" instance=ExtResource("little_land_50")]
+transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 3.33032, 1.6, 4.01162)
+
+[node name="Specimens" parent="Props" instance=ExtResource("specimens_50")]
+transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 3.16187, 2.1, 4.15348)

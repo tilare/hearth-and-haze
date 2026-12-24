@@ -13,8 +13,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/009.res" id="round_009"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/013.res" id="round_013"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/014.res" id="round_014"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/015.res" id="round_015"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/016.res" id="round_016"]
@@ -39,16 +37,13 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/035.res" id="round_035"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/036.res" id="round_036"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/037.res" id="round_037"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/038.res" id="round_038"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="round_040"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="32_ursiq"]
 [ext_resource type="Script" path="res://room/sway.gd" id="39_aavr1"]
 [ext_resource type="Script" path="res://room/slow_turn.gd" id="43_u72me"]
 [ext_resource type="Script" path="res://room/daylight.gd" id="45_4sdxl"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_e546i"]
-size = Vector3(1.18, 0.425, 0.5)
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/curio_shelf.res" id="made_curio_shelf"]
 
 [node name="Furnishings" type="Node3D" unique_id=1713065593]
 
@@ -155,11 +150,13 @@ mesh = ExtResource("round_010")
 mesh = ExtResource("round_011")
 
 
-[node name="Remedies1" type="MeshInstance3D" parent="." unique_id=908096467]
-mesh = ExtResource("round_012")
+[node name="Curios1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.25237, 1.6, 3.26296)
+mesh = ExtResource("made_curio_shelf")
 
-[node name="Remedies2" type="MeshInstance3D" parent="." unique_id=58343663]
-mesh = ExtResource("round_013")
+[node name="Curios2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 3.26296, 1.6, 4.25237)
+mesh = ExtResource("made_curio_shelf")
 
 [node name="Notice" type="MeshInstance3D" parent="." unique_id=1877504199]
 mesh = ExtResource("round_014")

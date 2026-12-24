@@ -659,4 +659,30 @@ jobs.fireworks = () => {
     for (let i = 0; i < 260; i++) mix(b, noiseHit(.005, 260, 900, 3000), .5 + 3.2 * rnd() ** .8, .07 * rnd(), rnd() * 1.6 - .8); for (const c of b) c.set(lp(Float32Array.from(c), 1900));
   }, .5, 1.3);
 };
+jobs.shelves = () => {
+  const { hump, air, out, bubble } = kit27();
+  const sum = (d, L, k) => mono(d, t => L.reduce((a, [f, g, q]) => a + g * Math.sin(TAU * f * t) * Math.exp(-t * (q || k)), 0) * Math.min(1, t * 400));
+  // the lowest crystal, a wet finger on a glass that was struck: the first string of the lute an octave up
+  out('crystal_ring', 4.2, .34, b => { const f = hz(69); mix(b, sum(4, [[f, 1, 1.1], [f * 1.003, .6, 1.2], [f * 2.01, .28, 2.0], [f * 3.9, .10, 5], [f * 5.8, .05, 9]], 2), 0, .8); mix(b, mono(3.4, t => Math.sin(TAU * f * t + .3 * Math.sin(TAU * 5 * t)) * hump(t, 0, .35, 3.4) ** 1.4), .02, .3, .3); mix(b, noiseHit(.006, 420, 1800, 6000), 0, .25); }, .35, 1.0);
+  // small water against wood and glass, a loop of 9 seconds
+  { const L = 9, b = buf(L + 1.5); for (let i = 0; i < 17; i++) { const t = i * L / 17 + rnd() * .3, d = .7 + .6 * rnd(); mix(b, air(d, u => hump(u, 0, .25 * d, d), u => 520 + 700 * rnd() ** 8 + 380 * hump(u, 0, .3 * d, d), 1.3), t, .5 + .5 * rnd(), rnd() * 1.4 - .7); }
+    for (let i = 0; i < 26; i++) mix(b, bubble(420 + 700 * rnd(), .05 + .05 * rnd()), rnd() * L, .10 + .14 * rnd(), rnd() * 1.2 - .6);
+    for (let i = 0; i < 4; i++) mix(b, lp(mono(.5, t => Math.sin(TAU * (150 + 22 * Math.sin(TAU * 1.6 * t)) * t) * hump(t, 0, .2, .5) * (.6 + .4 * Math.sin(TAU * 31 * t))), 700), 1 + i * 2.1 + rnd(), .10); save('effects/bottle_sea', wrap(b, L), .3, true); }
+  out('ship_breath', 2.4, .30, b => { mix(b, air(1.7, t => hump(t, 0, .4, 1.7), t => 700 + 500 * hump(t, 0, .5, 1.7), .9), 0, 1); mix(b, mono(1.4, t => Math.sin(TAU * 250 * t) * hump(t, 0, .4, 1.4) * .10), .1, 1); for (const t of [.7, .92, 1.2]) mix(b, lp(noiseHit(.09, 45, 90, 900), 700), t, .35); }, .1, .4);
+  out('whale_small', 4.6, .26, b => { mix(b, air(.8, t => hump(t, 0, .08, .8), t => 1900 - 900 * t, 1.2), .9, .55); let p = 0; mix(b, mono(3.2, t => { p += (330 + 130 * Math.sin(1.9 * t) - 40 * t) / SR; return (Math.sin(TAU * p) + .3 * Math.sin(2 * TAU * p)) * hump(t, 0, .9, 3.2); }), 1.2, .45, .2); }, .5, 1.1);
+  // seven very small people who are glad, all at once
+  out('land_hello', 2.6, .16, b => { for (let i = 0; i < 11; i++) { const p = 720 + 620 * rnd(), d = .22 + .30 * rnd(); mix(b, throat(d, u => p * (1 + .22 * Math.sin(Math.PI * u * 1.2)), between('e', 'a', 1.7 + .3 * rnd(), [160, 240, 320], [1, .6, .2]), { breath: .12, rough: .03, a: .03, r: .12 }), .02 + 1.5 * rnd(), .22, rnd() * 1.2 - .6); } }, .12, .4);
+  out('glass_tap', .5, .42, b => { for (const t of [0, .13]) mix(b, sum(.3, [[940, 1], [1510, .5], [2710, .2]], 36), t, .9); mix(b, noiseHit(.006, 400, 900, 5000), 0, .3); });
+  out('eye_roll', 1.5, .30, b => { for (let i = 0; i < 9; i++) mix(b, bubble(260 + 60 * i + 40 * rnd(), .09), .05 + i * .11, .5); mix(b, air(1.1, t => hump(t, 0, .5, 1.1) * .5, t => 380 + 300 * t, 3), 0, .8); });
+  out('drain_fright', 2.2, .36, b => { mix(b, air(.35, t => hump(t, 0, .04, .35), t => 900 - 1600 * t, 1.6), 0, 1); for (let i = 0; i < 16; i++) mix(b, bubble(180 + 420 * rnd(), .07 + .08 * rnd()), .12 + 1.5 * rnd() ** 1.6, .45 * rnd(), rnd() - .5); mix(b, mono(.4, t => Math.sin(TAU * (95 - 90 * t) * t) * Math.exp(-t * 9)), 0, .8); });
+  // a scream behind thick glass, which makes it nearly comical
+  out('mandrake', 3.6, .34, b => { const w = buf(3.6); mix(w, throat(2.9, u => 520 * (1 + .45 * Math.sin(Math.PI * Math.min(1, u * 1.25)) + .035 * Math.sin(TAU * 21 * u)), between('a', 'e', 1.35, [150, 200, 300], [1, .9, .5]), { breath: .25, rough: .16, sub: .15, a: .06, r: .5 }), .02, 1); for (const [k, c] of w.entries()) { lp(lp(c, 820), 1100); mix(b, c, 0, 1, k ? .2 : -.2); } }, .18, .4);
+  out('teeth_chatter', 2.8, .40, b => { let t = .02; while (t < 2.5) { const w = 3 + (rnd() * 6 | 0); for (let i = 0; i < w && t < 2.6; i++) { const f = 1250 + 500 * rnd(); mix(b, sum(.05, [[f, 1], [f * 1.83, .5], [f * .43, .5]], 120), t, .4 + .5 * rnd(), rnd() * .4 - .2); mix(b, noiseHit(.003, 700, 1500, 7000), t, .3); t += .055 + .05 * rnd(); } t += .16 + .2 * rnd(); } });
+  // rain on a window, a clock that has changed its mind, a spoon
+  out('tuesday', 6, .24, b => { for (let i = 0; i < 520; i++) mix(b, lp(noiseHit(.004 + .01 * rnd(), 330, 500, 4200), 2600), 5.4 * rnd(), .13 * rnd(), rnd() * 1.8 - .9); mix(b, air(5.8, t => hump(t, 0, 2.4, 5.8), t => 620, .8), 0, .16); for (let i = 0; i < 12; i++) { const t = .4 + i * .43 - .012 * i * i; mix(b, sum(.08, [[i % 2 ? 1700 : 2100, 1], [3300, .3]], 90).reverse(), t, .30); } for (const t of [2.3, 3.6]) mix(b, sum(.7, [[2380, 1], [3920, .5], [5400, .2]], 9), t, .10, .4); }, .3, .8);
+  // a hum with small crackles in it, a loop of 6 seconds
+  { const L = 6, b = buf(L + .5); mix(b, lp(mono(L, t => { const q = TAU * 100 * t; return (Math.sin(q) + .5 * Math.sin(2 * q) + .35 * Math.sin(3 * q) + .16 * Math.sin(5 * q)) * (.75 + .15 * Math.sin(TAU * t / 3) + .1 * Math.sin(TAU * t * 1.5)); }), 700), 0, .30);
+    for (let i = 0; i < 90; i++) { let t = rnd() * L; for (let k = 0; k < 1 + 5 * rnd(); k++) { mix(b, noiseHit(.002 + .003 * rnd(), 800, 1600, 8000), t % L, .20 * rnd(), rnd() * 1.2 - .6); t += .006 + .02 * rnd(); } } save('effects/storm_hum', wrap(b, L), .26, true); }
+  out('storm_crack', 3.4, .62, b => { mix(b, noiseHit(.05, 60, 700, 9000), 0, 1); for (let i = 0; i < 40; i++) mix(b, noiseHit(.003, 600, 1500, 8000), .01 + .5 * rnd() ** 2, .5 * rnd(), rnd() * 1.4 - .7); mix(b, lp(mono(2.6, t => nz() * Math.exp(-t * 2.4) * Math.min(1, t * 40)), 260), .03, 2.4); mix(b, mono(1.2, t => Math.sin(TAU * (70 - 14 * t) * t) * Math.exp(-t * 4)), .01, .8); }, .4, 1.1);
+};
 jobs[job]();

@@ -4,7 +4,7 @@ For Claude, in every future session. This file explains structure, connections a
 
 **Keep it true.** Any change to the game includes, in the same turn: update the sections here that it touches, then run `python dev/doc.py`. The check (`python dev/doc.py --check`, last step of `dev/tests.sh`) fails when the reference is stale, or when this file does not mention a script, shader or data folder, or names a path that is gone. It cannot tell whether an explanation is still right; that is up to you.
 
-Contents: 1 The idea · 2 Big picture · 3 Autoloads · 4 Scenes and geometry · 5 Interaction · 6 Player · 7 Held items · 8 Smoke · 9 Buzz and trips · 10 Time, weather, light · 11 Balcony · 12 Characters · 13 Music, lute, sound · 14 Stars and telescope · 15 Orb · 16 Grimoire and codex · 17 Menus and saving · 18 Look and performance · 19 What causes what · 20 Recipes · 21 Traps · 22 Kitchen and tea · 23 Bumps · 24 Magic lantern · 25 Chessboard · 26 Opening · 27 Wand · 28 Ward · 29 Fishing · 30 Aquarium · 31 Mirror · 32 The wizard's body · 33 Wardrobe · 34 Jar and egg · 35 Passers-by · 36 Painted models · **37 Art style (read before making any model)** · 38 Hot tub and terrace · 39 Launcher · 40 Settings, keys, DLSS · 41 Company (several players) · 42 Fireworks and chimneys
+Contents: 1 The idea · 2 Big picture · 3 Autoloads · 4 Scenes and geometry · 5 Interaction · 6 Player · 7 Held items · 8 Smoke · 9 Buzz and trips · 10 Time, weather, light · 11 Balcony · 12 Characters · 13 Music, lute, sound · 14 Stars and telescope · 15 Orb · 16 Grimoire and codex · 17 Menus and saving · 18 Look and performance · 19 What causes what · 20 Recipes · 21 Traps · 22 Kitchen and tea · 23 Bumps · 24 Magic lantern · 25 Chessboard · 26 Opening · 27 Wand · 28 Ward · 29 Fishing · 30 Aquarium · 31 Mirror · 32 The wizard's body · 33 Wardrobe · 34 Jar and egg · 35 Passers-by · 36 Painted models · **37 Art style (read before making any model)** · 38 Hot tub and terrace · 39 Launcher · 40 Settings, keys, DLSS · 41 Company (several players) · 42 Fireworks and chimneys · 43 Curiosities
 
 ## 1. The idea
 
@@ -56,7 +56,7 @@ A later autoload may use an earlier one in `_ready`, not the other way round.
 - Windows: 1.5 × 1.7, center y 1.95, at 315° (`Window`, a niche to sit in, see 5) and 45° (`Window2`, behind the hammock), mirrored across the arch; `Window` stands 0.38 m further out, at the outer face of the wall, and `NicheCut` goes down to the seat. Each is a cut in Shell (`WindowCut`, `WindowCut2`) plus a node with glass, frame, sill, body, Frost and Drops.
 - Balcony: see 11. Terrace with the hot tub: see 38.
 
-**Around the wall, clockwise:** arch 0° (boots on its west side) · lute 17° · bell 22° · universe in a jar 28° · window and hammock 45-50°, with the magic lantern's sheet hanging above the hammock · sky tapestry 67° · hearth and portrait 90° (the egg on the right end of its stone) · pipe stand and ring poster 113° · remedy shelves and apothecary table 127-142° · clock and house rules 157° · toad 160° · wardrobe 170° · orb 187° · mirror with hat and cloak 205° · self-turning book and star chart 210-217° · record player and moon phases 233° · stove 247° · kitchen counter and cabinet 262° · trinket shelf 277° · ladder 288° · plant 296° · window seat 315° · hourglass 337°. The high shelf with ladder runs from 217° to 292°. Exact transforms are in the reference.
+**Around the wall, clockwise:** arch 0° (boots on its west side) · lute 17° · bell 22° · universe in a jar 28° · window and hammock 45-50°, with the magic lantern's sheet hanging above the hammock · sky tapestry 67° · hearth and portrait 90° (the egg on the right end of its stone) · pipe stand and ring poster 113° · apothecary table 127-142°, above it the two shelves with the curiosities (43) · clock and house rules 157° · toad 160° · wardrobe 170° · orb 187° · mirror with hat and cloak 205° · self-turning book and star chart 210-217° · record player and moon phases 233° · stove 247° · kitchen counter and cabinet 262° · trinket shelf 277° · ladder 288° · plant 296° · window seat 315° · hourglass 337°. The high shelf with ladder runs from 217° to 292°. Exact transforms are in the reference.
 
 **On the floor:** the aquarium at (-3.1, 0, 0.65), where a trapdoor used to be. Keep the way around it free.
 
@@ -229,7 +229,7 @@ Draw and release → `player/smoke_tricks.gd` (`Mouth`) → a scene from `smoke/
 
 `codex/codex.gd` is the memory of the game. **Moments** happen once (`used:<id>`, `melody:<id>`, `sight:<id>`, `constellation:<id>`, or anything sent through `Events.happened`); **states** last (`fire_lit`, `music`, `time:<id>`, `weather:<id>`, `seated:<prop>`, `tripping`, `raven_here`, ...). Systems report lasting states with `Codex.set_state()`, ask with `Codex.holds()`, and react to moments through `Codex.moment_passed`. The file's header lists them all.
 
-A `codex/codex_entry.gd` in `codex/entries/` (81 in 6 sections) has a trigger moment and optional needed states. Characters, cat spots and visions use the same vocabulary, so one new state is available to all of them.
+A `codex/codex_entry.gd` in `codex/entries/` (87 in 6 sections) has a trigger moment and optional needed states. Characters, cat spots and visions use the same vocabulary, so one new state is available to all of them.
 
 `grimoire/grimoire.gd` is the book in hand (G). `grimoire/grimoire_page.gd` orders all pages; `grimoire/page_view.gd` draws them in SubViewports onto `grimoire/page.gdshader` and writes new entries by quill; `grimoire/section_emblem.gd` draws the emblems. It calls the player "The Wizard" and uses no pronoun except "they".
 
@@ -281,6 +281,10 @@ A `codex/codex_entry.gd` in `codex/entries/` (81 in 6 sections) has a trigger mo
 | A tap on the jar | A new star in it, for good; on its smallest world somebody taps back, see 34 |
 | Fire lit | Smoke out of the tower's own chimney, seen from outside, see 42 |
 | Clear night | Sooner or later fireworks over the village, characters remark, see 42 |
+| Lightning outside | The flask on the shelf fills up, see 43 |
+| Lute | Crystals of the same tones ring along, see 43 |
+| A touch on a crystal | Counts as a note: candles, jar, egg and fish answer |
+| Wind and rain outside | Waves and rain in the bottle with the ship |
 | Dragon crossing the valley | The egg wiggles and glows, characters remark, see 35 |
 | Fire out for long | The egg cools, stirs less and does not answer |
 | Meteor shower | Streaks, now and then a large one that lights the valley, character lines, codex |
@@ -508,7 +512,7 @@ One look for everything, asked for by the user: **smooth, rounded, chunky, paint
 7. Teal and amber glow only for magic and fire.
 8. Detail where one leans in or holds something (moons, stars, vines, rivets), calm surfaces elsewhere. Ornaments are moons, stars, waves and leaves.
 9. No stock models. They look like somebody else's game.
-10. Exceptions are few and meant: the prism beside the Prism Tabs (`materials/prism_glass.gdshader`), the small crystals in the geode, the `geometry` trip effect, flat paper and signs, what the shaders draw.
+10. Exceptions are few and meant: the prism beside the Prism Tabs (`materials/prism_glass.gdshader`), the small crystals in the geode, the eight tuned crystals (whose edges are still rounded), the `geometry` trip effect, flat paper and signs, what the shaders draw.
 
 **It is checked.** The test `style` in `dev/test12.gd` fails when a model has no paint (which is what a bare box is) or comes from a stock pack, and `dev/doc.py --check` fails when a shader draws facets. Neither can tell whether something is pretty: photograph it.
 
@@ -525,7 +529,7 @@ A model with parts that move or change color needs a mesh per part, on the node 
 
 **Living things** (cat, toad, skull, raven) are sculpted in `dev/props36/make_alive.py` with `dev/props36/sdf.py`: soft bodies joined into each other (`ell`, `cap`, `chain`, `join`, `cut`, `mirror`), turned into a mesh by `skin`, with fur, hide or single feathers on top. The user found plain rounded balls "made out of Play-Doh": a body needs bones, creases and a surface.
 
-**Other groups:** `make_wardrobe.py`, `make_valley.py`, `make_tea.py` (jars, tea), `make_brew.py` (keg and the buds on the tray), `make_plant.py` (its leaf), `make_terrace.py` (railings, terrace, hot tub, duck, mushrooms), `make_small.py` (boots, socks, floor cushions, music notes), `make_tower.py` (tower outside, watchtower). If one group fails, those after it are built from old data: look at `git status` afterwards. `shell()` guesses which side is out; if a thin one looks like glass, give it `inward=True`. `WHO=a,b` makes only some functions of a group, but then `out/place_<group>.json` holds only those: run the whole group once at the end. `dye.py` turns a material into any muted color by tint.
+**Other groups:** `make_wardrobe.py`, `make_valley.py`, `make_tea.py` (jars, tea), `make_brew.py` (keg and the buds on the tray), `make_plant.py` (its leaf), `make_terrace.py` (railings, terrace, hot tub, duck, mushrooms), `make_small.py` (boots, socks, floor cushions, music notes), `make_tower.py` (tower outside, watchtower), `make_curios.py` (43). If one group fails, those after it are built from old data: look at `git status` afterwards. `shell()` guesses which side is out; if a thin one looks like glass, give it `inward=True`. `WHO=a,b` makes only some functions of a group, but then `out/place_<group>.json` holds only those: run the whole group once at the end. `dye.py` turns a material into any muted color by tint.
 
 **The converter,** for shapes that are fine but hard: `dev/dump36.gd` writes the meshes of a scene to `dev/props36/in/`, `dev/props36/round.py` recognizes boxes, rods, turned shapes and rings, rounds and paints them, `dev/build36.gd` saves them in `assets/models/rounded/`, and `dev/props36/patch.py` puts them in. `bash dev/round36.sh props__cat` runs it for one scene, without a name for all (about a minute); afterwards it puts the hand-made models and the candle flames back on top. `bash dev/moving36.sh` does the same for fish, water plants, rod, dragon and witch. A scene built anew by an old build script comes out faceted: dump it again (`dump36.gd -- props/thing.tscn`) and convert it.
 
@@ -639,3 +643,18 @@ By request of the user: up to four, over Steam, with a code of four characters, 
 - Every household has its habits: more of them have a fire in the evening and in the cold (`busy`).
 - The tower's own chimney is `Far/Smoke` in `room/tower_outside.tscn` and follows `fire_lit`.
 - Pictures: `village50 <time> [weather]` in `dev/shot50.gd`.
+
+## 43. Curiosities
+
+By request of the user, in place of two shelves with blank jars and pans: two carved shelves (`Curios1`, `Curios2` in `room/furnishings.tscn`) above the apothecary table, with five things to lean into. All are personal discoveries on top of one shared room: what is done to them everybody sees.
+
+- **Building:** models in `dev/props36/make_curios.py` (`bash dev/made36.sh curios`), scenes written as text by `python dev/shelves50.py`, which also places them in the room. It may run again, but overwrites hand edits in the five scenes. Shaders and materials in `props/curiosities/`: `crystal.gdshader`, `bottle_sea.gdshader`, `eye.gdshader`, `specimen.gdshader` (soft things that sway), `specimen_liquid.gdshader`, `tuesday.gdshader`, `storm.gdshader`, and for the little land `little_land.gdshader`, `little_sky.gdshader`, `little_cloud.gdshader`, `little_pond.gdshader`, `little_window.gdshader`, `little_star.gdshader` (sun and moon) and `little_rain.gdshader` (snow too). Glass is `clear_glass.tres` there. Some shaders repeat measures of the models (`LEVEL` of the sea, `RADIUS` of the eye, the outline of flask and jar).
+- **Glass is never thinned out** (`TOL` 0 in `dev/props36/slim.py`): long thin triangles show as streaks in it.
+- **Crystals** (`props/crystals.gd`, id `crystals`): eight, tuned like the strings of the lute (`TUNING` belongs to the notes in `dev/audio.js`). Wheel, A/D or mouse choose, a click rings one and sends `Events.note_played`; when the lute plays, they ring along. Every ring lets them grow (`crystals_grown`). One sample, played at eight speeds.
+- **Ship in a bottle** (`props/bottle_ship.gd`, id `bottle_ship`): the S.S. Unlikely. `height()` is in the script and in `bottle_sea.gdshader`: **change both.** Waves and speed follow `Climate.air`; a click blows into the sails. `ship_miles` is the log and decides alone when the lighthouse passes. The whale is sent by the host, sooner while somebody watches.
+- **Little land** (`props/little_land.gd`, id `little_land`): a day of 240 s, light, clouds, rain and snow of its own (`little_light.gdshaderinc`, shared by all its materials, which the script feeds). The wheel hurries the day, a click changes the weather. `path()`, `ground()`, `BRIDGE` and `HOUSES` repeat `make_curios.py`: **change both.** Seven inhabitants walk, go home at night, wave at whoever looks in, and build a statue in four parts, which grows with visits (`land_visits`, `PARTS_AT`).
+- **Specimens** (`props/specimens.gd`, id `specimens`): an eye that looks at whoever is nearest, something from the drain, a mandrake, the teeth of the previous tenant, and last Tuesday. The close-up glides from jar to jar; a tap wakes each in its own way. The teeth chatter now and then by themselves.
+- **Bottled lightning** (`props/bottled_storm.gd`, id `bottled_storm`): bolts follow the finger (the mouse). A click lets it go and costs charge, which only lightning outside gives back (`Events.lightning_flashed`; saved as `storm_charge`). The bolts fade into each other instead of flickering, and the flash obeys `Settings.flashing`.
+- Moments: see the header of `codex/codex.gd`. Sounds: job `shelves` in `dev/audio.js`; loudness `dev/meter50.gd`.
+- Cost (`dev/perf50.gd`, 2026-12-24, 2560x1440): across the room 0.2 ms on Max Beauty, at the table 0.4, leaning into the little land 0.5.
+- Test: `curios` in `dev/test15.gd`, and `room` in `dev/test14.gd` for company. Pictures in `dev/shot50.gd`: `row50 <time>`, `curio50 <time> <node> [weather]`, `land50 <time>`, `jars50 <time>`, `sea50 <time> <weather>`.

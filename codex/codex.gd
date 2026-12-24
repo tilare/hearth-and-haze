@@ -20,7 +20,10 @@ extends Node
 ##   caught_odd, caught_fish, caught:<id> (off the end of the line), fish_kept, globe_full,
 ##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
 ##   star_made (in the jar), sky_tapped, egg_wiggled, egg_glowed, egg_answered, egg_excited,
-##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view).
+##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
+##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
+##   drain_startled, mandrake_woken, teeth_answered, tuesday_again, storm_let_go, storm_fed
+##   (the curiosities on the shelves).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch),

@@ -66,7 +66,7 @@ func run() -> void:
 			if a.id == &"" or a.prompt == "": ok(false, "blank on " + str(a.get_parent().name))
 			var t: Vector3 = a.get_node("Shape").global_position; var spots := 0; var spot := Vector3.ZERO
 			for i in 24:
-				for r in [.7,1.0,1.3]:
+				for r in [.7,1.0,1.3,1.55]:
 					var q := Vector3(t.x+sin(i*TAU/24)*r, .03, t.z+cos(i*TAU/24)*r)
 					var tub: Node3D = main.get_node("TowerRoom/Props/HotTub")
 					if Vector2(q.x-tub.position.x, q.z-tub.position.z).length() < .8: q.y = .2
@@ -93,7 +93,7 @@ func run() -> void:
 				await ticks(1)
 				if a.enabled and (seen.is_empty() or seen[-1] != a.id): ok(false, "E did not trigger %s, seen %s, looking at %s from %s" % [a.id, str(seen[-1]) if seen else "", str(pl.get_node("Head/Camera/Interactor").focused), str(pl.position)])
 			pl.respawn(); await ticks(300 if a.id in [&"record_player", &"keg"] else 60); root.get_node("Events").put_away_requested.emit(); await ticks(70); if root.get_node("Trips").is_active(): root.get_node("Events").sober_requested.emit(); await ticks(150)
-		ok(list.size() == 68, "68 interactables, found %d" % list.size())
+		ok(list.size() == 73, "73 interactables, found %d" % list.size())
 		# pause
 		var ev := InputEventAction.new(); ev.action = "pause"; ev.pressed = true; root.push_input(ev); await process_frame
 		ok(paused and main.get_node("PauseMenu").visible, "Esc pauses")

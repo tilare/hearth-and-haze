@@ -38,3 +38,22 @@ func fire50(a) -> void:
 		for o in F._pool: o.put_out()
 		F.begin(5, t); await secs(4.2); await snap("fs_%d" % int(t))
 	F.begin(5, F.plan[-1].time-5.0); await secs(3.0); await snap("fs_end"); await secs(7.0); await snap("fs_willow"); await cam33(V(.5,1.6,1.0), V(-4,1.8,-20), 75, "fs_room")
+# the curiosities, as one sees them leaning in: curio50 <time> <node> [weather]; land50 for the little land by hour and weather
+func lean50(n: Node3D, name_: String, z := 1.0) -> void:
+	var l: Node3D = n.get_node("LeanIn"); var t := l.global_transform; await cam33(t.origin, t.origin - t.basis.z, l.fov*z, name_)
+func curio50(a) -> void:
+	await calm(a[0], a[2] if a.size() > 2 else "clear"); main.get_node("Hud").hide(); var n = N(a[1]); n.get_node("LeanIn").active = true; await secs(1.5); await lean50(n, "cu_%s_%s" % [a[1], a[0]]); await secs(1.0); await lean50(n, "cu_%s_%s_near" % [a[1], a[0]], .5)
+func land50(a) -> void:
+	await calm(a[0], "clear"); main.get_node("Hud").hide(); var n = N("LittleLand"); n.visits = 9; n._show_statue(); var i := 0
+	for x in [[.5,0],[.72,0],[.0,0],[.45,2],[.4,3],[.02,3]]:
+		n.hour = x[0]; n.sky = x[1]; n._next_sky_in = 99.0; n._settle(); await secs(3.2); n.hour = x[0]; await lean50(n, "la_%d" % i); i += 1
+	n.hour = .45; n.sky = 0; n._settle(); n._watched_for = 0.0; await secs(2.2); await lean50(n, "la_wave", .35)
+func jars50(a) -> void:
+	await calm(a[0], "clear"); main.get_node("Hud").hide(); var n = N("Specimens"); n.get_node("LeanIn").active = true
+	for i in 5:
+		n.chosen = i; await secs(1.6); await lean50(n, "ja_%d" % i, .6); n.perform(&"tap", [i], false); await secs([.3,1.0,1.0,.4,2.0][i]); await lean50(n, "ja_%d_t" % i, .6)
+func row50(a) -> void:
+	await calm(a[0], a[1] if a.size() > 1 else "clear"); main.get_node("Hud").hide(); var r := V(3.35,1.85,3.35); await cam33(V(1.3,1.62,1.3),r,62,"ro_a_"+a[0]); await cam33(V(2.3,1.62,1.5),r+V(.5,.0,-.5),55,"ro_b_"+a[0]); await cam33(V(1.5,1.62,2.5),r+V(-.4,0,.5),55,"ro_c_"+a[0]); await cam33(V(0,1.7,0),r-V(0,.3,0),80,"ro_d_"+a[0])
+func sea50(a) -> void:
+	await calm(a[0], a[1]); main.get_node("Hud").hide(); var n = N("BottleShip"); await secs(4.0); n.miles = 26.0*2+2.0; n.perform(&"whale", [], false); await secs(2.9); await lean50(n, "se_%s" % a[1]); n.miles = 26.0*2+3.4; await secs(.2); await lean50(n, "se_%s_b" % a[1])
+	var c = N("Crystals"); c.grown = 1.0; c._grow(); for i in [1,4,7]: c._ring(i, 1.0); await lean50(c, "se_ring"); var s = N("BottledStorm"); s.charge = 1.0; s._touched = 0.0; await secs(.5); await lean50(s, "se_storm"); s._burst = 1.0; await lean50(s, "se_burst")

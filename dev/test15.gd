@@ -62,3 +62,32 @@ func t_fireworks() -> void:
 	pl.global_position = V3(-1.0,.02,-8.0); var cam = pl.get_node("Head"); pl.rotation.y = 0.0; await secs(6.0); ok(&"saw:fireworks" in seen, "seen"); ok(F._pool.any(func(o): return not o.is_free()), "something in the air")
 	F.elapsed = F.plan[-1].time + 8.0; F._index = F.plan.size(); await secs(2.0); ok(F.elapsed < 0 and not cx.holds(&"fireworks") and F._next > 800, "over"); await secs(9.0); ok(F._pool.all(func(o): return o.is_free()), "and dark again")
 	F.take_state([7, 30.0]); ok(F.elapsed == 30.0 and F._index > 5, "whoever comes late sees the rest")
+# The curiosities on the shelves: crystals, ship, little land, specimens, lightning.
+func t_curios() -> void:
+	var cx = root.get_node("Codex"); var seen := []; cx.moment_passed.connect(func(m): seen.append(m)); var said := []; E.lean_described.connect(func(t): said.append(t)); var notes := []; E.note_played.connect(func(s, _f): notes.append(s)); var P = root.get_node("Party").room; pl.global_position = V3(1.5,.02,1.5)
+	var c = N("Crystals"); ok(c._crystals.size() == 8 and c.TUNING.size() == 8 and c.TEXTS.size() == 8, "eight crystals"); c._lean.active = true; ok(said[-1] == c.TEXTS[0], "described"); c.choose(1); c.choose(1); c._point(Vector2(100,0)); ok(c.chosen == 3 and said[-1] == c.TEXTS[3], "chosen by wheel and mouse"); for i in 9: c.choose(1)
+	ok(c.chosen == 7, "ends at the last"); c._lean.confirmed.emit(); ok(notes == [7] and &"crystal_rung" in seen and c._ringing[7] == 1.0 and c.grown > 0.0, "it rings and grows"); E.note_played.emit(2, Vector3.ZERO); ok(c._ringing[2] > .5 and c._ringing[3] == 0.0, "answers the lute"); await secs(3.0); ok(c._ringing[7] == 0.0, "and fades"); c._lean.active = false
+	var s = N("BottleShip"); var shader: String = s._sea.shader.code; s._lean.active = true; await secs(.3); ok("miles" in said[-1] or "Lighthouse" in said[-1], "the log"); ok("LEVEL = 0.105" in shader and absf(s.LEVEL - .105) < .0001, "one sea level"); var m: float = s.miles; await secs(1.0); var slow: float = s.miles - m; s._lean.confirmed.emit(); m = s.miles; await secs(1.0); ok(s.miles - m > slow * 1.5 and &"ship_blown" in seen, "a breath makes it faster")
+	var top := 0.0; for i in 40: await process_frame; top = maxf(top, absf(s._ship.position.y - s.LEVEL))
+	ok(top > .0002 and top < .012, "it rides the waves (%.4f)" % top); s._whale_in = .1; await secs(1.0); ok(s._whale.visible and &"bottle_whale" in seen, "a whale"); await secs(6.0); ok(not s._whale.visible, "gone again")
+	s.miles = s.MILES_BETWEEN_LIGHTS * 3 + 2.5; await secs(.1); ok(s._island.visible and s.light_passed() < 1.0, "a lighthouse"); s.miles += 6.0; await secs(.1); ok(not s._island.visible, "passed"); s._lean.active = false
+	for x in s._ship.find_children("*","MeshInstance3D",true,false): for v in x.mesh.surface_get_arrays(0)[0]: var q: Vector3 = s.to_local(x.global_transform*v); if Vector2(q.y-.15, q.z).length() > .108: ok(false, "the ship sticks out of the bottle at %s" % q); break
+	var l = N("LittleLand"); l._next_sky_in = 99.0; l.sky = 0; l.hour = .5; l._settle(); await secs(.2); ok(l.daylight() > .95 and l._sun.visible and not l._moon.visible, "noon"); l._lean.active = true; ok(l.visits == 1 and l.statue_parts() == 1, "a visit"); await secs(2.0); ok(&"land_waved" in seen, "they wave"); l._lean.wheel_turned.emit(1); ok(absf(l.hour - .5) > .03, "hurried")
+	l._lean.active = false; l._lean.active = true; ok(l.visits == 1, "blinking is not a visit"); for i in 6: l._lean.active = false; l._since_visit = 99.0; l._lean.active = true
+	ok(l.statue_parts() == 4 and &"land_statue" in seen and l._statue.all(func(x): return x.visible), "the statue is finished")
+	l._lean.confirmed.emit(); l._lean.confirmed.emit(); ok(l.sky == 2 and &"land_weather" in seen, "rain"); l._settle(); await secs(.3); ok(l._drops.emitting and not l._flakes.emitting, "drops"); l.sky = 3; l._settle(); await secs(.3); ok(l._flakes.emitting and l._snow == 1.0, "snow")
+	l.hour = 0.0; ok(l.daylight() < .05, "midnight"); for i in l._folk.size(): l._places[i] = l.HOMES[i]; l._spots[i] = l.path(l.HOMES[i])
+	await secs(5.0); ok(l._folk.all(func(x): return not x.visible), "everybody is home"); l._lean.active = false; l.hour = .4; await secs(2.5); ok(l._folk.all(func(x): return x.visible), "and up again")
+	var land: Array = l.find_child("Ground",true,false).mesh.surface_get_arrays(0)[0]; var worst := 0.0
+	for i in 40:
+		var p: Vector3 = l.path(i/40.0); if i/40.0 > l.BRIDGE.x - .02 and i/40.0 < l.BRIDGE.y + .02: continue
+		var off := 9.0
+		for v in land: if Vector2(v.x-p.x, v.z-p.z).length() < .004: off = minf(off, absf(v.y-p.y))
+		worst = maxf(worst, off if off < .010 else 0.0); for h in l.HOUSES: ok(h.distance_to(Vector2(p.x, p.z)) > .021, "around the houses") if h.distance_to(Vector2(p.x, p.z)) <= .021 else null
+	ok(worst < .004, "they walk on the ground (%.4f)" % worst)
+	var z = N("Specimens"); z._lean.active = true
+	for i in 5: ok(said[-1] == z.TEXTS[i], "label %d" % i); z._lean.confirmed.emit(); ok(z.MOMENTS[i] in seen and said[-1] == z.TAP_LINES[i] and z._busy[i] > 0.0, "answers %d" % i); await secs(.3); ok(z._awake.visible == (i == 2 or i == 3) or i > 3, "awake %d" % i); z.choose(1)
+	ok(z.chosen == 4, "the last one"); await secs(9.0); ok(z._asleep.visible and z._busy.values().all(func(b): return b == 0.0), "all quiet"); var eye: Vector3 = z._eye.global_basis.z.normalized(); var to: Vector3 = (root.get_node("Party").nearest_eyes(z._eye.global_position) - z._eye.global_position).normalized(); ok(eye.dot(to) > .97, "it looks at you (%.3f)" % eye.dot(to)); z._lean.active = false
+	var b = N("BottledStorm"); b.charge = .5; b._lean.active = true; b._point(Vector2(9000,0)); ok(absf(b._finger.x - b.REACH.x) < .001, "the finger stays on the glass"); b._lean.confirmed.emit(); ok(b.charge < .25 and &"storm_let_go" in seen and b._burst > .4, "let go"); b._lean.confirmed.emit(); b._lean.confirmed.emit(); ok(b.charge == b.LEAST and said[-1] == b.TOO_LITTLE, "empty"); for i in 9: E.lightning_flashed.emit(Vector3.FORWARD, 1.0)
+	ok(b.charge == 1.0 and &"storm_fed" in seen, "a thunderstorm fills it"); b._lean.active = false
+	root.get_node("Progress").saving.emit(); var pr = root.get_node("Progress"); ok(pr.recall("land_visits", 0) == 7 and pr.recall("crystals_grown", 0.0) > 0.0 and pr.recall("ship_miles", 0.0) > 70.0 and pr.recall("storm_charge", 0.0) == 1.0, "remembered")
