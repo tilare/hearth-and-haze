@@ -28,6 +28,8 @@ var _times: PackedFloat64Array = PackedFloat64Array()
 var _states: Array[WizardState] = []
 ## How far this clock is ahead of theirs, counting the quickest message so far.
 var _ahead: float = INF
+## How far they are settled on something that drives.
+var _riding: float = 0.0
 var _walked: float = 0.0
 var _was_at: Vector3
 var _named: float = 0.0
@@ -77,6 +79,7 @@ func _process(delta: float) -> void:
 	# The clocks drift apart a little, and a road may become longer.
 	_ahead += delta * 0.5
 	var state: WizardState = body.state
+	_ride_along(state, delta)
 	global_position = state.feet
 	hands.update(state, delta)
 	if state.seat and state.seat.get_parent().has_method(&"follow_swing"):
@@ -86,6 +89,17 @@ func _process(delta: float) -> void:
 	_offer_reach(state)
 	_walk(state)
 	_show_name(delta)
+
+
+## Whatever drives is somewhere else by the time a message about its passenger is here, so
+## they go by where it is on this computer.
+func _ride_along(state: WizardState, delta: float) -> void:
+	_riding = move_toward(_riding, 1.0, delta * 1.2) if state.seat and state.seat.turns_along else 0.0
+	if _riding == 0.0:
+		return
+	var there: Vector3 = state.eyes.lerp(state.seat.eye.global_position, smoothstep(0.0, 1.0, _riding))
+	state.feet += there - state.eyes
+	state.eyes = there
 
 
 func _show_at(moment: float) -> void:
@@ -110,7 +124,7 @@ func breathe(shape: StringName, charge: float, tint: Color) -> void:
 	_exhale.global_position = lips
 	_exhale.pitch_scale = lerpf(1.25, 0.9, charge)
 	_exhale.play()
-	Party.own_player().tricks().blow_for(shape, charge, tint, Transform3D(hands.global_basis, lips))
+	Party.own_player().tricks().blow_for(shape, charge, tint, Transform3D(hands.global_basis.orthonormalized() * body.state.size, lips))
 
 
 ## Where the mouth is, also while nobody looks at it.
@@ -149,6 +163,8 @@ func _show_name(delta: float) -> void:
 	_named = move_toward(_named, 1.0 if looked_at else 0.0, delta * 4.0)
 	_name_label.visible = _named > 0.0
 	_name_label.global_position = above
+	# Smaller over somebody small, or it would hide all who sit beside them.
+	_name_label.scale = Vector3.ONE * lerpf(0.35, 1.0, body.state.size)
 	_name_label.modulate.a = _named
 	_name_label.outline_modulate.a = _named
 

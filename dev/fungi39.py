@@ -56,9 +56,13 @@ TAU=2*math.pi
 def rot(y,x,z):
     c,s=math.cos,math.sin; return np.array([[c(y),0,s(y)],[0,1,0],[-s(y),0,c(y)]])@np.array([[1,0,0],[0,c(x),-s(x)],[0,s(x),c(x)]])@np.array([[c(z),-s(z),0],[s(z),c(z),0],[0,0,1]])
 def seg(p,a,b): a,b=np.array(a),np.array(b); t=np.clip(np.dot(p-a,b-a)/max(1e-9,np.dot(b-a,b-a)),0,1); return float(np.linalg.norm(p-a-(b-a)*t))
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'props36')); import rail
+LINE=np.concatenate([rail.WAY[k][::3] for k in(0,2,4)])                                # where the train runs in the room
 def allowed(x,y,z,h,w):
     """Out of the way of eyes, hands, feet, doors and the cat. w is the radius of the cap."""
     p2=np.array([x,z]); p3=np.array([x,y+h*.9,z]); top=y+h
+    near=LINE[np.hypot(LINE[:,0]-x,LINE[:,2]-z)<.085+w]
+    if len(near) and np.any((near[:,1]+.20>y)&(near[:,1]-.05<top)): return False         # the train has to get past
     if y<.1 and abs(x)<1.15+w and z<-3.4: return False                              # the way out
     for v in views:
         k,n,px,py,pz,dx,dy,dz=v[:8]; q=np.array([px,pz])

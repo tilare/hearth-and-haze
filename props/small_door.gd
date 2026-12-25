@@ -22,6 +22,7 @@ const SMALL_LINES: Array[String] = [
 	"\"They stomp,\" says the very small wizard. \"And the lute. Do you know them? You have the same hat.\"",
 	"\"I would invite you in,\" says the very small wizard, \"but I have somebody even smaller living under the stairs.\"",
 	"\"Mind the cat,\" says the very small wizard. \"We call it the Weather.\"",
+	"\"The next one goes to the Upper Shelf,\" says the very small wizard. \"Sit on the right, if you like heights.\"",
 ]
 
 var _visits: int = 0

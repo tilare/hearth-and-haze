@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"train_called"
+section = 5
+order = 55
+title = "The Local Service"
+riddle = "Beside the smallest door in the tower there is a signal. It still works."
+text = "Whoever built the high shelf left room for a railway, and whoever built the railway left no room for anything else. It carries buttons. The Wizard has asked where the buttons come from, and the driver has asked where the buttons go."
+trigger = &"train_called"

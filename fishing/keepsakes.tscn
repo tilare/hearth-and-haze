@@ -73,7 +73,7 @@ data = ExtResource("14_aeng4")
 [node name="Thing" parent="BottledMessage" unique_id=568574888 instance=ExtResource("15_kiud8")]
 
 [node name="Gnome" type="Node3D" parent="." unique_id=150469530]
-transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -5.02, 0.365, -0.28)
+transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -5.1794, 0.365, -0.1372)
 script = ExtResource("1_i8i4s")
 data = ExtResource("16_7jb0j")
 

@@ -192,10 +192,15 @@ func speak(mouth: float, rude: bool) -> void:
 
 ## How far it is from being the player's equal in size: 1 when the player is tiny.
 func _towering() -> float:
-	# A visitor who is tiny really is.
-	if is_guest:
+	if _own_size() < 1.0:
 		return 0.0
 	return clampf(remap(state.size, 1.0, Player.TINY_SIZE, 0.0, 1.0), 0.0, 1.0)
+
+
+## A visitor who is tiny really is. The player's own reflection did not take any caps, except
+## where nobody else would fit.
+func _own_size() -> float:
+	return state.size if is_guest or state.seat and state.seat.for_the_tiny else 1.0
 
 
 func _item() -> HeldItem:
@@ -266,14 +271,14 @@ func _going() -> Vector2:
 
 func _place_body(delta: float) -> void:
 	var floor_y: float = state.feet.y
-	var grown: float = SCALE * (state.size if is_guest else 1.0)
+	var grown: float = SCALE * _own_size()
 	var roll: float = sin(_time * 0.61) * SWAY * state.buzz * 2.0
 	var stand: Vector3 = Vector3(_eyes_at.x, floor_y, _eyes_at.z)
 	var facing: Basis = Basis(Vector3.UP, _body_yaw)
 	var sat: float = smoothstep(0.0, 1.0, _sitting)
 	var lay: float = smoothstep(0.0, 1.0, _lying)
 	var ahead: Vector3 = Basis(Vector3.UP, _seat_yaw) * Vector3.FORWARD
-	var place_at: Vector3 = stand.lerp(_seat_at + ahead * SEATED.x + Vector3.DOWN * SEATED.y, sat)
+	var place_at: Vector3 = stand.lerp(_seat_at + (ahead * SEATED.x + Vector3.DOWN * SEATED.y) * _own_size(), sat)
 	if _crossed > 0.0:
 		var bottom: Vector3 = _seat_at + Vector3.DOWN * CROSSED_EYES
 		place_at = place_at.lerp(bottom, smoothstep(0.0, 1.0, _crossed))
@@ -285,9 +290,9 @@ func _place_body(delta: float) -> void:
 	_body.global_transform = Transform3D(turn.scaled(Vector3.ONE * grown), place_at)
 	_pose.floor_y = floor_y if lay < 0.5 else -INF
 	_body.swing.floor_y = floor_y
-	_body.swing.size = state.size if is_guest else 1.0
+	_body.swing.size = _own_size()
 	_body.swing.gravity = 1.0 - lay
-	_body.swing.seat_y = _seat_at.y - SEAT_BELOW_EYES if sat > 0.6 else _seat_at.y - LYING_CLOTH if lay > 0.8 else -INF
+	_body.swing.seat_y = _seat_at.y - SEAT_BELOW_EYES * _own_size() if sat > 0.6 else _seat_at.y - LYING_CLOTH if lay > 0.8 else -INF
 	_body.swing.lying = lay > 0.8
 	_pose.stretched = lay
 	if lay > 0.0:
@@ -335,7 +340,7 @@ func _fill_hands(lips: Transform3D) -> void:
 	lips = lips.orthonormalized()
 	lips_at = lips.origin
 	# A tiny visitor holds tiny things.
-	var tiny: Vector3 = Vector3.ONE * (state.size if is_guest else 1.0)
+	var tiny: Vector3 = Vector3.ONE * _own_size()
 	lips.basis = lips.basis.scaled(tiny)
 	var casting: bool = wand != null and wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
 	var reading: bool = book != null and book.is_visible_in_tree()
@@ -354,7 +359,7 @@ func _fill_hands(lips: Transform3D) -> void:
 	elif _lying > 0.0:
 		_hands_on_belly()
 	var chest: Transform3D = Transform3D(_body.global_basis.orthonormalized().scaled(tiny), _body.global_transform * CHEST)
-	var eyes: Transform3D = (others.global_transform if is_guest else player.get_viewport_camera().global_transform).affine_inverse()
+	var eyes: Transform3D = (others.global_transform if is_guest else player.view()).affine_inverse()
 	if reading:
 		_read_book(eyes)
 	elif item:
@@ -387,7 +392,7 @@ func _hold(item: HeldItem, chest: Transform3D, eyes: Transform3D, lips: Transfor
 	var at: Transform3D = chest * (rest if settled else eyes * item.global_transform)
 	var squeeze: float = 1.0
 	var size: float = ITEM_SCALE
-	var grown: float = state.size if is_guest else 1.0
+	var grown: float = _own_size()
 	var to_lips: Transform3D = at
 	if item is LongPipe:
 		# The stem is shorter than the player's, or the arm could not reach the bowl.

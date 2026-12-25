@@ -133,3 +133,64 @@ func t_curios() -> void:
 	var b = N("BottledStorm"); b.charge = .5; b._lean.active = true; b._point(Vector2(9000,0)); ok(absf(b._finger.x - b.REACH.x) < .001, "the finger stays on the glass"); b._lean.confirmed.emit(); ok(b.charge < .25 and &"storm_let_go" in seen and b._burst > .4, "let go"); b._lean.confirmed.emit(); b._lean.confirmed.emit(); ok(b.charge == b.LEAST and said[-1] == b.TOO_LITTLE, "empty"); for i in 9: E.lightning_flashed.emit(Vector3.FORWARD, 1.0)
 	ok(b.charge == 1.0 and &"storm_fed" in seen, "a thunderstorm fills it"); b._lean.active = false
 	root.get_node("Progress").saving.emit(); var pr = root.get_node("Progress"); ok(pr.recall("land_visits", 0) == 7 and pr.recall("crystals_grown", 0.0) > 0.0 and pr.recall("ship_miles", 0.0) > 70.0 and pr.recall("storm_charge", 0.0) == 1.0, "remembered")
+# The train of the high shelf: its way, its rooms, whoever rides it.
+func t_train() -> void:
+	var t = N("Railway"); var cx = root.get_node("Codex"); var seen := []; cx.moment_passed.connect(func(m): seen.append(m)); var said := []; E.remarked.connect(func(x): said.append(x)); t._process(.01)
+	ok(t.stretches.size() == 6 and t.holes.size() == 3, "six stretches"); ok(t.stage == 0 and absf(t.along - t._stop_at()) < .01, "it waits at the station"); ok(t.TAIL >= t.cars[3].behind + .07 and t._leaves_at(0) < t._length(0) - .1, "room to turn inside the wall")
+	# nothing in the way of the cars, wherever they are in the room
+	var tris := []; for m in main.get_node("TowerRoom").find_children("*","MeshInstance3D",true,false):
+		if not m.mesh or not m.is_visible_in_tree() or "Railway/" in str(m.get_path()) or "Structure/Seam" in str(m.get_path()) or "Cobweb" in str(m.name): continue
+		var b: AABB = m.global_transform*m.mesh.get_aabb(); if b.size.length() > 30 : continue
+		tris.append([b, m])
+	var hits := {}
+	for k in [0,2,4]:
+		var a: int = int(t.holes[k/2].x*100)+3; var z: int = int(t.holes[k/2].y*100)-3
+		for i in range(a, z, 2):
+			var p: Vector3 = t.stretches[k][i]; var side: Vector3 = (t.stretches[k][i+1]-t.stretches[k][i]).cross(Vector3.UP).normalized(); var box := AABB(p + V3(-.05,.004,-.05), V3(.10,.155,.10))
+			for e in tris:
+				if not e[0].intersects(box): continue
+				if not e.has(2): var f: PackedVector3Array = e[1].mesh.get_faces(); e.append(f); e.append(e[1].global_transform.affine_inverse())
+				if e.size() < 3: continue
+				var inv: Transform3D = e[1].global_transform.affine_inverse(); var c: Vector3 = inv*(p+V3(0,.08,0)); var r: float = .055*inv.basis.x.length()
+				for q in e[2]: if absf(q.y-c.y) < r*1.25 and Vector2(q.x-c.x, q.z-c.z).length() < r*.9: hits[str(e[1].get_path()).get_slice("TowerRoom/",1)] = i; break
+	ok(hits.is_empty(), "the way is free: %s" % hits)
+	# large: no seat; the signal sends it
+	ok(t.seats.all(func(s): return not s.interactable.enabled), "no seats for large people"); t.perform(&"call", [], true); ok(t.stage == 1 and &"train_called" in seen and cx.holds(&"train"), "it leaves"); var from: Vector3 = t.cars[0].position; await secs(3); ok(t.cars[0].position.distance_to(from) > .3, "it moves")
+	var worst := 0.0; var last: Vector3 = t.cars[1].global_position; var been := {}; var lap := 0.0; pl.global_position = V3(0,.02,2.0)
+	while t.stage == 1 and lap < 160.0:
+		await process_frame; lap += 1.0/60; var now: Vector3 = t.cars[1].global_position; been[t.stretch] = 1
+		if now.distance_to(last) < 1.0: worst = maxf(worst, now.distance_to(last))
+		last = now
+		for c in t.cars: if not c.position.is_finite(): ok(false, "a car is nowhere")
+	ok(been.size() == 6 and t.stage == 0, "a whole lap in %.0f s" % lap); ok(worst < .012 or t._is_called, "no jumps in sight (%.3f)" % worst); ok(absf(t.along - t._stop_at()) < .02, "and stops where it began")
+	# somebody on the rails
+	t.perform(&"leave", [], false); t.stretch = 0; t.along = t.holes[0].x - .1; t.speed = .3; var on: Vector3 = RailCarAt(t, 0, t.holes[0].x + .45); pl.global_position = V3(on.x, .02, on.z); await secs(3); ok(t.speed < .01 and "watch" in said[-1] or "line" in said[-1], "it stops for you: " + said[-1]); var stood: float = t.along; await secs(1); ok(absf(t.along-stood) < .001, "and stands"); pl.global_position = V3(0,.02,1); await secs(2); ok(t.speed > .1, "and goes on")
+	# tiny: aboard, once around, and off
+	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); ok(pl.size < .1, "tiny"); t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t.speed = 0; t._pause = 50; await secs(.2)
+	ok(t.seats.all(func(s): return s.interactable.enabled), "four seats"); t.seats[1].interactable.interact(); await secs(2); ok(pl.state == 2 and t.is_aboard() and &"train_boarded" in seen, "aboard"); ok(t.stage == 0 and t._pause < 5.0, "it will leave soon"); await secs(4.5); ok(t.stage == 1, "off we go")
+	var off := 0.0; var jump := 0.0; var y0: float = pl._head.global_rotation.y; var cellars := 0
+	while t.stage == 1 and off < 200.0:
+		await process_frame; off += 1.0/60; var y1: float = pl._head.global_rotation.y; if t.speed > 0 and absf(angle_difference(y0, y1)) < .8: jump = maxf(jump, absf(angle_difference(y0, y1)))
+		y0 = y1; if t.stretch % 2 == 1 and t._halls[t.stretch/2].visible: cellars |= 1 << (t.stretch/2)
+		if t.stretch == 1 and off > 3.0 and off < 30.0 and not NOT_YET.has(1): NOT_YET[1] = 1; await act("jump"); ok(pl.state == 2 and said[-1] == t.NOT_HERE, "nobody gets off in the dark")
+		ok(pl.size < .1, "still tiny") if pl.size >= .1 else null
+	ok(cellars == 7, "all three halls"); ok(jump < .06, "the view turns gently (%.3f)" % jump); ok(&"train_ridden" in seen, "a whole ride in %.0f s" % off); await secs(.5)
+	await act("jump"); await secs(1.5); ok(pl.state == 0 and pl.is_on_floor() and pl.global_position.distance_to(t.cars[0].global_position) < .6, "off at the station %s" % pl.global_position)
+	# off the shelf, and what happens when the caps wear off on the way
+	t.stage = 0; t.along = t._stop_at(); t._pause = 90; t.seats[0].interactable.interact(); await secs(2); t.stage = 1; t.stretch = 2; t.along = 5.0; await secs(.6); await act("jump"); await secs(.4); ok(pl.state != 2 and said.has(t.HOP_LINE), "hops off"); await secs(6); ok(pl.state == 0 and pl.is_on_floor() and Vector2(pl.position.x, pl.position.z).length() < 5.3, "and lands somewhere %s" % pl.position)
+	t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t._pause = 90; await secs(.2); t.seats[2].interactable.interact(); await secs(2); t.stage = 1; t.stretch = 5; t.along = 3.0; E.sober_requested.emit(); await secs(7); ok(pl.size < .1 and pl.state == 2 and said.has(t.NOT_WHILE_GROWN), "stays tiny aboard")
+	var wait := 0.0; while pl.state == 2 and wait < 40.0: await process_frame; wait += 1.0/60
+	await secs(4); ok(pl.state == 0 and pl.size > .95 and pl.global_position.y < .3 and Vector2(pl.position.x, pl.position.z).length() < 5.3, "grows at the station %.2f %s" % [pl.size, pl.position]); ok(t.seats.all(func(s): return not s.interactable.enabled), "no seats left")
+	t.buttons = 3; t._show_buttons(); root.get_node("Progress").saving.emit(); ok(root.get_node("Progress").recall("train_buttons", 0) == 3 and t._button_pile.filter(func(b): return b.visible).size() == 3, "buttons kept")
+var NOT_YET := {}
+func by(id: String): return T.all.filter(func(x): return str(x.id) == id)[0]
+func RailCarAt(t, k: int, a: float) -> Vector3: return t.stretches[k][int(a*100)]
+# Nobody slips through a gap when tiny: walks from the middle of balcony, terrace and room in every direction.
+func t_slip() -> void:
+	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); Input.action_press("move_forward"); Input.action_press("hurry"); Engine.time_scale = 1.0
+	for s in [["balcony", V3(0,.05,-7.4)], ["east", V3(1.9,.05,-7.6)], ["terrace", V3(-4.7,.05,-5.7)], ["steps", V3(-3.2,.05,-7.4)], ["room", V3(0,.05,0)], ["south", V3(-.5,.05,3.0)], ["west", V3(-3.6,.05,-.6)]]:
+		var bad := []
+		for d in range(0, 360, 20):
+			pl.global_position = s[1]; pl.velocity = Vector3.ZERO; pl.rotation.y = deg_to_rad(d); pl._head.rotation.y = 0.0; await secs(5.0)
+			var p: Vector3 = pl.position; var r: float = Vector2(p.x, p.z).length(); if p.y < -.25 or p.z > -5.0 and r > 5.75 or p.z < -10.0: bad.append([d, p.snapped(V3(.01,.01,.01))])
+		ok(bad.is_empty(), "%s: nobody gets out %s" % [s[0], bad])

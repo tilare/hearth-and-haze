@@ -18,8 +18,15 @@ signal occupied_changed(occupied: bool)
 ## Sitting on something flat, with the legs folded, instead of on a chair.
 @export var cross_legged: bool = false
 
+## For something that drives: the view turns along with it.
+@export var turns_along: bool = false
+## Only for whoever is tiny, and they stay tiny while they sit here, in the mirror too.
+@export var for_the_tiny: bool = false
+
 ## Returns why nobody can sit here right now, or nothing. Set by the prop.
 var refusal: Callable
+## Returns why one cannot get up right now, or nothing. Set by the prop.
+var stay: Callable
 
 var occupied: bool = false:
 	set(value):

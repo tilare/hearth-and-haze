@@ -165,6 +165,8 @@
 [ext_resource type="PackedScene" path="res://props/crystals.tscn" id="crystals_50"]
 [ext_resource type="PackedScene" path="res://props/little_land.tscn" id="little_land_50"]
 [ext_resource type="PackedScene" path="res://props/specimens.tscn" id="specimens_50"]
+[ext_resource type="PackedScene" path="res://props/railway.tscn" id="railway_52"]
+[ext_resource type="Material" path="res://props/railway/unseen.tres" id="unseen_52"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhn1t"]
 size = Vector3(1.5, 1.7, 0.02)
@@ -237,6 +239,48 @@ radius = 1.2
 sides = 16
 smooth_faces = false
 material = ExtResource("2_pucur")
+
+[node name="TrainCut1" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0.130526, 0, 0.991445, 0, 1, -0, -0.991445, 0, 0.130526, -5.39206, 0.017, -0.360615)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
+
+[node name="TrainCut2" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0.130526, 0, 0.991445, 0, 1, -0, -0.991445, 0, 0.130526, -5.30166, 0.017, -1.04724)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
+
+[node name="TrainCut3" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(-0.92388, 0, 0.382683, 0, 1, -0, -0.382683, -0, -0.92388, -2.5241, 2.9375, 4.79182)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
+
+[node name="TrainCut4" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0.608761, 0, 0.793353, 0, 1, -0, -0.793353, 0, 0.608761, -4.58818, 2.9375, -2.87954)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
+
+[node name="TrainCut5" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0.130526, -0, -0.991445, 0, 1, -0, 0.991445, 0, 0.130526, 5.28175, 1.597, -1.19853)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
+
+[node name="TrainCut6" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(-0.130526, -0, -0.991445, 0, 1, -0, 0.991445, -0, -0.130526, 5.28175, 1.597, 1.19853)
+operation = 2
+polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.0860, 0.2074, 0.0747, 0.2255, 0.0595, 0.2407, 0.0414, 0.2520, 0.0213, 0.2591, 0.0000, 0.2615, -0.0213, 0.2591, -0.0414, 0.2520, -0.0595, 0.2407, -0.0747, 0.2255, -0.0860, 0.2074, -0.0931, 0.1873, -0.0955, 0.1660, -0.0955, -0.0225)
+depth = 0.36
+material = ExtResource("unseen_52")
 
 [node name="WindowCut" type="CSGBox3D" parent="Shell" unique_id=1712089694]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.101219, 1.95, -4.101219)
@@ -791,7 +835,7 @@ amount = 0.1
 follows_time = true
 
 [node name="BookGroupMedium1" parent="Decor" unique_id=1812430241 type="MeshInstance3D"]
-transform = Transform3D(0.2338974, 0, 0.7650438, 0, 0.8, 0, -0.7650438, 0, 0.2338974, -4.89628, 0, -1.496943)
+transform = Transform3D(0.3061467, 0, 0.7391036, 0, 0.8, 0, -0.7391036, 0, 0.3061467, -4.983795, 0, -1.956116)
 mesh = ExtResource("made_books_long")
 
 [node name="Scroll2" parent="Decor" unique_id=454662725 type="MeshInstance3D"]
@@ -1199,3 +1243,5 @@ transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793
 
 [node name="Specimens" parent="Props" instance=ExtResource("specimens_50")]
 transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 3.16187, 2.1, 4.15348)
+
+[node name="Railway" parent="Props" instance=ExtResource("railway_52")]

@@ -696,4 +696,16 @@ jobs.shelves = () => {
     for (let i = 0; i < 90; i++) { let t = rnd() * L; for (let k = 0; k < 1 + 5 * rnd(); k++) { mix(b, noiseHit(.002 + .003 * rnd(), 800, 1600, 8000), t % L, .20 * rnd(), rnd() * 1.2 - .6); t += .006 + .02 * rnd(); } } save('effects/storm_hum', wrap(b, L), .26, true); }
   out('storm_crack', 3.4, .62, b => { mix(b, noiseHit(.05, 60, 700, 9000), 0, 1); for (let i = 0; i < 40; i++) mix(b, noiseHit(.003, 600, 1500, 8000), .01 + .5 * rnd() ** 2, .5 * rnd(), rnd() * 1.4 - .7); mix(b, lp(mono(2.6, t => nz() * Math.exp(-t * 2.4) * Math.min(1, t * 40)), 260), .03, 2.4); mix(b, mono(1.2, t => Math.sin(TAU * (70 - 14 * t) * t) * Math.exp(-t * 4)), .01, .8); }, .4, 1.1);
 };
+jobs.railway = () => {
+  const { hump, air, out } = kit27();
+  // a train as long as a forearm: light wheels over short rails, a kettle's breath. A loop of 4 seconds
+  { const L = 4, b = buf(L + .6), hit = (f, g) => mono(.07, t => (Math.sin(TAU * f * t) + .45 * Math.sin(TAU * f * 2.71 * t) * Math.exp(-t * 60) + .25 * nz() * Math.exp(-t * 300)) * Math.exp(-t * 95) * Math.min(1, t * 2500) * g);
+    for (let i = 0; i < 8; i++) { const t = i * L / 8; for (const [d, f, g] of [[0, 1180, .8], [.085, 1010, .6], [.21, 1320, .45], [.29, 1120, .34]]) mix(b, hit(f * (1 + .03 * nz()), g * (.85 + .3 * rnd())), t + d + .004 * rnd(), .5, .2 * nz()); }
+    for (let i = 0; i < 16; i++) mix(b, air(.20, t => hump(t, 0, .035, .20), t => 1500 - 2600 * t, 1.1), i * L / 16, i % 4 ? .10 : .15);
+    mix(b, lp(mono(L + .5, () => nz()), 1500), 0, .05); save('effects/train_run', wrap(b, L), .30, true); }
+  // two notes on something the size of a thimble
+  out('train_whistle', 2.2, .24, b => { for (const [t0, d] of [[.02, .20], [.34, .85]]) { mix(b, mono(d, t => { const e = hump(t, 0, .05, d); return (Math.sin(TAU * 1175 * t + .5 * Math.sin(TAU * 6 * t)) + .75 * Math.sin(TAU * 1480 * t + .4 * Math.sin(TAU * 6 * t)) + .16 * Math.sin(TAU * 2350 * t)) * e; }), t0, .5); mix(b, air(d, t => hump(t, 0, .03, d), () => 2700, 1.4), t0, .35); } }, .16, .6);
+  out('train_steam', 1.8, .22, b => { mix(b, air(1.5, t => hump(t, 0, .05, 1.5) ** 1.8, t => 3600 - 1500 * t, .9), 0, 1); for (let i = 0; i < 5; i++) mix(b, noiseHit(.02, 200, 900, 4200), .03 + i * .11 * (1 + i * .12), .22 - i * .03); });
+  out('train_lever', .9, .32, b => { const click = (f, g) => mono(.16, t => (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 1.62 * t)) * Math.exp(-t * 42) * g); mix(b, click(620, 1), .01, .7); mix(b, noiseHit(.012, 300, 800, 5000), .01, .6); mix(b, click(1240, .6), .26, .5); mix(b, click(1190, .35), .36, .4); mix(b, air(.25, t => hump(t, 0, .1, .25), () => 1300, 3), .03, .2); });
+};
 jobs[job]();

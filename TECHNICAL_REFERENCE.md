@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd |
@@ -21,7 +21,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
-| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, raven_perch.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
+| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
 | `item_requested(home: ItemHome)` | item_home.gd | hands.gd |
 | `put_away_requested` | fishing_rod.gd, joint.gd, player.gd, apothecary_table.gd, kitchen.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
@@ -44,7 +44,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
 | `trip_started(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, trip_sound.gd |
 | `trip_peaked(trip: TripData)` | trips.gd | codex.gd |
-| `trip_ended(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, dose.gd |
+| `trip_ended(trip: TripData)` | trips.gd | codex.gd, railway.gd, breakthrough.gd, dose.gd |
 | `adrift_changed(adrift: bool)` | player.gd | talker.gd, interactor.gd, hud.gd |
 | `venom_given(from: Vector3)` | debug_menu.gd, toad.gd | apothecary_table.gd |
 | `letter_taken(letter: LetterData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd |
@@ -118,6 +118,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | props/moody_plant.gd | `plant_water`, `plant_growth`, `plant_fondness`, `plant_color` |
 | props/mysterious_egg.gd | `egg_warmth` |
 | props/pipe_stand.gd | `pipe_weed` |
+| props/railway.gd | `train_buttons` |
 | props/raven_perch.gd | `raven_crumbs`, `raven_gifts`, `raven_parcel` |
 | props/record_player.gd | `record` |
 | props/skull.gd | `skull_best` |
@@ -179,6 +180,7 @@ Discoveries are ids in the list `progress/found`:
 | props/moody_plant.gd | `&"plant_bloomed"`, `&"plant_watered"` | `&"plant_in_bloom"` |
 | props/mysterious_egg.gd | `&"egg_wiggled"`, `&"egg_glowed"`, `&"egg_answered"`, `&"egg_excited"` | `&"fire_lit"`, `&"fire_out"` |
 | props/orb_alcove.gd | `&"vision:any"`, `StringName("vision:%s" % vision.id)` |  |
+| props/railway.gd | `&"train_called"`, `&"train_ridden"`, `&"train_boarded"` |  |
 | props/raven_perch.gd | `&"raven_landed"`, `&"raven_fed"` | `&"raven_here"` |
 | props/record_player.gd | `&"record"` |  |
 | props/skull.gd | `&"skull_impressed"` |  |
@@ -295,6 +297,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Crystals | Props | props/crystals.tscn | 4.14, 2.10, 3.18 |
 | LittleLand | Props | props/little_land.tscn | 3.33, 1.60, 4.01 |
 | Specimens | Props | props/specimens.tscn | 3.16, 2.10, 4.15 |
+| Railway | Props | props/railway.tscn |  |
 
 ### `room/furnishings.tscn`
 
@@ -440,6 +443,11 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `terrace_bench` | Sit on the bench | props/hot_tub.tscn | Use |
 | `toad_venom` | Take one drop of Toad Venom | props/apothecary_table.tscn | ToadVenom |
 | `toad` | Consult the toad | props/toad.tscn | Interactable |
+| `train_seat_1` | Take a seat | props/railway.tscn | Use1 |
+| `train_seat_2` | Take a seat | props/railway.tscn | Use2 |
+| `train_seat_3` | Take a seat | props/railway.tscn | Use1 |
+| `train_seat_4` | Take a seat | props/railway.tscn | Use2 |
+| `train` | Give the signal | props/railway.tscn | Signal |
 | `trinket_shelf` | Admire the trinket shelf | props/trinket_shelf.tscn | Interactable |
 | `tub_duck` | Squeeze the duck | props/hot_tub.tscn | DuckUse |
 | `tub_edge` | Sit on the edge | props/hot_tub.tscn | Use |
@@ -459,10 +467,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `raven.tres` | title: Raven; 63 lines; topics: bumped:perch, caught_fish, caught_odd, chat, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 64 lines; topics: bumped:perch, caught_fish, caught_odd, chat, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 100 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, dressed, egg_answered, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
-| `skull.tres` | title: Skull; 126 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, crystal_rung, dressed, duck_squeezed, egg_answered, egg_wiggled, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, tea:thunderleaf, teeth_answered, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 92 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, constellation:the_ascending_toad, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, tea:dusk_chamomile, tea:hearthroot, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 129 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, crystal_rung, dressed, duck_squeezed, egg_answered, egg_wiggled, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 94 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, constellation:the_ascending_toad, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `climate/times/` (4)
 
@@ -487,7 +495,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (87)
+### `codex/entries/` (89)
 
 | File | Contents |
 |---|---|
@@ -571,6 +579,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `thunderleaf.tres` | title: Thunderleaf; section: Elixirs; order: 11; trigger: tea:thunderleaf |
 | `toad_venom.tres` | title: Toad Venom; section: Visions; order: 3; trigger: trip:toad_venom |
 | `toads_waltz.tres` | title: The Toad's Waltz; section: Melodies; order: 2; trigger: melody:toads_waltz |
+| `train_called.tres` | title: The Local Service; section: Secrets; order: 55; trigger: train_called |
+| `train_ridden.tres` | title: One Return, Please; section: Secrets; order: 56; trigger: train_ridden |
 | `tree_dream.tres` | title: Do Not Bring It Up; section: Secrets; order: 6; needs: record:the_tower_dreams_of_being_a_tree, weather:autumn_wind |
 | `tub_splash.tres` | title: The Other Way In; section: Secrets; order: 47; trigger: tub_splash |
 | `unfinished_nap.tres` | title: Song of the Unfinished Nap; section: Melodies; order: 3; trigger: melody:unfinished_nap |
@@ -1025,9 +1035,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `active: bool`
 
 **`seat.gd`** Seat < Node3D: Somewhere to sit or lie. The player moves to the eye point and may look around; the parent prop decides what occupying it does.
-- Exports: `eye: Node3D`, `exit: Node3D`, `interactable: Interactable`, `yaw_limit: float = deg_to_rad(110.0)`, `rest_pitch: float = 0.0`, `lying: bool = false`, `cross_legged: bool = false`
+- Exports: `eye: Node3D`, `exit: Node3D`, `interactable: Interactable`, `yaw_limit: float = deg_to_rad(110.0)`, `rest_pitch: float = 0.0`, `lying: bool = false`, `cross_legged: bool = false`, `turns_along: bool = false`, `for_the_tiny: bool = false`
 - Methods: `is_busy() -> bool`, `is_used() -> bool`, `set_taken(taken: bool) -> void`, `facing_yaw() -> float`
-- State: `refusal: Callable`, `occupied: bool`
+- State: `refusal: Callable`, `stay: Callable`, `occupied: bool`
 
 **`waterable.gd`** Waterable < Node3D: Something the watering can notices when it is poured nearby. Place it where the water lands.
 - Exports: `refuses: bool = false`
@@ -1197,9 +1207,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `TINY_ENOUGH = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`, `TAP_SECONDS = 0.22`
 
 **`player.gd`** Player < CharacterBody3D: First-person movement: a slow, weighty stroll, and even slower sitting. The body moves in physics steps; the head turns every frame, uninterpolated.
-- Methods: `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `get_viewport_camera() -> Camera3D`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
+- Methods: `view() -> Transform3D`, `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `get_viewport_camera() -> Camera3D`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
 - State: `state: State`, `crouching: bool`, `adrift: bool`, `seat: Seat`, `lean_in: LeanIn`, `lean: Vector3`, `haste: float`, `spring: float`, `size: float`, `water_level: float`
-- Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.34`, `TINY_SPEED = 0.5`, `TINY_GRAVITY = 0.45`, `TINY_FOV = 13.0`, `MIN_BODY_HEIGHT = 0.62`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `LOUNGE_FOV = 68.0`
+- Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.09`, `TINY_SPEED = 0.3`, `TINY_GRAVITY = 0.45`, `TINY_FOV = 13.0`, `TINY_FROM = 0.75`, `SHRINK_RATE = 2.6`, `TINY_RADIUS = 0.05`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `LOUNGE_FOV = 68.0`
 
 **`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody.
 - Exports: `is_guest: bool = false`, `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `others: GuestHands`, `book: Grimoire`
@@ -1399,6 +1409,21 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`plain_seat.gd`** PlainSeat < Node3D: Somewhere to sit without any tricks: a stool, a cushion, a chair, the window. What it says is set in its scene. Whatever is soft gives way under anybody.
 - Exports: `lines: Array[String] = []`, `cushion: Node3D`, `other_look: Mesh`, `cat_spot: CatSpot`, `cat_lines: Array[String] = []`, `other_id: StringName`
 - Tuning: `PRESS_AFTER = 0.7`, `PRESS_SECONDS = 0.35`, `RISE_SECONDS = 1.6`
+
+**`railway.gd`** Railway < Node3D: The train of the high shelf. It starts at the small house, goes into the skirting board, along the shelf and through a book, comes out on the mantel across the room, and returns under the floor, always a little later than it should. Whoever is as small as its driver can ride. The rails are six stretches: 0 the station, 2 the shelf and 4 the mantel are in the room, and 1, 3 and 5 below it. From one to the next the train jumps, in the dark inside the wall, where neither a rider nor anybody else can notice.
+- Exports: `stretches: Array[PackedVector3Array] = []`, `holes: PackedVector2Array = []`, `cars: Array[RailCar] = []`, `seats: Array[Seat] = []`, `freight: Array[Node3D] = []`
+- Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `send() -> void`, `is_aboard() -> bool`
+- State: `stage: Stage`, `stretch: int`, `along: float`, `speed: float`, `buttons: int`
+- Tuning: `STATION = 0`, `SPEED = 0.34`, `SPEED_BELOW = 0.50`, `SPEED_HURRY = 4.0`, `PULL = 0.16`, `BRAKE = 0.22`, `BRAKE_HARD = 0.9`, `NOSE = 0.10`, `TAIL = 0.56`, `HIDDEN = 0.10`, `BELOW_FROM = 0.62`, `BELOW_TO = 0.16`, `STOPS_AT = 0.215`, `PAUSE = Vector2(40.0, 110.0)`, `PAUSE_ABOARD = 4.5`, `PAUSE_LEAST = 9.0`, `WAITS_WITHIN = 1.4`, `WAITS_AT_MOST = 60.0`, `SMALL_ENOUGH = 0.75`, `SMALL_EYES = 0.45`, `LOOKS_AHEAD = 0.32`, `LOOK_SPAN = 0.11`, `MOST_BUTTONS = 14`, `SMOKE_FROM = 0.04`, `LIGHT_FROM = 0.5`
+
+### `props/railway/`
+
+**`rail_car.gd`** RailCar < Node3D: One car of the train. It stands on two axles, so it cuts the corners the way a real one does, and its wheels turn as far as it went. It faces +Z.
+- Exports: `behind: float = 0.0`, `axle: float = 0.04`, `wheels: Array[Node3D] = []`
+- Methods: `stand(rails: PackedVector3Array, along: float, moved: float) -> void`, `place_on(rails: PackedVector3Array, along: float) -> Vector3`, `way_on(rails: PackedVector3Array, along: float, span: float) -> Vector3`
+- Tuning: `WHEEL_RADIUS = 0.018`
+
+### `props/`
 
 **`raven_perch.gd`** RavenPerch < Node3D: Leave crumbs and the raven pays for them, with post or with something shiny. It also drops by unasked, to look at the empty bowl.
 - Methods: `is_fair_weather() -> bool`, `call_raven() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
@@ -1738,6 +1763,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
 | `props/lantern_sheet.gdshader` | An old bedsheet that unrolls, stirs in the draft, and carries the lantern's picture. UV runs from 0 to 1 across and down the whole cloth. | picture, cloth, cloth_size, picture_size, picture_top, drop, lamp, page, brightness, wind, cursor, heads |
 | `props/mirror.gdshader` | The glass of the mirror: the picture turned around, old silver, and what trips do to it. | picture, facets, rings, wobble, silver |
+| `props/railway/grotto_water.gdshader` | A lake nobody has measured, under the floor. Something in it glows a little. |  |
+| `props/railway/lamp_glow.gdshader` | Glass with a small flame behind it. | color, energy |
+| `props/railway/puff.gdshader` | A puff of steam from the engine: soft, uneven, and gone before it touches anything. | depth_texture |
+| `props/railway/tunnel.gdshader` | Inside the wall and under the floor: only lit by whatever lamps there are, and never snowed on. |  |
+| `props/railway/unseen.gdshader` | For the sides of the holes that the train goes through: the tunnels behind them are drawn instead. |  |
 | `props/tub_steam.gdshader` | Steam over the hot tub: soft torn puffs that always face the camera. As bright as the sky lets it be. | tint, strength, depth_texture |
 | `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, bodies, shallow, deep_color, wood, lamp |
 | `props/ward_rune.gdshader` | One sign cut into an arch stone: a stave with a few strokes, chosen by `sign_seed`. It is faintly there by day and glows while the ward stands. | glow_color |
@@ -1851,4 +1881,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-182 scripts, 151 scenes, 80 shaders, 72 interactables, 269 data files.
+184 scripts, 152 scenes, 85 shaders, 77 interactables, 271 data files.

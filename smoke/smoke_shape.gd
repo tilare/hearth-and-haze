@@ -69,9 +69,11 @@ func _ready() -> void:
 
 ## Call after adding to the tree. `from` looks along its -Z.
 func launch(from: Transform3D, charge: float) -> void:
-	_size = lerpf(data.sizes.x, data.sizes.y, charge)
+	# Small wizards blow small smoke.
+	var lungs: float = from.basis.x.length()
+	_size = lerpf(data.sizes.x, data.sizes.y, charge) * lungs
 	var forward: Vector3 = -from.basis.z.normalized()
-	_velocity = forward * lerpf(data.speeds.x, data.speeds.y, charge)
+	_velocity = forward * lerpf(data.speeds.x, data.speeds.y, charge) * lerpf(0.2, 1.0, lungs)
 	_heading = atan2(-forward.x, -forward.z)
 	global_position = from.origin
 	match kind:

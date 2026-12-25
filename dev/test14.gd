@@ -338,6 +338,30 @@ func t_living() -> void:
 	if not host: spot2._home.request(); await secs(.2); me().global_position = Vector3(1.4, .02, -8.0); await secs(1.4); me().get_node("Head").global_rotation = Vector3(0, -.3, 0); await hold(.9); await until(func(): return rod.stage == 3, 9.0); mark("gone"); await secs(.4); P.leave(); ok(await alone(), "home"); ok(not N("FishingSpot")._rod.portal.visible and N("Toad")._visits == 0 and N("Aquarium").fish.is_empty(), "nothing of it at home"); return
 	await marked("gone"); await until(func(): return P.members.size() == 1); await secs(.5); ok(rod.visible and rod.stage == 3 and rod.portal.is_open, "their line is still out"); rod._bite_in = .1; ok(await until(func(): return rod.stage == 4), "and the host's to reel in")
 # Three of them: whoever comes late finds everything in use, sees what the others do to each other, and somebody vanishes with their hands full.
+# One train for all: called by either, both aboard, once around together.
+func t_train() -> void:
+	var T = root.get_node("Trips"); var E = root.get_node("Events"); var host := role == "host"; var said: Array = []; E.remarked.connect(func(x): if not P.shown.is_echo: said.append(x))
+	var t0 = N("Railway"); if host: t0.buttons = 4; Pr.remember("train_buttons", 4); t0._pause = 900.0; await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: ok(await go_in(), "came in")
+	var t = N("Railway"); if host: t._pause = 900.0
+	ok(t.buttons == 4, "the buttons of the host"); await both("the same load", func(): return share_now("load", str(t._load))); me().global_position = Vector3(1.2 if host else -1.2, .02, 2.0); await secs(.3)
+	if not host: t._signal.interacted.emit()
+	await both("called by the visitor", func(): return t.stage == 1); ok(said.any(func(x): return x in t.LINES_LEAVE) == (not host), "told to whoever called"); await secs(4.0)
+	mark(role + "at", "%d %f" % [t.stretch, t.along]); await marked("hostat"); await marked("v1at"); await secs(.1); var q := FileAccess.get_file_as_string(board + ("v1at" if host else "hostat")).split(" "); ok(int(q[0]) == t.stretch and absf(float(q[1]) - t.along) < .35, "at the same place %s, %d %.2f" % [q, t.stretch, t.along])
+	if host: t.stretch = 5; t.along = 5.9; t.speed = .4
+	await both("it comes home", func(): return t.stage == 0, 40.0); if host: t._pause = 900.0
+	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); await step("small"); if host: t._pause = 900.0
+	t.seats[0 if host else 1].interactable.interact(); await both("both aboard", func(): return t.seats.filter(func(s): return s.is_busy()).size() == 2 and t.is_aboard()); await both("off together", func(): return t.stage == 1, 14.0); await secs(5.0)
+	var g = P._guests.values()[0]; var s = t.seats[1 if host else 0]; ok(g.body.state.seat == s, "the other one sits there"); ok(g.body.state.eyes.distance_to(s.eye.global_position) < .01, "right in the seat"); ok(g.body.state.size < .1, "as small")
+	if host: t.stretch = 1; t.along = 6.3
+	await both("on the shelf", func(): return t.stretch == 2 and t.along > 2.2, 25.0); if not host: await act("jump")
+	await both("one got off", func(): return t.seats.filter(func(x): return x.is_busy()).size() == 1, 8.0); if host: t.stretch = 5; t.along = 5.9
+	await both("home again", func(): return t.stage == 0, 40.0); ok(me().size < .1, "and still small"); await step("done")
+	if host: P.leave()
+	else: await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0); ok(N("Railway").buttons == 0, "their own station has no buttons yet")
+	await secs(1.0)
+func share_now(name: String, text: String) -> bool:
+	mark(role + name, text); var f: String = board + ("v1" if role == "host" else "host") + name; return FileAccess.file_exists(f) and FileAccess.get_file_as_string(f) == text
 func all3(name: String, test: Callable, patience := 12.0) -> void:
 	ok(await until(test, patience), name); var n := name.left(14).replace(" ", "_"); mark(role + n)
 	for r in ["host", "v1", "v2"]: if r != role and not FileAccess.file_exists(board + "v1_gone"): await marked(r + n, 40.0)

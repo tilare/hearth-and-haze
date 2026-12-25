@@ -79,6 +79,7 @@ func run() -> void:
 					var h := space.intersect_ray(rq)
 					if h and h.collider == a: spots += 1; spot = q
 			if a.id == &"stool" and main.get_node("TowerRoom/Props/Cat").global_position.distance_to(t) < .8: continue # the cat had it first
+			if str(a.id).begins_with("train_seat"): continue # only for the tiny
 			if a.id == &"cat_lap": pl.respawn(); continue # only while the cat is on a seated player
 			ok(spots > 0, "%s reachable from %d spots" % [a.id, spots])
 			if spots:
@@ -93,7 +94,7 @@ func run() -> void:
 				await ticks(1)
 				if a.enabled and (seen.is_empty() or seen[-1] != a.id): ok(false, "E did not trigger %s, seen %s, looking at %s from %s" % [a.id, str(seen[-1]) if seen else "", str(pl.get_node("Head/Camera/Interactor").focused), str(pl.position)])
 			pl.respawn(); await ticks(300 if a.id in [&"record_player", &"keg"] else 60); root.get_node("Events").put_away_requested.emit(); await ticks(70); if root.get_node("Trips").is_active(): root.get_node("Events").sober_requested.emit(); await ticks(150)
-		ok(list.size() == 73, "73 interactables, found %d" % list.size())
+		ok(list.size() == 78, "78 interactables, found %d" % list.size())
 		# pause
 		var ev := InputEventAction.new(); ev.action = "pause"; ev.pressed = true; root.push_input(ev); await process_frame
 		ok(paused and main.get_node("PauseMenu").visible, "Esc pauses")

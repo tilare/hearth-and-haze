@@ -47,12 +47,20 @@ const STAND_HEIGHT: float = 1.7
 const CROUCH_HEIGHT: float = 1.0
 const EYE_DROP: float = 0.1
 ## How small Moon Caps make the player, and how lightly the small fall.
-const TINY_SIZE: float = 0.34
-const TINY_SPEED: float = 0.5
+## As small as whoever lives behind the small door.
+const TINY_SIZE: float = 0.09
+const TINY_SPEED: float = 0.3
 const TINY_GRAVITY: float = 0.45
 const TINY_FOV: float = 13.0
-## The body never gets lower than this, so it always has room to grow sideways.
-const MIN_BODY_HEIGHT: float = 0.62
+## This much of the caps is enough to be as small as possible, so that their slow waves do not
+## make anybody grow and shrink.
+const TINY_FROM: float = 0.75
+## The size changes no faster than this many times over in a second.
+const SHRINK_RATE: float = 2.6
+## How slim the body gets. Slimmer than that, and it would slip through gaps nobody has checked.
+const TINY_RADIUS: float = 0.05
+## How far growing may push somebody aside, in one frame.
+const SHOVES: Array[float] = [0.015, 0.04]
 const CROUCH_RATE: float = 9.0
 ## Eyes of somebody who had to sit down on the floor, and how slowly that happens.
 const ADRIFT_HEIGHT: float = 0.95
@@ -94,6 +102,8 @@ var _spawn: Transform3D
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _room_shape: CapsuleShape3D = CapsuleShape3D.new()
 
+## Which way the seat faced a moment ago.
+var _seat_yaw: float = 0.0
 var _blend: float = 0.0
 var _roll: float = 0.0
 var _from_eye: Vector3
@@ -120,16 +130,18 @@ var _rising: float = 0.0
 
 @onready var _collider: CollisionShape3D = $Collider
 @onready var _capsule: CapsuleShape3D = _collider.shape
+@onready var _usual_radius: float = _capsule.radius
 @onready var _head: Node3D = $Head
 @onready var _camera: Camera3D = $Head/Camera
+@onready var _usual_near: float = _camera.near
+## What hangs before the eyes, and where. A camera itself cannot be scaled.
+@onready var _before_eyes: Dictionary[Node3D, Transform3D] = _things_before_eyes()
 @onready var _step_sound: AudioStreamPlayer3D = %StepSound
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	_spawn = global_transform
-	# Slightly slimmer than the body, so touching a wall never blocks standing up.
-	_room_shape.radius = _capsule.radius - 0.03
 	Events.seat_requested.connect(sit)
 	Events.lean_requested.connect(lean_to)
 	Events.lean_ended.connect(stop_leaning)
@@ -141,7 +153,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _reading:
 		return
 	if state == State.SEATED and event.is_action_pressed("jump") and not adrift:
-		get_up()
+		var why: String = seat.stay.call() if seat.stay.is_valid() else ""
+		if why:
+			Events.remarked.emit(why)
+		else:
+			get_up()
 		return
 	if state == State.LEANING_IN or state == State.LEANING:
 		if event.is_action_pressed("put_away") or event.is_action_pressed("interact"):
@@ -161,7 +177,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if state != State.WALKING:
 		return
-	size = lerpf(1.0, TINY_SIZE, Trips.amount(&"shrink"))
+	_update_size(delta)
 	_update_height()
 
 	if _climb_over > 0.0:
@@ -217,6 +233,30 @@ func _process(delta: float) -> void:
 		_update_seated(delta)
 	_update_bob(delta)
 	_camera.rotation = lean + Vector3(0.0, 0.0, _roll)
+	_shrink_eyes()
+
+
+## Hands, wand, book and mouth shrink toward the eyes: so they look the same to a tiny wizard,
+## and do not reach through the floor.
+func _shrink_eyes() -> void:
+	if is_equal_approx(_camera.near, _usual_near * size):
+		return
+	_camera.near = _usual_near * size
+	for thing: Node3D in _before_eyes:
+		thing.transform = Transform3D(Basis.from_scale(Vector3.ONE * size), Vector3.ZERO) * _before_eyes[thing]
+
+
+func _things_before_eyes() -> Dictionary[Node3D, Transform3D]:
+	var things: Dictionary[Node3D, Transform3D] = {}
+	for child: Node in $Head/Camera.get_children():
+		if child is Node3D and not child is Interactor:
+			things[child as Node3D] = (child as Node3D).transform
+	return things
+
+
+## The eyes in the measures of what hangs before them.
+func view() -> Transform3D:
+	return _camera.global_transform.scaled_local(Vector3.ONE * size)
 
 
 ## Whether the feet are under water.
@@ -226,7 +266,8 @@ func is_wading() -> bool:
 
 ## Sinking is slow, and the small are held up until their eyes are above water.
 func _float(delta: float) -> bool:
-	var lack: float = water_level + FLOAT_EYES - _eye_height() - global_position.y
+	var above: float = minf(FLOAT_EYES, STAND_HEIGHT * size * 0.35)
+	var lack: float = water_level + above - _eye_height() - global_position.y
 	if lack > -0.01:
 		velocity.y = move_toward(velocity.y, clampf(lack * 5.0, 0.0, 1.4), 24.0 * delta)
 		return true
@@ -399,12 +440,13 @@ func _update_seated(delta: float) -> void:
 			_set_look(lerp_angle(_from_yaw, seat.facing_yaw(), weight), lerpf(_from_pitch, seat.rest_pitch, weight))
 		State.SEATED:
 			var rest: float = seat.facing_yaw()
-			var turned: float = angle_difference(rest, _head.global_rotation.y)
+			var turned: float = angle_difference(_seat_yaw if seat.turns_along else rest, _head.global_rotation.y)
 			_set_look(rest + clampf(turned, -seat.yaw_limit, seat.yaw_limit), _head.rotation.x)
 		State.GETTING_UP:
 			settled = 1.0 - weight
 			eye = _from_eye.lerp(seat.exit.global_position + standing_eye, weight)
 
+	_seat_yaw = seat.facing_yaw()
 	global_position = eye - Vector3.UP * _head.position.y
 	# Half the seat's tilt: enough to feel the sway, not enough to feel ill.
 	_roll = seat.eye.global_basis.x.y * 0.5 * settled
@@ -544,25 +586,60 @@ func _eye_height() -> float:
 	return minf(height - EYE_DROP, ADRIFT_HEIGHT if adrift else INF) * size
 
 
+## Halving takes as long at any size, or the last bit would go by in a blink.
+func _update_size(delta: float) -> void:
+	var goal: float = pow(TINY_SIZE, smoothstep(0.0, TINY_FROM, Trips.amount(&"shrink")))
+	size = exp(move_toward(log(size), log(goal), SHRINK_RATE * delta))
+
+
+func _radius_for(some_size: float) -> float:
+	return remap(some_size, TINY_SIZE, 1.0, TINY_RADIUS, _usual_radius)
+
+
 func _update_height() -> void:
 	if Input.is_action_pressed("crouch") and not Party.in_menu:
 		crouching = true
 	elif crouching and _has_room(STAND_HEIGHT * size):
 		crouching = false
-	var height: float = maxf((CROUCH_HEIGHT if crouching else STAND_HEIGHT) * size, MIN_BODY_HEIGHT)
-	# Growing back waits until there is headroom.
-	if height > _capsule.height and not _has_room(height):
-		size = minf(size, _capsule.height / (CROUCH_HEIGHT if crouching else STAND_HEIGHT))
+	var stature: float = CROUCH_HEIGHT if crouching else STAND_HEIGHT
+	var height: float = maxf(stature * size, _radius_for(size) * 2.0 + 0.01)
+	# Growing back waits until there is room, above and to the sides.
+	if height > _capsule.height and not _has_room(height) and not _is_shoved_aside(height):
+		size = minf(size, _size_of_body(stature))
 		height = _capsule.height
+	else:
+		_capsule.radius = _radius_for(size)
 	_capsule.height = height
 	_collider.position.y = height * 0.5
 
 
+## Whoever grows beside something is pushed away from it, a little at a time.
+func _is_shoved_aside(height: float) -> bool:
+	var here: Vector3 = global_position
+	for far: float in SHOVES:
+		for step: int in 8:
+			global_position = here + Vector3.FORWARD.rotated(Vector3.UP, step * TAU / 8.0) * far
+			if _has_room(height):
+				return true
+	global_position = here
+	return false
+
+
+## The size that fits the body as it is.
+func _size_of_body(stature: float) -> float:
+	var by_radius: float = remap(_capsule.radius, TINY_RADIUS, _usual_radius, TINY_SIZE, 1.0)
+	return maxf(minf(by_radius, _capsule.height / stature), TINY_SIZE)
+
+
 func _has_room(height: float) -> bool:
-	_room_shape.height = maxf(height, MIN_BODY_HEIGHT) - 0.04
+	# Slightly slimmer than the body, so touching a wall never blocks standing up.
+	var slack: float = maxf(0.04 * size, 0.012)
+	var radius: float = _radius_for(size)
+	_room_shape.radius = radius - minf(slack * 0.75, radius * 0.4)
+	_room_shape.height = maxf(height - slack, _room_shape.radius * 2.0)
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 	query.shape = _room_shape
-	query.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (_room_shape.height * 0.5 + 0.04))
+	query.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (_room_shape.height * 0.5 + slack))
 	query.collision_mask = collision_mask
 	query.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()

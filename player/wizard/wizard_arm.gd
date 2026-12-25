@@ -72,6 +72,8 @@ var _apart: Vector3
 ## How far the hand has turned around what it holds.
 var _swivel: float = 0.0
 var _is_fresh: bool = true
+## How small everything before the eyes is right now.
+var _shrunk: float = 1.0
 
 
 func _ready() -> void:
@@ -91,7 +93,8 @@ func _process(delta: float) -> void:
 		return
 	var eyes: Camera3D = _eyes() if is_visible_in_tree() else null
 	if eyes:
-		_come_from(global_transform.orthonormalized().affine_inverse() * (eyes.global_transform * elbow), delta)
+		# In the measures of the arm, also if everything before the eyes is tiny.
+		_come_from(global_transform.orthonormalized().affine_inverse() * (eyes.global_transform * (elbow * _shrunk)) / _shrunk, delta)
 		_is_fresh = false
 	else:
 		_is_fresh = true
@@ -100,6 +103,8 @@ func _process(delta: float) -> void:
 func _eyes() -> Camera3D:
 	var above: Node = get_parent()
 	while above and not above is Camera3D:
+		if above is Node3D and above.get_parent() is Camera3D:
+			_shrunk = (above as Node3D).scale.x
 		above = above.get_parent()
 	return above as Camera3D
 

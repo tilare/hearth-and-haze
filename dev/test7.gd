@@ -44,23 +44,23 @@ func t_doses() -> void:
 	use("ApothecaryTable", "MoonCaps"); await secs(1.5); ok(T.is_active(), "can be eaten again")
 
 func t_tiny() -> void:
-	var cap = pl.get_node("Collider").shape; T.begin(by("moon_caps")); T.skip_stage(); await secs(1.5); ok(absf(pl.get_node("Head").position.y - .544) < .03, "eyes at %.2f m" % pl.get_node("Head").position.y); ok(absf(cap.height - .62) < .001 and pl.is_on_floor(), "small body on the floor"); ok(main.get_node("TripRoom/Fungi").visible, "fungi")
+	var cap = pl.get_node("Collider").shape; T.begin(by("moon_caps")); T.skip_stage(); await secs(1.5); ok(absf(pl.get_node("Head").position.y - .144) < .02, "eyes at %.2f m" % pl.get_node("Head").position.y); ok(absf(cap.height - 1.7*pl.TINY_SIZE) < .002 and pl.is_on_floor(), "small body on the floor"); ok(main.get_node("TripRoom/Fungi").visible, "fungi")
 	pl.global_position = Vector3(0,.05,0); await secs(.3); Input.action_press("jump"); await secs(.05); Input.action_release("jump"); var top := 0.0
 	for i in 150: await physics_frame; top = maxf(top, pl.position.y)
 	ok(top > 1.0 and top < 1.5, "floaty jump %.2f m" % top); ok(pl.is_on_floor(), "and lands")
-	var walked: Vector3 = pl.global_position; Input.action_press("move_forward"); await secs(1.5); Input.action_release("move_forward"); var far: float = pl.global_position.distance_to(walked); ok(far > .9 and far < 2.2, "small steps %.2f m" % far)
+	var walked: Vector3 = pl.global_position; Input.action_press("move_forward"); await secs(1.5); Input.action_release("move_forward"); var far: float = pl.global_position.distance_to(walked); ok(far > .4 and far < 1.4, "small steps %.2f m" % far)
 	# growing under a low ceiling waits, then happens
 	var b := StaticBody3D.new(); var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = Vector3(2,.2,2); cs.shape = bx; b.add_child(cs); main.add_child(b); pl.global_position = Vector3(0,.03,0); b.position = Vector3(0,1.0,0); await secs(.3)
 	E.sober_requested.emit(); await secs(3); ok(not T.is_active() and cap.height < .95 and pl.global_position.y < .2, "stays low under a ceiling (%.2f)" % cap.height); ok(pl.get_node("Head").position.y < .85, "eyes below it %.2f" % pl.get_node("Head").position.y); b.position = Vector3(50,0,0); await secs(1.5); ok(absf(cap.height - 1.7) < .001 and pl.get_node("Head").position.y > 1.55, "stands once clear"); b.queue_free()
 	# reach the table from the floor when tiny
 	T.begin(by("moon_caps")); T.skip_stage(); await secs(1); pl.set_physics_process(false); var ray = pl.get_node("Head/Camera/Interactor"); var hit := []
 	for n in ["Tray","StarTincture","PrismTabs","Keg"]:
-		var tb: Node3D = main.get_node(P+"ApothecaryTable"); var t: Vector3 = tb.get_node(n+"/Shape").global_position; pl.global_position = Vector3(t.x,.03,t.z) + tb.global_basis.z*1.0; var h = pl.get_node("Head"); h.position = Vector3(0,.54,0); h.look_at(t); await physics_frame; await physics_frame; await physics_frame
+		var tb: Node3D = main.get_node(P+"ApothecaryTable"); var t: Vector3 = tb.get_node(n+"/Shape").global_position; pl.global_position = Vector3(t.x,.03,t.z) + tb.global_basis.z*1.0; var h = pl.get_node("Head"); h.position = Vector3(0,.144,0); h.look_at(t); await physics_frame; await physics_frame; await physics_frame
 		if ray.focused: hit.append(str(ray.focused.id))
 	ok(hit.size() == 4, "reaches the table top: %s" % str(hit)); pl.set_physics_process(true)
 	# sitting down and leaning in while tiny
-	pl.global_position = Vector3(0,.05,0); use("Armchair"); await secs(1.5); ok(pl.state == 2, "sits"); E.sober_requested.emit(); await secs(2.4); pl.get_up(); await secs(1.2); ok(pl.state == 0 and pl.get_node("Head").position.y > 1.5, "grew in the chair, gets up full size")
-	T.begin(by("moon_caps")); T.skip_stage(); await secs(1); use("OrbAlcove"); await secs(.8); ok(pl.state == 5, "leans in"); pl.stop_leaning(); await secs(1); ok(pl.state == 0 and absf(pl.get_node("Head").position.y - .54) < .06, "back to tiny eyes %.2f" % pl.get_node("Head").position.y)
+	pl.global_position = Vector3(0,.05,0); use("Armchair"); await secs(1.5); ok(pl.state == 2, "sits"); E.sober_requested.emit(); await secs(2.4); pl.get_up(); await secs(2.4); ok(pl.state == 0 and pl.get_node("Head").position.y > 1.5, "grew in the chair, gets up full size")
+	T.begin(by("moon_caps")); T.skip_stage(); await secs(1); use("OrbAlcove"); await secs(.8); ok(pl.state == 5, "leans in"); pl.stop_leaning(); await secs(1); ok(pl.state == 0 and absf(pl.get_node("Head").position.y - .144) < .04, "back to tiny eyes %.2f" % pl.get_node("Head").position.y)
 
 func t_edge() -> void:
 	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(1); Input.action_press("move_forward"); Input.action_press("hurry"); var worst := 0.0; var fell := false
