@@ -10,21 +10,26 @@ const WITCH: StringName = &"witch"
 const GAP: Vector2 = Vector2(200.0, 480.0)
 ## How long to wait when nobody would fly in this.
 const RETRY: float = 45.0
-const SECONDS: Dictionary[StringName, float] = {DRAGON: 46.0, WITCH: 38.0}
-## Where a crossing begins and ends: to the side, and beyond the balcony.
-const SIDE: float = 330.0
-const FAR: Vector2 = Vector2(-250.0, -190.0)
+const SECONDS: Dictionary[StringName, float] = {DRAGON: 46.0, WITCH: 44.0}
+## Where a crossing begins and ends: to the side, and beyond the balcony. Somebody small has to
+## pass much closer to be seen at all.
+const SIDE: Dictionary[StringName, float] = {DRAGON: 330.0, WITCH: 120.0}
+const FAR: Dictionary[StringName, Vector2] = {DRAGON: Vector2(-250.0, -190.0), WITCH: Vector2(-95.0, -75.0)}
 ## Its middle, as a distance from the tower and a height above the balcony.
-const NEAR: Dictionary[StringName, Vector2] = {DRAGON: Vector2(150.0, 190.0), WITCH: Vector2(95.0, 125.0)}
-const HEIGHT: Vector2 = Vector2(16.0, 34.0)
+const NEAR: Dictionary[StringName, Vector2] = {DRAGON: Vector2(150.0, 190.0), WITCH: Vector2(28.0, 40.0)}
+const HEIGHT: Dictionary[StringName, Vector2] = {DRAGON: Vector2(16.0, 34.0), WITCH: Vector2(6.0, 12.0)}
+## How much higher they are at the end, and how far they bob up and down.
+const CLIMB: Dictionary[StringName, float] = {DRAGON: 14.0, WITCH: 6.0}
+const BOB: Dictionary[StringName, float] = {DRAGON: 1.6, WITCH: 0.5}
 ## How long somebody has to be in plain view to have been seen.
 const SEEN_SECONDS: float = 0.8
 ## The moon must stand about this high, as a sine, to be flown past.
 const MOON_HEIGHT: Vector2 = Vector2(0.08, 0.5)
 const EYES: Vector3 = Vector3(0.0, 1.6, -4.0)
 const BEATS: float = 2.7
-## Large for what they are, so that they can be told from birds.
-const SIZE: float = 1.5
+## The dragon is large even for one. The witch, whose model is three times life size, is as tall
+## as anybody: a broom of three and a half meters.
+const SIZE: Dictionary[StringName, float] = {DRAGON: 1.5, WITCH: 0.35}
 
 ## Who is out there now, or empty.
 var who: StringName
@@ -94,11 +99,13 @@ func send(kind: StringName) -> void:
 	if who:
 		return
 	var side: float = [-1.0, 1.0].pick_random()
-	var from: Vector3 = Vector3(SIDE * side, randf_range(HEIGHT.x, HEIGHT.y), randf_range(FAR.x, FAR.y))
-	var to: Vector3 = Vector3(-SIDE * side, randf_range(HEIGHT.x, HEIGHT.y) + 14.0, randf_range(FAR.x, FAR.y))
+	var high: Vector2 = HEIGHT[kind]
+	var beyond: Vector2 = FAR[kind]
+	var from: Vector3 = Vector3(SIDE[kind] * side, randf_range(high.x, high.y), randf_range(beyond.x, beyond.y))
+	var to: Vector3 = Vector3(-SIDE[kind] * side, randf_range(high.x, high.y) + CLIMB[kind], randf_range(beyond.x, beyond.y))
 	var angle: float = randf_range(-0.35, 0.35)
 	var away: float = randf_range(NEAR[kind].x, NEAR[kind].y)
-	var over: Vector3 = Vector3(sin(angle) * away, randf_range(HEIGHT.x, HEIGHT.y), -cos(angle) * away)
+	var over: Vector3 = Vector3(sin(angle) * away, randf_range(high.x, high.y), -cos(angle) * away)
 	var moon: Vector3 = _moon()
 	if kind == WITCH and moon != Vector3.ZERO:
 		over = EYES + moon * away
@@ -167,11 +174,11 @@ func _fly(delta: float) -> void:
 	var place: Vector3 = _place(_along)
 	var ahead: Vector3 = _place(_along + 0.01) - place
 	var time: float = _along * SECONDS[who]
-	place.y += sin(time * 0.9) * 1.6
+	place.y += sin(time * 0.9) * BOB[who]
 	# They come out of the haze and go back into it.
 	var grown: float = smoothstep(0.0, 0.07, _along) * smoothstep(1.0, 0.93, _along)
 	var turn: Basis = Basis.looking_at(ahead) * Basis(Vector3.BACK, sin(time * 0.55) * 0.16)
-	flyer.global_transform = Transform3D(turn.scaled(Vector3.ONE * SIZE * maxf(grown, 0.01)), place)
+	flyer.global_transform = Transform3D(turn.scaled(Vector3.ONE * SIZE[who] * maxf(grown, 0.01)), place)
 	_sights[who].place = place
 	if who == DRAGON:
 		_flap(delta, time)

@@ -82,8 +82,8 @@ vertex_color_use_as_albedo = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_2qeyt"]
 material = SubResource("StandardMaterial3D_gr7rk")
-radius = 0.13
-height = 0.26
+radius = 0.045
+height = 0.09
 radial_segments = 16
 rings = 9
 
@@ -141,8 +141,8 @@ mesh = ExtResource("made_witch_cloth")
 [node name="Lantern" type="OmniLight3D" parent="Witch" unique_id=1514322812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -4.6)
 light_color = Color(1, 0.7529412, 0.4392157, 1)
-light_energy = 5.0
-omni_range = 9.0
+light_energy = 3.0
+omni_range = 3.2
 
 [node name="WitchSparks" type="GPUParticles3D" parent="Witch" unique_id=1325494461]
 unique_name_in_owner = true
@@ -159,8 +159,8 @@ draw_pass_1 = SubResource("SphereMesh_2qeyt")
 unique_name_in_owner = true
 stream = ExtResource("4_ewj6v")
 volume_db = -4.0
-unit_size = 50.0
+unit_size = 16.0
 max_db = -2.0
-max_distance = 600.0
+max_distance = 220.0
 bus = &"Outside"
 attenuation_filter_db = 0.0

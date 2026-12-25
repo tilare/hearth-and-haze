@@ -174,6 +174,11 @@ func _process(delta: float) -> void:
 	_show_trip()
 
 
+## The body itself, for whatever happens to all of it.
+func figure() -> WizardBody:
+	return _body
+
+
 ## A visitor's clothes.
 func dress(outfit: WizardOutfit) -> void:
 	_body.show_outfit(outfit)

@@ -11,6 +11,15 @@ uniform float red = 0.0;
 uniform float toad = 0.0;
 /// The night gets into them as well.
 uniform float glow = 0.0;
+#include "res://player/wizard/wizard_arriving.gdshaderinc"
+
+void vertex() {
+	arriving = 0.0;
+	if (arrived < 1.0) {
+		arriving = arriving_glow(VERTEX.y);
+		VERTEX = arrive_at(VERTEX, TIME);
+	}
+}
 
 float hash(float n) {
 	return fract(sin(n * 91.7) * 4375.5);
@@ -50,4 +59,7 @@ void fragment() {
 	ROUGHNESS = 0.18;
 	SPECULAR = 0.35;
 	EMISSION = vec3(1.0, 0.97, 0.9) * spark * 0.65 + iris * glow * 0.6 * (1.0 - black) * (1.0 - smoothstep(iris_reach, iris_reach + 0.05, far));
+	if (arriving > 0.0) {
+		EMISSION += ARRIVING_LIGHT * arriving * arriving * 1.6;
+	}
 }

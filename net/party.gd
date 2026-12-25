@@ -34,9 +34,9 @@ const LAST_WORD_SECONDS: float = 0.4
 const MAIN: String = "res://main.tscn"
 const GUEST: String = "res://net/guest.tscn"
 const COMMIT_FILES: Array[String] = ["res://.git/HEAD", "res://.godot/imported_version"]
-## Where visitors arrive: just inside the arch, looking at the room.
 ## Half of what a wizard sees at once, corners included, with some to spare.
 const SIGHT_ANGLE: float = 1.15
+## Where visitors arrive: just inside the arch, looking at the room.
 const DOORSTEP: Array[Vector3] = [Vector3(0.0, 0.02, -4.3), Vector3(-0.65, 0.02, -4.1), Vector3(0.6, 0.02, -3.9)]
 const REFUSED_FULL: String = "The tower is full. Four wizards are the most it can bear."
 const REFUSED_CODE: String = "That code opens nothing here."
@@ -366,8 +366,8 @@ func _knock(their_version: String, their_code: String, about: Dictionary) -> voi
 	members[id] = member
 	_silent[id] = 0.0
 	_welcome.rpc_id(id, Progress.room_to_share(), members, room.snapshot())
-	_receive_guest(id)
-	told.emit("%s comes in through the arch." % member["name"])
+	_receive_guest(id, true)
+	told.emit("%s appears in a swirl of light." % member["name"])
 	changed.emit()
 
 
@@ -395,6 +395,7 @@ func _welcome(theirs: Dictionary, present: Dictionary, now: Dictionary) -> void:
 	is_there = true
 	room.take(now)
 	changed.emit()
+	Arrival.begin(_main(), own_player().global_position)
 	await _veil.open()
 	told.emit("You are in the tower of %s." % members[HOST]["name"])
 
@@ -404,8 +405,8 @@ func _meet(id: int, about: Dictionary) -> void:
 	if stage != Stage.VISITING or members.size() >= MOST:
 		return
 	members[id] = _checked(about)
-	_receive_guest(id)
-	told.emit("%s comes in through the arch." % members[id]["name"])
+	_receive_guest(id, true)
+	told.emit("%s appears in a swirl of light." % members[id]["name"])
 	changed.emit()
 
 
@@ -536,7 +537,8 @@ func own_player() -> Player:
 	return _player
 
 
-func _receive_guest(id: int) -> void:
+## `arrives` is for whoever has only just come; the others were here before.
+func _receive_guest(id: int, arrives: bool = false) -> void:
 	var main: Node = _main()
 	if id == own_id() or _guests.has(id) or not main:
 		return
@@ -544,6 +546,7 @@ func _receive_guest(id: int) -> void:
 	_guests[id] = guest
 	main.add_child(guest)
 	guest.id = id
+	guest.arrives = arrives
 	guest.introduce(members[id]["name"], members[id]["worn"])
 
 

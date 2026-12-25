@@ -582,6 +582,17 @@ jobs.portal = () => {
     for (const at of [2.1, 7.4]) { let p = 0; mix(b, mono(2.6, t => { p += (150 + 60 * Math.sin(Math.PI * t / 2.6) - 20 * t) / SR; return Math.sin(TAU * p) * hump(t, 0, 1.1, 2.6); }), at, .035, at > 5 ? .6 : -.4); }
     for (let t = 0; t < len; t += .2 + rnd() * .6) mix(b, bubble(240 + rnd() * 500, .05 + rnd() * .06), t, .035 * (.3 + rnd()), rnd() * 1.6 - .8); save('effects/portal_hum', wrap(b, len), .34, true); }
 };
+// Somebody arrives in the tower: air drawn in from all sides, a rising whirl, a soft thump as they are there, sparks. No bells.
+jobs.arrival = () => {
+  const { hump, air, out, ease } = kit27();
+  out('wizard_arrives', 3.4, .5, b => {
+    for (const [side, f] of [[-.5, 1], [.5, 1.13]]) mix(b, air(2.1, t => .9 * hump(t, 0, 1.45, 2.1) * (.72 + .28 * Math.sin(TAU * (1.4 + 1.1 * t) * t + side * 3)), t => f * (260 + 1500 * ease(t / 1.6)), 1.9), 0, 1, side);
+    { let p = 0; mix(b, mono(2.0, t => { p += (70 + 75 * ease(t / 1.7)) / SR; return (Math.sin(TAU * p) + .3 * Math.sin(2 * TAU * p)) * hump(t, 0, 1.4, 2.0); }), 0, .34); }
+    { let p = 0; mix(b, mono(.7, t => { p += (52 + 60 * Math.exp(-t * 16)) / SR; return Math.sin(TAU * p) * Math.min(1, t * 90) * Math.exp(-t * 7); }), 1.72, 1.1); }
+    mix(b, air(1.3, t => .8 * hump(t, 0, .12, 1.3), t => 1500 * Math.exp(-t * 2.4) + 300, 1.2), 1.72, 1);
+    for (let k = 0; k < 70; k++) mix(b, noiseHit(.012, 420 + rnd() * 300, 1800, 8000), .5 + 2.4 * rnd() ** .9, .22 * rnd() ** 2 + .03, rnd() * 1.4 - .7);
+  }, .2, .8);
+};
 // The aquarium: something arrives, a knuckle on the glass, a slosh, and a quiet bubbling loop.
 jobs.globe = () => {
   const { hump, air, out, bubble } = kit27();

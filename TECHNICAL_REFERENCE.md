@@ -270,8 +270,8 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Arch | CatSpots | Marker3D | 0.75, 0.01, -4.35 |
 | Globe | CatSpots | Marker3D | -2.05, 0.01, 0.42 |
 | Furnishings | . | room/furnishings.tscn |  |
-| RockingChair | Props | props/rocking_chair.tscn | 1.36, 0.00, -6.72 |
-| TableLantern | Props | props/table_lantern.tscn | 1.87, 0.00, -6.50 |
+| RockingChair | Props | props/rocking_chair.tscn | 1.20, 0.00, -6.89 |
+| TableLantern | Props | props/table_lantern.tscn | 1.95, 0.00, -6.43 |
 | Outside | . | room/tower_outside.tscn |  |
 | Balcony | . | room/balcony.tscn |  |
 | Kitchen | Props | props/kitchen.tscn | -4.83, 0.00, 1.29 |
@@ -288,7 +288,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Stool | Props | props/stool.tscn | 1.60, 0.00, 3.00 |
 | HearthCushion | Props | props/hearth_cushion.tscn | 3.05, 0.01, -0.98 |
 | HearthCushion2 | Props | props/hearth_cushion.tscn | 3.05, 0.01, 0.16 |
-| GardenChair | Props | props/garden_chair.tscn | 2.36, 0.00, -6.64 |
+| GardenChair | Props | props/garden_chair.tscn | 2.47, 0.00, -6.84 |
 | WindowSeat | Props | props/window_seat.tscn | -3.96, 0.00, -3.96 |
 | BottleShip | Props | props/bottle_ship.tscn | 4.16, 1.60, 3.16 |
 | BottledStorm | Props | props/bottled_storm.tscn | 2.93, 1.60, 4.33 |
@@ -920,7 +920,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`passers_by.gd`** PassersBy < Node3D: Now and then somebody crosses the valley: a dragon by day, a witch on a broom by night. They are on their way somewhere else. Whether anybody was looking is up to the player.
 - Methods: `send(kind: StringName) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 - State: `who: StringName`
-- Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SIDE = 330.0`, `FAR = Vector2(-250.0, -190.0)`, `HEIGHT = Vector2(16.0, 34.0)`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`, `SIZE = 1.5`
+- Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`
 
 **`time_phase.gd`** TimePhase < Resource: How the world looks at one time of day. Climate blends between neighbors.
 - Exports: `id: StringName`, `title: String`, `center: float`, `top_color: Color`, `horizon_color: Color`, `ground_color: Color`, `ground_horizon_color: Color`, `cloud_color: Color = Color.WHITE`, `stars: float = 0.0`, `sun_color: Color = Color.WHITE`, `sun_energy: float = 2.0`, `ambient_color: Color`, `ambient_energy: float = 0.9`, `fog_color: Color`, `haze: float = 0.014`, `village_lights: float = 0.0`, `daylight: float = 0.6`, `candles: float = 1.0`, `valley_mist: float = 0.0`, `birds: float = 0.0`, `crickets: float = 0.0`, `fireflies: float = 0.0`
@@ -1124,9 +1124,14 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `net/`
 
+**`arrival.gd`** Arrival < Node3D: Somebody comes into the tower by magic: a circle draws itself on the floor, ribbons of light rise from it, and the wizard is drawn upward out of them. The others see all of it, whoever arrives sees the light around them sink. Nothing flashes: it swells and fades.
+- Methods: `begin(room: Node, place: Vector3, who: WizardBody = null) -> Arrival`
+- State: `figure: WizardBody`
+- Tuning: `SECONDS = 3.4`, `BODY = Vector2(0.55, 1.95)`, `LIGHT_ENERGY = 2.2`, `ABOVE_FLOOR = 0.02`, `LONGEST_STEP = 0.05`
+
 **`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
 - Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `breathe(shape: StringName, charge: float, tint: Color) -> void`, `mouth() -> Vector3`, `push_at(place: Vector3) -> Vector3`
-- State: `id: int`, `wizard_name: String`
+- State: `id: int`, `wizard_name: String`, `arrives: bool`
 - Tuning: `DELAY = 120.0`, `KEPT = 32`, `JUMP = 2.0`, `ELBOW_ROOM = 0.55`, `PUSH = 2.2`, `NAME_REACH = 4.5`, `NAME_ANGLE = 0.22`, `NAME_ABOVE = 0.62`, `STRIDE = 1.45`, `MOUTH_BELOW = 0.14`
 
 **`guest_hands.gd`** GuestHands < Node3D: What another wizard holds. This node is where their eyes are; the thing is a second one of the same scene, which the body (Reflection) puts into its hands. It shows whatever its owner's does and nothing more: it gives no buzz, makes no remark and waters no plant.
@@ -1189,7 +1194,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`interactor.gd`** Interactor < RayCast3D: Finds the interactable the player is looking at. World geometry blocks the ray.
 - State: `focused: Interactable`
-- Tuning: `TINY_ENOUGH = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`
+- Tuning: `TINY_ENOUGH = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`, `TAP_SECONDS = 0.22`
 
 **`player.gd`** Player < CharacterBody3D: First-person movement: a slow, weighty stroll, and even slower sitting. The body moves in physics steps; the head turns every frame, uninterpolated.
 - Methods: `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `get_viewport_camera() -> Camera3D`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
@@ -1198,7 +1203,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody.
 - Exports: `is_guest: bool = false`, `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `others: GuestHands`, `book: Grimoire`
-- Methods: `dress(outfit: WizardOutfit) -> void`, `speak(mouth: float, rude: bool) -> void`
+- Methods: `figure() -> WizardBody`, `dress(outfit: WizardOutfit) -> void`, `speak(mouth: float, rude: bool) -> void`
 - State: `watched: bool`, `state: WizardState`, `lips_at: Vector3`
 - Tuning: `SCALE = 1.03`, `GUEST_LAYERS = 1`, `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `SWAY = 0.075`, `BLINK_GAP = Vector2(2.2, 6.5)`, `BLINK_SECONDS = 0.18`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `NOD = Vector2(-0.34, 0.6)`, `STRAFE_TURN = 0.8`, `WALK_PACE = 1.45`, `RUN_PACE = 3.9`, `RUNS_ABOVE = 2.8`, `WALKS_ABOVE = 0.15`, `CROUCH_DROP = 0.36`, `CROUCH_LEAN = 0.5`, `SEATED = Vector2(0.58, 1.30)`, `SEAT_BELOW_EYES = 0.68`, `LYING_TILT = 1.13`, `LYING_FEET_TILT = 1.80`, `LYING_CLOTH = 0.47`, `CROSSED_EYES = 0.84`, `BOOK_SCALE = 1.2`, `BOOK_TILT = -0.80`, `ITEM_SCALE = 1.18`, `CUP_TIP = Vector2(38.0, 34.0)`, `TANKARD_TIP = 42.0`, `PIPE_LENGTH = 0.42`, `PIPE_BOWL = 0.535`, `LUTE_SCALE = 0.82`
 
@@ -1233,7 +1238,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`wizard_body.gd`** WizardBody < Node3D: The wizard as a figure: model, clips, clothes, face and swinging cloth. It faces -Z. Whoever uses it sets `pose` and `play`; the reflection in the mirror does. The model is made by dev/wizard28/make.py on a skeleton and clips by KayKit.
 - Exports: `layers: int = LAYERS`, `is_empty: bool = false`, `own_clothes: bool = false`
-- Methods: `play(clip: StringName, speed: float = 1.0) -> void`, `show_outfit(outfit: WizardOutfit) -> void`, `own_materials() -> Dictionary[StringName, ShaderMaterial]`, `playing() -> StringName`
+- Methods: `play(clip: StringName, speed: float = 1.0) -> void`, `show_outfit(outfit: WizardOutfit) -> void`, `arrive(share: float) -> void`, `own_materials() -> Dictionary[StringName, ShaderMaterial]`, `playing() -> StringName`
 - State: `awake: bool`, `pose: WizardPose`, `swing: WizardSwing`
 - Tuning: `LAYERS = 32`, `EYE_HEIGHT = 1.554`, `BLEND = 0.35`, `SWELL = 0.5`
 
@@ -1705,6 +1710,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `materials/steam.gdshader` | A puff of steam on a small ball: thick in the middle, gone before its edge. |  |
 | `materials/tinted.gdshader` | The look of nearly everything: smooth and rounded, one color per material, with grain, blotches and worn edges painted over it. See "Art style" in TECHNICAL.md. |  |
 | `materials/wilting.gdshader` | A leaf of the moody plant: like tinted.gdshader, but it can hang over the rim of its pot. |  |
+| `net/arrival.gdshader` | The light somebody arrives in: a circle of moons and stars on the floor (kind 0), and the ribbons that rise from it (kind 1). Drawn with formulas, so nothing is ever on it but light. | kind, open, strength, magic, warm |
 | `player/buzz.gdshader` | Soft focus toward the edges, a warm tint and a gentle bloom. | screen, amount, haze |
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_cloth.gdshader` | Everything of the wizard but the eyes: smooth, unlike the furniture. Embroidery is drawn here, so a wardrobe only has to change numbers. COLOR.r is how open a place lies (0 deep in a fold), COLOR.g where the skin blushes. | albedo, depth_color, thread, roughness, pattern, repeat_width, blush, softness, toad_share, night_share, toad |
@@ -1845,4 +1851,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-181 scripts, 150 scenes, 79 shaders, 72 interactables, 269 data files.
+182 scripts, 151 scenes, 80 shaders, 72 interactables, 269 data files.

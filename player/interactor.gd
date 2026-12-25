@@ -6,9 +6,12 @@ extends RayCast3D
 const TINY_ENOUGH: float = 0.3
 ## The ray itself goes this far, for the few things that can be used from a chair.
 const FARTHEST: float = 7.0
-## A press longer than this is a hold. Long enough to see the ring around the key fill, and to
-## change one's mind.
+## Holding the key this long counts. Long enough to see the ring around it fill, and to change
+## one's mind.
 const HOLD_SECONDS: float = 0.9
+## Only a press shorter than this is a tap, which does the ordinary thing. The ring appears after
+## it: whoever has seen the ring and lets go too early gets neither.
+const TAP_SECONDS: float = 0.22
 
 var focused: Interactable
 
@@ -66,9 +69,10 @@ func _wait_for_hold(delta: float) -> void:
 	elif not Input.is_action_pressed("interact"):
 		_pressed = null
 		Events.hold_changed.emit(0.0)
-		focused.interact()
+		if _pressed_for <= TAP_SECONDS:
+			focused.interact()
 	else:
-		Events.hold_changed.emit(_pressed_for / HOLD_SECONDS)
+		Events.hold_changed.emit(maxf(inverse_lerp(TAP_SECONDS, HOLD_SECONDS, _pressed_for), 0.0))
 
 
 ## Something close by that does not need to be aimed at exactly, or null.

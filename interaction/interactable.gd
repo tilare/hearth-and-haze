@@ -26,7 +26,8 @@ const TAKEN: String = "Somebody is using it"
 
 ## Another wizard has it at the moment.
 var taken: bool = false
-## What holding the key does, if that is something else. Then a short press counts on release.
+## What holding the key does, if that is something else. Then a tap counts on release,
+## and letting go halfway does nothing.
 var held_prompt: String = ""
 
 

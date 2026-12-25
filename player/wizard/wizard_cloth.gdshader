@@ -24,6 +24,7 @@ instance uniform float night_light = 1.0;
 /// Breath: the outside swells by this much.
 instance uniform float swell = 0.0;
 #include "res://trips/reality.gdshaderinc"
+#include "res://player/wizard/wizard_arriving.gdshaderinc"
 
 const vec3 TOAD = vec3(0.16, 0.22, 0.07);
 const vec3 WART = vec3(0.28, 0.29, 0.10);
@@ -33,6 +34,11 @@ varying vec3 local;
 void vertex() {
 	local = VERTEX;
 	VERTEX *= 1.0 + swell * trip_breathing * 0.07 * sin(TIME * 0.9 + VERTEX.y * 3.0);
+	arriving = 0.0;
+	if (arrived < 1.0) {
+		arriving = arriving_glow(VERTEX.y);
+		VERTEX = arrive_at(VERTEX, TIME);
+	}
 }
 
 float star_shape(vec2 p, float r) {
@@ -173,5 +179,8 @@ void fragment() {
 		light += vec3(0.9, 0.93, 1.0) * trip_stars(sight, 95.0, 0.965, TIME) * 2.6;
 		float rim_light = pow(clamp(1.0 - abs(dot(NORMAL, normalize(VIEW))), 0.0, 1.0), 2.5);
 		EMISSION = (light + vec3(0.35, 0.28, 0.85) * rim_light * 0.22 * night_light) * up * night_light;
+	}
+	if (arriving > 0.0) {
+		EMISSION += ARRIVING_LIGHT * arriving * arriving * 1.6;
 	}
 }

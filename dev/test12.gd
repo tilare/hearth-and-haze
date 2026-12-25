@@ -205,7 +205,7 @@ func t_passers() -> void:
 			p._next = 999.0; p.send(StringName(kind)); var closest := 1e9; var low := 1e9; var last: Vector3 = p._flyers[p.who].global_position; var jump := 0.0; var sum := 0.0
 			for i in 200:
 				var at: Vector3 = p._place(i/200.0); closest = minf(closest, Vector2(at.x,at.z).length()); low = minf(low, at.y)
-			ok(closest > 80 and low > 5, "%s keeps away, %.0f m, %.0f up" % [kind, closest, low]); ok(K.holds(StringName("passer:" + kind)), "is announced"); p.send(&"dragon" if kind == "witch" else &"witch"); ok(p.who == StringName(kind), "not interrupted")
+			ok(closest > (80 if kind == "dragon" else 20) and low > 5, "%s keeps away, %.0f m, %.0f up" % [kind, closest, low]); ok(K.holds(StringName("passer:" + kind)), "is announced"); p.send(&"dragon" if kind == "witch" else &"witch"); ok(p.who == StringName(kind), "not interrupted")
 			if round == 0:
 				# out of sight indoors, then watched from the balcony
 				pl.global_position = V3(0,.02,2.0); face(PI); p._along = .3; await secs(1.5); ok(not "saw:" + kind in seen, "nobody saw it"); pl.global_position = V3(-.2,.02,-7.6); await secs(.2)

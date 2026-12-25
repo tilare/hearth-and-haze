@@ -1,9 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_small.res" id="made_sock_small"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
@@ -388,7 +388,7 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_q6051")
 
 [node name="Rug" type="MeshInstance3D" parent="." unique_id=426486790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0, 0.15)
 mesh = ExtResource("round_012")
 
 [node name="Terrace1" type="CollisionShape3D" parent="BalconyLimit"]

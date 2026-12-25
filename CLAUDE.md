@@ -58,6 +58,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request: DLAA by name, NVIDIA Reflex, Frame Generation: **done, approved**; then keys drawn as keys in prompt and hints, explanations in the settings as tooltips: **built, waiting for feedback**
    - By request: company, up to four players over Steam (41 in `TECHNICAL.md`), in six stages, each waiting for feedback: 1 connecting, 2 the shared room, 3 being together (things in hand, smoke, lute, wand; new seats: stool, two hearth cushions, second balcony chair, alcove in the chest window; passing the joint), 4 trips together, 5 animals, fishing, hot tub, magic lantern, 6 polish. Stages 1 and 2 done, **3 to 6 built, waiting for feedback**; the user has nobody to try the real Steam connection with for now, so it is still unproven, and wants to move on
    - By request, 7 points after company: arms that never stretch when something is passed, a ring around the key while holding it, more room for the second balcony chair, dragon and witch sculpted anew, fireworks over the village, smoke out of the real chimneys, curiosities on the shelves (43 in `TECHNICAL.md`: tuned crystals, ship in a bottle, little land, specimens, bottled lightning): **all built, waiting for feedback**
+   - By request, 6 points: seats on the balcony apart, whole wings for the birds, witch of normal size, arriving by magic, a half-held key does nothing, the ceiling stays when seen from the balcony: **built, waiting for feedback**. A miniature train through a tunnel: ideas offered, the user chooses first
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
 ## Commands
@@ -84,7 +85,7 @@ Run from Git Bash. They use a temporary save in `dev/isolated/`, never the real 
 - `bash dev/build33.sh make <steps>` (mats33 beer33 joint33 table33 hourglass33) makes the painted models with Blender (`D:\Blender 5.3`) from `dev/props33/make.py`, see 36 in `TECHNICAL.md`. `F:/Hearth & Haze Archive/dev/backup33/` holds the files from before. `printf 'sweep\n' | bash dev/sw.sh` measures how much room the clothes in the wardrobe take (`SWEEP` lines in `dev/sh1.txt`), `bash dev/mirshots.sh` photographs only the mirror.
 - `python dev/garments30.py` writes the garments of the wardrobe, `bash dev/build30.sh <steps>` (wardrobe30 clothes30 parcels30 words30) builds it; run `python dev/bumps.py` after `wardrobe30`.
 - `bash dev/pair.sh [scenario]`: several games in one tower on this computer (part of `tests.sh`); pictures of visitors with `SHOT=shot47`; with `SHOT=shot49` fishing, bathing, cat and film (`rod49 day`, `bath49 night`, `beam49`, `lap49 day Armchair`, `film49`); with `SHOT=shot48` the seats (`seats48 <time>`, `nook48 <time>`) and the offer of a trip (`offer48 <time>`); `dev/two.bat` two windows for trying it by hand; `bash dev/run.sh steam47` the real Steam, so only now and then (41 in `TECHNICAL.md`)
-- `dev/test15.gd` (ways reach ring chimneys fireworks curios) and pictures with `SHOT=shot50 bash dev/snap.sh`: `chair50 <time>`, `ring50`, `reach50`, `pass50 <time>`, `passers50 <time> <dragon|witch>`, `village50 <time> [weather]`, `fire50`, `shelves50 <time>`, and those of section 43. `python dev/shelves50.py` writes the scenes of the curiosities. `dev/words50.py` is a small library that adds codex entries, sights and lines of characters as text
+- `dev/test15.gd` (ways reach ring chimneys fireworks curios) and pictures with `SHOT=shot50 bash dev/snap.sh`: `chair50 <time>`, `ring50`, `reach50`, `pass50 <time>`, `passers50 <time> <dragon|witch>`, `village50 <time> [weather]`, `fire50`, `shelves50 <time>`, and those of section 43. Pictures with `SHOT=shot51`: `seats51 <time>`, `birds51 day`, `size51 day`, `ceiling51 <time>`, `arrive51 <time>`, `witch51 night`, `roof51 day`; more tests: `seats ceiling arrival`. `python dev/shelves50.py` writes the scenes of the curiosities. `dev/words50.py` is a small library that adds codex entries, sights and lines of characters as text
 - `python dev/doc.py`: rewrites `TECHNICAL_REFERENCE.md` and checks both documents (`--check` only checks; last step of `tests.sh`).
 - `node dev/smoke.js` bakes the smoke volumes, `bash dev/smoke.sh [time]` photographs every shape. `python crop.py out.jpg <columns> <name:x:y:w>` cuts details out of screenshots.
 - `look.sh` makes the standard sheets: `a.jpg` room, `b.jpg` light, `c.jpg` valley.
@@ -148,7 +149,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Jar | Between bell and hammock; wheel goes galaxy, sun, small world; a tap makes a star for good |
 | Egg | On the hearthstone; answers knocks, never hatches, never explained |
 | Curiosities | Two shelves above the apothecary table; five things to lean into, each with a life of its own |
-| Passers-by | Dragon by day, witch by night, every 3 to 8 minutes, far away |
+| Passers-by | Dragon by day, far away; witch by night, of normal size and closer; every 3 to 8 minutes |
 | Skull voice | `hollow` |
 | Chessboard | Decoration for now, perhaps playable later |
 | Telescope | Connect stars freely; matching a hidden pattern unlocks it |

@@ -239,18 +239,24 @@ def balloon():
     B.put('slate',lathe([(0,-14.2),(.36,-14.1),(.38,-13.2),(.26,-12.6),(.12,-12.45),(0,-12.45)],16,16),(.35,0,.25)); B.put('skin',ball(.24,seg=16,rings=10),(.35,-12.22,.25)); B.put('leather',lathe([(.27,0),(.25,.10),(.16,.22),(0,.26)],10,16),(.35,-12.18,.25)); B.put('red_cap',hoop(.17,.08,16),(.35,-12.46,.25)); B.put('red_cap',rope([(.35,-12.45,.05),(.2,-12.5,-.6),(.35,-12.55,-1.2),(.15,-12.35,-1.9)],.07,12)); B.put('slate',rope([(.60,-12.75,.30),(.90,-12.55,.50),(1.20,-12.55,.55)],.09,6))
     place('room/valley','Balloon/Model','balloon')
 def bird():
-    # flies toward -Z like the flat one before; the shader lifts whatever is far from the middle
-    B=Hero('valley_bird'); D_=1/.147; body=join(.03,ell((0,0,.02),(.075,.07,.26)),ell((0,.03,-.22),(.058,.055,.075)),cap((0,.0,.22),(0,.005,.42),.045,.03)); q=skin(lambda p:body(p),(-.12,-.1,-.36),(.12,.13,.48),.022); G=lin('4a4658')/FE_; W=lin('b9b2b8')/FE_
-    B.put('feather',q,tint=lambda p:mix(G,W,sm(.0,-.05,p[:,1]))); B.put('amber',lathe([(0,.10),(.012,.04),(.022,0),(0,0)],8,8),(0,.03,-.285),(-90,0,0))
+    # flies toward -Z; the shader lifts whatever is far from the middle. Wings and tail are closed sheets whose hem is
+    # cut into feathers: single quills lay too far apart, and most of them were gone after slim.py
+    B=Hero('valley_bird'); body=join(.03,ell((0,0,.02),(.075,.07,.26)),ell((0,.03,-.22),(.058,.055,.075)),cap((0,.0,.22),(0,.005,.42),.045,.03)); q=skin(lambda p:body(p),(-.12,-.1,-.36),(.12,.13,.48),.018); G=lin('4a4658')/FE_; W=lin('b9b2b8')/FE_
+    B.put('feather',q,tint=lambda p:mix(G,W,sm(.0,-.05,p[:,1]))); B.put('amber',lathe([(0,.10),(.012,.04),(.022,0),(0,0)],10,12),(0,.03,-.285),(-90,0,0))
+    def vane(N,root,way,L,deep,shade,under,lift=0.,nv=6):
+        # N feathers side by side: root(u), way(u) and length L(u) along the hem, deep(u) how far they part at the tips
+        nu=N*6; k=lambda u:abs(2*((u*N)%1)-1) if u<1 else 1.
+        def at(u,v): l=L(u)*v; return root(u)+way(u)*l*(1-deep(u)*k(u)**2)+V(0,lift+.010*(1-k(u))*v-.16*l*v,0)
+        p=sheet(nu,nv,at,(0,1,0),True); n=len(p.v)//2; p.v=p.v+p.n*.004
+        C=np.array([(.80+.30*(1-k(i/nu)))*(1.08 if int(i/6)%2 else .92)*(1-.25*(j/nv)**3) for i in range(nu+1) for j in range(nv+1)])
+        top=np.outer(C*shade,G); below=mix(G,W,under)[None]*C[:,None]*np.ones((1,3)); B.put('feather',p,tint=np.concatenate([top,below])); assert n==len(C)
     for s in(-1,1):
-        for i in range(11):
-            t=i/10; r=V(s*(.06+.62*t),.015,-.10-.05*math.sin(t*3)); a=math.radians(8+68*t**1.6); L=.30+.06*math.sin(t*3)-.02*t; quill_(B,r,V(s*math.sin(a),0,math.cos(a)),L,.11,G*(1.15 if i%2 else .85))
-        for i in range(8): t=i/7; quill_(B,V(s*(.05+.52*t),.028,-.12),V(s*(.1+.5*t),.0,1),.17,.10,G*1.3)
-        B.put('feather',rope([(s*.04,.02,-.06),(s*.32,.03,-.14),(s*.66,.02,-.12)],lambda t:.034-.022*t,10),tint=G)
-    for k in range(-2,3): quill_(B,V(k*.012,.01,.34),V(k*.16,-.02,1),.30,.075,G*(.9+.2*(k%2)))
-def quill_(B,b,w,L,W,c):
-    from make_alive import quill
-    quill(B,b,w,(0,1,0),L,W,1.,.03,.7,5,2); p=B.parts['feather'][-1]; p.tint=np.asarray(p.tint)*c
+        arm=lambda u,s=s:V(s*(.03+.68*u),.018+.02*math.sin(u*math.pi),-.06-.13*math.sin(min(u/.42,1)*math.pi/2)+.19*max((u-.42)/.58,0)**1.5)
+        fan=lambda u,s=s:V(s*math.sin(math.radians(3+70*u**1.9)),0,math.cos(math.radians(3+70*u**1.9)))
+        vane(13,arm,fan,lambda u:.33+.06*math.sin(u*math.pi)-.02*u,lambda u:.10+.40*float(sm(.50,1,u)),1.,.35)
+        vane(10,arm,fan,lambda u:.17-.05*u,lambda u:.22,1.45,.55,.011,3)
+        B.put('feather',rope([arm(u) for u in np.linspace(0,1,24)],lambda t:.030-.020*t),tint=G*1.2)
+    vane(7,lambda u:V((u-.5)*.05,.006,.33),lambda u:V(math.sin((u-.5)*1.25),0,math.cos((u-.5)*1.25)),lambda u:.33-.05*math.sin(u*math.pi),lambda u:.22,1.05,.3)
 FE_=V(.1470,.1470,.2140)
 def south():
     # the land behind the tower, which used to be missing: farms, a second wood, hills, and mountains all the way around

@@ -111,7 +111,7 @@ ROOF=[(7.20,3.90),(6.86,4.10),(6.32,4.62),(5.20,5.82),(3.62,7.56),(1.92,9.43),(.
 def bent(q): f=sm(10.4,12.7,q[:,1]); return q+np.stack([.52*f*f,0*f-.10*f*f,.16*f],1)
 def roof():
     T=Hero('tower_roof',group='roof',seen=True); P=spline(ROOF,240); S=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]); at=lambda s:V(np.interp(s,S,P[:,0]),np.interp(s,S,P[:,1]),0)
-    p=lathe([(max(r-.05,.02),y-.02) for r,y in P[::8]],0,72); p.v=bent(p.v); T.put('plum_dark',p,tint=.7)
+    p=shell([(max(r-.05,.02),y-.02) for r,y in P[::8]],0,72); p.v=bent(p.v); T.put('plum_dark',p,tint=.7)
     s=.0; k=0; step=.385
     while s<S[-1]-.95:
         a,b=at(max(s-.06,0)),at(s+.50); d=unit((a-b)[None])[0]; m=(a+b)/2; r=m[0]; n=max(7,round(TAU*r/.47)); tall=np.linalg.norm(a-b)
@@ -130,7 +130,8 @@ def roof():
     # three attic windows, each with a hat of its own
     for j,a in enumerate((-48,72,196)):
         Q=lambda m,p,pos=(0,0,0),r=(0,0,0),tint=None,a=a:T.put(m,moved(p,pos,r),polar(a,0),rot(0,180-a,0),tint=tint)     # z out of the roof
-        z,y=5.62,5.10; Q('cream',block((1.02,1.16,1.6),.8),(0,y+.55,z-.80),tint=lambda p:np.outer(.90+.18*noise3(p*3,j),(1,.93,.84)))
+        z,y=5.62,5.10; box=block((1.02,1.16,1.6),.8); deep=z-.80+box.v[:,2]; box.v[:,2]+=np.maximum(5.95-(box.v[:,1]+.55+y-4.05)*.913-deep,0)     # it ends inside the roof, or it would hang into the room
+        Q('cream',box,(0,y+.55,z-.80),tint=lambda p:np.outer(.90+.18*noise3(p*3,j),(1,.93,.84)))
         for x in(-.52,.52): Q('wood_dark',stone((.13,1.22,.15),j*3+int(x*10),6,.45,.4),(x,y+.52,z),tint=tone())
         Q('wood_dark',stone((1.24,.12,.26),j+3,6,.5,.4),(0,y+.08,z+.05)); Q('wood_dark',stone((1.14,.12,.16),j+4,6,.5,.4),(0,y+1.06,z+.01))
         Q('window_light',plate([(-.31,0),(.31,0)]+[(.31*math.cos(g),.44+.31*math.sin(g)) for g in np.linspace(0,math.pi,18)],.03,.006),(0,y+.20,z+.005)); Q('wood',rope([(-.34,y+.17,z+.05),(-.34,y+.62,z+.05)]+[(-.34*math.cos(g),y+.64+.34*math.sin(g),z+.05) for g in np.linspace(.1,math.pi-.1,14)]+[(.34,y+.62,z+.05),(.34,y+.17,z+.05)],.035),tint=.9)

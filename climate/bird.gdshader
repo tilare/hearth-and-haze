@@ -11,7 +11,9 @@ void vertex() {
 	float out_there = abs(VERTEX.x);
 	float beat = sin(TIME * 8.0 + phase - out_there * 1.1);
 	float slope = 0.22 + 0.72 * beat * flapping;
-	VERTEX.y += out_there * slope - 0.18 * out_there * out_there;
+	// A raised wing reaches less far to the side.
+	VERTEX.x /= sqrt(1.0 + 0.8 * slope * slope);
+	VERTEX.y += out_there * slope / sqrt(1.0 + 0.5 * slope * slope) - 0.18 * out_there * out_there;
 	VERTEX.y -= 0.035 * beat * flapping;
 	NORMAL = normalize(NORMAL + vec3(-sign(VERTEX.x) * slope * NORMAL.y, 0.0, 0.0));
 }

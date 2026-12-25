@@ -21,6 +21,8 @@ const HAND_OVER: String = "Pass the joint to %s"
 
 var id: int = 0
 var wizard_name: String = ""
+## Whether they have only just come, and appear before everybody's eyes.
+var arrives: bool = false
 
 var _times: PackedFloat64Array = PackedFloat64Array()
 var _states: Array[WizardState] = []
@@ -29,6 +31,7 @@ var _ahead: float = INF
 var _walked: float = 0.0
 var _was_at: Vector3
 var _named: float = 0.0
+var _arrival: Arrival
 
 @onready var body: Reflection = $Reflection
 @onready var hands: GuestHands = $Hands
@@ -68,6 +71,9 @@ func _process(delta: float) -> void:
 		return
 	show()
 	_show_at(Time.get_ticks_msec() - _ahead - DELAY)
+	if arrives:
+		arrives = false
+		_arrival = Arrival.begin(get_parent(), body.state.feet, body.figure())
 	# The clocks drift apart a little, and a road may become longer.
 	_ahead += delta * 0.5
 	var state: WizardState = body.state
@@ -138,6 +144,8 @@ func _show_name(delta: float) -> void:
 	var above: Vector3 = body.state.eyes + Vector3.UP * NAME_ABOVE * body.state.size
 	var toward: Vector3 = body.state.eyes - camera.global_position
 	var looked_at: bool = toward.length() < NAME_REACH and toward.angle_to(-camera.global_basis.z) < NAME_ANGLE
+	# Not before there is somebody to be called that.
+	looked_at = looked_at and not is_instance_valid(_arrival)
 	_named = move_toward(_named, 1.0 if looked_at else 0.0, delta * 4.0)
 	_name_label.visible = _named > 0.0
 	_name_label.global_position = above

@@ -79,6 +79,12 @@ func show_outfit(outfit: WizardOutfit) -> void:
 	WizardClothes.color(_own, outfit)
 
 
+## Drawn out of light, from 0 (nobody) to 1 (all there). Only for those with clothes of their own.
+func arrive(share: float) -> void:
+	for part: StringName in _own:
+		_own[part].set_shader_parameter("arrived", share)
+
+
 ## Empty for whoever wears what the player wears.
 func own_materials() -> Dictionary[StringName, ShaderMaterial]:
 	return _own

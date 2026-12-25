@@ -18,7 +18,49 @@ func t_ring() -> void:
 	var seen := []; E.hold_changed.connect(func(s): seen.append(s)); X._pressed = i; X._pressed_for = 0.0; X.focused = i; Input.action_press("interact")
 	for n in 8: X._wait_for_hold(.1)
 	ok(seen.size() == 8 and p.ring > .8 and held.is_empty(), "it closes (%.2f)" % p.ring); X._wait_for_hold(.2); ok(held.size() == 1 and used.is_empty() and p.ring == 0.0 and p._full_for >= 0.0, "held"); await secs(.6); ok(p._full_for < 0.0, "and the ring is gone")
-	X._pressed = i; X._pressed_for = 0.0; X._wait_for_hold(.3); Input.action_release("interact"); X._wait_for_hold(.1); ok(p.ring == 0.0 and held.size() == 1, "let go early"); X.set_physics_process(true)
+	X._pressed = i; X._pressed_for = 0.0; X._wait_for_hold(.3); Input.action_release("interact"); X._wait_for_hold(.1); ok(p.ring == 0.0 and held.size() == 1 and used.is_empty(), "let go early, neither one nor the other")
+	Input.action_press("interact"); X._pressed = i; X._pressed_for = 0.0; X._wait_for_hold(.8); Input.action_release("interact"); X._wait_for_hold(.05); ok(used.is_empty() and held.size() == 1, "nor just before the end")
+	Input.action_press("interact"); X._pressed = i; X._pressed_for = 0.0; X._wait_for_hold(.1); ok(p.ring == 0.0, "no ring yet"); Input.action_release("interact"); X._wait_for_hold(.05); ok(used.size() == 1 and held.size() == 1, "a tap is a tap"); X.set_physics_process(true)
+# Nothing of the seats on the balcony goes through anything else, however far the rocking chair swings.
+func t_seats() -> void:
+	var cells := func(n: Node) -> Dictionary:
+		var d := {}; for m in n.find_children("*","MeshInstance3D",true,false) + ([n] if n is MeshInstance3D else []):
+			if not m.mesh: continue
+			for s in m.mesh.get_surface_count():
+				var a: Array = m.mesh.surface_get_arrays(s); var v: PackedVector3Array = a[0]; var ix = a[12] if a[12] else range(v.size())
+				for i in range(0, ix.size(), 3):
+					var p: Vector3 = m.global_transform*v[ix[i]]; var q: Vector3 = m.global_transform*v[ix[i+1]]; var w: Vector3 = m.global_transform*v[ix[i+2]]; if p.y < .02 or p.z > -4.8 or p.y > 2.2: continue
+					var c := clampi(ceili(maxf(p.distance_to(q), maxf(q.distance_to(w), p.distance_to(w)))/.04), 1, 30); for x in c+1: for y in c+1-x: d[Vector3i(((p+(q-p)*x/c+(w-p)*y/c)/.04).floor())] = true
+		return d
+	var B = main.get_node("TowerRoom/Balcony"); var R = N("RockingChair"); var things := {"table": cells.call(N("TableLantern")), "chair": cells.call(N("GardenChair")), "railing": cells.call(B.get_node("Railing")), "lemon tree": cells.call(B.get_node("LemonTree")), "wall": cells.call(main.get_node("TowerRoom/Outside")), "telescope": cells.call(N("Telescope"))}; R.set_process(false); var swung := {}
+	for t in [-.24, -.12, 0.0, .12, .24]: R._tilt = t; R._roll(); swung.merge(cells.call(R))
+	things["rocking chair"] = swung; ok(swung.size() > 500 and things.wall.size() > 500, "measured")
+	for one in ["rocking chair", "table", "chair"]:
+		for other in things:
+			if other == one: continue
+			var hits := 0
+			for c in things[one]:
+				for d in [Vector3i.ZERO, Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.BACK]: if things[other].has(c + d): hits += 1
+			ok(hits == 0, "%s and %s keep apart (%d)" % [one, other, hits])
+# From outside the room keeps its ceiling: nothing of the outer roof hangs inside it.
+func t_ceiling() -> void:
+	var O = main.get_node("TowerRoom/Outside"); pl.global_position = V3(0,.02,-7.5); await secs(.2); ok(O.far.visible, "outside, all of it shows")
+	for m in O.find_children("*","MeshInstance3D",true,false):
+		var inside := 0; if not m.mesh: continue
+		for s in m.mesh.get_surface_count():
+			var a: Array = m.mesh.surface_get_arrays(s); var v: PackedVector3Array = a[0]; var ix = a[12] if a[12] else range(v.size())
+			for i in range(0, ix.size(), 3):
+				var mid: Vector3 = m.global_transform*((v[ix[i]]+v[ix[i+1]]+v[ix[i+2]])/3.0); if mid.y < 9.5 and Vector2(mid.x, mid.z).length() < 5.45*clampf((10.0-mid.y)/6.0, 0.0, 1.0): inside += 1
+		ok(inside == 0, "%s stays outside (%d)" % [m.name, inside])
+# Whoever comes in appears out of light; whoever was there before just stands there.
+func t_arrival() -> void:
+	var here := func() -> Array: return main.get_children().filter(func(n): return n is Node3D and n.has_method("_show") and "figure" in n)
+	var guests := []
+	for new in [true, false]:
+		var g = load("res://net/guest.tscn").instantiate(); main.add_child(g); g.introduce("Vera", {}); g.arrives = new; var s = load("res://player/wizard/wizard_state.gd").new(); s.feet = V3(1.0 if new else -1.0,0,0); s.eyes = s.feet+V3(0,1.6,0); s.walking = true; g.receive(Time.get_ticks_msec(), s); guests.append(g)
+	await process_frame; await process_frame; ok(here.call().size() == 1 and here.call()[0].position.distance_to(V3(1,0,0)) < .1, "one circle, under the one who is new"); var look: ShaderMaterial = guests[0].body.figure().own_materials()[&"robe"]; ok(look.get_shader_parameter("arrived") == 0.0, "nobody in it yet"); ok(guests[1].body.figure().own_materials()[&"robe"].get_shader_parameter("arrived") == null, "the other is simply there")
+	await secs(1.3); var half: float = look.get_shader_parameter("arrived"); ok(half > .1 and half < .95, "halfway (%.2f)" % half); await secs(1.0); ok(look.get_shader_parameter("arrived") == 1.0 and guests[0].body.figure().own_materials()[&"eye"].get_shader_parameter("arrived") == 1.0, "all there"); await secs(1.6); ok(here.call().is_empty(), "the light is gone")
+	guests[0].arrives = true; await process_frame; await process_frame; guests[0].free(); await secs(4.0); ok(here.call().is_empty(), "nor does it mind if they leave at once")
 # From wherever one gets up, one can walk to the middle of the room without jumping (but out of the tub).
 func t_ways() -> void:
 	var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state; var q := PhysicsShapeQueryParameters3D.new(); var s := CapsuleShape3D.new(); s.radius = .27; s.height = 1.3; q.shape = s; q.collision_mask = 1 | 8; q.exclude = [pl.get_rid()]
