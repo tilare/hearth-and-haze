@@ -1,70 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/031.res" id="round_031"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/032.res" id="round_032"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/033.res" id="round_033"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/034.res" id="round_034"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/035.res" id="round_035"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/036.res" id="round_036"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/037.res" id="round_037"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/038.res" id="round_038"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/039.res" id="round_039"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/040.res" id="round_040"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/041.res" id="round_041"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__small_door/042.res" id="round_042"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_outside.res" id="made_house_outside"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_panes.res" id="made_house_panes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_door.res" id="made_house_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_inside.res" id="made_house_inside"]
 [ext_resource type="Script" path="res://props/small_door.gd" id="1_oje52"]
-[ext_resource type="Material" path="res://materials/stone_light.tres" id="2_aoq8d"]
-[ext_resource type="Material" path="res://materials/stone_dark.tres" id="3_fhsth"]
-[ext_resource type="Material" path="res://materials/floor_wood.tres" id="4_rjw8n"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="5_m22m3"]
-[ext_resource type="Material" path="res://materials/stone.tres" id="6_sfisw"]
-[ext_resource type="Material" path="res://materials/plum_dark.tres" id="7_52730"]
-[ext_resource type="Material" path="res://materials/clay.tres" id="8_paky3"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="9_lemqo"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="10_lj248"]
-[ext_resource type="Material" path="res://materials/lilac.tres" id="11_5fhne"]
-[ext_resource type="Material" path="res://materials/red_cap.tres" id="12_rjq7p"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="13_64tl0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="15_yyrro"]
-[ext_resource type="Material" path="res://materials/skin.tres" id="16_n64ye"]
-[ext_resource type="Material" path="res://materials/bone.tres" id="17_kb52m"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="18_ecing"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="19_ltpla"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="20_0uj36"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/small_knock.wav" id="21_s0jsu"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/small_door.wav" id="22_qapip"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/small_applause.wav" id="23_l51os"]
+[ext_resource type="PackedScene" path="res://player/wizard/wizard_figure.tscn" id="figure_62"]
+[ext_resource type="Script" path="res://player/wizard/wizard_motion.gd" id="motion_62"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_532ou"]
@@ -87,276 +35,52 @@ script = ExtResource("1_oje52")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1225223651]
 
-[node name="Wall" type="MeshInstance3D" parent="Visual" unique_id=1493564442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145, 0.125, 0.135)
-material_override = ExtResource("2_aoq8d")
+[node name="House" type="MeshInstance3D" parent="Visual"]
 gi_mode = 0
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_house_outside")
 
-[node name="Wall2" type="MeshInstance3D" parent="Visual" unique_id=1487525383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 0.125, 0.135)
-material_override = ExtResource("2_aoq8d")
+[node name="Inside" type="MeshInstance3D" parent="Visual"]
+unique_name_in_owner = true
+visible = false
 gi_mode = 0
-mesh = ExtResource("round_001")
-
-[node name="Wall3" type="MeshInstance3D" parent="Visual" unique_id=1236075980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.135)
-material_override = ExtResource("2_aoq8d")
-gi_mode = 0
-mesh = ExtResource("round_002")
-
-[node name="Side" type="MeshInstance3D" parent="Visual" unique_id=851921682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.15, 0.065)
-material_override = ExtResource("3_fhsth")
-gi_mode = 0
-mesh = ExtResource("round_003")
-
-[node name="Side2" type="MeshInstance3D" parent="Visual" unique_id=369494655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.15, 0.065)
-material_override = ExtResource("3_fhsth")
-gi_mode = 0
-mesh = ExtResource("round_004")
-
-[node name="Floor" type="MeshInstance3D" parent="Visual" unique_id=602646103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.075)
-material_override = ExtResource("4_rjw8n")
-gi_mode = 0
-mesh = ExtResource("round_005")
-
-[node name="Back" type="MeshInstance3D" parent="Visual" unique_id=1890577460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.006)
-material_override = ExtResource("5_m22m3")
-gi_mode = 0
-mesh = ExtResource("round_006")
-
-[node name="Doorstep" type="MeshInstance3D" parent="Visual" unique_id=1753592450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.004, 0.18)
-material_override = ExtResource("6_sfisw")
-gi_mode = 0
-mesh = ExtResource("round_007")
-
-[node name="Roof" type="MeshInstance3D" parent="Visual" unique_id=1825333159]
-transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, -0.098, 0.342, 0.09)
-material_override = ExtResource("7_52730")
-gi_mode = 0
-mesh = ExtResource("round_008")
-
-[node name="Roof2" type="MeshInstance3D" parent="Visual" unique_id=236409522]
-transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, 0.098, 0.342, 0.09)
-material_override = ExtResource("7_52730")
-gi_mode = 0
-mesh = ExtResource("round_009")
-
-[node name="Gable" type="MeshInstance3D" parent="Visual" unique_id=2103764212]
-transform = Transform3D(1, 0, 0, 0, -2.6226832e-09, 0.45, 0, -0.06, -1.9670125e-08, 0, 0.339, 0.134)
-material_override = ExtResource("2_aoq8d")
-gi_mode = 0
-mesh = ExtResource("round_010")
-
-[node name="Chimney" type="MeshInstance3D" parent="Visual" unique_id=203297818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.385, 0.07)
-material_override = ExtResource("3_fhsth")
-gi_mode = 0
-mesh = ExtResource("round_011")
-
-[node name="Pot" type="MeshInstance3D" parent="Visual" unique_id=1138079217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.44, 0.07)
-material_override = ExtResource("8_paky3")
-gi_mode = 0
-mesh = ExtResource("round_012")
-
-[node name="Post" type="MeshInstance3D" parent="Visual" unique_id=1132911223]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.116, 0.137)
-material_override = ExtResource("9_lemqo")
-gi_mode = 0
-mesh = ExtResource("round_013")
-
-[node name="Post2" type="MeshInstance3D" parent="Visual" unique_id=189534919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.116, 0.137)
-material_override = ExtResource("9_lemqo")
-gi_mode = 0
-mesh = ExtResource("round_014")
-
-[node name="Lintel" type="MeshInstance3D" parent="Visual" unique_id=2103491010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.232, 0.137)
-material_override = ExtResource("9_lemqo")
-gi_mode = 0
-mesh = ExtResource("round_015")
+mesh = ExtResource("made_house_inside")
 
 [node name="SmallWindow" type="MeshInstance3D" parent="Visual" unique_id=1352253216]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106, 0.15, 0.15)
 material_override = SubResource("ShaderMaterial_532ou")
 gi_mode = 0
-mesh = ExtResource("round_016")
+mesh = ExtResource("made_house_panes")
 
-[node name="Bar" type="MeshInstance3D" parent="Visual" unique_id=1727574637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106, 0.15, 0.1535)
-material_override = ExtResource("9_lemqo")
-gi_mode = 0
-mesh = ExtResource("round_017")
-
-[node name="Bar2" type="MeshInstance3D" parent="Visual" unique_id=242804737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106, 0.15, 0.1535)
-material_override = ExtResource("9_lemqo")
-gi_mode = 0
-mesh = ExtResource("round_018")
-
-[node name="WindowBox" type="MeshInstance3D" parent="Visual" unique_id=1753084667]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106, 0.11, 0.16)
-material_override = ExtResource("5_m22m3")
-gi_mode = 0
-mesh = ExtResource("round_019")
-
-[node name="Blossom" type="MeshInstance3D" parent="Visual" unique_id=1843982348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.122, 0.163)
-material_override = ExtResource("11_5fhne")
-gi_mode = 0
-mesh = ExtResource("round_020")
-
-[node name="Blossom2" type="MeshInstance3D" parent="Visual" unique_id=960313268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.098, 0.122, 0.163)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_021")
-
-[node name="Blossom3" type="MeshInstance3D" parent="Visual" unique_id=574288138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.114, 0.122, 0.163)
-material_override = ExtResource("13_64tl0")
-gi_mode = 0
-mesh = ExtResource("round_022")
-
-[node name="Blossom4" type="MeshInstance3D" parent="Visual" unique_id=210888551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.122, 0.163)
-material_override = ExtResource("11_5fhne")
-gi_mode = 0
-mesh = ExtResource("round_023")
-
-[node name="Hearth" type="MeshInstance3D" parent="Visual" unique_id=1272200653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.034, 0.014)
-material_override = ExtResource("3_fhsth")
-gi_mode = 0
-mesh = ExtResource("round_024")
-
-[node name="Fire" type="MeshInstance3D" parent="Visual" unique_id=642500336]
-transform = Transform3D(0.5, 0, 0, 0, 0.42, 0, 0, 0, 0.5, -0.075, 0.026, 0.021)
+[node name="Fire" type="MeshInstance3D" parent="Visual/Inside" unique_id=642500336]
+transform = Transform3D(1.05, 0, 0, 0, 1.0, 0, 0, 0, 1.05, -0.060, 0.022, -0.262)
 gi_mode = 0
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="Portrait" type="MeshInstance3D" parent="Visual" unique_id=2096573101]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.15, 0.01)
-material_override = ExtResource("15_yyrro")
-gi_mode = 0
-mesh = ExtResource("round_026")
-
-[node name="Rug" type="MeshInstance3D" parent="Visual" unique_id=1245668003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.007, 0.08)
-material_override = ExtResource("15_yyrro")
-gi_mode = 0
-mesh = ExtResource("round_027")
-
 [node name="SmallWizard" type="Node3D" parent="Visual" unique_id=1208205752]
 unique_name_in_owner = true
-transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.036, 0.008, 0.075)
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, -0.04, 0.0105, 0.04)
 
-[node name="Part" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=512312299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_028")
+[node name="Figure" parent="Visual/SmallWizard" instance=ExtResource("figure_62")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[node name="Part2" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=487151688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.01)
-material_override = ExtResource("16_n64ye")
-gi_mode = 0
-mesh = ExtResource("round_029")
-
-[node name="Part3" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=1736923892]
-transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.10886485, 0, -0.2419219, 0.43663308, 0, 0.88, 0.1)
-material_override = ExtResource("17_kb52m")
-gi_mode = 0
-mesh = ExtResource("round_030")
-
-[node name="Part4" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=886500972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_031")
-
-[node name="Part5" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=2065033048]
-transform = Transform3D(1, 0, 0, 0, 0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 1.37, -0.02)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_032")
-
-[node name="Part6" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=1542616896]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
-material_override = ExtResource("13_64tl0")
-gi_mode = 0
-mesh = ExtResource("round_033")
-
-[node name="Arm" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=899002697]
-transform = Transform3D(-0.9820065, 0.07795859, -0.17200525, 0, 0.910816, 0.4128126, 0.18884742, 0.40538463, -0.8944272, -0.145, 0.68, 0.13)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_034")
-
-[node name="Part7" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=1057422776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.61, 0.3)
-material_override = ExtResource("16_n64ye")
-gi_mode = 0
-mesh = ExtResource("round_035")
-
-[node name="Arm2" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=964125751]
-transform = Transform3D(-0.9820065, -0.07795859, 0.17200525, 0, 0.910816, 0.4128126, -0.18884742, 0.40538463, -0.8944272, 0.145, 0.68, 0.13)
-material_override = ExtResource("12_rjq7p")
-gi_mode = 0
-mesh = ExtResource("round_036")
-
-[node name="Part8" type="MeshInstance3D" parent="Visual/SmallWizard" unique_id=1458280905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.61, 0.3)
-material_override = ExtResource("16_n64ye")
-gi_mode = 0
-mesh = ExtResource("round_037")
+[node name="Motion" type="Node" parent="Visual/SmallWizard" node_paths=PackedStringArray("figure")]
+unique_name_in_owner = true
+script = ExtResource("motion_62")
+figure = NodePath("../Figure")
 
 [node name="Door" type="Node3D" parent="Visual" unique_id=1606650903]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.108, 0.006, 0.15)
 
-[node name="Panel" type="MeshInstance3D" parent="Visual/Door" unique_id=841597998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.068, 0.11, 0)
-material_override = ExtResource("5_m22m3")
+[node name="Leaf" type="MeshInstance3D" parent="Visual/Door"]
 gi_mode = 0
-mesh = ExtResource("round_038")
-
-[node name="Hinge" type="MeshInstance3D" parent="Visual/Door" unique_id=1198760518]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.05, 0)
-material_override = ExtResource("18_ecing")
-gi_mode = 0
-mesh = ExtResource("round_039")
-
-[node name="Hinge2" type="MeshInstance3D" parent="Visual/Door" unique_id=147956613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.17, 0)
-material_override = ExtResource("18_ecing")
-gi_mode = 0
-mesh = ExtResource("round_040")
-
-[node name="Handle" type="MeshInstance3D" parent="Visual/Door" unique_id=296325626]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.118, 0.105, 0.01)
-material_override = ExtResource("19_ltpla")
-gi_mode = 0
-mesh = ExtResource("round_041")
-
-[node name="Knocker" type="MeshInstance3D" parent="Visual/Door" unique_id=1833039717]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.068, 0.165, 0.008)
-material_override = ExtResource("19_ltpla")
-gi_mode = 0
-mesh = ExtResource("round_042")
+mesh = ExtResource("made_house_door")
 
 [node name="HallLight" type="OmniLight3D" parent="Visual" unique_id=811513463]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.15, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.19, -0.07)
 light_color = Color(1, 0.72156864, 0.40784314, 1)
 light_energy = 0.0
 omni_range = 0.9

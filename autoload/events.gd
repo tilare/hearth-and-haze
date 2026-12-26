@@ -94,6 +94,8 @@ signal melody_played(melody: MelodyData)
 
 ## The player put something else on: slot to id of a WizardClothing, as it is saved.
 signal clothes_changed(worn: Dictionary)
+## Into the bathing suit, or back into whatever was worn before.
+signal swimwear_asked
 ## The pause menu is open while the room carries on, because others are there.
 signal menu_opened(open: bool)
 

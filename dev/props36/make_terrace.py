@@ -105,6 +105,16 @@ def tub():
         P=V(X[0]-.62+sx*.075,0,X[2]+.55); 
         D.put('plum',lathe([(0,.0),(.045,.0),(.052,.010),(.045,.020),(0,.020)],0,28),P,(0,ang,0),(1,1,2.5)); 
         toe=ball(.056,(1,.72,1.35),26,14); keep=toe.v[:,1]>-.004; D.put('plum',toe,P+rot(0,ang,0)@V(0,.020,-.062),(0,ang,0),tint=(1.15,1.1,1.2)); D.put('amber',plate(star(.018,5),.003,.001),P+rot(0,ang,0)@V(0,.060,-.080),(-78,ang,0))
+    # what was worn on the way here, folded on top of the towels, and the boots under the stool. The robe is the first surface: hot_tub.gd dyes it
+    C=Hero('tub_clothes',group='clothes'); y0=.632
+    for k,(w,h,d,y) in enumerate(((.250,.046,.196,y0+.022),(.236,.040,.186,y0+.060))):
+        s=stone((w,h,d),180+k,12,.92,.5); s.v[:,1]+=.0035*np.sin(s.v[:,0]*34+k*2)+.003*np.sin(s.v[:,2]*46+k); s.kind='sheet'; C.put('lilac',s,(X[0]+.006*k,y,X[2]),(0,4-9*k,0)); Q=s.v@rot(0,4-9*k,0).T+V(X[0]+.006*k,y,X[2]); pile=Q if k==0 else np.concatenate([pile,Q]); C.put('lilac',rope([(X[0]-.110,y,X[2]+.096-.003*k),(X[0],y+.003,X[2]+.103-.003*k),(X[0]+.108,y,X[2]+.095-.003*k)],.0100,12),tint=(.84,.84,.84))
+    lies=lambda x,z,r=.016:pile[np.hypot(pile[:,0]-x,pile[:,2]-z)<r][:,1].max(); cx,cz=X[0]+.030,X[2]+.004; top=lies(cx,cz,.045)
+    C.put('leather',rope([(cx+math.sin(a)*(.016+.0042*a/TAU*1.9),top+.0068,cz+math.cos(a)*(.016+.0042*a/TAU*1.9)) for a in np.linspace(0,TAU*3.4,70)],.0046,160))
+    a=TAU*3.4; r=.016+.0042*3.4*1.9; o=V(cx+math.sin(a)*r,top+.0075,cz+math.cos(a)*r); C.put('brass',hoop(.0125,.0030,24),o,(0,20,0)); C.put('brass',plate(star(.014,5),.004,.001),(X[0]-.066,lies(X[0]-.066,X[2]+.04)+.001,X[2]+.040),(-90,0,12))
+    for sx,ang in((-1,10),(1,-8)):
+        P=V(X[0]+sx*.052,0,X[2]+.02); R=rot(0,ang,0); C.put('leather',shell([(.036,.030),(.037,.09),(.040,.150),(.045,.158),(.044,.168),(.036,.166),(.032,.150),(.030,.05)],24,30),P,R); C.put('leather',ball(.044,(1,.80,1.75),26,16),P+R@V(0,.036,.038),R); C.put('wood_dark',lathe([(0,0),(.046,0),(.048,.006),(.046,.013),(0,.013)],0,30),P+R@V(0,0,.036),R,(1,1,1.72)); C.put('leather',hoop(.0445,.0075,30),P+V(0,.160,0),R,tint=.8)
+    place('props/hot_tub','Visual/Clothes','tub_clothes',stay=True)
     # a low bench by the wall of the tower, with firewood under it
     G=Hero('tub_bench',group='bench')
     for k,z in enumerate((-.125,.005,.135)): s=stone((1.10+.02*(k==1),.055,.122),70+k,8,.5,.35); G.put('wood',s,(0,.425,z),(0,rng.uniform(-.5,.5),0),tint=tone(.12,(1.1,1.02,.94)))

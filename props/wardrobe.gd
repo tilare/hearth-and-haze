@@ -4,7 +4,6 @@ extends Node3D
 ## piece with A and D, go through what there is with the wheel, and click to put it on.
 ## All of it is there from the start.
 
-const SAVE_KEY: String = "clothes"
 ## In the order of WizardClothing.Slot.
 const PIECES: PackedStringArray = ["Robe", "Color", "Trim", "Hat", "Trinket", "Pants", "Boots"]
 const OPEN_ANGLE: float = 1.62
@@ -32,6 +31,8 @@ const WORN_ID: String = "garment/%s"
 var worn: Array[WizardClothing] = []
 var chosen: PackedInt32Array = []
 var piece: int = 0
+## In the bathing suit. What is in `worn` waits on the stool by the hot tub meanwhile.
+var swims: bool = false
 
 var _open: float = 0.0
 var _doors: Tween
@@ -49,6 +50,14 @@ var _turn_goal: float = 0.0
 @onready var _wear_sound: AudioStreamPlayer3D = %WearSound
 
 
+## What the player has on right now, bathing suit included, as it is told to others.
+static func kept_now() -> Dictionary:
+	var kept: Dictionary = (Progress.recall(WizardClothing.SAVE_KEY, {}) as Dictionary).duplicate()
+	if bool(Progress.recall(WizardClothing.SWIMWEAR_KEY, false)):
+		kept[int(WizardClothing.Slot.ROBE)] = WizardClothing.SWIM_ID
+	return kept
+
+
 func _ready() -> void:
 	_recall()
 	_lean.entered.connect(_on_entered)
@@ -58,6 +67,8 @@ func _ready() -> void:
 	_lean.confirmed.connect(_wear)
 	_lean.looked.connect(func(motion: Vector2) -> void: _turn_goal += motion.x * TURN_PER_PIXEL)
 	_place_doors(0.0)
+	Events.swimwear_asked.connect(_change_for_the_tub)
+	Codex.set_state(&"swimwear", swims)
 
 
 func _process(delta: float) -> void:
@@ -77,7 +88,8 @@ func looked_at() -> WizardClothing:
 
 
 func _recall() -> void:
-	worn = WizardClothing.worn_from(Progress.recall(SAVE_KEY, {}))
+	worn = WizardClothing.worn_from(Progress.recall(WizardClothing.SAVE_KEY, {}))
+	swims = bool(Progress.recall(WizardClothing.SWIMWEAR_KEY, false))
 	for slot: int in PIECES.size():
 		chosen.append(WizardClothing.of_slot(slot).find(worn[slot]))
 	_show_worn()
@@ -85,7 +97,23 @@ func _recall() -> void:
 
 ## On the player's own arms, and in the same colors on whoever stands in the mirror.
 func _show_worn() -> void:
-	WizardFigure.wear_own(worn, get_tree())
+	var clothes: Array[WizardClothing] = worn.duplicate()
+	if swims:
+		clothes[WizardClothing.Slot.ROBE] = load(WizardClothing.SWIMWEAR) as WizardClothing
+	WizardFigure.wear_own(clothes, get_tree())
+
+
+func _change_for_the_tub() -> void:
+	_set_swims(not swims)
+	Events.clothes_changed.emit(kept_now())
+	Events.happened.emit(&"swimwear_on" if swims else &"swimwear_off")
+
+
+func _set_swims(value: bool) -> void:
+	swims = value
+	Progress.remember(WizardClothing.SWIMWEAR_KEY, swims)
+	Codex.set_state(&"swimwear", swims)
+	_show_worn()
 
 
 func _on_entered() -> void:
@@ -120,12 +148,13 @@ func _change_piece(step: int) -> void:
 
 func _wear() -> void:
 	var picked: WizardClothing = looked_at()
-	if worn[piece] == picked:
+	if worn[piece] == picked and not swims:
 		return
 	worn[piece] = picked
-	_show_worn()
+	# Nobody tries on a coat over a bathing suit.
+	_set_swims(false)
 	var kept: Dictionary = WizardClothing.kept_from(worn)
-	Progress.remember(SAVE_KEY, kept)
+	Progress.remember(WizardClothing.SAVE_KEY, kept)
 	Events.clothes_changed.emit(kept)
 	_wear_sound.play()
 	_motes.restart()

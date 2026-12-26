@@ -404,3 +404,22 @@ func t_crowd() -> void:
 	ok(await until(func(): return rod.stage == 4, 20.0), "something bites for whoever comes"); await secs(.5); mark(role + "_bite"); await marked(("v2" if host else "host") + "_bite")
 	if not host: N("Telescope").find_children("*", "", true, false).filter(func(x): return x.has_method("handle_input"))[0].interactable.interact(); await secs(1.2); ok(me().lean_in != null, "at the telescope"); mark("leaning"); ok(await alone(), "shown out in the middle of it"); ok(P.SHOWN_OUT in said, "and told"); await secs(.4); ok(me().lean_in == null and me().state == 0 and not P.in_menu, "standing at home"); mark("home"); return
 	await marked("leaning"); P.show_out(P.members.keys().filter(func(i): return i != 1)[0]); ok(await until(func(): return P.members.size() == 1), "alone"); await marked("home", 40.0); ok(rod.stage == 4 and ml.running and not fire.lit, "and everything goes on")
+# What one sees of the others: stars in the eyes of whoever took Star Tincture, and the bathing suit.
+func t_looks() -> void:
+	var host := role == "host"; var T = root.get_node("Trips"); var E = root.get_node("Events"); var WC = load("res://player/wizard/wizard_clothing.gd")
+	if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: E.swimwear_asked.emit(); ok(N("Wardrobe").swims, "changed at home"); ok(await go_in(), "came in"); await secs(.3); ok(N("Wardrobe").swims and N("HotTub")._clothes.visible, "still in the suit here")
+	await until(func(): return P.guests().size() == 1); await secs(1.0); var body = P.guests()[0].body; var F = body.figure()
+	if host: ok(F.robe == &"Swim" and F._parts["Legs_bare"].visible and not F._parts["Boots_point"].visible, "comes in a bathing suit")
+	else: ok(F.robe == &"Panel", "the host is dressed")
+	await step("seen"); if not host: E.swimwear_asked.emit()
+	else: E.swimwear_asked.emit()
+	await both("and changes for all to see", func(): return F.robe == (&"Panel" if host else &"Swim")); ok(N("Wardrobe").swims == host, "everybody their own")
+	if host: T.begin(dose(&"star_tincture").trip)
+	await both("stars in the eyes of whoever took it", func(): return (body.state.stars > .1) != host if not host else T.amount(&"cosmos") > .1, 60.0)
+	if not host: body.watched = true; await secs(.4); ok(float(F.eyes.get_shader_parameter("stars")) > .05 and not T.is_active(), "seen by the sober (%.2f)" % float(F.eyes.get_shader_parameter("stars"))); ok(F.cloth.get_shader_parameter("toad") < .01, "no toad")
+	else: ok(body.state.stars == 0.0, "none in the eyes of the other")
+	await step("stars"); if host: T.start_over()
+	await both("and gone", func(): return body.state.stars < .01 and not T.is_active())
+	if not host: P.leave(); ok(await alone(), "home"); ok(not N("Wardrobe").swims, "dressed at home, as they left")
+	else: await until(func(): return P.members.size() == 1)

@@ -12,7 +12,7 @@ import subprocess
 OUT = sys.argv[sys.argv.index('--')+1]; SCALE = 1.6/1.008
 IDS = ['robe', 'trim', 'lining', 'deep', 'mid', 'cream', 'amber', 'night', 'pants', 'sock', 'sock2', 'boot', 'sole', 'leather', 'gold', 'starlight', 'hat', 'hat_trim', 'hat_lining', 'skin', 'hair', 'dark', 'wood', 'teal', 'red', 'tongue', 'bone', 'glass', 'lip']
 # how far a surface may move, in design units
-TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002, tongue=.0002, hung=.00018)
+TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002, tongue=.0002, hung=.00018, bareleg=.0004, barearm=.0005, suit=.0006)
 COMMON = .00080
 EYE = A(.054, -.092, 1.008); ER = .058
 THIRD = A(0, -.083, 1.217); TR = .027      # the eye that opens on the hat during a trip: the bone hat_eye shrinks to hide it
@@ -135,7 +135,21 @@ def side_w(P, kind):
         if kind == 'stache': k = ss(.0, .040, x); put(W, 'stache.'+n, me*k); put(W, 'head', me*(1-k))
         if kind == 'brow': k = ss(.050, .090, x); put(W, 'brow_out.'+n, me*k); put(W, 'brow.'+n, me*(1-k))
     return W
-WAYS = dict(cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
+def suit_w(P):
+    """a bathing suit: a trunk that goes along with the legs and arms that come out of it"""
+    W = {}; z = P[:, 2]; x = P[:, 0]; a = ss(.058, .092, np.abs(x))*ss(.690, .745, z); g = (1-a)*(1-ss(.455, .560, z)); b = (1-a)*(1-ss(.455, .560, z)*0-(1-ss(.455, .560, z))); c = ss(.655, .745, z); s = ss(.575, .635, z)*(1-c); nk = ss(.850, .895, z)*.6
+    put(W, 'chest', b*c*(1-nk)); put(W, 'neck', b*c*nk); put(W, 'spine', b*s); put(W, 'hips', b*(1-c-s))
+    for n, w in arm_w(P).items(): put(W, n, w*a)
+    h = ss(.440, .540, z)*.7
+    for n, s_ in (('l', 1), ('r', -1)): me = ss(-.016, .016, x*s_); put(W, 'hips', g*me*h); put(W, 'upperleg.'+n, g*me*(1-h))
+    return W
+def bareleg_w(P):
+    """leg and foot in one"""
+    W = {}; low = ss(.13, .10, P[:, 2])
+    for n, w in leg_w(P).items(): put(W, n.replace('foot.', 'lowerleg.'), w*(1-low))
+    for n, w in boot_w(P).items(): put(W, n, w*low)
+    return W
+WAYS = dict(suit=suit_w, barearm=arm_w, bareleg=bareleg_w, cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
 RIGID = ('pouch', 'ball')               # whatever is small and hard moves as one
 # ---- from Blender's meshes to painted, light ones
 def surface(entry):
@@ -156,6 +170,7 @@ def bare(S, group=''):
     """without what can never be seen"""
     P, N, T, C, I, t, name = S
     if t == 'arm': r, x = along(P, [SH, EL, WR]); r2, x2 = along(P, [q*A(-1, 1, 1) for q in (SH, EL, WR)]); T = T[(np.where(P[:, 0] > 0, x, x2)[T] > 1.72).any(1)]
+    if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[(x[T] < 1.75).all(1)]
     if t == 'head': T = T[(P[T][:, :, 2] < 1.115).any(1)]
     if group == 'Robe_Panel' and name == 'robe': q = P[T]; T = T[~((np.abs(q[:, :, 0]) < .046) & (q[:, :, 1] < 0) & (q[:, :, 2] > .200) & (q[:, :, 2] < .84)).all(1)]          # or it would show through the panel at every step
     return P, N, T, C, I, t, name
@@ -183,7 +198,7 @@ def lighter(groups):
 rays = unit(np.array([(math.sqrt(1-z*z)*math.cos(i*2.39996), math.sqrt(1-z*z)*math.sin(i*2.39996), z) for i in range(22) for z in [1-(i+.5)/22*.95]]))
 def shade(parts, others):
     """darker where little light gets in. Arms and legs move, so they only shade themselves."""
-    own = lambda t: 'arm' if t in ('arm', 'hand', 'sleeve') else 'leg' if t in ('leg', 'boot', 'pants') else 'all'; trees = {}
+    own = lambda t: 'arm' if t in ('arm', 'hand', 'sleeve', 'barearm') else 'leg' if t in ('leg', 'boot', 'pants', 'bareleg') else 'all'; trees = {}
     for g in ('arm', 'leg', 'all'):
         Q = [q for q in parts+others if own(q[5]) == g]; 
         if not Q: continue
@@ -238,7 +253,7 @@ def eyes(rig, m):
 # ---- all of it
 def main():
     mat('tongue'); mat('bone'); mat('glass'); mat('lip'); robes_ = {}; body = []; legs = {}; trink = {}
-    for name, mod in (('Panel', 'panel'), ('Coat', 'coat'), ('Walk', 'walk'), ('Night', 'night')):
+    for name, mod in (('Panel', 'panel'), ('Coat', 'coat'), ('Walk', 'walk'), ('Night', 'night'), ('Swim', 'swim')):
         kit.MADE.clear(); importlib.import_module(mod).run(); print('MADE', name, len(kit.MADE)); 
         for e in kit.MADE:
             t = e[1]
@@ -246,6 +261,7 @@ def main():
                 if name == 'Panel': trink.setdefault(t[8:].capitalize(), []).append(e)
             elif t in ('head', 'mouth', 'tongue', 'brow', 'side', 'hat', 'arm', 'hand'):
                 if name == 'Panel': body.append(e)
+            elif t == 'bareleg': legs.setdefault('Legs_bare', []).append(e)
             elif t not in ('leg', 'boot', 'pants'): robes_.setdefault(name, []).append(e)
     def group(key, fn): kit.MADE.clear(); fn(); legs[key] = list(kit.MADE)
     group('Legs_stockings', lambda: [leg(s*.047, .50, .095, .0185, stripes=9, knee=.004) for s in (1, -1)]); kit.MADE.clear(); trousers('pants', .46); legs['Legs_trousers'] = [e for e in kit.MADE if e[1] == 'pants']

@@ -6,6 +6,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/002.res" id="round_002"]
 [ext_resource type="Script" path="res://props/aquarium.gd" id="1_pbrae"]
 [ext_resource type="Shader" path="res://props/aquarium_glass.gdshader" id="20_ggw3c"]
+[ext_resource type="Shader" path="res://props/aquarium_surface.gdshader" id="surface_62"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="21_jmnqe"]
 [ext_resource type="Script" path="res://interaction/lean_in.gd" id="22_3q8gk"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/globe_splash.wav" id="23_4ahx7"]
@@ -26,6 +27,23 @@ shader_parameter/slosh_way = Vector2(1, 0)
 [sub_resource type="SphereMesh" id="SphereMesh_0wrx4"]
 radial_segments = 48
 rings = 28
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_surface"]
+render_priority = -1
+shader = ExtResource("surface_62")
+shader_parameter/water = Color(0.16, 0.5, 0.52, 1)
+shader_parameter/globe_radius = 0.5
+shader_parameter/level = 0.3
+shader_parameter/slosh = 0.0
+shader_parameter/slosh_way = Vector2(1, 0)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_surface"]
+top_radius = 0.399
+bottom_radius = 0.399
+height = 0.0
+radial_segments = 48
+rings = 0
+cap_bottom = false
 
 [sub_resource type="Gradient" id="Gradient_q6hab"]
 colors = PackedColorArray(0.8, 1, 1, 1, 0.8, 1, 1, 1)
@@ -120,6 +138,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 [node name="Lilies" type="MeshInstance3D" parent="Visual/Water/Surface" unique_id=615595684]
 cast_shadow = 0
 mesh = ExtResource("round_002")
+
+[node name="Top" type="MeshInstance3D" parent="Visual/Water"]
+unique_name_in_owner = true
+material_override = SubResource("ShaderMaterial_surface")
+cast_shadow = 0
+extra_cull_margin = 0.3
+gi_mode = 0
+mesh = SubResource("CylinderMesh_surface")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Water" unique_id=1454397910]
 unique_name_in_owner = true

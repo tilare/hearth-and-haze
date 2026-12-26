@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"swimwear"
+section = 5
+order = 50
+title = "Dressed for Soup"
+riddle = "There is a stool by the hot tub. Under the towels, somebody has been prepared."
+text = "The Wizard owns a bathing suit. It has stripes and opinions about the cold. The hat stays on, since without it nobody would know whom to salute."
+trigger = &"swimwear_on"

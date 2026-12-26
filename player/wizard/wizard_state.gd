@@ -9,7 +9,7 @@ const ON_FLOOR: int = 4
 const ADRIFT: int = 8
 const RAISED: int = 16
 const READING: int = 32
-const NUMBERS: int = 19
+const NUMBERS: int = 20
 const LONGEST_VARIETY: int = 40
 ## Nobody can be further from the middle of the room than this.
 const FARTHEST: float = 40.0
@@ -26,9 +26,10 @@ var buzz: float = 0.0
 var beer: float = 0.0
 var redness: float = 0.0
 var sway: float = 0.0
-## How much of a toad has come through. The only thing a trip shows to everybody, since whoever took the
-## venom cannot see it themselves for most of the time.
+## What a trip shows to everybody: how much of a toad has come through, since whoever took the venom
+## cannot see it themselves for most of the time, and the stars that Star Tincture puts into the eyes.
 var toad: float = 0.0
+var stars: float = 0.0
 var walking: bool = true
 var leaning: bool = false
 var on_floor: bool = true
@@ -61,6 +62,7 @@ func read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void:
 	redness = levels.redness()
 	sway = Trips.amount(&"sway")
 	toad = Trips.amount(&"faces")
+	stars = Trips.amount(&"cosmos")
 	walking = player.state == Player.State.WALKING
 	leaning = player.lean_in != null
 	on_floor = player.is_on_floor()
@@ -77,7 +79,7 @@ func read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void:
 func numbers() -> PackedFloat32Array:
 	return PackedFloat32Array([feet.x, feet.y, feet.z, eyes.x, eyes.y, eyes.z, yaw, pitch,
 			velocity.x, velocity.y, velocity.z, size, buzz, beer, redness, sway,
-			amount, swing, toad])
+			amount, swing, toad, stars])
 
 
 func flags() -> int:
@@ -114,6 +116,7 @@ func accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat, sent_hel
 	amount = clampf(sent[16], 0.0, 1.0)
 	swing = clampf(sent[17], -1.0, 1.0)
 	toad = clampf(sent[18], 0.0, 1.0)
+	stars = clampf(sent[19], 0.0, 1.0)
 	variety = sent_variety.left(LONGEST_VARIETY)
 	return true
 
@@ -131,6 +134,7 @@ func blend(from: WizardState, to: WizardState, weight: float) -> void:
 	redness = lerpf(from.redness, to.redness, weight)
 	sway = lerpf(from.sway, to.sway, weight)
 	toad = lerpf(from.toad, to.toad, weight)
+	stars = lerpf(from.stars, to.stars, weight)
 	walking = to.walking
 	leaning = to.leaning
 	on_floor = to.on_floor

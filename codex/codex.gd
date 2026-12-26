@@ -17,7 +17,7 @@ extends Node
 ##   bumped:toad, bumped:hearth, bumped:perch, bumped:small_door (walked into),
 ##   picture (a video started on the magic lantern),
 ##   ward_raised, ward_popped, ward_crossed, ward_smoke (smoke spread on it),
-##   dome_raised, dome_popped, dome_full, cloud_released (the dome over the hot tub),
+##   swimwear_on, swimwear_off (at the stool by the hot tub), dome_raised, dome_popped, dome_full, cloud_released (the dome over the hot tub),
 ##   caught_odd, caught_fish, caught:<id> (off the end of the line), fish_kept, globe_full,
 ##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
 ##   star_made (in the jar), sky_tapped, egg_wiggled, egg_glowed, egg_answered, egg_excited,
@@ -27,7 +27,7 @@ extends Node
 ##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_here,
-##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome,
+##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), found:<progress id>. Props set their own states with set_state().
 
 ## A moment happened, whichever system it came from. Characters react to these.

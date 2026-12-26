@@ -22,6 +22,7 @@ var _slosh: float = 0.0
 @onready var _lean: LeanIn = $LeanIn
 @onready var _water: Node3D = %Water
 @onready var _glass: ShaderMaterial = (%Glass as MeshInstance3D).material_override
+@onready var _top: ShaderMaterial = (%Top as MeshInstance3D).material_override
 @onready var _surface: Node3D = %Surface
 @onready var _bubble: Node3D = %Bubble
 @onready var _light: OmniLight3D = %WaterLight
@@ -49,7 +50,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_gather_left -= delta
 	_slosh = maxf(_slosh - _slosh * delta * 3.0 / SLOSH_SECONDS - delta * 0.004, 0.0)
-	_glass.set_shader_parameter("slosh", _slosh)
+	for water: ShaderMaterial in [_glass, _top]:
+		water.set_shader_parameter("slosh", _slosh)
 	var seconds: float = Time.get_ticks_msec() / 1000.0
 	_surface.rotation = Vector3(0.0, 0.0, sin(seconds * 7.0) * _slosh * 0.8)
 	_light.light_energy = 0.55 + 0.05 * sin(seconds * 1.1) + 0.04 * sin(seconds * 1.9)
@@ -121,7 +123,8 @@ func _on_bumped(push: Vector3, strength: float) -> void:
 func _stir(amount: float, push: Vector3) -> void:
 	_slosh = maxf(_slosh, amount)
 	var way: Vector3 = _water.global_basis.orthonormalized().inverse() * push
-	_glass.set_shader_parameter("slosh_way", Vector2(way.x, way.z).normalized())
+	for water: ShaderMaterial in [_glass, _top]:
+		water.set_shader_parameter("slosh_way", Vector2(way.x, way.z).normalized())
 
 
 func _on_catch_landed(data: CatchData, from: Vector3) -> void:

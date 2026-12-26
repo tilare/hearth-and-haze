@@ -17,7 +17,7 @@ const AUTOSAVE_SECONDS: float = 20.0
 const ROOM: String = "room"
 const COUNTS: String = "counts"
 ## What belongs to the wizard and not to the room, wherever they are: keys, and beginnings of ids.
-const OWN_KEYS: Array[String] = ["seated_seconds", "clothes", "venom_waiting", "venom_thoughts"]
+const OWN_KEYS: Array[String] = ["seated_seconds", "clothes", "swimwear", "venom_waiting", "venom_thoughts"]
 const OWN_IDS: Array[String] = ["codex/", "seen/", "smoke/", "garment/", "vision_seen:", "tea/", "opening"]
 ## Everybody has these to themselves for as long as the visit lasts, and begins with nothing in them.
 const KEYS_OF_A_VISIT: Array[String] = ["tankard_fill", "joint_left", "teacup_leaf", "teacup_fill", "pipe_weed"]

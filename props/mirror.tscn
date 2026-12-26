@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hat_and_cloak.res" id="made_hat_and_cloak"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__mirror/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__mirror/001.res" id="round_001"]
 [ext_resource type="Script" path="res://props/mirror.gd" id="1_i5bl6"]
 [ext_resource type="Shader" path="res://props/mirror.gdshader" id="9_7bf84"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="10_waevy"]
@@ -40,7 +40,7 @@ script = ExtResource("1_i5bl6")
 mesh = ExtResource("round_000")
 
 [node name="HatAndCloak" type="MeshInstance3D" parent="Visual" unique_id=75538525]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_hat_and_cloak")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual" unique_id=1259450753]
 unique_name_in_owner = true

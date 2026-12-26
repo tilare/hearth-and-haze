@@ -104,7 +104,7 @@ func _process(delta: float) -> void:
 		book = others.book
 	_choose_things()
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
-	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness)
+	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness, state.stars)
 	_copy_player(delta)
 	_figure.visible = watched
 	_held.display(watched)

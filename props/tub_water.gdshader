@@ -19,6 +19,8 @@ uniform float stir = 0.0;
 uniform float rain : hint_range(0.0, 1.0) = 0.0;
 /// Where wizards are in it, and how much of each.
 uniform vec3 bodies[4];
+/// Their color from above, and how much of the water it covers.
+uniform vec4 looks[4];
 uniform vec3 shallow : source_color = vec3(0.30, 0.66, 0.66);
 uniform vec3 deep_color : source_color = vec3(0.03, 0.17, 0.22);
 uniform vec3 wood : source_color = vec3(0.36, 0.20, 0.12);
@@ -116,11 +118,10 @@ void fragment() {
 	float gone = 1.0 - exp(-far * 2.1);
 	vec3 color = mix(ground * (0.9 + 0.7 * caustic), murk * 0.75, gone);
 	// Somebody's robe, spread out in the water.
-	float cloth = 0.0;
 	for (int i = 0; i < 4; i++) {
-		cloth = max(cloth, bodies[i].z * smoothstep(0.44, 0.10, distance(hit.xz * 0.6 + at * 0.4, bodies[i].xy) + 0.05 * fine));
+		float there = bodies[i].z * smoothstep(0.44, 0.10, distance(hit.xz * 0.6 + at * 0.4, bodies[i].xy) + 0.05 * fine);
+		color = mix(color, looks[i].rgb, there * looks[i].a);
 	}
-	color = mix(color, vec3(0.10, 0.045, 0.16), cloth * 0.75);
 	// The stove warms one side; the lamp of it reaches through the water.
 	float warm_side = smoothstep(1.1, -1.25, at.x);
 	vec3 glow = lamp * heat * (0.050 + 0.17 * warm_side * warm_side) * (0.55 + 0.45 * caustic) + shallow * heat * 0.045;

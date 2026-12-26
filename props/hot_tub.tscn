@@ -3,9 +3,11 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_body.res" id="made_tub_body"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_stove.res" id="made_tub_stove"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_ember.res" id="made_tub_ember"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_clothes.res" id="made_tub_clothes"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_things.res" id="made_tub_things"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_bench.res" id="made_tub_bench"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_duck.res" id="made_tub_duck"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_down.wav" id="cloth_62"]
 [ext_resource type="PackedScene" path="res://props/tub_dome.tscn" id="dome_53"]
 [ext_resource type="Script" path="res://props/hot_tub.gd" id="1_tk5ip"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="2_1teen"]
@@ -300,6 +302,9 @@ size = Vector3(0.6, 0.8, 0.62)
 [sub_resource type="BoxShape3D" id="BoxShape3D_q657e"]
 size = Vector3(0.2, 0.3, 0.2)
 
+[sub_resource type="BoxShape3D" id="Towels_62"]
+size = Vector3(0.44, 0.74, 0.44)
+
 [node name="HotTub" type="Node3D" unique_id=158777645]
 script = ExtResource("1_tk5ip")
 
@@ -320,6 +325,11 @@ mesh = ExtResource("made_tub_ember")
 
 [node name="Things" type="MeshInstance3D" parent="Visual" unique_id=1832730463]
 mesh = ExtResource("made_tub_things")
+
+[node name="Clothes" type="MeshInstance3D" parent="Visual"]
+unique_name_in_owner = true
+visible = false
+mesh = ExtResource("made_tub_clothes")
 
 [node name="Bench" type="MeshInstance3D" parent="Visual" unique_id=1806593329]
 transform = Transform3D(-0.6921432, 0, 0.72176015, 0, 1, 0, -0.72176015, 0, -0.6921432, -1.355, 0, 1.72)
@@ -691,6 +701,24 @@ reach = 2.4
 [node name="Shape" type="CollisionShape3D" parent="DuckUse" unique_id=1568143775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 shape = SubResource("BoxShape3D_q657e")
+
+[node name="Towels" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_koaob")
+id = &"tub_towels"
+prompt = "Change into your bathing suit"
+
+[node name="Shape" type="CollisionShape3D" parent="Towels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.64, 0.37, 0.62)
+shape = SubResource("Towels_62")
+
+[node name="ClothSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.64, 0.7, 0.62)
+stream = ExtResource("cloth_62")
+volume_db = -13.0
 
 [node name="Bubbles" type="AudioStreamPlayer3D" parent="." unique_id=539103980]
 unique_name_in_owner = true

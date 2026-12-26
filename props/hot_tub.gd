@@ -36,8 +36,11 @@ const SILENT_DB: float = -50.0
 const WARM_LINES: Array[String] = [
 	"Every bone you own sends its regards.",
 	"The water is exactly right. It has been waiting to tell you.",
-	"Hat on, robe on. A wizard bathes like a wizard.",
 	"You are soup now. It is not as bad as they say.",
+]
+const SUIT_LINES: Array[String] = [
+	"Stripes and a hat. Every inch the professional.",
+	"The suit was made for this. It has waited since before there were tubs.",
 ]
 const COLD_NIGHT_LINES: Array[String] = [
 	"Cold above the neck, warm below. This is how weather was meant to be used.",
@@ -53,6 +56,21 @@ const SPLASH_LINES: Array[String] = [
 	"About a third of the tub is now valley.",
 	"The duck will remember this.",
 ]
+const ROBE_LINES: Array[String] = [
+	"Hat on, robe on. There was a bathing suit on the stool.",
+]
+const CHANGED_LINES: Array[String] = [
+	"Stripes. The mountains look away, out of respect.",
+	"It still fits. It fits somebody, in any case.",
+	"Your knees see daylight for the first time in a century. They have questions.",
+]
+const DRESSED_LINES: Array[String] = [
+	"Robe on. You are taken seriously again, by the robe.",
+	"Your clothes are exactly as warm as you left them.",
+]
+## What somebody in the water looks like from above: in a robe, and in a bathing suit.
+const ROBE_IN_WATER: Color = Color(0.10, 0.045, 0.16, 0.75)
+const SKIN_IN_WATER: Color = Color(0.62, 0.34, 0.20, 0.55)
 const EDGE_LINES: Array[String] = [
 	"Half in, half out. A diplomatic position.",
 	"From up here the duck looks almost respectful.",
@@ -110,6 +128,9 @@ var _time: float = 0.0
 @onready var _edge: Seat = $EdgeSeat
 @onready var _bench: Seat = $BenchSeat
 @onready var _stove_use: Interactable = $StoveUse
+@onready var _towels: Interactable = $Towels
+@onready var _clothes: MeshInstance3D = %Clothes
+@onready var _cloth_sound: AudioStreamPlayer3D = %ClothSound
 @onready var _duck_use: Interactable = $DuckUse
 @onready var _water: MeshInstance3D = %Water
 @onready var _surface: ShaderMaterial = _water.material_override
@@ -142,6 +163,9 @@ func _ready() -> void:
 		seat.occupied_changed.connect(_on_occupied_changed.bind(seat))
 	_stove_use.interacted.connect(_cast)
 	_duck_use.interacted.connect(squeeze)
+	_towels.interacted.connect(_change)
+	Events.clothes_changed.connect(func(_worn: Dictionary) -> void: _fold_clothes())
+	_fold_clothes()
 	Events.slow_changes_skipped.connect(func() -> void: heat = 1.0 if lit else 0.0)
 	($Bump as Bump).bumped.connect(func(push: Vector3, strength: float) -> void: _slosh(push, strength))
 
@@ -158,6 +182,30 @@ func _process(delta: float) -> void:
 	_soak(delta)
 	_float_duck(delta)
 	_show(delta)
+
+
+func _change() -> void:
+	Events.swimwear_asked.emit()
+	_cloth_sound.play()
+	Events.remarked.emit((CHANGED_LINES if _swims() else DRESSED_LINES).pick_random())
+
+
+func _swims() -> bool:
+	return bool(Progress.recall(WizardClothing.SWIMWEAR_KEY, false))
+
+
+## While the player is in the bathing suit, robe and boots are on the stool, in their own color.
+func _fold_clothes() -> void:
+	_towels.prompt = "Change back into your clothes" if _swims() else "Change into your bathing suit"
+	_clothes.visible = _swims()
+	if not _swims():
+		return
+	var cloth: ShaderMaterial = _clothes.get_surface_override_material(0) as ShaderMaterial
+	if not cloth:
+		cloth = _clothes.mesh.surface_get_material(0).duplicate() as ShaderMaterial
+		_clothes.set_surface_override_material(0, cloth)
+	var worn: Array[WizardClothing] = WizardClothing.worn_from(Progress.recall(WizardClothing.SAVE_KEY, {}))
+	cloth.set_shader_parameter("albedo", worn[WizardClothing.Slot.COLOR].dyes[&"robe"])
 
 
 ## A pinch of duck.
@@ -188,6 +236,7 @@ func _physics_process(_delta: float) -> void:
 	var inside: bool = _player.state == Player.State.WALKING and here.length() < INSIDE
 	_player.water_level = level if inside else -INF
 	var wades: bool = _player.is_wading()
+	_bathers[OWN].swims = WizardFigure.worn == WizardClothing.SWIM_PART
 	for seat: Seat in _water_seats:
 		if seat.occupied:
 			var eyes: Vector3 = to_local(seat.eye.global_position)
@@ -211,6 +260,7 @@ func _mind_guests() -> void:
 		else:
 			var wades: bool = state.walking and Vector2(feet.x, feet.z).length() < INSIDE and feet.y < _water.position.y - 0.05
 			_move_bather(guest.id, wades, Vector2(feet.x, feet.z), -state.velocity.y)
+		_bathers[guest.id].swims = guest.body.figure().robe == WizardClothing.SWIM_PART
 	for id: int in _bathers.keys():
 		if id not in present:
 			_move_bather(id, false, _bathers[id].at, 0.0)
@@ -301,7 +351,7 @@ func _line() -> String:
 		return COOL_LINES.pick_random()
 	if Climate.air.snow > 0.2 or Climate.look.daylight < 0.5:
 		return COLD_NIGHT_LINES.pick_random()
-	return WARM_LINES.pick_random()
+	return (WARM_LINES + (SUIT_LINES if _swims() else ROBE_LINES)).pick_random()
 
 
 func _slosh(push: Vector3, strength: float) -> void:
@@ -363,11 +413,16 @@ func _show(delta: float) -> void:
 	_surface.set_shader_parameter("stir", _stir)
 	_surface.set_shader_parameter("rain", 0.0 if _dome.is_standing() else Climate.air.rain)
 	var bodies: PackedVector3Array = PackedVector3Array()
+	var looks: PackedVector4Array = PackedVector4Array()
 	for bather: Bather in _bathers.values():
 		if bodies.size() < MOST_BATHERS:
 			bodies.append(Vector3(bather.at.x, bather.at.y, bather.amount))
+			var look: Color = SKIN_IN_WATER if bather.swims else ROBE_IN_WATER
+			looks.append(Vector4(look.r, look.g, look.b, look.a))
 	bodies.resize(MOST_BATHERS)
+	looks.resize(MOST_BATHERS)
 	_surface.set_shader_parameter("bodies", bodies)
+	_surface.set_shader_parameter("looks", looks)
 	var flicker: float = 0.85 + 0.15 * sin(_time * 7.0) * sin(_time * 4.3)
 	_glow.set_shader_parameter("emission_energy", EMBER_GLOW * _flare * flicker + 0.12 * heat)
 	_stove_light.intensity = STOVE_LAMP * _flare
@@ -434,6 +489,8 @@ func _remember() -> void:
 ## Somebody in the water.
 class Bather:
 	var inside: bool = false
+	## In a bathing suit.
+	var swims: bool = false
 	## Across the tub, from its middle.
 	var at: Vector2 = Vector2.ZERO
 	## How much of them there is to see, from 0 to 1.

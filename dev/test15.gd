@@ -276,7 +276,7 @@ func t_figure() -> void:
 	ok(missing.is_empty(), "every bone %s" % [missing]); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
 	for r in f.LEGS:
 		for t in f.TRINKETS:
-			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != 6: ok(false, "%s with %s shows %d" % [r,t,worn.size()])
+			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != (5 if r == &"Swim" else 6): ok(false, "%s with %s shows %d" % [r,t,worn.size()])
 		var tris := 0; var box := AABB(); var bad := 0
 		for p in parts.values(): if p.visible:
 			tris += p.mesh.surface_get_array_index_len(0)/3; box = p.get_aabb() if box.size == Vector3.ZERO else box.merge(p.get_aabb())
@@ -366,3 +366,27 @@ func t_grasp() -> void:
 		var t = load("res://%s.tscn" % path).instantiate(); for q in t.find_children("*","Node3D",true,false): if q.get_script() == own and q.name != "Below": arms += 1
 		t.free()
 	ok(arms == 13, "%d hands of one's own" % arms)
+# The stool by the hot tub: into the bathing suit and back into exactly what was worn before.
+func t_swim() -> void:
+	var t = N("HotTub"); var w = N("Wardrobe"); var WG = load("res://player/wizard/wizard_clothing.gd"); var WF = load("res://player/wizard/wizard_figure.gd"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m)))
+	w.piece = 0; w.chosen[0] = 1; w._wear(); w.piece = 1; w.chosen[1] = 3; w._wear(); await secs(.2); var before: Array = w.worn.duplicate(); ok(WF.worn == before[0].part and not t._clothes.visible, "dressed")
+	t._towels.interact(); await secs(.2); var F = pl.get_node("Reflection").figure()
+	ok(WF.worn == &"Swim" and F.robe == &"Swim" and F._parts["Robe_Swim"].visible and F._parts["Legs_bare"].visible, "in the bathing suit"); ok(not F._parts["Boots_point"].visible and not F._parts["Boots_round"].visible and not F._parts["Legs_stockings"].visible, "barefoot"); ok(F._parts["Trinket_Moon"].visible, "hat and trinket stay")
+	ok(t._clothes.visible and (t._clothes.get_surface_override_material(0).get_shader_parameter("albedo") as Color).is_equal_approx(before[1].dyes[&"robe"]), "robe folded on the stool, in its color"); ok("back" in t._towels.prompt and "swimwear_on" in seen and K.holds(&"swimwear"), t._towels.prompt)
+	ok(w.worn == before and Pr.recall("swimwear", false) and str(Pr.recall("clothes", {})[0]) == str(before[0].id), "both remembered"); ok(str(w.kept_now()[0]) == "swimwear" and WG.worn_from(w.kept_now())[0].part == &"Swim", "others hear of it")
+	ok(WG.all().all(func(g): return g.id != &"swimwear"), "it does not hang in the wardrobe")
+	t._towels.interact(); await secs(.2); ok(WF.worn == before[0].part and F.robe == before[0].part and w.worn == before and not t._clothes.visible and not K.holds(&"swimwear"), "back in the same clothes"); ok("bathing" in t._towels.prompt, t._towels.prompt)
+	t._towels.interact(); await secs(.1); w.piece = 0; w.chosen[0] = 1; w._wear(); await secs(.1); ok(WF.worn == before[0].part and not w.swims and not t._clothes.visible, "putting on a robe ends it, even the same one")
+	t._towels.interact(); await look(t.to_global(V3(1.0,0,1.9)), t.to_global(V3(1.64,.5,.62))); await secs(.3); ok(pl.get_node("Head/Camera/Interactor").focused == t._towels, "within reach")
+	t._bathers[0].at = Vector2.ZERO; await secs(.1); ok(t._bathers[0].swims, "seen in the water")
+# Behind the small door: a room, and somebody in it who looks up at whoever knocks.
+func t_house() -> void:
+	var d = N("SmallDoor"); await secs(.3); ok(not d._home.visible and not d._wizard.visible and not d._light.visible, "nothing drawn behind a shut door")
+	d._door.rotation.y = -1.9; d._out = 1.0; pl.global_position = d.to_global(V3(.5,.02,1.2)); await secs(1.2); ok(d._home.visible and d._figure.visible, "open"); ok(d._figure.robe == &"Coat" and d._figure._parts["Robe_Coat"].visible, "dressed for visitors")
+	ok(d._motion.look.x > .1 and d._motion.look.y < -.2, "looks up at them %s" % d._motion.look); var S: Skeleton3D = d._figure.skeleton; var hat := 0.0; var low := 9.0
+	for b in S.get_bone_count(): var y: float = d.to_local(S.global_transform*S.get_bone_global_pose(b).origin).y; hat = maxf(hat, y); low = minf(low, y)
+	ok(hat < .222 and low > .004, "fits through the door, stands on the floor (%.3f to %.3f)" % [low, hat])
+	d._greet(); await secs(.3); ok(d._motion.gesture != &"" , "waves"); d._speaks = 0.0
+	d._door.rotation.y = 0.0; d._out = 0.0; await secs(.2); ok(not d._wizard.visible, "and shut")
+	# the water of the aquarium has a surface of its own to look down on
+	var a = N("Aquarium"); var top: MeshInstance3D = a.get_node("%Top"); ok(top.visible and top.material_override != null and absf(top.global_position.y - top.get_parent().global_position.y) < .5, "surface of the aquarium")

@@ -7,6 +7,12 @@ extends Resource
 ## The robe comes with sleeves and with what is worn below it: stockings or trousers.
 enum Slot { ROBE, COLOR, TRIM, HAT, TRINKET, PANTS, BOOTS }
 
+## The bathing suit of the hot tub. It takes the place of the robe, and does not hang in the wardrobe.
+const SWIMWEAR: String = "res://player/wizard/swimwear.tres"
+const SWIM_ID: String = "swimwear"
+const SWIM_PART: StringName = &"Swim"
+const SAVE_KEY: String = "clothes"
+const SWIMWEAR_KEY: String = "swimwear"
 const DIR: String = "res://player/wizard/clothes"
 
 @export var id: StringName
@@ -45,6 +51,8 @@ static func worn_from(kept: Dictionary) -> Array[WizardClothing]:
 			if String(each.id) == str(kept.get(which, "")):
 				found = each
 		worn.append(found)
+	if str(kept.get(int(Slot.ROBE), "")) == SWIM_ID:
+		worn[Slot.ROBE] = load(SWIMWEAR) as WizardClothing
 	return worn
 
 

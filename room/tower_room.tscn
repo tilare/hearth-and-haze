@@ -282,6 +282,12 @@ polygon = PackedVector2Array(0.0955, -0.0225, 0.0955, 0.1660, 0.0931, 0.1873, 0.
 depth = 0.36
 material = ExtResource("unseen_52")
 
+[node name="HouseCut" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, -5.54218, 0.127, -0.72964)
+operation = 2
+size = Vector3(0.33, 0.258, 0.33)
+material = ExtResource("unseen_52")
+
 [node name="WindowCut" type="CSGBox3D" parent="Shell" unique_id=1712089694]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.101219, 1.95, -4.101219)
 operation = 2

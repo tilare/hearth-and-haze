@@ -29,7 +29,10 @@ const DYES: Array[Array] = [
 ## What the legs wear below each robe.
 const LEGS: Dictionary[StringName, String] = {
 	&"Panel": "Legs_stockings", &"Coat": "Legs_trousers", &"Walk": "Legs_trousers", &"Night": "Legs_stockings",
+	&"Swim": "Legs_bare",
 }
+## In these no boots are worn.
+const BAREFOOT: Array[StringName] = [&"Swim"]
 const TRINKETS: Array[StringName] = [&"Moon", &"Star", &"Bell", &"Crystal", &"Mushroom"]
 const BOOTS: Array[StringName] = [&"point", &"round"]
 ## What is left out of clothes that nobody wears: in the head and hands, and in the robes.
@@ -129,13 +132,15 @@ func dress() -> void:
 		wear(_own_clothes)
 
 
-## What trips and smoke do to somebody, from 0 to 1. The night comes by itself.
-func show_state(faces: float, cosmos: float, red: float) -> void:
+## What trips and smoke do to somebody, from 0 to 1. The night on the robe comes by itself. `stars` are those
+## in the eyes of whoever took Star Tincture.
+func show_state(faces: float, cosmos: float, red: float, stars: float = 0.0) -> void:
 	# The mirror never shows more than about half of it: beyond that, the breakthrough hides everything.
 	cloth.set_shader_parameter("toad", smoothstep(0.05, 0.6, faces))
 	eyes.set_shader_parameter("toad", faces)
 	eyes.set_shader_parameter("glow", cosmos)
 	eyes.set_shader_parameter("red", red)
+	eyes.set_shader_parameter("stars", stars)
 
 
 ## On the hat, from 0 (nothing there) to 1.
@@ -190,10 +195,14 @@ static func wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void:
 
 
 static func color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void:
-	var colors: PackedColorArray = made.get_shader_parameter("colors")
 	for each: WizardClothing in clothes:
-		for dye: StringName in each.dyes:
-			colors[_index_of(dye)] = each.dyes[dye]
+		dye(made, each.dyes)
+
+
+static func dye(made: ShaderMaterial, dyes: Dictionary[StringName, Color]) -> void:
+	var colors: PackedColorArray = made.get_shader_parameter("colors")
+	for each: StringName in dyes:
+		colors[_index_of(each)] = dyes[each]
 	made.set_shader_parameter("colors", colors)
 
 
@@ -246,6 +255,7 @@ func _dress() -> void:
 	if has_robe:
 		shown.append("Robe_" + String(robe))
 	shown.append("Trinket_" + String(trinket))
-	shown.append("Boots_" + String(boots))
+	if robe not in BAREFOOT:
+		shown.append("Boots_" + String(boots))
 	for part: String in _parts:
 		_parts[part].visible = shown.has(part)
