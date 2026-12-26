@@ -83,6 +83,7 @@ var skeleton: Skeleton3D
 var _parts: Dictionary[String, MeshInstance3D] = {}
 ## Hat and hands have a material of their own if nobody is in them.
 var _head: ShaderMaterial
+var _lap: float = 0.0
 var _rests: Vector4
 var _eye_bone: int = -1
 var third_eye: float = 0.0
@@ -159,6 +160,15 @@ func rest_on(height: float, from: float, to: float, share: float) -> void:
 	for part: String in _parts:
 		if part != "Eyes":
 			_parts[part].set_instance_shader_parameter("rests", rests)
+
+
+## Lays the robe over folded legs. See WizardDrape.folded_legs().
+func lay_over(legs: PackedVector4Array, share: float) -> void:
+	if share <= 0.0 and _lap <= 0.0:
+		return
+	_lap = share
+	cloth.set_shader_parameter("lap", share)
+	cloth.set_shader_parameter("folded", legs)
 
 
 ## Puts on one of each slot.

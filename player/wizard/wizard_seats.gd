@@ -26,7 +26,7 @@ const OUTLINES: Dictionary[String, Array] = {
 	"hot_tub/EdgeSeat": [NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.64, -0.64, -0.64, -0.64, -0.64, -0.65, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, -1.4, -1.38, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38],
 	"rocking_chair/Seat": [NO, NO, NO, NO, NO, NO, NO, -0.01, -0.03, -0.3, -0.35, -0.36, -0.41, -0.71, -0.7, -0.68, -0.68, -0.68, -0.68, -0.68, -0.69, -0.75, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
 	"stool/Seat": [NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
-	"window_seat/Seat": [NO, NO, -0.96, -0.96, -0.92, -0.89, -0.88, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.3, -0.29, -0.29, -0.29, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"window_seat/Seat": [NO, NO, NO, NO, NO, 0.11, 0.2, 0.25, -0.5, -0.48, -0.5, -0.55, -0.64, -0.66, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.69, -0.55, -0.52, -0.53, -0.9, 0.25, 0.15, 0.21, NO, NO, NO, NO, NO, NO],
 }
 
 
@@ -89,6 +89,11 @@ static func where(seat: Seat, motion: WizardMotion, floor_y: float, size: float 
 		motion.posture = WizardMotion.Posture.CROSSED
 		hips = -0.02
 		level = -0.84
+	elif seat.legs_up:
+		motion.posture = WizardMotion.Posture.ALONG
+		# Clear of the pillow behind the back.
+		hips = 0.06
+		level = -0.86
 	if height(outline, 0.0) > NO:
 		if motion.posture == WizardMotion.Posture.CHAIR:
 			# The knees have to come over the edge, so one sits further ahead on a deep seat.

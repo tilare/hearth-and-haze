@@ -21,6 +21,10 @@ instance uniform float night_light = 1.0;
 instance uniform float swell = 0.0;
 /// What is sat on: its height, from where to where along Z, and how much of the sitting is done. Cloth lies flat on it.
 instance uniform vec4 rests = vec4(0.0);
+/// Folded legs: hip, knee, ankle and three places of the boot of each side, with how thick they are there.
+/// The robe is laid over them, `lap` says how far.
+uniform vec4 folded[12];
+uniform float lap = 0.0;
 #include "res://trips/reality.gdshaderinc"
 #include "res://player/wizard/wizard_arriving.gdshaderinc"
 
@@ -35,11 +39,40 @@ const vec2 SETTLES = vec2(0.09, 0.20);
 const float PRESSED = 0.13;
 const float SEAT_WIDTH = 0.30;
 
+/// How far above the legs the robe lies.
+const float ABOVE_LEGS = 0.018;
+/// Layer over layer: the lining and what is worn below it (their numbers among the colors), the robe, what lies on it.
+const int LINING = 2;
+const int DEEP = 3;
+const int CREAM = 5;
+const int AMBER = 6;
+
 varying flat vec3 dye;
 varying flat vec4 made_of;
 varying flat vec2 share;
 /// At rest: to his left, ahead plus 1, height (Blender turned them around).
 varying vec3 own_place;
+
+/// Height of the folded legs at a place seen from above, falling off softly beside them.
+float legs_below(vec2 place) {
+	float highest = -9.0;
+	for (int i = 0; i < 11; i++) {
+		if (i == 5) {
+			continue;
+		}
+		vec4 a = folded[i];
+		vec4 b = folded[i + 1];
+		vec2 way = b.xz - a.xz;
+		float t = clamp(dot(place - a.xz, way) / max(dot(way, way), 0.0001), 0.0, 1.0);
+		vec2 off = place - a.xz - way * t;
+		float thick = mix(a.w, b.w, t);
+		float here = mix(a.y, b.y, t) + thick - 0.36 * dot(off, off) / thick;
+		// No creases where one leg lies on the other.
+		float both = max(0.05 - abs(highest - here), 0.0) / 0.05;
+		highest = max(highest, here) + both * both * 0.0125;
+	}
+	return highest;
+}
 
 void vertex() {
 	int id = clamp(int(round(COLOR.a * 255.0 / 8.0)), 0, COLORS - 1);
@@ -67,6 +100,20 @@ void vertex() {
 			float skirt = (1.0 - UV2.y) * (1.0 - smoothstep(0.02, 0.10, own_place.y - 1.0));
 			over *= 1.0 - smoothstep(rests.z - 0.14, rests.z + 0.04, VERTEX.z);
 			VERTEX.y += deep * 0.96 * (1.0 - smoothstep(SETTLES.x, SETTLES.y, -deep)) * over * skirt * smoothstep(0.2, 0.3, rests.x);
+		}
+	}
+	if (lap > 0.0 && UV2.y < 0.95) {
+		// Not what one sits on.
+		float over = lap * (1.0 - smoothstep(0.6, 0.95, UV2.y)) * smoothstep(-0.12, -0.02, own_place.y - 1.0);
+		float under = legs_below(VERTEX.xz);
+		float layer = NORMAL.y > 0.0 ? 0.009 : 0.0;
+		layer += id == LINING || id == AMBER ? -0.040 : id == CREAM ? -0.010 : (id > AMBER ? 0.030 : (id == DEEP ? 0.0 : 0.016));
+		float lift = under + ABOVE_LEGS + layer - VERTEX.y;
+		if (lift > 0.0 && over > 0.0) {
+			vec3 up = normalize(vec3(under - legs_below(VERTEX.xz + vec2(0.01, 0.0)), 0.01, under - legs_below(VERTEX.xz + vec2(0.0, 0.01))));
+			NORMAL = normalize(mix(NORMAL, NORMAL.y < 0.0 ? -up : up, 0.8 * over * smoothstep(0.0, 0.05, lift)));
+			// Layers keep their order here too.
+			VERTEX.y += lift * 0.90 * over;
 		}
 	}
 	VERTEX += NORMAL * swell * trip_breathing * 0.012 * sin(TIME * 0.9 + own_place.y * 3.0);

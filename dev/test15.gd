@@ -313,7 +313,7 @@ func t_motion() -> void:
 		mo.act(g); for k in int(mo.GESTURES[g]*60)/2: mo.advance(step)
 		var fine: bool = sane.call() and far.call("upperarm.r","hand.r") < .56 and far.call("upperarm.l","hand.l") < .56; for k in int(mo.GESTURES[g]*60)/2 + 60: mo.advance(step)
 		ok(fine and mo.gesture == &"" and mo.hands[0].weight == 0.0 and mo.hands[1].weight == 0.0, "gesture %s ends" % g)
-	for p in [[1,.45],[2,.02],[3,.5]]:
+	for p in [[1,.45],[2,.02],[3,.5],[4,.45]]:
 		mo.posture = p[0]; mo.seat_height = p[1]; for k in 150: mo.advance(step)
 		var h: float = mo.bones.at[mo._trunk[0]].y; ok(absf(h - p[1] - mo.HIPS_ABOVE) < .02 and sane.call(), "seat %d: hips %.2f above it" % [p[0],h-p[1]])
 		mo.posture = 0; for k in 150: mo.advance(step)
@@ -324,7 +324,23 @@ func t_motion() -> void:
 	mo.talk = 0.0; for k in 60: mo.advance(step)
 	var gap := func() -> float: return s.get_bone_global_pose(s.find_bone("lip_up")).origin.y - s.get_bone_global_pose(s.find_bone("lip_low")).origin.y
 	var shut: float = gap.call(); mo.talk = 1.0; for k in 30: mo.advance(step)
-	ok(gap.call() > shut + .03, "opens its mouth"); f.queue_free()
+	ok(gap.call() > shut + .03, "opens its mouth")
+	# In the window he sits along the bench, the back against the pillow, and on the cushion the robe lies over folded legs.
+	var WS = load("res://player/wizard/wizard_seats.gd")
+	for n in ["WindowSeat","HearthCushion"]:
+		var place: Node3D = N(n); var seat = place.get_node("Seat"); mo.outline.clear(); var at: Transform3D = WS.where(seat, mo, 0.0); f.global_transform = at; mo.fresh = true
+		for k in 90: mo.advance(step)
+		var spot := func(bone: String) -> Vector3: return place.to_local(f.skeleton.to_global(f.skeleton.get_bone_global_pose(f.skeleton.find_bone(bone)).origin))
+		var hips: Vector3 = spot.call("hips"); var top := .53 if n == "WindowSeat" else .2
+		ok(f.cloth.get_shader_parameter("lap") > .99 and f.cloth.get_shader_parameter("folded").size() == 12, "the robe is laid over the legs: %s" % n)
+		if n == "WindowSeat":
+			ok(mo.posture == 4 and absf(hips.y-top-.06) < .03, "on the bench %s" % hips)
+			for foot in ["foot.l","foot.r"]: var q: Vector3 = spot.call(foot); ok(q.x > hips.x+.5 and q.x < .45 and absf(q.z-hips.z) < .15 and q.y > top, "legs along the bench %s" % q)
+			var back: Vector3 = spot.call("chest"); ok(back.x < hips.x-.03 and back.x > -.62, "leans on the pillow %s" % back)
+			ok(absf(angle_difference(seat.resting_yaw(), place.global_rotation.y)) < 1.0, "looks out of the window")
+		else: ok(mo.posture == 2 and spot.call("foot.l").distance_to(spot.call("foot.r")) > .12, "feet beside each other, not in each other")
+	mo.posture = 0; mo.outline.clear(); f.global_transform = Transform3D.IDENTITY; mo.fresh = true
+	f.queue_free()
 func t_grasp() -> void:
 	# the slim wizard's hands: everything has a grip, he reaches it standing, on a chair, cross-legged and lying down, and no wrist breaks
 	var own = load("res://player/wizard/wizard_own_arm.gd"); var step := 1.0/60.0

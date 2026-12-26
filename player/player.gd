@@ -437,16 +437,16 @@ func _update_seated(delta: float) -> void:
 		State.SITTING_DOWN:
 			settled = weight
 			eye = _from_eye.lerp(eye, weight)
-			_set_look(lerp_angle(_from_yaw, seat.facing_yaw(), weight), lerpf(_from_pitch, seat.rest_pitch, weight))
+			_set_look(lerp_angle(_from_yaw, seat.resting_yaw(), weight), lerpf(_from_pitch, seat.rest_pitch, weight))
 		State.SEATED:
-			var rest: float = seat.facing_yaw()
+			var rest: float = seat.resting_yaw()
 			var turned: float = angle_difference(_seat_yaw if seat.turns_along else rest, _head.global_rotation.y)
 			_set_look(rest + clampf(turned, -seat.yaw_limit, seat.yaw_limit), _head.rotation.x)
 		State.GETTING_UP:
 			settled = 1.0 - weight
 			eye = _from_eye.lerp(seat.exit.global_position + standing_eye, weight)
 
-	_seat_yaw = seat.facing_yaw()
+	_seat_yaw = seat.resting_yaw()
 	global_position = eye - Vector3.UP * _head.position.y
 	# Half the seat's tilt: enough to feel the sway, not enough to feel ill.
 	_roll = seat.eye.global_basis.x.y * 0.5 * settled

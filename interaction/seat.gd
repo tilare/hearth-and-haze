@@ -18,6 +18,11 @@ signal occupied_changed(occupied: bool)
 ## Sitting on something flat, with the legs folded, instead of on a chair.
 @export var cross_legged: bool = false
 
+## Sitting along a bench, the back against one end and the legs on it.
+@export var legs_up: bool = false
+## Where one looks at first, to the left of where the body points.
+@export_range(-180.0, 180.0, 1.0, "radians_as_degrees") var view_turn: float = 0.0
+
 ## For something that drives: the view turns along with it.
 @export var turns_along: bool = false
 ## Only for whoever is tiny, and they stay tiny while they sit here, in the mirror too.
@@ -67,6 +72,11 @@ func set_taken(taken: bool) -> void:
 	interactable.taken = taken
 	# The cushion gives way under anybody.
 	Party.shown.echo(occupied_changed.emit.bind(taken))
+
+
+## Where the player looks after sitting down.
+func resting_yaw() -> float:
+	return facing_yaw() + view_turn
 
 
 ## Yaw that faces along the eye point's -Z.

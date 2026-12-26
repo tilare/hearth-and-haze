@@ -1037,8 +1037,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `active: bool`
 
 **`seat.gd`** Seat < Node3D: Somewhere to sit or lie. The player moves to the eye point and may look around; the parent prop decides what occupying it does.
-- Exports: `eye: Node3D`, `exit: Node3D`, `interactable: Interactable`, `yaw_limit: float = deg_to_rad(110.0)`, `rest_pitch: float = 0.0`, `lying: bool = false`, `cross_legged: bool = false`, `turns_along: bool = false`, `for_the_tiny: bool = false`
-- Methods: `is_busy() -> bool`, `is_used() -> bool`, `set_taken(taken: bool) -> void`, `facing_yaw() -> float`
+- Exports: `eye: Node3D`, `exit: Node3D`, `interactable: Interactable`, `yaw_limit: float = deg_to_rad(110.0)`, `rest_pitch: float = 0.0`, `lying: bool = false`, `cross_legged: bool = false`, `legs_up: bool = false`, `view_turn: float = 0.0`, `turns_along: bool = false`, `for_the_tiny: bool = false`
+- Methods: `is_busy() -> bool`, `is_used() -> bool`, `set_taken(taken: bool) -> void`, `resting_yaw() -> float`, `facing_yaw() -> float`
 - State: `refusal: Callable`, `stay: Callable`, `occupied: bool`
 
 **`waterable.gd`** Waterable < Node3D: Something the watering can notices when it is poured nearby. Place it where the water lands.
@@ -1251,13 +1251,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `all() -> Array[WizardClothing]`, `of_slot(which: int) -> Array[WizardClothing]`, `worn_from(kept: Dictionary) -> Array[WizardClothing]`, `kept_from(worn: Array[WizardClothing]) -> Dictionary`
 
 **`wizard_drape.gd`** WizardDrape < RefCounted: Robe, cape, beard, hair, hat and trinket of the slim wizard: rows of bones whose ends are pulled toward where they would rest, lag behind, fall, and are kept off legs, body, floor and seat. Used by WizardMotion, after the body and before the bones are handed over.
-- Methods: `hang(delta: float, out: Transform3D, into: Transform3D) -> void`, `outside(place: Vector3) -> float`
-- State: `seat: float`, `surface: Callable`, `leans: bool`, `sitting: float`, `crossed: float`, `lying: float`, `pull: Vector2`, `thick: float`, `fresh: bool`
+- Methods: `hang(delta: float, out: Transform3D, into: Transform3D) -> void`, `folded_legs() -> PackedVector4Array`, `outside(place: Vector3) -> float`
+- State: `seat: float`, `surface: Callable`, `leans: bool`, `sitting: float`, `crossed: float`, `lying: float`, `along: float`, `pull: Vector2`, `thick: float`, `fresh: bool`
 - Tuning: `SKIRTS = 12`, `CAPES = 5`, `FASTEST = 9.0`, `FRESH_AFTER = 0.6`, `ALONG = 0.86`, `THIGH = 0.088`, `SHIN = 0.072`, `LEG_ROOM = 0.095`, `LAP_ROOM = 0.105`, `ROBE_ROOM = 0.055`, `LEG_WIDTH = Vector2(0.12, 0.27)`, `TRUNK = 0.165`, `SLEEVE_ROOM = 0.075`, `SLEEVE_WIDTH = Vector2(0.07, 0.20)`
 
 **`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
 - Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`, `boots: StringName = &"point":`, `is_empty: bool = false`, `is_own: bool = false`
-- Methods: `dress() -> void`, `show_state(faces: float, cosmos: float, red: float) -> void`, `open_third_eye(share: float) -> void`, `arrive(share: float) -> void`, `rest_on(height: float, from: float, to: float, share: float) -> void`, `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
+- Methods: `dress() -> void`, `show_state(faces: float, cosmos: float, red: float) -> void`, `open_third_eye(share: float) -> void`, `arrive(share: float) -> void`, `rest_on(height: float, from: float, to: float, share: float) -> void`, `lay_over(legs: PackedVector4Array, share: float) -> void`, `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
 - State: `has_robe: bool`, `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`, `third_eye: float`
 - Tuning: `EYE_HEIGHT = 1.6`, `CLOTH_SHARE = Vector2(0.12, 1.0)`, `MIRROR_LAYERS = 32`
 
@@ -1770,7 +1770,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `player/buzz.gdshader` | Soft focus toward the edges, a warm tint and a gentle bloom. | screen, amount, haze |
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow |
-| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad |
+| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad, folded, lap |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. The middle of the globe is the origin of the mesh. | screen, water, globe_radius, level, slosh, slosh_way |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |

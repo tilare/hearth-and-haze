@@ -57,3 +57,18 @@ func lap61(a) -> void:
 	for h in 2:
 		me._parts["Robe_"+a[0]].visible = h == 0
 		await cam33(o+b*V(.3,1.5,.9), o+b*V(0,0,.15), 40, "la_%s_%d0" % [a[0],h]); await cam33(o+b*V(1.4,.7,-.4), o, 40, "la_%s_%d1" % [a[0],h])
+# Folded legs under the robe from the front, both sides and above: cross61 <robe> <seat>
+func cross61(a) -> void:
+	await pre("day"); N("Cat").hide(); me = walker(a[0], V(0,.02,.9), 0); walk_ = CharacterBody3D.new(); main.add_child(walk_)
+	for s in main.find_children("*","Node3D",true,false): if is_seat(s) and String(s.get_parent().name).begins_with(a[1]): sit(s); mo.fresh = true; break
+	await secs(1.6); seated59(200); var t: Transform3D = me.skeleton.global_transform.orthonormalized(); var o := t*V(0,.22,.18); var i := 0
+	for p in [V(0,.75,1.15),V(.95,.55,.75),V(-.95,.55,.75),V(0,1.25,.55)]: i += 1; await cam33(o+t.basis*p, o, 48, "cr_%s_%d" % [a[0],i])
+# In the window, seen from the room: win61 <robe>
+func win61(a) -> void:
+	await pre("day"); me = walker(a[0], V(0,.02,.9), 0); walk_ = CharacterBody3D.new(); main.add_child(walk_); var li := OmniLight3D.new(); main.add_child(li); li.global_position = N("WindowSeat").to_global(V(.3,2.0,2.0)); li.light_energy = 1.2; li.omni_range = 5
+	for s in main.find_children("*","Node3D",true,false): if is_seat(s) and s.get_parent().name == "WindowSeat": sit(s); mo.fresh = true; break
+	await secs(1.6); seated59(200); var t: Transform3D = N("WindowSeat").global_transform; var i := 0
+	for p in [[V(0,1.35,2.3),V(0,.95,0)],[V(.95,1.5,1.5),V(-.1,.8,0)],[V(-.75,1.45,1.6),V(.05,.75,0)],[V(.1,2.1,.9),V(.05,.6,.05)]]: i += 1; await cam33(t*p[0], t*p[1], 50, "wi_%s_%d" % [a[0],i])
+# What the player sees from the window seat: view61 <time>
+func view61(a) -> void:
+	await calm(a[0], "clear"); var s = N("WindowSeat").get_node("Seat"); root.get_node("Events").seat_requested.emit(s); await secs(2.5); await snap("vw_1"); print("VIEW yaw ", rad_to_deg(pl._head.global_rotation.y), " seat ", rad_to_deg(s.facing_yaw()))

@@ -5,7 +5,7 @@ extends Node
 ## so they never slide, whatever the direction. After the body come face, hands and cloth.
 ## Whoever uses it moves the figure and sets the variables below.
 
-enum Posture { STANDING, CHAIR, CROSSED, LYING }
+enum Posture { STANDING, CHAIR, CROSSED, LYING, ALONG }
 enum { LEFT, RIGHT }
 
 ## Gestures, by how long they last.
@@ -121,6 +121,7 @@ var _pushed: Vector3
 var _chair: float = 0.0
 var _crossed: float = 0.0
 var _lying: float = 0.0
+var _along: float = 0.0
 var _air: float = 0.0
 var _fall: float = 0.0
 var _squash: float = 0.0
@@ -229,12 +230,13 @@ func advance(delta: float) -> void:
 	held.arrange(self, delta)
 	_make_face(delta)
 	_use_arms(delta)
-	drape.seat = seat_height if maxf(_chair, maxf(_crossed, _lying)) > 0.55 else -INF
+	drape.seat = seat_height if _sits() > 0.55 else -INF
 	drape.surface = surface
 	drape.leans = _behind() > -0.45
-	drape.sitting = _chair
+	drape.sitting = maxf(_chair, _along)
 	drape.crossed = _crossed
 	drape.lying = _lying
+	drape.along = _along
 	drape.fresh = fresh
 	drape.thick = 0.065 if figure.robe == &"Walk" else 0.0
 	drape.hang(delta, figure.skeleton.global_transform, into)
@@ -267,7 +269,8 @@ func _behind() -> float:
 
 
 func _rest_cloth() -> void:
-	var sits: float = maxf(_chair, _crossed) * (1.0 - _lying)
+	figure.lay_over(drape.folded_legs(), smoothstep(0.35, 0.9, maxf(_crossed, _along)))
+	var sits: float = maxf(_chair, maxf(_crossed, _along)) * (1.0 - _lying)
 	if sits < 0.5:
 		figure.rest_on(0.0, 0.0, 0.0, 0.0)
 		return
@@ -275,6 +278,11 @@ func _rest_cloth() -> void:
 	while from > -0.5 and surface(from - 0.05) > seat_height - 0.07 and surface(from - 0.05) < seat_height + 0.12:
 		from -= 0.05
 	figure.rest_on(seat_height - 0.006, from, _edge(), smoothstep(0.5, 1.0, sits))
+
+
+## 1 for whoever sits or lies in any way.
+func _sits() -> float:
+	return maxf(maxf(_chair, _crossed), maxf(_lying, _along))
 
 
 ## How far ahead of the hips the seat ends.
@@ -305,6 +313,7 @@ func _feel(delta: float, into: Transform3D) -> void:
 	_speed = goes.length()
 	_chair = move_toward(_chair, 1.0 if posture == Posture.CHAIR else 0.0, delta * 1.25)
 	_crossed = move_toward(_crossed, 1.0 if posture == Posture.CROSSED else 0.0, delta * 1.1)
+	_along = move_toward(_along, 1.0 if posture == Posture.ALONG else 0.0, delta * 1.0)
 	_lying = move_toward(_lying, 1.0 if posture == Posture.LYING else 0.0, delta * 0.9)
 	_air = move_toward(_air, 0.0 if on_floor or posture != Posture.STANDING else 1.0, delta * (9.0 if on_floor else 6.0))
 	if on_floor and not _was_on_floor:
@@ -325,6 +334,7 @@ func _feel(delta: float, into: Transform3D) -> void:
 	if fresh:
 		_chair = float(posture == Posture.CHAIR)
 		_crossed = float(posture == Posture.CROSSED)
+		_along = float(posture == Posture.ALONG)
 		_lying = float(posture == Posture.LYING)
 		_look = look
 		_hips_y = bones.rest[_trunk[HIPS]].y
@@ -427,7 +437,7 @@ func _stand(delta: float) -> void:
 	var over: float = -sin(TAU * (_phase - (1.0 - down) + 0.02)) * walk
 	var still: float = (1.0 - walk) * (1.0 - _air)
 	var breath: float = sin(_time * lerpf(1.55, 1.1, tired))
-	var sits: float = maxf(_chair, maxf(_crossed, _lying))
+	var sits: float = _sits()
 	var hop: float = sin(TAU * _time * beat * 0.5) * dance
 	var at: Vector3 = rest
 	at.y = rest.y - 0.012 - 0.022 * walk - 0.02 * pace - CROUCHED * _crouch - _squash - 0.018 * tired
@@ -443,7 +453,7 @@ func _stand(delta: float) -> void:
 	var chest: Vector3 = Vector3(0.10 * _crouch + 0.012 * breath + 0.05 * tired + 0.25 * _bow - 0.05 * _air, -turn * 0.9 + _look.x * 0.16, -roll * 0.4)
 	var goes: Quaternion = _bent(pitch, turn, roll)
 	if sits > 0.0:
-		var chair: float = smoothstep(0.0, 1.0, _chair)
+		var chair: float = smoothstep(0.0, 1.0, maxf(_chair, _along))
 		var crossed: float = smoothstep(0.0, 1.0, _crossed)
 		var lying: float = smoothstep(0.0, 1.0, _lying)
 		var sit: float = maxf(chair, maxf(crossed, lying))
@@ -455,8 +465,8 @@ func _stand(delta: float) -> void:
 		var leans: float = clampf((-back - 0.10) * 1.3, 0.0, 0.26) if back > -1.0 else 0.0
 		# A hammock sags: the back follows its curve.
 		var rises: float = atan2(maxf(surface(-0.38), seat_height - 0.1) - seat_height, 0.38)
-		var tips: float = sin(PI * _chair) * 0.62 + sin(PI * _crossed) * 0.5
-		goes = goes.slerp(_bent((-0.16 - leans) * chair - 0.10 * crossed - (1.46 - rises) * lying + tips, 0.0, 0.0), sit)
+		var tips: float = sin(PI * _chair) * 0.62 + sin(PI * _crossed) * 0.5 + sin(PI * _along) * 0.3
+		goes = goes.slerp(_bent((-0.16 - leans) * chair - 0.22 * smoothstep(0.0, 1.0, _along) - 0.10 * crossed - (1.46 - rises) * lying + tips, 0.0, 0.0), sit)
 		spine = spine.lerp(Vector3(0.10 * chair + 0.14 * crossed + 0.10 * lying, 0.0, 0.0), sit)
 		chest = chest.lerp(Vector3(0.10 * chair + 0.10 * crossed + 0.12 * lying + 0.014 * breath, _look.x * 0.16, 0.0), sit)
 	# No leg is longer than a leg, but rather a heel comes up than the whole wizard goes down.
@@ -498,6 +508,7 @@ func _walk_legs() -> void:
 	var chair: float = smoothstep(0.0, 1.0, _chair)
 	var crossed: float = smoothstep(0.0, 1.0, _crossed)
 	var lying: float = smoothstep(0.0, 1.0, _lying)
+	var along: float = smoothstep(0.0, 1.0, _along)
 	for side: int in 2:
 		var leg: PackedInt32Array = _legs[side]
 		var foot: Foot = feet[side]
@@ -525,16 +536,21 @@ func _walk_legs() -> void:
 			turn = turn.slerp(turn_there, chair)
 			knee = knee.lerp(Vector3(out * 0.12, 0.7, 1.0), chair)
 		if crossed > 0.0:
-			ankle = ankle.lerp(Vector3(-out * 0.075, seat_height + 0.075 + (0.05 if side == LEFT else 0.0), 0.225 if side == LEFT else 0.285), crossed)
-			turn = turn.slerp(_bent(0.2, -out * 0.9, out * 1.1), crossed)
+			ankle = ankle.lerp(Vector3(-out * 0.075, seat_height + (0.095 if side == LEFT else 0.068), 0.19 if side == LEFT else 0.30), crossed)
+			turn = turn.slerp(_bent(0.2, -out * 0.6, out * 1.1), crossed)
 			knee = knee.lerp(Vector3(out * 1.0, 0.10, 0.45), crossed)
+		if along > 0.0:
+			# Stretched out, one knee a little higher. Drawn up further, no robe would lie well over it.
+			var up: bool = side == LEFT
+			ankle = ankle.lerp(Vector3(out * (0.085 if up else 0.075), seat_height + 0.060, 0.605 if up else 0.625), along)
+			turn = turn.slerp(_bent(-0.80 if up else -1.05, out * 0.30), along)
+			knee = knee.lerp(Vector3(out * 0.10, 1.0, 0.3), along)
 		if lying > 0.0:
 			var over: float = 1.0 if side == RIGHT else 0.0
 			ankle = ankle.lerp(Vector3(out * 0.075 + over * 0.13, maxf(surface(0.70), seat_height - 0.2) + 0.095 + over * 0.085, 0.655 - over * 0.02), lying)
 			turn = turn.slerp(_bent(-1.15, out * 0.25), lying)
 			knee = knee.lerp(Vector3(out * 0.25, 1.0, 0.0), lying)
-		if maxf(chair, maxf(crossed, lying)) > 0.0:
-			toes *= 1.0 - maxf(chair, maxf(crossed, lying))
+		toes *= 1.0 - _sits()
 		bones.bend(leg[0], Quaternion.IDENTITY)
 		_two_bones(leg[0], leg[1], leg[2], ankle, knee, Vector3.BACK)
 		bones.turn_to(leg[2], turn)
@@ -644,7 +660,7 @@ func _use_arms(delta: float) -> void:
 	var down: float = lerpf(DOWN.x, DOWN.y, pace)
 	var stride: float = cos(TAU * (_phase - (1.0 - down) - 0.04)) * walk
 	var breath: float = sin(_time * lerpf(1.55, 1.1, tired))
-	var rests: float = maxf(_chair, maxf(_crossed, _lying))
+	var rests: float = _sits()
 	for side: int in 2:
 		var arm: PackedInt32Array = _arms[side]
 		var out: float = 1.0 if side == LEFT else -1.0
@@ -694,7 +710,7 @@ func chest_frame(middle: Vector3) -> Transform3D:
 
 ## 1 for whoever sits on something, with crossed legs too.
 func seated() -> float:
-	return smoothstep(0.0, 1.0, maxf(_chair, _crossed))
+	return smoothstep(0.0, 1.0, maxf(_chair, maxf(_crossed, _along)))
 
 
 func chest() -> int:
@@ -785,7 +801,7 @@ func _rest_hand(side: int, out: float, rests: float) -> void:
 		# On the knees, which point to the sides.
 		var hips: int = _trunk[HIPS]
 		var back: Quaternion = bones.turned[hips].inverse()
-		var knee: Vector3 = bones.at[_legs[side][0]].lerp(bones.at[_legs[side][1]], 0.80) + Vector3(0.0, 0.105, 0.0)
+		var knee: Vector3 = bones.at[_legs[side][0]].lerp(bones.at[_legs[side][1]], 0.80) + Vector3(0.0, 0.150 + drape.thick * 0.35, 0.0)
 		reach.bone = hips
 		reach.place = bones.rest[hips] + back * (knee - bones.at[hips])
 		reach.fingers = back * Vector3(out * 0.45, -0.30, 1.0)

@@ -16,6 +16,10 @@ const SHIN: float = 0.072
 ## How thick a leg is for the cloth beside it, and how much further that cloth goes along.
 const LEG_ROOM: float = 0.095
 const LAP_ROOM: float = 0.105
+## How thick the legs are at hip, knee and ankle.
+const FOLDED: Array[float] = [0.055, 0.070, 0.066]
+## The left boot at rest from the ball of the foot to its tip, and how thick it is there.
+const BOOT: Array[Vector4] = [Vector4(0.100, 0.060, 0.10, 0.060), Vector4(0.130, 0.048, 0.25, 0.052), Vector4(0.142, 0.100, 0.30, 0.052)]
 ## The mantle over the robe.
 const ROBE_ROOM: float = 0.055
 const LEG_WIDTH: Vector2 = Vector2(0.12, 0.27)
@@ -53,6 +57,8 @@ var leans: bool = false
 var sitting: float = 0.0
 var crossed: float = 0.0
 var lying: float = 0.0
+## Sitting with the legs on the seat.
+var along: float = 0.0
 ## A hand in the beard: how firmly, and how far down it is.
 var pull: Vector2
 ## How much thicker the legs are in what is worn.
@@ -168,6 +174,20 @@ func hang(delta: float, out: Transform3D, into: Transform3D) -> void:
 	_hang_cape()
 
 
+## Both legs from hip to the tip of the boot, with how thick they are, for the robe above them.
+func folded_legs() -> PackedVector4Array:
+	var legs: PackedVector4Array = []
+	for side: int in 2:
+		var places: Array[Vector3] = [_b.at[_thighs[side]], _b.at[_shins[side]], _b.at[_ankles[side]]]
+		for i: int in places.size():
+			legs.append(Vector4(places[i].x, places[i].y, places[i].z, FOLDED[i] + thick * 0.35))
+		for part: Vector4 in BOOT:
+			var place: Vector3 = Vector3(part.x if side == 0 else -part.x, part.y, part.z) - _b.rest[_toes[side]]
+			place = _b.at[_toes[side]] + _b.turned[_toes[side]] * place
+			legs.append(Vector4(place.x, place.y, place.z, part.w))
+	return legs
+
+
 ## Places one bone; `turn` is how it would hang by itself, `out` the way the cloth gives when something is inside it.
 func _swing(chain: Chain, j: int, turn: Quaternion, out: Vector3, against: int) -> void:
 	var bone: int = chain.bones[j]
@@ -281,6 +301,8 @@ func _hang_skirt() -> void:
 		var thigh: Vector3 = upright.inverse() * (_b.at[_shins[side]] - _b.at[_thighs[side]])
 		var shin: Vector3 = upright.inverse() * (_b.at[_ankles[side]] - _b.at[_shins[side]])
 		lifts[side] = atan2(thigh.z, -thigh.y)
+		# The robe lies along raised legs instead of standing up from them.
+		lifts[side] = lerpf(lifts[side], minf(lifts[side], 1.55), along)
 		folds[side] = atan2(shin.z, -shin.y)
 	_inside.clear()
 	if seated < 0.4 and lying < 0.4:
