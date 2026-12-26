@@ -342,197 +342,197 @@ material = ExtResource("5_4604h")
 [node name="Seam" type="MeshInstance3D" parent="Structure" unique_id=1323306525]
 mesh = ExtResource("made_floor_boards")
 
-[node name="Rafter" type="MeshInstance3D" parent="Structure" unique_id=1227467177]
+[node name="Rafter" type="MeshInstance3D" parent="Structure" unique_id=1227467177 groups=["overhead"]]
 transform = Transform3D(-0.9659258, 0.19151057, 0.17410053, 0, 0.67267275, -0.73994005, -0.25881904, -0.71472716, -0.649752, 0.7376343, 7, -2.7528887)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_021")
 
-[node name="RingBeam" type="MeshInstance3D" parent="Structure" unique_id=956268887]
+[node name="RingBeam" type="MeshInstance3D" parent="Structure" unique_id=956268887 groups=["overhead"]]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 2.5983405, 4.2, -4.500458)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_022")
 
-[node name="CollarBeam" type="MeshInstance3D" parent="Structure" unique_id=513036087]
+[node name="CollarBeam" type="MeshInstance3D" parent="Structure" unique_id=513036087 groups=["overhead"]]
 transform = Transform3D(-0.5000001, 0, -0.8660254, 0, 1.0000001, 0, 0.8660254, 0, -0.5000001, 1.4005924, 6.9, -2.4258971)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_023")
 
-[node name="Rafter2" type="MeshInstance3D" parent="Structure" unique_id=1142273149]
+[node name="Rafter2" type="MeshInstance3D" parent="Structure" unique_id=1142273149 groups=["overhead"]]
 transform = Transform3D(-0.70710677, 0.52321666, 0.47565153, 0, 0.6726728, -0.7399401, -0.70710677, -0.52321666, -0.47565153, 2.0152543, 7, -2.0152543)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_024")
 
-[node name="RingBeam2" type="MeshInstance3D" parent="Structure" unique_id=1100080630]
+[node name="RingBeam2" type="MeshInstance3D" parent="Structure" unique_id=1100080630 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 4.500458, 4.2, -2.5983405)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_025")
 
-[node name="CollarBeam2" type="MeshInstance3D" parent="Structure" unique_id=206870018]
+[node name="CollarBeam2" type="MeshInstance3D" parent="Structure" unique_id=206870018 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, -0.5000001, 0, 1.0000001, 0, 0.5000001, 0, -0.8660254, 2.4258971, 6.9, -1.4005924)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_026")
 
-[node name="Rafter3" type="MeshInstance3D" parent="Structure" unique_id=77111527]
+[node name="Rafter3" type="MeshInstance3D" parent="Structure" unique_id=77111527 groups=["overhead"]]
 transform = Transform3D(-0.25881904, 0.71472716, 0.649752, 0, 0.67267275, -0.73994005, -0.9659258, -0.19151057, -0.17410053, 2.7528887, 7, -0.7376343)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_027")
 
-[node name="RingBeam3" type="MeshInstance3D" parent="Structure" unique_id=1933024306]
+[node name="RingBeam3" type="MeshInstance3D" parent="Structure" unique_id=1933024306 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.196681, 4.2, 0)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_028")
 
-[node name="CollarBeam3" type="MeshInstance3D" parent="Structure" unique_id=1391605341]
+[node name="CollarBeam3" type="MeshInstance3D" parent="Structure" unique_id=1391605341 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.801185, 6.9, 0)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_029")
 
-[node name="Rafter4" type="MeshInstance3D" parent="Structure" unique_id=884619598]
+[node name="Rafter4" type="MeshInstance3D" parent="Structure" unique_id=884619598 groups=["overhead"]]
 transform = Transform3D(0.25881904, 0.71472716, 0.649752, 0, 0.67267275, -0.73994005, -0.9659258, 0.19151057, 0.17410053, 2.7528887, 7, 0.7376343)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_030")
 
-[node name="RingBeam4" type="MeshInstance3D" parent="Structure" unique_id=674771018]
+[node name="RingBeam4" type="MeshInstance3D" parent="Structure" unique_id=674771018 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 4.500458, 4.2, 2.5983405)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_031")
 
-[node name="CollarBeam4" type="MeshInstance3D" parent="Structure" unique_id=689237701]
+[node name="CollarBeam4" type="MeshInstance3D" parent="Structure" unique_id=689237701 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, 0.5000001, 0, 1.0000001, 0, -0.5000001, 0, -0.8660254, 2.4258971, 6.9, 1.4005924)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_032")
 
-[node name="Rafter5" type="MeshInstance3D" parent="Structure" unique_id=1239234811]
+[node name="Rafter5" type="MeshInstance3D" parent="Structure" unique_id=1239234811 groups=["overhead"]]
 transform = Transform3D(0.70710677, 0.52321666, 0.47565153, 0, 0.6726728, -0.7399401, -0.70710677, 0.52321666, 0.47565153, 2.0152543, 7, 2.0152543)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_033")
 
-[node name="RingBeam5" type="MeshInstance3D" parent="Structure" unique_id=2135398088]
+[node name="RingBeam5" type="MeshInstance3D" parent="Structure" unique_id=2135398088 groups=["overhead"]]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 2.5983405, 4.2, 4.500458)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_034")
 
-[node name="CollarBeam5" type="MeshInstance3D" parent="Structure" unique_id=1852041287]
+[node name="CollarBeam5" type="MeshInstance3D" parent="Structure" unique_id=1852041287 groups=["overhead"]]
 transform = Transform3D(-0.5000001, 0, 0.8660254, 0, 1.0000001, 0, -0.8660254, 0, -0.5000001, 1.4005924, 6.9, 2.4258971)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_035")
 
-[node name="Rafter6" type="MeshInstance3D" parent="Structure" unique_id=1686799054]
+[node name="Rafter6" type="MeshInstance3D" parent="Structure" unique_id=1686799054 groups=["overhead"]]
 transform = Transform3D(0.9659258, 0.19151057, 0.17410053, 0, 0.67267275, -0.73994005, -0.25881904, 0.71472716, 0.649752, 0.7376343, 7, 2.7528887)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_036")
 
-[node name="RingBeam6" type="MeshInstance3D" parent="Structure" unique_id=1405180351]
+[node name="RingBeam6" type="MeshInstance3D" parent="Structure" unique_id=1405180351 groups=["overhead"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 4.2, 5.196681)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_037")
 
-[node name="CollarBeam6" type="MeshInstance3D" parent="Structure" unique_id=1012642587]
+[node name="CollarBeam6" type="MeshInstance3D" parent="Structure" unique_id=1012642587 groups=["overhead"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 6.9, 2.801185)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_038")
 
-[node name="Rafter7" type="MeshInstance3D" parent="Structure" unique_id=1788283219]
+[node name="Rafter7" type="MeshInstance3D" parent="Structure" unique_id=1788283219 groups=["overhead"]]
 transform = Transform3D(0.9659258, -0.19151057, -0.17410053, 0, 0.67267275, -0.73994005, 0.25881904, 0.71472716, 0.649752, -0.7376343, 7, 2.7528887)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_039")
 
-[node name="RingBeam7" type="MeshInstance3D" parent="Structure" unique_id=1811665056]
+[node name="RingBeam7" type="MeshInstance3D" parent="Structure" unique_id=1811665056 groups=["overhead"]]
 transform = Transform3D(0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.50000006, -2.5983405, 4.2, 4.500458)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_040")
 
-[node name="CollarBeam7" type="MeshInstance3D" parent="Structure" unique_id=553732542]
+[node name="CollarBeam7" type="MeshInstance3D" parent="Structure" unique_id=553732542 groups=["overhead"]]
 transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1.0000001, 0, -0.8660254, 0, 0.5000001, -1.4005924, 6.9, 2.4258971)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_041")
 
-[node name="Rafter8" type="MeshInstance3D" parent="Structure" unique_id=1523356799]
+[node name="Rafter8" type="MeshInstance3D" parent="Structure" unique_id=1523356799 groups=["overhead"]]
 transform = Transform3D(0.70710677, -0.52321666, -0.47565153, 0, 0.6726728, -0.7399401, 0.70710677, 0.52321666, 0.47565153, -2.0152543, 7, 2.0152543)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_042")
 
-[node name="RingBeam8" type="MeshInstance3D" parent="Structure" unique_id=344803927]
+[node name="RingBeam8" type="MeshInstance3D" parent="Structure" unique_id=344803927 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, 0.8660254, -4.500458, 4.2, 2.5983405)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_043")
 
-[node name="CollarBeam8" type="MeshInstance3D" parent="Structure" unique_id=1113902329]
+[node name="CollarBeam8" type="MeshInstance3D" parent="Structure" unique_id=1113902329 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, 0.5000001, 0, 1.0000001, 0, -0.5000001, 0, 0.8660254, -2.4258971, 6.9, 1.4005924)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_044")
 
-[node name="Rafter9" type="MeshInstance3D" parent="Structure" unique_id=1546191092]
+[node name="Rafter9" type="MeshInstance3D" parent="Structure" unique_id=1546191092 groups=["overhead"]]
 transform = Transform3D(0.25881904, -0.71472716, -0.649752, 0, 0.67267275, -0.73994005, 0.9659258, 0.19151057, 0.17410053, -2.7528887, 7, 0.7376343)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_045")
 
-[node name="RingBeam9" type="MeshInstance3D" parent="Structure" unique_id=1110806643]
+[node name="RingBeam9" type="MeshInstance3D" parent="Structure" unique_id=1110806643 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.196681, 4.2, 0)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_046")
 
-[node name="CollarBeam9" type="MeshInstance3D" parent="Structure" unique_id=1827142326]
+[node name="CollarBeam9" type="MeshInstance3D" parent="Structure" unique_id=1827142326 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.801185, 6.9, 0)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_047")
 
-[node name="Rafter10" type="MeshInstance3D" parent="Structure" unique_id=293547334]
+[node name="Rafter10" type="MeshInstance3D" parent="Structure" unique_id=293547334 groups=["overhead"]]
 transform = Transform3D(-0.25881904, -0.71472716, -0.649752, 0, 0.67267275, -0.73994005, 0.9659258, -0.19151057, -0.17410053, -2.7528887, 7, -0.7376343)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_048")
 
-[node name="RingBeam10" type="MeshInstance3D" parent="Structure" unique_id=1857617029]
+[node name="RingBeam10" type="MeshInstance3D" parent="Structure" unique_id=1857617029 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, 0.8660254, -4.500458, 4.2, -2.5983405)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_049")
 
-[node name="CollarBeam10" type="MeshInstance3D" parent="Structure" unique_id=1373258184]
+[node name="CollarBeam10" type="MeshInstance3D" parent="Structure" unique_id=1373258184 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, -0.5000001, 0, 1.0000001, 0, 0.5000001, 0, 0.8660254, -2.4258971, 6.9, -1.4005924)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_050")
 
-[node name="Rafter11" type="MeshInstance3D" parent="Structure" unique_id=504920094]
+[node name="Rafter11" type="MeshInstance3D" parent="Structure" unique_id=504920094 groups=["overhead"]]
 transform = Transform3D(-0.70710677, -0.52321666, -0.47565153, 0, 0.6726728, -0.7399401, 0.70710677, -0.52321666, -0.47565153, -2.0152543, 7, -2.0152543)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_051")
 
-[node name="RingBeam11" type="MeshInstance3D" parent="Structure" unique_id=804687368]
+[node name="RingBeam11" type="MeshInstance3D" parent="Structure" unique_id=804687368 groups=["overhead"]]
 transform = Transform3D(0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.50000006, -2.5983405, 4.2, -4.500458)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_052")
 
-[node name="CollarBeam11" type="MeshInstance3D" parent="Structure" unique_id=401894012]
+[node name="CollarBeam11" type="MeshInstance3D" parent="Structure" unique_id=401894012 groups=["overhead"]]
 transform = Transform3D(0.5000001, 0, -0.8660254, 0, 1.0000001, 0, 0.8660254, 0, 0.5000001, -1.4005924, 6.9, -2.4258971)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_053")
 
-[node name="Rafter12" type="MeshInstance3D" parent="Structure" unique_id=436882109]
+[node name="Rafter12" type="MeshInstance3D" parent="Structure" unique_id=436882109 groups=["overhead"]]
 transform = Transform3D(-0.9659258, -0.19151057, -0.17410053, 0, 0.67267275, -0.73994005, 0.25881904, -0.71472716, -0.649752, -0.7376343, 7, -2.7528887)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_054")
 
-[node name="RingBeam12" type="MeshInstance3D" parent="Structure" unique_id=1000905868]
+[node name="RingBeam12" type="MeshInstance3D" parent="Structure" unique_id=1000905868 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.2, -5.196681)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_055")
 
-[node name="CollarBeam12" type="MeshInstance3D" parent="Structure" unique_id=1997649004]
+[node name="CollarBeam12" type="MeshInstance3D" parent="Structure" unique_id=1997649004 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 6.9, -2.801185)
 material_override = ExtResource("4_qaqvu")
 mesh = ExtResource("round_056")
 
-[node name="TieBeam" type="MeshInstance3D" parent="Structure" unique_id=1166173004]
+[node name="TieBeam" type="MeshInstance3D" parent="Structure" unique_id=1166173004 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.35, -1.7)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_057")
 
-[node name="TieBeam2" type="MeshInstance3D" parent="Structure" unique_id=489883749]
+[node name="TieBeam2" type="MeshInstance3D" parent="Structure" unique_id=489883749 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.35, 1.7)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_058")
 
-[node name="TieBeam3" type="MeshInstance3D" parent="Structure" unique_id=1980377343]
+[node name="TieBeam3" type="MeshInstance3D" parent="Structure" unique_id=1980377343 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.58, 0)
 material_override = ExtResource("7_v6m38")
 mesh = ExtResource("round_059")
@@ -779,46 +779,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.014, -0.45)
 material_override = ExtResource("12_cpqg3")
 mesh = ExtResource("round_095")
 
-[node name="Chandelier" parent="Decor" unique_id=1632907070 type="MeshInstance3D"]
+[node name="Chandelier" parent="Decor" unique_id=1632907070 type="MeshInstance3D" groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, 0)
 mesh = ExtResource("made_chandelier")
 
-[node name="ChandelierFlame" type="MeshInstance3D" parent="Decor" unique_id=1906207146]
+[node name="ChandelierFlame" type="MeshInstance3D" parent="Decor" unique_id=1906207146 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5793274, 3.5917304, -0.0001414725)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame2" type="MeshInstance3D" parent="Decor" unique_id=1671329855]
+[node name="ChandelierFlame2" type="MeshInstance3D" parent="Decor" unique_id=1671329855 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40909216, 3.5308707, -0.41059703)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame3" type="MeshInstance3D" parent="Decor" unique_id=643725787]
+[node name="ChandelierFlame3" type="MeshInstance3D" parent="Decor" unique_id=643725787 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00019258395, 3.5570464, -0.57759863)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame4" type="MeshInstance3D" parent="Decor" unique_id=1088574551]
+[node name="ChandelierFlame4" type="MeshInstance3D" parent="Decor" unique_id=1088574551 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40924323, 3.5917304, -0.40928304)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame5" type="MeshInstance3D" parent="Decor" unique_id=2081004909]
+[node name="ChandelierFlame5" type="MeshInstance3D" parent="Decor" unique_id=2081004909 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5797782, 3.5917304, 0.0018110523)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame6" type="MeshInstance3D" parent="Decor" unique_id=1811265299]
+[node name="ChandelierFlame6" type="MeshInstance3D" parent="Decor" unique_id=1811265299 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40809584, 3.5308707, 0.41078857)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame7" type="MeshInstance3D" parent="Decor" unique_id=1358438820]
+[node name="ChandelierFlame7" type="MeshInstance3D" parent="Decor" unique_id=1358438820 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012892007, 3.5570464, 0.5791353)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="ChandelierFlame8" type="MeshInstance3D" parent="Decor" unique_id=1373345761]
+[node name="ChandelierFlame8" type="MeshInstance3D" parent="Decor" unique_id=1373345761 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.408573, 3.5917304, 0.41192093)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
@@ -904,7 +904,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 [node name="SmallDoor" type="Node3D" parent="Props" unique_id=198044275 instance=ExtResource("39_qnil1")]
 transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, -5.3984175, 0, -0.7107151)
 
-[node name="FloatingCandles" type="Node3D" parent="." unique_id=23155946]
+[node name="FloatingCandles" type="Node3D" parent="." unique_id=23155946 groups=["overhead"]]
 
 [node name="Candle" type="Node3D" parent="FloatingCandles" unique_id=2082259214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.7, 1.4)

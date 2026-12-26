@@ -240,6 +240,15 @@ void fragment() {
 			EMISSION += trip_rings(place) * trip_ripples * indoors * 0.42;
 		}
 		if (trip_cosmos > 0.0) {
+#ifdef OVERHEAD
+			// Goes away instead, a little ahead of the ceiling behind it: see trips/open_sky.gd.
+			float cut = mix(11.6, 0.9, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
+			if (place.y > cut) {
+				discard;
+			}
+			float seam = smoothstep(cut - 0.22, cut, place.y);
+			EMISSION += vec3(0.45, 0.35, 1.0) * seam * seam * 0.5;
+#else
 			// The edge of the night comes down from the tip of the roof.
 			float edge = mix(11.6, 2.25, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
 			float gone = smoothstep(edge, edge + 0.12, place.y) * indoors;
@@ -253,6 +262,7 @@ void fragment() {
 				EMISSION = mix(EMISSION, trip_cosmos_light(dir, TIME), gone);
 			}
 			EMISSION += vec3(0.45, 0.35, 1.0) * rim * rim * 0.5;
+#endif
 		}
 	}
 }

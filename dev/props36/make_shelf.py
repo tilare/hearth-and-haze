@@ -110,6 +110,8 @@ def rosette(T,x,y,z,r,c='7fae98',tip='c87a8a'):
     for n,q,up in((8,1.0,14),(7,.74,34),(5,.48,54),(3,.24,72)):
         for i in range(n):
             k+=1; a=i*360/n+k*7; R=rot(0,a,0)@rot(-up,0,0); T.put(P,ball(r*.36,(.62,.26,1.30),18,10,lambda p:np.stack([p[:,0]*(1-.5*np.clip(p[:,2]/(r*.47),0,1)**2),p[:,1]+.25*p[:,2]**2/r,p[:,2]],1)),V(x,y+r*.10*(1-q)*3,z)+R@V(0,0,r*.55*q),R,tint=lambda p,L=r*.45:mix(np.outer(.8+.3*np.clip(p[:,1]/L,0,1)+.1,col(c)),col(tip),sm(.55,1.0,p[:,2]/L)*.8))
+def leans(edge,w,h,lean): # where a book stands that leans to the left against one that ends at edge
+    a=math.radians(lean); return edge+.0022+w/2*math.cos(a)+h*math.sin(a)
 def lying(T,x,y,z,w,h,d,c,yaw,title=None,style=0): # a book on its side, spine to +Z
     R=rot(0,yaw,0)@rot(0,0,90); A,b=book(T,x,w,h,d,c,None,style,R=R,at=V(x,y+w/2,z)+rot(0,yaw,0)@V(h/2,0,0))
     if title: B=At(T,V(x,y+w/2,z),rot(0,yaw,0)); label(B,title,(0,0,b+.0016),min(w*.6,h*.5/(len(title)*.43)),False,wide=h*.5)
@@ -134,8 +136,8 @@ def house(T,L,x,w,h,c,roof,name=None,zf=.075,dcol='3f6e62',d=.18):
 
 # ------------------------------------------------ 0: books, a globe with land on it, a bath in a teacup
 T,L,G=seg(0)
-fill(T,-.655,-.30,21,['Soup: A Memoir','Fog, Collected','Gravity I: Down','Gravity II: Still Down','Sitting, Advanced','Toads-in-Law','Beards of the North','Lids','Knots & Regrets'],C1)
-book(T,-.268,.034,.245,.17,'c08a3c','Naps of the Great Wizards',0,lean=9)
+row0=fill(T,-.655,-.30,21,['Soup: A Memoir','Fog, Collected','Gravity I: Down','Gravity II: Still Down','Sitting, Advanced','Toads-in-Law','Beards of the North','Lids','Knots & Regrets'],C1)
+book(T,leans(-.30,.034,min(.245,row0[-1][2]),7),.034,.245,.17,'c08a3c','Naps of the Great Wizards',0,lean=7)
 c=V(-.06,.196,.0)
 def land(d): return sm(-.02,.05,noise3(d*2.1+3.3,4)*.62+noise3(d*4.7,9)*.30+noise3(d*11,2)*.12-.535)
 def earth(p): d=unit(p); l=land(d); s=noise3(d*9,7); ice=sm(.80,.86,np.abs(d[:,1])+.05*s); o=mix(np.outer(.75+.4*noise3(d*5,3),col('2f5f8a')),np.outer(.75+.5*s,mix(col('6f8f4a')[None],col('c9a35a')[None],np.array([.35]))[0]),l); o=mix(o,col('8f7a5a')*.9,(l>.9)*(s>.62)*.8); o=mix(o,col('f4efe4'),ice); grid_=np.minimum(np.abs((np.arctan2(d[:,0],d[:,2])*12/TAU)%1-.5),1)<.012; return o*np.where(grid_,.82,1.)[:,None]
@@ -247,9 +249,13 @@ soup=lambda p:mix(np.outer(.8+.5*noise3(p*45,4),col('a8c05a')),col('e8e08a'),sm(
 T.put(P,sheet(60,14,lambda u,v:V(math.sin(u*TAU)*.094*v,.070+.0022*math.sin(v*30-u*TAU),math.cos(u*TAU)*.094*v),(0,1,0)),K,tint=soup); g=np.random.default_rng(12)
 for i in range(16): a=g.uniform(0,TAU); r=.080*math.sqrt(g.random()); k=g.uniform(.004,.013); T.put(P,ball(k,(1,.75,1),18,10),K+V(math.sin(a)*r,.0695,math.cos(a)*r),tint=flat('d0dc7a',1.1))
 for i,(a,c) in enumerate([(1.,'e0793a'),(2.6,'b83a34'),(4.4,'f2ead8')]): T.put(P,ball(.012,(1.3,.6,.9),16,10),K+V(math.sin(a)*.052,.073,math.cos(a)*.052),(10,i*50,14),tint=flat(c))
-T.put(P,rope([K+V(-.02,.050,.01),K+V(.03,.130,.02),K+V(.066,.176,.028)],lambda t:.0050-.0012*t,12),tint=long('9a6a40',ax=1)); ladder(T,(.170,0,.105),(.214,.226,.045),.030,13); T.put(P,block((.050,.005,.042),.9),(.196,.2275,.030),(0,0,0),tint=long('8a5a34'))
-folk('cook',(.193,.230,.030),78,.110,'stirs')
-for z in(.015,.045): T.put(P,rope([(.178,0,z),(.180,.2265,z)],.0022),tint=long('8a5a34',ax=1))
+T.put(P,rope([K+V(.030,.050,0),K+V(-.040,.103,.001),K+V(-.108,.150,.002)],lambda t:.0050-.0014*t,12),tint=long('9a6a40',ax=0))
+# the cook's stand is higher than the pot and stands beside it; its legs clear belly and handle
+T.put(P,block((.062,.005,.068),.9),(.146,.2365,0),tint=long('8a5a34')); folk('cook',(.146,.239,0),90,.110,'stirs')
+for x in(.122,.153):
+    for z in(-.028,.028): T.put(P,rope([(x-.002,0,z*1.10),(x,.2345,z)],.0022),tint=long('8a5a34',ax=1))
+for z in(-.029,.029): T.put(P,rope([(.121,.060,z*1.02),(.152,.150,z)],.0014),tint=flat('7a4e2e'))
+ladder(T,(.132,0,.122),(.138,.243,.0385),.026,14)
 book(T,.445,.040,.255,.18,'7a2f38','Stews of the Damned',0); book(T,.488,.036,.228,.17,'c08a3c','Spoons, A to C',3); book(T,.532,.044,.272,.18,'3f5a3a','More Soup: A Sequel',2,lean=0); house(T,L,.625,.120,.200,'37486e','7a2f38','Salt',dcol='4a6e62')
 
 # ------------------------------------------------ 5: books, a hat box with tenants, sweets, one more garden
@@ -280,7 +286,7 @@ for i in range(11): # a fern
 # ------------------------------------------------ the mantel: four books in the space of the old ones
 SEG=9; T=Hero('mantel_books'); k=1/.8; S=np.array([[1.,0,0],[0,1.,0],[0,0,1.]])
 for i,(w,h,c,t,s) in enumerate([(.034,.225,'6a3f6e','Sparks I Have Known',0),(.028,.200,'c08a3c','Ash',3),(.040,.236,'2f5a5c','Chimneys & Regrets',2),(.030,.212,'3f5a3a','The Previous Tenant',1)]): x=-.075+[0,.0325,.068,.1045][i]; book(T,x*k,w*k,h*k,.150*k,c,t,s,zf=.075*k)
-book(T,.060*k+.0,.036*k,.205*k,.150*k,'a8483c','Fire, for Guests',0,lean=9,zf=.075*k)
+book(T,leans(.0445*k,.036*k,.205*k,6),.036*k,.205*k,.150*k,'a8483c','Fire, for Guests',0,lean=6,zf=.075*k)
 
 # ------------------------------------------------ who lives here; made large, their nodes shrink them
 def who(n,cap,coat,pose,seed): H=Hero('folk_'+n,group='f_'+n,seen=False); mouse(H,cap,coat,pose,seed); return H

@@ -286,12 +286,15 @@ def spot(k,s,x,y=0): p,d,q=at_of(W[k],int(round(s/.01))); return p+q*x+V(0,y-rai
 class Sub:
     # puts things into a hall: along the way from its middle, to the side, up
     def __init__(s,T,k): s.T=T; s.k=k; s.mid=(len(W[k])-1)*.01/2
-    def put(s,mat,p,at,r=(0,0,0),k=1.0,tint=None): q,a=spot(s.k,s.mid+at[2],at[0],at[1]); s.T.put(mat,p,tuple(q),rot(0,a,0)@rot(*r),k,tint)
+    def put(s,mat,p,at,r=(0,0,0),k=1.0,tint=None): q,a=spot(s.k,s.mid+at[2],at[0],at[1]); s.T.put(mat,p,tuple(q),rot(0,a,0)@(r if isinstance(r,np.ndarray) else rot(*r)),k,tint)
     def mice(s,cap,coat,at,yaw,pose='sit',size=.13):
         T2=Hero('tmp'); Hero.all.remove(T2); mouse(T2,cap,coat,pose); q,a=spot(s.k,s.mid+at[2],at[0],at[1])
         for m,ps in T2.parts.items():
             for p in ps: s.T.put(m,p,tuple(q),(0,a+yaw,0),size,getattr(p,'tint',None))
-    def lamp(s,G,at): s.put('iron',rope([(0,.0,0),(0,.05,0)],.0012),at); s.put('brass',lathe([(.012,0),(.010,.006),(.002,.012),(0,.012)],0,20),at); s.put('brass',lathe([(0,0),(.010,0),(.010,.003),(0,.003)],0,20),(at[0],at[1]-.030,at[2])); q,a=spot(s.k,s.mid+at[2],at[0],at[1]-.013); G.put(GLOW,ball(.0085,(1,1.3,1),18,12),tuple(q))
+    def rim(s,z): i=int(round((s.mid+z)/.01)); n=len(W[s.k]); o=hall_prof((s.k-1)//2)(i/(n-1),i//2); return o[8:38]+np.array([0,rail.BED])
+    def top(s,x,z): o=s.rim(z); j=np.argsort(o[:,0]); return float(np.interp(x,o[j,0],o[j,1]))        # how high the ceiling is there
+    def wall(s,side,y,z): i=int(round((s.mid+z)/.01)); n=len(W[s.k]); o=hall_prof((s.k-1)//2)(i/(n-1),i//2); o=o[:23]+np.array([0,rail.BED]) if side>0 else o[23:46]+np.array([0,rail.BED]); j=np.argsort(o[:,1]); return float(np.interp(y,o[j,1],o[j,0]))  # where the wall is at that height
+    def lamp(s,G,at): s.put('iron',rope([(0,.0,0),(0,s.top(at[0],at[2])-at[1]+.012,0)],.0012),at); s.put('brass',lathe([(.012,0),(.010,.006),(.002,.012),(0,.012)],0,20),at); s.put('brass',lathe([(0,0),(.010,0),(.010,.003),(0,.003)],0,20),(at[0],at[1]-.030,at[2])); q,a=spot(s.k,s.mid+at[2],at[0],at[1]-.013); G.put(GLOW,ball(.0085,(1,1.3,1),18,12),tuple(q))
 def cellar():
     T=Hero('rail_cellar'); G=Hero('rail_cellar_glow',group='cg'); S=Sub(T,1); rng=np.random.default_rng(5)
     def barrel(at,r,yaw=0,lie=False): 
@@ -336,24 +339,41 @@ def grotto():
     x,z=.255,.02; S.put('wood',shell([(0.002,-.030),(.022,-.027),(.040,-.012),(.047,.008),(.044,.010),(.036,-.008),(.018,-.021),(0.002,-.024)],0,40,lambda q,g:q*V(1,1,1.55)*(1+.05*np.sin(q[:,1:2]*400+q[:,:1]*200))),(x,.018,z),(0,15,0),tint=lambda p:.7+.7*noise3(p*160,3)); S.mice('straw','5a7a4a',(x,.004,z-.012),-100,'drive',.105); S.put('wood_light',rope([(0,0,0),(-.045,.045,.01),(-.10,.075,.02)],.0013,10),(x-.012,.030,z)); S.put('ivory',rope([(0,0,0),(-.004,-.075,0)],.0005),(x-.112,.105,z+.02)); S.lamp(G,(x+.018,.105,z+.052)) if False else None
 def lost():
     T=Hero('rail_lost'); G=Hero('rail_lost_glow',group='lg'); S=Sub(T,5); rng=np.random.default_rng(12); C=['b8763a','7a3f6a','cfc3a4','4d7f8a','8f3b34','5f7a4a','c9a04a','3f4668']
-    def button(at,r,r_,c): S.put('ivory',lathe([(0,r*.16),(r*.62,r*.16),(r*.74,r*.25),(r*.93,r*.29),(r,r*.18),(r*.96,r*.04),(r*.8,0),(0,0)],0,28),at,r_,tint=dye('ivory',c)); [S.put('ink',ball(r*.095,(1,.25,1),8,5),(at[0]+math.sin(a)*r*.27,at[1]+r*.165,at[2]+math.cos(a)*r*.27)) for a in(.8,2.4,3.9,5.5)] if abs(r_[0])<8 and abs(r_[2])<8 else None
-    # a mountain of buttons
-    for i in range(150):
-        a=rng.uniform(0,TAU); d=math.sqrt(rng.random()); h=(1-d)**.8*.17; button((.300+math.sin(a)*d*.125,.001+h*rng.uniform(.72,1),-.20+math.cos(a)*d*.21),rng.uniform(.013,.026),(rng.uniform(-38,38),rng.uniform(0,360),rng.uniform(-38,38)),C[i%8])
+    def button(at,r,R,c):
+        S.put('ivory',lathe([(0,r*.16),(r*.62,r*.16),(r*.74,r*.25),(r*.93,r*.29),(r,r*.18),(r*.96,r*.04),(r*.8,0),(0,0)],0,28),at,R,tint=dye('ivory',c))
+        for h in(.8,2.4,3.9,5.5): S.put('ink',ball(r*.095,(1,.25,1),8,5),tuple(V(*at)+R@V(math.sin(h)*r*.27,r*.165,math.cos(h)*r*.27)),R)
+    # a mountain of buttons. Each falls onto those before it: it lies on the plane through what is under it, and what
+    # is under the next one is known from a map of heights, 4 mm a cell
+    g=.004; nx,nz=72,120; X,Z=np.meshgrid((np.arange(nx)+.5)*g+.155,(np.arange(nz)+.5)*g-.44,indexing='ij'); H=np.full((nx,nz),-.004)
+    for i in range(460):
+        a=rng.uniform(0,TAU); d=abs(rng.normal(0,.40)) if i>90 else math.sqrt(rng.random()); r=rng.uniform(.013,.026); x,z=.300+math.sin(a)*min(d,1)*.105,-.20+math.cos(a)*min(d,1)*.19
+        for _ in range(12):     # it slides down until it lies
+            m=(X-x)**2+(Z-z)**2<(r*.92)**2; A=np.column_stack([X[m]-x,Z[m]-z,np.ones(m.sum())]); (gx,gz,_c),*_=np.linalg.lstsq(A,H[m],rcond=None); k=math.hypot(gx,gz)
+            if k<.55: break
+            x-=gx/k*.007; z-=gz/k*.007; x=min(max(x,.185),.410); z=min(max(z,-.405),.005)
+        if k>.62: gx,gz=gx/k*.62,gz/k*.62
+        q=H[m]-gx*(X[m]-x)-gz*(Z[m]-z); y=float(np.quantile(q,.90)); up=unit(V(-gx,1,-gz)); t=unit(np.cross(up,V(math.sin(a*7),0,math.cos(a*7)))); R=np.stack([t,up,np.cross(t,up)],1); H[m]=np.maximum(H[m],y+gx*(X[m]-x)+gz*(Z[m]-z)+r*.24); button((x,y,z),r,R,C[i%8])
+    print('BUTTONS',round(float(H.max()),3))
     # socks on a line, never two of a kind
-    P=[(-.17,.330,z) for z in(-.42,.45)]; S.put('rope',rope([(0,-.035*math.sin(t*math.pi),-.43+.88*t) for t in np.linspace(0,1,20)],.0018),(-.17,.345,0))
+    P=[(-.17,.330,z) for z in(-.42,.45)]; S.put('rope',rope([(0,-.035*math.sin(t*math.pi),-.43+.88*t) for t in np.linspace(0,1,20)],.0018),(-.17,.345,0)); [S.put('rope',rope([(-.17,.345,e),(-.17,(.345+S.top(-.17,e+.01*np.sign(e)))/2,e+.004*np.sign(e)),(-.17,S.top(-.17,e+.01*np.sign(e))+.012,e+.01*np.sign(e))],.0018),(0,0,0)) for e in(-.43,.45)]
     for i in range(6):
         z=-.33+i*.135; y=.345-.035*math.sin((z+.43)/.88*math.pi); c1,c2=C[(i*3)%8],C[(i*3+4)%8]; f=join(.010,chain([(0,0,0),(0,-.045,0),(0,-.082,.004),(0,-.100,.030),(0,-.102,.050)],[.017,.016,.017,.016,.013],16)); g=lambda p,f=f:f(p*V(1.9,1,1))*.6; S.put('cream',skin(g,(-.018,-.125,-.03),(.018,.022,.075),.0036),(-.17,y-.004,z),(0,0,0),tint=lambda p,c1=c1,c2=c2:np.where((np.sin(p[:,1]*330+i)>0)[:,None],lin(c1),lin(c2))/np.maximum(alb('cream'),.01)); S.put('wood_light',block((.006,.020,.006),1),(-.17,y+.004,z))
     # keys, a pencil, spectacles, a coin, a chess piece, a playing card
-    for i in range(7): z=-.36+i*.055; y=.24; S.put('brass',hoop(.012,.0028,22),(-.425,y,z),(0,0,90)); S.put('brass',rope([(0,-.012,0),(0,-.050,0)],.0026),(-.425,y,z)); S.put('brass',block((.004,.010,.012),1),(-.425,y-.044,z+.007)); S.put('iron',rope([(0,.012,0),(-.02,.014,0)],.0015),(-.425,y,z))
-    S.put('amber',lathe([(.0,0),(.0125,0),(.0125,.30),(.004,.335),(0,.338)],0,6),(-.33,.0,.40),(-16,0,-14)); S.put('red_cap',lathe([(0,-.024),(.012,-.022),(.0125,0),(0,0)],0,24),(-.33,.0,.40),(-16,0,-14))
-    S.put('brass',lathe([(0,0),(.045,0),(.047,.003),(.045,.007),(0,.007)],0,48),(.395,.050,.11),(0,0,72)); S.put('brass',plate(crescent(.022),.003,.001),(.387,.053,.11),(0,-90,0))
-    for s in(-1,1): S.put('brass',hoop(.032,.0024,36),(-.385,.040,-.02+s*.040),(0,0,72))
-    S.put('brass',rope([(0,.012,-.010),(0,.018,0),(0,.012,.010)],.0022,8),(-.383,.034,-.02)); S.put('ivory',lathe([(0,0),(.034,0),(.036,.008),(.026,.016),(.016,.030),(.012,.070),(.020,.078),(.012,.084),(.022,.100),(.018,.118),(0,.126)],30,36),(.385,.0,.36)); S.put('ink',lathe([(0,0),(.030,0),(.032,.007),(.022,.014),(.013,.026),(.010,.058),(.017,.064),(.010,.070),(.016,.082),(0,.094)],30,36),(.32,.012,.41),(82,30,0),tint=1.6)
-    S.put('paper',block((.090,.0015,.130),.6),(.408,.066,.235),(0,0,75),tint=1.1); S.put('red_cap',plate(disc(.018),.001,.0002),(.396,.068,.235),(0,-90,0))
+    w=max(S.wall(-1,y,z) for y in(.235,.285) for z in np.linspace(-.40,.01,9)); S.put('wood',block((.012,.050,.41),1.2),(w+.004,.262,-.195)); S.put('wood_dark',block((.030,.030,.36),1),(w-.012,.262,-.195)); X0=w+.017
+    for i in range(7):
+        z=-.36+i*.055; S.put('iron',rope([(-.010,.002,0),(.004,0,0),(.009,.001,0),(.011,.006,0)],.0015,10),(X0,.262,z)); q=(X0+.005,.262-.0125,z)
+        S.put('brass',hoop(.012,.0028,22),q,(0,0,90)); S.put('brass',rope([(0,-.012,0),(0,-.050,0)],.0026),q); S.put('brass',block((.004,.010,.012),1),(q[0],q[1]-.044,z+.007)); i%3 or S.put('brass',block((.004,.006,.009),1),(q[0],q[1]-.030,z+.006))
+    PX=S.wall(-1,.32,.37)+.075; PA=math.degrees(math.asin(.060/.338))
+    S.put('amber',lathe([(.0,0),(.0125,0),(.0125,.30),(.004,.335),(0,.338)],0,6),(PX,-.004,.40),(-5,0,PA)); S.put('red_cap',lathe([(0,-.024),(.012,-.022),(.0125,0),(0,0)],0,24),(PX,-.004,.40),(-5,0,PA))
+    CX=S.wall(1,.088,.11)-.019
+    S.put('brass',lathe([(0,0),(.045,0),(.047,.003),(.045,.007),(0,.007)],0,48),(CX,.0415,.11),(0,0,72)); S.put('brass',plate(crescent(.022),.003,.001),(CX-.0068,.0437,.11),rot(0,0,72)@rot(-90,0,0))
+    GX=S.wall(-1,.06,-.02)+.014
+    for s in(-1,1): S.put('brass',hoop(.032,.0024,36),(GX,.0285,-.02+s*.040),(0,0,-72))
+    S.put('brass',rope([(0,.012,-.010),(0,.018,0),(0,.012,.010)],.0022,8),(GX,.0285,-.02)); S.put('ivory',lathe([(0,0),(.034,0),(.036,.008),(.026,.016),(.016,.030),(.012,.070),(.020,.078),(.012,.084),(.022,.100),(.018,.118),(0,.126)],30,36),(.385,-.004,.36)); S.put('ink',lathe([(0,0),(.030,0),(.032,.007),(.022,.014),(.013,.026),(.010,.058),(.017,.064),(.010,.070),(.016,.082),(0,.094)],30,36),(.32,.028,.41),rot(0,30,0)@rot(99,0,0),tint=1.6)
+    KX=S.wall(1,.083,.235)-.014
+    S.put('paper',block((.090,.0015,.130),.6),(KX,.0395,.235),(0,0,75),tint=1.1); S.put('red_cap',plate(disc(.018),.001,.0002),(KX-.0016,.0400,.235),rot(0,0,75)@rot(-90,0,0))
     # the office
     S.put('wood',block((.070,.008,.120),1),(-.265,.070,.195)); [S.put('wood_dark',block((.008,.068,.008),1),(-.265+x*.028,.034,.195+z*.052)) for x in(-1,1) for z in(-1,1)]; S.put('paper',block((.032,.006,.045),1),(-.262,.077,.200),(0,8,0)); S.put('plum',block((.026,.010,.036),1),(-.268,.079,.155),(0,-12,0)); S.mice('driver','6a4a7a',(-.345,.028,.195),90,'drive',.125); S.put('wood_dark',block((.050,.030,.050),1),(-.350,.015,.195)); S.lamp(G,(-.225,.300,.22)); S.lamp(G,(.18,.325,-.20)); S.lamp(G,(.24,.300,.28))
-    S.put('wood_dark',block((.006,.055,.200),1),(-.425,.300,.20)); 
 for f in(starwheel,engine,driver,lambda:coach('train_coach_red','red_cap','brass'),lambda:coach('train_coach_blue','orb_sea','brass',dye('orb_sea','1f5fa0')),wagon,freight,tracks,portals,ledges,book,station,halls,cellar,grotto,lost):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 for h in BIG:

@@ -1628,6 +1628,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `horn: Node3D`
 - Tuning: `COUNT = 72`, `LIFE = Vector2(8.0, 12.0)`, `GROW = 0.7`, `FADE = 1.8`, `SIZE = Vector2(0.75, 1.55)`, `PUSH = Vector2(0.7, 1.9)`, `FAN = 0.6`, `DRAG = 0.45`, `RISE = 0.055`, `DRIFT = 0.13`, `ROOM = 4.7`, `CEILING = 3.3`, `MIN_GAP = 0.45`, `TRICKLE = 0.55`, `SILENCE = 0.0005`, `LOW = Vector2(40.0, 260.0)`, `HIGH = Vector2(260.0, 4000.0)`
 
+**`open_sky.gd`** OpenSky < Node: Star Tincture opens the roof. Everything solid shows the night where the night has come down to, but the haze in the room gave away whatever hangs in front of it: beams, chandelier, herbs. So what is in the group `overhead` (or below something in it) is really cut away, along the same edge and a little ahead of it. During the trip it wears a copy of its materials that can do that.
+- State: `lantern: MagicLantern`
+- Tuning: `EDGE_FROM = 11.6`, `EDGE_TO = 0.9`, `CEILING_EDGE_TO = 2.25`
+
 **`ripples.gd`** TripRipples < Node: Makes sound visible: every footstep and every note of the lute sends out a ring of light, which shaders read as trip_ripple. What a record sends out are notes, see MusicNotes.
 - Tuning: `LIFE = 1.3`, `SPEED = 2.3`
 
@@ -1650,7 +1654,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`trip_place.gd`** TripPlace < Resource: One place Toad Venom can lead to, and what is understood there. The picture itself is a function in breakthrough.gdshader, found by its slot.
 - Exports: `id: StringName`, `part: Part = Part.MIDDLE`, `slot: int = 0`, `revelations: Array[String] = []`
 
-**`trip_room.gd`** TripRoom < Node3D: What trips add to the room: glowing fungi, falling stardust and breathing furniture.
+**`trip_room.gd`** TripRoom < Node3D: What trips add to the room: glowing fungi, falling stardust, breathing furniture and an open roof.
 - Exports: `props: Node3D`, `record_player: Node3D`, `fungus_materials: Array[ShaderMaterial] = []`
 - Tuning: `BREATH = 0.055`, `BREATH_SPEED = 1.25`, `FUNGUS_GLOW = 0.62`
 
@@ -1751,6 +1755,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
 | `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, size, bar |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
+| `materials/overhead_smooth.gdshader` | smooth.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
+| `materials/overhead_tinted.gdshader` | tinted.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
 | `materials/prism_glass.gdshader` | A cut prism: its faces stay flat and crisp, because that is what a prism is. Every face shows other colors, and they wander as one walks past. |  |
 | `materials/smooth.gdshader` | Smooth things with their colors painted on, as made by dev/props33/make.py. The fourth number of the paint says how much a place glows. |  |
 | `materials/star_tincture.gdshader` | Glass with a night sky in it. Each pixel looks into the bottle through several layers, so the stars inside shift against each other as you walk past. | deep, haze, mist, rim, level, glow, stars_per_meter |
@@ -1907,4 +1913,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-188 scripts, 154 scenes, 89 shaders, 78 interactables, 273 data files.
+189 scripts, 154 scenes, 91 shaders, 78 interactables, 273 data files.

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://trips/open_sky.gd" id="open_sky"]
 [ext_resource type="Script" path="res://trips/trip_room.gd" id="1_er461"]
 [ext_resource type="Material" path="res://materials/fungus_teal.tres" id="2_ee508"]
 [ext_resource type="Material" path="res://materials/fungus_violet.tres" id="3_5qf0a"]
@@ -935,3 +936,7 @@ script = ExtResource("8_km3a6")
 
 [node name="Drone" type="AudioStreamPlayer" parent="TripSound" unique_id=158898370]
 bus = &"Ambience"
+
+[node name="OpenSky" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("open_sky")

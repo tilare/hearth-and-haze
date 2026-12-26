@@ -19,4 +19,11 @@ void fragment() {
 	ALBEDO = mix(clay, clay * vec3(1.35, 1.4, 1.5) + 0.01, pebble * 0.6);
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.15;
+	// The mouths up by the high shelf lie in the night of Star Tincture, like the wall around them.
+	float edge = mix(11.6, 2.25, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
+	if (trip_cosmos > 0.0 && place.y > edge) {
+		ALBEDO = vec3(0.0);
+		SPECULAR = 0.0;
+		EMISSION = trip_cosmos_light(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), TIME);
+	}
 }

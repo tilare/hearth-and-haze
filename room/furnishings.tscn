@@ -42,7 +42,7 @@
 
 [node name="Furnishings" type="Node3D" unique_id=1713065593]
 
-[node name="HighShelf" parent="." unique_id=1912955060 instance=ExtResource("high_shelf")]
+[node name="HighShelf" parent="." unique_id=1912955060 groups=["night_wall"] instance=ExtResource("high_shelf")]
 
 [node name="CandleLight" type="OmniLight3D" parent="HighShelf" unique_id=917033667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.07206, 3.22, -0.16343483)
@@ -63,7 +63,7 @@ mesh = ExtResource("round_007")
 [node name="Portrait" type="MeshInstance3D" parent="." unique_id=368086584]
 mesh = ExtResource("round_008")
 
-[node name="Text" type="Label3D" parent="." unique_id=1951603852]
+[node name="Text" type="Label3D" parent="." unique_id=1951603852 groups=["night_wall"]]
 transform = Transform3D(-4.367917e-08, -1.6779844e-09, -1, -0.03838781, 0.9992629, 0, 0.9992629, 0.03838781, -4.371139e-08, 4.661, 1.7203833, -0.019961664)
 pixel_size = 0.000875
 shaded = true
@@ -86,7 +86,7 @@ follows_time = true
 [node name="Clock" type="MeshInstance3D" parent="." unique_id=1844296959]
 mesh = ExtResource("round_009")
 
-[node name="Text2" type="Label3D" parent="." unique_id=30131276]
+[node name="Text2" type="Label3D" parent="." unique_id=30131276 groups=["night_wall"]]
 transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 2.0272653, 2.605, 4.8942513)
 pixel_size = 0.001171875
 shaded = true
@@ -98,7 +98,7 @@ font_size = 64
 outline_size = 0
 line_spacing = -14.0
 
-[node name="Text3" type="Label3D" parent="." unique_id=1465346331]
+[node name="Text3" type="Label3D" parent="." unique_id=1465346331 groups=["night_wall"]]
 transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 1.9348774, 2.3500001, 4.93252)
 pixel_size = 0.001171875
 shaded = true
@@ -110,7 +110,7 @@ font_size = 64
 outline_size = 0
 line_spacing = -14.0
 
-[node name="Text4" type="Label3D" parent="." unique_id=829857568]
+[node name="Text4" type="Label3D" parent="." unique_id=829857568 groups=["night_wall"]]
 transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 2.1427503, 2.365, 4.846416)
 pixel_size = 0.001171875
 shaded = true
@@ -140,7 +140,7 @@ mesh = ExtResource("made_curio_shelf")
 [node name="Notice" type="MeshInstance3D" parent="." unique_id=1877504199]
 mesh = ExtResource("round_014")
 
-[node name="Text5" type="Label3D" parent="." unique_id=722085195]
+[node name="Text5" type="Label3D" parent="." unique_id=722085195 groups=["night_wall"]]
 transform = Transform3D(-0.92300016, 0.040299058, -0.38268343, 0.043619387, 0.99904823, 0, 0.3823192, -0.016692417, -0.9238795, 2.044295, 1.62, 4.9353642)
 pixel_size = 0.001640625
 shaded = true
@@ -156,7 +156,7 @@ line_spacing = -14.0
 [node name="RingTheory" type="MeshInstance3D" parent="." unique_id=1813462567]
 mesh = ExtResource("round_015")
 
-[node name="Text6" type="Label3D" parent="." unique_id=227475378]
+[node name="Text6" type="Label3D" parent="." unique_id=227475378 groups=["night_wall"]]
 transform = Transform3D(-0.3825523, -0.010017485, -0.9238795, -0.02617695, 0.99965733, 0, 0.92356294, 0.024184348, -0.38268343, 4.936562, 1.8495896, 2.0570815)
 pixel_size = 0.0009375
 shaded = true
@@ -174,24 +174,24 @@ mesh = ExtResource("round_016")
 [node name="Pennant2" type="MeshInstance3D" parent="." unique_id=175508936]
 mesh = ExtResource("round_017")
 
-[node name="Cobweb" type="MeshInstance3D" parent="." unique_id=1300666335]
+[node name="Cobweb" type="MeshInstance3D" parent="." unique_id=1300666335 groups=["overhead"]]
 cast_shadow = 0
 mesh = ExtResource("round_018")
 
-[node name="Cobweb2" type="MeshInstance3D" parent="." unique_id=894557483]
+[node name="Cobweb2" type="MeshInstance3D" parent="." unique_id=894557483 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 cast_shadow = 0
 mesh = ExtResource("round_019")
 
-[node name="Cobweb3" type="MeshInstance3D" parent="." unique_id=1593472456]
+[node name="Cobweb3" type="MeshInstance3D" parent="." unique_id=1593472456 groups=["overhead"]]
 cast_shadow = 0
 mesh = ExtResource("round_020")
 
-[node name="Cobweb4" type="MeshInstance3D" parent="." unique_id=1213407758]
+[node name="Cobweb4" type="MeshInstance3D" parent="." unique_id=1213407758 groups=["overhead"]]
 cast_shadow = 0
 mesh = ExtResource("round_021")
 
-[node name="Hanging" type="Node3D" parent="." unique_id=1920306283]
+[node name="Hanging" type="Node3D" parent="." unique_id=1920306283 groups=["overhead"]]
 
 [node name="Herbs1" type="Node3D" parent="Hanging" unique_id=1187130767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.24, -1.7)
@@ -282,7 +282,7 @@ lightness = 0.6
 [node name="Model" type="MeshInstance3D" parent="Hanging/Bat" unique_id=1775465710]
 mesh = ExtResource("round_032")
 
-[node name="Planets" type="Node3D" parent="." unique_id=1997000373]
+[node name="Planets" type="Node3D" parent="." unique_id=1997000373 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, -3.35)
 
 [node name="Sun" type="MeshInstance3D" parent="Planets" unique_id=533850488]

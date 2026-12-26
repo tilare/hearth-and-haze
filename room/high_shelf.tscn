@@ -146,7 +146,7 @@ font_size = 64
 outline_size = 0
 
 [node name="Title10" type="Label3D" parent="Segment1"]
-transform = Transform3D(0.156434, 0.987688, 0, -0.987688, 0.156434, 0, 0, 0, 1, -0.287163, 0.123651, 0.1191)
+transform = Transform3D(0.121869, 0.992546, 0, -0.992546, 0.121869, 0, 0, 0, 1, -0.269217, 0.123659, 0.1191)
 visibility_range_end = 2.2
 pixel_size = 0.00011139
 shaded = true
@@ -1294,7 +1294,7 @@ mesh = ExtResource("r23")
 metadata/mood = &"reads"
 
 [node name="Cook" type="MeshInstance3D" parent="Folk"]
-transform = Transform3D(-0.103691, 0, 0.0367188, 0, 0.11, 0, -0.0367188, 0, -0.103691, -5.19972, 3.15, -0.879222)
+transform = Transform3D(-0.109059, 0, 0.0143579, 0, 0.11, 0, -0.0143579, 0, -0.109059, -5.2356, 3.159, -0.83654)
 cast_shadow = 0
 gi_mode = 0
 visibility_range_end = 9.0

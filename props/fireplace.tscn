@@ -328,7 +328,7 @@ font_size = 64
 outline_size = 0
 
 [node name="MantelTitle5" type="Label3D" parent="Visual/Books"]
-transform = Transform3D(0.156434, 0.987688, 0, -0.987688, 0.156434, 0, 0, 0, 1, 0.0549568, 0.130067, 0.10785)
+transform = Transform3D(0.104528, 0.994522, 0, -0.994522, 0.104528, 0, 0, 0, 1, 0.0935945, 0.129775, 0.10785)
 visibility_range_end = 2.2
 pixel_size = 0.000182038
 shaded = true

@@ -1,6 +1,6 @@
 class_name TripRoom
 extends Node3D
-## What trips add to the room: glowing fungi, falling stardust and breathing furniture.
+## What trips add to the room: glowing fungi, falling stardust, breathing furniture and an open roof.
 
 const BREATH: float = 0.055
 const BREATH_SPEED: float = 1.25
@@ -24,6 +24,7 @@ var _was_breathing: bool = false
 
 func _ready() -> void:
 	(%MusicNotes as MusicNotes).horn = (record_player as RecordPlayer).horn_mouth
+	(%OpenSky as OpenSky).lantern = props.get_node("MagicLantern") as MagicLantern
 	for prop: Node in props.get_children():
 		if prop.has_node("Visual"):
 			_breathing.append(prop.get_node("Visual") as Node3D)
