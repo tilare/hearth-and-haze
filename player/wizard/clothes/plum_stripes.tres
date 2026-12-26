@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plum_stripes"
+slot = 5
+order = 35
+title = "Plum and amber"
+text = "One leg is slightly longer. You no longer know which."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.231373, 0.172549, 0.321569, 1),
+&"sock": Color(0.290196, 0.215686, 0.4, 1),
+&"sock2": Color(0.85098, 0.631373, 0.290196, 1)
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"oat"
+slot = 1
+order = 13
+title = "Undyed"
+text = "The wool was asked what color it wanted to be, and shrugged."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.752941, 0.65098, 0.478431, 1),
+&"mid": Color(0.619608, 0.52549, 0.34902, 1),
+&"deep": Color(0.466667, 0.380392, 0.254902, 1),
+&"lining": Color(0.333333, 0.266667, 0.184314, 1)
+})

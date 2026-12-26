@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wine"
+slot = 1
+order = 8
+title = "Wine red"
+text = "The stains are in there somewhere. That is why it is this color."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.588235, 0.196078, 0.290196, 1),
+&"mid": Color(0.45098, 0.145098, 0.223529, 1),
+&"deep": Color(0.301961, 0.0901961, 0.152941, 1),
+&"lining": Color(0.231373, 0.0666667, 0.117647, 1)
+})

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blue_stripes"
+slot = 5
+order = 37
+title = "Blue and white"
+text = "Somewhere a sailor is cold from the waist down."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.152941, 0.215686, 0.372549, 1),
+&"sock": Color(0.188235, 0.27451, 0.486275, 1),
+&"sock2": Color(0.847059, 0.862745, 0.894118, 1)
+})

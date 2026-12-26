@@ -12,7 +12,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
@@ -48,7 +48,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `adrift_changed(adrift: bool)` | player.gd | talker.gd, interactor.gd, hud.gd |
 | `venom_given(from: Vector3)` | debug_menu.gd, toad.gd | apothecary_table.gd |
 | `letter_taken(letter: LetterData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd |
-| `trinket_taken(trinket: TrinketData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd, wardrobe.gd |
+| `trinket_taken(trinket: TrinketData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd |
 | `stepped(place: Vector3)` | player.gd | tea_mood.gd, ripples.gd |
 | `bumped(body: Node3D, place: Vector3, velocity: Vector3)` | shown.gd, player.gd | bump.gd, shown.gd |
 | `landed(place: Vector3, speed: float)` | shown.gd, player.gd | bump.gd, shown.gd, floating_candle.gd, sway.gd |
@@ -56,7 +56,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `melody_played(melody: MelodyData)` | debug_menu.gd, lute.gd, shown.gd | shown.gd, cat.gd, fireplace.gd, mysterious_egg.gd, raven_perch.gd, toad.gd, floating_candle.gd, nap.gd |
 | `clothes_changed(worn: Dictionary)` | wardrobe.gd | party.gd |
 | `menu_opened(open: bool)` | party.gd, pause_menu.gd | party.gd, hud.gd |
-| `codex_entry_found(entry: CodexEntry)` | codex.gd | wardrobe.gd, hud.gd |
+| `codex_entry_found(entry: CodexEntry)` | codex.gd | hud.gd |
 | `reading_changed(reading: bool)` | grimoire.gd | talker.gd, hands.gd, interactor.gd, player.gd, hud.gd |
 | `view_covered_changed(covered: bool)` | letter.gd | interactor.gd |
 | `time_changed(phase: TimePhase)` | climate.gd | codex.gd |
@@ -66,7 +66,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `dragon_puffed(dragon: SmokeShape)` | smoke_shape.gd | codex.gd |
 | `line_cast` | fishing_rod.gd | **nobody** |
 | `line_bitten` | fishing_rod.gd | **nobody** |
-| `catch_landed(data: CatchData, from: Vector3)` | fishing_rod.gd, fishing_spot.gd | keepsake.gd, aquarium.gd, wardrobe.gd |
+| `catch_landed(data: CatchData, from: Vector3)` | fishing_rod.gd, fishing_spot.gd | keepsake.gd, aquarium.gd |
 | `passer_near(kind: StringName)` | passers_by.gd | mysterious_egg.gd |
 
 ## Other signals
@@ -103,7 +103,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | climate/climate.gd | `clock`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
-| net/party.gd | `wearing` |
+| net/party.gd | `Wardrobe` |
 | props/apothecary_table.gd | `beer_rings`, `ash`, `tankard_fill`, `joint_left` |
 | props/arch_ward.gd | `ward` |
 | props/bottle_ship.gd | `ship_miles` |
@@ -128,7 +128,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | props/toad.gd | `toad_visits` |
 | props/trinket_shelf.gd | `raven_buttons` |
 | props/tub_dome.gd | `tub_dome`, `tub_haze`, `tub_haze_color` |
-| props/wardrobe.gd | `wearing` |
+| props/wardrobe.gd | `clothes` |
 | room/window_frost.gd | `frost` |
 | stars/star_dome.gd | `sky_links` |
 | trips/breakthrough.gd | `venom_waiting`, `venom_thoughts` |
@@ -143,7 +143,6 @@ Discoveries are ids in the list `progress/found`:
 | fishing/catch_data.gd | `catch/%s` |
 | fishing/catch_data.gd | `fish/%s` |
 | letters/letter_data.gd | `letter/%s` |
-| player/wizard/wizard_garment.gd | `garment/%s` |
 | smoke/smoke_shape_data.gd | `smoke/%s` |
 | stars/constellation_data.gd | `sky/%s` |
 | trinkets/trinket_data.gd | `trinket/%s` |
@@ -190,7 +189,7 @@ Discoveries are ids in the list `progress/found`:
 | props/telescope.gd | `data.moment()`, `&"constellation:own"`, `StringName("sight:%s" % _sight.id)` |  |
 | props/trinket_shelf.gd | `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
 | props/tub_dome.gd | `&"dome_full"`, `&"dome_raised"`, `&"dome_popped"`, `&"cloud_released"` |  |
-| props/wardrobe.gd | `&"dressed"`, `&"wardrobe_full"` |  |
+| props/wardrobe.gd | `&"dressed"`, `&"every_robe"` |  |
 | room/tower_outside.gd |  | `&"fire_lit"` |
 | trips/breakthrough.gd | `CAME_BACK` |  |
 | trips/trips.gd | `&"trip_refused"` |  |
@@ -589,7 +588,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `tub_dome.tres` | title: A Private Climate; section: Secrets; order: 57; trigger: dome_raised |
 | `tub_splash.tres` | title: The Other Way In; section: Secrets; order: 47; trigger: tub_splash |
 | `unfinished_nap.tres` | title: Song of the Unfinished Nap; section: Melodies; order: 3; trigger: melody:unfinished_nap |
-| `wardrobe_full.tres` | title: Nothing to Wear; section: Secrets; order: 31; trigger: wardrobe_full |
+| `wardrobe_full.tres` | title: Four Robes; section: Secrets; order: 31; trigger: every_robe |
 | `watcher.tres` | title: Mutual Observation; section: Secrets; order: 17; trigger: sight:watcher |
 | `water_portal.tres` | title: A Hole with Water in It; section: Secrets; order: 45; trigger: portal_opened |
 | `widows_plum.tres` | title: Widow's Plum; section: Elixirs; order: 6; trigger: packed:widows_plum |
@@ -668,47 +667,60 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `old_tidewater.tres` | title: Old Tidewater |
 | `widows_plum.tres` | title: Widow's Plum |
 
-### `player/wizard/garments/` (37)
+### `player/wizard/clothes/` (50)
 
 | File | Contents |
 |---|---|
-| `black_boots.tres` | title: The good boots; order: 35 |
-| `brown_boots.tres` | title: The brown boots; order: 34 |
-| `cosmic.tres` | title: The color of the last star; order: 7 |
-| `drowned.tres` | title: The river robe; order: 5 |
-| `feathers.tres` | title: Feathers; order: 20 |
-| `fishes.tres` | title: A row of fish; order: 18 |
-| `hat_feathers.tres` | title: Feathers; order: 21 |
-| `hat_fishes.tres` | title: A row of fish; order: 19 |
-| `hat_moons.tres` | title: Moons and stars; order: 1 |
-| `hat_mushrooms.tres` | title: Mushrooms; order: 17 |
-| `hat_plain.tres` | title: Nothing at all; order: 15 |
-| `hat_vine.tres` | title: A vine; order: 9 |
-| `hat_waves.tres` | title: Waves; order: 13 |
-| `midnight.tres` | title: Midnight blue; order: 2 |
-| `midnight_hat.tres` | title: The midnight hat; order: 23 |
-| `moons.tres` | title: Moons and stars; order: 10 |
-| `moss.tres` | title: Moss green; order: 3 |
-| `moss_hat.tres` | title: The moss hat; order: 24 |
-| `moss_stripes.tres` | title: Moss, with cream stripes; order: 29 |
-| `mushrooms.tres` | title: Mushrooms; order: 16 |
-| `odd_pair.tres` | title: An odd pair; order: 32 |
-| `plain.tres` | title: Nothing at all; order: 14 |
-| `plum.tres` | title: The plum one; order: 1 |
-| `plum_hat.tres` | title: The plum hat; order: 22 |
-| `plum_stripes.tres` | title: Plum, with amber stripes; order: 28 |
-| `raven.tres` | title: Raven black; order: 6 |
+| `bell.tres` | title: A bell; order: 32 |
+| `black_gold.tres` | title: Black and gold; order: 19 |
+| `black_pointed.tres` | title: Pointed, black; order: 44 |
+| `black_round.tres` | title: Round, black; order: 48 |
+| `blue_round.tres` | title: Round, blue; order: 49 |
+| `blue_silver.tres` | title: Blue and silver; order: 15 |
+| `blue_stripes.tres` | title: Blue and white; order: 37 |
+| `brown_pointed.tres` | title: Pointed, brown; order: 43 |
+| `brown_round.tres` | title: Round, brown; order: 47 |
+| `cream_gold.tres` | title: Cream and gold; order: 20 |
+| `crystal.tres` | title: A crystal; order: 33 |
+| `green_copper.tres` | title: Green and copper; order: 16 |
+| `green_pointed.tres` | title: Pointed, green; order: 46 |
+| `midnight.tres` | title: Midnight blue; order: 6 |
+| `midnight_hat.tres` | title: The midnight hat; order: 22 |
+| `mist.tres` | title: Morning mist; order: 12 |
+| `mist_hat.tres` | title: The misty hat; order: 28 |
+| `moon.tres` | title: A moon; order: 30 |
+| `moon_panel.tres` | title: The Moon Panel; order: 1 |
+| `moss.tres` | title: Moss green; order: 7 |
+| `moss_hat.tres` | title: The moss hat; order: 23 |
+| `moss_stripes.tres` | title: Moss and cream; order: 36 |
+| `mushroom.tres` | title: A mushroom; order: 34 |
+| `night_mantle.tres` | title: The Night Mantle; order: 4 |
+| `oat.tres` | title: Undyed; order: 13 |
+| `odd_pair.tres` | title: Teal and yellow; order: 40 |
+| `out_for_a_walk.tres` | title: Out for a Walk; order: 3 |
+| `plum.tres` | title: Plum; order: 5 |
+| `plum_gold.tres` | title: Plum and gold; order: 14 |
+| `plum_hat.tres` | title: The plum hat; order: 21 |
+| `plum_stripes.tres` | title: Plum and amber; order: 35 |
+| `raven_black.tres` | title: Raven black; order: 11 |
 | `raven_hat.tres` | title: The black hat; order: 27 |
-| `red_boots.tres` | title: Red boots; order: 36 |
-| `red_stockings.tres` | title: Plain red; order: 30 |
-| `straw_hat.tres` | title: A straw hat; order: 26 |
-| `toad_stripes.tres` | title: Toad green, with purple; order: 33 |
-| `vine.tres` | title: A vine; order: 8 |
-| `waders.tres` | title: The waders; order: 37 |
-| `waves.tres` | title: Waves; order: 12 |
-| `wine.tres` | title: Wine red; order: 4 |
-| `wine_hat.tres` | title: The wine hat; order: 25 |
-| `wool.tres` | title: Undyed wool; order: 31 |
+| `red_brass.tres` | title: Red and brass; order: 17 |
+| `red_plain.tres` | title: Plain red; order: 38 |
+| `red_pointed.tres` | title: Pointed, red; order: 45 |
+| `river.tres` | title: River blue; order: 9 |
+| `river_hat.tres` | title: The river hat; order: 25 |
+| `rust.tres` | title: Autumn; order: 10 |
+| `rust_hat.tres` | title: The autumn hat; order: 26 |
+| `sand_round.tres` | title: Round, sand; order: 50 |
+| `soot.tres` | title: Soot; order: 42 |
+| `star.tres` | title: A star; order: 31 |
+| `straw_colored_hat.tres` | title: The hat for summer; order: 29 |
+| `teal_silver.tres` | title: Teal and silver; order: 18 |
+| `the_coat.tres` | title: The Coat; order: 2 |
+| `toad_stripes.tres` | title: Toad green, with purple; order: 41 |
+| `wine.tres` | title: Wine red; order: 8 |
+| `wine_hat.tres` | title: The wine hat; order: 24 |
+| `wool.tres` | title: Undyed wool; order: 39 |
 
 ### `player/wizard/outfits/` (1)
 
@@ -800,14 +812,6 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `thimble.tres` | title: A Thimble of Moonlight; order: 4 |
 | `tooth.tres` | title: A Milk Tooth; order: 5 |
 
-### `trinkets/parcels/` (3)
-
-| File | Contents |
-|---|---|
-| `black_parcel.tres` | title: A black parcel; order: 1 |
-| `feather_parcel.tres` | title: A parcel of feathers; order: 2 |
-| `sock_parcel.tres` | title: A parcel with two stockings; order: 3 |
-
 ### `trips/data/` (4)
 
 | File | Contents |
@@ -897,9 +901,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `state: State`, `pecking: bool`
 - Tuning: `ARRIVE_SECONDS = 6.5`, `LEAVE_SECONDS = 6.0`, `GLANCE_GAP = Vector2(0.5, 2.6)`
 
-**`raven_post.gd`** RavenPost: Everything the raven can bring: files in letters/data/ and trinkets/data/, in order. It alternates between the two, and every fourth gift is a parcel of clothes from trinkets/parcels/ instead. Once all are delivered, it pays in buttons.
-- Methods: `letters() -> Array[LetterData]`, `trinkets() -> Array[TrinketData]`, `parcels() -> Array[TrinketData]`, `next(given: int) -> Resource`, `key_of(gift: Resource) -> String`, `find(key: String) -> Resource`
-- Tuning: `PARCEL_EVERY = 4`
+**`raven_post.gd`** RavenPost: Everything the raven can bring: files in letters/data/ and trinkets/data/, in order. It alternates between the two. Once all are delivered, it pays in buttons.
+- Methods: `letters() -> Array[LetterData]`, `trinkets() -> Array[TrinketData]`, `next(given: int) -> Resource`, `key_of(gift: Resource) -> String`, `find(key: String) -> Resource`
 
 **`spoken_line.gd`** SpokenLine < Resource: Something a character may say.
 - Exports: `topic: StringName`, `text: String`, `needs: Array[StringName] = []`
@@ -967,11 +970,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `fishing/`
 
-**`catch_data.gd`** CatchData < Resource: Something that may be on the end of the line. Save it in fishing/catches/ and it bites. A keepsake also needs a Keepsake node where it ends up, clothes a WizardGarment.
+**`catch_data.gd`** CatchData < Resource: Something that may be on the end of the line. Save it in fishing/catches/ and it bites. A keepsake also needs a Keepsake node where it ends up.
 - Exports: `id: StringName`, `title: String`, `text: String`, `kind: Kind = Kind.ODD`, `scene: PackedScene`, `needs: Array[StringName] = []`, `any_of: Array[StringName] = []`, `effect: StringName`, `most: int = 1`, `swimming_size: float = 0.42`, `pace: float = 0.09`
 - Methods: `progress_id() -> String`, `count_key() -> String`, `moment() -> StringName`, `is_possible() -> bool`, `is_wanted() -> bool`
 
-**`catch_library.gd`** CatchLibrary: Everything in fishing/catches/, and the decision what bites. It is rarely fish. Clothes for the wardrobe take their chances with the keepsakes.
+**`catch_library.gd`** CatchLibrary: Everything in fishing/catches/, and the decision what bites. It is rarely fish.
 - Methods: `all() -> Array[CatchData]`, `of_kind(kind: CatchData.Kind) -> Array[CatchData]`, `find(id: StringName) -> CatchData`, `next(fishless: int) -> CatchData`, `next_fish() -> CatchData`
 - Tuning: `FISH_SHARE = 0.17`, `KEEPSAKE_SHARE = 0.22`, `PATIENCE = 8`, `MEMORY = 9`
 
@@ -1265,20 +1268,20 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
 - Tuning: `STRIPES = 4`, `CLOTH_SHARE = Vector2(0.12, 1.0)`
 
+**`wizard_clothing.gd`** WizardClothing < Resource: One choice in the wardrobe. All of them are there from the start. The files in player/wizard/clothes/ are written by dev/clothes60.py; save one there and it hangs in the wardrobe. The first of each slot, by order, is what the wizard starts with.
+- Exports: `id: StringName`, `slot: Slot`, `order: int = 0`, `title: String`, `text: String`, `part: StringName`, `dyes: Dictionary[StringName, Color] = {}`
+- Methods: `all() -> Array[WizardClothing]`, `of_slot(which: int) -> Array[WizardClothing]`, `worn_from(kept: Dictionary) -> Array[WizardClothing]`, `kept_from(worn: Array[WizardClothing]) -> Dictionary`, `outfit_of(worn: Array[WizardClothing]) -> WizardOutfit`
+
 **`wizard_drape.gd`** WizardDrape < RefCounted: Robe, cape, beard, hair, hat and trinket of the slim wizard: rows of bones whose ends are pulled toward where they would rest, lag behind, fall, and are kept off legs, body, floor and seat. Used by WizardMotion, after the body and before the bones are handed over.
 - Methods: `hang(delta: float, out: Transform3D, into: Transform3D) -> void`, `outside(place: Vector3) -> float`
 - State: `seat: float`, `surface: Callable`, `leans: bool`, `sitting: float`, `crossed: float`, `lying: float`, `pull: Vector2`, `thick: float`, `fresh: bool`
 - Tuning: `SKIRTS = 12`, `CAPES = 5`, `FASTEST = 9.0`, `FRESH_AFTER = 0.6`, `ALONG = 0.86`, `THIGH = 0.088`, `SHIN = 0.072`, `LEG_ROOM = 0.095`, `LAP_ROOM = 0.075`, `ROBE_ROOM = 0.055`, `LEG_WIDTH = Vector2(0.12, 0.27)`, `TRUNK = 0.165`, `SLEEVE_ROOM = 0.075`, `SLEEVE_WIDTH = Vector2(0.07, 0.20)`
 
 **`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
-- Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`
-- Methods: `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
-- State: `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`
+- Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`, `boots: StringName = &"point":`, `is_empty: bool = false`
+- Methods: `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
+- State: `has_robe: bool`, `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`
 - Tuning: `EYE_HEIGHT = 1.6`
-
-**`wizard_garment.gd`** WizardGarment < Resource: One thing to choose in the wardrobe. Save it in player/wizard/garments/ and it hangs there, or shows as a riddle until `found_by` is in Progress. The first of each slot, by `order`, is what the wizard wears in the beginning.
-- Exports: `id: StringName`, `slot: Slot = Slot.ROBE`, `order: int = 0`, `title: String`, `text: String`, `found_by: String`, `riddle: String`, `color: Color`, `shade: Color`, `band: Color`, `lining: Color`, `metal: Color`, `thread: Color`, `pattern: WizardOutfit.Pattern = WizardOutfit.Pattern.PLAIN`, `striped: bool = false`
-- Methods: `all() -> Array[WizardGarment]`, `of_slot(wanted: Slot) -> Array[WizardGarment]`, `worn_from(kept: Dictionary) -> Array[WizardGarment]`, `outfit_of(worn: Array[WizardGarment]) -> WizardOutfit`, `is_found() -> bool`, `is_new() -> bool`, `seen_id() -> String`, `put_on(outfit: WizardOutfit) -> void`
 
 **`wizard_hang.gd`** WizardHang < SkeletonModifier3D: Clothes with nobody in them: the sleeves hang down beside the robe instead of holding the arms out.
 - Tuning: `DOWN = 0.24`, `FORWARD = 0.10`
@@ -1294,11 +1297,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: float`, `beat: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
 - Tuning: `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
-**`wizard_outfit.gd`** WizardOutfit < Resource: What the wizard wears: every color and pattern of the model. The wardrobe puts one together out of WizardGarments and hands it to WizardClothes.
+**`wizard_outfit.gd`** WizardOutfit < Resource: What the wizard wears: every color and pattern of the model. The wardrobe puts one together out of WizardClothing and hands it to WizardClothes.
 - Exports: `title: String`, `robe: Color = Color("5b2a78")`, `robe_folds: Color = Color("2b1140")`, `lining: Color = Color("2f1546")`, `robe_band: Color = Color("3a1650")`, `robe_thread: Color = Color("e0a13c")`, `robe_pattern: Pattern = Pattern.VINE`, `cord: Color = Color("e8b04a")`, `hat: Color = Color("5b2a78")`, `hat_folds: Color = Color("2b1140")`, `hat_band: Color = Color("3a1650")`, `hat_thread: Color = Color("e0a13c")`, `hat_pattern: Pattern = Pattern.MOONS`, `gold: Color = Color("d99a34")`, `stockings: Color = Color("3a2b4d")`, `stripes: Color = Color("c97b2f")`, `striped: bool = true`, `boots: Color = Color("6e3f24")`, `soles: Color = Color("3c2012")`, `beard: Color = Color("e6e0d8")`, `skin: Color = Color("cf8f63")`, `eyes: Color = Color("dc7814")`
 
 **`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/wizard56/arms.py, the grips worked out by dev/fit59.py and written into the scenes by dev/arms59.py, always for a right hand: a left one is its mirror image. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
-- Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
+- Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `close: float = 0.0`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
 - Methods: `dress() -> void`, `arrange() -> void`, `closed() -> float`, `held_at() -> Vector3`, `finger_turns(amount: float) -> Array[Quaternion]`, `is_reaching() -> bool`, `wrist() -> Vector3`, `strain() -> float`
 - State: `forearm: Vector3`, `stretch: float`
 - Tuning: `LAYERS = 64`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
@@ -1533,10 +1536,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `up: bool`, `haze: float`, `haze_color: Color`
 - Tuning: `RADIUS = 1.32`, `RIM = 0.95`, `RIPPLES = 12`, `RIPPLE_SPEED = 0.85`, `SPREAD_SECONDS = 1.5`, `BURST_SECONDS = 0.30`, `THRESHOLD = 0.25`, `RAIN_RATE = 9.0`, `SNOW_RATE = 5.0`, `ARRIVALS = 6`, `ARRIVAL_SECONDS = 9.0`, `MIXING_SECONDS = 14.0`, `THICKENING = 0.045`, `FULL = 0.97`, `CLOUD_FROM = 0.12`, `DRIFT_AGREES = 0.5`, `LAMP = 1.5`, `IDLE_GLOW = 0.3`, `FOCUSED_GLOW = 1.0`
 
-**`wardrobe.gd`** Wardrobe < Node3D: Everything the wizard could wear, worn by nobody in the meantime. Lean in, choose a piece with A and D, go through what there is with the wheel, and click to put it on. More arrives by hook, by raven, or because of what the wizard has been through.
-- Methods: `find_all() -> void`, `looked_at() -> WizardGarment`
-- State: `worn: Array[WizardGarment]`, `chosen: PackedInt32Array`, `piece: int`
-- Tuning: `OPEN_ANGLE = 1.62`, `AJAR_ANGLE = 0.20`, `DOOR_SECONDS = 0.85`, `TURN_PER_PIXEL = 0.006`, `FLIGHT_SECONDS = 3.4`, `LIGHT = 1.1`, `STEPS_OUT = Vector2(0.75, 1.55)`, `WAITING_AT = 0.030`, `SHOWN_AT = 0.205`, `WAITING_SCALE = 0.40`, `SHOWN_SCALE = 0.53`, `VIEW_RATE = 6.0`
+**`wardrobe.gd`** Wardrobe < Node3D: Everything the wizard could wear, worn by nobody in the meantime. Lean in, choose a piece with A and D, go through what there is with the wheel, and click to put it on. All of it is there from the start.
+- Methods: `looked_at() -> WizardClothing`
+- State: `worn: Array[WizardClothing]`, `chosen: PackedInt32Array`, `piece: int`
+- Tuning: `OPEN_ANGLE = 1.62`, `DOOR_SECONDS = 0.85`, `TURN_PER_PIXEL = 0.006`, `LIGHT = 1.1`, `STEPS_OUT = Vector2(0.75, 1.55)`, `WAITING_AT = 0.030`, `SHOWN_AT = 0.205`, `WAITING_SCALE = 0.44`, `SHOWN_SCALE = 0.66`, `VIEW_RATE = 6.0`
 
 ### `records/`
 
@@ -1642,8 +1645,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `trinkets/`
 
-**`trinket_data.gd`** TrinketData < Resource: Something shiny from the raven. Save it in trinkets/data/ and it will be delivered. The shelf needs one slot for each. Files in trinkets/parcels/ hold something to wear and go to the wardrobe.
-- Exports: `id: StringName`, `order: int = 0`, `title: String`, `text: String`, `scene: PackedScene`, `wearable: bool = false`
+**`trinket_data.gd`** TrinketData < Resource: Something shiny from the raven. Save it in trinkets/data/ and it will be delivered. The shelf needs one slot for each.
+- Exports: `id: StringName`, `order: int = 0`, `title: String`, `text: String`, `scene: PackedScene`
 - Methods: `progress_id() -> String`
 
 ### `trips/`
@@ -1804,7 +1807,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_cloth.gdshader` | Everything of the wizard but the eyes: smooth, unlike the furniture. Embroidery is drawn here, so a wardrobe only has to change numbers. COLOR.r is how open a place lies (0 deep in a fold), COLOR.g where the skin blushes. | albedo, depth_color, thread, roughness, pattern, repeat_width, blush, softness, toad_share, night_share, toad |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow |
-| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks |
+| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked |
 | `player/wizard/wizard_nobody.gdshader` | Whatever of the wizard is not in the clothes while they hang in the wardrobe: nothing at all. |  |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. The middle of the globe is the origin of the mesh. | screen, water, globe_radius, level, slosh, slosh_way |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
@@ -1950,4 +1953,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-196 scripts, 155 scenes, 92 shaders, 78 interactables, 273 data files.
+196 scripts, 154 scenes, 92 shaders, 78 interactables, 283 data files.

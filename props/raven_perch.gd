@@ -301,14 +301,13 @@ func _on_departed() -> void:
 	_visit_in = randf_range(VISIT_GAP.x, VISIT_GAP.y)
 
 
-## Letters and trinkets go to their places in the room whoever takes them. Clothes are for the one
-## who opens the parcel.
+## Letters and trinkets go to their places in the room whoever takes them.
 func _take_parcel(mine: bool) -> void:
 	var from: Vector3 = _envelope.global_position
 	var opens: Callable = Callable()
 	if _parcel is LetterData:
 		opens = Events.letter_taken.emit.bind(_parcel as LetterData, from)
-	elif _parcel is TrinketData and (mine or not (_parcel as TrinketData).wearable):
+	elif _parcel is TrinketData:
 		opens = Events.trinket_taken.emit.bind(_parcel as TrinketData, from)
 	if opens.is_valid():
 		if mine:

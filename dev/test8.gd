@@ -76,7 +76,7 @@ func t_raven() -> void:
 	C.set_weather(C.find_weather(&"thunderstorm")); ok(await wait_for(func(): return r.state == 0, 35.0), "leaves for a storm"); r._visit_in = 0.0; await secs(3); ok(r.state == 0, "stays away in one"); C.set_weather(C.weathers[0]); await secs(7)
 	for i in 20:
 		r._parcel = load("res://characters/raven_post.gd").next(r._gifts); r._gifts += 1; r._show_parcel(); use("RavenPerch","Tray"); await secs(.2); E.put_away_requested.emit(); await secs(1.0)
-	await secs(4); ok(sh._shown.size() == 8 and sh._letter.count() == 8 and "shelf_full" in notes, "eight trinkets, eight letters (%d, %d)" % [sh._shown.size(), sh._letter.count()]); ok(sh._buttons == 2, "then buttons: %d" % sh._buttons); ok(sh._models.values().all(func(m): return not m.top_level and m.position.length() < .05), "all landed on the shelf")
+	await secs(4); ok(sh._shown.size() == 8 and sh._letter.count() == 8 and "shelf_full" in notes, "eight trinkets, eight letters (%d, %d)" % [sh._shown.size(), sh._letter.count()]); ok(sh._buttons == 5, "then buttons: %d" % sh._buttons); ok(sh._models.values().all(func(m): return not m.top_level and m.position.length() < .05), "all landed on the shelf")
 	use("TrinketShelf"); await secs(1); var a: int = sh._index; await act("shape_next"); ok(sh._index != a and pl.state == 5, "browse"); await act("put_away"); await secs(1); ok(pl.state == 0, "step back")
 
 func t_plant() -> void:

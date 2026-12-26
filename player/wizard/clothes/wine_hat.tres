@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wine_hat"
+slot = 3
+order = 24
+title = "The wine hat"
+text = "It arrives at parties before you do."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.560784, 0.188235, 0.278431, 1),
+&"hat_trim": Color(0.301961, 0.0901961, 0.152941, 1),
+&"hat_lining": Color(0.231373, 0.0666667, 0.117647, 1)
+})

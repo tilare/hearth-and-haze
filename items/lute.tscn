@@ -368,15 +368,16 @@ unique_name_in_owner = true
 transform = Transform3D(0.6, 0, -0.8, -0.8, 0, -0.6, 0, 1, 0, -0.012, 0.15, 0.066)
 
 [node name="Own" type="Node3D" parent="Hand/RightHand"]
-transform = Transform3D(-0.064, -0.74252, -0.66672, 0.9874, -0.1439, 0.0654, -0.1445, -0.65414, 0.74246, 0, -0.01, 0)
+transform = Transform3D(-0.0335, -0.78746, -0.61542, 0.9904, -0.1087, 0.0852, -0.134, -0.60672, 0.78356, 0, -0.01, 0)
 script = ExtResource("own59")
 side = 1
-index = Vector2(0.001, 0.7406)
-middle = Vector2(-0.0211, 0.2792)
-ring = Vector2(-0.0223, 0.2703)
-thumb = Vector3(0.523, -0.3143, 0.3108)
-hold = Vector3(-0.0656, 0.0114, -0.1489)
-axis = Vector3(0.9874, -0.1439, 0.0654)
+index = Vector2(-0.087, 0.2582)
+middle = Vector2(-0.0743, 0.261)
+ring = Vector2(0.0168, 0.2962)
+thumb = Vector3(0.5095, -0.2366, 0.3081)
+hold = Vector3(-0.0608, 0.0118, -0.1497)
+close = 0.0328
+axis = Vector3(0.9904, -0.1087, 0.0852)
 play = 0.5
 
 [node name="Arm" type="Node3D" parent="Hand/RightHand"]
@@ -400,27 +401,29 @@ transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 0, 0.7, 0.036)
 [node name="Below" type="Node3D" parent="Hand/LeftHand"]
 visible = false
 process_mode = 4
-transform = Transform3D(-0.0944, 0.4201, 0.9026, -0.1998, -0.8962, 0.3962, 0.9753, -0.1429, 0.1686, 0.002, 0.12, 0)
+transform = Transform3D(0.0485, 0.3109, 0.9492, -0.3882, -0.8698, 0.3047, 0.9203, -0.3833, 0.0785, 0.002, 0.12, 0)
 script = ExtResource("own59")
 side = 0
-index = Vector2(0.5941, 0.2017)
-middle = Vector2(0.764, 0.4652)
-ring = Vector2(0.9558, 0.4404)
-thumb = Vector3(0.934, -0.5336, -0.4425)
-hold = Vector3(-0.0605, 0.0042, -0.0729)
-axis = Vector3(0.1998, 0.8962, -0.3962)
+index = Vector2(0.3023, 0.5694)
+middle = Vector2(0.3889, 0.6587)
+ring = Vector2(0.4103, 0.6925)
+thumb = Vector3(0.4445, -0.5586, 0.1899)
+hold = Vector3(-0.0745, -0.0104, -0.0547)
+close = 0.0588
+axis = Vector3(0.3882, 0.8698, -0.3047)
 play = 0.1
 
 [node name="Own" type="Node3D" parent="Hand/LeftHand"]
-transform = Transform3D(0.9829, 0.0882, 0.1619, -0.1169, 0.9772, 0.1775, -0.1426, -0.1934, 0.9707, 0.002, 0.04, 0.012)
+transform = Transform3D(0.9951, 0.0844, -0.0524, -0.0902, 0.9886, -0.1203, 0.0417, 0.1244, 0.9914, 0.002, 0.04, 0.012)
 script = ExtResource("own59")
 side = 0
-index = Vector2(0.3984, 0.4928)
-middle = Vector2(0.4275, 0.4122)
-ring = Vector2(0.3101, 0.137)
-thumb = Vector3(1.2708, -0.6002, 0.5394)
-hold = Vector3(-0.0437, 0.006, -0.0654)
-axis = Vector3(0.1169, -0.9772, -0.1775)
+index = Vector2(-0.1304, 1.5158)
+middle = Vector2(-0.1501, 1.4906)
+ring = Vector2(-0.0464, 1.3268)
+thumb = Vector3(0.5385, -0.6002, 0.8196)
+hold = Vector3(-0.0574, -0.0052, -0.0605)
+close = 0.0543
+axis = Vector3(0.0902, -0.9886, 0.1203)
 play = 0.1
 elbow = Vector3(-0.33, -0.5, 0)
 

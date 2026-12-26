@@ -290,7 +290,7 @@ func _hang_up() -> void:
 
 func _about_me() -> Dictionary:
 	var called: String = link.own_name() if link else ""
-	return {"name": _fit_name(called), "worn": Progress.recall("wearing", {})}
+	return {"name": _fit_name(called), "worn": Progress.recall(Wardrobe.SAVE_KEY, {})}
 
 
 func _fit_name(called: String) -> String:
@@ -303,7 +303,7 @@ func _checked(about: Dictionary) -> Dictionary:
 	var worn: Dictionary = {}
 	var sent: Variant = about.get("worn", {})
 	if sent is Dictionary:
-		for slot: int in WizardGarment.Slot.size():
+		for slot: int in WizardClothing.Slot.size():
 			worn[slot] = str((sent as Dictionary).get(slot, "")).left(40)
 	return {"name": _fit_name(str(about.get("name", "")).left(200)), "worn": worn}
 

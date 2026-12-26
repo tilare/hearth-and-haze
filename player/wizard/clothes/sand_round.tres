@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sand_round"
+slot = 6
+order = 50
+title = "Round, sand"
+text = "There is still a beach in the left one."
+part = &"round"
+dyes = Dictionary[StringName, Color]({
+&"boot": Color(0.705882, 0.541176, 0.333333, 1)
+})

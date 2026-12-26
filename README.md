@@ -68,7 +68,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
     <td width="50%"><img src="docs/mirror.jpg" alt="The wizard in the mirror"></td>
     <td width="50%">
       <h3>Be insulted by a mirror</h3>
-      Your reflection has opinions. Dress for it from a wardrobe of 37 garments, some of which have to be caught, delivered or dreamed up first.
+      Your reflection has opinions. Dress for it from a wardrobe with four robes and all their colors.
     </td>
   </tr>
   <tr>

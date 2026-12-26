@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"raven_black"
+slot = 1
+order = 11
+title = "Raven black"
+text = "Slightly too tight in the wings."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.270588, 0.262745, 0.345098, 1),
+&"mid": Color(0.196078, 0.188235, 0.247059, 1),
+&"deep": Color(0.129412, 0.121569, 0.172549, 1),
+&"lining": Color(0.231373, 0.164706, 0.321569, 1)
+})

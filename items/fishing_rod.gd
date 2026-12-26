@@ -377,7 +377,7 @@ func throw_back(data: CatchData, from: Vector3) -> void:
 func count_catch(data: CatchData) -> void:
 	_fishless = 0 if data.kind == CatchData.Kind.FISH else _fishless + 1
 	Progress.remember(FISHLESS_KEY, _fishless)
-	if data.kind != CatchData.Kind.KEEPSAKE and data.kind != CatchData.Kind.CLOTHES:
+	if data.kind != CatchData.Kind.KEEPSAKE:
 		Progress.discover(data.progress_id())
 
 

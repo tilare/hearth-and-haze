@@ -1,6 +1,6 @@
 extends "shot57.gd"
 # The slim wizard to walk around with, started by wizard.bat. He is in the real room, on a temporary save.
-const HELP := "W A S D  walk      Shift  hurry      Space  jump      C  crouch      E  sit down or get up, near any seat\nG  next gesture      F  next face      B  talk      M  dance      1 2 3 4  robe      T  trinket      L  time of day\nN  next thing in his hands      U  hold to use it      Q  next spell with the wand\nDrag  turn around him      Wheel  nearer or further      O  today's wizard beside him      H  hide this      Esc  close"
+const HELP := "W A S D  walk      Shift  hurry      Space  jump      C  crouch      E  sit down or get up, near any seat\nG  next gesture      F  next face      B  talk      M  dance      1 2 3 4  robe      T  trinket      R  other clothes      L  time of day\nN  next thing in his hands      U  hold to use it      Q  next spell with the wand\nDrag  turn around him      Wheel  nearer or further      O  today's wizard beside him      H  hide this      Esc  close"
 const THINGS := ["","Tankard","Teacup","LongPipe","Joint","WateringCan","FishingRod","Letter","Lute","book"]
 const L7 := ["calm","happy","surprised","sleepy","grumpy","after a joint"]
 var orbit := Vector2(.35, .10); var away := 3.0; var me; var label: Label; var walk_: CharacterBody3D; var yaw := 0.0; var seat_; var speed_ := V(0,0,0); var gi := 0; var fi := 0; var ti := 0; var li := 1; var old; var talking := false; var eye_y := 1.15; var note := ""; var ni := 0; var qi := 0; var up_ := 0.0; var slow := 0.0
@@ -24,7 +24,11 @@ func tour() -> void:
 	for i in 10: press(KEY_N); await secs(2.6 if THINGS[ni] == "Joint" else 1.2); await snap("hold_%d" % i); keys_[KEY_U] = true; await secs(.9); await snap("hold_%du" % i); keys_.clear(); await secs(.3)
 	press(KEY_N); await secs(1); 
 	for i in 6: press(KEY_Q); await secs(.7); await snap("spell_%d" % i); await secs(2.2)
+	for i in 3: press(KEY_R); await secs(.5); await snap("clothes_%d" % i)
 	keys_[KEY_W] = true; await secs(.7); await snap("hold_walk"); keys_.clear(); print("TOUR DONE")
+func any_clothes() -> Array[WizardClothing]:
+	var c: Array[WizardClothing] = []; for n in 7: c.append(WizardClothing.of_slot(n).pick_random())
+	return c
 func press(k: Key) -> void: var e := InputEventKey.new(); e.physical_keycode = k; e.pressed = true; _got(e)
 func down(k: Key) -> bool: return keys_.has(k) or Input.is_physical_key_pressed(k)
 func is_seat(s) -> bool: return s.get_script() != null and s.get_script().resource_path == "res://interaction/seat.gd"
@@ -63,6 +67,7 @@ func _got(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_1, KEY_2, KEY_3, KEY_4: me.robe = StringName(["Panel","Coat","Walk","Night"][e.physical_keycode-KEY_1])
+			KEY_R: me.wear(any_clothes())
 			KEY_T: ti = (ti+1) % 5; me.trinket = StringName(["Moon","Star","Bell","Crystal","Mushroom"][ti])
 			KEY_F: fi = (fi+1) % L7.size(); mo.cheer = float(fi == 1); mo.surprise = float(fi == 2); mo.tired = 1.0 if fi == 3 else .55 if fi == 5 else 0.0; mo.anger = float(fi == 4); mo.tipsy = float(fi == 5); if fi == 5: mo.cheer = .5
 			KEY_G: var all: Array = mo.GESTURES.keys(); mo.act(all[gi]); note = "Gesture: %s" % all[gi]; gi = (gi+1) % all.size()

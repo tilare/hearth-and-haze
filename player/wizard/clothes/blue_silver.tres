@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blue_silver"
+slot = 2
+order = 15
+title = "Blue and silver"
+text = "Polished by moonlight, which takes all night and does nothing."
+dyes = Dictionary[StringName, Color]({
+&"trim": Color(0.109804, 0.168627, 0.368627, 1),
+&"gold": Color(0.764706, 0.796078, 0.862745, 1)
+})

@@ -1,6 +1,5 @@
 class_name CatchLibrary
 ## Everything in fishing/catches/, and the decision what bites. It is rarely fish.
-## Clothes for the wardrobe take their chances with the keepsakes.
 
 const DIR: String = "res://fishing/catches"
 const FIRST: StringName = &"left_boot"
@@ -41,7 +40,6 @@ static func next(fishless: int) -> CatchData:
 	if fishless >= PATIENCE or randf() < FISH_SHARE:
 		return next_fish()
 	var keepsakes: Array[CatchData] = of_kind(CatchData.Kind.KEEPSAKE).filter(_is_due)
-	keepsakes.append_array(of_kind(CatchData.Kind.CLOTHES).filter(_is_due))
 	if keepsakes and randf() < KEEPSAKE_SHARE:
 		return keepsakes.pick_random()
 	return _next_odd()

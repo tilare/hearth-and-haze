@@ -107,7 +107,6 @@ func _build() -> void:
 	for file: String in ResourceLoader.list_directory(Lute.MELODIES_DIR):
 		var melody: MelodyData = load(Lute.MELODIES_DIR.path_join(file)) as MelodyData
 		_add_button(melody.title, func() -> void: Events.melody_played.emit(melody))
-	_add_button("Fill the wardrobe", func() -> void: get_tree().call_group(Wardrobe.GROUP, "find_all"))
 	_add_button("Reveal the constellations", func() -> void: get_tree().call_group(StarDome.GROUP, "reveal_all"))
 	_add_button("Forget the constellations", func() -> void: get_tree().call_group(StarDome.GROUP, "forget_all"))
 
@@ -178,7 +177,7 @@ func _add_button(text: String, action: Callable) -> void:
 func _forget_post() -> void:
 	for letter: LetterData in RavenPost.letters():
 		Progress.forget(letter.progress_id())
-	for trinket: TrinketData in RavenPost.trinkets() + RavenPost.parcels():
+	for trinket: TrinketData in RavenPost.trinkets():
 		Progress.forget(trinket.progress_id())
 	Events.remarked.emit("The raven will deliver everything again. Restart to clear the shelf.")
 

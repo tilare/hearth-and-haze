@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"toad_stripes"
+slot = 5
+order = 41
+title = "Toad green, with purple"
+text = "They were gray before you left. Everything was."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.333333, 0.411765, 0.180392, 1),
+&"sock": Color(0.439216, 0.541176, 0.227451, 1),
+&"sock2": Color(0.478431, 0.278431, 0.611765, 1)
+})

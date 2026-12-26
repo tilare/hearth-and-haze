@@ -7,6 +7,5 @@
 script = ExtResource("2_xplr4")
 id = &"river_robe"
 title = "Somebody's robe"
-text = "Good cloth, one careful owner, and an eel in the sleeve. The eel has left. The robe goes in the wardrobe."
-kind = 3
+text = "Good cloth, one careful owner, and an eel in the sleeve. It is the eel's robe now, and it would like it back."
 scene = ExtResource("1_8am4s")

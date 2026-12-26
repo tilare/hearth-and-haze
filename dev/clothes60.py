@@ -1,0 +1,77 @@
+# Writes everything in the wardrobe into player/wizard/clothes/. Change it here and run again.
+# Slots as in WizardClothing; the first of each is what the wizard starts with. The names of the dyes are
+# those of WizardFigure.DYES.
+import os, glob
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); D = 'player/wizard/clothes/'; os.makedirs(D, exist_ok=True)
+for f in glob.glob(D+'*.tres'): os.remove(f)
+ROBE, COLOR, TRIM, HAT, TRINKET, PANTS, BOOTS = range(7); n = [0]; ids = set()
+def c(h): return 'Color(%s, 1)' % ', '.join('%.6g' % (int(h[i:i+2], 16)/255) for i in (0, 2, 4))
+def put(id, slot, title, text, part='', **dyes):
+    assert id not in ids, id; ids.add(id); n[0] += 1
+    o = ['id = &"%s"' % id, 'slot = %d' % slot, 'order = %d' % n[0], 'title = "%s"' % title, 'text = "%s"' % text]
+    if part: o.append('part = &"%s"' % part)
+    if dyes: o.append('dyes = Dictionary[StringName, Color]({\n%s\n})' % ',\n'.join('&"%s": %s' % (k, c(v)) for k, v in dyes.items()))
+    open(D+id+'.tres', 'w', encoding='utf8', newline='\n').write('[gd_resource type="Resource" script_class="WizardClothing" format=3]\n\n[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]\n\n[resource]\nscript = ExtResource("1")\n'+'\n'.join(o)+'\n')
+
+put('moon_panel', ROBE, 'The Moon Panel', 'The moon grows and shrinks down the front. It is accurate about twice a month.', 'Panel')
+put('the_coat', ROBE, 'The Coat', 'Three buttons, two pockets, and a collar for turning up at people.', 'Coat')
+put('out_for_a_walk', ROBE, 'Out for a Walk', 'For long distances. It has been as far as the balcony.', 'Walk')
+put('night_mantle', ROBE, 'The Night Mantle', 'Lined with a clear night. Sit down carefully, some of it is up there.', 'Night')
+
+def robe(id, t, x, robe, mid, deep, lining): put(id, COLOR, t, x, robe=robe, mid=mid, deep=deep, lining=lining)
+robe('plum', 'Plum', 'You have worn it for years. It has given up and taken your shape.', '6a3a96', '54307c', '3d1f5c', '32184f')
+robe('midnight', 'Midnight blue', 'For evenings, and for mornings that are still evenings.', '34509a', '263c78', '182856', '131f45')
+robe('moss', 'Moss green', 'Matches the forest. You could lie down in it and not be found, which is the idea.', '557f49', '3f6338', '284326', '1e341d')
+robe('wine', 'Wine red', 'The stains are in there somewhere. That is why it is this color.', '96324a', '732539', '4d1727', '3b111e')
+robe('river', 'River blue', 'It was dyed in the river, and the river has not asked for it back.', '2f8389', '23666c', '14444b', '103539')
+robe('rust', 'Autumn', 'It goes with the leaves on the floor. Do not lie down, somebody sweeps here.', 'ab5a2c', '854321', '592b15', '442010')
+robe('raven_black', 'Raven black', 'Slightly too tight in the wings.', '454358', '32303f', '211f2c', '3b2a52')
+robe('mist', 'Morning mist', 'Hard to find before ten. So are you.', '8f91a6', '70718a', '4e4e66', '383850')
+robe('oat', 'Undyed', 'The wool was asked what color it wanted to be, and shrugged.', 'c0a67a', '9e8659', '776141', '55442f')
+
+def trim(id, t, x, cloth, metal): put(id, TRIM, t, x, trim=cloth, gold=metal)
+trim('plum_gold', 'Plum and gold', 'Traditional. The gold is mostly confidence.', '43215f', 'e0a23c')
+trim('blue_silver', 'Blue and silver', 'Polished by moonlight, which takes all night and does nothing.', '1c2b5e', 'c3cbdc')
+trim('green_copper', 'Green and copper', 'Give it time and it will all be green.', '24452b', 'd0794a')
+trim('red_brass', 'Red and brass', 'Like the inside of a teapot that has seen a theater.', '64202c', 'c9973f')
+trim('teal_silver', 'Teal and silver', 'It smells faintly of rain on a roof.', '16494d', 'b9d3d0')
+trim('black_gold', 'Black and gold', 'For serious occasions. There has not been one yet.', '1d1a27', 'e6b04c')
+trim('cream_gold', 'Cream and gold', 'Never stand near the pipe in this. You will stand near the pipe in this.', 'cdb98f', 'd59a36')
+
+def hat(id, t, x, hat_, band, lining): put(id, HAT, t, x, hat=hat_, hat_trim=band, hat_lining=lining)
+hat('plum_hat', 'The plum hat', 'The point is slightly bent. So was the wizard who sold it.', '653691', '43215f', '32184f')
+hat('midnight_hat', 'The midnight hat', 'Darker inside than it should be.', '314c94', '182856', '131f45')
+hat('moss_hat', 'The moss hat', 'Something small lives in the tip and pays no rent.', '517a46', '284326', '1e341d')
+hat('wine_hat', 'The wine hat', 'It arrives at parties before you do.', '8f3047', '4d1727', '3b111e')
+hat('river_hat', 'The river hat', 'Tip it and it pours.', '2d7e84', '14444b', '103539')
+hat('rust_hat', 'The autumn hat', 'It falls off once a year.', 'a4562a', '592b15', '442010')
+hat('raven_hat', 'The black hat', 'It looks at you when you are not wearing it.', '413f53', '211f2c', '191723')
+hat('mist_hat', 'The misty hat', 'There is a mountain in there on some days.', '8a8ca2', '4e4e66', '383850')
+hat('straw_colored_hat', 'The hat for summer', 'Not straw. It has been told that it looks like straw, and is trying.', 'c9a55c', '7d3a2b', '6d5230')
+
+put('moon', TRINKET, 'A moon', 'The one that hangs lowest. Mind the door frames.', 'Moon')
+put('star', TRINKET, 'A star', 'It fell, and you were nearest.', 'Star')
+put('bell', TRINKET, 'A bell', 'So that the cat hears you coming, for once.', 'Bell')
+put('crystal', TRINKET, 'A crystal', 'It points down. Every single time. Remarkable.', 'Crystal')
+put('mushroom', TRINKET, 'A mushroom', 'Nobody hung it there. It likes the view.', 'Mushroom')
+
+def pants(id, t, x, cloth, sock, stripe): put(id, PANTS, t, x, pants=cloth, sock=sock, sock2=stripe)
+pants('plum_stripes', 'Plum and amber', 'One leg is slightly longer. You no longer know which.', '3b2c52', '4a3766', 'd9a14a')
+pants('moss_stripes', 'Moss and cream', 'Warm, and nobody can see them. Almost nobody.', '38502f', '45663a', 'e2d7b4')
+pants('blue_stripes', 'Blue and white', 'Somewhere a sailor is cold from the waist down.', '27375f', '30467c', 'd8dce4')
+pants('red_plain', 'Plain red', 'For walking quickly. You have had them for years and they are like new.', '74292c', '8e3234', '8e3234')
+pants('wool', 'Undyed wool', 'They itch, which keeps you awake, which you hold against them.', 'a8966f', 'c3b189', 'c3b189')
+pants('odd_pair', 'Teal and yellow', 'They were found separately and have agreed to be a pair.', '2b5d66', '37747e', 'ddb04a')
+pants('toad_stripes', 'Toad green, with purple', 'They were gray before you left. Everything was.', '55692e', '708a3a', '7a479c')
+pants('soot', 'Soot', 'They used to be another color. So did the hearth.', '2a2730', '36323f', '5a5466')
+
+def boots(id, t, x, part, leather): put(id, BOOTS, t, x, part, boot=leather)
+boots('brown_pointed', 'Pointed, brown', 'They know the way from the chair to the kettle.', 'point', '7d4a2b')
+boots('black_pointed', 'Pointed, black', 'Polished once. It is remembered as a long day.', 'point', '34303c')
+boots('red_pointed', 'Pointed, red', 'They wanted to go dancing. You sat down, and now they know.', 'point', '96392a')
+boots('green_pointed', 'Pointed, green', 'The tips arrive a moment before the wizard.', 'point', '4c6a3c')
+boots('brown_round', 'Round, brown', 'Made for walking, and very patient about it.', 'round', '7d4a2b')
+boots('black_round', 'Round, black', 'Two kettles would weigh less, and be less comfortable.', 'round', '34303c')
+boots('blue_round', 'Round, blue', 'For puddles. You are willing to wait for one.', 'round', '35557f')
+boots('sand_round', 'Round, sand', 'There is still a beach in the left one.', 'round', 'b48a55')
+print(n[0], 'pieces')

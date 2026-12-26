@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soot"
+slot = 5
+order = 42
+title = "Soot"
+text = "They used to be another color. So did the hearth."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.164706, 0.152941, 0.188235, 1),
+&"sock": Color(0.211765, 0.196078, 0.247059, 1),
+&"sock2": Color(0.352941, 0.329412, 0.4, 1)
+})

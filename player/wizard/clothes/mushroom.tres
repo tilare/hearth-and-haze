@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mushroom"
+slot = 4
+order = 34
+title = "A mushroom"
+text = "Nobody hung it there. It likes the view."
+part = &"Mushroom"

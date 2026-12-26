@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mist"
+slot = 1
+order = 12
+title = "Morning mist"
+text = "Hard to find before ten. So are you."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.560784, 0.568627, 0.65098, 1),
+&"mid": Color(0.439216, 0.443137, 0.541176, 1),
+&"deep": Color(0.305882, 0.305882, 0.4, 1),
+&"lining": Color(0.219608, 0.219608, 0.313725, 1)
+})

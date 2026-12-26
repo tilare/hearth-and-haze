@@ -17,7 +17,7 @@ const AUTOSAVE_SECONDS: float = 20.0
 const ROOM: String = "room"
 const COUNTS: String = "counts"
 ## What belongs to the wizard and not to the room, wherever they are: keys, and beginnings of ids.
-const OWN_KEYS: Array[String] = ["seated_seconds", "wearing", "venom_waiting", "venom_thoughts"]
+const OWN_KEYS: Array[String] = ["seated_seconds", "clothes", "venom_waiting", "venom_thoughts"]
 const OWN_IDS: Array[String] = ["codex/", "seen/", "smoke/", "garment/", "vision_seen:", "tea/", "opening"]
 ## Everybody has these to themselves for as long as the visit lasts, and begins with nothing in them.
 const KEYS_OF_A_VISIT: Array[String] = ["tankard_fill", "joint_left", "teacup_leaf", "teacup_fill", "pipe_weed"]
@@ -150,10 +150,8 @@ func _finds(id: String) -> Dictionary[String, bool]:
 	return _host_found if _visiting and not _is_own(id) else _found
 
 
-## Clothes belong to whoever found them, by whatever way they came.
 func _is_own(id: String) -> bool:
-	return OWN_IDS.any(func(beginning: String) -> bool: return id.begins_with(beginning)) \
-			or WizardGarment.all().any(func(garment: WizardGarment) -> bool: return garment.found_by == id)
+	return OWN_IDS.any(func(beginning: String) -> bool: return id.begins_with(beginning))
 
 
 func _read(path: String) -> bool:

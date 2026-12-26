@@ -8,7 +8,7 @@ MK.TOL["hand"] = .00010; MK.TOL["sleeve"] = .00045
 SLEEVES = dict(Panel=('deep', None), Coat=('robe', 'trim'), Walk=('robe', None), Night=('robe', 'trim'))
 def flesh():
     with kit.tag('hand'): tube([(0, 0, W0-.01+LONG*k) for k in (.95, .6, .3, .1, 0)], [.0150, .0145, .0140, .0138, .0140], 'skin', 28, 40)
-    hand((0, 0, 0), (0, 0, -1), HS, 1, 1.05, .40, .82, cell=.0019)
+    hand((0, 0, 0), (0, 0, -1), HS, 1, kit.LONG_, .40, .82, cell=.0019)
 def sleeve_of(m, cuff):
     with kit.tag('sleeve'):
         p = [A(0, .004*math.sin(k*3), W0+LONG*(1-k)) for k in (0, .25, .5, .75, 1)]; f0 = sleeve(p, [.042, .039, .037, .038, .034], 5, .14, 1, 0, .008, cap_=False)
@@ -22,7 +22,7 @@ def own_w(P, cloth):
     if cloth: return W
     F = {f: along(q, FING[f]) for f in FING}; dd = np.stack([F[f][0]-(.003 if f == 'thumb' else 0) for f in FING], 1); g = np.exp(-(dd-dd.min(1, keepdims=True))/.0022); g /= g.sum(1, keepdims=True)
     for i, f in enumerate(FING):
-        t = F[f][1]; root = ss(-.060, -.080, q[:, 2]) if f != 'thumb' else ss(.25, .75, t)*ss(.026, .014, F[f][0]); w = w0*g[:, i]; put(W, 'hand', w*(1-root)); b, c = ss(.78, 1.22, t), ss(1.80, 2.20, t); put(W, f'{f}_0', w*root*(1-b)); put(W, f'{f}_1', w*root*b*(1-c)); put(W, f'{f}_2', w*root*b*c)
+        t = F[f][1]; root = ss(-.060, -.080, q[:, 2]) if f != 'thumb' else ss(.0, .95, t)*ss(.034, .012, F[f][0]); w = w0*g[:, i]; put(W, 'hand', w*(1-root)); b, c = ss(.78, 1.22, t), ss(1.80, 2.20, t); put(W, f'{f}_0', w*root*(1-b)); put(W, f'{f}_1', w*root*b*(1-c)); put(W, f'{f}_2', w*root*b*c)
     return W
 def main_():
     for m in ('tongue', 'bone', 'glass', 'lip'): mat(m)

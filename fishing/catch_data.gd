@@ -1,9 +1,9 @@
 class_name CatchData
 extends Resource
 ## Something that may be on the end of the line. Save it in fishing/catches/ and it bites.
-## A keepsake also needs a Keepsake node where it ends up, clothes a WizardGarment.
+## A keepsake also needs a Keepsake node where it ends up.
 
-enum Kind { ODD, KEEPSAKE, FISH, CLOTHES }
+enum Kind { ODD, KEEPSAKE, FISH }
 
 @export var id: StringName
 @export var title: String
@@ -49,6 +49,6 @@ func is_wanted() -> bool:
 	match kind:
 		Kind.FISH:
 			return Progress.count(count_key()) < most
-		Kind.KEEPSAKE, Kind.CLOTHES:
+		Kind.KEEPSAKE:
 			return not Progress.has(progress_id())
 	return false

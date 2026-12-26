@@ -77,15 +77,16 @@ bus = &"Effects"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.094, -0.002)
 
 [node name="Own" type="Node3D" parent="Hand"]
-transform = Transform3D(0.6356, 0.3856, 0.6688, -0.2454, 0.9223, -0.2986, -0.732, 0.0257, 0.6809, 0, 0.002, 0.002)
+transform = Transform3D(0.7983, 0.1794, 0.5749, -0.1235, 0.9831, -0.1353, -0.5895, 0.037, 0.8069, 0, -0.006, 0.0004)
 script = ExtResource("own59")
 side = 1
-index = Vector2(0.8753, 0.8843)
-middle = Vector2(1.0075, 1.4053)
-ring = Vector2(1.1973, 1.3027)
-thumb = Vector3(0.4184, -0.3196, -0.0989)
-hold = Vector3(-0.0373, 0.0091, -0.0631)
-axis = Vector3(-0.2454, 0.9223, -0.2986)
+index = Vector2(1.097, 1.1531)
+middle = Vector2(1.1965, 1.2639)
+ring = Vector2(1.2806, 1.12)
+thumb = Vector3(0.1839, -0.0893, 0.0281)
+hold = Vector3(-0.0297, -0.0104, -0.0534)
+close = 0.1417
+axis = Vector3(-0.1235, 0.9831, -0.1353)
 play = 0.1
 
 [node name="Arm" type="Node3D" parent="Hand"]

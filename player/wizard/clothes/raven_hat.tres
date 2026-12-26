@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"raven_hat"
+slot = 3
+order = 27
+title = "The black hat"
+text = "It looks at you when you are not wearing it."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.254902, 0.247059, 0.32549, 1),
+&"hat_trim": Color(0.129412, 0.121569, 0.172549, 1),
+&"hat_lining": Color(0.0980392, 0.0901961, 0.137255, 1)
+})

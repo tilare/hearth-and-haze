@@ -14,7 +14,7 @@ class Hand:
         s.pads = [(s.part == i) & tip & (s.N[:, 0] < -.45) for i in range(4)]+[(s.part == 4) & (s.N[:, 0] < -.5) & (s.V[:, 2] < -.03)]
         s.ix = {n: i for i, n in enumerate(s.names)}
     def bones(s, x):
-        """x: knuckle and further joints of index, middle and ring, then the thumb toward the palm, along the fingers, bend"""
+        """x: knuckle and further joints of index, middle and ring, then the thumb toward the palm, along the fingers, bend, and how far the outer fingers close up to the middle one"""
         def about(p, R): m = np.eye(4); m[:3, :3] = R; m[:3, 3] = p-R@p; return m
         B = {n: np.eye(4) for n in s.names}
         for i, f in enumerate(FINGERS):
@@ -22,7 +22,8 @@ class Hand:
             for k in range(3):
                 n = f'{f}_{k}'
                 if f == 'thumb': R = rot([0, 0, 1], x[6])@rot([1, 0, 0], -x[7]) if k == 0 else rot(s.thumb_axis, x[8]*(1 if k == 1 else LAST))
-                else: R = rot([0, 1, 0], x[2*i] if k == 0 else x[2*i+1]*(1 if k == 1 else LAST))
+                elif k == 0: R = rot([0, 1, 0], x[2*i])@rot([1, 0, 0], (i-1)*x[9])
+                else: R = rot([0, 1, 0], x[2*i+1]*(1 if k == 1 else LAST))
                 up = up@about(s.o[n], R); B[n] = up
         return B
     def pose(s, x):

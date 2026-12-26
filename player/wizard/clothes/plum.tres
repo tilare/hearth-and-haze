@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plum"
+slot = 1
+order = 5
+title = "Plum"
+text = "You have worn it for years. It has given up and taken your shape."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.415686, 0.227451, 0.588235, 1),
+&"mid": Color(0.329412, 0.188235, 0.486275, 1),
+&"deep": Color(0.239216, 0.121569, 0.360784, 1),
+&"lining": Color(0.196078, 0.0941176, 0.309804, 1)
+})

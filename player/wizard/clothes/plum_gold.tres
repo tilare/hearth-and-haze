@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plum_gold"
+slot = 2
+order = 14
+title = "Plum and gold"
+text = "Traditional. The gold is mostly confidence."
+dyes = Dictionary[StringName, Color]({
+&"trim": Color(0.262745, 0.129412, 0.372549, 1),
+&"gold": Color(0.878431, 0.635294, 0.235294, 1)
+})

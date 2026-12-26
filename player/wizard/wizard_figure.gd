@@ -26,12 +26,17 @@ const DYES: Array[Array] = [
 	["bone", "efe8dc", 0.6, 0.0, 0.0, 0.0], ["glass", "9fc4c4", 0.12, 0.0, 0.0, 0.05],
 	["lip", "b8644e", 0.45, 0.0, 0.0, 0.0],
 ]
-## What goes with each robe.
-const ROBES: Dictionary[StringName, Array] = {
-	&"Panel": ["Legs_stockings", "Boots_point"], &"Coat": ["Legs_trousers", "Boots_round"],
-	&"Walk": ["Legs_trousers", "Boots_round"], &"Night": ["Legs_stockings", "Boots_point"],
+## What the legs wear below each robe.
+const LEGS: Dictionary[StringName, String] = {
+	&"Panel": "Legs_stockings", &"Coat": "Legs_trousers", &"Walk": "Legs_trousers", &"Night": "Legs_stockings",
 }
 const TRINKETS: Array[StringName] = [&"Moon", &"Star", &"Bell", &"Crystal", &"Mushroom"]
+const BOOTS: Array[StringName] = [&"point", &"round"]
+## What is left out of clothes that nobody wears: in the head and hands, and in the robes.
+const FLESH: Array[StringName] = [&"skin", &"hair", &"dark", &"lip", &"tongue", &"bone"]
+const BEARD: Array[StringName] = [&"hair"]
+## Everybody in here is told when the player puts something on.
+const OWN_ARMS: StringName = &"own_arms"
 
 @export var robe: StringName = &"Panel":
 	set(value):
@@ -40,6 +45,18 @@ const TRINKETS: Array[StringName] = [&"Moon", &"Star", &"Bell", &"Crystal", &"Mu
 @export var trinket: StringName = &"Moon":
 	set(value):
 		trinket = value
+		_dress()
+
+@export var boots: StringName = &"point":
+	set(value):
+		boots = value
+		_dress()
+## Clothes with nobody in them, as in the wardrobe.
+@export var is_empty: bool = false
+## Without the robe one sees the legs.
+var has_robe: bool = true:
+	set(value):
+		has_robe = value
 		_dress()
 
 ## The robe the player wears.
@@ -51,6 +68,8 @@ var eyes: ShaderMaterial = ShaderMaterial.new()
 var skeleton: Skeleton3D
 
 var _parts: Dictionary[String, MeshInstance3D] = {}
+## Hat and hands have a material of their own if nobody is in them.
+var _head: ShaderMaterial
 
 
 func _ready() -> void:
@@ -62,9 +81,57 @@ func _ready() -> void:
 	for found: Node in $Model.find_children("*", "MeshInstance3D", true, false):
 		var part: MeshInstance3D = found as MeshInstance3D
 		part.material_override = eyes if part.name == "Eyes" else cloth
+		if is_empty and part.name == "Body":
+			_head = new_cloth()
+			_leave_out(_head, FLESH)
+			_head.set_shader_parameter("tucked", true)
+			part.material_override = _head
 		part.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		_parts[String(part.name)] = part
+	if is_empty:
+		_leave_out(cloth, BEARD)
 	_dress()
+
+
+## Puts on one of each slot.
+func wear(clothes: Array[WizardClothing]) -> void:
+	robe = clothes[WizardClothing.Slot.ROBE].part
+	trinket = clothes[WizardClothing.Slot.TRINKET].part
+	boots = clothes[WizardClothing.Slot.BOOTS].part
+	color(cloth, clothes)
+	if _head:
+		color(_head, clothes)
+
+
+## What the player has on, as far as they can see it themselves.
+static func wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void:
+	worn = clothes[WizardClothing.Slot.ROBE].part
+	color(own_cloth(), clothes)
+	tree.call_group(OWN_ARMS, &"dress")
+
+
+static func color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void:
+	var colors: PackedColorArray = made.get_shader_parameter("colors")
+	for each: WizardClothing in clothes:
+		for dye: StringName in each.dyes:
+			colors[_index_of(dye)] = each.dyes[dye]
+	made.set_shader_parameter("colors", colors)
+
+
+static func _index_of(dye: StringName) -> int:
+	for index: int in DYES.size():
+		if DYES[index][0] == dye:
+			return index
+	push_error("No dye is called %s" % dye)
+	return 0
+
+
+## Less than no light of its own means that the shader leaves it out.
+static func _leave_out(made: ShaderMaterial, dyes: Array[StringName]) -> void:
+	var nature: PackedVector4Array = made.get_shader_parameter("nature")
+	for dye: StringName in dyes:
+		nature[_index_of(dye)].w = -1.0
+	made.set_shader_parameter("nature", nature)
 
 
 ## A material in the colors of the outfit.
@@ -91,9 +158,12 @@ static func own_cloth() -> ShaderMaterial:
 func _dress() -> void:
 	if _parts.is_empty():
 		return
-	var shown: PackedStringArray = ["Body", "Eyes"]
-	shown.append("Robe_" + String(robe))
+	var shown: PackedStringArray = ["Body", LEGS[robe]]
+	if not is_empty:
+		shown.append("Eyes")
+	if has_robe:
+		shown.append("Robe_" + String(robe))
 	shown.append("Trinket_" + String(trinket))
-	shown.append_array(PackedStringArray(ROBES[robe]))
+	shown.append("Boots_" + String(boots))
 	for part: String in _parts:
 		_parts[part].visible = shown.has(part)

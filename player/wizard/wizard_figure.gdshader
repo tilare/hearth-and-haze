@@ -6,13 +6,17 @@ render_mode cull_disabled;
 
 const int COLORS = 29;
 uniform vec3 colors[COLORS] : source_color;
-/// Roughness, metal, sheen of cloth, light of its own.
+/// Roughness, metal, sheen of cloth, light of its own (below 0: this color is left out, as if nobody were there).
 uniform vec4 nature[COLORS];
 /// How strongly the grain shows.
 uniform float marks : hint_range(0.0, 2.0) = 1.0;
+/// The hat's lining reaches down onto the head. With nobody below it, that part is tucked up into the hat.
+uniform bool tucked = false;
 #include "res://trips/reality.gdshaderinc"
 
 const float MARKS_END = 5.0;
+const float BRIM = 1.74;
+const float HEAD = 0.16;
 
 varying flat vec3 dye;
 varying flat vec4 made_of;
@@ -23,6 +27,13 @@ void vertex() {
 	dye = colors[id];
 	made_of = nature[id];
 	own_place = vec3(UV, UV2.x);
+	if (made_of.w < 0.0) {
+		// All of it in one point below the robe, so nothing is drawn.
+		VERTEX = vec3(0.0, 0.8, 0.0);
+	}
+	if (tucked && VERTEX.y > 1.5 && VERTEX.y < BRIM && length(VERTEX.xz) < HEAD) {
+		VERTEX.y = 2.0 * BRIM - VERTEX.y;
+	}
 }
 
 void fragment() {

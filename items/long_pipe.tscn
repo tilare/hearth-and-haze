@@ -123,15 +123,16 @@ draw_pass_1 = SubResource("QuadMesh_8d0h3")
 transform = Transform3D(0.9001036, -0.36389667, 0.23956753, 0.4027783, 0.90465486, -0.1391731, -0.16608131, 0.22176284, 0.96085286, 0.006, -0.085, -0.5)
 
 [node name="Own" type="Node3D" parent="Hand"]
-transform = Transform3D(0.53971, 0.8415, 0.023101, -0.82151, 0.52046, 0.23281, 0.18392, -0.14462, 0.97227, 0.0077328, 0.012054, -0.03579)
+transform = Transform3D(0.78554, 0.60676, 0.12147, -0.61855, 0.77564, 0.12591, -0.017761, -0.17405, 0.9846, 0.0077328, 0.012054, -0.03579)
 script = ExtResource("own59")
 side = 1
-index = Vector2(0.646, 0.1336)
-middle = Vector2(0.1691, 0.7029)
-ring = Vector2(0.5663, 0.5751)
-thumb = Vector3(0.2768, -0.1097, 0.1725)
-hold = Vector3(-0.0568, -0.0048, -0.0702)
-axis = Vector3(-0.5514, 0.8299, 0.0846)
+index = Vector2(0.5449, 0.3895)
+middle = Vector2(0.6241, 0.5198)
+ring = Vector2(0.6438, 0.5274)
+thumb = Vector3(0.1824, 0.1101, 0.0264)
+hold = Vector3(-0.0559, 0.0009, -0.0545)
+close = 0.1047
+axis = Vector3(-0.2407, 0.9703, 0.0258)
 play = 0.8
 
 [node name="Arm" type="Node3D" parent="Hand"]

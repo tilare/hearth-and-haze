@@ -1,7 +1,7 @@
 class_name WizardOutfit
 extends Resource
 ## What the wizard wears: every color and pattern of the model. The wardrobe puts one
-## together out of WizardGarments and hands it to WizardClothes.
+## together out of WizardClothing and hands it to WizardClothes.
 
 ## The numbers are those of the shader, whose fourth pattern is the stripes.
 enum Pattern { PLAIN, MOONS, VINE, WAVES, MUSHROOMS = 5, FISH, FEATHERS }

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"red_brass"
+slot = 2
+order = 17
+title = "Red and brass"
+text = "Like the inside of a teapot that has seen a theater."
+dyes = Dictionary[StringName, Color]({
+&"trim": Color(0.392157, 0.12549, 0.172549, 1),
+&"gold": Color(0.788235, 0.592157, 0.247059, 1)
+})

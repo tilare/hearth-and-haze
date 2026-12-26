@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plum_hat"
+slot = 3
+order = 21
+title = "The plum hat"
+text = "The point is slightly bent. So was the wizard who sold it."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.396078, 0.211765, 0.568627, 1),
+&"hat_trim": Color(0.262745, 0.129412, 0.372549, 1),
+&"hat_lining": Color(0.196078, 0.0941176, 0.309804, 1)
+})

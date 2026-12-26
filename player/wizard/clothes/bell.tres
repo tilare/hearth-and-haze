@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bell"
+slot = 4
+order = 32
+title = "A bell"
+text = "So that the cat hears you coming, for once."
+part = &"Bell"

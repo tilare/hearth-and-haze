@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wool"
+slot = 5
+order = 39
+title = "Undyed wool"
+text = "They itch, which keeps you awake, which you hold against them."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.658824, 0.588235, 0.435294, 1),
+&"sock": Color(0.764706, 0.694118, 0.537255, 1),
+&"sock2": Color(0.764706, 0.694118, 0.537255, 1)
+})

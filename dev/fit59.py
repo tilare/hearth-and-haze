@@ -1,5 +1,7 @@
 # Fits the slim wizard's hand (hand59.py) to the real shape of a thing (isolated/held59.json, from dump59.gd): the pads touch, nothing sinks
 # in by more than the flesh gives, thumb and fingers do not cross, and the wrist stays straight for the elbow both at rest and in use.
+# Above all the hand stays close to the shape a hand has when it holds such a thing (x0 of each): fingers side by side, bent alike. Left to
+# themselves they reach the same places like tentacles, which is what the user saw. look59.py draws what came out.
 # blender --background --python fit59.py -- <name> <seed> <seconds>; all at once: bash fits.sh. Writes isolated/fit_<name>_<seed>.json
 import sys, os, json, math, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -30,7 +32,7 @@ class Shape:
         if paper:          # a bent sheet: how far before or behind it, wherever it is
             v = np.concatenate([np.array(p['v']).reshape(-1, 3) for p in ALL[name]['parts'] if p['name'] == paper]); u, k = np.unique(np.round(v[:, :2], 4), axis=0, return_inverse=True); k = k.reshape(-1); z = np.bincount(k, v[:, 2])/np.bincount(k); w = 1/(((g[:, None, :2]-u[None])**2).sum(-1)+1e-6)**1.5 if len(g) < 3e4 else None
             if w is None: xy = g.reshape(*s.n, 3)[:, :, 0, :2].reshape(-1, 2); w = 1/(((xy[:, None]-u[None])**2).sum(-1)+1e-6)**1.5; h = np.repeat((w@z)/w.sum(1), s.n[2])
-            lo, hi = u.min(0), u.max(0); out = np.maximum(np.maximum(lo-g[:, :2], g[:, :2]-hi), 0); q = np.abs(g[:, 2]-h)-.0021; best = np.minimum(best, np.hypot(np.linalg.norm(out, axis=1), np.maximum(q, 0))+np.minimum(q, 0)*(out.sum(1) == 0)); s.height = lambda x, y: float(h.reshape(s.n)[int((x-s.lo[0])/cell), int((y-s.lo[1])/cell), 0])
+            lo, hi = u.min(0), u.max(0); out = np.maximum(np.maximum(lo-g[:, :2], g[:, :2]-hi), 0); q = np.abs(g[:, 2]-h)-.0040; best = np.minimum(best, np.hypot(np.linalg.norm(out, axis=1), np.maximum(q, 0))+np.minimum(q, 0)*(out.sum(1) == 0)); s.height = lambda x, y: float(h.reshape(s.n)[int((x-s.lo[0])/cell), int((y-s.lo[1])/cell), 0])
         s.d = best.reshape(s.n)
     def __call__(s, P):
         q = np.clip((P-s.lo)/s.cell, 0, s.n-1.001); i = q.astype(int); f = q-i; o = 0
@@ -38,91 +40,103 @@ class Shape:
             for b in (0, 1):
                 for c in (0, 1): o = o+s.d[i[:, 0]+a, i[:, 1]+b, i[:, 2]+c]*(f[:, 0] if a else 1-f[:, 0])*(f[:, 1] if b else 1-f[:, 1])*(f[:, 2] if c else 1-f[:, 2])
         return o
-LO = A(-.25, -.2, -.25, -.2, -.25, -.2, -.5, -.6, -.5); HI = A(1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.7, .7, 1.1); RAD = dict(index=.0100, middle=.0104, ring=.0096, thumb=.0108); SLEEVE = .040
+LO = A(-.15, -.05, -.15, -.05, -.15, -.05, -.3, -.6, -.2, 0); HI = A(1.6, 1.75, 1.6, 1.75, 1.6, 1.75, 1.1, .6, .9, .17); RAD = dict(index=.0100, middle=.0104, ring=.0098, thumb=.0112); SLEEVE = .040
 def closest(a, b, c, d):
     u, v = b-a, d-c; t = np.linspace(0, 1, 6)[:, None]; P, Q = a+u*t, c+v*t; return np.linalg.norm(P[:, None]-Q[None], axis=-1).min()
-def solve(name, sdf, at, B, x0, want=(1, 1, 1, 1, .6), elbow=(.33, -.50, 0), poses=None, flip=1, extra=None, comfort=1., seed=1, seconds=40, free=(.012, .5), arm=True, spin=None):
-    """x: 9 of the fingers, 3 where the hand lies on `at`, 3 how it is turned away from B. spin: axis the hand may turn around while held, and how far"""
-    at = A(*at); x0 = np.concatenate([x0, np.zeros(3)]).astype(float); rng = np.random.default_rng(seed); E = []
+def solve(name, sdf, at, B, x0, want=(1, 1, 1, 1, .6), elbow=(.33, -.50, 0), poses=None, flip=1, extra=None, comfort=1., seed=1, seconds=40, free=(.010, .35), arm=True, spin=None, loose=(.28, .35), firm=1.):
+    """x: 10 of the fingers (see Hand.bones), 3 where the hand lies on `at`, 3 how it is turned away from B. spin: axis the hand may turn around while held, and how far.
+    free: how far place and turn may go from where they start; loose: the same for fingers and thumb, in radians; firm: how much all that counts"""
+    at = A(*at); x0 = np.concatenate([x0, np.zeros(3)]).astype(float); assert len(x0) == 16; rng = np.random.default_rng(seed); E = []
     for p in poses if poses is not None else ALL[name].get('poses', []):
         m = np.array(p).reshape(3, 4); e = m[:, :3].T@(A(*elbow)-m[:, 3]); E.append(e*[flip, 1, 1])
-    wr = H.o['wrist']; free = A(*[1/.5]*9, *[1/free[0]]*3, *[1/free[1]]*3)
+    wr = H.o['wrist']; tight = A(*[1/loose[0]]*6, *[1/loose[1]]*3, 1/.05, *[1/free[0]]*3, *[1/free[1]]*3)
     def bend(x, R):
         out = []
         for e in E:
             best = 9
-            for a in ([0] if spin is None else np.linspace(-spin[1], spin[1], 7)):
-                S = R if spin is None else rot(spin[0], a)@R; w = S@((wr-x[9:12])*SIZE)+at; g = e-w; g = g/np.linalg.norm(g); best = min(best, math.acos(np.clip(g@S[:, 2], -1, 1)))
+            for a in ([0] if spin is None else np.linspace(-spin[1], spin[1], 9)):
+                S = R if spin is None else rot(spin[0], a)@R; w = S@((wr-x[10:13])*SIZE)+at; g = e-w; g = g/np.linalg.norm(g); best = min(best, math.acos(np.clip(g@S[:, 2], -1, 1)))
             out.append(best)
         return out
     def f(x, full=False):
-        V = H.pose(x[:9]); R = B@rv(x[12:15]); P = (V-x[9:12])@R.T*SIZE+at; d = sdf(P); sink = np.minimum(d+GIVE, 0); e = (sink**2).sum()*60+np.minimum(d+.004, 0).min()**2*200; t = []
-        for q, w in zip(H.pads, want): near = np.sort(d[q]); k = len(near)//4; g = np.maximum(near[:k], 0).mean(); t.append(near[0]); e += w*(g**2*12+max(near[0], 0)**2*20)
+        V = H.pose(x[:10]); R = B@rv(x[13:16]); P = (V-x[10:13])@R.T*SIZE+at; d = sdf(P); e = (np.minimum(d+GIVE, 0)**2).sum()*80+np.minimum(d+.0025, 0).min()**2*400; t = []
+        for q, w in zip(H.pads, want): near = np.sort(d[q]); k = len(near)//4; g = np.maximum(near[:k], 0).mean(); t.append(near[0]); e += w*(g**2*16+max(near[0], 0)**2*30)
         L = H.lines; T = L['thumb']
         for n in ('index', 'middle', 'ring'):
-            for k in (0, 1, 2): e += max(RAD['thumb']+RAD[n]-.0015-min(closest(T[1], T[2], L[n][k], L[n][k+1]), closest(T[2], T[3], L[n][k], L[n][k+1])), 0)**2*40
-        e += 4e-5*(((x-x0)*free)**2).sum()+(np.maximum(LO-x[:9], 0)**2+np.maximum(x[:9]-HI, 0)**2).sum(); e += 3e-5*((x[0]-x[2])**2+(x[2]-x[4])**2+(x[1]-x[3])**2+(x[3]-x[5])**2); b = bend(x, R)
-        for q, el in zip(b, E): e += comfort*.004*max(q-.45, 0)**2
+            for k in (0, 1, 2): e += max(RAD['thumb']+RAD[n]-.001-min(closest(T[1], T[2], L[n][k], L[n][k+1]), closest(T[2], T[3], L[n][k], L[n][k+1])), 0)**2*60
+        # tips must not go into the palm
+        for n in ('index', 'middle', 'ring'): e += max(L[n][3][0]+.018, 0)**2*20 if L[n][3][2] > -.09 else 0
+        e += firm*2.5e-5*(((x-x0)*tight)**2).sum()+5*(np.maximum(LO-x[:10], 0)**2+np.maximum(x[:10]-HI, 0)**2).sum()
+        u = (x-x0)[:6]; e += firm*2e-3*((u[0]-u[2])**2+(u[2]-u[4])**2+(u[1]-u[3])**2+(u[3]-u[5])**2); b = bend(x, R)
+        for q in b: e += comfort*.004*max(q-.35, 0)**2
         if arm and E:
-            w = R@((wr-x[9:12])*SIZE)+at
+            w = R@((wr-x[10:13])*SIZE)+at
             for el in E: g = el-w; g /= np.linalg.norm(g); e += (np.maximum(SLEEVE-sdf(w+g*np.array([.015, .04, .07])[:, None]), 0)**2).sum()*3
         if extra: e += extra(x, P, d, R)
         return (e, P, d, t, b) if full else e
-    sc = A(*[.25]*9, *[.010]*3, *[.2]*3); best = None; runs = 5
+    # CMA-ES: a cloud of tries that takes the shape of the valley it is in
+    sc = A(*[.15]*9, .03, *[.008]*3, *[.15]*3); best = None; runs = 2; n = 16; lam = 18; mu = 9; w_ = np.log(mu+.5)-np.log(np.arange(1, mu+1)); w_ /= w_.sum(); mue = 1/(w_**2).sum(); cc = (4+mue/n)/(n+4+2*mue/n); cs = (mue+2)/(n+mue+5); c1 = 2/((n+1.3)**2+mue); cm = min(1-c1, 2*(mue-2+1/mue)/((n+2)**2+mue)); ds = 1+2*max(0, math.sqrt((mue-1)/(n+1))-1)+cs; chi = math.sqrt(n)*(1-1/(4*n)+1/(21*n*n))
     for r in range(runs):
-        x = x0+(rng.normal(size=15)*sc*1.0 if r or seed > 1 else 0); v = f(x); s = 1.; end = time.time()+seconds/runs
-        while time.time() < end and s > 1e-4:
-            y = x+rng.normal(size=15)*sc*s*(rng.random(15) < .4); w = f(y)
-            if w < v: x, v, s = y, w, min(s*1.35, 1.5)
-            else: s *= .985
-        if best is None or v < best[1]: best = (x, v)
-    x = best[0]; e, P, d, t, b = f(x, True); R = B@rv(x[12:15]); q = lambda v: [round(float(k), 4) for k in v]
-    print(f'FIT {name}:{seed} cost {e*1e4:.2f}  deepest {d.min()*1000:.1f} mm  gaps '+' '.join(f'{n} {k*1000:.1f}' for n, k in zip([*FINGERS, 'palm'], t))+'  wrist '+' '.join('%.0f' % math.degrees(k) for k in b))
-    return dict(cost=e, at=q(at), basis=[q(R[:, i]) for i in range(3)], index=q(x[0:2]), middle=q(x[2:4]), ring=q(x[4:6]), thumb=q(x[6:9]), hold=q(x[9:12]))
-FIST = [1.1, .8, 1.1, .8, 1.1, .8, .7, .1, .4]
-def about(r, d=.0): return [-.021-r/SIZE, d, -.075]          # what lies on the origin when something round of this radius is in the fist
+        m = x0+(rng.normal(size=n)*sc*.45 if r or seed > 1 else 0); s = .4; C = np.eye(n); pc = np.zeros(n); ps = np.zeros(n); end = time.time()+seconds/runs; g = 0
+        while time.time() < end and s > 2e-4:
+            ev, Q = np.linalg.eigh((C+C.T)/2); D_ = np.sqrt(np.maximum(ev, 1e-14)); y = rng.normal(size=(lam, n))*D_@Q.T; X = m+s*y*sc; v = np.array([f(q) for q in X]); o = np.argsort(v)[:mu]; yw = w_@y[o]; m = m+s*yw*sc; g += 1
+            if best is None or v[o[0]] < best[1]: best = (X[o[0]], v[o[0]])
+            ps = (1-cs)*ps+math.sqrt(cs*(2-cs)*mue)*(Q@((Q.T@yw)/D_)); h = np.linalg.norm(ps)/math.sqrt(1-(1-cs)**(2*g)) < (1.4+2/(n+1))*chi; pc = (1-cc)*pc+h*math.sqrt(cc*(2-cc)*mue)*yw; C = (1-c1-cm)*C+c1*np.outer(pc, pc)+cm*(y[o].T*w_)@y[o]; s *= math.exp(min((cs/ds)*(np.linalg.norm(ps)/chi-1), 1))
+    x = best[0]; e, P, d, t, b = f(x, True); R = B@rv(x[13:16]); q = lambda v: [round(float(k), 4) for k in v]
+    print(f'FIT {name}:{seed} tries {g*lam} cost {e*1e4:.2f}  deepest {d.min()*1000:.1f} mm  gaps '+' '.join(f'{n} {k*1000:.1f}' for n, k in zip([*FINGERS, 'palm'], t))+'  wrist '+' '.join('%.0f' % math.degrees(k) for k in b)+'  bends '+' '.join('%.1f' % k for k in x[:9]))
+    return dict(thing=name, flip=flip, cost=e, at=q(at), basis=[q(R[:, i]) for i in range(3)], index=q(x[0:2]), middle=q(x[2:4]), ring=q(x[4:6]), thumb=q(x[6:9]), close=round(float(x[9]), 4), hold=q(x[10:13]))
+FIST = [1.25, 1.25, 1.3, 1.25, 1.35, 1.25, .75, .1, .45, .13]
+def about(r, d=.0): return [-.018-r/SIZE, d, -.072]          # what lies on the origin when something round of this radius is in the fist
 # ---- the things
 def tankard(**k):
-    at = (.099, .096, 0); return solve('tankard', Shape('tankard', at), at, rot([0, 1, 0], .5), FIST+about(.010), want=(1, 1, .7, .8, .4), **k)
+    # a fist around the handle, the thumb over its shoulder
+    at = (.099, .088, -.0016); return solve('tankard', Shape('tankard', at), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .13]+about(.010), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
 def teacup(**k):
-    at = (.086, .052, 0); return solve('teacup', Shape('teacup', at), at, rot([0, 1, 0], .4), [1.2, .9, 1.1, .8, 1.0, .7, .5, .1, .5]+about(.008), want=(1, 1, .3, 1, .1), **k)
+    # two fingers through the handle, the third below it, the thumb on top
+    at = (.0915, .050, 0); return solve('teacup', Shape('teacup', at), at, rot([0, 1, 0], .75), [1.25, 1.25, 1.3, 1.25, 1.4, 1.3, .55, .0, .35, .13]+about(.008, -.008), want=(1, 1, .3, 1, .5), **k)
 def can(**k):
-    at = (0, .112, .138); return solve('can', Shape('can', at), at, basis([1, 0, .2], [0, 1, -.15]), FIST+about(.011), elbow=(.38, -.60, 0), want=(1, 1, 1, .8, .6), **k)
+    at = (0, .112, .138); return solve('can', Shape('can', at), at, basis([1, 0, .3], [0, 1, -.15]), FIST+about(.011), elbow=(.38, -.60, 0), want=(1, 1, 1, .8, .9), **k)
 def rod(**k):
-    at = (0, .215, 0); return solve('rod', Shape('rod', at, ['Rod']), at, np.eye(3), FIST+about(.014), spin=([0, 1, 0], 1.4), **k)
+    at = (0, .215, 0); return solve('rod', Shape('rod', at, ['Rod']), at, basis([.92, 0, .39], [-.27, .72, .64]), [.85, .95, .95, .95, 1.05, .95, .5, .1, .2, .10, -.037, .008, -.060], spin=([0, 1, 0], 1.4), want=(1, 1, 1, 1, .6), free=(.02, .5), **k)
 def pipe(**k):
-    at = (0, -.066, -.533); return solve('pipe', Shape('pipe', at, ['Bowl', 'Stem']), at, basis([1, 0, 0], [0, 1, .1]), [.8, .6, .8, .6, .8, .6, .6, .1, .3]+about(.031), spin=([0, 1, 0], .8), **k)
-def stick(way, x0, thing, at, parts=None, want=(1, .3, 0, 1, 0), **k):
+    at = (0, -.066, -.533); return solve('pipe', Shape('pipe', at, ['Bowl', 'Stem']), at, basis([1, 0, 0], [0, 1, .1]), [.8, .6, .8, .6, .8, .6, .6, .1, .3, .10]+about(.031), spin=([0, 1, 0], .8), **k)
+def stick(way):
     """a stick along Z whose end at -Z points `way` in the hand (back, thumb, wrist)"""
     w = unit(way); z = -w; x = A(1, 0, 0)-z*z[0]; x /= np.linalg.norm(x); B = np.stack([x, np.cross(z, x), z], 1).T
     def extra(q, P, d, R):          # thumb and index finger press from opposite sides
-        i, t = [P[H.pads[n]][np.argsort(d[H.pads[n]])[:6]].mean(0) for n in (0, 3)]; u, v = [c[:2]/max(np.linalg.norm(c[:2]), 1e-6) for c in (i, t)]; return .0006*(1+u@v)+.5*max(abs(i[2]-t[2])-.007, 0)**2
+        i, t = [P[H.pads[n]][np.argsort(d[H.pads[n]])[:6]].mean(0) for n in (0, 3)]; u, v = [c[:2]/max(np.linalg.norm(c[:2]), 1e-6) for c in (i, t)]; return .0006*(1+u@v)+.5*max(abs(i[2]-t[2])-.006, 0)**2
     return B, extra
 def joint(**k):
-    at = (0, 0, -.036); B, extra = stick((-.35, -.93, -.05), 0, 'joint', at); B = rot([0, 0, 1], .6)@B; return solve('joint', Shape('joint', at), at, B, [.75, .6, .55, .5, .45, .45, .7, -.1, .4, -.048, .034, -.128], want=(1, .0, 0, 1, 0), extra=extra, spin=([0, 0, 1], 1.6), arm=False, free=(.02, .8), **k)
+    # between the pads of thumb and index finger; the other two stand off, each a little straighter than the one before
+    at = (0, 0, -.030); B, extra = stick((-.25, -.95, -.10)); return solve('joint', Shape('joint', at), at, B, [.68, 1.05, .55, .80, .42, .70, .60, -.05, .25, .02, -.050, .024, -.112], want=(1.5, 0, 0, 1.5, 0), extra=extra, spin=([0, 0, 1], 1.6), arm=False, free=(.02, .4), loose=(.13, .3), firm=2., **k)
 def wand(**k):
-    # like a baton: its end in the palm, out between the pads of thumb and index finger
+    # like a baton: across the palm with its end below the little finger's side, out between thumb and index finger
     poses = [[1, 0, 0, .21, 0, .966, -.259, -.21, 0, .259, .966, -.42], [.966, 0, -.259, .16, 0, 1, 0, -.16, .259, 0, .966, -.46]]
-    at = (0, 0, -.030); B, extra = stick((-.06, .42, -.90), 0, 'wand', at); B = rot([0, 0, 1], .6)@B; return solve('wand', Shape('wand', at), at, B, [.55, .7, .95, .9, 1.1, .9, .8, -.1, .3, -.042, .026, -.120], want=(1, .7, .4, 1, .3), extra=extra, spin=([0, 0, 1], .5), poses=poses, free=(.02, .6), **k)
+    at = (0, 0, .020); B, extra = stick((-.10, .66, -.75)); B = rot([0, 0, 1], .7)@B; return solve('wand', Shape('wand', at), at, B, [.95, .85, 1.25, 1.2, 1.35, 1.25, .70, .25, .25, .12, -.036, .002, -.080], want=(1, 1, .8, 1.2, .5), spin=([0, 0, 1], .5), poses=poses, free=(.012, .4), **k)
 def pad(P, d, n): q = np.nonzero(H.pads[n])[0]; return P[q[np.argsort(d[q])[:8]]].mean(0)
-def front(z, x1, B=None):
-    "the thumb lies before it and well over its edge, the fingers behind it"
+def clamp(z, x1, x2=9):
+    "a leaf held by its side: the thumb flat on its front, all fingers flat behind it"
     def extra(x, P, d, R):
-        t = pad(P, d, 3); return 2*max(z+.006-t[2], 0)**2+2*max(t[0]-x1, 0)**2+sum(2*max(P[H.pads[n]].mean(0)[2]-z+.006, 0)**2 for n in (0, 1, 2))
+        t = P[H.pads[3]].mean(0); e = 3*max(z+.004-t[2], 0)**2+2*max(t[0]-x1, 0)**2
+        for n in (0, 1, 2): q = P[H.pads[n]]; e += 3*max(q[:, 2].max()-z+.002, 0)**2+.8*np.ptp(q[:, 2])**2+2*max(q[:, 0].mean()-x2, 0)**2
+        return e
     return extra
-FLAT = [.05, .05, .05, .05, .05, .05, .55, -.1, .2]
+LEAF = [1.15, .20, 1.15, .22, 1.15, .24, 1.05, .10, .10, .10]
 def letter(**k):
-    at = (.082, -.060, 0); f = Shape('letter', at, ['none'], paper='Sheet'); return solve('letter', f, at, basis([0, 0, -1], [-.55, .85, 0]), FLAT+[-.030, .030, -.125], want=(1, 1, .8, 1, 0), arm=False, extra=front(f.height(.08, -.06), .082), **k)
+    # by its lower right corner: the hand comes from below, fingers up behind it, the thumb before it
+    at = (.086, -.070, 0); f = Shape('letter', at, ['none'], paper='Sheet'); return solve('letter', f, at, basis([.55, .10, -.80], np.cross(unit([.35, -.92, .15]), unit([.55, .10, -.80]))), [.55, .25, .55, .25, .55, .25, 1.15, .05, .20, .08, -.034, .014, -.098], want=(1, 1, .8, 1, 0), extra=clamp(f.height(.08, -.07), .082), free=(.02, .4), arm=False, **k)
+BOOK = [1, 0, 0, 0, 0, .988, .156, -.01, 0, -.156, .988, -.222]          # where the Grimoire is while it is read
 def book(**k):
-    at = (.170, -.075, -.012); poses = [[1, 0, 0, 0, 0, .87, -.5, -.18, 0, .5, .87, -.42]]; return solve('book', Shape('book', at, ['none'], boxes=[(A(.09, 0, -.0115), A(.099, .134, .0145))]), at, basis([0, 0, -1], [-.45, .9, 0]), [.05, .05, .05, .05, .05, .05, .9, -.1, .2, -.040, .030, -.115], want=(1, 1, .8, 1, 0), arm=False, poses=poses, extra=front(.0, .172), **k)
+    # as the letter, for it is held upright and close: the hands come from below, or the elbows would stand out
+    at = (.184, -.080, -.012); return solve('book', Shape('book', at, ['none'], boxes=[(A(.09, 0, -.0115), A(.099, .134, .0145))]), at, basis([.62, .30, -.72], np.cross(unit([.62, -.72, .24]), unit([.62, .30, -.72]))), [.70, .10, .70, .10, .70, .10, 1.0, .05, .15, .10, -.036, .012, -.070], want=(1, 1, .8, 1, .2), poses=[BOOK], extra=clamp(.0, .172, .150), free=(.02, .3), arm=False, comfort=2., **k)
 def neck(**k):
     # the left hand, worked out as a right one in the mirror: from below, the thumb behind the neck, the fingertips on the strings
     at = (.012, .66, .034)
     def extra(x, P, d, R):
-        e = 2*max(pad(P, d, 3)[2]-.022, 0)**2+.3*max(R[1, 1]+.8, 0)**2*.01
+        e = 25*max(pad(P, d, 3)[2]-.022, 0)**2+.003*max(R[1, 1]+.8, 0)**2
         for n in (0, 1, 2): t = pad(P, d, n); e += 2*max(.047-t[2], 0)**2+1*max(abs(t[0]+.004)-.012, 0)**2
         return e
-    return solve('lute', Shape('lute', at, flip=-1), at, basis([.75, 0, .65], [0, -1, 0]), [.6, .9, .6, .9, .6, .9, .9, .1, .3, -.050, .0, -.085], want=(1, 1, 1, 1, .1), elbow=(-.33, -.5, 0), flip=-1, extra=extra, free=(.02, .6), **k)
+    return solve('lute', Shape('lute', at, flip=-1), at, basis([.75, 0, .65], [0, -1, 0]), [.6, .9, .6, .9, .6, .9, .9, .1, .3, .05, -.050, .0, -.085], want=(1, 1, 1, 1, .1), elbow=(-.33, -.5, 0), flip=-1, extra=extra, free=(.02, .6), **k)
 def below(**k):
     # the same hand for the wizard others see: his lute turns away from him and hangs before his belly, so the wrist comes from below and behind.
     # He holds it at its real size, so his hand is as large as it is. The pose is that of WizardHeld.AT
@@ -131,9 +145,9 @@ def below(**k):
         e = 2*max(pad(P, d, 3)[2]-.022, 0)**2
         for n in (0, 1, 2): t = pad(P, d, n); e += 2*max(.047-t[2], 0)**2+1*max(abs(t[0]+.004)-.012, 0)**2
         return e
-    return solve('lute', Shape('lute', at, flip=-1), at, basis([-.85, 0, .5], [0, 1, 0]), [.7, .9, .7, .9, .7, .9, .8, .1, .3, -.045, .0, -.085], want=(1, 1, 1, 1, .0), elbow=(-.29, -.30, -.04), poses=[pose], flip=-1, extra=extra, free=(.02, .6), comfort=2., **k)
+    return solve('lute', Shape('lute', at, flip=-1), at, basis([-.85, 0, .5], [0, 1, 0]), [.7, .9, .7, .9, .7, .9, .8, .1, .3, .05, -.045, .0, -.085], want=(1, 1, 1, 1, .0), elbow=(-.29, -.30, -.04), poses=[pose], flip=-1, extra=extra, free=(.02, .6), comfort=2., **k)
 LUTE = (.09, -.44, -.29), (-12, 178, -52)
 def strum(**k):
-    at = (-.012, .15, .056); return solve('lute', Shape('lute', at), at, basis([.0, .0, 1], [.5, .85, 0]), [.45, .5, .45, .5, .45, .5, .4, .2, .1, -.050, .01, -.150], want=(.6, .6, .6, .3, 0), spin=([0, 0, 1], .5), **k)
+    at = (-.012, .15, .056); return solve('lute', Shape('lute', at), at, basis([.0, .0, 1], [.5, .85, 0]), [.45, .5, .45, .5, .45, .5, .4, .2, .1, .03, -.050, .01, -.150], want=(.6, .6, .6, .3, 0), spin=([0, 0, 1], .5), **k)
 if __name__ == '__main__':
     n, seed, sec = (sys.argv[sys.argv.index('--')+1:]+['1', '40'])[:3]; r = globals()[n](seed=int(seed), seconds=float(sec)); json.dump(r, open(os.path.join(HERE, f'isolated/fit_{n}_{seed}.json'), 'w'))

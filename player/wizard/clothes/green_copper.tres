@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"green_copper"
+slot = 2
+order = 16
+title = "Green and copper"
+text = "Give it time and it will all be green."
+dyes = Dictionary[StringName, Color]({
+&"trim": Color(0.141176, 0.270588, 0.168627, 1),
+&"gold": Color(0.815686, 0.47451, 0.290196, 1)
+})

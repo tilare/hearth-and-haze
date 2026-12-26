@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rust_hat"
+slot = 3
+order = 26
+title = "The autumn hat"
+text = "It falls off once a year."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.643137, 0.337255, 0.164706, 1),
+&"hat_trim": Color(0.34902, 0.168627, 0.0823529, 1),
+&"hat_lining": Color(0.266667, 0.12549, 0.0627451, 1)
+})

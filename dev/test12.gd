@@ -30,8 +30,8 @@ func t_catches() -> void:
 	for n in 3000:
 		var d = Lib.next(dry); kinds[d.kind] += 1; dry = 0 if d.kind == 2 else dry+1; worst = maxi(worst, dry)
 		if d.kind == 0: close = close or d in last.slice(-6); last.append(d)
-	ok(kinds[2] > 550 and kinds[2] < 850, "rarely fish: %d of 3000" % kinds[2]); ok(worst <= 8, "but at the latest after 8 others"); ok(not close, "odd things take turns"); ok(kinds[1] > 200 and kinds[3] > 80, "keepsakes %d, clothes %d" % [kinds[1], kinds[3]])
-	for d in Lib.of_kind(1)+Lib.of_kind(3): Pr.discover(d.progress_id())
+	ok(kinds[2] > 550 and kinds[2] < 850, "rarely fish: %d of 3000" % kinds[2]); ok(worst <= 8, "but at the latest after 8 others"); ok(not close, "odd things take turns"); ok(kinds[1] > 200 and not kinds.has(3), "keepsakes %d" % kinds[1])
+	for d in Lib.of_kind(1): Pr.discover(d.progress_id())
 	var again := false
 	for n in 300: again = again or Lib.next(0).kind == 1
 	ok(not again, "each keepsake once"); C = root.get_node("Climate"); C.speed = 0; var got := func() -> Dictionary:
@@ -131,53 +131,37 @@ func t_arms() -> void:
 	for d in [.45,.9]: hand.show(); hand.rest_on(cam * V3(0,-.3,-d), Vector3.UP, cam); var arm = hand.get_node("%Arm"); var end: Vector3 = arm.wrist() + arm.global_basis.orthonormalized() * arm.forearm.normalized() * (arm.stretch + .36); ok(end.distance_to(cam * hand.SHOULDER) < .16, "the sleeve ends at the shoulder, off by %.3f" % end.distance_to(cam * hand.SHOULDER))
 	hand.hide()
 func t_wardrobe() -> void:
-	var w = N("Wardrobe"); var WG = load("res://player/wizard/wizard_garment.gd"); var WC = load("res://player/wizard/wizard_clothes.gd"); var RP = load("res://characters/raven_post.gd"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m)))
-	var plum = load("res://player/wizard/outfits/plum.tres"); var same := true
-	for q in plum.get_property_list(): if q.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and q.name != "title" and not (plum.get(q.name).is_equal_approx(WC.worn.get(q.name)) if q.type == TYPE_COLOR else plum.get(q.name) == WC.worn.get(q.name)): same = false; print("differs ", q.name)
-	ok(same, "the first of everything is the old outfit"); ok(w._open == 0.0 and not w._nobody.visible and not w._nobody.awake, "shut, and nothing at work inside")
-	var ids := {}; var keys := []; for g in WG.all():
-		ids[g.id] = 1; if g.found_by: keys.append(g.found_by); ok(g.riddle != "", "a riddle for %s" % g.id)
-	ok(ids.size() == WG.all().size(), "ids unique")
-	for key in keys:
-		var id: String = key.get_slice("/",1); var known: bool = ResourceLoader.exists("res://%s/%s.tres" % [{"catch":"fishing/catches","trinket":"trinkets/parcels","codex":"codex/entries"}[key.get_slice("/",0)], id]); ok(known, "%s exists" % key)
-	for f in 4: pass
-	for d in load("res://fishing/catch_library.gd").of_kind(3): ok(keys.has(d.progress_id()), "%s brings something" % d.id)
-	for d in RP.parcels(): ok(keys.has(d.progress_id()), "%s brings something" % d.id)
+	var w = N("Wardrobe"); var WG = load("res://player/wizard/wizard_clothing.gd"); var WF = load("res://player/wizard/wizard_figure.gd"); var WC = load("res://player/wizard/wizard_clothes.gd"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); await secs(.2)
+	var dye := func(m, n: String) -> Color: return m.get_shader_parameter("colors")[WF._index_of(StringName(n))]
+	ok(w._open == 0.0 and not w._nobody.visible, "shut"); var first := true
+	for i in WF.DYES.size(): if not (WF.own_cloth().get_shader_parameter("colors")[i] as Color).is_equal_approx(Color(WF.DYES[i][1])): first = false; print("differs ", WF.DYES[i][0])
+	ok(first and WF.worn == &"Panel", "the first of everything is the approved outfit")
+	var ids := {}; for g in WG.all():
+		ids[g.id] = 1; ok(g.title != "" and g.text != "" and (g.part != &"" or not g.dyes.is_empty()), "%s is something" % g.id); for d in g.dyes: ok(WF.DYES.any(func(q): return q[0] == String(d)), "%s is a dye" % d)
+	ok(ids.size() == WG.all().size() and range(7).all(func(s): return WG.of_slot(s).size() >= 4), "%d pieces, ids unique" % ids.size())
+	for g in WG.all(): if g.part: ok(w._nobody._parts.has({0:"Robe_%s",4:"Trinket_%s",6:"Boots_%s"}[g.slot] % g.part), "%s is there" % g.part)
 	# opening, going through, wearing
-	w.get_node("Interactable").interact(); await secs(1.8); ok(w._lean.active and w._open > 1.5 and w._nobody.visible, "open"); ok(w.piece == 0 and w.chosen[0] == 0, "begins with what is worn")
-	ok(w.PIECES.has("Robe trim") and w.PIECES.has("Hat trim") and not str(w.PIECES).contains("Its"), "plain words"); var widest := 0.0; var inv: Transform3D = w.global_transform.affine_inverse()
-	# a headless window cannot bend the mesh itself, so it is done here
-	var nm: MeshInstance3D = w._nobody._mesh; var sk: Skeleton3D = w._nobody._skeleton; var cloth := []; var grown := []
-	for i in nm.mesh.get_surface_count():
-		var mat = nm.get_surface_override_material(i); if mat is ShaderMaterial and mat.shader == w._nobody.NOBODY: continue
-		var arr: Array = nm.mesh.surface_get_arrays(i); cloth.append([arr[0], arr[Mesh.ARRAY_BONES], arr[Mesh.ARRAY_WEIGHTS], arr[Mesh.ARRAY_BONES].size()/arr[0].size()])
-	var bend := func() -> void:
-		grown.clear()
-		for i in nm.skin.get_bind_count(): var b: int = nm.skin.get_bind_bone(i); if b < 0: b = sk.find_bone(nm.skin.get_bind_name(i)); grown.append(sk.get_bone_global_pose(b) * nm.skin.get_bind_pose(i))
-	sk.skeleton_updated.connect(bend)
-	for t in 8:
-		w._turn_goal = t*TAU/8; w._turned = w._turn_goal; await secs(.2); await sk.skeleton_updated
-		for part in cloth:
-			for i in part[0].size():
-				var at := Vector3.ZERO; for k in part[3]: at += (grown[part[1][i*part[3]+k]] * part[0][i]) * part[2][i*part[3]+k]
-				widest = maxf(widest, absf((inv*(sk.global_transform*at)).x))
-	ok(widest > .2 and widest < .337, "a full turn touches nothing, %.3f of .337, %d parts" % [widest, cloth.size()]); w._turn_goal = 0.0; w._turned = 0.0; sk.skeleton_updated.disconnect(bend)
-	await act("shape_next"); ok(w.looked_at().id == &"midnight" and WC.worn.robe == plum.robe, "looking is not wearing"); await act("use_item"); ok(WC.worn.robe == Color("26386f") and WC.material(&"robe").get_shader_parameter("albedo") == Color("26386f"), "worn everywhere"); ok("dressed" in seen, "noticed")
-	w.chosen[0] = 4; w._show_choice(); await act("use_item"); ok(WC.worn.robe == Color("26386f"), "what is not found cannot be worn")
-	await act("move_right"); ok(w.piece == 1 and w.chosen[0] == 1, "the next piece, the last goes back"); await act("shape_previous"); ok(w.chosen[1] == WG.of_slot(1).size()-1, "around the end"); await act("move_left"); await act("move_left"); ok(w.piece == 5, "around the pieces")
+	w.get_node("Interactable").interact(); await secs(1.8); ok(w._lean.active and w._open > 1.5 and w._nobody.visible, "open"); ok(w.piece == 0 and w.chosen[0] == 0, "begins with what is worn"); ok(w.PIECES.size() == WG.Slot.size() and w.PIECES.has("Pants"), "plain words")
+	ok(not w._nobody._parts["Eyes"].visible and w._nobody.cloth.get_shader_parameter("nature")[20].w < 0.0 and w._nobody._head.get_shader_parameter("nature")[19].w < 0.0, "nobody in it")
+	# whatever is shown keeps clear of the open doors, however it is turned
+	var widest := 0.0; var tall := 0.0; var gone := [19,20,21,25,26,28]
+	for robe in WG.of_slot(0):
+		w._nobody.robe = robe.part; var far := 0.0
+		for n in w._nobody._parts:
+			var part: MeshInstance3D = w._nobody._parts[n]; if not part.visible: continue
+			for i in part.mesh.get_surface_count():
+				var arr: Array = part.mesh.surface_get_arrays(i); for v in arr[0].size(): if not roundi(arr[Mesh.ARRAY_COLOR][v].a*255.0/8.0) in gone or not (n == "Body" or n.begins_with("Robe")): far = maxf(far, Vector2(arr[0][v].x, arr[0][v].z).length()); tall = maxf(tall, arr[0][v].y)
+		print("REACH %s %.3f" % [robe.part, far*w.SHOWN_SCALE]); widest = maxf(widest, far*w.SHOWN_SCALE)
+	ok(widest > .1 and widest < .337, "a full turn touches nothing, %.3f of .337, %.2f tall" % [widest, tall*w.SHOWN_SCALE]); w._nobody.robe = &"Panel"
+	await act("shape_next"); ok(w.looked_at().id == &"the_coat" and w._nobody.robe == &"Coat" and WF.worn == &"Panel", "looking is not wearing"); await act("use_item"); ok(WF.worn == &"Coat", "worn"); ok("dressed" in seen, "noticed")
+	var arms := get_nodes_in_group("own_arms"); ok(arms.size() > 8 and arms.all(func(a): return a._model.find_children("Sleeve_Coat","MeshInstance3D",true,false)[0].visible and not a._model.find_children("Sleeve_Panel","MeshInstance3D",true,false)[0].visible), "on all %d of the own arms" % arms.size())
+	await act("move_right"); await act("shape_next"); ok(w.piece == 1 and w.looked_at().id == &"midnight", "the next piece"); var blue: Color = w.looked_at().dyes[&"robe"]; await act("use_item"); ok(dye.call(WF.own_cloth(), "robe").is_equal_approx(blue) and WC.worn.robe.is_equal_approx(blue), "the color on arms and mirror")
+	await act("move_right"); await act("shape_previous"); ok(w.chosen[2] == WG.of_slot(2).size()-1, "around the end"); await act("move_left"); ok(w.chosen[2] == 0 or w.piece == 1, "what was only looked at goes back"); await act("move_left"); await act("move_left"); ok(w.piece == 6, "around the pieces")
 	w._lean.leave(); await secs(2.0); ok(w._open == 0.0 and not w._nobody.visible, "shut again")
-	# what arrives
-	E.catch_landed.emit(load("res://fishing/catches/river_robe.tres"), V3(2,1.5,-9)); await secs(5.5); ok(Pr.has("catch/river_robe") and w._open > .1 and w._open < .3, "caught, and the door stays ajar"); var left := w.get_children().size()
-	var shelf: int = N("TrinketShelf")._shown.size(); E.trinket_taken.emit(RP.parcels()[0], V3(-1.3,1.2,-7.3)); await secs(5.5); ok(Pr.has("trinket/black_parcel") and N("TrinketShelf")._shown.size() == shelf, "a parcel, but not for the shelf"); ok(w.get_children().size() == left, "nothing left in the air")
-	w.get_node("Interactable").interact(); await secs(1.5); ok(w.looked_at().found_by != "" , "new things first"); for i in 3: w._lean.leave(); await secs(1.4); w.get_node("Interactable").interact(); await secs(1.4)
-	w._lean.leave(); await secs(1.6); ok(w._open == 0.0, "all looked at: shut")
-	# order of the post
-	var got := []; for i in 40:
-		var g = RP.next(i); if g == RP.BUTTON: break
-		got.append(g); Pr.discover(g.progress_id())
-	ok(got.filter(func(g): return "wearable" in g and g.wearable).size() == 2 and got[3].get("wearable") == true, "two more parcels, the first as fourth gift"); ok(got.size() == RP.letters().size()+RP.trinkets().size()+2, "everything is delivered")
-	w.find_all(); w.piece = 3; w.chosen[3] = 5; w._wear(); ok("wardrobe_full" in seen, "full"); Pr.save(); var kept: Dictionary = Pr.recall("wearing", {}); ok(str(kept.get(0)) == "midnight" and kept.size() == 6, "kept: %s" % str(kept))
-	w.worn.clear(); w.chosen.clear(); WC.wear(plum); w._recall(); ok(WC.worn.robe == Color("26386f") and WC.worn.hat_pattern == 6, "put on again at the start")
+	for i in 4: w.piece = 0; w.chosen[0] = i; w._wear()
+	ok("every_robe" in seen, "all four worn"); Pr.save(); var kept: Dictionary = Pr.recall("clothes", {}); ok(str(kept.get(1)) == "midnight" and str(kept.get(0)) == "night_mantle" and kept.size() == 7, "kept: %s" % str(kept))
+	w.worn.clear(); w.chosen.clear(); WF.wear_own(WG.worn_from({}), self); w._recall(); ok(WF.worn == &"Night" and dye.call(WF.own_cloth(), "robe").is_equal_approx(blue), "put on again at the start"); ok(WG.worn_from({0: "midnight", 5: 3, "x": 1}).size() == 7, "nonsense becomes what one starts with")
+	for data in load("res://fishing/catch_library.gd").all(): ok(data.kind < 3, "%s has a place to go" % data.id)
 
 func moments() -> Array: var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); return seen
 func t_jar() -> void:

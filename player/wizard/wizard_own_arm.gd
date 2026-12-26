@@ -42,6 +42,8 @@ const OPEN_FIST: float = 0.25
 @export var ring: Vector2 = Vector2(0.2, 0.1)
 ## Radians the thumb turns toward the palm, toward the fingers, and bends.
 @export var thumb: Vector3 = Vector3.ZERO
+## Radians index and ring finger close up to the middle one. At rest they are spread.
+@export var close: float = 0.0
 ## The place in the hand that lies on the origin, in the measures of the model.
 @export var hold: Vector3 = Vector3(-0.03, 0.0, -0.075)
 @export var size: float = 0.78
@@ -72,6 +74,7 @@ var _shrunk: float = 1.0
 
 
 func _ready() -> void:
+	add_to_group(WizardFigure.OWN_ARMS)
 	add_child(_model)
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
 	for node: Node in _model.find_children("*", "MeshInstance3D", true, false):
@@ -161,8 +164,10 @@ func held_at() -> Vector3:
 func finger_turns(amount: float) -> Array[Quaternion]:
 	var out: float = _out()
 	var turns: Array[Quaternion] = []
+	var beside: float = -close
 	for finger: Vector2 in [index, middle, ring]:
-		turns.append(Quaternion(Vector3.UP, out * finger.x * amount))
+		turns.append(Quaternion(Vector3.UP, out * finger.x * amount) * Quaternion(Vector3.RIGHT, beside * amount))
+		beside += close
 		turns.append(Quaternion(Vector3.UP, out * finger.y * amount))
 		turns.append(Quaternion(Vector3.UP, out * finger.y * amount * LAST_JOINT))
 	turns.append(Quaternion(Vector3.BACK, out * thumb.x * amount) * Quaternion(Vector3.RIGHT, -thumb.y * amount))

@@ -90,8 +90,6 @@ func _reading_order(trinket: TrinketData) -> float:
 
 
 func _on_trinket_taken(trinket: TrinketData, from: Vector3) -> void:
-	if trinket.wearable:
-		return
 	_sound.play()
 	Events.remarked.emit("%s.\n%s" % [trinket.title, trinket.text])
 	Events.happened.emit(&"trinket")

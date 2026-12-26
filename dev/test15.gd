@@ -169,7 +169,7 @@ func t_train() -> void:
 		for c in t.cars: if not c.position.is_finite(): ok(false, "a car is nowhere")
 	ok(been.size() == 6 and t.stage == 0, "a whole lap in %.0f s" % lap); ok(worst < .012 or t._is_called, "no jumps in sight (%.3f)" % worst); ok(absf(t.along - t._stop_at()) < .02, "and stops where it began")
 	# somebody on the rails
-	t.perform(&"leave", [], false); t.stretch = 0; t.along = t.holes[0].x - .1; t.speed = .3; var on: Vector3 = RailCarAt(t, 0, t.holes[0].x + .45); pl.global_position = V3(on.x, .02, on.z); await secs(3); ok(t.speed < .01 and "watch" in said[-1] or "line" in said[-1], "it stops for you: " + said[-1]); var stood: float = t.along; await secs(1); ok(absf(t.along-stood) < .001, "and stands"); pl.global_position = V3(0,.02,1); await secs(2); ok(t.speed > .1, "and goes on")
+	t.perform(&"leave", [], false); t.stretch = 0; t.along = t.holes[0].x - .1; t.speed = .3; var on: Vector3 = RailCarAt(t, 0, t.holes[0].x + .45); pl.global_position = V3(on.x, .02, on.z); await secs(3); ok(t.speed < .01 and said.slice(-4).any(func(x): return "watch" in x or "line" in x), "it stops for you: " + said[-1]); var stood: float = t.along; await secs(1); ok(absf(t.along-stood) < .001, "and stands"); pl.global_position = V3(0,.02,1); await secs(2); ok(t.speed > .1, "and goes on")
 	# tiny: aboard, once around, and off
 	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); ok(pl.size < .1, "tiny"); t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t.speed = 0; t._pause = 50; await secs(.2)
 	ok(t.seats.all(func(s): return s.interactable.enabled), "four seats"); t.seats[1].interactable.interact(); await secs(2); ok(pl.state == 2 and t.is_aboard() and &"train_boarded" in seen, "aboard"); ok(t.stage == 0 and t._pause < 5.0, "it will leave soon"); await secs(4.5); ok(t.stage == 1, "off we go")
@@ -271,7 +271,7 @@ func t_figure() -> void:
 	var missing := []; for b in ["hips","spine","chest","neck","head","jaw","lip_up","lip_low","hat","hat_4","trinket","hair_1","beard_3","skirt_11_2","cape_4_2"]: if s.find_bone(b) < 0: missing.append(b)
 	for b in ["shoulder","upperarm","lowerarm","wrist","hand","index_2","middle_2","ring_2","thumb_2","eye","lid_up","lid_low","brow","brow_out","corner","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
 	ok(missing.is_empty(), "every bone %s" % [missing]); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
-	for r in f.ROBES:
+	for r in f.LEGS:
 		for t in f.TRINKETS:
 			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != 6: ok(false, "%s with %s shows %d" % [r,t,worn.size()])
 		var tris := 0; var box := AABB(); var bad := 0

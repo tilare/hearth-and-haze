@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"river"
+slot = 1
+order = 9
+title = "River blue"
+text = "It was dyed in the river, and the river has not asked for it back."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.184314, 0.513725, 0.537255, 1),
+&"mid": Color(0.137255, 0.4, 0.423529, 1),
+&"deep": Color(0.0784314, 0.266667, 0.294118, 1),
+&"lining": Color(0.0627451, 0.207843, 0.223529, 1)
+})

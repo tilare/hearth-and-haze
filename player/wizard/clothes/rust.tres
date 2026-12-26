@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rust"
+slot = 1
+order = 10
+title = "Autumn"
+text = "It goes with the leaves on the floor. Do not lie down, somebody sweeps here."
+dyes = Dictionary[StringName, Color]({
+&"robe": Color(0.670588, 0.352941, 0.172549, 1),
+&"mid": Color(0.521569, 0.262745, 0.129412, 1),
+&"deep": Color(0.34902, 0.168627, 0.0823529, 1),
+&"lining": Color(0.266667, 0.12549, 0.0627451, 1)
+})

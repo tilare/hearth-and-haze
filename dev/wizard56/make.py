@@ -26,10 +26,10 @@ BEARD = [(0, -.112, .905), (0, -.132, .830), (0, -.140, .755), (0, -.142, .680),
 HAT = [(-x, y, 1.091+h) for x, y, h in HANG]; HJ = [2, 3, 4.5, 6, 8]          # joints along the crown
 def hat_at(k): return curve(HAT, k/8)[0]
 def finger_paths():
-    """as in kit.hand, in the hand's own measures; s .78, long 1.05, curl .40"""
+    """as in kit.hand, in the hand's own measures; s .78, long LONG_, curl .40"""
     c = .40*2; P = {}
-    for n, y, l in (('index', -.021, .072), ('middle', 0, .080), ('ring', .021, .068)): l *= 1.05; P[n] = [A(0, y, -.056), A(-.006*c, y*1.25, -.066-l*.42), A(-.030*c, y*1.35, -.066-l*.78), A(-.060*c, y*1.3, -.066-l)]
-    P['thumb'] = [A(0, -.016, -.022), A(-.006, -.040, -.040), A(-.016, -.050, -.066), A(-.024, -.050, -.0881)]; return P
+    for n, y, l in (('index', -.021, .072), ('middle', 0, .080), ('ring', .021, .068)): l *= kit.LONG_; P[n] = [A(0, y, -.056), A(-.006*c, y*1.25, -.066-l*.42), A(-.030*c, y*1.35, -.066-l*.78), A(-.060*c, y*1.3, -.066-l)]
+    P['thumb'] = [A(0, -.016, -.022), A(-.006, -.040, -.040), A(-.016, -.050, -.066), A(-.024, -.050, -.066-.022*kit.LONG_)]; return P
 FING = finger_paths(); HS = .78
 def hand_frame(s):
     d = unit((WR-EL)*A(s, 1, 1)); z = -d; y = A(0, -1, 0); y = -unit(y-z*(y@z)); x = np.cross(y, z); return np.stack([x*s, y, z], 1), WR*A(s, 1, 1)+d*.045*HS
@@ -97,7 +97,7 @@ def hand_w(P):
     for n, s in (('l', 1), ('r', -1)):
         me = P[:, 0]*s > 0; R, at = hand_frame(s); q = (P-at)@R/HS; w0 = ss(.055, .020, q[:, 2]); F = {f: along(q, FING[f]) for f in FING}; dd = np.stack([F[f][0]-(.003 if f == 'thumb' else 0) for f in FING], 1); g = np.exp(-(dd-dd.min(1, keepdims=True))/.0022); g /= g.sum(1, keepdims=True); put(W, 'wrist.'+n, me*(1-w0))
         for i, f in enumerate(FING):
-            t = F[f][1]; root = ss(-.060, -.080, q[:, 2]) if f != 'thumb' else ss(.25, .75, t)*ss(.026, .014, F[f][0]); w = me*w0*g[:, i]; put(W, 'hand.'+n, w*(1-root)); b, c = ss(.78, 1.22, t), ss(1.80, 2.20, t); put(W, f'{f}_0.{n}', w*root*(1-b)); put(W, f'{f}_1.{n}', w*root*b*(1-c)); put(W, f'{f}_2.{n}', w*root*b*c)
+            t = F[f][1]; root = ss(-.060, -.080, q[:, 2]) if f != 'thumb' else ss(.0, .95, t)*ss(.034, .012, F[f][0]); w = me*w0*g[:, i]; put(W, 'hand.'+n, w*(1-root)); b, c = ss(.78, 1.22, t), ss(1.80, 2.20, t); put(W, f'{f}_0.{n}', w*root*(1-b)); put(W, f'{f}_1.{n}', w*root*b*(1-c)); put(W, f'{f}_2.{n}', w*root*b*c)
     return W
 def head_w(P):
     W = {}; q = P.copy(); q[:, 0] = np.abs(q[:, 0]); d = (q-EYE)/ER; od, oh = .16, .64; s = np.sqrt(((d[:, 0]-.04)/.90)**2+((d[:, 2]+od)/oh)**2); r = np.linalg.norm(d, axis=1)

@@ -55,16 +55,16 @@ func t_visit() -> void:
 	Pr.remember("wardrobe_test", 2); Pr.remember("frost", .4); Pr.discover("catch/test_of_visitor"); Pr.save(); var room := section("room"); var before := found(); var counts := section("counts")
 	ok(await go_in(), "came in"); ok(Pr.recall("wardrobe_test", 0) == 7 and Pr.has("catch/test_of_host") and not Pr.has("catch/test_of_visitor") and Pr.count("fish/test") == 3, "the host's room"); ok(not Pr.has("codex/only_the_hosts"), "not the host's Grimoire")
 	ok(root.find_children("Player", "", true, false).size() == 1 and me().global_position.z < -3.0, "one room, at the arch %s" % me().global_position); main = me().owner; ok(not paused, "running")
-	var worn := ""; for x in load("res://player/wizard/wizard_garment.gd").all(): if x.slot == 0 and x.found_by == "": worn = str(x.id)
-	var kept := {0: worn}; Pr.remember("wearing", kept); root.get_node("Events").clothes_changed.emit(kept)
+	var worn := ""; for x in load("res://player/wizard/wizard_clothing.gd").of_slot(1): worn = str(x.id)
+	var kept := {1: worn}; Pr.remember("clothes", kept); root.get_node("Events").clothes_changed.emit(kept)
 	me().global_position = Vector3(-1, .02, 2); me().get_node("Head").rotation.y = 0; me().rotation.y = 1.0; await secs(.3); mark("v_there", worn); await marked("host_there"); await secs(.4)
 	var g = P.guests()[0]; ok(g.body.state.feet.distance_to(Vector3(1, 0, 1)) < .3 and g.wizard_name == "Hilda", "sees the host at %s" % g.body.state.feet)
 	Pr.remember("wardrobe_test", 99); Pr.remember("frost", .9); Pr.discover("catch/found_there"); Pr.discover("codex/only_the_visitors"); Pr.add_to_count("fish/test"); Pr.save(); await marked("host_done"); await secs(.2)
 	main.get_node("PauseMenu").set_open(true); ok(not paused, "the menu does not stop somebody else's room"); P.leave(); ok(await alone(), "home"); main = me().owner; await secs(.3); ok(not paused and not P.in_menu and not main.get_node("PauseMenu").visible, "awake at home"); Pr.save()
-	var after := section("room"); after.erase("wearing"); room.erase("wearing"); room.erase("seated_seconds"); after.erase("seated_seconds"); var odd := []
+	var after := section("room"); after.erase("clothes"); room.erase("clothes"); room.erase("seated_seconds"); after.erase("seated_seconds"); var odd := []
 	for k in room: if not after.has(k) or (absf(after[k] - room[k]) > (.5 if k == "ship_miles" else .05) if room[k] is float else str(after[k]) != str(room[k])): odd.append("%s %s -> %s" % [k, room[k], after.get(k)])
 	for k in after: if not room.has(k): odd.append("new " + k)
-	ok(odd.is_empty(), "THE OWN ROOM IS UNTOUCHED %s" % str(odd)); ok(Pr.has("catch/test_of_visitor") and not Pr.has("catch/found_there") and not Pr.has("catch/test_of_host"), "nor what was found in it"); ok(found().has("codex/only_the_visitors"), "but the Grimoire remembers"); ok(section("counts").get("fish/test", 0) == counts.get("fish/test", 0), "no fish of theirs"); ok(Pr.recall("wearing", {}) == kept, "and the clothes came along"); mark("v_home")
+	ok(odd.is_empty(), "THE OWN ROOM IS UNTOUCHED %s" % str(odd)); ok(Pr.has("catch/test_of_visitor") and not Pr.has("catch/found_there") and not Pr.has("catch/test_of_host"), "nor what was found in it"); ok(found().has("codex/only_the_visitors"), "but the Grimoire remembers"); ok(section("counts").get("fish/test", 0) == counts.get("fish/test", 0), "no fish of theirs"); ok(Pr.recall("clothes", {}) == kept, "and the clothes came along"); mark("v_home")
 # Four are the most, everybody sees everybody, one goes, one is shown out, then the tower closes.
 func t_four() -> void:
 	var others := ["v1", "v2", "v3"]
@@ -310,9 +310,7 @@ func t_living() -> void:
 	if host: N("Aquarium")._on_tapped()
 	await step("tapped"); var lib = load("res://fishing/catch_library.gd"); var keep = lib.of_kind(1).filter(func(x): return x.is_wanted())[0]
 	if not host: E.catch_landed.emit(keep, Vector3(0, 1, -9)); rod.parted.emit(keep, Vector3(0, 1, -9), true)
-	await both("a keepsake for the room", func(): return not keep.is_wanted()); var clothes: Array = lib.all().filter(func(x): return x.kind == 3 and x.is_wanted())
-	if not host: E.catch_landed.emit(clothes[0], Vector3(0, 1, -9)); rod.parted.emit(clothes[0], Vector3(0, 1, -9), true); await secs(.5)
-	await secs(.5); ok(clothes[0].is_wanted() == host, "clothes for whoever caught them"); await step("clothes")
+	await both("a keepsake for the room", func(): return not keep.is_wanted())
 	# the tub
 	var tub = N("HotTub"); if not host: me().global_position = tub.to_global(Vector3(.3, .3, .1))
 	await both("somebody bathes", func(): return tub._bathers.size() == 2 and tub._bathers.values()[1].inside if host else tub._in_water); ok(host != tub._in_water, "and the other is dry"); if host: tub._duck_at = Vector2(-.6, .3); tub._duck_speed = Vector2.ZERO

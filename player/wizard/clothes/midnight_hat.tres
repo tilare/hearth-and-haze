@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"midnight_hat"
+slot = 3
+order = 22
+title = "The midnight hat"
+text = "Darker inside than it should be."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.192157, 0.298039, 0.580392, 1),
+&"hat_trim": Color(0.0941176, 0.156863, 0.337255, 1),
+&"hat_lining": Color(0.0745098, 0.121569, 0.270588, 1)
+})

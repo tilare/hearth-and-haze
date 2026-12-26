@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"moss_stripes"
+slot = 5
+order = 36
+title = "Moss and cream"
+text = "Warm, and nobody can see them. Almost nobody."
+dyes = Dictionary[StringName, Color]({
+&"pants": Color(0.219608, 0.313725, 0.184314, 1),
+&"sock": Color(0.270588, 0.4, 0.227451, 1),
+&"sock2": Color(0.886275, 0.843137, 0.705882, 1)
+})

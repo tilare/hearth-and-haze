@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WizardClothing" format=3]
+
+[ext_resource type="Script" path="res://player/wizard/wizard_clothing.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"straw_colored_hat"
+slot = 3
+order = 29
+title = "The hat for summer"
+text = "Not straw. It has been told that it looks like straw, and is trying."
+dyes = Dictionary[StringName, Color]({
+&"hat": Color(0.788235, 0.647059, 0.360784, 1),
+&"hat_trim": Color(0.490196, 0.227451, 0.168627, 1),
+&"hat_lining": Color(0.427451, 0.321569, 0.188235, 1)
+})
