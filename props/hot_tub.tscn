@@ -6,6 +6,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_things.res" id="made_tub_things"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_bench.res" id="made_tub_bench"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_duck.res" id="made_tub_duck"]
+[ext_resource type="PackedScene" path="res://props/tub_dome.tscn" id="dome_53"]
 [ext_resource type="Script" path="res://props/hot_tub.gd" id="1_tk5ip"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="2_1teen"]
 [ext_resource type="Shader" path="res://props/tub_water.gdshader" id="3_3rgwd"]
@@ -752,3 +753,5 @@ script = ExtResource("bump_script")
 tilt = 0.0
 sound = ExtResource("snd_bump_wood")
 volume_db = -15.0
+
+[node name="Dome" parent="." instance=ExtResource("dome_53")]

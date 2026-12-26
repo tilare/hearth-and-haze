@@ -104,7 +104,7 @@ func t_ward() -> void:
 			var s = d.scene.instantiate(); s.data = d; main.add_child(s); s.launch(Transform3D(q[1], q[0]), 1.0); var crossed := false; var caught := false; var t := 0.0
 			while is_instance_valid(s) and t < 14:
 				if (s.global_position.z > -5.75) != q[2]: crossed = true
-				if s._ward: caught = true
+				if s._film: caught = true
 				t += root.get_process_delta_time(); await process_frame
 			ok(not crossed, "%s does not pass from %s%s" % [d.id, "inside" if q[2] else "outside", ", caught" if caught else ""])
 			if d.id == &"ring": ok(caught, "the ring spread on the film")

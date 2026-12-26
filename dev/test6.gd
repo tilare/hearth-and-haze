@@ -8,9 +8,9 @@ func run() -> void:
 	E.remarked.connect(func(x): said.append(x)); E.codex_entry_found.connect(func(e): notes.append(str(e.id)))
 	await secs(.5)
 	if part == "codex":
-		ok(K.entries.size() == 89 and notes.is_empty(), "89 entries, nothing found on a fresh start: " + str(notes))
+		ok(K.entries.size() == 91 and notes.is_empty(), "91 entries, nothing found on a fresh start: " + str(notes))
 		var ids := {}; for e in K.entries: ids[e.id] = 1
-		ok(ids.size() == 89, "ids unique")
+		ok(ids.size() == 91, "ids unique")
 		# every name an entry waits for must be one the game can send
 		var known := ["puffed","dragon_puffed","beer_finished","joint_finished","hourglass_agreed","sobered","sobered_for_nothing","fire_out","fire_lit","seated","seated:hammock","seated:armchair","buzz:beer","buzz:joint","music","skull_impressed","plant_bloomed","plant_watered","cat_petted","cat_moved","cat_on_lap","cat_hunted","letter","trinket","shelf_full","raven_fed","raven_landed","plant_in_bloom","raven_here"]
 		for s in tr.library.shapes: known += ["smoke:%s"%s.id, "full:%s"%s.id, "thread:%s"%s.id, "found:"+s.progress_id()]
@@ -19,7 +19,7 @@ func run() -> void:
 		for i in main.find_children("*","Interactable",true,false): known.append("used:%s"%i.id)
 		for f in ResourceLoader.list_directory("res://pipeweed"): known.append("packed:"+f.get_basename())
 		for f in ResourceLoader.list_directory("res://records"): known.append("record:"+f.get_basename())
-		var later := 0; var bad := []; known = Array(known); known.append_array(["small_door", "train_called", "train_ridden", "portal_opened", "tub_soaked", "tub_splash", "recital", "jam", "constellation:own", "kettle_sang", "every_leaf", "picture", "ward_raised", "fish_kept", "keepsake", "keepsakes_all", "globe_full", "mirror_insult", "dressed", "wardrobe_full", "star_made", "sky_tapped", "egg_answered", "saw:dragon", "saw:witch", "saw:fireworks", "crystal_rung", "ship_blown", "bottle_whale", "land_statue", "land_waved", "land_weather", "eye_rolled", "drain_startled", "mandrake_woken", "teeth_answered", "tuesday_again", "storm_let_go", "storm_fed"])
+		var later := 0; var bad := []; known = Array(known); known.append_array(["small_door", "train_called", "train_ridden", "portal_opened", "tub_soaked", "tub_splash", "recital", "jam", "constellation:own", "kettle_sang", "every_leaf", "picture", "ward_raised", "fish_kept", "keepsake", "keepsakes_all", "globe_full", "mirror_insult", "dressed", "wardrobe_full", "star_made", "sky_tapped", "egg_answered", "saw:dragon", "saw:witch", "saw:fireworks", "crystal_rung", "ship_blown", "bottle_whale", "land_statue", "land_waved", "land_weather", "eye_rolled", "drain_startled", "mandrake_woken", "teeth_answered", "tuesday_again", "storm_let_go", "storm_fed", "dome_raised", "dome_popped", "dome_full", "cloud_released"])
 		for d in [["constellation","res://stars/constellations"],["melody","res://lute/melodies"],["sight","res://stars/sights"],["tea","res://tea/leaves"],["caught","res://fishing/catches"]]:
 			for f in ResourceLoader.list_directory(d[1]): known.append(d[0] + ":" + f.get_basename())
 		for e in K.entries:

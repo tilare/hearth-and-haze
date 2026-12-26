@@ -140,5 +140,16 @@ def fungi():
             for i in range(9):
                 a=i*2.4+rr.uniform(0,.5); u=rr.uniform(.22,.86); x=u*w; prof=spline([(q[0],q[1]) for q in cap[3:]][::-1],40); j=int(np.argmin(np.abs(prof[:,0]-x))); y=prof[j,1]; s=rr.uniform(.030,.055)*(1.2-.5*u); d=prof[min(j+2,40)]-prof[max(j-2,0)]; tilt=math.degrees(math.atan2(-d[1],d[0]))
                 F.put('cream',ball(s,(1,.42,1),14,8),(math.sin(a)*x,y,math.cos(a)*x),rot(0,math.degrees(a),0)@rot(tilt,0,0))
-terrace(); tub(); duck(); fungi()
+def bubble_ring():
+    # a ring on a curly stem, in a dish of suds, on the rim of the tub; the film in it is in props/tub_dome.tscn
+    T=Hero('bubble_ring'); T.put('brass',lathe([(0,0),(.058,0),(.066,.004),(.070,.012),(.066,.021),(.058,.020),(.052,.012),(0,.010)],30,44),tint=tone(.05))
+    for i in range(3): a=math.radians(i*120+30); T.put('brass',ball(.011,(1,.7,1),16,10),(math.sin(a)*.056,.003,math.cos(a)*.056))
+    rg=np.random.default_rng(6)
+    for i in range(26): a=rg.uniform(0,TAU); r=.046*math.sqrt(rg.random()); b=rg.uniform(.006,.0135); T.put('cream',ball(b,(1,.85,1),14,9),(math.sin(a)*r,.012+b*.35+.010*(1-r/.046),math.cos(a)*r),tint=(1.06,1.06,1.10))
+    T.put('brass',rope([(0,.008,0),(.006,.030,.001),(-.007,.052,0),(.004,.072,0),(0,.094,0)],lambda t:.0068-.0018*math.sin(t*math.pi),30)); T.put('brass',ball(.0105,(1,.85,1),18,12),(0,.088,0))
+    p=hoop(.076,.0072,64,1.0,14); T.put('brass',p,(0,.17,0),(90,0,0))
+    # a moon on top, two leaves where the stem meets the ring
+    T.put('brass',plate(crescent(.017),.005,.0014),(-.002,.266,-.0025),(0,0,-20)); T.put('brass',ball(.0062,(1,1,1),14,10),(0,.250,0))
+    for s in(-1,1): T.put('brass',rope([(0,.094,0),(s*.022,.090,0),(s*.040,.099,0),(s*.047,.113,0)],lambda t:.0050*(1-t)+.0012,16))
+terrace(); tub(); duck(); fungi(); bubble_ring()
 finish('terrace')

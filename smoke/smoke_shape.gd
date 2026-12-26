@@ -24,6 +24,10 @@ const FORM_SECONDS: float = 1.15
 ## Seconds in which smoke spreads and vanishes on the ward, and how much wider it gets.
 const SPLAT_SECONDS: float = 1.1
 const SPLAT_WIDTH: float = 1.3
+## What a cloud, or any other shape, adds to the haze under the dome when it comes apart there.
+const BECOMES_HAZE: float = 0.3
+const HAZE_OF_PUFF: float = 0.04
+const HAZE_OF_SHAPE: float = 0.08
 const HOOPS: Array[StringName] = [&"hoop_a", &"hoop_b"]
 
 @export var kind: Kind = Kind.RING
@@ -41,9 +45,10 @@ var _heading: float = 0.0
 var _decay: float = 0.0
 var _touched_fire: bool = false
 var _puffed: bool = false
-## The ward it ran into, and since when.
-var _ward: ArchWard
+## The film it ran into, and since when.
+var _film: SoapFilm
 var _splat: float = 0.0
+var _has_become_haze: bool = false
 var _hoop_sides: Dictionary[int, float] = {}
 var _material: ShaderMaterial
 
@@ -94,6 +99,8 @@ func _process(delta: float) -> void:
 	_animate()
 	_check_surroundings(delta)
 	_update_look()
+	if not _has_become_haze and _dissolve() > BECOMES_HAZE:
+		_become_haze()
 	if _dissolve() >= 1.0:
 		queue_free()
 
@@ -116,7 +123,7 @@ func swat(push: Vector3) -> void:
 func _move(delta: float) -> void:
 	_velocity *= exp(-DRAG * delta)
 	_drift = _drift.lerp(Wind.at(global_position), 1.0 - exp(-1.4 * delta))
-	if _ward:
+	if _film:
 		_flatten(delta)
 		return
 	var own: Vector3 = Vector3.UP * 0.03
@@ -132,25 +139,38 @@ func _move(delta: float) -> void:
 			own += Vector3(-sin(_heading), 0.25 * sin(_age * 1.7), -cos(_heading)) * 0.62 * flying
 			rotation = Vector3(0.12 * sin(_age * 1.7), _heading, 0.32 * flying)
 	var next: Vector3 = global_position + (_velocity + _drift + own) * delta
-	_meet_ward(next)
-	if _ward:
+	_meet_films(next)
+	if _film:
 		return
 	global_position = next
 	var grown: float = 0.2 + 0.8 * (1.0 - pow(1.0 - minf(_age / 1.1, 1.0), 3.0))
 	scale = Vector3.ONE * _size * grown * (1.0 + _age * 0.025)
 
 
-## The ward across the arch lets people through, but no smoke.
-func _meet_ward(next: Vector3) -> void:
-	var ward: ArchWard = get_tree().get_first_node_in_group(ArchWard.GROUP) as ArchWard
+## The ward across the arch and the dome over the tub let people through, but no smoke.
+func _meet_films(next: Vector3) -> void:
 	# A ring is thin, everything else reaches ahead of its middle.
 	var depth: float = (0.05 if hoop_radius() > 0.0 else BODY_RADIUS * 0.6) * scale.x
-	if ward and ward.holds_back(global_position, next, depth):
-		_ward = ward
-		ward.catch_smoke(Vector3(next.x, next.y, ward.global_position.z), hoop_radius(), is_mine)
+	for node: Node in get_tree().get_nodes_in_group(SoapFilm.GROUP):
+		var film: SoapFilm = node as SoapFilm
+		if film.holds_back(global_position, next, depth):
+			_film = film
+			film.catch_smoke(film.touching_point(next), hoop_radius(), is_mine)
+			return
 
 
-## Spreads out against the ward and is gone.
+## Under the dome over the tub nothing is lost.
+func _become_haze() -> void:
+	_has_become_haze = true
+	var amount: float = (HAZE_OF_PUFF if kind == Kind.PUFF else HAZE_OF_SHAPE) * _size / data.sizes.y
+	for node: Node in get_tree().get_nodes_in_group(SoapFilm.GROUP):
+		var film: SoapFilm = node as SoapFilm
+		if film.keeps(global_position):
+			film.take_in(global_position, amount, tint)
+			return
+
+
+## Spreads out against the film and is gone.
 func _flatten(delta: float) -> void:
 	_splat += delta
 	_velocity = Vector3.ZERO

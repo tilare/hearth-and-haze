@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/tub_dome.gd" id="script"]
+[ext_resource type="Script" path="res://props/rolling_cloud.gd" id="cloud_script"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="interactable"]
+[ext_resource type="Shader" path="res://props/tub_dome.gdshader" id="film"]
+[ext_resource type="Shader" path="res://props/tub_haze.gdshader" id="haze"]
+[ext_resource type="Shader" path="res://props/rolling_cloud.gdshader" id="cloud"]
+[ext_resource type="Shader" path="res://props/bubble_ring.gdshader" id="skin"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="noise"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bubble_ring.res" id="ring"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/dome_spread.wav" id="snd_spread"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ward_pop.wav" id="snd_pop"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/ward_cross.wav" id="snd_cross"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/dome_cloud.wav" id="snd_cloud"]
+
+[sub_resource type="ShaderMaterial" id="film_look"]
+render_priority = 1
+shader = ExtResource("film")
+
+[sub_resource type="SphereMesh" id="film_mesh"]
+radius = 1.32
+height = 2.64
+radial_segments = 112
+rings = 64
+
+[sub_resource type="ShaderMaterial" id="haze_look"]
+render_priority = -1
+shader = ExtResource("haze")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="SphereMesh" id="haze_mesh"]
+radius = 1.40
+height = 2.80
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="cloud_look"]
+render_priority = -1
+shader = ExtResource("cloud")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="BoxMesh" id="cloud_mesh"]
+
+[sub_resource type="ShaderMaterial" id="skin_look"]
+render_priority = 0
+shader = ExtResource("skin")
+
+[sub_resource type="QuadMesh" id="skin_mesh"]
+size = Vector2(0.15, 0.15)
+
+[sub_resource type="BoxShape3D" id="use_shape"]
+size = Vector3(0.26, 0.34, 0.26)
+
+[node name="Dome" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Film" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+visible = false
+material_override = SubResource("film_look")
+cast_shadow = 0
+extra_cull_margin = 0.2
+mesh = SubResource("film_mesh")
+
+[node name="Haze" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+visible = false
+material_override = SubResource("haze_look")
+cast_shadow = 0
+mesh = SubResource("haze_mesh")
+
+[node name="HazeLight" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+visible = false
+light_specular = 0.2
+omni_range = 3.6
+
+[node name="Cloud" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("cloud_look")
+cast_shadow = 0
+mesh = SubResource("cloud_mesh")
+script = ExtResource("cloud_script")
+
+[node name="Light" type="OmniLight3D" parent="Cloud"]
+light_specular = 0.2
+omni_range = 5.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Cloud"]
+stream = ExtResource("snd_cloud")
+volume_db = -6.0
+unit_size = 6.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="Ring" type="Node3D" parent="."]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0.842, 0.95, 0.842)
+
+[node name="Brass" type="MeshInstance3D" parent="Ring"]
+mesh = ExtResource("ring")
+
+[node name="RingSkin" type="MeshInstance3D" parent="Ring"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+material_override = SubResource("skin_look")
+cast_shadow = 0
+mesh = SubResource("skin_mesh")
+
+[node name="Aim" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.842, 1.12, 0.842)
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("interactable")
+id = &"tub_dome"
+prompt = "Blow a dome over the tub"
+reach = 2.5
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0.842, 1.11, 0.842)
+shape = SubResource("use_shape")
+
+[node name="SpreadSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("snd_spread")
+volume_db = -8.0
+unit_size = 4.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="PopSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("snd_pop")
+volume_db = -7.0
+unit_size = 4.0
+max_db = -4.0
+bus = &"Effects"
+
+[node name="CrossSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("snd_cross")
+volume_db = -14.0
+unit_size = 4.0
+max_db = -6.0
+bus = &"Effects"

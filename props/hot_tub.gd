@@ -105,6 +105,7 @@ var _in_water: bool:
 var _player: Player
 var _time: float = 0.0
 
+@onready var _dome: TubDome = $Dome
 @onready var _water_seats: Array[Node] = $WaterSeats.get_children()
 @onready var _edge: Seat = $EdgeSeat
 @onready var _bench: Seat = $BenchSeat
@@ -360,7 +361,7 @@ func _show(delta: float) -> void:
 	_surface.set_shader_parameter("rings", _rings)
 	_surface.set_shader_parameter("heat", heat)
 	_surface.set_shader_parameter("stir", _stir)
-	_surface.set_shader_parameter("rain", Climate.air.rain)
+	_surface.set_shader_parameter("rain", 0.0 if _dome.is_standing() else Climate.air.rain)
 	var bodies: PackedVector3Array = PackedVector3Array()
 	for bather: Bather in _bathers.values():
 		if bodies.size() < MOST_BATHERS:
@@ -377,10 +378,14 @@ func _show(delta: float) -> void:
 	var cold: float = clampf(0.55 + 0.45 * (1.0 - day) + 0.4 * Climate.air.snow, 0.0, 1.0)
 	_steam.emitting = heat > 0.08
 	_steam.amount_ratio = clampf(heat * cold, 0.05, 1.0)
-	_steam_look.set_shader_parameter("strength", smoothstep(0.05, 0.8, heat) * cold)
+	_steam_look.set_shader_parameter("strength", smoothstep(0.05, 0.8, heat) * cold * (1.0 - 0.85 * _dome.smoke_here()))
 	var sky: Color = Climate.look.horizon_color.lerp(Color.WHITE, 0.6) * lerpf(0.72, 1.0, day)
 	_steam_look.set_shader_parameter("tint", sky + Color(0.10, 0.055, 0.02) * heat * (1.0 - day))
 	_smoke.emitting = _flare > 0.3
+	# Under the dome the outdoors is hushed, but not what is in there.
+	var bus: StringName = &"Effects" if _dome.has_eyes_inside() else SoapFilm.OUTSIDE_BUS
+	if _bubbles.bus != bus:
+		_bubbles.bus = bus
 	var loud: float = lerpf(SILENT_DB, BUBBLES_DB, sqrt(heat))
 	_bubbles.volume_db = move_toward(_bubbles.volume_db, loud, delta * 30.0)
 

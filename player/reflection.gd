@@ -40,6 +40,8 @@ const CROUCH_LEAN: float = 0.5
 const SEATED: Vector2 = Vector2(0.58, 1.30)
 const SEAT_BELOW_EYES: float = 0.68
 const LYING_TILT: float = 1.13
+## Smaller than this, one does not fill a chair.
+const LOST_IN_SEAT: float = 0.5
 ## In a hammock: the eyes, the feet and the cloth compared to the eyes of the seat.
 const LYING_AT: Vector3 = Vector3(0.0, -0.03, 0.04)
 const LYING_FEET: Vector3 = Vector3(0.10, -0.10, -1.38)
@@ -108,6 +110,8 @@ var _body_yaw: float = 0.0
 var _lying: float = 0.0
 var _sitting: float = 0.0
 var _crossed: float = 0.0
+## How far the seat is below its eyes for somebody with folded legs.
+var _bottom: float = 0.0
 var _time: float = 0.0
 var _blink_in: float = 3.0
 var _blink: float = 0.0
@@ -190,19 +194,6 @@ func speak(mouth: float, rude: bool) -> void:
 	_anger = move_toward(_anger, 1.0 if rude else 0.0, get_process_delta_time() * 3.0)
 
 
-## How far it is from being the player's equal in size: 1 when the player is tiny.
-func _towering() -> float:
-	if _own_size() < 1.0:
-		return 0.0
-	return clampf(remap(state.size, 1.0, Player.TINY_SIZE, 0.0, 1.0), 0.0, 1.0)
-
-
-## A visitor who is tiny really is. The player's own reflection did not take any caps, except
-## where nobody else would fit.
-func _own_size() -> float:
-	return state.size if is_guest or state.seat and state.seat.for_the_tiny else 1.0
-
-
 func _item() -> HeldItem:
 	if is_guest:
 		return others.item if is_instance_valid(others.item) else null
@@ -226,7 +217,7 @@ func _copy_player(delta: float) -> void:
 		# The eyes went closer to something, the wizard did not.
 		eyes = state.feet + Vector3.UP * EYE_HEIGHT
 	elif state.walking:
-		# A tiny wizard has a reflection that did not take any caps.
+		# As if they were large; the body is scaled as a whole.
 		eyes.y = state.feet.y + (eyes.y - state.feet.y) / state.size
 	if _fresh or eyes.distance_to(_eyes_at) > 1.5:
 		_fresh = false
@@ -239,10 +230,14 @@ func _copy_player(delta: float) -> void:
 	_pitch = lerpf(_pitch, state.pitch, rate)
 	var seat: Seat = state.seat
 	var seated: bool = seat != null
-	_sitting = move_toward(_sitting, 1.0 if seated and not seat.lying and not seat.cross_legged else 0.0, delta * 1.1)
-	_crossed = move_toward(_crossed, 1.0 if seated and seat.cross_legged else 0.0, delta * 1.1)
-	_lying = move_toward(_lying, 1.0 if seated and seat.lying else 0.0, delta * 1.0)
+	# Somebody tiny on a large chair sits on the cushion like on a meadow.
+	var lost: bool = seated and state.size < LOST_IN_SEAT and not seat.for_the_tiny
+	var crossed: bool = seated and seat.cross_legged or lost
+	_sitting = move_toward(_sitting, 1.0 if seated and not seat.lying and not crossed else 0.0, delta * 1.1)
+	_crossed = move_toward(_crossed, 1.0 if crossed else 0.0, delta * 1.1)
+	_lying = move_toward(_lying, 1.0 if seated and seat.lying and not crossed else 0.0, delta * 1.0)
 	if seated:
+		_bottom = CROSSED_EYES if seat.cross_legged else LYING_CLOTH if seat.lying else SEAT_BELOW_EYES
 		_seat_at = seat.eye.global_position
 		_seat_yaw = seat.facing_yaw()
 		_body_yaw = lerp_angle(_body_yaw, _seat_yaw, 1.0 - exp(-TURN_RATE * delta))
@@ -262,7 +257,7 @@ func _copy_player(delta: float) -> void:
 	_body_yaw = lerp_angle(_body_yaw, goal, 1.0 - exp(-TURN_RATE * delta))
 
 
-## Speed over the floor. A tiny player hurries where the reflection strolls.
+## Speed over the floor.
 func _going() -> Vector2:
 	if not state.walking or state.adrift:
 		return Vector2.ZERO
@@ -271,16 +266,16 @@ func _going() -> Vector2:
 
 func _place_body(delta: float) -> void:
 	var floor_y: float = state.feet.y
-	var grown: float = SCALE * _own_size()
+	var grown: float = SCALE * state.size
 	var roll: float = sin(_time * 0.61) * SWAY * state.buzz * 2.0
 	var stand: Vector3 = Vector3(_eyes_at.x, floor_y, _eyes_at.z)
 	var facing: Basis = Basis(Vector3.UP, _body_yaw)
 	var sat: float = smoothstep(0.0, 1.0, _sitting)
 	var lay: float = smoothstep(0.0, 1.0, _lying)
 	var ahead: Vector3 = Basis(Vector3.UP, _seat_yaw) * Vector3.FORWARD
-	var place_at: Vector3 = stand.lerp(_seat_at + (ahead * SEATED.x + Vector3.DOWN * SEATED.y) * _own_size(), sat)
+	var place_at: Vector3 = stand.lerp(_seat_at + (ahead * SEATED.x + Vector3.DOWN * SEATED.y) * state.size, sat)
 	if _crossed > 0.0:
-		var bottom: Vector3 = _seat_at + Vector3.DOWN * CROSSED_EYES
+		var bottom: Vector3 = _seat_at + Vector3.DOWN * _bottom
 		place_at = place_at.lerp(bottom, smoothstep(0.0, 1.0, _crossed))
 		floor_y = place_at.y
 	var turn: Basis = facing * Basis.from_euler(Vector3(LYING_TILT * lay, 0.0, roll * 0.4))
@@ -290,9 +285,9 @@ func _place_body(delta: float) -> void:
 	_body.global_transform = Transform3D(turn.scaled(Vector3.ONE * grown), place_at)
 	_pose.floor_y = floor_y if lay < 0.5 else -INF
 	_body.swing.floor_y = floor_y
-	_body.swing.size = _own_size()
+	_body.swing.size = state.size
 	_body.swing.gravity = 1.0 - lay
-	_body.swing.seat_y = _seat_at.y - SEAT_BELOW_EYES * _own_size() if sat > 0.6 else _seat_at.y - LYING_CLOTH if lay > 0.8 else -INF
+	_body.swing.seat_y = _seat_at.y - SEAT_BELOW_EYES * state.size if sat > 0.6 else _seat_at.y - LYING_CLOTH if lay > 0.8 else -INF
 	_body.swing.lying = lay > 0.8
 	_pose.stretched = lay
 	if lay > 0.0:
@@ -304,18 +299,17 @@ func _place_body(delta: float) -> void:
 		crouch = clampf((EYE_HEIGHT - (_eyes_at.y - floor_y)) / 0.7, 0.0, 1.0)
 	_pose.drop = lerpf(_pose.drop, crouch * CROUCH_DROP, 1.0 - exp(-12.0 * delta))
 	_pose.lean = lerpf(_pose.lean, crouch * CROUCH_LEAN, 1.0 - exp(-12.0 * delta))
-	# It looks down at somebody that small.
-	var pitch: float = lerpf(_pitch, -0.95, _towering() * 0.85)
-	var nod: float = clampf(pitch, NOD.x, NOD.y)
+	var nod: float = clampf(_pitch, NOD.x, NOD.y)
 	var turned: float = clampf(angle_difference(_body_yaw, _yaw), -1.2, 1.2)
 	_pose.head = Vector3(nod + _pose.lean * 0.9 - 0.75 * lay, turned, roll)
-	_pose.gaze = Vector2(_pupils.x * GLANCE.x, clampf(pitch - nod, -0.45, 0.45) + _pupils.y * GLANCE.y)
+	_pose.gaze = Vector2(_pupils.x * GLANCE.x, clampf(_pitch - nod, -0.45, 0.45) + _pupils.y * GLANCE.y)
 
 
 ## The clip that goes with what the player does.
 func _move(_delta: float) -> void:
 	var going: Vector2 = _going()
-	var speed: float = going.length()
+	# Short legs take quicker steps.
+	var speed: float = going.length() / sqrt(state.size)
 	if state.adrift or _crossed > 0.35:
 		_body.play(&"Sit_Floor_Idle")
 	elif _sitting > 0.35:
@@ -324,7 +318,7 @@ func _move(_delta: float) -> void:
 		_body.play(&"Jump_Idle")
 	elif speed > WALKS_ABOVE:
 		var ahead: Vector2 = Vector2(-sin(_body_yaw), -cos(_body_yaw))
-		var way: float = 1.0 if going.dot(ahead) >= -0.05 * speed else -1.0
+		var way: float = 1.0 if going.dot(ahead) >= -0.05 * going.length() else -1.0
 		if speed > RUNS_ABOVE and way > 0.0:
 			_body.play(&"Running_A", clampf(speed / RUN_PACE, 0.75, 1.2))
 		else:
@@ -339,8 +333,8 @@ func _fill_hands(lips: Transform3D) -> void:
 	var delta: float = get_process_delta_time()
 	lips = lips.orthonormalized()
 	lips_at = lips.origin
-	# A tiny visitor holds tiny things.
-	var tiny: Vector3 = Vector3.ONE * _own_size()
+	# A tiny wizard holds tiny things.
+	var tiny: Vector3 = Vector3.ONE * state.size
 	lips.basis = lips.basis.scaled(tiny)
 	var casting: bool = wand != null and wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
 	var reading: bool = book != null and book.is_visible_in_tree()
@@ -354,9 +348,7 @@ func _fill_hands(lips: Transform3D) -> void:
 	_pose.purse = lifted if item is Smokable else 0.0
 	var across: bool = casting or item != null and not item is Lute and not reading
 	_body.swing.aside = move_toward(_body.swing.aside, 1.0 if across else 0.0, delta * 3.0)
-	if _towering() > 0.05:
-		_hands_on_hips()
-	elif _lying > 0.0:
+	if _lying > 0.0:
 		_hands_on_belly()
 	var chest: Transform3D = Transform3D(_body.global_basis.orthonormalized().scaled(tiny), _body.global_transform * CHEST)
 	var eyes: Transform3D = (others.global_transform if is_guest else player.view()).affine_inverse()
@@ -369,14 +361,7 @@ func _fill_hands(lips: Transform3D) -> void:
 
 
 func _rests_hand() -> float:
-	return 1.0 if _towering() > 0.5 or _lying > 0.4 else 0.0
-
-
-## How one stands before somebody so small.
-func _hands_on_hips() -> void:
-	for side: int in 2:
-		var out: float = -1.0 if side == WizardPose.LEFT else 1.0
-		_grab(side, _body.global_transform * Vector3(out * 0.27, 0.79, -0.03), _body.global_basis * Vector3(-out * 0.4, 0.5, 0.6))
+	return 1.0 if _lying > 0.4 else 0.0
 
 
 ## In the hammock there is nothing for them to do.
@@ -392,7 +377,7 @@ func _hold(item: HeldItem, chest: Transform3D, eyes: Transform3D, lips: Transfor
 	var at: Transform3D = chest * (rest if settled else eyes * item.global_transform)
 	var squeeze: float = 1.0
 	var size: float = ITEM_SCALE
-	var grown: float = _own_size()
+	var grown: float = state.size
 	var to_lips: Transform3D = at
 	if item is LongPipe:
 		# The stem is shorter than the player's, or the arm could not reach the bowl.
@@ -436,7 +421,7 @@ func _hold(item: HeldItem, chest: Transform3D, eyes: Transform3D, lips: Transfor
 	at.origin += _body.global_basis * Vector3(0.1, -0.4, 0.25) * _stowed
 	_held.place(at, squeeze)
 	_held.display(watched and _stowed < 0.9)
-	if _stowed < 0.5 and _towering() < 0.5:
+	if _stowed < 0.5:
 		var hand: Transform3D = at
 		# The bowl comes closer when the stem is shortened, and the hand with it.
 		hand.origin += at.basis.z * PIPE_BOWL * (1.0 - squeeze)

@@ -562,6 +562,20 @@ jobs.tub = () => {
   // pressed, and let go
   out('duck_squeak', .8, .3, b => { let p = 0; mix(b, mono(.24, t => { p += (760 + 520 * ease(t / .1) - 260 * ease((t - .1) / .14) + 24 * Math.sin(TAU * 31 * t)) / SR; const q = p % 1; return ((q < .34 ? 1 : -.52) * .6 + .5 * Math.sin(TAU * p) + .10 * nz()) * hump(t, 0, .03, .24); }), .02, .8); let r = 0; mix(b, mono(.2, t => { r += (640 + 330 * t / .2) / SR; return (Math.sin(TAU * r) + .4 * Math.sin(2 * TAU * r) + .5 * nz()) * hump(t, 0, .07, .2); }), .34, .3); b.forEach(x => lp(x, 4200)); }, .06, .3);
 };
+// The dome over the tub: a long breath into a film that swells and closes on the wood; and all that smoke, rolling away.
+jobs.dome = () => {
+  const { hump, air, out, bubble, ease } = kit27();
+  out('dome_spread', 3.0, .46, b => {
+    mix(b, air(1.7, t => .9 * hump(t, 0, .9, 1.7), t => 420 + 760 * ease(t / 1.4), 1.5), 0, 1);
+    { let p = 0; mix(b, mono(1.8, t => { p += (92 + 120 * ease(t / 1.5) + 9 * Math.sin(TAU * 5.1 * t)) / SR; return (Math.sin(TAU * p) + .3 * Math.sin(2.01 * TAU * p)) * (.7 + .3 * nz()) * hump(t, 0, 1.0, 1.8); }), 0, .30); }
+    { let p = 0; mix(b, mono(1.4, t => { p += (68 + 20 * Math.sin(TAU * 4.4 * t) * Math.exp(-t * 2.6)) / SR; return (Math.sin(TAU * p) + .3 * Math.sin(1.5 * TAU * p)) * Math.min(1, t * 20) * Math.exp(-t * 3.2); }), 1.5, .8); }
+    for (let k = 0; k < 14; k++) mix(b, bubble(500 + rnd() * 1300, .03 + rnd() * .05), .1 + rnd() * 1.7, .12 * (.3 + rnd()), rnd() - .5);
+  }, .16, .6);
+  out('dome_cloud', 11, .42, b => {
+    for (const [side, f, w] of [[-.6, 1, 1.0], [.6, 1.17, 1.3], [0, .62, .8]]) mix(b, lp(air(10.4, t => .8 * hump(t, 0, 2.4, 10.4) * (.70 + .30 * Math.sin(TAU * w * .33 * t + side * 4)), t => f * (190 + 420 * hump(t, 0, 3.2, 10.4) + 60 * Math.sin(TAU * .4 * w * t)), 1.1), 1500), 0, 1, side);
+    let p = 0; mix(b, mono(5, t => { p += (46 - 3 * t) / SR; return Math.sin(TAU * p) * hump(t, 0, 1.6, 5); }), .3, .5);
+  }, .2, .9);
+};
 // The portal: the air tears and water rushes to the edge, a deep loop from behind it, a splash, and it closes like a drain.
 jobs.portal = () => {
   const { hump, air, out, bubble, ease } = kit27();

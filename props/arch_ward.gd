@@ -1,11 +1,10 @@
 class_name ArchWard
-extends Node3D
+extends SoapFilm
 ## A film of magic across the balcony arch. While it stands, the weather stays outside:
 ## its sounds are hushed, the draft stops and leaves slide off. People walk through it,
 ## smoke does not. It stays until it is taken down.
 ## Raised and popped at a touchstone beside the arch, so that nobody is asked about it on the way to the balcony.
 
-const GROUP: StringName = &"ward"
 const STATE: StringName = &"ward"
 const KEY: String = "ward"
 const RIPPLES: int = 12
@@ -26,15 +25,6 @@ const RESTING_RUNES: float = 0.62
 const IDLE_GLOW: float = 0.26
 const FOCUSED_GLOW: float = 0.85
 
-## How the outdoors sounds behind the film: about a quarter as loud, without its edges.
-## Thunder keeps its weight and loses its crack.
-const OUTSIDE_BUS: StringName = &"Outside"
-const THUNDER_BUS: StringName = &"Thunder"
-const HUSHED_DB: float = -10.0
-const HUSHED_HZ: float = 2600.0
-const RUMBLE_DB: float = -4.0
-const RUMBLE_HZ: float = 380.0
-const OPEN_HZ: float = 20000.0
 ## Meters around the film within which the sound changes over.
 const THRESHOLD: float = 0.35
 
@@ -91,7 +81,6 @@ var _stone_glow: float = IDLE_GLOW
 
 
 func _ready() -> void:
-	add_to_group(GROUP)
 	_touches.resize(RIPPLES)
 	for index: int in _leaves.get_child_count():
 		_leaf_from.append(Vector3.ZERO)
@@ -113,7 +102,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Wind.sealed = 0.0
-	_hear(0.0)
+	super()
 
 
 func _process(delta: float) -> void:
@@ -133,8 +122,6 @@ func _process(delta: float) -> void:
 	_show(eye)
 
 
-## Whether the film stops smoke that is about to move from one place to another.
-## `depth` is how far the smoke reaches ahead of its middle.
 func holds_back(from: Vector3, to: Vector3, depth: float) -> bool:
 	if not up or _burst > 0.0 or _spread < 0.5:
 		return false
@@ -145,7 +132,10 @@ func holds_back(from: Vector3, to: Vector3, depth: float) -> bool:
 			or start.z * end.z < 0.0 and absf(end.x) < HALF_WIDTH
 
 
-## Smoke spreads out on the film. Rings leave a ring of light of their own size.
+func touching_point(place: Vector3) -> Vector3:
+	return Vector3(place.x, place.y, global_position.z)
+
+
 func catch_smoke(point: Vector3, radius: float, is_own: bool = true) -> void:
 	touch(point, 0.95, radius)
 	touch(point, 0.5)
@@ -321,20 +311,6 @@ func _move_leaves(delta: float) -> void:
 			if height < 0.01 or not up:
 				_leaf_time[index] = -1.0
 		leaf.visible = _leaf_time[index] >= 0.0
-
-
-func _hear(hush: float) -> void:
-	_muffle(OUTSIDE_BUS, HUSHED_DB * hush, OPEN_HZ * pow(HUSHED_HZ / OPEN_HZ, hush), hush > 0.001)
-	_muffle(THUNDER_BUS, RUMBLE_DB * hush, OPEN_HZ * pow(RUMBLE_HZ / OPEN_HZ, hush), hush > 0.001)
-
-
-## The low-pass filter is the first effect of both buses, in default_bus_layout.tres.
-func _muffle(bus: StringName, db: float, cutoff: float, filtered: bool) -> void:
-	var index: int = AudioServer.get_bus_index(bus)
-	AudioServer.set_bus_volume_db(index, db)
-	(AudioServer.get_bus_effect(index, 0) as AudioEffectFilter).cutoff_hz = cutoff
-	if AudioServer.is_bus_effect_enabled(index, 0) != filtered:
-		AudioServer.set_bus_effect_enabled(index, 0, filtered)
 
 
 func _show(eye: Vector3) -> void:

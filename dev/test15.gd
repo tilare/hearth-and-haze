@@ -137,6 +137,11 @@ func t_curios() -> void:
 func t_train() -> void:
 	var t = N("Railway"); var cx = root.get_node("Codex"); var seen := []; cx.moment_passed.connect(func(m): seen.append(m)); var said := []; E.remarked.connect(func(x): said.append(x)); t._process(.01)
 	ok(t.stretches.size() == 6 and t.holes.size() == 3, "six stretches"); ok(t.stage == 0 and absf(t.along - t._stop_at()) < .01, "it waits at the station"); ok(t.TAIL >= t.cars[3].behind + .07 and t._leaves_at(0) < t._length(0) - .1, "room to turn inside the wall")
+	# rails under all of it
+	for q in [[0,"rail_station"],[2,"rail_shelf"],[4,"rail_mantel"]]:
+		var spots := {}; for v in load("res://assets/models/wizard_props/%s.res" % q[1]).get_faces(): spots[Vector2i(roundi(v.x*20), roundi(v.z*20))] = 1
+		var gaps := 0; for i in range(int(t.holes[q[0]/2].x*100), int(t.holes[q[0]/2].y*100)): var p: Vector3 = t.stretches[q[0]][i]; var c := Vector2i(roundi(p.x*20), roundi(p.z*20)); gaps += int(not range(9).any(func(n): return spots.has(c+Vector2i(n%3-1, n/3-1))))
+		ok(gaps == 0, "%s: %d places without" % [q[1], gaps])
 	# nothing in the way of the cars, wherever they are in the room
 	var tris := []; for m in main.get_node("TowerRoom").find_children("*","MeshInstance3D",true,false):
 		if not m.mesh or not m.is_visible_in_tree() or "Railway/" in str(m.get_path()) or "Structure/Seam" in str(m.get_path()) or "Cobweb" in str(m.name): continue
@@ -194,3 +199,51 @@ func t_slip() -> void:
 			pl.global_position = s[1]; pl.velocity = Vector3.ZERO; pl.rotation.y = deg_to_rad(d); pl._head.rotation.y = 0.0; await secs(5.0)
 			var p: Vector3 = pl.position; var r: float = Vector2(p.x, p.z).length(); if p.y < -.25 or p.z > -5.0 and r > 5.75 or p.z < -10.0: bad.append([d, p.snapped(V3(.01,.01,.01))])
 		ok(bad.is_empty(), "%s: nobody gets out %s" % [s[0], bad])
+
+# The dome over the tub: raised by wand, keeps smoke, weather and noise apart, fills up, pops into a cloud.
+# The high shelf: nothing in the way of the train, titles that fit, and residents who are glad to see it.
+func t_shelf() -> void:
+	var shelf = root.find_child("HighShelf", true, false); var folk = get_first_node_in_group("shelf_folk"); var r = get_first_node_in_group("railway"); var bad := []
+	for i in 6:
+		for v in shelf.get_node("Segment%d" % (i+1)).mesh.get_faces(): if v.y > .002 and (v.z > .16 or v.z < -.2 or absf(v.x) > .70 or v.y > .44): bad.append([i, v])
+	ok(bad.is_empty(), "everything keeps to its place %s" % [bad.slice(0,3)]); var n := 0
+	for l in shelf.find_children("Title*", "Label3D", true, false):
+		n += 1; if l.get_aabb().size.x > .26 or l.get_aabb().size.y > .06 or l.visibility_range_end <= 0: bad.append(l.text)
+	ok(bad.is_empty(), "titles fit %s" % [bad])
+	ok(n == 95, "all the titles, %d" % n); ok(folk.get_child_count() == 8, "eight residents"); await secs(1); var put: Array = folk.get_children().map(func(m): return m.position)
+	r.send(); var glad := {}; var cam := Camera3D.new(); root.add_child(cam); cam.global_position = V3(-3.6,3.2,.4); cam.make_current(); var t0 := 0.0; var far := 0.0
+	while glad.size() < 7 and t0 < 60:
+		await secs(.1); t0 += .1
+		for i in 8:
+			far = maxf(far, folk.get_child(i).position.distance_to(put[i]))
+			if folk.joy_of(i) > .9: glad[i] = 1
+	ok(glad.size() == 7, "all but the sleeper hop: %s" % [glad.keys()]); ok(far < .02, "on the spot, %.3f" % far); cam.queue_free()
+func t_dome() -> void:
+	var t = N("HotTub"); var d = t.get_node("Dome"); var cx = root.get_node("Codex"); var W = root.get_node("Wind"); var P = root.get_node("Progress"); var C = root.get_node("Climate"); C.speed = 0; var seen := []; cx.moment_passed.connect(func(m): seen.append(str(m)))
+	var bus := AudioServer.get_bus_index("Outside"); var use_it = d.get_node("Interactable"); var tricks = pl.get_node("Head/Camera/Mouth")
+	pl.global_position = t.to_global(V3(0,.2,.2)); await secs(1); ok(not d.up and d._film.visible == false, "none at first"); use_it.interact(); await secs(3.5)
+	ok(d.up and d._spread == 1.0 and cx.holds(&"tub_dome") and "dome_raised" in seen, "raised by the wand"); ok(use_it.prompt == "Pop the dome", use_it.prompt); await secs(1); ok(AudioServer.get_bus_volume_db(bus) < -9 and t._bubbles.bus == &"Effects", "hushed, but not the water")
+	ok(W.at(t.to_global(V3(.3,1.5,0))).length() < .1 and W.at(t.to_global(V3(0,3.5,0))).length() > .15, "no wind in there")
+	var eye := Transform3D(Basis.looking_at(V3(-.4,.1,-1)), t.to_global(V3(0,1.5,0))); var plum := Color(.77,.54,.84); var out := []
+	for i in 9:
+		for s in 3: tricks.blow(tricks.puff, 1.0, plum, eye.rotated_local(Vector3.UP, i*1.3+s))
+		for k in 40:
+			await secs(.1)
+			for s in get_nodes_in_group(&"smoke"): if t.to_local(s.global_position).distance_to(d.MIDDLE) > d.RADIUS + .02: out.append(s.global_position)
+		if i == 0: ok(d.haze > .08 and d.haze < .16, "one breath is %.3f" % d.haze)
+	ok(out.is_empty(), "no smoke gets out %s" % [out.slice(0,3)]); ok(d.haze > .95 and "dome_full" in seen, "full after nine: %.2f" % d.haze); var c: Color = d._mean_color(); ok(absf(c.r-plum.r)+absf(c.g-plum.g)+absf(c.b-plum.b) < .03, "in the color of the smoke %s" % c)
+	d.take_in(t.to_global(V3(0,1.5,0)), .3, Color(.56,.9,.86)); await secs(15); c = d._mean_color(); ok(c.g > .56 and c.g < .8, "another color mixes in %s" % c)
+	# from outside, smoke stays outside
+	var there: Vector3 = t.to_global(V3(0,1.6,2.6)); var s0 = tricks.blow(tricks.puff, 1.0, Color.WHITE, Transform3D(Basis.looking_at(t.to_global(V3(0,1.6,0))-there), there)); var near := 9.0
+	for k in 40:
+		await secs(.05)
+		if is_instance_valid(s0): near = minf(near, t.to_local(s0.global_position).distance_to(d.MIDDLE))
+	ok(near > d.RADIUS - .02, "nor in %.2f" % near)
+	P.saving.emit(); ok(P.recall("tub_dome", false) and P.recall("tub_haze", 0.0) > .95, "remembered")
+	pl.global_position = V3(0,.02,-7); await secs(1.5); ok(AudioServer.get_bus_volume_db(bus) > -1 and t._bubbles.bus == &"Outside", "outside it is loud"); pl.global_position = t.to_global(V3(0,.2,.2)); await secs(.5)
+	use_it.interact(); await secs(2.0); ok(not d.up and "cloud_released" in seen and d._cloud.visible, "popped, and the cloud is out"); ok(W.calm.w == 0.0 and not cx.holds(&"tub_dome"), "the wind is back"); var o: Vector3 = d._cloud.OUT; var last := 9.0; var falls := true
+	while d._cloud._time > 0 and d._cloud._time < 40.0:
+		await secs(.5); var b: Vector4 = d._cloud._balls[4]; falls = falls and b.y < last + .9; last = b.y
+		if d._cloud._time > 14 and d._cloud._time < 15: ok(V3(b.x,0,b.z).dot(o) > 6 and b.y < -2, "over the railing and down %s" % b)
+	ok(falls, "never back up"); await secs(6); ok(not d._cloud.visible, "gone"); ok(d._shown == 0.0 and d.haze == 0.0, "nothing left in the tub")
+	use_it.interact(); await secs(3.5); use_it.interact(); await secs(2.5); ok(seen.count("cloud_released") == 1 and not d._cloud.visible, "an empty dome only pops"); ok(AudioServer.get_bus_volume_db(bus) > -1, "loud again")

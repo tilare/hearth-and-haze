@@ -1,0 +1,1310 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_0.res" id="r1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_lights_0.res" id="r2"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="r3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_1.res" id="r4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_lights_1.res" id="r5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_glass_1.res" id="r6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_2.res" id="r7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_glass_2.res" id="r8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_3.res" id="r9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_glass_3.res" id="r10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_4.res" id="r11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_lights_4.res" id="r12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_5.res" id="r13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_lights_5.res" id="r14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/shelf_glass_5.res" id="r15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="r16"]
+[ext_resource type="Script" path="res://room/shelf_folk.gd" id="r17"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_host.res" id="r18"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_keeper.res" id="r19"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_post.res" id="r20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_nap.res" id="r21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_straw.res" id="r22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_reader.res" id="r23"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_cook.res" id="r24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/folk_lady.res" id="r25"]
+
+[node name="HighShelf" type="Node3D"]
+
+[node name="Segment1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.793353, 0, 0.608761, 0, 1, 0, -0.608761, 0, -0.793353, -3.22644, 2.92, 4.20477)
+mesh = ExtResource("r1")
+
+[node name="Lights" type="MeshInstance3D" parent="Segment1"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r2")
+
+[node name="Title1" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.633433, 0.129539, 0.124984)
+visibility_range_end = 2.2
+pixel_size = 0.000309323
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Soup: A Memoir"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.591317, 0.110879, 0.120283)
+visibility_range_end = 2.2
+pixel_size = 0.000264766
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Fog, Collected"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.550104, 0.0846389, 0.114547)
+visibility_range_end = 2.2
+pixel_size = 0.000198561
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Gravity I: Down"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.51543, 0.120156, 0.113892)
+visibility_range_end = 2.2
+pixel_size = 0.00024818
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Gravity II: Still Down"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.481758, 0.102511, 0.12128)
+visibility_range_end = 2.2
+pixel_size = 0.000201585
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Sitting, Advanced"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.4368, 0.0963341, 0.112156)
+visibility_range_end = 2.2
+pixel_size = 0.000282498
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Toads-in-Law"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.394466, 0.133886, 0.117059)
+visibility_range_end = 2.2
+pixel_size = 0.000282685
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Beards of the North"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.363122, 0.124588, 0.110331)
+visibility_range_end = 2.2
+pixel_size = 0.000253894
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Lids"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.325009, 0.10929, 0.109327)
+visibility_range_end = 2.2
+pixel_size = 0.000292287
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Knots & Regrets"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment1"]
+transform = Transform3D(0.156434, 0.987688, 0, -0.987688, 0.156434, 0, 0, 0, 1, -0.287163, 0.123651, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.00011139
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Naps of the Great Wizards"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment1"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.999391, 0.235492, 0.02, 0.119091)
+visibility_range_end = 2.2
+pixel_size = 0.000203315
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Moss, and How to Wait"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment1"]
+transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, 0.238771, 0.0578, 0.114046)
+visibility_range_end = 2.2
+pixel_size = 0.000195313
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Cheese for Beginners"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title13" type="Label3D" parent="Segment1"]
+transform = Transform3D(0.997564, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, 0.997564, 0.232893, 0.0896, 0.114769)
+visibility_range_end = 2.2
+pixel_size = 0.000186228
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Bees: Their Opinions"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title14" type="Label3D" parent="Segment1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.432, 0.088795, 0.0951)
+visibility_range_end = 2.2
+pixel_size = 0.000208281
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Upper Shelf Inn"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title15" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.522, 0.09956, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000218968
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Mice I Have Owed"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title16" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.561, 0.1125, 0.1116)
+visibility_range_end = 2.2
+pixel_size = 0.000127871
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Timetables (Fiction)"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title17" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.6, 0.1375, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000208939
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Where Is My Other Sock"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title18" type="Label3D" parent="Segment1"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.637, 0.12, 0.1186)
+visibility_range_end = 2.2
+pixel_size = 0.000290625
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Doors, Shut"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Segment2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.608761, 0, 0.793353, 0, 1, 0, -0.793353, 0, -0.608761, -4.20477, 2.92, 3.22644)
+mesh = ExtResource("r4")
+
+[node name="Lights" type="MeshInstance3D" parent="Segment2"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r5")
+
+[node name="Glass" type="MeshInstance3D" parent="Segment2"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r6")
+
+[node name="Title1" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.376878, 0.126111, 0.107461)
+visibility_range_end = 2.2
+pixel_size = 0.000179177
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Weather I Caused"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.3323, 0.119476, 0.108363)
+visibility_range_end = 2.2
+pixel_size = 0.000190195
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Smoke Without Mirrors"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.29127, 0.114589, 0.11845)
+visibility_range_end = 2.2
+pixel_size = 0.000191537
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Ponds of Distinction"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.244006, 0.123204, 0.113625)
+visibility_range_end = 2.2
+pixel_size = 0.00022406
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Hats & What Is Under Them"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.196669, 0.128948, 0.10637)
+visibility_range_end = 2.2
+pixel_size = 0.000179615
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "A Short History of Later"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.155999, 0.098962, 0.117127)
+visibility_range_end = 2.2
+pixel_size = 0.000217653
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Potions I Regret"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.124971, 0.129696, 0.11077)
+visibility_range_end = 2.2
+pixel_size = 0.000260146
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Candle That Knew"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.0918356, 0.127629, 0.114838)
+visibility_range_end = 2.2
+pixel_size = 0.000241777
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Owls, Mostly"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.0444186, 0.0960777, 0.110382)
+visibility_range_end = 2.2
+pixel_size = 0.000146998
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Index of Things Mislaid"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment2"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.00493293, 0.119209, 0.119338)
+visibility_range_end = 2.2
+pixel_size = 0.00026568
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Porridge & Destiny"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 0.04725, 0.1054)
+visibility_range_end = 2.2
+pixel_size = 0.000239495
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "dusk, fresh"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.262, 0.105315, 0.0951)
+visibility_range_end = 2.2
+pixel_size = 0.000247031
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Cheese & Loan"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title13" type="Label3D" parent="Segment2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425, 0.084665, 0.0951)
+visibility_range_end = 2.2
+pixel_size = 0.000198594
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Post, Eventually"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title14" type="Label3D" parent="Segment2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.585, 0.097055, 0.0951)
+visibility_range_end = 2.2
+pixel_size = 0.000227656
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Hats (Small)"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Segment3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.382683, 0, 0.92388, 0, 1, 0, -0.92388, 0, -0.382683, -4.89656, 2.92, 2.02822)
+mesh = ExtResource("r7")
+
+[node name="Glass" type="MeshInstance3D" parent="Segment3"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r8")
+
+[node name="Title1" type="Label3D" parent="Segment3"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.631385, 0.136463, 0.11874)
+visibility_range_end = 2.2
+pixel_size = 0.000344683
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Holes, an Overview"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment3"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.585297, 0.0882006, 0.12082)
+visibility_range_end = 2.2
+pixel_size = 0.000163356
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Trains That Were Me"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment3"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.549628, 0.136944, 0.116664)
+visibility_range_end = 2.2
+pixel_size = 0.000255688
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Dust"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment3"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.513215, 0.107561, 0.110036)
+visibility_range_end = 2.2
+pixel_size = 0.000420559
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "(Missing)"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01175, 0.0558, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Teeth"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01175, 0.1193, 0.0858)
+visibility_range_end = 2.2
+pixel_size = 0.000103125
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Socks (l)"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01175, 0.1828, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Ideas"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06725, 0.0558, 0.1218)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Naps"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06725, 0.1193, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Dust"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06725, 0.1828, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Sparks"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12275, 0.0558, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Ok"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12275, 0.1193, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.000103125
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Not ok"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title13" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12275, 0.1828, 0.0858)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Bread"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title14" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17825, 0.0558, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Bees"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title15" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17825, 0.1193, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "?"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title16" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17825, 0.1828, 0.0758)
+visibility_range_end = 2.2
+pixel_size = 0.0001375
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "More ?"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title17" type="Label3D" parent="Segment3"]
+transform = Transform3D(0.99863, 0, -0.052336, 0, 1, 0, 0.052336, 0, 0.99863, 0.384262, 0.022, 0.114081)
+visibility_range_end = 2.2
+pixel_size = 0.000222565
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Everything, Abridged"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title18" type="Label3D" parent="Segment3"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 0.391474, 0.0628, 0.117023)
+visibility_range_end = 2.2
+pixel_size = 0.000255496
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Some of the Rest"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title19" type="Label3D" parent="Segment3"]
+transform = Transform3D(0.997564, 0, -0.0697565, 0, 1, 0, 0.0697565, 0, 0.997564, 0.384163, 0.0946, 0.109971)
+visibility_range_end = 2.2
+pixel_size = 0.00024375
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Errata"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title20" type="Label3D" parent="Segment3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 0.0525, 0.1074)
+visibility_range_end = 2.2
+pixel_size = 0.000351562
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "pond, one"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Segment4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.130526, 0, 0.991445, 0, 1, 0, -0.991445, 0, -0.130526, -5.25466, 2.92, 0.691789)
+mesh = ExtResource("r9")
+
+[node name="Glass" type="MeshInstance3D" parent="Segment4"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r10")
+
+[node name="Title1" type="Label3D" parent="Segment4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.01, 0.0656)
+visibility_range_end = 2.2
+pixel_size = 0.000103125
+shaded = true
+modulate = Color(0.165, 0.125, 0.157, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "the Reasonable Voyage"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.211228, 0.134139, 0.115548)
+visibility_range_end = 2.2
+pixel_size = 0.000236015
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Sails, a Love Story"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.255953, 0.142156, 0.115668)
+visibility_range_end = 2.2
+pixel_size = 0.00029702
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Sea: Against"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.291012, 0.106576, 0.118776)
+visibility_range_end = 2.2
+pixel_size = 0.000312531
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Maps of Here"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.324882, 0.111754, 0.110621)
+visibility_range_end = 2.2
+pixel_size = 0.000249063
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Tides & Excuses"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.366222, 0.116905, 0.116874)
+visibility_range_end = 2.2
+pixel_size = 0.000465617
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Rope"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.407478, 0.116707, 0.114593)
+visibility_range_end = 2.2
+pixel_size = 0.000147392
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Wizard's Knees"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.44901, 0.124742, 0.109636)
+visibility_range_end = 2.2
+pixel_size = 0.000245304
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Islands That Left"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.497795, 0.132531, 0.113088)
+visibility_range_end = 2.2
+pixel_size = 0.000430394
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Fish I Forgave"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.541182, 0.106961, 0.125095)
+visibility_range_end = 2.2
+pixel_size = 0.00026818
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Harbours, Ranked"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.581183, 0.114921, 0.117531)
+visibility_range_end = 2.2
+pixel_size = 0.000192092
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Anchors for Pleasure"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment4"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.628038, 0.138296, 0.116124)
+visibility_range_end = 2.2
+pixel_size = 0.000499133
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Wet Again"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Segment5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.130526, 0, 0.991445, 0, 1, 0, -0.991445, 0, 0.130526, -5.25466, 2.92, -0.691789)
+mesh = ExtResource("r11")
+
+[node name="Lights" type="MeshInstance3D" parent="Segment5"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r12")
+
+[node name="Title1" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.419212, 0.125425, 0.11654)
+visibility_range_end = 2.2
+pixel_size = 0.000305901
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Do Not Read This"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.381597, 0.105612, 0.109417)
+visibility_range_end = 2.2
+pixel_size = 0.000399634
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "I Told You"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.340371, 0.103396, 0.122839)
+visibility_range_end = 2.2
+pixel_size = 0.000172828
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Volume Nine of Eight"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.299909, 0.130117, 0.123621)
+visibility_range_end = 2.2
+pixel_size = 0.000311356
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Silence (Audiobook)"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.262336, 0.122693, 0.11098)
+visibility_range_end = 2.2
+pixel_size = 0.000259052
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Frogs, Then Princes"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.221256, 0.130301, 0.113003)
+visibility_range_end = 2.2
+pixel_size = 0.000174239
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Cake: The Trilogy"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.17331, 0.110229, 0.112071)
+visibility_range_end = 2.2
+pixel_size = 0.000125289
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Spells for the Tired"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.125966, 0.0804425, 0.11912)
+visibility_range_end = 2.2
+pixel_size = 0.000166515
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Other Half of"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.0884277, 0.122807, 0.115112)
+visibility_range_end = 2.2
+pixel_size = 0.000155096
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Moonlight, Bottled"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.0540811, 0.127769, 0.124711)
+visibility_range_end = 2.2
+pixel_size = 0.00026977
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "How to Leave a Room"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.0139442, 0.126902, 0.110884)
+visibility_range_end = 2.2
+pixel_size = 0.000375158
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Ink"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.0252094, 0.135044, 0.118838)
+visibility_range_end = 2.2
+pixel_size = 0.000360193
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Hum"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title13" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.445, 0.1275, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000152547
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Stews of the Damned"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title14" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.488, 0.114, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000272218
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Spoons, A to C"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title15" type="Label3D" parent="Segment5"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.532, 0.10336, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000191432
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "More Soup: A Sequel"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title16" type="Label3D" parent="Segment5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.625, 0.0826, 0.0951)
+visibility_range_end = 2.2
+pixel_size = 0.00019375
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Salt"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Segment6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.382683, 0, 0.92388, 0, 1, 0, -0.92388, 0, 0.382683, -4.89656, 2.92, -2.02822)
+mesh = ExtResource("r13")
+
+[node name="Lights" type="MeshInstance3D" parent="Segment6"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r14")
+
+[node name="Glass" type="MeshInstance3D" parent="Segment6"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("r15")
+
+[node name="Title1" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.636775, 0.089356, 0.123668)
+visibility_range_end = 2.2
+pixel_size = 0.000157221
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Clouds, Alphabetical"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title2" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.59488, 0.110881, 0.123886)
+visibility_range_end = 2.2
+pixel_size = 0.000205932
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Long Goodnight"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title3" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.545121, 0.113692, 0.11234)
+visibility_range_end = 2.2
+pixel_size = 0.00011237
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Stars I Know Personally"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title4" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.493702, 0.130004, 0.124525)
+visibility_range_end = 2.2
+pixel_size = 0.000372521
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Teapots at War"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title5" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.450908, 0.123723, 0.124274)
+visibility_range_end = 2.2
+pixel_size = 0.000216349
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Gloves & Paws"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title6" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.417238, 0.122713, 0.118665)
+visibility_range_end = 2.2
+pixel_size = 0.000227907
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "The Polite Volcano"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title7" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.378627, 0.123292, 0.121452)
+visibility_range_end = 2.2
+pixel_size = 0.000434064
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Leftovers"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title8" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.337604, 0.127037, 0.123287)
+visibility_range_end = 2.2
+pixel_size = 0.000144394
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Unicorns: An Apology"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title9" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.295511, 0.110451, 0.118909)
+visibility_range_end = 2.2
+pixel_size = 0.000276929
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Very Small Kings"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title10" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.255936, 0.13381, 0.122568)
+visibility_range_end = 2.2
+pixel_size = 0.000288698
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Tuesday"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title11" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, -0.213018, 0.124914, 0.122558)
+visibility_range_end = 2.2
+pixel_size = 0.000405661
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Goodbye, Spoon"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title12" type="Label3D" parent="Segment6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.092, 0.1264)
+visibility_range_end = 2.2
+pixel_size = 0.000164063
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "no hats"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title13" type="Label3D" parent="Segment6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.042, 0.0964)
+visibility_range_end = 2.2
+pixel_size = 0.00028125
+shaded = true
+modulate = Color(0.29, 0.188, 0.125, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "humbugs"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title14" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.3, 0.1075, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.00034875
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Hush"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Title15" type="Label3D" parent="Segment6"]
+transform = Transform3D(6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 0, 0, 1, 0.34, 0.09, 0.1191)
+visibility_range_end = 2.2
+pixel_size = 0.000157379
+shaded = true
+modulate = Color(0.91, 0.769, 0.416, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Mould & Glory"
+font = ExtResource("r3")
+font_size = 64
+outline_size = 0
+
+[node name="Flame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.30062, 3.036, -0.112835)
+cast_shadow = 0
+mesh = ExtResource("r16")
+
+[node name="Flame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.33975, 3.096, -0.198677)
+cast_shadow = 0
+mesh = ExtResource("r16")
+
+[node name="Folk" type="Node3D" parent="."]
+script = ExtResource("r17")
+
+[node name="Host" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.065364, 0, 0.0821739, 0, 0.105, 0, -0.0821739, 0, -0.065364, -3.39393, 3.0636, 4.04852)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r18")
+metadata/mood = &"bathes"
+
+[node name="Keeper" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.0227262, 0, 0.102511, 0, 0.105, 0, -0.102511, 0, -0.0227262, -4.33627, 2.92, 2.85466)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r19")
+metadata/mood = &"stands"
+
+[node name="Post" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.0843391, 0, 0.05373, 0, 0.1, 0, -0.05373, 0, -0.0843391, -4.37743, 2.92, 2.80431)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r20")
+metadata/mood = &"stands"
+
+[node name="Nap" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.0352069, 0, 0.0849969, 0, 0.092, 0, -0.0849969, 0, -0.0352069, -4.83638, 2.96, 1.9305)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r21")
+metadata/mood = &"sleeps"
+
+[node name="Straw" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.0267238, 0, 0.096363, 0, 0.1, 0, -0.096363, 0, -0.0267238, -5.19384, 2.983, 1.07715)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r22")
+metadata/mood = &"sails"
+
+[node name="Reader" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(0.00274858, 0, 0.104964, 0, 0.105, 0, -0.104964, 0, 0.00274858, -5.22945, 3.1806, -0.461875)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r23")
+metadata/mood = &"reads"
+
+[node name="Cook" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(-0.103691, 0, 0.0367188, 0, 0.11, 0, -0.0367188, 0, -0.103691, -5.19972, 3.15, -0.879222)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r24")
+metadata/mood = &"stirs"
+
+[node name="Lady" type="MeshInstance3D" parent="Folk"]
+transform = Transform3D(0.01552, 0, 0.103847, 0, 0.105, 0, -0.103847, 0, 0.01552, -4.79266, 2.92, -1.9289)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 9.0
+mesh = ExtResource("r25")
+metadata/mood = &"stands"

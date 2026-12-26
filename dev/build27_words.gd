@@ -30,7 +30,7 @@ func person27() -> void:
 		["chat","Something is happening to my face. I assume that it is happening to yours.","tripping"],
 		["chat","Do not worry. I am handling this for both of us.","tripping"],
 		["chat","How is the weather down there? You used to be taller. I still am.","tripping:moon_caps"],
-		["chat","Come closer, small one. I will not step on you. I cannot. There is glass.","tripping:moon_caps"],
+		["chat","Look at the two of us. Between us we would fill one shoe.","tripping:moon_caps"],
 		["chat","I am wearing the sky tonight. It was cold, and then it was everything.","tripping:star_tincture"],
 		["chat","There are eleven of us now. Three of us are better dressed.","tripping:prism_tabs"],
 		["chat","Which one of us are you talking to? Point.","tripping:prism_tabs"],

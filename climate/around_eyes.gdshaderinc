@@ -24,7 +24,14 @@ mat4 beside_eyes(mat4 model, vec3 eyes, out float edge) {
 	return model;
 }
 
+/// Middle and radius of the dome over the hot tub, 0 without one.
+global uniform vec4 tub_dome;
+
+/// Also true under the dome over the hot tub.
 bool in_tower(vec3 place) {
+	if (distance(place, tub_dome.xyz) < tub_dome.w) {
+		return true;
+	}
 	float out_from_middle = length(place.xz);
 	return (place.y < ROOF_FROM + 0.1 && out_from_middle < TOWER_RADIUS)
 			|| (place.y >= ROOF_FROM && out_from_middle < ROOF_RADIUS * (1.0 - (place.y - ROOF_FROM) / ROOF_HEIGHT));

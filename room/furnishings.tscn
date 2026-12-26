@@ -1,11 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/005.res" id="round_005"]
+[ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/006.res" id="round_006"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/008.res" id="round_008"]
@@ -47,25 +42,7 @@
 
 [node name="Furnishings" type="Node3D" unique_id=1713065593]
 
-[node name="HighShelf" type="Node3D" parent="." unique_id=1912955060]
-
-[node name="Segment1" type="MeshInstance3D" parent="HighShelf" unique_id=2052843763]
-mesh = ExtResource("round_000")
-
-[node name="Segment2" type="MeshInstance3D" parent="HighShelf" unique_id=910347028]
-mesh = ExtResource("round_001")
-
-[node name="Segment3" type="MeshInstance3D" parent="HighShelf" unique_id=534312017]
-mesh = ExtResource("round_002")
-
-[node name="Segment4" type="MeshInstance3D" parent="HighShelf" unique_id=743413915]
-mesh = ExtResource("round_003")
-
-[node name="Segment5" type="MeshInstance3D" parent="HighShelf" unique_id=261037594]
-mesh = ExtResource("round_004")
-
-[node name="Segment6" type="MeshInstance3D" parent="HighShelf" unique_id=606144993]
-mesh = ExtResource("round_005")
+[node name="HighShelf" parent="." unique_id=1912955060 instance=ExtResource("high_shelf")]
 
 [node name="CandleLight" type="OmniLight3D" parent="HighShelf" unique_id=917033667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.07206, 3.22, -0.16343483)

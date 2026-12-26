@@ -319,6 +319,11 @@ func t_living() -> void:
 	await secs(5.0); var duck: String = await share("duck", "%f %f" % [tub._duck_at.x, tub._duck_at.y]); ok(Vector2(float(duck.split(" ")[0]), float(duck.split(" ")[1])).distance_to(tub._duck_at) < .25, "one duck, %.2f apart" % Vector2(float(duck.split(" ")[0]), float(duck.split(" ")[1])).distance_to(tub._duck_at))
 	if not host: tub.squeeze()
 	await both("squeak", func(): return tub._squeezed > 0.0, 4.0); ok(Pr.count("duck_squeezed") == (0 if host else 1), "by one"); me().global_position = Vector3(0, .02, 1.0) if host else Vector3(0, .02, 2.6); await both("dry again", func(): return not tub._bathers.values().any(func(b): return b.inside))
+	# its dome: one raises it, one breathes, the other lets it go
+	var dome = tub.get_node("Dome"); if not host: dome._use.interact()
+	await both("dome raised", func(): return dome.up and dome._spread == 1.0, 10.0); if host: dome.take_in(tub.to_global(Vector3(0, 1.6, 0)), .5, Color(.77, .54, .84))
+	await both("haze for both", func(): return dome.haze > .4 and dome.haze < .6, 8.0); if host: dome._use.interact()
+	await both("dome gone", func(): return not dome.up and dome._cloud.visible, 10.0)
 	# the magic lantern, without a page
 	var ml = N("MagicLantern"); var pic = ml.get_node("Picture"); if not host: ml.get_node("CordUse").interact()
 	await both("the sheet comes down", func(): return ml.running and ml._drop > .98 and ml._sheet_use.enabled, 12.0); ok(ml._leads == (not host), "led by whoever lit it")

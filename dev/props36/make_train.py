@@ -153,7 +153,7 @@ ARCH=lambda w,h,n=9:[(w,-.022),(w,h-w)]+[(w*math.cos(t),h-w+w*math.sin(t)) for t
 def stone_tint(p): return .55+.5*noise3(p*V(26,34,26),3)+.25*noise3(p*90,5)
 def tracks():
     for k,n in((0,'station'),(2,'shelf'),(4,'mantel')):
-        a=[m[1] for m in M if m[0]==k]; rails('rail_'+n,W[k],a[0]-126,a[1]+126,110 if k==0 else 0)
+        a=[m[1] for m in M if m[0]==k]; rails('rail_'+n,W[k],max(a[0]-126,0),min(a[1]+126,len(W[k])-1),110 if k==0 else 0)
     for i,k in enumerate((1,3,5)): rails('rail_under_%d'%i,W[k],0,len(W[k])-1,70)
     # the pipes in the wall behind every hole
     T=Hero('rail_stubs')

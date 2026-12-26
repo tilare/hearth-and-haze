@@ -8,6 +8,9 @@ uniform float strength = 1.0;
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest, repeat_disable;
 
+/// Middle and radius of the dome over the tub, which the steam does not leave. 0 without one.
+global uniform vec4 tub_dome;
+
 // The height of the water, below which nothing may be cut off.
 const float WATER = 0.80;
 
@@ -28,7 +31,11 @@ void fragment() {
 	// Fades before it touches water or wood, so no puff is cut off by them.
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depth_texture, SCREEN_UV).r, 1.0);
 	float room = smoothstep(0.0, 0.22, VERTEX.z - behind.z / behind.w);
-	float height = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y;
+	vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float height = place.y;
+	if (tub_dome.w > 0.0) {
+		soft *= smoothstep(tub_dome.w, tub_dome.w - 0.25, distance(place, tub_dome.xyz));
+	}
 	soft *= room * smoothstep(WATER, WATER + 0.16, height);
 	// Never thick right before the eyes.
 	ALPHA = clamp(soft * smoothstep(0.28, 0.75, torn) * COLOR.a * strength, 0.0, 1.0) * smoothstep(0.15, 0.9, -VERTEX.z);

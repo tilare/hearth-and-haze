@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"tub_dome"
+section = 5
+order = 57
+title = "A Private Climate"
+riddle = "On the rim of the tub stands a small ring that has never been anybody's size."
+text = "The Wizard blew a bubble over the bath and moved in. Rain falls on it, wind goes around it, and smoke has nowhere else to be. After some time neither did The Wizard."
+trigger = &"dome_raised"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+
+[resource]
+script = ExtResource("1_nxixx")
+id = &"cloud_released"
+section = 5
+order = 58
+title = "Weather, Homemade"
+riddle = "Fill the bubble until the duck disappears. Then let the valley have it."
+text = "One evening of smoke went over the railing in a single piece and lay down on the woods. The village reports a warm front, moderate giggling, and no need to get up before noon."
+trigger = &"cloud_released"
