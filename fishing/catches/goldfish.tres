@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/goldfish.tscn" id="1_112bm"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_fam2h"]
+[ext_resource type="Script" path="res://fishing/habits/forgets.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_fam2h")
@@ -11,4 +12,6 @@ text = "It has forgotten how it got up here. Give it a moment and it will forget
 kind = 2
 scene = ExtResource("1_112bm")
 most = 3
-pace = 0.07
+swimming_size = 0.42
+pace = 0.08
+habit = ExtResource("habit")

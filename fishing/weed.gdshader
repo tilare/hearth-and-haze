@@ -17,4 +17,6 @@ void fragment() {
 	vec3 paint = COLOR.a < 0.9 ? max(COLOR.rgb, vec3(0.0)) * 2.0 : vec3(1.0);
 	ALBEDO = albedo * paint;
 	ROUGHNESS = roughness;
+	// Light comes through the leaves.
+	BACKLIGHT = albedo * paint * 0.55;
 }

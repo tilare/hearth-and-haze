@@ -26,6 +26,7 @@ class Hero:
         t=tint(p.v) if callable(tint) else tint
         if t is not None: t=np.asarray(t,float); q.tint=np.broadcast_to(t.reshape(-1,1) if t.ndim==1 and len(t)==len(p.v) else t,(len(p.v),3))
         if getattr(p,'lay',None) is not None: q.lay=unit((p.lay*k)@R.T)
+        if getattr(p,'extra',None) is not None: q.extra=p.extra          # alpha of the paint, for shaders that make use of it (fish)
         s.parts.setdefault(mat,[]).append(q); return q
 def lathe(prof,n=0,seg=40,warp=None,axis=None,bevel=1.0):
     # profile of radius, height; n makes it a curve; warp(points, angle) bends every ring

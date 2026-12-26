@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/pufferfish.tscn" id="1_model"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_data"]
+[ext_resource type="Script" path="res://fishing/habits/puffs_up.gd" id="habit"]
+
+[resource]
+script = ExtResource("2_data")
+id = &"pufferfish"
+title = "A pufferfish"
+text = "It is not angry. It is only round about things.
+Tap the glass and it will make its point, all over."
+kind = 2
+scene = ExtResource("1_model")
+swimming_size = 0.42
+pace = 0.06
+habit = ExtResource("habit")

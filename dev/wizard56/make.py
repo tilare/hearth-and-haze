@@ -137,11 +137,18 @@ def side_w(P, kind):
     return W
 def suit_w(P):
     """a bathing suit: a trunk that goes along with the legs and arms that come out of it"""
-    W = {}; z = P[:, 2]; x = P[:, 0]; a = ss(.058, .092, np.abs(x))*ss(.690, .745, z); g = (1-a)*(1-ss(.455, .560, z)); b = (1-a)*(1-ss(.455, .560, z)*0-(1-ss(.455, .560, z))); c = ss(.655, .745, z); s = ss(.575, .635, z)*(1-c); nk = ss(.850, .895, z)*.6
+    import swim; W = {}; z = P[:, 2]; x = P[:, 0]; a = swim.in_sleeve(P); g = (1-a)*(1-ss(.455, .560, z)); b = (1-a)*(1-ss(.455, .560, z)*0-(1-ss(.455, .560, z))); c = ss(.655, .745, z); s = ss(.575, .635, z)*(1-c); nk = ss(.850, .895, z)*.6
     put(W, 'chest', b*c*(1-nk)); put(W, 'neck', b*c*nk); put(W, 'spine', b*s); put(W, 'hips', b*(1-c-s))
     for n, w in arm_w(P).items(): put(W, n, w*a)
     h = ss(.455, .540, z)*.7; w_ = .0002+.016*ss(.455, .485, z)          # below the crotch every point belongs to one leg, exactly like the skin
     for n, s_ in (('l', 1), ('r', -1)): me = ss(-w_, w_, x*s_); put(W, 'hips', g*me*h); put(W, 'upperleg.'+n, g*me*(1-h))
+    return W
+def barearm_w(P):
+    """like arm_w, but at the wrist like the hand it runs into"""
+    W = {}
+    for n, s in (('l', 1), ('r', -1)):
+        m = A(s, 1, 1); r, t = along(P, [SH*m, EL*m, WR*m]); me = P[:, 0]*s > 0; e = ss(.80, 1.22, t); k = ss(1.35, 1.85, t); R, at = hand_frame(s); w0 = ss(.055, .020, ((P-at)@R/HS)[:, 2])*(t > 1.5); sh = (1-ss(0, .12, t))*.25
+        put(W, 'shoulder.'+n, me*sh); put(W, 'upperarm.'+n, me*(1-e)*(1-sh)); put(W, 'lowerarm.'+n, me*e*(1-k)); put(W, 'wrist.'+n, me*e*k*(1-w0)); put(W, 'hand.'+n, me*e*k*w0)
     return W
 def bareleg_w(P):
     """leg and foot in one"""
@@ -149,7 +156,7 @@ def bareleg_w(P):
     for n, w in leg_w(P).items(): put(W, n.replace('foot.', 'lowerleg.'), w*(1-low))
     for n, w in boot_w(P).items(): put(W, n, w*low)
     return W
-WAYS = dict(suit=suit_w, barearm=arm_w, bareleg=bareleg_w, cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
+WAYS = dict(suit=suit_w, barearm=barearm_w, bareleg=bareleg_w, cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
 RIGID = ('pouch', 'ball')               # whatever is small and hard moves as one
 # ---- from Blender's meshes to painted, light ones
 def surface(entry):
@@ -170,7 +177,7 @@ def bare(S, group=''):
     """without what can never be seen"""
     P, N, T, C, I, t, name = S
     if t == 'arm': r, x = along(P, [SH, EL, WR]); r2, x2 = along(P, [q*A(-1, 1, 1) for q in (SH, EL, WR)]); T = T[(np.where(P[:, 0] > 0, x, x2)[T] > 1.72).any(1)]
-    if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[((x[T] < 1.75) & (x[T] > .30)).all(1)]
+    if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[(x[T] > .30).all(1)]
     if t == 'bareleg': T = T[(P[T][:, :, 2] < .412).any(1)]          # what is inside the suit cannot come through it
     if t == 'head': T = T[(P[T][:, :, 2] < 1.115).any(1)]
     if group == 'Robe_Panel' and name == 'robe': q = P[T]; T = T[~((np.abs(q[:, :, 0]) < .046) & (q[:, :, 1] < 0) & (q[:, :, 2] > .200) & (q[:, :, 2] < .84)).all(1)]          # or it would show through the panel at every step
@@ -272,7 +279,7 @@ def main():
     for q in body+every['Robe_Panel']: by[q[5]] = by.get(q[5], 0)+len(q[2])
     print('BY PART', by); shade(body, [q for q in every['Robe_Panel'] if q[5] in ('beard', 'stache')])
     for k, v in every.items():
-        if k != 'Body': shade(v, body if k[:4] == 'Robe' else [])
+        if k != 'Body': shade(v, [q for q in body if k != 'Robe_Swim' or q[5] not in ('arm', 'hand')] if k[:4] == 'Robe' else [])          # the bare arm lies on theirs and would be all dark
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     ad = bpy.data.armatures.new('Rig'); rig = bpy.data.objects.new('Rig', ad); bpy.context.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for n, (p, h, t) in B.items():

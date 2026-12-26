@@ -17,8 +17,8 @@ foreach ($number in 1, 2) {
 	if (Test-Path -LiteralPath $data) { Remove-Item -LiteralPath $data -Recurse -Force }
 	New-Item -ItemType Directory -Force $save | Out-Null
 	if ($number -eq 1 -and (Test-Path -LiteralPath "$real/progress.cfg")) { Copy-Item -LiteralPath "$real/progress.cfg" $save }
-	# In a window, so that both fit on the screen.
-	[IO.File]::WriteAllText("$save/settings.cfg", "[video]`nwindow_mode=2`nfps_limit=60`n")
+	# In a window, so that both fit on the screen, and quiet, since there are two of them.
+	[IO.File]::WriteAllText("$save/settings.cfg", "[video]`nwindow_mode=2`nfps_limit=60`n[audio]`nMaster=0.2`n")
 	$start = New-Object System.Diagnostics.ProcessStartInfo $godot
 	$start.Arguments = "--path `"$root`" --windowed --resolution 1200x675 --position $(if ($number -eq 1) { '40,60' } else { '1280,60' }) -- two-windows"
 	$start.UseShellExecute = $false

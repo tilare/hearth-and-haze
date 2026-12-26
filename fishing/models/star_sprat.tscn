@@ -4,6 +4,6 @@
 [node name="StarSprat" type="Node3D" unique_id=1381961117]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=990169492]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.115, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.0875, 0)
 mesh = ExtResource("made_star_sprat_model")
 

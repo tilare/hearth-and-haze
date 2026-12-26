@@ -62,7 +62,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `view_covered_changed(covered: bool)` | letter.gd | interactor.gd |
 | `time_changed(phase: TimePhase)` | climate.gd | codex.gd |
 | `weather_changed(weather: WeatherData)` | climate.gd | codex.gd, hourglass.gd |
-| `lightning_flashed(direction: Vector3, strength: float)` | weather_effects.gd | bottled_storm.gd, room_environment.gd |
+| `lightning_flashed(direction: Vector3, strength: float)` | weather_effects.gd | winds_around.gd, bottled_storm.gd, room_environment.gd |
 | `meteor_passed(head: Vector3, tail: Vector3, strength: float)` | weather_effects.gd | room_environment.gd |
 | `dragon_puffed(dragon: SmokeShape)` | smoke_shape.gd | codex.gd |
 | `line_cast` | fishing_rod.gd | **nobody** |
@@ -154,6 +154,7 @@ Discoveries are ids in the list `progress/found`:
 |---|---|---|
 | climate/fireworks.gd | `&"saw:fireworks"` |  |
 | climate/passers_by.gd | `StringName("saw:%s" % who)` |  |
+| fishing/habits/smolders.gd |  | `&"fire_lit"` |
 | fishing/keepsake.gd | `&"keepsake"`, `&"keepsakes_all"` |  |
 | fishing/portal.gd | `&"portal_opened"` |  |
 | grimoire/grimoire.gd | `&"read"` |  |
@@ -595,7 +596,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `water_portal.tres` | title: A Hole with Water in It; section: Secrets; order: 45; trigger: portal_opened |
 | `widows_plum.tres` | title: Widow's Plum; section: Elixirs; order: 6; trigger: packed:widows_plum |
 
-### `fishing/catches/` (38)
+### `fishing/catches/` (40)
 
 | File | Contents |
 |---|---|
@@ -610,6 +611,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `frost_char.tres` | title: A frost char; any_of: weather:snowfall, weather:blizzard |
 | `gnome.tres` | title: A garden gnome |
 | `goldfish.tres` | title: A goldfish |
+| `hermit_crab.tres` | title: A hermit crab, with teacup |
 | `homework.tres` | title: Somebody's homework |
 | `horseshoe.tres` | title: A horseshoe |
 | `impossible_fish.tres` | title: An impossible fish |
@@ -621,6 +623,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `ordinary_fish.tres` | title: An ordinary fish |
 | `pub_sign.tres` | title: A pub sign |
 | `puddle_minnow.tres` | title: A puddle minnow |
+| `pufferfish.tres` | title: A pufferfish |
 | `river_robe.tres` | title: Somebody's robe |
 | `sewing_box.tres` | title: A sewing box |
 | `signpost.tres` | title: A signpost |
@@ -973,17 +976,71 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `fishing/`
 
 **`catch_data.gd`** CatchData < Resource: Something that may be on the end of the line. Save it in fishing/catches/ and it bites. A keepsake also needs a Keepsake node where it ends up.
-- Exports: `id: StringName`, `title: String`, `text: String`, `kind: Kind = Kind.ODD`, `scene: PackedScene`, `needs: Array[StringName] = []`, `any_of: Array[StringName] = []`, `effect: StringName`, `most: int = 1`, `swimming_size: float = 0.42`, `pace: float = 0.09`
+- Exports: `id: StringName`, `title: String`, `text: String`, `kind: Kind = Kind.ODD`, `scene: PackedScene`, `needs: Array[StringName] = []`, `any_of: Array[StringName] = []`, `effect: StringName`, `most: int = 1`, `swimming_size: float = 0.42`, `pace: float = 0.09`, `habit: GDScript`, `walks: bool = false`
 - Methods: `progress_id() -> String`, `count_key() -> String`, `moment() -> StringName`, `is_possible() -> bool`, `is_wanted() -> bool`
 
 **`catch_library.gd`** CatchLibrary: Everything in fishing/catches/, and the decision what bites. It is rarely fish.
 - Methods: `all() -> Array[CatchData]`, `of_kind(kind: CatchData.Kind) -> Array[CatchData]`, `find(id: StringName) -> CatchData`, `next(fishless: int) -> CatchData`, `next_fish() -> CatchData`
 - Tuning: `FISH_SHARE = 0.17`, `KEEPSAKE_SHARE = 0.22`, `PATIENCE = 8`, `MEMORY = 9`
 
-**`fish.gd`** Fish < Node3D: One inhabitant of the aquarium. It swims from one idea to the next without touching the glass or the sunken tower. Everything is in the coordinates of the water.
-- Methods: `settle(new_data: CatchData, at: Vector3) -> void`, `startle(from: Vector3) -> void`
-- State: `data: CatchData`, `called_to: Vector3`
-- Tuning: `ROOM = 0.40`, `CEILING = 0.23`, `FLOOR = -0.26`, `TOWER_RADIUS = 0.13`, `TOWER_TOP = 0.06`, `TURN_RATE = 2.4`, `FRIGHT_SECONDS = 1.6`
+**`fish.gd`** Fish < Node3D: One inhabitant of the aquarium. It swims from one idea to the next without touching the glass or the sunken tower. What its kind does differently is in its FishHabit. Everything is in the coordinates of the water.
+- Methods: `settle(new_data: CatchData, at: Vector3, others: Array[Fish]) -> void`, `length() -> float`, `think_again() -> void`, `startle(from: Vector3) -> void`
+- State: `data: CatchData`, `called_to: Vector3`, `tank: Array[Fish]`, `habit: FishHabit`, `haste: float`, `glow: float`, `puffed: float`, `roll: float`, `roll_around: float`, `chased: float`, `turning: float`
+- Tuning: `ROOM = 0.40`, `CEILING = 0.23`, `FLOOR = -0.26`, `TOWER_RADIUS = 0.13`, `TOWER_TOP = 0.06`, `TURN_RATE = 2.4`, `FRIGHT_SECONDS = 1.6`, `LOOKS_EVERY = 4`
+
+**`fish_habit.gd`** FishHabit < RefCounted: What one kind of fish does differently from the others. Each has a script of its own in fishing/habits/, named in its CatchData. A fish without one simply swims about.
+- Methods: `begin() -> void`, `think(_delta: float) -> void`, `idea() -> Vector3`, `startled() -> bool`, `push() -> Vector3`, `siblings() -> Array[Fish]`, `other(id: StringName) -> Fish`, `rank() -> int`
+- State: `fish: Fish`
+
+**`fish_trail.gd`** FishTrail < GPUParticles3D: What some fish leave behind in the water. Drawn without blending (fishing/mote.gdshader), because the glass of the aquarium only shows what is solid.
+- Methods: `make(kind: Kind, fish: Fish) -> FishTrail`
+
+### `fishing/habits/`
+
+**`forgets.gd`** (no class) < FishHabit: The goldfish: sets off with great purpose, forgets, and turns around.
+- Methods: `think(delta: float) -> void`, `idea() -> Vector3`
+- Tuning: `FAR = 0.34`
+
+**`glides.gd`** (no class) < FishHabit: The mist ray: long, slow circles, with something like weather behind it.
+- Methods: `begin() -> void`, `think(_delta: float) -> void`, `idea() -> Vector3`
+
+**`keeps_cool.gd`** (no class) < FishHabit: The frost char: sheds tiny crystals, and stays well away from the koi.
+- Methods: `begin() -> void`, `push() -> Vector3`
+- Tuning: `COMFORT = 0.26`
+
+**`keeps_formation.gd`** (no class) < FishHabit: Star sprats: together they swim as a constellation, with the faintest lines between them. There are several to choose from, and nobody has told them which.
+- Methods: `begin() -> void`, `think(delta: float) -> void`, `idea() -> Vector3`
+- Tuning: `APART = 0.075`, `TURN = 0.35`
+
+**`keeps_late_hours.gd`** (no class) < FishHabit: The moonfish: up and shining at night, half asleep behind the tower by day.
+- Methods: `think(delta: float) -> void`, `idea() -> Vector3`
+
+**`puffs_up.gd`** (no class) < FishHabit: The pufferfish: does not flee. It makes itself large and hopes that settles it.
+- Methods: `think(delta: float) -> void`, `startled() -> bool`
+- Tuning: `HOLD_SECONDS = 3.4`
+
+**`remembers.gd`** (no class) < FishHabit: The ordinary fish: now and then it stops, as if it had just remembered that it is a fish.
+- Methods: `think(delta: float) -> void`
+
+**`schools.gd`** (no class) < FishHabit: Puddle minnows: a school that keeps together, and every so often chases somebody ten times its size.
+- Methods: `think(delta: float) -> void`, `idea() -> Vector3`, `push() -> Vector3`
+- Tuning: `APART = 0.045`
+
+**`shows_another_side.gd`** (no class) < FishHabit: The impossible fish: three sides, and each time it turns another one is the front.
+- Methods: `think(delta: float) -> void`, `idea() -> Vector3`
+
+**`smolders.gd`** (no class) < FishHabit: The ember koi: glows, brighter while the hearth is lit, and leaves sparks behind.
+- Methods: `begin() -> void`, `think(delta: float) -> void`
+
+**`winds_around.gd`** (no class) < FishHabit: The storm eel: winds around the drowned tower, and lights up with every flash outside.
+- Methods: `begin() -> void`, `think(delta: float) -> void`, `idea() -> Vector3`
+- Tuning: `CIRCLE = 0.225`, `REST = 0.22`, `FADE_SECONDS = 1.6`
+
+### `fishing/`
+
+**`hermit_crab.gd`** HermitCrab < Fish: Lives in somebody's lost teacup at the bottom of the aquarium. It walks, considers, and is not at home as soon as anybody taps the glass.
+- Methods: `height(x: float, z: float) -> float`, `settle(new_data: CatchData, at: Vector3, others: Array[Fish]) -> void`, `startle(_from: Vector3) -> void`, `is_hiding() -> bool`
+- Tuning: `ROOM_ON_SAND = 0.31`, `HIDE_SECONDS = 5.0`, `SET_DOWN = 0.40`, `STRIDE = 0.0055`, `GIRTH = 0.042`
 
 **`keepsake.gd`** Keepsake < Node3D: Where something from the end of the line ends up for good. Place it where the thing belongs, with the thing as its child. It is hidden until it was caught, and then floats here from the hook.
 - Exports: `data: CatchData`
@@ -1746,10 +1803,14 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `climate/flyer.gdshader` | Something large in the distance. It flies along -Z. Wings are whatever reaches out along X, a tail or cloth whatever trails along +Z. | tint, emission, own_light, flap, beat, shoulder, trail, trail_from, trail_length, see_through |
 | `climate/precipitation.gdshader` | Rain and snow. Nothing falls under the balcony roof or inside the tower: every point checks for itself, so no wind and no low frame rate can carry a drop through. | tint, fade_near, fade_far |
 | `climate/sky.gdshader` | Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame |
-| `fishing/fish.gdshader` | Fish: a smooth body that waves more toward the tail. The nose points along -Z. | albedo, roughness, metallic, emission, emission_energy, wave, waves_per_meter |
+| `fishing/crab.gdshader` | The hermit crab: legs that walk, feelers that feel, and a hasty retreat into the teacup. It faces -Z and stands on y 0, in meters on the hook. Colors are painted; COLOR.a above .5 is wet, like an eye. | albedo, hips, way_in, narrow |
+| `fishing/fin.gdshader` | Fins: rays with a thin skin between them. COLOR.a says how dense a place is. The globe shows only solid things (props/aquarium_glass.gdshader), so what is thin is left out pixel by pixel, in an even pattern, instead of being blended. | roughness, translucent, glow_energy |
+| `fishing/fish.gdshader` | The skin of a fish. Its colors are painted into the mesh; COLOR.a says more: .5 is plain skin, less shines by itself, more is wet and glossy like an eye. Scales are drawn here, since they are too fine to model. | roughness, sheen, sheen_strength, glow_energy, scale_size, scale_depth, scales_between |
 | `fishing/line.gdshader` | The fishing line: a ribbon that always faces the camera and never gets thinner than a hair on screen. The mesh runs from UV.x = 0 at the rod to 1 at the end. It bends through three points. | from, middle, to, sway, color, tremble |
+| `fishing/mote.gdshader` | Sparks, crystals and wisps in the water: small squares that always face the eyes, thinned out pixel by pixel instead of being blended, like the fins (fishing/fin.gdshader). | color, energy, crystal |
 | `fishing/portal.gdshader` | The hole in the air behind which everything is water. A flat square; the line of sight goes on behind it, through sheets of water at several distances. UV runs over the square, 1 is the rim. | open, touches, bite, above, middle, below, foam, brightness |
 | `fishing/rod.gdshader` | The rod: a bend that grows toward the tip. The rod stands along +Y. | albedo, roughness, metallic, rod_length, bend |
+| `fishing/star_thread.gdshader` | The lines between star sprats, thinned out like the fins, so that the glass shows them. | color |
 | `fishing/weed.gdshader` | Water plants that lean with a slow current, more toward the top. | albedo, roughness, root_y |
 | `grimoire/page.gdshader` | A sheet of paper hinged at the spine. The mesh runs from x = 0 (spine) to 1 (edge); `turn` swings it from the right half (0) to the left half (1). | front_ink, back_ink, paper, aged, page_size, turn, curl, bulge, lift, glow |
 | `items/beer.gdshader` | The top of the beer: dark amber with bubbles, and a head of foam that is thick at first and then breaks up. The mesh is a disc that this bends into place. | deep, amber, cream, foam |
@@ -1920,8 +1981,8 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_gloss`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fish_eel`, `fish_eel_belly`, `fish_ember`, `fish_eye`, `fish_frost`, `fish_frost_belly`, `fish_gold`, `fish_gold_belly`, `fish_koi`, `fish_koi_belly`, `fish_moon`, `fish_moon_dark`, `fish_mud`, `fish_mud_belly`, `fish_odd_a`, `fish_odd_b`, `fish_odd_c`, `fish_ordinary`, `fish_ordinary_belly`, `fish_pupil`, `fish_ray`, `fish_ray_belly`, `fish_star`, `fish_star_belly`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `glass`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `glass`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 
-189 scripts, 153 scenes, 91 shaders, 79 interactables, 284 data files.
+203 scripts, 155 scenes, 95 shaders, 79 interactables, 286 data files.

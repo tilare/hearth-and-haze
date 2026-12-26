@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/impossible_fish.tscn" id="1_fumcf"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_drs5h"]
+[ext_resource type="Script" path="res://fishing/habits/shows_another_side.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_drs5h")
@@ -11,5 +12,6 @@ text = "It has three sides and two of them are the front. It looked at you as if
 kind = 2
 scene = ExtResource("1_fumcf")
 effect = &"geometry"
-swimming_size = 0.55
-pace = 0.1
+swimming_size = 0.48
+pace = 0.08
+habit = ExtResource("habit")

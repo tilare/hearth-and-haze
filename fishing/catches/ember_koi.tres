@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/ember_koi.tscn" id="1_m6hls"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_pqwqd"]
+[ext_resource type="Script" path="res://fishing/habits/smolders.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_pqwqd")
@@ -11,4 +12,6 @@ text = "The sunset dropped it. It is still warm, and the globe is now slightly t
 kind = 2
 scene = ExtResource("1_m6hls")
 needs = Array[StringName]([&"time:sunset"])
-pace = 0.07
+swimming_size = 0.4
+pace = 0.065
+habit = ExtResource("habit")

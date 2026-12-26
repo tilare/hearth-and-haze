@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/ordinary_fish.tscn" id="1_yxkom"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_4eiku"]
+[ext_resource type="Script" path="res://fishing/habits/remembers.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_4eiku")
@@ -11,4 +12,6 @@ text = "It is a fish. Nobody is more surprised than the fish."
 kind = 2
 scene = ExtResource("1_yxkom")
 most = 3
+swimming_size = 0.4
 pace = 0.08
+habit = ExtResource("habit")

@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_bed.res" id="made_aquarium_bed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_weed.res" id="made_aquarium_weed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_lilies.res" id="made_aquarium_lilies"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/002.res" id="round_002"]
 [ext_resource type="Script" path="res://props/aquarium.gd" id="1_pbrae"]
 [ext_resource type="Shader" path="res://props/aquarium_glass.gdshader" id="20_ggw3c"]
 [ext_resource type="Shader" path="res://props/aquarium_surface.gdshader" id="surface_62"]
@@ -137,7 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 
 [node name="Lilies" type="MeshInstance3D" parent="Visual/Water/Surface" unique_id=615595684]
 cast_shadow = 0
-mesh = ExtResource("round_002")
+mesh = ExtResource("made_aquarium_lilies")
 
 [node name="Top" type="MeshInstance3D" parent="Visual/Water"]
 unique_name_in_owner = true
@@ -156,9 +156,9 @@ mesh = SubResource("SphereMesh_0wrx4")
 
 [node name="WaterLight" type="OmniLight3D" parent="Visual/Water" unique_id=1016882316]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.18, 0.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.44, 0.2)
 light_color = Color(0.62352943, 0.9019608, 0.8745098, 1)
-light_energy = 0.55
+light_energy = 0.8
 light_specular = 0.3
 omni_range = 2.4
 omni_attenuation = 1.3

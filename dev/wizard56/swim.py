@@ -18,12 +18,18 @@ def split(v, t, zs):
             k = next(i for i in range(3) if up.count(up[i]) == 1); a, b, c = x[k], x[(k+1) % 3], x[(k+2) % 3]; p, q = on(a, b), on(a, c); new += [(a, p, q), (p, b, c), (p, c, q)]
         t = new
     return np.array(v), np.array(t)
+# slim under the arms, so that there is air between sleeve and side
+trunk = join(.030, ell((0, .004, .775), (.066, .050, .062)), ell((0, .002, .700), (.060, .052, .070)), ell((0, -.012, .620), (.070, .064, .060)), ell((0, .006, .548), (.072, .058, .050)))
+SLEEVE = [.034, .031, .029, .0290]
+def in_sleeve(P):
+    """how far a point of the suit belongs to its arm: below the armpit all or nothing, or the sleeve stays behind when the arm swings and lets it through"""
+    q = np.abs(P)*A(1, 0, 0)+P*A(0, 1, 1); arm = chain([(.044, .002, .800), SH_, SH_*.72+EL_*.28, SH_*.50+EL_*.50, SH_*.40+EL_*.60], SLEEVE+[.029], 8); w = .0025+.020*ss(.735, .780, P[:, 2]); return ss(-w, w, trunk(q)-arm(q))*ss(.660, .680, P[:, 2])
 def run():
     colors(); m = lambda q: A(-q[0], q[1], q[2]); both = lambda *P: [[A(*p) for p in P], [m(p) for p in P]]
     # ---- the suit: a thin wizard with a little belly
-    body = join(.030, ell((0, .004, .775), (.070, .050, .062)), ell((0, .002, .700), (.066, .052, .070)), ell((0, -.012, .620), (.071, .064, .060)), ell((0, .006, .548), (.072, .058, .050)))
+    body = trunk
     legs = [chain(P, [.041, .039, .037, .0375], 8) for P in both((.036, .006, .525), (.042, .003, .470), (.0465, -.003, .420), (.0485, -.006, .385))]
-    arms = [chain(P, [.034, .031, .029, .0290], 8) for P in both((.044, .002, .800), SH_, SH_*.72+EL_*.28, SH_*.50+EL_*.50)]
+    arms = [chain(P, SLEEVE, 8) for P in both((.044, .002, .800), SH_, SH_*.72+EL_*.28, SH_*.50+EL_*.50)]
     f = join(.014, body, *legs); f = join(.018, f, *arms)
     f = push(f, lambda p: .0016*np.sin(p[:, 2]*95+np.sin(p[:, 0]*50)*1.4+p[:, 1]*30)*ss(.80, .70, p[:, 2])+.0010*np.sin(p[:, 0]*160+p[:, 2]*40)*ss(.52, .47, p[:, 2]))
     f = cut(.004, f, ell((0, -.030, .872), (.052, .070, .062)))                                   # the neckline
@@ -39,7 +45,10 @@ def run():
     # ---- skin: neck and collarbones, arms as far as the hands of the body, legs with knees, feet with toes
     TAGS.append('suit'); chest = join(.020, ell((0, .000, .800), (.060, .040, .045)), chain([(0, .004, .82), (0, .002, .90)], [.040, .032], 6), *[chain(P, [.012, .010], 4) for P in both((.012, -.030, .838), (.060, -.012, .826))]); solid(chest, (-.08, -.06, .76), (.08, .06, .90), .0034, 'skin'); TAGS.pop()
     TAGS.append('barearm')
-    for s in (1, -1): S, E_, W = [q*A(s, 1, 1) for q in (SH_, EL_, WR_)]; r = .0140; tube([S, (S+E_)/2, E_, (E_+W)/2, W+unit(W-E_)*.01], [r*1.25, r*1.05, r, r*.80, r*.66], 'skin', 18, 40, name='arm')
+    # one skin from the sleeve into the heel of the hand: it lies over the stump of the arm that belongs to the hand (radius .0145 to .0125) and
+    # dives into the palm at a flat angle, so no edge shows
+    d = unit(WR_-EL_); f = join(.010, chain([SH_, (SH_+EL_)/2, EL_, (EL_+WR_)/2, WR_-d*.012, WR_+d*.012, WR_+d*.034], [.0175, .0168, .0150, .0162, .0140, .0129, .0100], 24), ell(EL_+A(.001, .0055, -.003), (.0105, .0105, .0120)))
+    for s in (1, -1): solid(lambda p, s=s: f(p*A(s, 1, 1)), (min(s*.05, s*.175), -.13, .42), (max(s*.05, s*.175), .06, .82), .0028, 'skin')
     TAGS.pop(); TAGS.append('bareleg')
     for s in (1, -1):
         leg_ = chain([(.0465, .000, .470), (.0480, -.006, .380), (.0490, -.012, .310), (.0492, -.014, .285), (.0495, -.008, .255), (.0505, .004, .205), (.0515, .008, .140), (.0520, .008, .085), (.0520, .010, .045)], [.0270, .0245, .0205, .0215, .0190, .0205, .0165, .0125, .0150], 30)

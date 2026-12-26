@@ -23,6 +23,10 @@ enum Kind { ODD, KEEPSAKE, FISH }
 @export var swimming_size: float = 0.42
 ## Meters per second, in the aquarium.
 @export var pace: float = 0.09
+## What it does differently, a script in fishing/habits/.
+@export var habit: GDScript
+## On the sand instead of through the water.
+@export var walks: bool = false
 
 
 func progress_id() -> String:

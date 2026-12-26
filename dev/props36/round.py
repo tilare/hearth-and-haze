@@ -145,7 +145,7 @@ def paint(name,done,rng):
                     # shadows lean toward plum
                     c=c*(1-(1-shade)[:,None]*np.array((.02,.12,-.04)))
                     nl=unit(p.n*s) if np.ptp(s)>1e-6 else p.n
-                    V.append(p.v/s);N.append(nl);A.append(p.lay if getattr(p,'lay',None) is not None else np.tile(unit(p.axis),(k,1)));C.append(np.column_stack([np.clip(c,0,1),np.full(k,.5)]));F.append(p.f+b);b+=k
+                    V.append(p.v/s);N.append(nl);A.append(p.lay if getattr(p,'lay',None) is not None else np.tile(unit(p.axis),(k,1)));C.append(np.column_stack([np.clip(c,0,1),np.broadcast_to(getattr(p,'extra',.5),(k,))]));F.append(p.f+b);b+=k
                 if not V: V=np.zeros((3,3));N=np.tile((0,1.,0),(3,1));A=np.tile((1.,0,0),(3,1));C=np.full((3,4),.5);F=np.array([[0,1,2]])
                 else: V,N,A,C,F=(np.concatenate(z) for z in(V,N,A,C,F))
             N=np.where(np.linalg.norm(N,axis=1,keepdims=True)<.5,(0,1.,0),N); hs.append([q['res'],len(V),len(F)*3]); total+=len(V)

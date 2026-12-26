@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 		water.set_shader_parameter("slosh", _slosh)
 	var seconds: float = Time.get_ticks_msec() / 1000.0
 	_surface.rotation = Vector3(0.0, 0.0, sin(seconds * 7.0) * _slosh * 0.8)
-	_light.light_energy = 0.55 + 0.05 * sin(seconds * 1.1) + 0.04 * sin(seconds * 1.9)
+	_light.light_energy = 0.80 + 0.05 * sin(seconds * 1.1) + 0.04 * sin(seconds * 1.9)
 	_call_fish()
 
 
@@ -169,10 +169,10 @@ func _carry(data: CatchData, from: Vector3) -> void:
 
 
 func _add(data: CatchData, at: Vector3) -> void:
-	var one: Fish = Fish.new()
+	var one: Fish = HermitCrab.new() if data.walks else Fish.new()
 	_water.add_child(one)
-	one.settle(data, at)
 	fish.append(one)
+	one.settle(data, at, fish)
 	if data not in _kinds:
 		_kinds.append(data)
 		_index = _kinds.size() - 1

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CatchData" format=3]
+
+[ext_resource type="PackedScene" path="res://fishing/models/hermit_crab.tscn" id="1_model"]
+[ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_data"]
+
+[resource]
+script = ExtResource("2_data")
+id = &"hermit_crab"
+title = "A hermit crab, with teacup"
+text = "The cup went missing years ago. It has been furnished since,
+and the crab would like to know who is asking."
+kind = 2
+scene = ExtResource("1_model")
+swimming_size = 0.62
+pace = 0.016
+walks = true

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/moonfish.tscn" id="1_knyv7"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_2tpre"]
+[ext_resource type="Script" path="res://fishing/habits/keeps_late_hours.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_2tpre")
@@ -11,5 +12,6 @@ text = "Round, pale and up all night. It has questions about the tides, and they
 kind = 2
 scene = ExtResource("1_knyv7")
 needs = Array[StringName]([&"time:night"])
-swimming_size = 0.5
+swimming_size = 0.45
 pace = 0.05
+habit = ExtResource("habit")

@@ -1,14 +1,23 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://fishing/fish.gdshader" id="1_vxfq7"]
+[ext_resource type="Shader" path="res://fishing/fish.gdshader" id="1"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_vxfq7")
-shader_parameter/albedo = Color(0.49803922, 0.5411765, 0.5254902, 1)
-shader_parameter/roughness = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(0, 0, 0, 1)
-shader_parameter/emission_energy = 0.0
-shader_parameter/wave = 0.22
-shader_parameter/waves_per_meter = 13.0
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.8000, 0.8000, 0.8000, 1)
+shader_parameter/wave = 0.24
+shader_parameter/waves_per_meter = 11.0
+shader_parameter/still = -0.06
+shader_parameter/side_fins = 0.04
+shader_parameter/fanning = 0.25
+shader_parameter/flapping = 0.0
+shader_parameter/middle = Vector3(0, 0, 0)
+shader_parameter/swelling = 0.0
+shader_parameter/roughness = 0.36
+shader_parameter/sheen = Color(0.7255, 0.6980, 0.4784, 1)
+shader_parameter/sheen_strength = 0.3
+shader_parameter/glow_energy = 0.0
+shader_parameter/scale_size = 0.0125
+shader_parameter/scale_depth = 0.5
+shader_parameter/scales_between = Vector2(-0.07, 0.135)

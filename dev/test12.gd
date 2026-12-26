@@ -13,9 +13,9 @@ func face(yaw: float, pitch := -.1) -> void: pl.get_node("Head").rotation = Vect
 func hold(seconds: float) -> void: Input.action_press("use_item"); await secs(seconds); Input.action_release("use_item"); await secs(.1)
 func t_rod() -> void:
 	C = root.get_node("Climate"); C.speed = 0; var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var r = rod(); var S = N("FishingSpot"); var landed := []; E.catch_landed.connect(func(d, _f): landed.append(str(d.id)))
-	ok(Lib.all().size() == 38 and Lib.of_kind(2).size() == 10 and Lib.of_kind(1).size() == 8, "38 things may bite"); var ids := {}
+	ok(Lib.all().size() == 40 and Lib.of_kind(2).size() == 12 and Lib.of_kind(1).size() == 8, "40 things may bite"); var ids := {}
 	for d in Lib.all(): ids[d.id] = 1; if not d.scene or not d.title or not d.text: ok(false, "incomplete %s" % d.id)
-	ok(ids.size() == 38, "ids are unique")
+	ok(ids.size() == 40, "ids are unique")
 	pl.global_position = V3(0,.02,1.0); S.get_node("Interactable").interact(); await secs(2.0); ok(r.held, "in hand"); await hold(1.0); ok(r.stage == 0 and said[-1] in r.INDOOR_LINES, "no casting indoors: " + said[-1])
 	pl.global_position = V3(1.0,.02,-7.4); face(PI); await secs(.4); await hold(1.0); ok(r.stage == 0 and said[-1] == r.WALL_LINE, "nor at the tower"); face(-.3); await hold(.1); ok(r.stage == 0, "a twitch is not a cast"); await hold(.9); ok(r.stage == 2 and K.holds(&"line_out"), "cast"); await secs(1.0); ok(r.out > .1, "the line runs out"); var far: Vector3 = r._hook; ok(far.z < -9.5 and r.portal.is_open, "beyond the railing %s" % far)
 	await secs(4.0); ok(r.stage == 3 and r.out == 1.0 and r._hook.distance_to(r.portal.global_position) < .3 and r.portal.amount == 1.0, "in the portal"); ok(r._bite_in > 18 and r._bite_in <= 80, "a wait of %.0f s" % r._bite_in)
@@ -38,7 +38,7 @@ func t_catches() -> void:
 		var h := {}
 		for n in 400: var f := str(Lib.next_fish().id); h[f] = h.get(f,0)+1
 		return h
-	await at_time("day"); var h: Dictionary = got.call(); ok(h.size() == 3 and h.has("goldfish"), "an ordinary day: %s" % [h.keys()]); await at_time("night"); h = got.call(); ok(h.has("moonfish") and h.moonfish > 90, "the moon, at night"); await at_time("day","thunderstorm"); ok(got.call().has("storm_eel"), "eel in a storm"); await at_time("day","snowfall"); ok(got.call().has("frost_char"), "char in the snow"); await at_time("day","mist"); ok(got.call().has("mist_ray"), "ray in the mist"); await at_time("night","aurora"); ok(got.call().has("star_sprat"), "sprats under strange skies"); await at_time("sunset"); ok(got.call().has("ember_koi"), "koi at sunset")
+	await at_time("day"); var h: Dictionary = got.call(); ok(h.size() == 5 and h.has("goldfish"), "an ordinary day: %s" % [h.keys()]); await at_time("night"); h = got.call(); ok(h.has("moonfish") and h.moonfish > 90, "the moon, at night"); await at_time("day","thunderstorm"); ok(got.call().has("storm_eel"), "eel in a storm"); await at_time("day","snowfall"); ok(got.call().has("frost_char"), "char in the snow"); await at_time("day","mist"); ok(got.call().has("mist_ray"), "ray in the mist"); await at_time("night","aurora"); ok(got.call().has("star_sprat"), "sprats under strange skies"); await at_time("sunset"); ok(got.call().has("ember_koi"), "koi at sunset")
 	T.begin(T.all.filter(func(t): return t.id == &"prism_tabs")[0]); T._elapsed = 60.0; await secs(6); T._elapsed = 60.0; await secs(3); ok(T.amount(&"geometry") > .3 and got.call().has("impossible_fish"), "the impossible one while things have corners %.2f" % T.amount(&"geometry")); await at_time("day"); E.sober_requested.emit(); await secs(3); ok(not got.call().has("impossible_fish"), "and not after")
 	for n in 3: Pr.add_to_count("fish/goldfish")
 	h = got.call(); ok(not Lib.find(&"goldfish").is_wanted() and h.get("goldfish",0) < 30, "three goldfish are enough")
@@ -56,19 +56,50 @@ func t_globe() -> void:
 	var g = N("Aquarium"); ok(g.fish.is_empty() and not K.holds(&"fish"), "empty at first"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); pl.global_position = V3(-1.6,.02,.3); g.get_node("Interactable").interact(); await secs(1.2); ok(pl.state == 5 and "Water" in g.EMPTY_TEXT, "leans in"); await act("shape_next"); await act("use_item"); ok("glass_tapped" in seen, "tapping an empty globe is allowed"); await act("put_away"); await secs(1.2)
 	E.catch_landed.emit(Lib.find(&"goldfish"), V3(1.5,1.6,-9)); await process_frame; ok(Pr.count("fish/goldfish") == 1 and K.holds(&"fish"), "counted while still in the air"); await secs(4.2); ok(g.fish.size() == 1, "in it goes")
 	for d in Lib.of_kind(2): for n in d.most: if d.id != &"goldfish" or n > 0: g._add(d, V3(0,.1,0)); Pr.add_to_count(d.count_key())
-	ok(g.fish.size() == 18, "%d fish when full" % g.fish.size()); var bad := []; var inside := 0; var spread := 0.0
+	var full: int = Lib.of_kind(2).reduce(func(sum, d): return sum+d.most, 0); ok(g.fish.size() == full and full == 24, "%d fish when full" % g.fish.size()); var bad := []; var inside := 0; var spread := 0.0
 	for i in 240:
 		await secs(.12)
 		for f in g.fish:
 			if f.position.length() > .47 or f.position.y > .26: bad.append([f.data.id, f.position])
 			if f.position.y < f.TOWER_TOP and Vector2(f.position.x-f.TOWER.x, f.position.z-f.TOWER.z).length() < .055: inside += 1
 			spread = maxf(spread, f.position.distance_to(g.fish[0].position))
-	ok(bad.is_empty(), "nobody leaves the water %s" % [bad.slice(0,3)]); ok(inside < 60, "nor swims through the tower (%d of 4320)" % inside); ok(spread > .4, "they use the room")
+	ok(bad.is_empty(), "nobody leaves the water %s" % [bad.slice(0,3)]); ok(inside < 60, "nor swims through the tower (%d of %d)" % [inside, 240*full]); ok(spread > .4, "they use the room")
 	g.get_node("Interactable").interact(); await secs(1.2); var first: int = g._index; await act("shape_next"); await wait_for(func(): return g._index != first and g._chosen().position.distance_to(g._chosen().called_to) < .16, 14.0); ok(g._index != first and g._chosen().position.distance_to(g._chosen().called_to) < .16, "the chosen one comes to the glass"); await act("use_item"); await secs(.2); ok(g.fish.any(func(f): return f._velocity.length() > .2), "a tap scatters them"); await act("put_away"); await secs(1.2)
 	E.note_played.emit(1, V3(-1,1,0)); await secs(3); var near := 0
 	for f in g.fish: if f.called_to.is_finite(): near += 1
-	ok(near == 18, "the lute gathers them"); await secs(2); ok(not g.fish[0].called_to.is_finite(), "for a while")
-	E.bumped.emit(g.get_node("Body"), g.global_position, V3(2,0,0)); await secs(.3); ok(g._slosh > .1, "a bump sloshes"); await secs(16); ok(g._slosh < .01, "and settles"); var again = load("res://props/aquarium.tscn").instantiate(); root.add_child(again); ok(again.fish.size() == 18, "all back on the next visit"); again.queue_free()
+	ok(near == full, "the lute gathers them"); await secs(2); ok(not g.fish[0].called_to.is_finite(), "for a while")
+	E.bumped.emit(g.get_node("Body"), g.global_position, V3(2,0,0)); await secs(.3); ok(g._slosh > .1, "a bump sloshes"); await secs(16); ok(g._slosh < .01, "and settles"); var again = load("res://props/aquarium.tscn").instantiate(); root.add_child(again); ok(again.fish.size() == full, "all back on the next visit"); again.queue_free()
+# What each kind does differently
+func t_habits() -> void:
+	C = root.get_node("Climate"); C.speed = 0; var g = N("Aquarium"); await at_time("day"); var by := {}
+	for d in Lib.of_kind(2):
+		ok(d.walks or d.habit != null, "%s has a habit" % d.id)
+		for n in d.most: g._add(d, V3(randf()*.3-.15,.05,randf()*.3-.15))
+	for f in g.fish: by[str(f.data.id)] = by.get(str(f.data.id), []) + [f]
+	await secs(14); var moon = by.moonfish[0]; ok(moon.glow < .2, "the moon dozes by day %.2f" % moon.glow); await at_time("night"); await secs(9); ok(moon.glow > .8, "and shines at night %.2f" % moon.glow)
+	var far := 0.0; for f in by.puddle_minnow: far = maxf(far, f.position.distance_to(by.puddle_minnow[0].position))
+	ok(far < .32, "a school keeps together %.2f" % far); far = 0.0; for n in range(1,5): far = maxf(far, by.star_sprat[n].position.distance_to(by.star_sprat[n]._inside(by.star_sprat[n].habit.idea())))
+	ok(far < .22, "sprats keep to their figure %.2f" % far); ok(by.star_sprat.slice(1).any(func(f): return f.habit._thread.visible), "with lines between them")
+	var school = by.puddle_minnow[0].habit; school._until = 0.0; await secs(.6); ok(school._hunt > 0 and school._prey.length() > by.puddle_minnow[0].length()*1.7, "they chase somebody larger"); ok(school._prey.chased > 0, "who hurries")
+	K.set_state(&"fire_lit", false); await secs(4); var dim: float = by.ember_koi[0].glow; K.set_state(&"fire_lit", true); await secs(4); ok(by.ember_koi[0].glow > dim+.4, "the koi follows the hearth %.2f %.2f" % [dim, by.ember_koi[0].glow])
+	var eel = by.storm_eel[0]; var rest: float = eel.glow; E.lightning_flashed.emit(V3(0,0,-1), 1.0); await secs(.4); ok(eel.glow > rest+.3, "lightning in the eel %.2f %.2f" % [rest, eel.glow]); await secs(2.5); ok(eel.glow < rest+.1, "that fades")
+	var odd = by.impossible_fish[0]; var side: float = odd.habit._side; await wait_for(func(): return odd.habit._side > side, 12.0); ok(odd.habit._side > side, "another front")
+	var gold = by.goldfish[0]; await wait_for(func(): return gold.haste == 0.0, 9.0); ok(gold.haste == 0.0, "the goldfish forgets"); await wait_for(func(): return gold.haste > 1, 4.0); ok(gold.haste > 1, "and sets off again")
+	var puff = by.pufferfish[0]; var crab = by.hermit_crab[0]; ok(puff.puffed < .1 and not crab.is_hiding() and crab._landed, "at ease"); var place: Vector3 = crab.position
+	g._on_tapped(); await secs(.8); ok(puff.puffed > .8, "a tap puffs it up %.2f" % puff.puffed); ok(crab.is_hiding(), "and nobody is home in the teacup"); await secs(16); ok(puff.puffed < .1 and not crab.is_hiding(), "it passes")
+	var worst := 0.0; var walked := 0.0; var into := 0
+	for i in 200:
+		await secs(.1); walked += crab.position.distance_to(place); place = crab.position; worst = maxf(worst, absf(crab.position.y-crab.height(crab.position.x, crab.position.z))); if crab.position.length() > .46: into += 1
+	ok(worst < .001 and into == 0, "the crab stays on the sand"); ok(walked > .03, "and walks %.2f m" % walked); var where := {}; var still := 0.0; crab.set_process(false)
+	for i in 24000:
+		place = crab.position; crab._process(.05); still = 0.0 if crab.position.distance_to(place) > .00005 else still+.05; worst = maxf(worst, still); where[Vector2i(int((crab.position.x+.5)*8), int((crab.position.z+.5)*8))] = 1
+	ok(worst < 12.0, "never stuck for long %.1f s" % worst); ok(where.size() > 8, "it gets around: %d places" % where.size()); crab.set_process(true)
+	var sand: PackedVector3Array = g.get_node("%Water/Bed").mesh.get_faces(); var off := 0.0
+	for x in [-.2,-.1,.04]: for z in [.08,.20]:
+		var top := -9.0
+		for i in range(0, sand.size(), 3): var hit = Geometry3D.ray_intersects_triangle(V3(x,.2,z), Vector3.DOWN, sand[i], sand[i+1], sand[i+2]); if hit != null: top = maxf(top, hit.y)
+		off = maxf(off, absf(top-crab.height(x,z)))
+	ok(off < .006, "the script knows the sand of the model %.4f" % off)
 func t_mirror() -> void:
 	var m = N("Mirror"); var cam = pl._camera; var h = pl.get_node("Head"); var g = m.get_node("%Glass"); pl.set_physics_process(false); pl.set_process(false); var worst := 0.0; var frame: Transform3D = g.global_transform.orthonormalized(); var tried := 0
 	for eye in [V3(0,.5,1.5),V3(.8,.4,2.5),V3(-.9,-.6,1.0),V3(.2,.5,4)]:

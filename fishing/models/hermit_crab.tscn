@@ -1,0 +1,13 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hermit_crab_cup.res" id="made_hermit_crab_cup"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hermit_crab.res" id="made_hermit_crab"]
+[node name="HermitCrab" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.099, 0)
+mesh = ExtResource("made_hermit_crab_cup")
+
+[node name="Crab" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("made_hermit_crab")
+

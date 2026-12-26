@@ -51,3 +51,11 @@ func legs62(_a) -> void:
 		for k in q[3]: f.global_position += q[1]/60.0; mo.advance(1.0/60.0)
 		var o: Vector3 = V(0,.78 if q[0] != "sneak" else .55,.9); var i := 0
 		for d in [V(1.0,.05,-.1),V(-1.0,.0,.1),V(.65,-.25,-.75),V(.7,.1,.75)]: i += 1; await cam33(o+d*.95, o, 44, "lg_%s_%d" % [q[0],i])
+# arms and sleeves of the bathing suit from close up, in the poses of legs62: arms64
+func arms64(_a) -> void:
+	await pre("day"); N("Cat").hide(); var f = walker("Swim", V(0,.02,.9), 0)
+	for q in [["stand",V(0,0,0),60],["w1",V(0,0,-1.4),64],["w2",V(0,0,-1.4),74],["w3",V(0,0,-1.4),84],["w4",V(0,0,-1.4),94],["r1",V(0,0,-3.2),70],["r2",V(0,0,-3.2),80]]:
+		mo.fresh = true; mo.velocity = q[1]; f.global_position = V(0,.02,.9)-q[1]*(q[2]/60.0)
+		for k in q[2]: f.global_position += q[1]/60.0; mo.advance(1.0/60.0)
+		var o := V(0,1.12,.9); var i := 0
+		for d in [V(1.0,.1,-.3),V(-1.0,.1,-.3),V(.5,.05,-1.0),V(.8,.2,.8)]: i += 1; await cam33(o+d*.95, o, 42, "ar_%s_%d" % [q[0],i])

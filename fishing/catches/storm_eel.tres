@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://fishing/models/storm_eel.tscn" id="1_ub8xy"]
 [ext_resource type="Script" path="res://fishing/catch_data.gd" id="2_vmqhf"]
+[ext_resource type="Script" path="res://fishing/habits/winds_around.gd" id="habit"]
 
 [resource]
 script = ExtResource("2_vmqhf")
@@ -11,5 +12,6 @@ text = "It bit the line, the line bit back, and somewhere a barn lit up."
 kind = 2
 scene = ExtResource("1_ub8xy")
 needs = Array[StringName]([&"weather:thunderstorm"])
-swimming_size = 0.55
-pace = 0.12
+swimming_size = 0.52
+pace = 0.1
+habit = ExtResource("habit")
