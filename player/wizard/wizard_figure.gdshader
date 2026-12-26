@@ -12,20 +12,40 @@ uniform vec4 nature[COLORS];
 uniform float marks : hint_range(0.0, 2.0) = 1.0;
 /// The hat's lining reaches down onto the head. With nobody below it, that part is tucked up into the hat.
 uniform bool tucked = false;
+/// How much of each color turns to toad and to night, and how far the toad has come through.
+uniform vec2 shares[COLORS];
+uniform float toad = 0.0;
+/// The arms before the player's eyes glow less than somebody in a dark mirror.
+instance uniform float night_light = 1.0;
+/// Breath on a trip: the outside swells by this much.
+instance uniform float swell = 0.0;
+/// What is sat on: its height, from where to where along Z, and how much of the sitting is done. Cloth lies flat on it.
+instance uniform vec4 rests = vec4(0.0);
 #include "res://trips/reality.gdshaderinc"
+#include "res://player/wizard/wizard_arriving.gdshaderinc"
 
 const float MARKS_END = 5.0;
 const float BRIM = 1.74;
 const float HEAD = 0.16;
+const vec3 TOAD = vec3(0.16, 0.22, 0.07);
+const vec3 WART = vec3(0.28, 0.29, 0.10);
+/// Cloth from the back of the robe that is less high above a seat than this settles on it.
+const vec2 SETTLES = vec2(0.09, 0.20);
+/// How far cloth and legs may be pressed into a seat, and half the width of one.
+const float PRESSED = 0.13;
+const float SEAT_WIDTH = 0.30;
 
 varying flat vec3 dye;
 varying flat vec4 made_of;
+varying flat vec2 share;
+/// At rest: to his left, ahead plus 1, height (Blender turned them around).
 varying vec3 own_place;
 
 void vertex() {
 	int id = clamp(int(round(COLOR.a * 255.0 / 8.0)), 0, COLORS - 1);
 	dye = colors[id];
 	made_of = nature[id];
+	share = shares[id];
 	own_place = vec3(UV, UV2.x);
 	if (made_of.w < 0.0) {
 		// All of it in one point below the robe, so nothing is drawn.
@@ -33,6 +53,27 @@ void vertex() {
 	}
 	if (tucked && VERTEX.y > 1.5 && VERTEX.y < BRIM && length(VERTEX.xz) < HEAD) {
 		VERTEX.y = 2.0 * BRIM - VERTEX.y;
+	}
+	float deep = rests.x - VERTEX.y;
+	if (rests.w > 0.0 && deep > -SETTLES.y && deep < PRESSED && abs(VERTEX.x) < SEAT_WIDTH) {
+		float over = smoothstep(rests.y - 0.04, rests.y, VERTEX.z) * (1.0 - smoothstep(rests.z, rests.z + 0.04, VERTEX.z)) * rests.w;
+		over *= 1.0 - smoothstep(SEAT_WIDTH - 0.08, SEAT_WIDTH, abs(VERTEX.x));
+		if (deep > 0.0) {
+			// Layers keep their order.
+			VERTEX.y += deep * 0.96 * over;
+		} else {
+			// The back of the skirt would hang straight from hip to knee. It settles on the seat instead, but
+			// not on the floor, where folded legs hold it.
+			float skirt = (1.0 - UV2.y) * (1.0 - smoothstep(0.02, 0.10, own_place.y - 1.0));
+			over *= 1.0 - smoothstep(rests.z - 0.14, rests.z + 0.04, VERTEX.z);
+			VERTEX.y += deep * 0.96 * (1.0 - smoothstep(SETTLES.x, SETTLES.y, -deep)) * over * skirt * smoothstep(0.2, 0.3, rests.x);
+		}
+	}
+	VERTEX += NORMAL * swell * trip_breathing * 0.012 * sin(TIME * 0.9 + own_place.y * 3.0);
+	arriving = 0.0;
+	if (arrived < 1.0) {
+		arriving = arriving_glow(VERTEX.y);
+		VERTEX = arrive_at(VERTEX, TIME);
 	}
 }
 
@@ -53,4 +94,32 @@ void fragment() {
 	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	ALBEDO += dye * edge * made_of.z * 0.55;
 	EMISSION = dye * made_of.w;
+	float toads = toad * share.x;
+	if (toads > 0.0) {
+		float wart = smoothstep(0.62, 0.72, trip_noise(own_place * 34.0));
+		ALBEDO = mix(ALBEDO, mix(TOAD, WART, wart) * paint, toads);
+		ROUGHNESS = mix(ROUGHNESS, 0.55, toads);
+	}
+	float night = trip_cosmos * share.y;
+	if (night > 0.0) {
+		// The night has an edge that creeps up the robe. Stars by direction of sight, or the cloth would
+		// stretch them.
+		float up = smoothstep(0.0, 0.25, night * 1.35 - 0.1 - 0.35 * trip_noise(own_place * 6.0));
+		vec3 dir = normalize(vec3(own_place.x * 1.7, 0.75 + own_place.y * 0.9, own_place.z * 1.7 + 0.35));
+		// Up close the clouds have to be smaller, or a sleeve is all one color.
+		vec3 drift = (dir + own_place * 5.0 * (1.0 - night_light)) * 2.3 + vec3(0.0, TIME * 0.02, 0.0);
+		float cloud = trip_noise(drift + trip_noise(drift * 1.7 + 4.0) * 1.3) * 0.65 + trip_noise(drift * 4.0 + 9.0) * 0.35;
+		vec3 gas = mix(vec3(0.5, 0.12, 0.45), vec3(0.06, 0.38, 0.55), smoothstep(0.3, 0.7, trip_noise(dir * 1.9 + 20.0)));
+		vec3 light = vec3(0.015, 0.012, 0.06) + gas * pow(max(smoothstep(0.3, 0.95, cloud), 0.0001), 1.3);
+		vec3 sight = normalize(mat3(INV_VIEW_MATRIX) * -VIEW);
+		light += vec3(0.9, 0.93, 1.0) * trip_stars(sight, 95.0, 0.965, TIME) * 2.6;
+		// Folds stay visible in it.
+		light = light * clamp(paint, 0.35, 1.3) + vec3(0.35, 0.28, 0.85) * edge * 0.22;
+		ALBEDO *= 1.0 - up;
+		SPECULAR *= 1.0 - up;
+		EMISSION = mix(EMISSION, light * night_light, up);
+	}
+	if (arriving > 0.0) {
+		EMISSION += ARRIVING_LIGHT * arriving * arriving * 1.6;
+	}
 }

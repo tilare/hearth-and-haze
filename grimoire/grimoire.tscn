@@ -34,7 +34,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_close.ogg" id="12_ptvg4"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip2.ogg" id="13_hrnpt"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill.wav" id="14_w8bnq"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rp2yl"]
@@ -186,20 +185,6 @@ axis = Vector3(0.5355, 0.5611, 0.6312)
 play = 0.15
 elbow = Vector3(-0.33, -0.5, 0)
 
-[node name="Arm" type="Node3D" parent="Book/LeftHalf/Hand"]
-visible = false
-transform = Transform3D(0, -0.50702, -0.86193, 0, 0.86193, -0.50702, 1, 0, 0, -0.188, -0.08, -0.012)
-script = ExtResource("arm29")
-side = 0
-forearm = Vector3(0.237, -0.62576, 0.74284)
-axis = Vector3(1, 0, 0)
-play = 1.2
-elbow = Vector3(-0.33, -0.5, 0)
-index = Vector2(0.12, 0.12)
-fingers = Vector2(0.12, 0.12)
-thumb = Vector3(1.4375, 1.2, -0.078906)
-hold = Vector3(0.865, -0.053251, 0.04)
-
 [node name="RightHalf" type="Node3D" parent="Book" unique_id=430293755]
 
 [node name="Cover" type="MeshInstance3D" parent="Book/RightHalf" unique_id=1280176]
@@ -245,19 +230,6 @@ hold = Vector3(-0.0321, 0.0127, -0.079)
 close = 0.1434
 axis = Vector3(-0.5355, 0.5611, 0.6312)
 play = 0.15
-
-[node name="Arm" type="Node3D" parent="Book/RightHalf/Hand"]
-visible = false
-transform = Transform3D(0, 0.50702, 0.86193, 0, 0.86193, -0.50702, -1, 0, 0, 0.188, -0.08, -0.012)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(-0.237, -0.62576, 0.74284)
-axis = Vector3(1, 0, 0)
-play = 1.2
-index = Vector2(0.12, 0.12)
-fingers = Vector2(0.12, 0.12)
-thumb = Vector3(1.4375, 1.2, -0.078906)
-hold = Vector3(0.865, -0.053251, 0.04)
 
 [node name="Spine" type="Node3D" parent="Book" unique_id=1780384097]
 unique_name_in_owner = true

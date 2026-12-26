@@ -8,7 +8,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beer_lace.res" id="6_yldv3"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_gulp.wav" id="8_kfqq8"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_sigh.wav" id="9_rsrux"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5bvv1"]
@@ -88,18 +87,4 @@ hold = Vector3(-0.0297, -0.0104, -0.0534)
 close = 0.1417
 axis = Vector3(-0.1235, 0.9831, -0.1353)
 play = 0.1
-
-[node name="Arm" type="Node3D" parent="Hand"]
-visible = false
-transform = Transform3D(0.7631, 0.0926, 0.6396, -0.0446, 0.9949, -0.0909, -0.6447, 0.0408, 0.7633, 0, 0.002, 0.0005)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(-0.17653, -0.34633, 0.91745)
-axis = Vector3(-0.0446, 0.9949, -0.0909)
-play = 0.1
-index = Vector2(0.987, 1.2348)
-fingers = Vector2(1.1721, 0.9608)
-thumb = Vector3(0.0584, -0.016, 0.7726)
-hold = Vector3(0.8455, -0.042, -0.0057)
-sleeve_back = -0.01
 

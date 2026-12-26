@@ -92,8 +92,8 @@ def tankard(**k):
     # a fist around the handle, the thumb over its shoulder
     at = (.099, .088, -.0016); return solve('tankard', Shape('tankard', at), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .13]+about(.010), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
 def teacup(**k):
-    # two fingers through the handle, the third below it, the thumb on top
-    at = (.0915, .050, 0); return solve('teacup', Shape('teacup', at), at, rot([0, 1, 0], .75), [1.25, 1.25, 1.3, 1.25, 1.4, 1.3, .55, .0, .35, .13]+about(.008, -.008), want=(1, 1, .3, 1, .5), **k)
+    # as the tankard: three fingers through the handle, the thumb over its shoulder
+    at = (.1015, .052, 0); return solve('teacup', Shape('teacup', at, reach=(.115, .125, .125), cell=.002), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .15]+about(.007), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
 def can(**k):
     at = (0, .112, .138); return solve('can', Shape('can', at), at, basis([1, 0, .3], [0, 1, -.15]), FIST+about(.011), elbow=(.38, -.60, 0), want=(1, 1, 1, .8, .9), **k)
 def rod(**k):
@@ -107,12 +107,16 @@ def stick(way):
         i, t = [P[H.pads[n]][np.argsort(d[H.pads[n]])[:6]].mean(0) for n in (0, 3)]; u, v = [c[:2]/max(np.linalg.norm(c[:2]), 1e-6) for c in (i, t)]; return .0006*(1+u@v)+.5*max(abs(i[2]-t[2])-.006, 0)**2
     return B, extra
 def joint(**k):
-    # between the pads of thumb and index finger; the other two stand off, each a little straighter than the one before
-    at = (0, 0, -.030); B, extra = stick((-.25, -.95, -.10)); return solve('joint', Shape('joint', at), at, B, [.68, 1.05, .55, .80, .42, .70, .60, -.05, .25, .02, -.050, .024, -.112], want=(1.5, 0, 0, 1.5, 0), extra=extra, spin=([0, 0, 1], 1.6), arm=False, free=(.02, .4), loose=(.13, .3), firm=2., **k)
+    # between the pads of thumb and index finger, which reach up to it nearly straight, so that the hand stays below and beside it at the lips;
+    # the other two stand off, each a little straighter than the one before
+    at = (0, 0, -.034); B, extra = stick((-.12, -.99, -.05)); return solve('joint', Shape('joint', at), at, B, [.80, .55, .52, .50, .34, .42, .70, .05, .20, .02, -.056, .010, -.098], want=(1.5, 0, 0, 1.5, 0), extra=extra, spin=([0, 0, 1], 1.6), arm=False, free=(.02, .4), loose=(.15, .3), firm=2., elbow=(.36, -.52, 0), **k)
 def wand(**k):
-    # like a baton: across the palm with its end below the little finger's side, out between thumb and index finger
-    poses = [[1, 0, 0, .21, 0, .966, -.259, -.21, 0, .259, .966, -.42], [.966, 0, -.259, .16, 0, 1, 0, -.16, .259, 0, .966, -.46]]
-    at = (0, 0, .020); B, extra = stick((-.10, .66, -.75)); B = rot([0, 0, 1], .7)@B; return solve('wand', Shape('wand', at), at, B, [.95, .85, 1.25, 1.2, 1.35, 1.25, .70, .25, .25, .12, -.036, .002, -.080], want=(1, 1, .8, 1.2, .5), spin=([0, 0, 1], .5), poses=poses, free=(.012, .4), **k)
+    # like a baton: its end in the palm, slanting out of the fist, the thumb laid along it and opposite the index finger. The thumb is up and the
+    # back of the hand to the right, and it has to stay so: left to a straight wrist, the hand ends up lying on top or even upside down
+    poses = [[1, 0, 0, .19, 0, .985, -.174, -.20, 0, .174, .985, -.46], [1, 0, 0, .16, 0, 1, 0, -.17, 0, 0, 1, -.54]]
+    slant = math.radians(float(os.environ.get('SLANT', 42))); at = (0, 0, .015); B, grip = stick((-.08, math.sin(slant), -math.cos(slant))); B = rot([0, 0, 1], .35)@B
+    def extra(x, P, d, R): return .0012*(1+(lambda u, v: u@v)(*[(lambda c: c[:2]/max(np.linalg.norm(c[:2]), 1e-6))(P[H.pads[n]][np.argsort(d[H.pads[n]])[:6]].mean(0)) for n in (0, 3)]))+2*max(P[H.pads[3]].mean(0)[2]+.012, 0)**2
+    return solve('wand', Shape('wand', at), at, B, [.95, .95, 1.15, 1.15, 1.25, 1.15, .45, .15, .15, .13, -.034, .004, -.066], want=(1.2, 1, .8, 1.6, .6), poses=poses, extra=extra, elbow=(.32, -.30, .04), free=(.012, .15), loose=(.3, .35), **k)
 def pad(P, d, n): q = np.nonzero(H.pads[n])[0]; return P[q[np.argsort(d[q])[:8]]].mean(0)
 def clamp(z, x1, x2=9):
     "a leaf held by its side: the thumb flat on its front, all fingers flat behind it"
@@ -130,13 +134,14 @@ def book(**k):
     # as the letter, for it is held upright and close: the hands come from below, or the elbows would stand out
     at = (.184, -.080, -.012); return solve('book', Shape('book', at, ['none'], boxes=[(A(.09, 0, -.0115), A(.099, .134, .0145))]), at, basis([.62, .30, -.72], np.cross(unit([.62, -.72, .24]), unit([.62, .30, -.72]))), [.70, .10, .70, .10, .70, .10, 1.0, .05, .15, .10, -.036, .012, -.070], want=(1, 1, .8, 1, .2), poses=[BOOK], extra=clamp(.0, .172, .150), free=(.02, .3), arm=False, comfort=2., **k)
 def neck(**k):
-    # the left hand, worked out as a right one in the mirror: from below, the thumb behind the neck, the fingertips on the strings
-    at = (.012, .66, .034)
+    # the left hand, worked out as a right one in the mirror: it lies below the neck, palm up, the thumb behind; the fingers come around the far
+    # edge and down onto the strings
+    at = (0, .66, .020)
     def extra(x, P, d, R):
-        e = 25*max(pad(P, d, 3)[2]-.022, 0)**2+.003*max(R[1, 1]+.8, 0)**2
-        for n in (0, 1, 2): t = pad(P, d, n); e += 2*max(.047-t[2], 0)**2+1*max(abs(t[0]+.004)-.012, 0)**2
+        e = 6*max(pad(P, d, 3)[2]-.030, 0)**2
+        for n in (0, 1, 2): t = pad(P, d, n); e += 3*max(.045-t[2], 0)**2+2*max(abs(t[0]+.010)-.012, 0)**2
         return e
-    return solve('lute', Shape('lute', at, flip=-1), at, basis([.75, 0, .65], [0, -1, 0]), [.6, .9, .6, .9, .6, .9, .9, .1, .3, .05, -.050, .0, -.085], want=(1, 1, 1, 1, .1), elbow=(-.33, -.5, 0), flip=-1, extra=extra, free=(.02, .6), **k)
+    return solve('lute', Shape('lute', at, flip=-1), at, basis([-.35, 0, -.94], [0, 1, 0]), [.75, 1.1, .75, 1.1, .75, 1.1, .5, .0, .3, .06, -.050, .0, -.066], want=(1, 1, 1, .8, .4), elbow=(-.33, -.5, 0), flip=-1, extra=extra, free=(.03, .7), **k)
 def below(**k):
     # the same hand for the wizard others see: his lute turns away from him and hangs before his belly, so the wrist comes from below and behind.
     # He holds it at its real size, so his hand is as large as it is. The pose is that of WizardHeld.AT

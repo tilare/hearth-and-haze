@@ -8,9 +8,12 @@ func t_reach() -> void:
 	for i in 50: await process_frame; for a in arms_in(j): most = maxf(most, a.stretch)
 	ok(most > .02 and most <= .56, "at most a little longer (%.2f)" % most); await secs(.8); ok(j.held and absf(j.left-.7) < .02, "in the hand"); var P = J.get_node("JointHome")
 	j.give(); await secs(.2); ok(j.held and not j.get_node("Paper").visible, "passed on, the hand is still out"); ok(j.get_node("Hand").visible, "and empty"); await secs(2.0); ok(hn.state == 0 and not P.is_away() and not j.visible and j.get_node("Paper").visible, "nothing left behind")
-	var R = pl.get_node("Reflection") if pl.has_node("Reflection") else main.find_child("Reflection", true, false); var B = R._body; B.awake = true; var S: Skeleton3D = B.pose._s; var goal: Vector3 = V3(0,1.0,-9.0)
-	for name_ in ["l","r"]:
-		var l: float = S.get_bone_rest(S.find_bone("lowerarm."+name_)).origin.length() + B.pose._length_below("lowerarm."+name_); ok(l > .1 and l < 1.0, "an arm of %.2f" % l)
+	# nor does the arm of the wizard whom others see follow something across the room
+	var R = pl.get_node("Reflection"); var S: Skeleton3D = R.figure().skeleton; var W = R.motion().held; N("Mirror").set_process(false); R.watched = true; E.item_requested.emit(P); await secs(2.0)
+	W.way = func(_t: Transform3D) -> Transform3D: return Transform3D(Basis(), V3(4,1,4))
+	await secs(.6)
+	var place := func(b: String) -> Vector3: return S.get_bone_global_pose(S.find_bone(b)).origin
+	var l: float = place.call("upperarm.r").distance_to(place.call("hand.r")); ok(W.thing != null and l > .1 and l < .6, "an arm of %.2f" % l)
 func t_ring() -> void:
 	var H = main.get_node("Hud"); var p = H.get_node("%Prompt"); var X = pl.get_node("Head/Camera/Interactor"); X.set_physics_process(false); var i = N("ApothecaryTable").find_children("*","Area3D",true,false).filter(func(x): return "held_prompt" in x)[0]; var used := []; var held := []
 	i.interacted.connect(func(): used.append(1)); i.held.connect(func(): held.append(1)); i.held_prompt = ""; H._on_focus_changed(i); await secs(.2); ok(p.ringed == -1, "no ring without a second use"); var narrow: float = p.words_size().x
@@ -58,8 +61,8 @@ func t_arrival() -> void:
 	var guests := []
 	for new in [true, false]:
 		var g = load("res://net/guest.tscn").instantiate(); main.add_child(g); g.introduce("Vera", {}); g.arrives = new; var s = load("res://player/wizard/wizard_state.gd").new(); s.feet = V3(1.0 if new else -1.0,0,0); s.eyes = s.feet+V3(0,1.6,0); s.walking = true; g.receive(Time.get_ticks_msec(), s); guests.append(g)
-	await process_frame; await process_frame; ok(here.call().size() == 1 and here.call()[0].position.distance_to(V3(1,0,0)) < .1, "one circle, under the one who is new"); var look: ShaderMaterial = guests[0].body.figure().own_materials()[&"robe"]; ok(look.get_shader_parameter("arrived") == 0.0, "nobody in it yet"); ok(guests[1].body.figure().own_materials()[&"robe"].get_shader_parameter("arrived") == null, "the other is simply there")
-	await secs(1.3); var half: float = look.get_shader_parameter("arrived"); ok(half > .1 and half < .95, "halfway (%.2f)" % half); await secs(1.0); ok(look.get_shader_parameter("arrived") == 1.0 and guests[0].body.figure().own_materials()[&"eye"].get_shader_parameter("arrived") == 1.0, "all there"); await secs(1.6); ok(here.call().is_empty(), "the light is gone")
+	await process_frame; await process_frame; ok(here.call().size() == 1 and here.call()[0].position.distance_to(V3(1,0,0)) < .1, "one circle, under the one who is new"); var look: ShaderMaterial = guests[0].body.figure().cloth; ok(look.get_shader_parameter("arrived") == 0.0, "nobody in it yet"); ok(guests[1].body.figure().cloth.get_shader_parameter("arrived") == null, "the other is simply there")
+	await secs(1.3); var half: float = look.get_shader_parameter("arrived"); ok(half > .1 and half < .95, "halfway (%.2f)" % half); await secs(1.0); ok(look.get_shader_parameter("arrived") == 1.0 and guests[0].body.figure().eyes.get_shader_parameter("arrived") == 1.0, "all there"); await secs(1.6); ok(here.call().is_empty(), "the light is gone")
 	guests[0].arrives = true; await process_frame; await process_frame; guests[0].free(); await secs(4.0); ok(here.call().is_empty(), "nor does it mind if they leave at once")
 # From wherever one gets up, one can walk to the middle of the room without jumping (but out of the tub).
 func t_ways() -> void:
@@ -278,7 +281,7 @@ func t_figure() -> void:
 		for p in parts.values(): if p.visible:
 			tris += p.mesh.surface_get_array_index_len(0)/3; box = p.get_aabb() if box.size == Vector3.ZERO else box.merge(p.get_aabb())
 			for c in (p.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR] if p.name != "Eyes" else []): if absf(c.a*255.0/8.0 - roundf(c.a*255.0/8.0)) > .1 or roundi(c.a*255.0/8.0) >= f.DYES.size(): bad += 1
-		ok(tris > 40000 and tris < 110000, "%s: %d triangles" % [r,tris]); ok(box.size.x < .75, "%s: %.2f m wide" % [r,box.size.x]); ok(bad == 0, "%s: every place has a color" % r)
+		ok(tris > 40000 and tris < 111000, "%s: %d triangles" % [r,tris]); ok(box.size.x < .75, "%s: %.2f m wide" % [r,box.size.x]); ok(bad == 0, "%s: every place has a color" % r)
 
 # how the slim wizard moves: feet that stand, legs inside the robe, seats, gestures that end
 func t_motion() -> void:
@@ -312,7 +315,7 @@ func t_motion() -> void:
 		ok(fine and mo.gesture == &"" and mo.hands[0].weight == 0.0 and mo.hands[1].weight == 0.0, "gesture %s ends" % g)
 	for p in [[1,.45],[2,.02],[3,.5]]:
 		mo.posture = p[0]; mo.seat_height = p[1]; for k in 150: mo.advance(step)
-		var h: float = mo.bones.at[mo._trunk[0]].y; ok(absf(h - p[1] - .112) < .02 and sane.call(), "seat %d: hips %.2f above it" % [p[0],h-p[1]])
+		var h: float = mo.bones.at[mo._trunk[0]].y; ok(absf(h - p[1] - mo.HIPS_ABOVE) < .02 and sane.call(), "seat %d: hips %.2f above it" % [p[0],h-p[1]])
 		mo.posture = 0; for k in 150: mo.advance(step)
 		ok(mo.bones.at[mo._trunk[0]].y > .76, "gets up again")
 	mo.on_floor = false; mo.velocity = V3(0,3.3,0); for k in 40: mo.velocity.y -= 9.8*step; f.global_position += mo.velocity*step; mo.advance(step)

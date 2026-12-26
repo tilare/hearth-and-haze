@@ -722,12 +722,6 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `wine_hat.tres` | title: The wine hat; order: 24 |
 | `wool.tres` | title: Undyed wool; order: 39 |
 
-### `player/wizard/outfits/` (1)
-
-| File | Contents |
-|---|---|
-| `plum.tres` | title: Plum, with vines |
-
 ### `records/` (8)
 
 | File | Contents |
@@ -1143,8 +1137,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `net/`
 
 **`arrival.gd`** Arrival < Node3D: Somebody comes into the tower by magic: a circle draws itself on the floor, ribbons of light rise from it, and the wizard is drawn upward out of them. The others see all of it, whoever arrives sees the light around them sink. Nothing flashes: it swells and fades.
-- Methods: `begin(room: Node, place: Vector3, who: WizardBody = null) -> Arrival`
-- State: `figure: WizardBody`
+- Methods: `begin(room: Node, place: Vector3, who: WizardFigure = null) -> Arrival`
+- State: `figure: WizardFigure`
 - Tuning: `SECONDS = 3.4`, `BODY = Vector2(0.55, 1.95)`, `LIGHT_ENERGY = 2.2`, `ABOVE_FLOOR = 0.02`, `LONGEST_STEP = 0.05`
 
 **`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
@@ -1219,11 +1213,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `state: State`, `crouching: bool`, `adrift: bool`, `seat: Seat`, `lean_in: LeanIn`, `lean: Vector3`, `haste: float`, `spring: float`, `size: float`, `water_level: float`
 - Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.09`, `TINY_SPEED = 0.3`, `TINY_GRAVITY = 0.45`, `TINY_FOV = 13.0`, `TINY_FROM = 0.75`, `SHRINK_RATE = 2.6`, `TINY_RADIUS = 0.05`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `LOUNGE_FOV = 68.0`
 
-**`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody.
+**`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody. It only decides what the body does; WizardMotion works out how.
 - Exports: `is_guest: bool = false`, `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `others: GuestHands`, `book: Grimoire`
-- Methods: `figure() -> WizardBody`, `dress(outfit: WizardOutfit) -> void`, `speak(mouth: float, rude: bool) -> void`
+- Methods: `figure() -> WizardFigure`, `motion() -> WizardMotion`, `dress(clothes: Array[WizardClothing]) -> void`, `speak(mouth: float, rude: bool) -> void`
 - State: `watched: bool`, `state: WizardState`, `lips_at: Vector3`
-- Tuning: `SCALE = 1.03`, `GUEST_LAYERS = 1`, `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `SWAY = 0.075`, `BLINK_GAP = Vector2(2.2, 6.5)`, `BLINK_SECONDS = 0.18`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `NOD = Vector2(-0.34, 0.6)`, `STRAFE_TURN = 0.8`, `WALK_PACE = 1.45`, `RUN_PACE = 3.9`, `RUNS_ABOVE = 2.8`, `WALKS_ABOVE = 0.15`, `CROUCH_DROP = 0.36`, `CROUCH_LEAN = 0.5`, `SEATED = Vector2(0.58, 1.30)`, `SEAT_BELOW_EYES = 0.68`, `LYING_TILT = 1.13`, `LOST_IN_SEAT = 0.5`, `LYING_FEET_TILT = 1.80`, `LYING_CLOTH = 0.47`, `CROSSED_EYES = 0.84`, `BOOK_SCALE = 1.2`, `BOOK_TILT = -0.80`, `ITEM_SCALE = 1.18`, `CUP_TIP = Vector2(38.0, 34.0)`, `TANKARD_TIP = 42.0`, `PIPE_LENGTH = 0.42`, `PIPE_BOWL = 0.535`, `LUTE_SCALE = 0.82`
+- Tuning: `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `FARTHEST_LOOK = Vector2(1.2, 0.7)`, `WALKS_ABOVE = 0.15`, `LEAPS_ABOVE = 0.8`, `CROUCH_DEPTH = 0.7`, `SETTLE_SECONDS = 0.95`, `LOST_IN_SEAT = 0.5`, `FLOOR_SEAT = 0.02`, `FASTEST_SHUFFLE = 2.0`, `PUFF_SECONDS = 1.4`
 
 **`smoke_tricks.gd`** SmokeTricks < Node3D: Chooses and blows smoke shapes, and notices when a new trick is discovered. Every breath is a plain puff unless a shape was chosen for it on the wheel. Sits under the camera; its position is where smoke leaves the mouth.
 - Exports: `library: SmokeLibrary`, `puff: SmokeShapeData`, `player: Player`
@@ -1248,80 +1242,50 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `is_real: bool`, `source: Node3D`
 - Tuning: `TWIN_LAYERS = 32`, `OWN_EYES_LAYERS = 64`
 
-**`wizard_arm.gd`** WizardArm < Node3D: One of the wizard's arms as the player sees it, cut from the same model as the reflection. The origin is the middle of whatever is held. The fingers start out along -Z, the thumb is up, and the palm of a right hand faces -X. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
-- Exports: `side: Which = Which.RIGHT`, `forearm: Vector3 = Vector3(0.42, -0.5, 0.8)`, `index: Vector2 = Vector2(1.2, 0.6)`, `fingers: Vector2 = Vector2(1.3, 0.6)`, `thumb: Vector3 = Vector3(0.3, 0.0, 0.8)`, `hold: Vector3 = Vector3(0.848, -0.045, 0.0)`, `size: float = 0.85`, `sleeve_width: float = 0.62`, `sleeve_back: float = 0.05`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.6`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
-- Methods: `arrange() -> void`, `rest_of_hand(at: Transform3D, scale_: float, swivel: float) -> Transform3D`, `close(skeleton: Skeleton3D, how: WizardArm, amount: float) -> void`, `bend(skeleton: Skeleton3D, left: bool, first: Vector2, others: Vector2, by_thumb: Vector3, together: float = 1.0) -> void`, `is_reaching() -> bool`, `wrist() -> Vector3`
-- State: `stretch: float`
-- Tuning: `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `FINGERS_TOGETHER = 0.86`, `WRIST = 0.745`, `MOST_BEND = 0.62`, `TURN_RATE = 14.0`, `ARM_LENGTH = 0.36`, `MOST_STRETCH = 0.55`, `REACHING_STRETCH = 0.22`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.3`
-
-**`wizard_body.gd`** WizardBody < Node3D: The wizard as a figure: model, clips, clothes, face and swinging cloth. It faces -Z. Whoever uses it sets `pose` and `play`; the reflection in the mirror does. The model is made by dev/wizard28/make.py on a skeleton and clips by KayKit.
-- Exports: `layers: int = LAYERS`, `is_empty: bool = false`, `own_clothes: bool = false`
-- Methods: `play(clip: StringName, speed: float = 1.0) -> void`, `show_outfit(outfit: WizardOutfit) -> void`, `arrive(share: float) -> void`, `own_materials() -> Dictionary[StringName, ShaderMaterial]`, `playing() -> StringName`
-- State: `awake: bool`, `pose: WizardPose`, `swing: WizardSwing`
-- Tuning: `LAYERS = 32`, `EYE_HEIGHT = 1.554`, `BLEND = 0.35`, `SWELL = 0.5`
-
 **`wizard_bones.gd`** WizardBones < RefCounted: The skeleton of the slim wizard while a pose is being made. Turns are compared to how a bone rests, about the axes of the skeleton (X to its left, Y up, Z ahead), so nobody has to know how the bones themselves lie. A bone is placed after its parent; `commit` hands all to the engine.
 - Methods: `id(bone: String) -> int`, `pair(bone: String) -> PackedInt32Array`, `parent(bone: int) -> int`, `begin() -> void`, `bend(bone: int, turn: Quaternion, move: Vector3 = Vector3.ZERO) -> void`, `turn_to(bone: int, turn: Quaternion, move: Vector3 = Vector3.ZERO) -> void`, `carried(bone: int, place: Vector3) -> Vector3`, `commit() -> void`, `between(from: Vector3, from_side: Vector3, to: Vector3, to_side: Vector3) -> Quaternion`
 - State: `skeleton: Skeleton3D`, `rest: PackedVector3Array`, `at: PackedVector3Array`, `turned: Array[Quaternion]`
 
-**`wizard_clothes.gd`** WizardClothes < RefCounted: The materials of the wizard, one set for the whole game: whatever is worn or happens to it shows on the reflection and on the arms the player sees. Clothes that nobody wears yet, as in the wardrobe, have a set of their own.
-- Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
-- Tuning: `STRIPES = 4`, `CLOTH_SHARE = Vector2(0.12, 1.0)`
-
 **`wizard_clothing.gd`** WizardClothing < Resource: One choice in the wardrobe. All of them are there from the start. The files in player/wizard/clothes/ are written by dev/clothes60.py; save one there and it hangs in the wardrobe. The first of each slot, by order, is what the wizard starts with.
 - Exports: `id: StringName`, `slot: Slot`, `order: int = 0`, `title: String`, `text: String`, `part: StringName`, `dyes: Dictionary[StringName, Color] = {}`
-- Methods: `all() -> Array[WizardClothing]`, `of_slot(which: int) -> Array[WizardClothing]`, `worn_from(kept: Dictionary) -> Array[WizardClothing]`, `kept_from(worn: Array[WizardClothing]) -> Dictionary`, `outfit_of(worn: Array[WizardClothing]) -> WizardOutfit`
+- Methods: `all() -> Array[WizardClothing]`, `of_slot(which: int) -> Array[WizardClothing]`, `worn_from(kept: Dictionary) -> Array[WizardClothing]`, `kept_from(worn: Array[WizardClothing]) -> Dictionary`
 
 **`wizard_drape.gd`** WizardDrape < RefCounted: Robe, cape, beard, hair, hat and trinket of the slim wizard: rows of bones whose ends are pulled toward where they would rest, lag behind, fall, and are kept off legs, body, floor and seat. Used by WizardMotion, after the body and before the bones are handed over.
 - Methods: `hang(delta: float, out: Transform3D, into: Transform3D) -> void`, `outside(place: Vector3) -> float`
 - State: `seat: float`, `surface: Callable`, `leans: bool`, `sitting: float`, `crossed: float`, `lying: float`, `pull: Vector2`, `thick: float`, `fresh: bool`
-- Tuning: `SKIRTS = 12`, `CAPES = 5`, `FASTEST = 9.0`, `FRESH_AFTER = 0.6`, `ALONG = 0.86`, `THIGH = 0.088`, `SHIN = 0.072`, `LEG_ROOM = 0.095`, `LAP_ROOM = 0.075`, `ROBE_ROOM = 0.055`, `LEG_WIDTH = Vector2(0.12, 0.27)`, `TRUNK = 0.165`, `SLEEVE_ROOM = 0.075`, `SLEEVE_WIDTH = Vector2(0.07, 0.20)`
+- Tuning: `SKIRTS = 12`, `CAPES = 5`, `FASTEST = 9.0`, `FRESH_AFTER = 0.6`, `ALONG = 0.86`, `THIGH = 0.088`, `SHIN = 0.072`, `LEG_ROOM = 0.095`, `LAP_ROOM = 0.105`, `ROBE_ROOM = 0.055`, `LEG_WIDTH = Vector2(0.12, 0.27)`, `TRUNK = 0.165`, `SLEEVE_ROOM = 0.075`, `SLEEVE_WIDTH = Vector2(0.07, 0.20)`
 
 **`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
-- Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`, `boots: StringName = &"point":`, `is_empty: bool = false`
-- Methods: `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
-- State: `has_robe: bool`, `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`
-- Tuning: `EYE_HEIGHT = 1.6`
-
-**`wizard_hang.gd`** WizardHang < SkeletonModifier3D: Clothes with nobody in them: the sleeves hang down beside the robe instead of holding the arms out.
-- Tuning: `DOWN = 0.24`, `FORWARD = 0.10`
+- Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`, `boots: StringName = &"point":`, `is_empty: bool = false`, `is_own: bool = false`
+- Methods: `dress() -> void`, `show_state(faces: float, cosmos: float, red: float) -> void`, `open_third_eye(share: float) -> void`, `arrive(share: float) -> void`, `rest_on(height: float, from: float, to: float, share: float) -> void`, `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
+- State: `has_robe: bool`, `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`, `third_eye: float`
+- Tuning: `EYE_HEIGHT = 1.6`, `CLOTH_SHARE = Vector2(0.12, 1.0)`, `MIRROR_LAYERS = 32`
 
 **`wizard_held.gd`** WizardHeld < RefCounted: What the slim wizard has in his hands: it goes before the chest or to the lips, and the hands take it the way the player's own do (WizardOwnArm), with the very same grip. Used by WizardMotion.
 - Methods: `take(what: Node3D) -> void`, `is_casting() -> bool`, `arrange(motion: WizardMotion, delta: float) -> void`
-- State: `thing: Node3D`, `kind: StringName`, `wand: Wand`, `lift: float`, `left: float`, `squeeze: float`, `trial: Array`
-- Tuning: `SCALE = 1.282`, `TIPS_ON = 34.0`, `FLICK = 0.80`, `PIPE_BOWL = 0.535`, `LUTE_SCALE = 1.0`
+- State: `thing: Node3D`, `kind: StringName`, `wand: Wand`, `lift: float`, `left: float`, `squeeze: float`, `twin: HeldTwin`, `wand_twin: HeldTwin`, `way: Callable`, `is_leaving: bool`, `trial: Array`
+- Tuning: `SCALE = 1.282`, `TIPS_ON = 34.0`, `FLICK = 0.80`, `PIPE_BOWL = 0.535`, `PIPE_LENGTH = 0.42`, `OUT_OF_REACH = 0.85`, `LUTE_SCALE = 1.0`
 
 **`wizard_motion.gd`** WizardMotion < Node: How the slim wizard moves. Nothing is played back: every frame the pose is worked out from what the wizard is doing. The feet stand on the floor where they came down and step after the body, so they never slide, whatever the direction. After the body come face, hands and cloth. Whoever uses it moves the figure and sets the variables below.
 - Exports: `figure: WizardFigure`
-- Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`
+- Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `chest() -> int`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`
 - State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: float`, `beat: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
-- Tuning: `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
-
-**`wizard_outfit.gd`** WizardOutfit < Resource: What the wizard wears: every color and pattern of the model. The wardrobe puts one together out of WizardClothing and hands it to WizardClothes.
-- Exports: `title: String`, `robe: Color = Color("5b2a78")`, `robe_folds: Color = Color("2b1140")`, `lining: Color = Color("2f1546")`, `robe_band: Color = Color("3a1650")`, `robe_thread: Color = Color("e0a13c")`, `robe_pattern: Pattern = Pattern.VINE`, `cord: Color = Color("e8b04a")`, `hat: Color = Color("5b2a78")`, `hat_folds: Color = Color("2b1140")`, `hat_band: Color = Color("3a1650")`, `hat_thread: Color = Color("e0a13c")`, `hat_pattern: Pattern = Pattern.MOONS`, `gold: Color = Color("d99a34")`, `stockings: Color = Color("3a2b4d")`, `stripes: Color = Color("c97b2f")`, `striped: bool = true`, `boots: Color = Color("6e3f24")`, `soles: Color = Color("3c2012")`, `beard: Color = Color("e6e0d8")`, `skin: Color = Color("cf8f63")`, `eyes: Color = Color("dc7814")`
+- Tuning: `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
 **`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/wizard56/arms.py, the grips worked out by dev/fit59.py and written into the scenes by dev/arms59.py, always for a right hand: a left one is its mirror image. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
 - Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `close: float = 0.0`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
 - Methods: `dress() -> void`, `arrange() -> void`, `closed() -> float`, `held_at() -> Vector3`, `finger_turns(amount: float) -> Array[Quaternion]`, `is_reaching() -> bool`, `wrist() -> Vector3`, `strain() -> float`
 - State: `forearm: Vector3`, `stretch: float`
-- Tuning: `LAYERS = 64`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
-
-**`wizard_pose.gd`** WizardPose < SkeletonModifier3D: What the wizard does on top of the clip: crouching with the feet on the floor, turning the head, making faces, and reaching for things. Goals are places in the world. The skeleton itself faces +Z, its left is +X.
-- State: `drop: float`, `lean: float`, `twist: float`, `head: Vector3`, `gaze: Vector2`, `lids: float`, `blink: float`, `anger: float`, `talk: float`, `purse: float`, `third_eye: float`, `grin: float`, `floor_y: float`, `stretched: float`, `feet_at: Array[Transform3D]`, `reach: PackedFloat32Array`, `reach_at: PackedVector3Array`, `reach_axis: PackedVector3Array`, `grip: Array[WizardArm]`, `grip_at: Array[Transform3D]`, `grip_scale: float`, `before_arms: Callable`
-- Tuning: `LEFT = 0`, `RIGHT = 1`, `STRETCH = 1.15`, `MOST_REACH = 1.05`, `ELBOW_PLAY = 1.1`, `ELBOW_COST = 0.10`, `TURN_COST = 0.03`, `FOREARM_ROLL = 0.5`, `FIST = Vector2(1.2, 0.9)`, `LID_OPEN = -0.95`, `LID_SHUT = 0.38`, `LOW_LID_OPEN = 1.02`
+- Tuning: `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
 
 **`wizard_seats.gd`** WizardSeats: Puts the slim wizard onto the seats of the tower as they really are: where the cushion ends, what is behind the back, how a hammock sags. The table is measured by dev/seats58.gd; run it after changing a seat.
-- Methods: `outline_of(seat: Seat) -> Array`, `height(outline: Array, ahead: float) -> float`, `place(seat: Seat, figure: Node3D, motion: WizardMotion, floor_y: float) -> void`
-- Tuning: `NO = -9.0`, `GAP = 0.05`, `BEGINS = -0.70`, `THIGH = 0.345`, `HIPS_ABOVE = 0.112`, `HIGHEST = 0.60`, `LIES_AHEAD = 0.60`
+- Methods: `outline_of(seat: Seat) -> Array`, `height(outline: Array, ahead: float) -> float`, `floor_before(seat: Seat, size: float) -> float`, `place(seat: Seat, figure: Node3D, motion: WizardMotion, floor_y: float) -> void`, `where(seat: Seat, motion: WizardMotion, floor_y: float, size: float = 1.0, lost: bool = false) -> Transform3D`
+- Tuning: `NO = -9.0`, `PLAIN_SEAT = 0.68`, `GAP = 0.05`, `BEGINS = -0.70`, `THIGH = 0.345`, `HIGHEST = 0.60`, `LIES_AHEAD = 0.60`
 
 **`wizard_state.gd`** WizardState < RefCounted: Everything one has to know about a wizard to draw them: read from the player for the mirror, or received from another computer for a visitor.
 - Methods: `read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void`, `numbers() -> PackedFloat32Array`, `flags() -> int`, `accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat, sent_held: ItemHome, sent_variety: String) -> bool`, `blend(from: WizardState, to: WizardState, weight: float) -> void`
 - State: `feet: Vector3`, `eyes: Vector3`, `yaw: float`, `pitch: float`, `velocity: Vector3`, `size: float`, `buzz: float`, `beer: float`, `redness: float`, `sway: float`, `walking: bool`, `leaning: bool`, `on_floor: bool`, `adrift: bool`, `seat: Seat`, `held: ItemHome`, `raised: bool`, `amount: float`, `variety: String`, `reading: bool`, `swing: float`
 - Tuning: `WALKING = 1`, `LEANING = 2`, `ON_FLOOR = 4`, `ADRIFT = 8`, `RAISED = 16`, `READING = 32`, `NUMBERS = 18`, `LONGEST_VARIETY = 40`, `FARTHEST = 40.0`, `FASTEST = 30.0`
-
-**`wizard_swing.gd`** WizardSwing < SkeletonModifier3D: Lets cloth, beard and hat tip hang and follow. Each chain is a row of bones whose ends are simulated in the world, pulled back toward their resting shape and down by gravity, and pushed out of the legs and the body.
-- State: `floor_y: float`, `seat_y: float`, `lying: bool`, `aside: float`, `gravity: float`, `size: float`, `fresh: bool`
-- Tuning: `SKIRTS = 12`, `FASTEST = 6.0`, `TICK = Vector2(0.001, 0.034)`, `LEG = Vector2(0.110, 0.105)`, `SPINE = Vector2(0.185, 0.17)`, `BELL = 0.86`, `SLEEVE_ROOM = 0.20`, `BEARD_ROOM = 0.24`, `HAT_ROOM = 0.065`, `ASIDE = 0.13`, `FRESH_AFTER = 0.8`
 
 ### `props/`
 
@@ -1805,10 +1769,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `net/arrival.gdshader` | The light somebody arrives in: a circle of moons and stars on the floor (kind 0), and the ribbons that rise from it (kind 1). Drawn with formulas, so nothing is ever on it but light. | kind, open, strength, magic, warm |
 | `player/buzz.gdshader` | Soft focus toward the edges, a warm tint and a gentle bloom. | screen, amount, haze |
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
-| `player/wizard/wizard_cloth.gdshader` | Everything of the wizard but the eyes: smooth, unlike the furniture. Embroidery is drawn here, so a wardrobe only has to change numbers. COLOR.r is how open a place lies (0 deep in a fold), COLOR.g where the skin blushes. | albedo, depth_color, thread, roughness, pattern, repeat_width, blush, softness, toad_share, night_share, toad |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow |
-| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked |
-| `player/wizard/wizard_nobody.gdshader` | Whatever of the wizard is not in the clothes while they hang in the wardrobe: nothing at all. |  |
+| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. The middle of the globe is the origin of the mesh. | screen, water, globe_radius, level, slosh, slosh_way |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
@@ -1953,4 +1915,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-196 scripts, 154 scenes, 92 shaders, 78 interactables, 283 data files.
+189 scripts, 153 scenes, 90 shaders, 78 interactables, 282 data files.

@@ -54,7 +54,7 @@ func introduce(called: String, worn: Dictionary) -> void:
 	wizard_name = called
 	_name_label.text = called
 	_reach.prompt = HAND_OVER % called
-	body.dress(WizardClothing.outfit_of(WizardClothing.worn_from(worn)))
+	body.dress(WizardClothing.worn_from(worn))
 
 
 func receive(at: int, state: WizardState) -> void:

@@ -37,6 +37,16 @@ const FLESH: Array[StringName] = [&"skin", &"hair", &"dark", &"lip", &"tongue", 
 const BEARD: Array[StringName] = [&"hair"]
 ## Everybody in here is told when the player puts something on.
 const OWN_ARMS: StringName = &"own_arms"
+## How much of each color turns to toad, and to night. Everything else is cloth.
+const SHARES: Dictionary[StringName, Vector2] = {
+	&"skin": Vector2(0.95, 0.0), &"lip": Vector2(0.6, 0.0), &"hair": Vector2(0.3, 0.85), &"tongue": Vector2.ZERO,
+	&"dark": Vector2.ZERO, &"bone": Vector2.ZERO, &"glass": Vector2.ZERO, &"teal": Vector2.ZERO, &"red": Vector2.ZERO,
+	&"starlight": Vector2.ZERO, &"gold": Vector2(0.0, 0.2), &"leather": Vector2(0.1, 0.5), &"wood": Vector2(0.1, 0.5),
+	&"boot": Vector2(0.1, 0.7), &"sole": Vector2(0.1, 0.7),
+}
+const CLOTH_SHARE: Vector2 = Vector2(0.12, 1.0)
+## Seen only by the mirror.
+const MIRROR_LAYERS: int = 32
 
 @export var robe: StringName = &"Panel":
 	set(value):
@@ -53,6 +63,8 @@ const OWN_ARMS: StringName = &"own_arms"
 		_dress()
 ## Clothes with nobody in them, as in the wardrobe.
 @export var is_empty: bool = false
+## The player's own likeness: always in what the player wears, and only for the mirror.
+@export var is_own: bool = false
 ## Without the robe one sees the legs.
 var has_robe: bool = true:
 	set(value):
@@ -62,6 +74,7 @@ var has_robe: bool = true:
 ## The robe the player wears.
 static var worn: StringName = &"Panel"
 static var _own: ShaderMaterial
+static var _own_clothes: Array[WizardClothing] = []
 
 var cloth: ShaderMaterial = new_cloth()
 var eyes: ShaderMaterial = ShaderMaterial.new()
@@ -70,9 +83,15 @@ var skeleton: Skeleton3D
 var _parts: Dictionary[String, MeshInstance3D] = {}
 ## Hat and hands have a material of their own if nobody is in them.
 var _head: ShaderMaterial
+var _rests: Vector4
+var _eye_bone: int = -1
+var third_eye: float = 0.0
 
 
 func _ready() -> void:
+	if is_own:
+		cloth = own_cloth()
+		add_to_group(OWN_ARMS)
 	skeleton = $Model.find_children("*", "Skeleton3D", true, false)[0]
 	eyes.shader = EYE
 	eyes.set_shader_parameter("iris", Color("f0a01e"))
@@ -90,7 +109,56 @@ func _ready() -> void:
 		_parts[String(part.name)] = part
 	if is_empty:
 		_leave_out(cloth, BEARD)
+	if is_own:
+		for part: String in _parts:
+			_parts[part].layers = MIRROR_LAYERS
+			_parts[part].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for part: String in _parts:
+		_parts[part].set_instance_shader_parameter("swell", 1.0)
+	_eye_bone = skeleton.find_bone("hat_eye")
+	open_third_eye(0.0)
 	_dress()
+	if is_own:
+		dress()
+
+
+## Whoever is told that the player has put something on.
+func dress() -> void:
+	if not _own_clothes.is_empty():
+		wear(_own_clothes)
+
+
+## What trips and smoke do to somebody, from 0 to 1. The night comes by itself.
+func show_state(faces: float, cosmos: float, red: float) -> void:
+	# The mirror never shows more than about half of it: beyond that, the breakthrough hides everything.
+	cloth.set_shader_parameter("toad", smoothstep(0.05, 0.6, faces))
+	eyes.set_shader_parameter("toad", faces)
+	eyes.set_shader_parameter("glow", cosmos)
+	eyes.set_shader_parameter("red", red)
+
+
+## On the hat, from 0 (nothing there) to 1.
+func open_third_eye(share: float) -> void:
+	third_eye = share
+	# It opens like a slit.
+	skeleton.set_bone_pose_scale(_eye_bone, Vector3(minf(share * 4.0, 1.0), minf(share * 4.0, 1.0), minf(share * 4.0, 1.0)).max(Vector3.ONE * 0.001) * Vector3(1.0, 1.0, maxf(share, 0.001)))
+
+
+## Drawn out of light, from 0 (nobody) to 1 (all there).
+func arrive(share: float) -> void:
+	cloth.set_shader_parameter("arrived", share)
+	eyes.set_shader_parameter("arrived", share)
+
+
+## Cloth lies flat on a seat of that height, between two places along the way he looks. See WizardMotion.
+func rest_on(height: float, from: float, to: float, share: float) -> void:
+	var rests: Vector4 = Vector4(height, from, to, share)
+	if rests.is_equal_approx(_rests) or (share <= 0.0 and _rests.w <= 0.0):
+		return
+	_rests = rests
+	for part: String in _parts:
+		if part != "Eyes":
+			_parts[part].set_instance_shader_parameter("rests", rests)
 
 
 ## Puts on one of each slot.
@@ -106,6 +174,7 @@ func wear(clothes: Array[WizardClothing]) -> void:
 ## What the player has on, as far as they can see it themselves.
 static func wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void:
 	worn = clothes[WizardClothing.Slot.ROBE].part
+	_own_clothes = clothes
 	color(own_cloth(), clothes)
 	tree.call_group(OWN_ARMS, &"dress")
 
@@ -139,12 +208,15 @@ static func new_cloth() -> ShaderMaterial:
 	var made: ShaderMaterial = ShaderMaterial.new()
 	var colors: PackedColorArray = []
 	var nature: PackedVector4Array = []
+	var shares: PackedVector2Array = []
 	for dye: Array in DYES:
+		shares.append(SHARES.get(StringName(dye[0] as String), CLOTH_SHARE))
 		colors.append(Color(dye[1] as String))
 		nature.append(Vector4(dye[2] as float, dye[3] as float, dye[4] as float, dye[5] as float))
 	made.shader = CLOTH
 	made.set_shader_parameter("colors", colors)
 	made.set_shader_parameter("nature", nature)
+	made.set_shader_parameter("shares", shares)
 	return made
 
 

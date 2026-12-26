@@ -11,7 +11,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_poke.wav" id="10_10uwe"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ember.wav" id="11_yy8uo"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_pinch.wav" id="12_pgawv"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvnmo"]
@@ -179,31 +178,18 @@ script = ExtResource("1_wfq5f")
 unique_name_in_owner = true
 
 [node name="Own" type="Node3D" parent="Grip"]
-transform = Transform3D(-0.8374, -0.5298, -0.1348, 0.4683, -0.568, -0.6768, 0.282, -0.6298, 0.7237, 0, 0, 0.02)
+transform = Transform3D(0.9476, 0.2556, 0.1914, -0.316, 0.837, 0.4468, -0.046, -0.4839, 0.8739, 0, 0, 0.015)
 script = ExtResource("own59")
 side = 1
-index = Vector2(0.5424, 0.604)
-middle = Vector2(0.8793, 0.9603)
-ring = Vector2(0.951, 0.9452)
-thumb = Vector3(0.3338, -0.2042, -0.0084)
-hold = Vector3(-0.0463, 0.0165, -0.0598)
-close = 0.1583
-axis = Vector3(0.282, -0.6298, 0.7237)
-play = 1.3
-
-[node name="Arm" type="Node3D" parent="Grip"]
-visible = false
-transform = Transform3D(0.8053, -0.4714, -0.3595, 0.5868, 0.72, 0.3705, 0.0842, -0.5093, 0.8565, 0, 0, -0.035)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(0.11065, -0.88118, 0.4576)
-axis = Vector3(0.0842, -0.5093, 0.8565)
-play = 0.5
-index = Vector2(0.4099, 0.8097)
-fingers = Vector2(1.1479, 0.0535)
-thumb = Vector3(0.3575, 0.5427, 0.2949)
-hold = Vector3(0.891, -0.0526, 0.035)
-sleeve_back = 0.03
+index = Vector2(0.5508, 1.0234)
+middle = Vector2(0.9515, 0.9399)
+ring = Vector2(1.3071, 0.7611)
+thumb = Vector3(0.1303, -0.1187, -0.2)
+hold = Vector3(-0.0346, 0.0181, -0.0507)
+close = 0.1701
+axis = Vector3(-0.046, -0.4839, 0.8739)
+play = 0.15
+elbow = Vector3(0.32, -0.3, 0.04)
 
 [node name="Stick" type="MeshInstance3D" parent="Grip" unique_id=251844164]
 material_override = ExtResource("2_c3g27")

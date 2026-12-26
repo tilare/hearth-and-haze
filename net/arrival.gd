@@ -14,7 +14,7 @@ const ABOVE_FLOOR: float = 0.02
 const LONGEST_STEP: float = 0.05
 
 ## Who appears, or null for the player, who has no body to look at.
-var figure: WizardBody
+var figure: WizardFigure
 
 var _time: float = 0.0
 var _circle_look: ShaderMaterial
@@ -26,7 +26,7 @@ var _ribbon_look: ShaderMaterial
 
 
 ## Lets somebody appear at `place`, which is on the floor of `room`.
-static func begin(room: Node, place: Vector3, who: WizardBody = null) -> Arrival:
+static func begin(room: Node, place: Vector3, who: WizardFigure = null) -> Arrival:
 	var made: Arrival = (load(SCENE) as PackedScene).instantiate() as Arrival
 	made.figure = who
 	made.position = place + Vector3.UP * ABOVE_FLOOR

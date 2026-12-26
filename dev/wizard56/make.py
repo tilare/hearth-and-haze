@@ -3,7 +3,7 @@
 # Design units: Z up, facing -Y, eyes at 1.008. In the file everything is SCALE times that, so the eyes are at 1.6 m.
 # Meshes: Body (head, hat, arms), Legs_*, Boots_*, Robe_* (with sleeves, beard and hair), Trinket_*, Eyes, Mouth.
 # Paint: COLOR.rgb is how light a place is (.5 leaves the color), COLOR.a says which color of the outfit (IDS).
-# UV and UV2.x hold the place at rest, so grain stays on the cloth when it moves.
+# UV and UV2.x hold the place at rest, so grain stays on the cloth when it moves; UV2.y how far a point belongs to the skirt.
 import sys, os, math; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from robes import *
 import kit, more, importlib
@@ -15,6 +15,7 @@ IDS = ['robe', 'trim', 'lining', 'deep', 'mid', 'cream', 'amber', 'night', 'pant
 TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002, tongue=.0002, hung=.00018)
 COMMON = .00080
 EYE = A(.054, -.092, 1.008); ER = .058
+THIRD = A(0, -.083, 1.217); TR = .027      # the eye that opens on the hat during a trip: the bone hat_eye shrinks to hide it
 # ---- skeleton
 B = {}          # name: (parent, head, tail)
 def bone(n, p, h, t): B[n] = (p, A(*h), A(*t))
@@ -37,7 +38,7 @@ def skeleton():
     bone('hips', None, (0, .010, .520), (0, .010, .600)); bone('spine', 'hips', (0, .010, .610), (0, .008, .700)); bone('chest', 'spine', (0, .008, .710), (0, .004, .860)); bone('neck', 'chest', (0, .004, .862), (0, 0, .910)); bone('head', 'neck', (0, 0, .912), (0, 0, 1.100))
     bone('jaw', 'head', (0, -.030, .925), (0, -.110, .905)); z_ = more.MC[1]; bone('lip_up', 'head', (0, -.150, z_+.013), (0, -.175, z_+.013)); bone('lip_low', 'jaw', (0, -.150, z_-.013), (0, -.175, z_-.013)); p = 'jaw'
     for j in range(4): bone(f'beard_{j}', p, BEARD[j], BEARD[j+1]); p = f'beard_{j}'
-    bone('hat', 'head', (0, 0, 1.096), (0, .004, 1.170)); p = 'hat'
+    bone('hat', 'head', (0, 0, 1.096), (0, .004, 1.170)); p = 'hat'; bone('hat_eye', p, THIRD, THIRD+A(0, -.05, 0))
     for j in range(4): bone(f'hat_{j+1}', p, hat_at(HJ[j]), hat_at(HJ[j+1])); p = f'hat_{j+1}'
     e = hat_at(8)-A(0, 0, .006); bone('trinket', p, e, e-A(0, 0, .075)); bone('hair_0', 'head', (0, .095, 1.030), (0, .118, .930)); bone('hair_1', 'hair_0', (0, .118, .930), (0, .112, .800))
     for i in range(NC):
@@ -209,7 +210,8 @@ def build(name, parts, rig, mats):
         if t == 'cloth' and (q[6] in ('ring', 'ball') and abs(Q[:, 2].mean()-.594) < .03 or q[6] == 'ring' or .57 < Q[:, 2].mean() < .625 and np.ptp(Q[:, 2]) < .09): Q = np.stack([Q[:, 0], Q[:, 1], np.maximum(Q[:, 2], .604)], 1)          # the belt stays around the waist when the lap bends
         for n, w in WAYS[t](Q).items(): W.setdefault(n, np.zeros(len(P)))[k:k+len(Q)] += w
     ob = as_mesh(name, V3(P), T, N, rig, mats['Cloth']); me = ob.data; c = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([np.clip(C*.5, 0, 1), (I*8/255)[:, None]], 1).ravel()); me.color_attributes.active_color = c
-    L = T.ravel(); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', V3(P)[L][:, [0, 1]].ravel()); u = me.uv_layers.new(name='UV2'); u.data.foreach_set('uv', np.stack([V3(P)[L][:, 2], 0*L], 1).ravel()); weigh(ob, W, len(P)); print('PART %-18s %6d points %6d triangles' % (name, len(P), len(T))); return ob
+    skirt = np.clip(sum([w for n, w in W.items() if n.startswith('skirt_')], np.zeros(len(P))), 0, 1)          # which cloth may settle on a seat
+    L = T.ravel(); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', V3(P)[L][:, [0, 1]].ravel()); u = me.uv_layers.new(name='UV2'); u.data.foreach_set('uv', np.stack([V3(P)[L][:, 2], skirt[L]], 1).ravel()); weigh(ob, W, len(P)); print('PART %-18s %6d points %6d triangles' % (name, len(P), len(T))); return ob
 def as_mesh(name, P, T, N, rig, m):
     me = bpy.data.meshes.new(name); me.from_pydata(P.tolist(), [], T.tolist()); me.materials.append(m); me.polygons.foreach_set('use_smooth', [True]*len(T)); me.update(); assert len(me.polygons) == len(T)
     if N is not None: me.normals_split_custom_set_from_vertices(N.tolist())
@@ -223,16 +225,16 @@ def weigh(ob, W, n):
         for a in i: g.add([int(a)], float(w[a]), 'REPLACE')
 def eyes(rig, m):
     """UV is the direction from the middle of the pupil, its length the angle, 1 on the far side"""
-    P, T, U, W = [], [], [], {}; o = 0
-    for n, s in (('l', 1), ('r', -1)):
-        look = unit(A(s*.02, -1, 0)); side = unit(np.cross(look, A(0, 0, 1))); high = np.cross(side, look); nb, na = 30, 40; b = np.linspace(0, 2.05, nb); a = np.arange(na)*TAU/na; BB, AA = [x.ravel() for x in np.meshgrid(b, a, indexing='ij')]; r = ER*(1+.05*(1-ss(0, .74*1.15, BB)))
-        P.append(EYE*A(s, 1, 1)+r[:, None]*(np.cos(BB)[:, None]*look+np.sin(BB)[:, None]*(np.cos(AA)[:, None]*side+np.sin(AA)[:, None]*high))); U.append(np.stack([.5+.5*BB/math.pi*np.cos(AA), .5+.5*BB/math.pi*np.sin(AA)], 1))
+    P, T, U, W, N = [], [], [], [], []; o = 0
+    for at, er, s in ((EYE, ER, 1), (EYE*A(-1, 1, 1), ER, -1), (THIRD, TR, 0)):
+        look = unit(A(s*.02, -1, 0)); side = unit(np.cross(look, A(0, 0, 1))); high = np.cross(side, look); nb, na = (30, 40) if s else (12, 22); b = np.linspace(0, 2.05 if s else 1.6, nb); a = np.arange(na)*TAU/na; BB, AA = [x.ravel() for x in np.meshgrid(b, a, indexing='ij')]; r = er*(1+.05*(1-ss(0, .74*1.15, BB)))
+        W.append(np.full(len(r), s)); N.append(unit(r[:, None]*(np.cos(BB)[:, None]*look+np.sin(BB)[:, None]*(np.cos(AA)[:, None]*side+np.sin(AA)[:, None]*high)))); P.append(at+r[:, None]*(np.cos(BB)[:, None]*look+np.sin(BB)[:, None]*(np.cos(AA)[:, None]*side+np.sin(AA)[:, None]*high))); U.append(np.stack([.5+.5*BB/math.pi*np.cos(AA), .5+.5*BB/math.pi*np.sin(AA)], 1))
         for j in range(nb-1):
             for i in range(na): k = (i+1) % na; T += [(o+j*na+i, o+(j+1)*na+i, o+(j+1)*na+k), (o+j*na+i, o+(j+1)*na+k, o+j*na+k)]
         o += nb*na
-    P, U, T = np.concatenate(P), np.concatenate(U), np.array(T); T = T[np.linalg.norm(np.cross(P[T[:, 1]]-P[T[:, 0]], P[T[:, 2]]-P[T[:, 0]]), axis=1) > 1e-12]; q = P[T]; c = EYE*np.stack([np.sign(q.mean(1)[:, 0]), 1+0*q[:, 0, 0], 1+0*q[:, 0, 0]], 1)
-    if ((np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0])*(q.mean(1)-c)).sum()) < 0: T = T[:, ::-1]
-    N = unit(P-EYE*np.stack([np.sign(P[:, 0]), 1+0*P[:, 0], 1+0*P[:, 0]], 1)); ob = as_mesh('Eyes', V3(P), T, N, rig, m); u = ob.data.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', np.stack([U[T.ravel()][:, 0], U[T.ravel()][:, 1]], 1).ravel()); weigh(ob, {'eye.l': (P[:, 0] > 0)*1., 'eye.r': (P[:, 0] <= 0)*1.}, len(P))
+    P, U, W, N, T = np.concatenate(P), np.concatenate(U), np.concatenate(W), np.concatenate(N), np.array(T); T = T[np.linalg.norm(np.cross(P[T[:, 1]]-P[T[:, 0]], P[T[:, 2]]-P[T[:, 0]]), axis=1) > 1e-12]; q = P[T]
+    if ((np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0])*N[T].mean(1)).sum()) < 0: T = T[:, ::-1]
+    ob = as_mesh('Eyes', V3(P), T, N, rig, m); u = ob.data.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', np.stack([U[T.ravel()][:, 0], U[T.ravel()][:, 1]], 1).ravel()); weigh(ob, {'eye.l': (W == 1)*1., 'eye.r': (W == -1)*1., 'hat_eye': (W == 0)*1.}, len(P))
 # ---- all of it
 def main():
     mat('tongue'); mat('bone'); mat('glass'); mat('lip'); robes_ = {}; body = []; legs = {}; trink = {}

@@ -32,13 +32,3 @@ func burn(_a) -> void:
 	for q in [[1.0,.5],[.8,7.0],[.45,.5],[.05,7.0]]:
 		it.left = q[0]; it.set_process(false); it._ember_energy = q[1]; it._ember_material.set_shader_parameter("emission_energy", q[1]); it._paper.set_shader_parameter("heat", q[1]); await secs(.2); var m: Vector3 = it.to_global(V(0,0,-.07)); await cam33(m+cam.global_basis*V(-.04,.09,.17), m, 36, "j_%d" % i); i += 1
 # twin: a full mug and a burning joint in the hands of the wizard in the mirror
-func twin(a) -> void:
-	var n := str(a[0]); await take32(n); var it = pl.get_node("Head/Camera/Hands").home.item
-	if n == "Tankard": it.fill = .8; it.foam = .7
-	else: it.left = .5
-	var c := Camera3D.new(); root.add_child(c); c.cull_mask = 1048575-64; c.near = .05; c.make_current(); M().set_process(false); R().watched = true; await secs(.8)
-	var key := OmniLight3D.new(); root.add_child(key); key.omni_range = 4.5; key.light_energy = .9; key.light_cull_mask = 32; key.global_position = R()._body.global_transform*V(.6,2.2,-2.0)
-	for u in 2:
-		await lift_to(n, u); var h: Vector3 = R()._pose.reach_at[1]; var b: Basis = R()._body.global_basis.orthonormalized()
-		var i := 0
-		for q in [V(.1,.55,-.35),V(0,.1,-.6)]: c.global_position = h+b*q; c.look_at(h); c.fov = 34; await secs(.1); await snap("tw_%s_%d%d" % [n,u,i]); i += 1

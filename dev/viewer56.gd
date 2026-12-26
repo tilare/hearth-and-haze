@@ -1,6 +1,6 @@
 extends "shot57.gd"
 # The slim wizard to walk around with, started by wizard.bat. He is in the real room, on a temporary save.
-const HELP := "W A S D  walk      Shift  hurry      Space  jump      C  crouch      E  sit down or get up, near any seat\nG  next gesture      F  next face      B  talk      M  dance      1 2 3 4  robe      T  trinket      R  other clothes      L  time of day\nN  next thing in his hands      U  hold to use it      Q  next spell with the wand\nDrag  turn around him      Wheel  nearer or further      O  today's wizard beside him      H  hide this      Esc  close"
+const HELP := "W A S D  walk      Shift  hurry      Space  jump      C  crouch      E  sit down or get up, near any seat\nG  next gesture      F  next face      B  talk      M  dance      1 2 3 4  robe      T  trinket      R  other clothes      L  time of day\nN  next thing in his hands      U  hold to use it      Q  next spell with the wand\nDrag  turn around him      Wheel  nearer or further      H  hide this      Esc  close"
 const THINGS := ["","Tankard","Teacup","LongPipe","Joint","WateringCan","FishingRod","Letter","Lute","book"]
 const L7 := ["calm","happy","surprised","sleepy","grumpy","after a joint"]
 var orbit := Vector2(.35, .10); var away := 3.0; var me; var label: Label; var walk_: CharacterBody3D; var yaw := 0.0; var seat_; var speed_ := V(0,0,0); var gi := 0; var fi := 0; var ti := 0; var li := 1; var old; var talking := false; var eye_y := 1.15; var note := ""; var ni := 0; var qi := 0; var up_ := 0.0; var slow := 0.0
@@ -33,7 +33,8 @@ func press(k: Key) -> void: var e := InputEventKey.new(); e.physical_keycode = k
 func down(k: Key) -> bool: return keys_.has(k) or Input.is_physical_key_pressed(k)
 func is_seat(s) -> bool: return s.get_script() != null and s.get_script().resource_path == "res://interaction/seat.gd"
 func sit(s) -> void:
-	seat_ = s; yaw = s.facing_yaw(); mo.fresh = false
+	if seat_ and seat_ != s: seat_.occupied = false
+	seat_ = s; s.occupied = true; yaw = s.facing_yaw(); mo.fresh = false
 func ride() -> void:
 	load("res://player/wizard/wizard_seats.gd").place(seat_, me, mo, floor_under(seat_.eye.global_position)); walk_.global_position = me.global_position
 func floor_under(p: Vector3) -> float:
@@ -83,12 +84,9 @@ func _got(e: InputEvent) -> void:
 				else: near_seat()
 			KEY_L: li = (li+1) % 4; sky(["morning","day","sunset","night"][li], "clear")
 			KEY_H: label.visible = not label.visible
-			KEY_O:
-				if old: old.queue_free(); old = null
-				else: old = load("res://player/wizard/wizard_body.tscn").instantiate(); old.layers = 1; main.add_child(old); old.global_position = me.global_position + me.global_basis.x*1.1; old.rotation.y = yaw
 			KEY_ESCAPE: quit()
 func rise() -> void:
-	var p: Vector3 = seat_.exit.global_position; seat_ = null; mo.posture = 0; walk_.global_position = p; walk_.velocity = V(0,0,0); speed_ = V(0,0,0)
+	var p: Vector3 = seat_.exit.global_position; seat_.occupied = false; seat_ = null; mo.posture = 0; walk_.global_position = p; walk_.velocity = V(0,0,0); speed_ = V(0,0,0)
 func near_seat() -> void:
 	var best; for s in main.find_children("*","Node3D",true,false): if is_seat(s) and not s.for_the_tiny and (best == null or s.eye.global_position.distance_to(walk_.global_position) < best.eye.global_position.distance_to(walk_.global_position)): best = s
 	if best and best.eye.global_position.distance_to(walk_.global_position) < 2.2: sit(best); note = "Sitting. E or Space gets up."

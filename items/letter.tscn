@@ -7,7 +7,6 @@
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="3_jfqan"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="4_fou4a"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/letter.wav" id="8_2jwml"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sfuq0"]
@@ -69,20 +68,6 @@ hold = Vector3(-0.0559, 0.014, -0.1006)
 close = 0.1178
 axis = Vector3(-0.472, 0.4653, 0.7488)
 play = 0.15
-
-[node name="Arm" type="Node3D" parent="Hand"]
-visible = false
-transform = Transform3D(0, 0.50702, 0.86193, 0, 0.86193, -0.50702, -1, 0, 0, -0.006, 0.052, 0)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(-0.37, -0.13233, 0.91897)
-axis = Vector3(1, 0, 0)
-play = 1.2
-index = Vector2(0.12, 0.12)
-fingers = Vector2(0.12, 0.12)
-thumb = Vector3(0.5, 0.38672, 0.0125)
-hold = Vector3(0.865, -0.036604, 0.04)
-sleeve_back = 0.05
 
 [node name="Rustle" type="AudioStreamPlayer3D" parent="." unique_id=1105753073]
 unique_name_in_owner = true

@@ -76,9 +76,3 @@ func hands56(a) -> void:
 		await cam33(h+V(-.35,.05,-.12), h, 34, "h_a%d" % k); await cam33(h+V(.33,.12,-.12), h, 34, "h_b%d" % k); await cam33(h+V(0,.12,-.35), h, 34, "h_c%d" % k); k += 1
 
 # beside56 <time>: today's wizard and the slim one at the same eye height; and four of each
-func beside56(a) -> void:
-	await pre(a[0]); var W = load("res://player/wizard/wizard_body.tscn"); fig(V(.75,.02,.9), 0); var o = W.instantiate(); o.layers = 1; main.add_child(o); o.global_position = V(-.75,.02,.9); o.scale = V3(1,1,1)*1.03; await secs(.6); await cam33(V(0,1.35,-3.0), V(0,1.15,.9), 42, "w_beside"); o.hide(); F[0].hide()
-	var all := []; for i in 4: var q = W.instantiate(); q.layers = 1; main.add_child(q); q.global_position = V(-1.2+.8*i,.02,.9+.35*(i%2)); q.scale = V3(1,1,1)*1.03; all.append(q)
-	await secs(.6); await cam33(V(0,1.6,-1.9), V(0,1.25,.9), 65, "w_four_old"); for q in all: q.hide()
-	for i in 4: fig(V(-1.2+.8*i,.02,.9+.35*(i%2)), 0, ["Night","Panel","Coat","Walk"][i], ["Star","Moon","Bell","Mushroom"][i])
-	await cam33(V(0,1.6,-1.9), V(0,1.25,.9), 65, "w_four_new")

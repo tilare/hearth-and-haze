@@ -16,6 +16,8 @@ const MODELS: Array[PackedScene] = [
 const FINGERS: PackedStringArray = ["index", "middle", "ring", "thumb"]
 ## Only the player sees it.
 const LAYERS: int = 64
+## On a trip they glow less than the reflection, which stands in the dark.
+const NIGHT_LIGHT: float = 0.45
 ## The last joint of a finger bends along with the one before it.
 const LAST_JOINT: float = 0.75
 ## A thumb bends about this.
@@ -83,6 +85,7 @@ func _ready() -> void:
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		part.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		part.material_override = WizardFigure.own_cloth()
+		part.set_instance_shader_parameter(&"night_light", NIGHT_LIGHT)
 	dress()
 	arrange()
 

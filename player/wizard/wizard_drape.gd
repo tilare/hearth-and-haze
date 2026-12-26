@@ -15,7 +15,7 @@ const THIGH: float = 0.088
 const SHIN: float = 0.072
 ## How thick a leg is for the cloth beside it, and how much further that cloth goes along.
 const LEG_ROOM: float = 0.095
-const LAP_ROOM: float = 0.075
+const LAP_ROOM: float = 0.105
 ## The mantle over the robe.
 const ROBE_ROOM: float = 0.055
 const LEG_WIDTH: Vector2 = Vector2(0.12, 0.27)
@@ -321,7 +321,7 @@ func _hang_skirt() -> void:
 			var turn: Quaternion = upright * Quaternion(Vector3.RIGHT, -goes)
 			if crossed > 0.0:
 				# Spread over the knees like a blanket.
-				turn = turn.slerp(upright * Quaternion(strip.out.cross(Vector3.UP).normalized(), [1.30, 1.22, 0.55][j] as float), crossed * smoothstep(-0.4, 0.4, ahead + absf(strip.out.x) * 0.5))
+				turn = turn.slerp(upright * Quaternion(strip.out.cross(Vector3.UP).normalized(), [1.30, 1.22, 0.55][j] as float), crossed * smoothstep(-1.1, 0.5, ahead + absf(strip.out.x) * 0.5))
 			if _inside.is_empty():
 				if not lap.is_empty():
 					_inside = lap

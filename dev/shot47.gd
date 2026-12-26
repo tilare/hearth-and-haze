@@ -2,11 +2,10 @@ extends "shot44.gd"
 # Visitors, without a network: guests47 <time>  poses47 <time>  company47 <alone|busy|host|visit>  SHOT=shot47 bash dev/snap.sh
 var stood: Array = []
 func outfits() -> Array:
-	var all: Array = load("res://player/wizard/wizard_garment.gd").all(); var o: Array = [{}, {}, {}]
-	for i in 3: for slot in 6: var fit: Array = all.filter(func(g): return g.slot == slot); o[i][slot] = str(fit[(i*2+3) % fit.size()].id)
+	var W = load("res://player/wizard/wizard_clothing.gd"); var o: Array = [{}, {}, {}]
+	for i in 3: for slot in 7: var fit: Array = W.of_slot(slot); o[i][slot] = str(fit[(i*(1 if slot == 0 else 2)+(1 if slot == 0 else 3)) % fit.size()].id)
 	return o
 func guest47(called: String, worn: Dictionary, feet: Vector3, yaw: float, more := {}) -> Node:
-	var P = root.get_node("Party"); for id in worn.values(): root.get_node("Progress").discover("garment/" + id)
 	var g = load("res://net/guest.tscn").instantiate(); main.add_child(g); g.introduce(called, worn)
 	var s = load("res://player/wizard/wizard_state.gd").new(); s.feet = feet; s.yaw = yaw; s.eyes = feet + Vector3.UP * 1.6
 	for k in more: s.set(k, more[k])

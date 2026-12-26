@@ -7,7 +7,6 @@
 [ext_resource type="Shader" path="res://items/joint_ember.gdshader" id="5_c7dny"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/joint_ember.res" id="6_ab6ot"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/smoke_draw.wav" id="7_3bere"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jf801"]
@@ -86,8 +85,8 @@ script = ExtResource("1_fp6qu")
 hint = "[{use_item}]  Hold to draw, let go to exhale        [{put_away}]  Put away"
 rest_position = Vector3(0.17, -0.17, -0.4)
 rest_degrees = Vector3(-3, 73, 0)
-mouth_position = Vector3(0, -0.099, -0.145)
-mouth_degrees = Vector3(-3, 7, 0)
+mouth_position = Vector3(0, -0.14, -0.15)
+mouth_degrees = Vector3(12, 20, 0)
 raise_seconds = 0.45
 
 [node name="Filter" type="MeshInstance3D" parent="." unique_id=540248242]
@@ -118,20 +117,6 @@ hold = Vector3(-0.0564, 0.0491, -0.0926)
 close = 0.0455
 axis = Vector3(0.9625, -0.0293, 0.2698)
 play = 1.6
-
-[node name="Arm" type="Node3D" parent="Hand"]
-visible = false
-transform = Transform3D(0.8918, -0.4498, -0.05, 0.0168, 0.1434, -0.9895, 0.4522, 0.8816, 0.1354, 0, 0, -0.031)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(0.798, 0.18738, 0.54599)
-axis = Vector3(0.4522, 0.8816, 0.1354)
-play = 2.0
-index = Vector2(1.0271, 0.2998)
-fingers = Vector2(0.639, 0.64)
-thumb = Vector3(1.0457, 1.2635, 0.5353)
-hold = Vector3(0.8609, -0.0547, 0.0467)
-sleeve_back = 0.0
 
 [node name="DrawSound" type="AudioStreamPlayer3D" parent="." unique_id=542602742]
 unique_name_in_owner = true

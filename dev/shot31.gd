@@ -1,12 +1,5 @@
 extends "shot30.gd"
 # How things are held, as the player sees it: view <class>: own eyes at rest and in use, then before the mirror.
-func bends() -> String:
-	var s := ""; var H = pl.get_node("Head/Camera/Hands")
-	for a in (H.home.item if H.home else pl).find_children("*","Node3D",true,false).filter(func(n): return n.get_script() and n.get_script().get_global_name() == &"WizardArm" and n.is_visible_in_tree()):
-		var S: Skeleton3D = a._skeleton; var x: String = "l" if a.side == 0 else "r"; s += "%s own %.0f " % [x, wristbend(S, x)]
-	var B: Skeleton3D = R()._body._skeleton
-	for x in ["l","r"]: s += " | %s mirror %.0f roll %.0f" % [x, seenb.get(x,0), seenr.get(x,0)]
-	return s
 func wristbend(S: Skeleton3D, x: String) -> float:
 	var h := S.find_bone("hand."+x); var l := S.find_bone("lowerarm."+x); var o := 1.0 if x == "l" else -1.0
 	var hb := S.get_bone_global_pose(h).basis*S.get_bone_global_rest(h).basis.inverse(); var lb := S.get_bone_global_pose(l).basis*S.get_bone_global_rest(l).basis.inverse()
@@ -16,26 +9,6 @@ func wristroll(S: Skeleton3D, x: String) -> float:
 	var hb := (S.get_bone_global_pose(h).basis*S.get_bone_global_rest(h).basis.inverse()).orthonormalized(); var lb := (S.get_bone_global_pose(l).basis*S.get_bone_global_rest(l).basis.inverse()).orthonormalized()
 	var q := Basis(Quaternion((hb*Vector3(o,0,0)).normalized(), (lb*Vector3(o,0,0)).normalized()))*hb; return rad_to_deg((q*Vector3.UP).signed_angle_to(lb*Vector3.UP, (lb*Vector3(o,0,0)).normalized()))
 var seenb := {}; var seenr := {}
-func view(a) -> void:
-	var n := str(a[0]); main.get_node("Hud").hide(); await sky("day","clear"); var S: Skeleton3D = R()._body._skeleton
-	S.skeleton_updated.connect(func(): for x in ["l","r"]: seenb[x] = wristbend(S,x); seenr[x] = wristroll(S,x))
-	at(V(-.4,.02,.4), 20, -8); await secs(.4); var use := n not in ["wand","book"]
-	if n == "Joint": N("ApothecaryTable").get_node("Tray").interact(); await secs(2.2)
-	if n == "Teacup": brew()
-	if use: E27().item_requested.emit(hold(n))
-	elif n == "book": pl.get_node("Head/Camera/Grimoire").open()
-	await secs(1.8); var W = pl.get_node("Head/Camera/Wand"); var fire := func(): E27().spell_requested.emit(W.SPARK, N("Fireplace"), func(): pass)
-	if n == "wand": fire.call(); await secs(.45)
-	await snap("vw_%s0" % n); var it = pl.get_node("Head/Camera/Hands").home.item if use else null
-	if n == "wand": await secs(.35)
-	if it: it.set_process(false); it.lift = 1.0; await secs(.7)
-	await snap("vw_%s1" % n); if it: it.lift = 0.0
-	pl.get_node("Head").position = V(0,1.6,0); stand(V(-.1,1.45,1.75)); await secs(1.0)
-	if n == "wand": fire.call(); await secs(.45)
-	await snap("vw_%s2" % n); print("BEND %s rest %s" % [n, bends()])
-	if n == "wand": await secs(.35)
-	if it: it.lift = 1.0; await secs(.9)
-	await snap("vw_%s3" % n); print("BEND %s use  %s" % [n, bends()])
 # Free places: around the hearth and the corner between lute and hammock
 func places31(_a) -> void:
 	main.get_node("Hud").hide(); await sky("day","clear")

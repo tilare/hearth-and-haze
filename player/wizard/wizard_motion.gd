@@ -29,6 +29,10 @@ const SMALL_STEP_SECONDS: float = 0.26
 ## How far a long step may pull the hips down.
 const DEEPEST: float = 0.045
 const CROUCHED: float = 0.34
+## The hips above what he sits on. He sinks in, and the cloth below flattens.
+const HIPS_ABOVE: float = 0.06
+## The beard with a sleeve beside it: to each side, and ahead of the chest.
+const BEARD_ROOM: Vector2 = Vector2(0.18, 0.27)
 const BLINK_SECONDS: float = 0.17
 ## From between the bones of the lips to what one drinks or smokes.
 const LIPS: Vector3 = Vector3(0.0, 0.0, 0.030)
@@ -130,7 +134,7 @@ var _look: Vector2
 var _hips_y: float = 0.8
 var _gesture_time: float = 0.0
 var _idle_in: float = 8.0
-var _blink_in: float = 2.0
+var _blink_in: float = randf_range(0.6, 4.0)
 var _blink: float = 0.0
 var _dart: Vector2
 var _dart_in: float = 1.0
@@ -235,6 +239,7 @@ func advance(delta: float) -> void:
 	drape.thick = 0.065 if figure.robe == &"Walk" else 0.0
 	drape.hang(delta, figure.skeleton.global_transform, into)
 	bones.commit()
+	_rest_cloth()
 	fresh = false
 
 
@@ -259,6 +264,17 @@ func _behind() -> float:
 		if surface(-0.05 * k) > seat_height + 0.12:
 			return -0.05 * k
 	return -9.0
+
+
+func _rest_cloth() -> void:
+	var sits: float = maxf(_chair, _crossed) * (1.0 - _lying)
+	if sits < 0.5:
+		figure.rest_on(0.0, 0.0, 0.0, 0.0)
+		return
+	var from: float = 0.0
+	while from > -0.5 and surface(from - 0.05) > seat_height - 0.07 and surface(from - 0.05) < seat_height + 0.12:
+		from -= 0.05
+	figure.rest_on(seat_height - 0.006, from, _edge(), smoothstep(0.5, 1.0, sits))
 
 
 ## How far ahead of the hips the seat ends.
@@ -431,7 +447,7 @@ func _stand(delta: float) -> void:
 		var crossed: float = smoothstep(0.0, 1.0, _crossed)
 		var lying: float = smoothstep(0.0, 1.0, _lying)
 		var sit: float = maxf(chair, maxf(crossed, lying))
-		at.y = lerpf(at.y, seat_height + 0.112 + 0.003 * breath, sit)
+		at.y = lerpf(at.y, seat_height + HIPS_ABOVE + 0.003 * breath, sit)
 		at.x = lerpf(at.x, 0.0, sit)
 		at.z = lerpf(at.z, 0.0, sit)
 		# One leans ahead on the way down and up.
@@ -501,7 +517,7 @@ func _walk_legs() -> void:
 			var floor_ankle: float = bones.rest[leg[2]].y
 			var there: Vector3 = Vector3(out * 0.095, floor_ankle, clampf(_edge() + 0.11, 0.36, 0.44))
 			# Short legs: on a high seat only the toes touch the floor, or nothing does, and they swing a little.
-			var lifted: float = maxf(seat_height - 0.235 - floor_ankle, 0.0)
+			var lifted: float = maxf(seat_height - 0.280 - floor_ankle, 0.0)
 			var dangle: float = sin(_time * 1.7 + out * 1.2) * 0.05 * smoothstep(0.10, 0.18, lifted)
 			there += Vector3(0.0, lifted, dangle)
 			var turn_there: Quaternion = _bent(minf(lifted * 6.5, 0.62) + dangle, out * 0.14)
@@ -681,6 +697,10 @@ func seated() -> float:
 	return smoothstep(0.0, 1.0, maxf(_chair, _crossed))
 
 
+func chest() -> int:
+	return _trunk[CHEST]
+
+
 ## The middle of the lips.
 func lips() -> Transform3D:
 	var head: int = _trunk[HEAD]
@@ -710,6 +730,8 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 	var upper: float = (bones.rest[arm[2]] - bones.rest[arm[1]]).length()
 	var lower: float = (bones.rest[arm[4]] - bones.rest[arm[2]]).length()
 	var pole: Vector3 = bones.turned[_trunk[CHEST]] * Vector3(out * 0.75, -0.80, -0.25)
+	var back: Quaternion = bones.turned[_trunk[CHEST]].inverse()
+	var at_lips: float = smoothstep(0.0, 0.15, grip_at[side].origin.y - bones.at[_trunk[CHEST]].y)
 	var best: Vector2 = Vector2.ZERO
 	var least: float = INF
 	for i: int in 9:
@@ -727,6 +749,12 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 			var elbow: Vector3 = shoulder + line * along + sideways * off
 			var bent: float = (turn * Vector3.BACK).angle_to(elbow - wrist)
 			var cost: float = bent * bent + 0.10 * raised * raised + 0.02 * swivel * swivel + 0.04 * (Vector2(swivel, raised) - _swivel[side]).length_squared() + 40.0 * maxf(way.length() - upper - lower, 0.0)
+			# The forearm goes around the beard, not through it.
+			if at_lips > 0.0:
+				for m: int in 3:
+					var part: Vector3 = back * (elbow.lerp(wrist, 0.4 + 0.3 * m) - bones.at[_trunk[CHEST]])
+					var within: float = maxf(1.0 - Vector2(part.x / BEARD_ROOM.x, part.z / BEARD_ROOM.y).length(), 0.0)
+					cost += 5.0 * within * within * at_lips
 			if cost < least:
 				least = cost
 				best = Vector2(swivel, raised)

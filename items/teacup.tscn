@@ -7,7 +7,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_top.res" id="made_tea_top"]
 [ext_resource type="Script" path="res://items/teacup.gd" id="1_ve0ep"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="6_du1uv"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tea37"]
@@ -101,29 +100,15 @@ bus = &"Effects"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0.052, -0.002)
 
 [node name="Own" type="Node3D" parent="Hand"]
-transform = Transform3D(0.919, 0.3667, 0.1449, -0.3151, 0.9039, -0.2892, -0.2371, 0.2201, 0.9462, -0.0025, -0.002, 0.002)
+transform = Transform3D(0.9608, 0.2329, 0.1503, -0.1834, 0.9407, -0.2853, -0.2078, 0.2466, 0.9466, 0.0075, 0, 0.002)
 script = ExtResource("own59")
 side = 1
-index = Vector2(1.2459, 1.0464)
-middle = Vector2(1.3782, 1.091)
-ring = Vector2(1.4218, 1.0191)
-thumb = Vector3(0.3221, -0.1263, 0.4832)
-hold = Vector3(-0.0343, -0.0048, -0.05)
-close = 0.1309
-axis = Vector3(-0.3151, 0.9039, -0.2892)
+index = Vector2(1.0376, 1.0648)
+middle = Vector2(0.9878, 1.1436)
+ring = Vector2(1.0151, 0.933)
+thumb = Vector3(0.363, -0.0469, 0.2633)
+hold = Vector3(-0.0317, 0.0049, -0.046)
+close = 0.1701
+axis = Vector3(-0.1834, 0.9407, -0.2853)
 play = 0.1
-
-[node name="Arm" type="Node3D" parent="Hand"]
-visible = false
-transform = Transform3D(0.9845, -0.0989, 0.1447, 0.0664, 0.9746, 0.214, -0.1621, -0.2011, 0.9661, -0.008, 0, 0.002)
-script = ExtResource("arm29")
-side = 1
-forearm = Vector3(0.25592, -0.61175, 0.74377)
-axis = Vector3(0.0664, 0.9746, 0.214)
-play = 0.1
-index = Vector2(1.3383, 0.4918)
-fingers = Vector2(0.9303, 1.241)
-thumb = Vector3(0.4967, 0.5135, 0.7306)
-hold = Vector3(0.8569, -0.0397, -0.0051)
-sleeve_back = -0.01
 

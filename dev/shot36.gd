@@ -138,7 +138,7 @@ func red38(a) -> void:
 		for i in int(str(h)): b.levels[&"joint"] += (1.0-b.levels[&"joint"])*.12
 		if str(h) == "far": continue
 		if not "far" in a: pl.get_node("Head/Camera").fov = 32
-		await secs(4.0); while main.find_child("Reflection",true,false)._pose.lids > .6: await process_frame
+		await secs(4.0); while R().motion()._blink > 0.0: await process_frame
 		print("RED ", h, " ", b.levels[&"joint"], " ", b.redness()); await snap("red_%s%s" % [str(h), "f" if "far" in a else ""])
 func tub39(a) -> void:
 	# tub39 <time> [weather]: the terrace with the hot tub, from all sides and from the water

@@ -253,8 +253,8 @@ def cup():
     T.put('cream',shell([(.0532,.0973),(.0510,.0990),(.0484,.0972),(.0470,.0900),(.0465,.0600),(.0460,.0300),(.0420,.0190),(.0300,.0145),(0,.0140)],40,56,K,True),tint=lambda p:np.outer(1-.10*sm(.07,.02,p[:,1]),(1,.97,.9)))
     T.put('amber',shell([(.0552,.0705),(.0562,.0712),(.0567,.0735),(.0562,.0760),(.0552,.0766)],12,56,K)); 
     for i in range(9): a=.5+i*TAU/9; T.put('amber',plate(star(.0040,4,.36),.0010,.0003),(math.sin(a)*.0556,.0555,math.cos(a)*.0556),(0,math.degrees(a),0)) if abs(math.sin(a+math.pi/2+math.pi/2)-0)<9 and not math.sin(a)>.86 else None
-    # wide enough for two of the wizard's fingers: the grip is fitted to it
-    P=[(.0500,.0200,0),(.0660,.0165,0),(.0830,.0215,0),(.0915,.0370,0),(.0920,.0600,0),(.0845,.0775,0),(.0680,.0850,0),(.0530,.0840,0)]; T.put('slate',rope(P,lambda t:.0078+.0022*abs(2*t-1)**3,34),tint=(1.05,1.12,1.22)); T.put('slate',ball(.0062,(1.2,.8,.9),14,10),(.0868,.0800,0),tint=(1.05,1.12,1.22))
+    # as large as that of a mug, so that three of the wizard's fingers go through with room to spare: the grip is fitted to it
+    P=[(.0480,.0170,0),(.0660,.0110,0),(.0860,.0125,0),(.0985,.0250,0),(.1015,.0500,0),(.0985,.0760,0),(.0860,.0895,0),(.0670,.0915,0),(.0520,.0885,0)]; T.put('slate',rope(P,lambda t:.0068+.0026*abs(2*t-1)**3,40),tint=(1.05,1.12,1.22))
     # its place in the scene was for a cup with the handle the other way round
     place('items/teacup','Cup','teacup')
 for f in (pipe,stand,tabs,venom,orb,kettle,cup): f()

@@ -155,7 +155,7 @@ func _show_book(open: bool) -> void:
 ## The arms only tell the body how a thing is gripped.
 static func _hide_arms(thing: Node) -> void:
 	for node: Node in thing.find_children("*", "Node3D", true, false):
-		if node is WizardArm or node is WizardOwnArm:
+		if node is WizardOwnArm:
 			(node as Node3D).hide()
 			node.set_process(false)
 
@@ -166,9 +166,9 @@ static func _shorten(pipe: Node) -> void:
 		var part: Node3D = child as Node3D
 		if not part or part.name in HeldTwin.HANDS:
 			continue
-		part.position.z *= Reflection.PIPE_LENGTH
+		part.position.z *= WizardHeld.PIPE_LENGTH
 		if part.name.begins_with("Stem"):
-			part.scale.z *= Reflection.PIPE_LENGTH
+			part.scale.z *= WizardHeld.PIPE_LENGTH
 
 
 ## Scenes share their materials, and two mugs would always be equally full.

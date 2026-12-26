@@ -19,15 +19,3 @@ func dressed(a) -> void:
 	at(V(-.4,.02,.4), 20, -6); E27().item_requested.emit(hold("LongPipe")); await secs(1.8); await snap("dr_%s_own" % a[0])
 func topcat(_a) -> void:
 	await sky("day","clear"); at(V(.7,.02,3.6), 180, 10); await secs(.3); var c = N("Cat"); c._settle_at(main.find_child("CatSpots",true,false).get_node("Wardrobe")); await secs(.6); c.get_node("Interactable").interact(); await secs(2.0); await snap("tc_1"); await act("use_item"); await secs(1.6); await snap("tc_2")
-func swing(_a) -> void:
-	# how far the hat's tip leaves its place when walking, turning and jumping
-	await wiz(["none"]); var S: Skeleton3D = R()._body._skeleton; var hat := S.find_bone("hat_4"); var hd := S.find_bone("head"); var most := [0.0]; var last := [0.0]; var jig := [0.0]
-	S.skeleton_updated.connect(func(): var q := (S.get_bone_global_pose(hd).basis*S.get_bone_global_rest(hd).basis.inverse()).orthonormalized().inverse()*(S.get_bone_global_pose(hat).basis*S.get_bone_global_rest(hat).basis.inverse()).orthonormalized(); var g := rad_to_deg(q.get_rotation_quaternion().get_angle()); most[0] = maxf(most[0],g); jig[0] += absf(g-last[0]); last[0] = g)
-	await secs(1); for what in ["walk","turn","jump"]:
-		most[0] = 0.0; jig[0] = 0.0; var t := 0.0
-		while t < 3.0:
-			if what == "walk": pl.global_position += Vector3(0,0,-1.6 if int(t)%2==0 else 1.6)*root.get_process_delta_time(); pl.velocity = Vector3(0,0,1.6)
-			if what == "turn": pl.get_node("Head").rotation.y = sin(t*4.0)*1.2
-			if what == "jump": pl.global_position.y = .02+absf(sin(t*4.0))*.45
-			await process_frame; t += root.get_process_delta_time()
-		print("SWING %s most %.1f deg, travel %.0f deg" % [what, most[0], jig[0]])

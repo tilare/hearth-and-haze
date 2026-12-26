@@ -32,7 +32,7 @@ const SIPPED: Dictionary[StringName, Array] = {
 	&"Tankard": [Vector3(40.0, -22.0, 0.0), Vector3(0.0, 0.155, 0.060)],
 	&"Teacup": [Vector3(38.0, -14.0, 0.0), Vector3(0.0, 0.094, 0.052)],
 	&"LongPipe": [Vector3(-12.0, -20.0, 0.0), Vector3(0.0, 0.0, 0.0)],
-	&"Joint": [Vector3(-10.0, -24.0, 0.0), Vector3(0.0, 0.0, -0.006)],
+	&"Joint": [Vector3(-15.0, 27.0, 0.0), Vector3(0.0, 0.0, -0.006)],
 }
 ## How much further a cup tips as it empties.
 const TIPS_ON: float = 34.0
@@ -48,6 +48,10 @@ const ON_LAP: Dictionary[StringName, Vector3] = {
 	&"FishingRod": Vector3(0.0, 0.05, 0.0),
 }
 const PIPE_BOWL: float = 0.535
+## The stem is shorter than the player's, or no arm could reach the bowl.
+const PIPE_LENGTH: float = 0.42
+## What is further from the chest than this is out of reach.
+const OUT_OF_REACH: float = 0.85
 const LUTE_SCALE: float = 1.0
 
 var thing: Node3D
@@ -60,6 +64,13 @@ var lift: float = 0.0
 var left: float = 1.0
 ## How short the stem of the pipe is here.
 var squeeze: float = 1.0
+## The real things stay before the player's eyes, and these go into his hands instead. For the mirror.
+var twin: HeldTwin
+var wand_twin: HeldTwin
+## Where the thing is in the world if it has only just been taken, from where it will be.
+var way: Callable
+## It floats home by itself.
+var is_leaving: bool = false
 ## Tuning: replaces the tables above.
 var trial: Array = []
 
@@ -76,7 +87,7 @@ func take(what: Node3D) -> void:
 
 
 func is_casting() -> bool:
-	return is_instance_valid(wand) and (wand.get_node("Grip") as Node3D).visible
+	return is_instance_valid(wand) and wand.is_visible_in_tree() and (wand.get_node("Grip") as Node3D).visible
 
 
 ## Puts the thing in its place and tells the hands. Called after the head has been placed.
@@ -91,16 +102,24 @@ func arrange(motion: WizardMotion, delta: float) -> void:
 		if kind == &"Grimoire":
 			# The book opens and rises inside its node.
 			at = at * _inside(thing, "Book").affine_inverse()
-		thing.global_transform = world * at
-		if thing is FishingRod:
-			(thing as FishingRod).placed()
+		if way.is_valid():
+			at = world.affine_inverse() * (way.call(world * at) as Transform3D)
+		if twin:
+			twin.place(world * at, squeeze)
+		else:
+			thing.global_transform = world * at
+			if thing is FishingRod:
+				(thing as FishingRod).placed()
 		_tell(motion, _arms, thing, at, casting)
 		motion.purse = lift * (1.0 if kind == &"LongPipe" or kind == &"Joint" else 0.4)
 	if casting:
 		var inside: Transform3D = _inside(wand, "Grip")
 		var flick: Transform3D = Transform3D(inside.basis.scaled(Vector3.ONE * SCALE), inside.origin * FLICK + FLICK_AT)
 		var at: Transform3D = motion.chest_frame(CHEST) * FACING * flick * inside.affine_inverse()
-		wand.global_transform = world * at
+		if wand_twin:
+			wand_twin.place(world * at)
+		else:
+			wand.global_transform = world * at
 		_tell(motion, _arms_of(wand), wand, at, false)
 	motion.settle_grips(delta)
 
@@ -118,6 +137,8 @@ func _tell(motion: WizardMotion, arms: Array[WizardOwnArm], what: Node3D, at: Tr
 		if kind == &"LongPipe" and what == thing:
 			# The bowl comes closer when the stem is shortened, and the hand with it.
 			here.origin.z += PIPE_BOWL * (1.0 - squeeze)
+		if is_leaving and what == thing or (at * here).origin.distance_to(motion.bones.at[motion.chest()]) > OUT_OF_REACH:
+			continue
 		motion.grip[side] = arm
 		motion.grip_at[side] = at * here
 

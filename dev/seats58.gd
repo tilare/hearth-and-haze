@@ -20,6 +20,9 @@ func key_of(s) -> String:
 	var o: Node = s.owner if s.owner else s.get_parent(); return "%s/%s" % [o.scene_file_path.get_file().get_basename(), s.get_parent().get_path_to(s) if s.get_parent() == o else o.get_path_to(s)]
 func seats58(_a) -> void:
 	await secs(.5); var rows := {}
+	# Cushions give way, so they are measured with somebody on them.
+	for s in main.find_children("*","Node3D",true,false): if is_seat(s) and not s.for_the_tiny: s.occupied = true
+	await secs(3)
 	for s in main.find_children("*","Node3D",true,false): if is_seat(s) and not s.for_the_tiny and not "Water" in key_of(s) and not key_of(s) in rows: rows[key_of(s)] = outline(s)
 	var t := ""; var ks := rows.keys(); ks.sort(); for k in ks: t += "\t\"%s\": %s,\n" % [k, str(rows[k]).replace("-9.0","NO").replace(" ","")]; print("SEAT ", k, " ", str(rows[k]).replace("-9.0","."))
 	var p := ProjectSettings.globalize_path("res://player/wizard/wizard_seats.gd"); var x := FileAccess.get_file_as_string(p); var a := x.find("const OUTLINES"); var b := x.find("}\n", a); a = x.find("{\n", a)+2

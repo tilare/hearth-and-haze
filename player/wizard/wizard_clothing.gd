@@ -53,27 +53,3 @@ static func kept_from(worn: Array[WizardClothing]) -> Dictionary:
 	for each: WizardClothing in worn:
 		kept[int(each.slot)] = String(each.id)
 	return kept
-
-
-## The same colors on the old wizard, who still stands in the mirror and visits others.
-static func outfit_of(worn: Array[WizardClothing]) -> WizardOutfit:
-	var dyes_worn: Dictionary[StringName, Color] = {}
-	for each: WizardClothing in worn:
-		dyes_worn.merge(each.dyes, true)
-	var outfit: WizardOutfit = WizardClothes.FIRST_OUTFIT.duplicate() as WizardOutfit
-	outfit.robe = dyes_worn[&"robe"]
-	outfit.robe_folds = dyes_worn[&"deep"]
-	outfit.lining = dyes_worn[&"lining"]
-	outfit.robe_band = dyes_worn[&"trim"]
-	outfit.robe_thread = dyes_worn[&"gold"]
-	outfit.cord = dyes_worn[&"gold"]
-	outfit.hat = dyes_worn[&"hat"]
-	outfit.hat_folds = dyes_worn[&"hat_lining"]
-	outfit.hat_band = dyes_worn[&"hat_trim"]
-	outfit.hat_thread = dyes_worn[&"gold"]
-	outfit.gold = dyes_worn[&"gold"]
-	outfit.stockings = dyes_worn[&"sock"]
-	outfit.stripes = dyes_worn[&"sock2"]
-	outfit.boots = dyes_worn[&"boot"]
-	outfit.soles = dyes_worn[&"boot"].darkened(0.5)
-	return outfit

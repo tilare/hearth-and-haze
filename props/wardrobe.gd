@@ -86,7 +86,6 @@ func _recall() -> void:
 ## On the player's own arms, and in the same colors on whoever stands in the mirror.
 func _show_worn() -> void:
 	WizardFigure.wear_own(worn, get_tree())
-	WizardClothes.wear(WizardClothing.outfit_of(worn))
 
 
 func _on_entered() -> void:
