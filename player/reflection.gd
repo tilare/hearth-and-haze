@@ -104,7 +104,7 @@ func _process(delta: float) -> void:
 		book = others.book
 	_choose_things()
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
-	_figure.show_state(Trips.amount(&"faces"), Trips.amount(&"cosmos"), state.redness)
+	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness)
 	_copy_player(delta)
 	_figure.visible = watched
 	_held.display(watched)
@@ -270,7 +270,7 @@ func _make_faces(delta: float) -> void:
 		_puff = 1.0
 	_was_drawing = drawing
 	_puff = move_toward(_puff, 0.0, delta / PUFF_SECONDS)
-	var faces: float = Trips.amount(&"faces")
+	var faces: float = _toad()
 	_motion.tired = clampf(0.55 * state.redness + 0.3 * state.beer + (0.35 if drawing else 0.0) - 0.8 * faces, 0.0, 1.0)
 	_motion.cheer = clampf(faces * 1.4 + 0.45 * state.buzz, 0.0, 1.0) * (1.0 - _anger)
 	_motion.anger = _anger
@@ -280,6 +280,11 @@ func _make_faces(delta: float) -> void:
 	_motion.restless = _mouth <= 0.0 and state.walking and not state.leaning or state.seat != null
 
 
+## Seen by whoever is on Toad Venom, on everybody, and by everybody on whoever is.
+func _toad() -> float:
+	return maxf(state.toad, Trips.amount(&"faces"))
+
+
 ## It blinks as well.
 func _third_eye() -> float:
-	return smoothstep(0.15, 0.8, Trips.amount(&"faces")) * (1.0 - 0.9 * sin(minf(fposmod(_time, 5.3) * 5.0, 1.0) * PI))
+	return smoothstep(0.15, 0.8, _toad()) * (1.0 - 0.9 * sin(minf(fposmod(_time, 5.3) * 5.0, 1.0) * PI))

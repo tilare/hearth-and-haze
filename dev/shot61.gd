@@ -72,3 +72,16 @@ func win61(a) -> void:
 # What the player sees from the window seat: view61 <time>
 func view61(a) -> void:
 	await calm(a[0], "clear"); var s = N("WindowSeat").get_node("Seat"); root.get_node("Events").seat_requested.emit(s); await secs(2.5); await snap("vw_1"); print("VIEW yaw ", rad_to_deg(pl._head.global_rotation.y), " seat ", rad_to_deg(s.facing_yaw()))
+# Folded legs without the robe, close: boots61 <robe>
+func boots61(a) -> void:
+	await pre("day"); N("Cat").hide(); me = walker(a[0], V(0,.02,.9), 0); walk_ = CharacterBody3D.new(); main.add_child(walk_)
+	for s in main.find_children("*","Node3D",true,false): if is_seat(s) and String(s.get_parent().name).begins_with("HearthCushion"): sit(s); mo.fresh = true; break
+	await secs(1.6); seated59(200); var t: Transform3D = me.skeleton.global_transform.orthonormalized(); var o := t*V(0,.12,.25)
+	for h in 2:
+		me._parts["Robe_"+a[0]].visible = h == 0; var i := 0
+		for p in [V(0,.45,.85),V(.75,.35,.45),V(-.75,.35,.45)]: i += 1; await cam33(o+t.basis*p, o, 42, "bo_%s_%d%d" % [a[0],h,i])
+	for x in ["lowerleg.l","foot.l","toes.l","lowerleg.r","foot.r","toes.r"]: print("BONE ", x, " ", me.skeleton.get_bone_global_pose(me.skeleton.find_bone(x)).origin)
+# The two pictures of README.md with him in them: docs61 <time>
+func docs61(a) -> void:
+	await calm(a[0], "clear"); pl.get_node("Head/Camera/Hands").show(); main.get_node("Hud").hide(); pl.set_physics_process(false); pl.get_node("Head/Camera").fov = 56; before61(1.1); pl._head.rotate_y(-.16); await secs(1.5); while pl.get_node("Reflection").motion()._blink > 0.0: await process_frame
+	await snap("d_mirror")

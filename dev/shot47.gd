@@ -45,3 +45,7 @@ func held47(a) -> void:
 			if up and one[1] == "book": g.hands.cast(&"spark", V(1.5,1.0,2.0)); await secs(.75); await cam33(V(.45,1.4,1.5),V(0,1.05,0),44,"h_cast")
 			if up and one[1] == "long_pipe": g.breathe(&"ring", .7, Color(.7,.9,1)); await secs(1.2); await cam33(V(1.6,1.4,.9),V(0,1.2,.6),50,"h_ring")
 			n += 1
+# Somebody on Toad Venom, seen by whoever is sober: toad47 <time>
+func toad47(a) -> void:
+	await calm(a[0], "clear"); var o := outfits(); main.get_node("Hud").hide(); guest47("Hilda", o[0], V(-.55,.02,0), PI, {"toad":1.0}); guest47("Rowan", o[1], V(.55,.02,0), PI, {}); guest47("Wim", o[2], V(1.6,.02,.3), PI, {"toad":.6,"adrift":true,"walking":false,"eyes":V(1.6,.8,.3)})
+	await secs(4.5); await cam33(V(.45,1.55,2.3), V(.45,1.2,0), 50, "td_1"); await cam33(V(-.5,1.6,.85), V(-.55,1.55,0), 45, "td_2")

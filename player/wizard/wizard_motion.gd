@@ -536,8 +536,8 @@ func _walk_legs() -> void:
 			turn = turn.slerp(turn_there, chair)
 			knee = knee.lerp(Vector3(out * 0.12, 0.7, 1.0), chair)
 		if crossed > 0.0:
-			ankle = ankle.lerp(Vector3(-out * 0.075, seat_height + (0.095 if side == LEFT else 0.068), 0.19 if side == LEFT else 0.30), crossed)
-			turn = turn.slerp(_bent(0.2, -out * 0.6, out * 1.1), crossed)
+			ankle = ankle.lerp(Vector3(-out * 0.075, seat_height + (0.060 if side == LEFT else 0.110), 0.13 if side == LEFT else 0.21), crossed)
+			turn = turn.slerp(_bent(0.12, -out * 0.72, -out * 0.9), crossed)
 			knee = knee.lerp(Vector3(out * 1.0, 0.10, 0.45), crossed)
 		if along > 0.0:
 			# Stretched out, one knee a little higher. Drawn up further, no robe would lie well over it.

@@ -237,6 +237,10 @@ func t_trip() -> void:
 	await both("who trips cannot join", func(): return C.trip == null and (host or remarks.size() > before), 6.0); ok(not host or not T.is_active(), "so nobody does"); root.get_node("Events").sober_requested.emit(); await secs(3.0); ok(not T.is_active(), "sober"); await step("sober")
 	me().owner.find_child("Breakthrough", true, false); var B = me().owner.find_child("Breakthrough", true, false)
 	dose(&"toad_venom").interactable.enabled = true; await step("unlocked")
+	var body = P.guests()[0].body
+	if host: T.begin(dose(&"toad_venom").trip); ok(await until(func(): return T.amount(&"faces") > .05), "alone on Toad Venom"); await secs(.5); ok(body.state.toad == 0.0, "the other one is no toad"); await step("toad"); T.start_over()
+	else: ok(await until(func(): return body.state.toad > .05) and body._toad() > .05 and not T.is_active(), "a toad comes through, for the sober too"); await step("toad")
+	await both("and is gone again", func(): return body._toad() == 0.0 and not T.is_active())
 	if host: C.offer(dose(&"toad_venom").trip)
 	await until(func(): return C.trip != null); if not host: await act("join_in")
 	await both("Toad Venom for both", func(): return T.is_active() and T.current.id == &"toad_venom"); var route := str(B.route.map(func(x): return x.id)) + str(B._place.get_shader_parameter("palette")).left(6) + str(B._place.get_shader_parameter("petals")); ok(await share("route", route) == route, "the same way there: " + route)
