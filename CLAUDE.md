@@ -61,6 +61,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request, 6 points: seats on the balcony apart, whole wings for the birds, witch of normal size, arriving by magic, a half-held key does nothing, the ceiling stays when seen from the balcony: **built, waiting for feedback**.
    - By request: the train of the high shelf (44 in `TECHNICAL.md`), which one can ride while tiny, and Moon Caps that make one as small as the wizard behind the small door: **built, waiting for feedback**
    - By request, after the train ("looks and plays great"): rails on the mantel, a reflection as small as oneself on Moon Caps, a dome of soap over the hot tub that fills with haze (45), a town of mice on the high shelf (46): **done, "excellent work"**; then books, cook's stand, buttons and keys that no longer clip or float, and beams, chandelier and all that hangs there gone from the open roof of Star Tincture: **built, waiting for feedback**. Offered, undecided: a gentle buzz from sitting in the full dome
+   - By request: a slim wizard in place of today's (32 in `TECHNICAL.md`), on the branch `new-wizard`, in five stages; **nothing of it goes to `main` before the user says so**. Stage 1, model and skeleton: **built, waiting for feedback**
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
 ## Commands
@@ -91,6 +92,7 @@ Run from Git Bash. They use a temporary save in `dev/isolated/`, never the real 
 - `bash dev/np.sh train52.py place` writes the scene of the train (models: group `train`); pictures with `SHOT=shot52`, `bash dev/run.sh perf52` its cost (44 in `TECHNICAL.md`). `dev/words52.py` ran once
 - `bash dev/made36.sh shelf`, then `python dev/shelf53.py`: the high shelf and its titles; pictures with `SHOT=shot53`, `bash dev/run.sh perf53` the cost of shelf and dome (45 and 46 in `TECHNICAL.md`). `dev/words53.py` ran once
 - Pictures with `SHOT=shot54`: `lost54` the hall of lost things, `cook54 <time>`, `stars54 <time>` and `build54 <time>` the open roof of Star Tincture (9 in `TECHNICAL.md`)
+- `bash dev/wizard56/go.sh` builds the slim wizard, `dev/wizard.bat` shows it in a viewer; pictures with `SHOT=shot56` (32 in `TECHNICAL.md`). The mockups and the pictures of each round are in `F:/Hearth & Haze Archive/dev/wizard55/`
 - `python dev/doc.py`: rewrites `TECHNICAL_REFERENCE.md` and checks both documents (`--check` only checks; last step of `tests.sh`).
 - `node dev/smoke.js` bakes the smoke volumes, `bash dev/smoke.sh [time]` photographs every shape. `python crop.py out.jpg <columns> <name:x:y:w>` cuts details out of screenshots.
 - `look.sh` makes the standard sheets: `a.jpg` room, `b.jpg` light, `c.jpg` valley.

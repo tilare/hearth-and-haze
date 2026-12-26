@@ -264,3 +264,18 @@ func t_dome() -> void:
 		if d._cloud._time > 14 and d._cloud._time < 15: ok(V3(b.x,0,b.z).dot(o) > 6 and b.y < -2, "over the railing and down %s" % b)
 	ok(falls, "never back up"); await secs(6); ok(not d._cloud.visible, "gone"); ok(d._shown == 0.0 and d.haze == 0.0, "nothing left in the tub")
 	use_it.interact(); await secs(3.5); use_it.interact(); await secs(2.5); ok(seen.count("cloud_released") == 1 and not d._cloud.visible, "an empty dome only pops"); ok(AudioServer.get_bus_volume_db(bus) > -1, "loud again")
+# The slim wizard: everything is there, light enough, slim enough, and moves on its bones.
+func t_figure() -> void:
+	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = V3(0,0,1); await secs(.1); var s: Skeleton3D = f.skeleton; var parts: Dictionary = f._parts
+	for n in ["Body","Eyes","Mouth","Legs_stockings","Legs_trousers","Boots_round","Boots_point"]: ok(parts.has(n), "part "+n)
+	var missing := []; for b in ["hips","spine","chest","neck","head","jaw","mouth","hat","hat_4","trinket","hair_1","beard_3","skirt_11_2","cape_4_2"]: if s.find_bone(b) < 0: missing.append(b)
+	for b in ["shoulder","upperarm","lowerarm","wrist","hand","index_2","middle_2","ring_2","thumb_2","eye","lid_up","lid_low","brow","brow_out","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
+	ok(missing.is_empty(), "every bone %s" % [missing]); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
+	for r in f.ROBES:
+		for t in f.TRINKETS:
+			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != 7: ok(false, "%s with %s shows %d" % [r,t,worn.size()])
+		var tris := 0; var box := AABB(); var bad := 0
+		for p in parts.values(): if p.visible:
+			tris += p.mesh.surface_get_array_index_len(0)/3; box = p.get_aabb() if box.size == Vector3.ZERO else box.merge(p.get_aabb())
+			for c in (p.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR] if p.name != "Eyes" else []): if absf(c.a*255.0/8.0 - roundf(c.a*255.0/8.0)) > .1 or roundi(c.a*255.0/8.0) >= f.DYES.size(): bad += 1
+		ok(tris > 40000 and tris < 110000, "%s: %d triangles" % [r,tris]); ok(box.size.x < .75, "%s: %.2f m wide" % [r,box.size.x]); ok(bad == 0, "%s: every place has a color" % r)

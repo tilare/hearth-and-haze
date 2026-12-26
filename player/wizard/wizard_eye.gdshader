@@ -48,6 +48,7 @@ void fragment() {
 	inner *= 0.88 + 0.22 * ray;
 	inner = mix(inner, iris * 0.18, smoothstep(iris_reach - 0.035, iris_reach, far));
 	inner *= mix(vec3(1.0), vec3(1.0, 0.62, 0.55), red);
+	inner *= mix(vec3(1.0), vec3(0.95, 0.35, 0.25), red * smoothstep(0.6, 1.0, far / iris_reach));
 	color = mix(inner, color, smoothstep(iris_reach - edge, iris_reach + edge, far));
 	vec2 lying = p * vec2(mix(1.0, 0.72, toad), mix(1.0, 2.4, toad));
 	float black = 1.0 - smoothstep(pupil_reach - edge, pupil_reach + edge, length(lying));

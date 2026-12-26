@@ -1261,6 +1261,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
 - Tuning: `STRIPES = 4`, `CLOTH_SHARE = Vector2(0.12, 1.0)`
 
+**`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
+- Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`
+- State: `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`
+- Tuning: `EYE_HEIGHT = 1.6`
+
 **`wizard_garment.gd`** WizardGarment < Resource: One thing to choose in the wardrobe. Save it in player/wizard/garments/ and it hangs there, or shows as a riddle until `found_by` is in Progress. The first of each slot, by `order`, is what the wizard wears in the beginning.
 - Exports: `id: StringName`, `slot: Slot = Slot.ROBE`, `order: int = 0`, `title: String`, `text: String`, `found_by: String`, `riddle: String`, `color: Color`, `shade: Color`, `band: Color`, `lining: Color`, `metal: Color`, `thread: Color`, `pattern: WizardOutfit.Pattern = WizardOutfit.Pattern.PLAIN`, `striped: bool = false`
 - Methods: `all() -> Array[WizardGarment]`, `of_slot(wanted: Slot) -> Array[WizardGarment]`, `worn_from(kept: Dictionary) -> Array[WizardGarment]`, `outfit_of(worn: Array[WizardGarment]) -> WizardOutfit`, `is_found() -> bool`, `is_new() -> bool`, `seen_id() -> String`, `put_on(outfit: WizardOutfit) -> void`
@@ -1768,6 +1773,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_cloth.gdshader` | Everything of the wizard but the eyes: smooth, unlike the furniture. Embroidery is drawn here, so a wardrobe only has to change numbers. COLOR.r is how open a place lies (0 deep in a fold), COLOR.g where the skin blushes. | albedo, depth_color, thread, roughness, pattern, repeat_width, blush, softness, toad_share, night_share, toad |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow |
+| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks |
 | `player/wizard/wizard_nobody.gdshader` | Whatever of the wizard is not in the clothes while they hang in the wardrobe: nothing at all. |  |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. The middle of the globe is the origin of the mesh. | screen, water, globe_radius, level, slosh, slosh_way |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
@@ -1913,4 +1919,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-189 scripts, 154 scenes, 91 shaders, 78 interactables, 273 data files.
+190 scripts, 155 scenes, 92 shaders, 78 interactables, 273 data files.
