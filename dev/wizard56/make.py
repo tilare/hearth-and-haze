@@ -120,7 +120,12 @@ def boot_w(P):
     for n, s in (('l', 1), ('r', -1)): me = P[:, 0]*s > 0; k = ss(.050, .090, z)*ss(-.045, -.015, P[:, 1]); t = (1-ss(-.095, -.045, P[:, 1]))*(1-k); put(W, 'lowerleg.'+n, me*k); put(W, 'toes.'+n, me*t); put(W, 'foot.'+n, me*(1-k-t))
     return W
 def hat_w(P):
-    W = {}; r, t = along(P, [hat_at(k) for k in np.linspace(0, 8, 33)]); t = np.where(P[:, 2] < 1.14, 0, t/4); x = np.interp(t, [1.3]+[(a+b)/2 for a, b in zip(HJ, HJ[1:])], [0, 1, 2, 3, 4]); names = ['hat', 'hat_1', 'hat_2', 'hat_3', 'hat_4']
+    """each point goes along with the piece of the crown whose cloth it is, not with the nearest one: the side of the crown is closer to the
+    middle of the tip that hangs beside it than to its own, was pulled along by it, and the lining came through"""
+    k = np.linspace(0, 8, 65); C = curve(HAT, k/8); R = curve(np.array(HR_(.113, .115)), k/8).mean(1); best = np.full(len(P), 9.); t = np.zeros(len(P))
+    for i in range(64):
+        d = C[i+1]-C[i]; u = np.clip((P-C[i])@d/(d@d), 0, 1); far = np.linalg.norm(P-C[i]-u[:, None]*d, axis=1)-(R[i]+(R[i+1]-R[i])*u); m = far < best; best[m] = far[m]; t[m] = i+u[m]
+    W = {}; t = np.where(P[:, 2] < 1.14, 0, t/8); x = np.interp(t, [1.3]+[(a+b)/2 for a, b in zip(HJ, HJ[1:])], [0, 1, 2, 3, 4]); names = ['hat', 'hat_1', 'hat_2', 'hat_3', 'hat_4']
     for k in range(5): put(W, names[k], np.clip(1-np.abs(x-k), 0, 1))
     return W
 def chain_w(P, z, names):
