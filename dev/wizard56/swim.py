@@ -30,7 +30,9 @@ def run():
     body = trunk
     legs = [chain(P, [.041, .039, .037, .0375], 8) for P in both((.036, .006, .525), (.042, .003, .470), (.0465, -.003, .420), (.0485, -.006, .385))]
     arms = [chain(P, SLEEVE, 8) for P in both((.044, .002, .800), SH_, SH_*.72+EL_*.28, SH_*.50+EL_*.50)]
-    f = join(.014, body, *legs); f = join(.018, f, *arms)
+    f = join(.014, body, *legs)
+    # the seat: two soft rounds under the cloth with a shallow crease between them. Without them the back ran straight down and dipped in between the legs
+    seat = join(.007, *[ell((s*.0315, .036, .512), (.0345, .0395, .042)) for s in (1, -1)]); f = join(.012, f, seat); f = join(.018, f, *arms)
     f = push(f, lambda p: .0016*np.sin(p[:, 2]*95+np.sin(p[:, 0]*50)*1.4+p[:, 1]*30)*ss(.80, .70, p[:, 2])+.0010*np.sin(p[:, 0]*160+p[:, 2]*40)*ss(.52, .47, p[:, 2]))
     f = cut(.004, f, ell((0, -.030, .872), (.052, .070, .062)))                                   # the neckline
     f = cut(.003, f, lambda p: p[:, 2]-.386)
