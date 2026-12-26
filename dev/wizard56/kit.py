@@ -24,6 +24,7 @@ def palette(**over):
     mat('eye')
 # ---- what was made: every mesh with what it is a part of
 MADE, TAGS = [], ['cloth']
+NAME = None             # one name for all parts of a thing that moves as one
 def tagged(name):
     def deco(fn):
         def f(*a, **k):
@@ -38,7 +39,7 @@ class tag:
     def __exit__(s, *a): TAGS.pop()
 # ---- meshes
 def mesh(name, v, f, mats, idx=None, tint=None, sub=0, thick=0, lining=None, smooth=0):
-    me = bpy.data.meshes.new(name); me.from_pydata(np.asarray(v).tolist(), [], [tuple(int(i) for i in q) for q in f]); mats = [mats] if isinstance(mats, str) else list(mats); n = len(mats)
+    name = NAME or name; me = bpy.data.meshes.new(name); me.from_pydata(np.asarray(v).tolist(), [], [tuple(int(i) for i in q) for q in f]); mats = [mats] if isinstance(mats, str) else list(mats); n = len(mats)
     for k in mats: me.materials.append(M[k])
     if lining:
         for k in mats: me.materials.append(M[lining])

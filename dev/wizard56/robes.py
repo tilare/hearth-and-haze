@@ -1,7 +1,7 @@
-from small import *
+from more import *
 # number 10, dressed in six ways
 def colors(**o):
-    P = dict(lining2='43215f', deep='3d1f5c', mid='54307c', pale='8a63b0', amber='b8762c', leather='6b3d22', cream='c9b083', night='1f2750', plum2='7a3f6e', green='71804a', pants='3b2c52'); P.update(o); k = {a: P.pop(a) for a in list(P) if a not in ('lining2',)}
+    P = dict(lining2='43215f', deep='3d1f5c', mid='54307c', pale='8a63b0', amber='b8762c', leather='6b3d22', cream='c9b083', glass='bfe0dc', lip='b06a55', night='1f2750', plum2='7a3f6e', green='71804a', pants='3b2c52'); P.update(o); k = {a: P.pop(a) for a in list(P) if a not in ('lining2',)}
     palette(lining2=P['lining2'], **{a: k.pop(a) for a in list(k) if a in ('robe', 'trim', 'lining', 'green', 'hat', 'sock', 'sock2')})
     q = mat('starlight', 'f4cf7a', .5, 'x'); q.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1, .72, .30, 1); q.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1
     for n, h in k.items(): mat(n, h, .62 if n == 'leather' else .88, 'leather' if n == 'leather' else 'cloth', amount=.24)
@@ -12,7 +12,7 @@ def person(F, kind=('moon', 'star', 'bell', 'crystal', 'mushroom'), back=.80, wi
     q = {**CALM, **EX}; F0 = F; F = lambda z: F0(z)*(1-ss(.79, .88, z))+np.maximum(F0(z), -.076)*ss(.79, .88, z); m = q['lift']
     H = (0, -.012, .998); E = (.054, -.080, .010, .058)
     head(H, .102, .142, .108, E, [(0, -.108, -.018, .014), (0, -.140, -.040, .021), (0, -.148, -.054, .0245)], jaw=(.98, .64), cheek=.52, ears=(.027, .056, .20, -.011), lids=q['lids'], squint=q['squint'], bags=q['bags'], red=q['red'], look=q['look'], blush=q['blush'], iris=.74, neck=.034)
-    beard(H, .094, .092, .925, .605, F, (1, 1.10, .98, .62, .10), (15, 11, 7), .025, .014, .150, freq=8, seed=4); zc = np.linspace(.915, .640, 12); wc = curve(np.array([.62, .92, .84, .56, .14])[:, None], np.linspace(0, 1, 12))[:, 0]*.094; TAGS.append('beard'); tube(np.stack([0*zc, F(zc)-.012, zc], 1), list(wc), 'hair', 24, 40, flat=.52, up=(0, -1, 0), tint=lambda T, a: np.full((T.size, 3), .72)); TAGS.pop(); y = -.136; stache(H, y, .932+q['rise']*.3, .096, q['drop'], .021, 4, up=q['rise'], ends=F(.872)-.040); brows(H, E, .0165, q['up'], q['tilt'], n=4, arch=q['arch'], long=1.12); sidehair(H, .102, 1.080, .80, -.050, .021, 3, .010, wave=.012, deep=.030)
+    beard(H, .094, .092, .925, .605, F, (1, 1.10, .98, .62, .10), (15, 11, 7), .025, .014, .150, freq=8, seed=4); zc = np.linspace(.915, .640, 12); wc = curve(np.array([.62, .92, .84, .56, .14])[:, None], np.linspace(0, 1, 12))[:, 0]*.094; TAGS.append('beard'); tube(np.stack([0*zc, F(zc)-.012, zc], 1), list(wc), 'hair', 24, 40, flat=.52, up=(0, -1, 0), tint=lambda T, a: np.full((T.size, 3), .72)); TAGS.pop(); parted(); mouth(); y = -.136; stache(H, y, .932+q['rise']*.3, .096, q['drop'], .021, 4, up=q['rise'], ends=F(.872)-.040); brows(H, E, .0165, q['up'], q['tilt'], n=4, arch=q['arch'], long=1.12); sidehair(H, .102, 1.080, .80, -.050, .021, 3, .010, wave=.012, deep=.030)
     TAGS.append('hair'); r = np.random.default_rng(8)                       # the hair at the back
     for lay in (0, 1):
         for i in range(13-2*lay):

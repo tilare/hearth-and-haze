@@ -23,7 +23,8 @@ const DYES: Array[Array] = [
 	["hair", "efe8dc", 0.68, 0.0, 0.25, 0.0], ["dark", "1d0c14", 0.8, 0.0, 0.0, 0.0],
 	["wood", "6f4a2e", 0.7, 0.0, 0.0, 0.0], ["teal", "4fb3a5", 0.15, 0.0, 0.0, 0.25],
 	["red", "a34a3a", 0.45, 0.0, 0.0, 0.0], ["tongue", "b0525a", 0.4, 0.0, 0.0, 0.0],
-	["bone", "efe8dc", 0.6, 0.0, 0.0, 0.0],
+	["bone", "efe8dc", 0.6, 0.0, 0.0, 0.0], ["glass", "9fc4c4", 0.12, 0.0, 0.0, 0.05],
+	["lip", "b8644e", 0.45, 0.0, 0.0, 0.0],
 ]
 ## What goes with each robe.
 const ROBES: Dictionary[StringName, Array] = {
@@ -67,14 +68,13 @@ func _ready() -> void:
 		part.material_override = eyes if part.name == "Eyes" else cloth
 		part.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		_parts[String(part.name)] = part
-	skeleton.set_bone_pose_scale(skeleton.find_bone("mouth"), Vector3.ONE * 0.001)
 	_dress()
 
 
 func _dress() -> void:
 	if _parts.is_empty():
 		return
-	var worn: PackedStringArray = ["Body", "Eyes", "Mouth"]
+	var worn: PackedStringArray = ["Body", "Eyes"]
 	worn.append("Robe_" + String(robe))
 	worn.append("Trinket_" + String(trinket))
 	worn.append_array(PackedStringArray(ROBES[robe]))

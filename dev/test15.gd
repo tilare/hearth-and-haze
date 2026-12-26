@@ -267,15 +267,58 @@ func t_dome() -> void:
 # The slim wizard: everything is there, light enough, slim enough, and moves on its bones.
 func t_figure() -> void:
 	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = V3(0,0,1); await secs(.1); var s: Skeleton3D = f.skeleton; var parts: Dictionary = f._parts
-	for n in ["Body","Eyes","Mouth","Legs_stockings","Legs_trousers","Boots_round","Boots_point"]: ok(parts.has(n), "part "+n)
-	var missing := []; for b in ["hips","spine","chest","neck","head","jaw","mouth","hat","hat_4","trinket","hair_1","beard_3","skirt_11_2","cape_4_2"]: if s.find_bone(b) < 0: missing.append(b)
-	for b in ["shoulder","upperarm","lowerarm","wrist","hand","index_2","middle_2","ring_2","thumb_2","eye","lid_up","lid_low","brow","brow_out","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
+	for n in ["Body","Eyes","Legs_stockings","Legs_trousers","Boots_round","Boots_point"]: ok(parts.has(n), "part "+n)
+	var missing := []; for b in ["hips","spine","chest","neck","head","jaw","lip_up","lip_low","hat","hat_4","trinket","hair_1","beard_3","skirt_11_2","cape_4_2"]: if s.find_bone(b) < 0: missing.append(b)
+	for b in ["shoulder","upperarm","lowerarm","wrist","hand","index_2","middle_2","ring_2","thumb_2","eye","lid_up","lid_low","brow","brow_out","corner","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
 	ok(missing.is_empty(), "every bone %s" % [missing]); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
 	for r in f.ROBES:
 		for t in f.TRINKETS:
-			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != 7: ok(false, "%s with %s shows %d" % [r,t,worn.size()])
+			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != 6: ok(false, "%s with %s shows %d" % [r,t,worn.size()])
 		var tris := 0; var box := AABB(); var bad := 0
 		for p in parts.values(): if p.visible:
 			tris += p.mesh.surface_get_array_index_len(0)/3; box = p.get_aabb() if box.size == Vector3.ZERO else box.merge(p.get_aabb())
 			for c in (p.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR] if p.name != "Eyes" else []): if absf(c.a*255.0/8.0 - roundf(c.a*255.0/8.0)) > .1 or roundi(c.a*255.0/8.0) >= f.DYES.size(): bad += 1
 		ok(tris > 40000 and tris < 110000, "%s: %d triangles" % [r,tris]); ok(box.size.x < .75, "%s: %.2f m wide" % [r,box.size.x]); ok(bad == 0, "%s: every place has a color" % r)
+
+# how the slim wizard moves: feet that stand, legs inside the robe, seats, gestures that end
+func t_motion() -> void:
+	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); var mo = load("res://player/wizard/wizard_motion.gd").new(); mo.figure = f; f.add_child(mo); mo.restless = false; await secs(.1); var s: Skeleton3D = f.skeleton; var step := 1.0/60.0
+	var sane := func() -> bool:
+		for i in s.get_bone_count():
+			if not s.get_bone_global_pose(i).is_finite() or s.get_bone_global_pose(i).origin.length() > 4.0: return false
+		return true
+	var far := func(a: String, b: String) -> float: return s.get_bone_global_pose(s.find_bone(a)).origin.distance_to(s.get_bone_global_pose(s.find_bone(b)).origin)
+	for r in ["Panel","Walk","Night"]:
+		f.robe = StringName(r)
+		for g in {"stroll": V3(0,0,-2.1), "hurry": V3(0,0,-3.5), "back": V3(0,0,1.6), "side": V3(1.8,0,0), "slow": V3(0,0,-.7)}.values():
+			f.global_position = V3(0,0,0); mo.fresh = true; mo.velocity = g; var out := 0; var n := 0; var slid := 0.0; var was := [null,null]; var steps := 0; var low := 9.0; var high := 0.0
+			for k in 200:
+				f.global_position += g*step; mo.advance(step); if k < 50: continue
+				low = minf(low, mo.bones.at[mo._trunk[0]].y); high = maxf(high, mo.bones.at[mo._trunk[0]].y)
+				for side in 2:
+					var knee: Vector3 = mo.bones.at[mo._legs[side][1]]; var ankle: Vector3 = mo.bones.at[mo._legs[side][2]]
+					for t in [0.0,.3,.6,.9]: n += 1; out += int(mo.drape.outside(knee.lerp(ankle,t)) + .034 > 0)
+					if mo.feet[side].way < 0.0:
+						if was[side] == null: steps += 1
+						else: slid = maxf(slid, was[side].distance_to(mo.feet[side].stands))
+						was[side] = mo.feet[side].stands
+					else: was[side] = null
+			ok(slid < .001 and steps >= 4 and float(out)/n < .015 and high-low < .11 and sane.call(), "%s at %s: %d steps, slid %.4f, legs out %.1f %%, hips move %.2f" % [r,g,steps,slid,100.0*out/n,high-low])
+	mo.velocity = V3(0,0,0); mo.fresh = true; for k in 90: mo.advance(step)
+	ok(mo.feet[0].way < 0 and mo.feet[1].way < 0, "standing on both feet"); ok(absf(s.get_bone_global_pose(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .05, "eyes at %.2f" % s.get_bone_global_pose(s.find_bone("eye.l")).origin.y)
+	for g in mo.GESTURES:
+		mo.act(g); for k in int(mo.GESTURES[g]*60)/2: mo.advance(step)
+		var fine: bool = sane.call() and far.call("upperarm.r","hand.r") < .56 and far.call("upperarm.l","hand.l") < .56; for k in int(mo.GESTURES[g]*60)/2 + 60: mo.advance(step)
+		ok(fine and mo.gesture == &"" and mo.hands[0].weight == 0.0 and mo.hands[1].weight == 0.0, "gesture %s ends" % g)
+	for p in [[1,.45],[2,.02],[3,.5]]:
+		mo.posture = p[0]; mo.seat_height = p[1]; for k in 150: mo.advance(step)
+		var h: float = mo.bones.at[mo._trunk[0]].y; ok(absf(h - p[1] - .112) < .02 and sane.call(), "seat %d: hips %.2f above it" % [p[0],h-p[1]])
+		mo.posture = 0; for k in 150: mo.advance(step)
+		ok(mo.bones.at[mo._trunk[0]].y > .76, "gets up again")
+	mo.on_floor = false; mo.velocity = V3(0,3.3,0); for k in 40: mo.velocity.y -= 9.8*step; f.global_position += mo.velocity*step; mo.advance(step)
+	ok(sane.call(), "in the air"); mo.on_floor = true; mo.velocity = V3(0,0,0); f.global_position.y = 0.0; var dip := 9.0; for k in 60: mo.advance(step); dip = minf(dip, mo.bones.at[mo._trunk[0]].y)
+	ok(dip < .77 and mo.bones.at[mo._trunk[0]].y > .77, "gives way on landing, %.2f" % dip)
+	mo.talk = 0.0; for k in 60: mo.advance(step)
+	var gap := func() -> float: return s.get_bone_global_pose(s.find_bone("lip_up")).origin.y - s.get_bone_global_pose(s.find_bone("lip_low")).origin.y
+	var shut: float = gap.call(); mo.talk = 1.0; for k in 30: mo.advance(step)
+	ok(gap.call() > shut + .03, "opens its mouth"); f.queue_free()

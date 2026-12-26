@@ -1,0 +1,2 @@
+# vw.sh: the viewer of the slim wizard by itself, off the screen: a few steps, then one seat after another
+cd "$(dirname "$0")"; . ./where.sh; rm -f s9_*; mkdir -p isolated/w; APPDATA="$(pwd -W)/isolated/w" timeout 120 "$G" --audio-driver Dummy --path "$(cd .. && pwd -W)" --windowed --resolution 1600x900 --position -5000,200 -s "$(pwd -W)/viewer56.gd" -- viewer once > t_v.txt 2>&1; grep -E -A3 "ERROR|Parse|WALKED|TOUR" t_v.txt | grep -v "signed\|still in use\|resource.cpp" | head -30

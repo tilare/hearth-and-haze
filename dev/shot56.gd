@@ -5,7 +5,7 @@ func fig(p: Vector3, yaw: float, robe := "Panel", tr := "Moon"):
 	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = p; f.rotation_degrees.y = yaw; f.robe = StringName(robe); f.trinket = StringName(tr); F.append(f); return f
 # turns bones compared to how they rest, about the axes of the skeleton (it faces +Z, its left is +X), in degrees; parents first
 func pose(f, turns: Dictionary, moves := {}) -> void:
-	var s: Skeleton3D = f.skeleton; s.reset_bone_poses(); s.set_bone_pose_scale(s.find_bone("mouth"), Vector3.ONE*.001)
+	var s: Skeleton3D = f.skeleton; s.reset_bone_poses();
 	var by := {}
 	for k in turns:
 		var r: Vector3 = turns[k]*PI/180.0
@@ -42,15 +42,18 @@ func poses56(a) -> void:
 	for k in POSES: pose(f, POSES[k]); await cam33(V(0,1.3,-2.6), V(0,1.15,.9), 36, "p_"+k+n)
 	pose(f, SIT); f.rotation_degrees.y = 80; await cam33(V(0,1.3,-2.6), V(0,1.05,.9), 42, "p_sit2"+n)
 	pose(f, POSES["fist"]); f.rotation_degrees.y = 25; await cam33(V(-.45,1.3,-.2), V(-.2,1.02,.45), 26, "p_fist2"+n); await cam33(V(.05,1.15,-.35), V(-.2,1.02,.45), 26, "p_fist3"+n); pose(f, {}); await cam33(V(-.9,.95,.3), V(-.24,.72,.75), 26, "p_hand"+n)
+# the mouth: x how far it opens (0 shut), y how much the corners smile, z how round it is
+func mouth(t: Dictionary, m: Dictionary, w: Vector3) -> void:
+	var c := 1-minf(w.x*2.5,1.0); m["lip_low"] = V3(0,.0205*c,0); m["lip_up"] = V3(0,-.0145*c,0); t["jaw"] = V3(-3.8*c+9.7*w.x,0,0); t["beard_0"] = V3(3.0*c,0,0); m["corner.l"] = V3(.013*w.y-.022*w.z,.016*w.y,-.009*maxf(w.y,0.0)); m["corner.r"] = m["corner.l"]*V3(-1,1,1)
 func face(f, d: Dictionary) -> void:
 	var t := {}; var m := {}
 	for k in d.get("t",{}): t[k] = d.t[k]
 	for k in d.get("m",{}):
 		if "*" in k: m[k.replace("*","l")] = d.m[k]; m[k.replace("*","r")] = d.m[k]*V3(-1,1,1)
 		else: m[k] = d.m[k]
-	pose(f, t, m); f.skeleton.set_bone_pose_scale(f.skeleton.find_bone("mouth"), d.get("mouth", V3(.001,.001,.001))); f.eyes.set_shader_parameter("red", d.get("red", 0.0))
-var FACES := {"calm":{}, "happy":{"t":{"lid_up.*":V3(-3,0,0),"lid_low.*":V3(-26,0,0),"stache.*":V3(0,0,20),"brow.*":V3(0,0,4)},"m":{"brow.*":V3(0,.012,0)},"mouth":V3(1,1,1)}, "surprised":{"t":{"lid_up.*":V3(-26,0,0),"lid_low.*":V3(12,0,0)},"m":{"brow.*":V3(0,.03,0),"hat":V3(0,.05,0)},"mouth":V3(.45,1.0,1)},
-		"sleepy":{"t":{"lid_up.*":V3(28,0,0),"lid_low.*":V3(-8,0,0),"brow.*":V3(0,0,-12)}}, "grumpy":{"t":{"lid_up.*":V3(16,0,14),"lid_low.*":V3(-14,0,0),"brow.*":V3(0,0,22),"stache.*":V3(0,0,-8)},"m":{"brow.*":V3(-.01,-.022,0)}}, "shut":{"t":{"lid_up.*":V3(41,0,0),"lid_low.*":V3(-31,0,0)}}, "stoned":{"red":1.0,"t":{"lid_up.*":V3(24,0,0),"lid_low.*":V3(-12,0,0),"stache.*":V3(0,0,12)}}}
+	mouth(t, m, d.get("mouth", V3(0,0,0))); pose(f, t, m); f.eyes.set_shader_parameter("red", d.get("red", 0.0))
+var FACES := {"calm":{}, "happy":{"t":{"lid_up.*":V3(-3,0,0),"lid_low.*":V3(-26,0,0),"stache.*":V3(0,0,20),"brow.*":V3(0,0,4)},"m":{"brow.*":V3(0,.012,0)},"mouth":V3(.8,1,0)}, "surprised":{"t":{"lid_up.*":V3(-26,0,0),"lid_low.*":V3(12,0,0)},"m":{"brow.*":V3(0,.03,0),"hat":V3(0,.05,0)},"mouth":V3(.9,0,.8)},
+		"sleepy":{"t":{"lid_up.*":V3(28,0,0),"lid_low.*":V3(-8,0,0),"brow.*":V3(0,0,-12)}}, "grumpy":{"mouth":V3(0,-1,.2),"t":{"lid_up.*":V3(16,0,14),"lid_low.*":V3(-14,0,0),"brow.*":V3(0,0,22),"stache.*":V3(0,0,-8)},"m":{"brow.*":V3(-.01,-.022,0)}}, "shut":{"t":{"lid_up.*":V3(41,0,0),"lid_low.*":V3(-31,0,0)}}, "stoned":{"mouth":V3(.18,.8,0),"red":1.0,"t":{"lid_up.*":V3(24,0,0),"lid_low.*":V3(-12,0,0),"stache.*":V3(0,0,12)}}}
 func faces56(a) -> void:
 	await pre(a[0]); var f = fig(V(0,.02,.9), 0)
 	for k in FACES: face(f, FACES[k]); await cam33(V(.12,1.62,-.45), V(0,1.6,.9), 34, "f_"+k)

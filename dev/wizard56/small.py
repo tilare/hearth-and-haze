@@ -16,10 +16,11 @@ def trinket(kind, at):
 def cuff(p, a, b, r0, r1, mat_='trim', cords=True, amp=.05, n=7, seed=0):
     q = curve(p, np.linspace(a, b, 4)); f = sleeve(list(q), [r0, (r0+r1)/2+.001, r1], n, amp, seed, 0, .002, cap_=False); surf('cuff', f, np.linspace(0, 1, 20), mat_, 90, .006)
     if cords: cord(f, .04, .0032, n=120); cord(f, .96, .0036, n=120)
+inside = lambda z, base: __import__('more').hat_inside(z, base)
 @tagged('hat')
 def cap_hat(z, base, spine, rad, brim, kind, seed=2, crease=.13, bseed=1.0, lift=.035, side=.015, droop=.022, band=True, tilt=.12, stars=()):
     """spine is measured from the brim"""
-    b = (0, .0, z); br = hat_brim(b, base, brim, bseed, .008, droop, lift, side, tilt); surf('brim', br, np.linspace(0, 1, 40), 'hat', 200, .009); cord(br, .985, .0042); sp = [(x, y, z-.005+h) for x, y, h in spine]; cr = hat_crown(sp, rad, crease=crease, seed=seed)
+    b = (0, .0, z); br = hat_brim(b, base, brim, bseed, .008, droop, lift, side, tilt); surf('brim', br, np.linspace(0, 1, 40), 'hat', 200, .009); inside(z, base); cord(br, .985, .0042); sp = [(x, y, z-.005+h) for x, y, h in spine]; cr = hat_crown(sp, rad, crease=crease, seed=seed)
     surf('hat', cr, np.linspace(0, 1, 180), 'hat', 170, .004, bands=[(.05, .135, 'trim')] if band else ())
     if band:
         cord(cr, .05, .0040); cord(cr, .135, .0038)

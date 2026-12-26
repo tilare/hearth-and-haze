@@ -6,13 +6,13 @@
 # UV and UV2.x hold the place at rest, so grain stays on the cloth when it moves.
 import sys, os, math; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from robes import *
-import kit, importlib
+import kit, more, importlib
 from mathutils.bvhtree import BVHTree
 import subprocess
 OUT = sys.argv[sys.argv.index('--')+1]; SCALE = 1.6/1.008
-IDS = ['robe', 'trim', 'lining', 'deep', 'mid', 'cream', 'amber', 'night', 'pants', 'sock', 'sock2', 'boot', 'sole', 'leather', 'gold', 'starlight', 'hat', 'hat_trim', 'hat_lining', 'skin', 'hair', 'dark', 'wood', 'teal', 'red', 'tongue', 'bone']
+IDS = ['robe', 'trim', 'lining', 'deep', 'mid', 'cream', 'amber', 'night', 'pants', 'sock', 'sock2', 'boot', 'sole', 'leather', 'gold', 'starlight', 'hat', 'hat_trim', 'hat_lining', 'skin', 'hair', 'dark', 'wood', 'teal', 'red', 'tongue', 'bone', 'glass', 'lip']
 # how far a surface may move, in design units
-TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002)
+TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002, tongue=.0002, hung=.00018)
 COMMON = .00080
 EYE = A(.054, -.092, 1.008); ER = .058
 # ---- skeleton
@@ -35,7 +35,7 @@ def hand_frame(s):
     d = unit((WR-EL)*A(s, 1, 1)); z = -d; y = A(0, -1, 0); y = -unit(y-z*(y@z)); x = np.cross(y, z); return np.stack([x*s, y, z], 1), WR*A(s, 1, 1)+d*.045*HS
 def skeleton():
     bone('hips', None, (0, .010, .520), (0, .010, .600)); bone('spine', 'hips', (0, .010, .610), (0, .008, .700)); bone('chest', 'spine', (0, .008, .710), (0, .004, .860)); bone('neck', 'chest', (0, .004, .862), (0, 0, .910)); bone('head', 'neck', (0, 0, .912), (0, 0, 1.100))
-    bone('jaw', 'head', (0, -.030, .925), (0, -.110, .905)); bone('mouth', 'head', (0, -.150, .905), (0, -.150, .870)); p = 'jaw'
+    bone('jaw', 'head', (0, -.030, .925), (0, -.110, .905)); z_ = more.MC[1]; bone('lip_up', 'head', (0, -.150, z_+.013), (0, -.175, z_+.013)); bone('lip_low', 'jaw', (0, -.150, z_-.013), (0, -.175, z_-.013)); p = 'jaw'
     for j in range(4): bone(f'beard_{j}', p, BEARD[j], BEARD[j+1]); p = f'beard_{j}'
     bone('hat', 'head', (0, 0, 1.096), (0, .004, 1.170)); p = 'hat'
     for j in range(4): bone(f'hat_{j+1}', p, hat_at(HJ[j]), hat_at(HJ[j+1])); p = f'hat_{j+1}'
@@ -52,7 +52,7 @@ def skeleton():
         for f, P in FING.items():
             p = 'hand.'+n
             for j in range(3): bone(f'{f}_{j}.{n}', p, h(P[j]), h(P[j+1])); p = f'{f}_{j}.{n}'
-        bone('stache.'+n, 'head', (s*.006, -.150, .930), (s*.098, -.118, .876)); e = EYE*m
+        bone('corner.'+n, 'head', (s*.030, -.140, z_), (s*.030, -.165, z_)); bone('stache.'+n, 'head', (s*.006, -.150, .930), (s*.098, -.118, .876)); e = EYE*m
         for b in ('eye.', 'lid_up.', 'lid_low.'): bone(b+n, 'head', e, e+A(0, -.06, 0))
         bone('brow.'+n, 'head', (s*.054, -.140, 1.083), (s*.054, -.190, 1.083)); bone('brow_out.'+n, 'brow.'+n, (s*.066, -.138, 1.084), (s*.112, -.115, 1.078)); bone('ear.'+n, 'head', (s*.094, 0, .987), (s*.150, .014, .997))
         bone('side.'+n, 'head', (s*.104, -.045, .985), (s*.112, -.050, .800))
@@ -106,9 +106,10 @@ def head_w(P):
     for n, s_ in (('l', 1), ('r', -1)): me = P[:, 0]*s_ > 0; put(W, 'lid_up.'+n, me*lid*up); put(W, 'lid_low.'+n, me*lid*(1-up)); put(W, 'ear.'+n, me*ear*(1-lid)*(1-nk))
     return W
 def beard_w(P):
-    W = {}; z = np.array([b[2] for b in BEARD]); x = np.interp(P[:, 2], z[::-1], [4, 3, 2, 1, 0]); t = 1-ss(.880, .915, P[:, 2]); hd = ss(.925, .960, P[:, 2]); put(W, 'jaw', (1-t)*(1-hd)); put(W, 'head', (1-t)*hd); x = np.clip(x, 0, 3.5); names = ['jaw', 'beard_0', 'beard_1', 'beard_2', 'beard_3']
+    W = {}; F_ = P[:, 1] < -.085; a_, b_, c_, s_ = more.lip_w(P, .030); a_, b_, c_ = [q*F_ for q in (a_, b_, c_)]; near = F_*(1-ss(.030, .060, np.abs(P[:, 0]))); z = np.array([b[2] for b in BEARD]); x = np.interp(P[:, 2], z[::-1], [4, 3, 2, 1, 0]); t = 1-ss(.880, .915, P[:, 2]); hd = np.maximum(ss(.925, .960, P[:, 2]), near*ss(more.MC[1]-.002, more.MC[1]+.012, P[:, 2])); put(W, 'jaw', (1-t)*(1-hd)); put(W, 'head', (1-t)*hd); x = np.clip(x, 0, 3.5); names = ['jaw', 'beard_0', 'beard_1', 'beard_2', 'beard_3']
     for k in range(5): put(W, names[k], np.clip(1-np.abs(x+.5-k), 0, 1)*t)
-    return W
+    for n in W: W[n] = W[n]*(1-a_-b_-c_)
+    put(W, 'lip_up', a_); put(W, 'lip_low', b_); put(W, 'corner.l', c_*(P[:, 0] > 0)); put(W, 'corner.r', c_*(P[:, 0] <= 0)); return W
 def leg_w(P):
     W = {}; z = P[:, 2]
     for n, s in (('l', 1), ('r', -1)): me = P[:, 0]*s > 0; h = ss(.455, .520, z)*.6; k = 1-ss(.245, .325, z); f = 1-ss(.060, .105, z); put(W, 'hips', me*h); put(W, 'upperleg.'+n, me*(1-h)*(1-k)); put(W, 'lowerleg.'+n, me*(1-h)*k*(1-f)); put(W, 'foot.'+n, me*(1-h)*k*f)
@@ -133,7 +134,7 @@ def side_w(P, kind):
         if kind == 'stache': k = ss(.0, .040, x); put(W, 'stache.'+n, me*k); put(W, 'head', me*(1-k))
         if kind == 'brow': k = ss(.050, .090, x); put(W, 'brow_out.'+n, me*k); put(W, 'brow.'+n, me*(1-k))
     return W
-WAYS = dict(cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=lambda P: {'mouth': np.ones(len(P))})
+WAYS = dict(cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
 RIGID = ('pouch', 'ball')               # whatever is small and hard moves as one
 # ---- from Blender's meshes to painted, light ones
 def surface(entry):
@@ -157,10 +158,22 @@ def bare(S, group=''):
     if t == 'head': T = T[(P[T][:, :, 2] < 1.115).any(1)]
     if group == 'Robe_Panel' and name == 'robe': q = P[T]; T = T[~((np.abs(q[:, :, 0]) < .046) & (q[:, :, 1] < 0) & (q[:, :, 2] > .200) & (q[:, :, 2] < .84)).all(1)]          # or it would show through the panel at every step
     return P, N, T, C, I, t, name
+def bent(P):
+    """where the robe would be with its strips lifted: sitting on a chair, and with folded legs. Triangles have to be fine enough for both"""
+    W = trunk_w(P); out = []
+    for lift in (lambda a: (80*ss(-.6, .3, math.cos(a)), 78*ss(-.6, .3, math.cos(a)), 12, 1), lambda a: (72, 66, 45, 0)):
+        Q = np.zeros_like(P); left = np.ones(len(P))
+        for i in range(NC):
+            a = TAU*i/NC; o = A(math.sin(a), -math.cos(a), 0) if not lift(a)[3] else A(0, -1, 0); at = B[f'skirt_{i}_0'][1]; was = at
+            for j in range(3):
+                n = f'skirt_{i}_{j}'; h, t = B[n][1], B[n][2]; k = math.radians(lift(a)[j]); c, s = math.cos(k), math.sin(k); D = A(0, 0, -1); R = np.eye(3)+0*s
+                x = np.cross(D, o); K = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]]); R = np.eye(3)+s*K+(1-c)*(K@K); w = W[n]; Q += w[:, None]*((P-h)@R.T+at); left -= w; at = at+R@(t-h)
+        out.append(Q+left[:, None]*P)
+    return np.concatenate(out, 1)-np.tile(P.mean(0), 2)
 def lighter(groups):
     """groups: name to surfaces; all at once, by the other Python"""
     flat = [(k, bare(s, k)) for k, v in groups.items() for s in v]; f = [os.path.join(D, '..', 'isolated', x) for x in ('fig_in.npz', 'fig_out.npz')]; q = {'n': len(flat)}; out = {k: [] for k in groups}
-    for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat): q.update({f'P{i}': P, f'N{i}': N, f'T{i}': T, f'C{i}': C, f'tol{i}': TOL.get(t.split('_')[0], COMMON)})
+    for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat): q.update({f'P{i}': P, f'N{i}': N, f'T{i}': T, f'C{i}': C, f'tol{i}': TOL.get(t.split('_')[0], COMMON)}); q.update({f'B{i}': bent(P)} if t == 'cloth' and len(P) else {})
     np.savez(f[0], **q); env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}; subprocess.run(['python', os.path.join(D, 'lighter.py'), *f], check=True, env=env); r = np.load(f[1])
     for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat):
         d = r[f'd{i}']
@@ -175,7 +188,7 @@ def shade(parts, others):
         if not Q: continue
         o = np.cumsum([0]+[len(q[0]) for q in Q[:-1]]); trees[g] = BVHTree.FromPolygons(np.concatenate([q[0] for q in Q]).tolist(), np.concatenate([q[2]+k for q, k in zip(Q, o)]).tolist())
     for q in parts:
-        tree = trees[own(q[5])]; P, N, C = q[0], q[1], q[3]; deep = {'brow': .92, 'stache': .80, 'side': .75, 'beard': .62, 'head': .60}.get(q[5], .50)
+        tree = trees[own(q[5])]; P, N, C = q[0], q[1], q[3]; deep = {'brow': .92, 'stache': .80, 'side': .75, 'mouth': .8, 'beard': .62, 'head': .60}.get(q[5], .50)
         if q[5] == 'head':          # a dark rim around the eyes, which is all one sees of them when they are shut
             Q = P.copy(); Q[:, 0] = np.abs(Q[:, 0]); d = (Q-EYE)/ER; s = np.sqrt(((d[:, 0]-.04)/.87)**2+((d[:, 2]+.16)/.64)**2); C *= (1-.62*(1-ss(1.04, 1.15, s))*(d[:, 1] < 0)*(np.linalg.norm(d, axis=1) < 1.25))[:, None]
         for i in range(len(P)):
@@ -191,8 +204,9 @@ def build(name, parts, rig, mats):
     W = {}
     for q, k in zip(parts, o):
         t = q[5].split('_')[0]; Q = q[0]
+        if t == 'hung': Q = np.repeat(more.HUNG[q[6]][None], len(Q), 0)
         if t == 'cloth' and (q[6] in RIGID or (q[6] == 'tube' and np.ptp(Q, axis=0).max() < .06)): Q = np.repeat(Q.mean(0)[None], len(Q), 0)
-        if t == 'cloth' and (q[6] == 'ring' or .57 < Q[:, 2].mean() < .625 and np.ptp(Q[:, 2]) < .09): Q = np.stack([Q[:, 0], Q[:, 1], np.maximum(Q[:, 2], .604)], 1)          # the belt stays around the waist when the lap bends
+        if t == 'cloth' and (q[6] in ('ring', 'ball') and abs(Q[:, 2].mean()-.594) < .03 or q[6] == 'ring' or .57 < Q[:, 2].mean() < .625 and np.ptp(Q[:, 2]) < .09): Q = np.stack([Q[:, 0], Q[:, 1], np.maximum(Q[:, 2], .604)], 1)          # the belt stays around the waist when the lap bends
         for n, w in WAYS[t](Q).items(): W.setdefault(n, np.zeros(len(P)))[k:k+len(Q)] += w
     ob = as_mesh(name, V3(P), T, N, rig, mats['Cloth']); me = ob.data; c = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([np.clip(C*.5, 0, 1), (I*8/255)[:, None]], 1).ravel()); me.color_attributes.active_color = c
     L = T.ravel(); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', V3(P)[L][:, [0, 1]].ravel()); u = me.uv_layers.new(name='UV2'); u.data.foreach_set('uv', np.stack([V3(P)[L][:, 2], 0*L], 1).ravel()); weigh(ob, W, len(P)); print('PART %-18s %6d points %6d triangles' % (name, len(P), len(T))); return ob
@@ -219,29 +233,22 @@ def eyes(rig, m):
     P, U, T = np.concatenate(P), np.concatenate(U), np.array(T); T = T[np.linalg.norm(np.cross(P[T[:, 1]]-P[T[:, 0]], P[T[:, 2]]-P[T[:, 0]]), axis=1) > 1e-12]; q = P[T]; c = EYE*np.stack([np.sign(q.mean(1)[:, 0]), 1+0*q[:, 0, 0], 1+0*q[:, 0, 0]], 1)
     if ((np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0])*(q.mean(1)-c)).sum()) < 0: T = T[:, ::-1]
     N = unit(P-EYE*np.stack([np.sign(P[:, 0]), 1+0*P[:, 0], 1+0*P[:, 0]], 1)); ob = as_mesh('Eyes', V3(P), T, N, rig, m); u = ob.data.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', np.stack([U[T.ravel()][:, 0], U[T.ravel()][:, 1]], 1).ravel()); weigh(ob, {'eye.l': (P[:, 0] > 0)*1., 'eye.r': (P[:, 0] <= 0)*1.}, len(P))
-def mouth():
-    """a wide open grin before the beard; its bone makes it smaller, down to nothing"""
-    a, b = .040, .036; up = lambda x: .894+.007*np.abs(x/a)**2; lo = lambda x: up(x)-b*(1-np.abs(x/a)**2.2)**.75; y = lambda x, z: -.171+.9*np.abs(x)**1.7
-    with tag('mouth'):
-        g = lambda u, v: (lambda x: np.stack([x, y(x, 0)+.006*np.sin(np.pi*v), up(x)+(lo(x)-up(x))*v], 1))(np.asarray(u)*a*.999); surf('mouth', g, np.linspace(0, 1, 16), 'dark', 40, 0, None, u0=-1, u1=1)
-        t = lambda u, v: (lambda x: np.stack([x, y(x, 0)-.0015-.004*np.sin(np.pi*np.asarray(v))*np.cos(np.asarray(u)*1.5), lo(x)+(.016*(1-np.asarray(u)**2)**.6*(1-.12*np.exp(-(np.asarray(u)/.15)**2)))*(1-v)+.001], 1))(np.asarray(u)*a*.62); surf('tongue', t, np.linspace(0, 1, 12), 'tongue', 30, 0, None, u0=-1, u1=1)
-        x = np.linspace(-a, a, 31); tube(np.stack([x, y(x, 0)-.002, lo(x)-.001], 1), lambda t: .0010+.0046*np.sin(np.pi*t)**.6, 'skin', 12, 31, up=(0, -1, 0), dense=True)
 # ---- all of it
 def main():
-    mat('tongue'); mat('bone'); robes_ = {}; body = []; legs = {}; trink = {}
+    mat('tongue'); mat('bone'); mat('glass'); mat('lip'); robes_ = {}; body = []; legs = {}; trink = {}
     for name, mod in (('Panel', 'panel'), ('Coat', 'coat'), ('Walk', 'walk'), ('Night', 'night')):
         kit.MADE.clear(); importlib.import_module(mod).run(); print('MADE', name, len(kit.MADE)); 
         for e in kit.MADE:
             t = e[1]
             if t.startswith('trinket_'): 
                 if name == 'Panel': trink.setdefault(t[8:].capitalize(), []).append(e)
-            elif t in ('head', 'brow', 'side', 'hat', 'arm', 'hand'):
+            elif t in ('head', 'mouth', 'tongue', 'brow', 'side', 'hat', 'arm', 'hand'):
                 if name == 'Panel': body.append(e)
             elif t not in ('leg', 'boot', 'pants'): robes_.setdefault(name, []).append(e)
     def group(key, fn): kit.MADE.clear(); fn(); legs[key] = list(kit.MADE)
     group('Legs_stockings', lambda: [leg(s*.047, .50, .095, .0185, stripes=9, knee=.004) for s in (1, -1)]); kit.MADE.clear(); trousers('pants', .46); legs['Legs_trousers'] = [e for e in kit.MADE if e[1] == 'pants']
     for k, h in (('round', .085), ('point', .095)): group('Boots_'+k, lambda: [boot(s*.052, .20, k, .84, h) for s in (1, -1)])
-    group('Mouth', mouth); every = {'Body': body, **{'Robe_'+k: v for k, v in robes_.items()}, **legs, **{'Trinket_'+k: v for k, v in trink.items()}}; every = lighter({k: [surface(e) for e in v] for k, v in every.items()}); body = every['Body']
+    every = {'Body': body, **{'Robe_'+k: v for k, v in robes_.items()}, **legs, **{'Trinket_'+k: v for k, v in trink.items()}}; every = lighter({k: [surface(e) for e in v] for k, v in every.items()}); body = every['Body']
     by = {}
     for q in body+every['Robe_Panel']: by[q[5]] = by.get(q[5], 0)+len(q[2])
     print('BY PART', by); shade(body, [q for q in every['Robe_Panel'] if q[5] in ('beard', 'stache')])

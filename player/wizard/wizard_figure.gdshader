@@ -4,7 +4,7 @@ render_mode cull_disabled;
 // light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain
 // stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors.
 
-const int COLORS = 27;
+const int COLORS = 29;
 uniform vec3 colors[COLORS] : source_color;
 /// Roughness, metal, sheen of cloth, light of its own.
 uniform vec4 nature[COLORS];

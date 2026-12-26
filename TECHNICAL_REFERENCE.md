@@ -1257,9 +1257,18 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `awake: bool`, `pose: WizardPose`, `swing: WizardSwing`
 - Tuning: `LAYERS = 32`, `EYE_HEIGHT = 1.554`, `BLEND = 0.35`, `SWELL = 0.5`
 
+**`wizard_bones.gd`** WizardBones < RefCounted: The skeleton of the slim wizard while a pose is being made. Turns are compared to how a bone rests, about the axes of the skeleton (X to its left, Y up, Z ahead), so nobody has to know how the bones themselves lie. A bone is placed after its parent; `commit` hands all to the engine.
+- Methods: `id(bone: String) -> int`, `pair(bone: String) -> PackedInt32Array`, `parent(bone: int) -> int`, `begin() -> void`, `bend(bone: int, turn: Quaternion, move: Vector3 = Vector3.ZERO) -> void`, `turn_to(bone: int, turn: Quaternion, move: Vector3 = Vector3.ZERO) -> void`, `carried(bone: int, place: Vector3) -> Vector3`, `commit() -> void`, `between(from: Vector3, from_side: Vector3, to: Vector3, to_side: Vector3) -> Quaternion`
+- State: `skeleton: Skeleton3D`, `rest: PackedVector3Array`, `at: PackedVector3Array`, `turned: Array[Quaternion]`
+
 **`wizard_clothes.gd`** WizardClothes < RefCounted: The materials of the wizard, one set for the whole game: whatever is worn or happens to it shows on the reflection and on the arms the player sees. Clothes that nobody wears yet, as in the wardrobe, have a set of their own.
 - Methods: `dress(mesh: MeshInstance3D, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `wear(outfit: WizardOutfit) -> void`, `color(own: Dictionary[StringName, ShaderMaterial], outfit: WizardOutfit) -> void`, `material(part: StringName) -> ShaderMaterial`, `show_trip(faces: float, cosmos: float, red: float, own: Dictionary[StringName, ShaderMaterial] = {}) -> void`, `new_set(outfit: WizardOutfit) -> Dictionary[StringName, ShaderMaterial]`
 - Tuning: `STRIPES = 4`, `CLOTH_SHARE = Vector2(0.12, 1.0)`
+
+**`wizard_drape.gd`** WizardDrape < RefCounted: Robe, cape, beard, hair, hat and trinket of the slim wizard: rows of bones whose ends are pulled toward where they would rest, lag behind, fall, and are kept off legs, body, floor and seat. Used by WizardMotion, after the body and before the bones are handed over.
+- Methods: `hang(delta: float, out: Transform3D, into: Transform3D) -> void`, `outside(place: Vector3) -> float`
+- State: `seat: float`, `seat_depth: Vector2`, `sitting: float`, `crossed: float`, `lying: float`, `pull: Vector2`, `thick: float`, `fresh: bool`
+- Tuning: `SKIRTS = 12`, `CAPES = 5`, `FASTEST = 9.0`, `FRESH_AFTER = 0.6`, `ALONG = 0.86`, `THIGH = 0.088`, `SHIN = 0.072`, `LEG_ROOM = 0.095`, `ROBE_ROOM = 0.055`, `LEG_WIDTH = Vector2(0.12, 0.27)`, `TRUNK = 0.165`
 
 **`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
 - Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`
@@ -1272,6 +1281,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`wizard_hang.gd`** WizardHang < SkeletonModifier3D: Clothes with nobody in them: the sleeves hang down beside the robe instead of holding the arms out.
 - Tuning: `DOWN = 0.24`, `FORWARD = 0.10`
+
+**`wizard_motion.gd`** WizardMotion < Node: How the slim wizard moves. Nothing is played back: every frame the pose is worked out from what the wizard is doing. The feet stand on the floor where they came down and step after the body, so they never slide, whatever the direction. After the body come face, hands and cloth. Whoever uses it moves the figure and sets the variables below.
+- Exports: `figure: WizardFigure`
+- Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`
+- State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `seat_depth: Vector2`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: float`, `beat: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
+- Tuning: `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
 **`wizard_outfit.gd`** WizardOutfit < Resource: What the wizard wears: every color and pattern of the model. The wardrobe puts one together out of WizardGarments and hands it to WizardClothes.
 - Exports: `title: String`, `robe: Color = Color("5b2a78")`, `robe_folds: Color = Color("2b1140")`, `lining: Color = Color("2f1546")`, `robe_band: Color = Color("3a1650")`, `robe_thread: Color = Color("e0a13c")`, `robe_pattern: Pattern = Pattern.VINE`, `cord: Color = Color("e8b04a")`, `hat: Color = Color("5b2a78")`, `hat_folds: Color = Color("2b1140")`, `hat_band: Color = Color("3a1650")`, `hat_thread: Color = Color("e0a13c")`, `hat_pattern: Pattern = Pattern.MOONS`, `gold: Color = Color("d99a34")`, `stockings: Color = Color("3a2b4d")`, `stripes: Color = Color("c97b2f")`, `striped: bool = true`, `boots: Color = Color("6e3f24")`, `soles: Color = Color("3c2012")`, `beard: Color = Color("e6e0d8")`, `skin: Color = Color("cf8f63")`, `eyes: Color = Color("dc7814")`
@@ -1919,4 +1934,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-190 scripts, 155 scenes, 92 shaders, 78 interactables, 273 data files.
+193 scripts, 155 scenes, 92 shaders, 78 interactables, 273 data files.
