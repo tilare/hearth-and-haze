@@ -322,3 +322,28 @@ func t_motion() -> void:
 	var gap := func() -> float: return s.get_bone_global_pose(s.find_bone("lip_up")).origin.y - s.get_bone_global_pose(s.find_bone("lip_low")).origin.y
 	var shut: float = gap.call(); mo.talk = 1.0; for k in 30: mo.advance(step)
 	ok(gap.call() > shut + .03, "opens its mouth"); f.queue_free()
+func t_grasp() -> void:
+	# the slim wizard's hands: everything has a grip, he reaches it standing, on a chair, cross-legged and lying down, and no wrist breaks
+	var own = load("res://player/wizard/wizard_own_arm.gd"); var step := 1.0/60.0
+	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = V3(0,0,1.2)
+	var mo = load("res://player/wizard/wizard_motion.gd").new(); mo.figure = f; f.add_child(mo); mo.restless = false; mo.set_process(false)
+	var gh = load("res://net/guest_hands.gd");
+	for n in ["tankard","teacup","long_pipe","joint","watering_can","fishing_rod","letter","lute"]:
+		var t = load("res://items/%s.tscn" % n).instantiate(); t.is_puppet = true; main.add_child(t); t.set_process(false); gh._hide_arms(t)
+		mo.held.squeeze = .42 if n == "long_pipe" else 1.0; mo.held.take(t); var worst := 0.0; var gap := 0.0; var sane := true
+		for p in [[0,0.0],[1,.45],[2,.02],[3,.5]]:
+			mo.posture = p[0]; mo.seat_height = p[1]
+			for u in (1 if n == "lute" else 2):
+				mo.held.lift = float(u); mo.fresh = true; for k in 40: mo.advance(step)
+				for i in 2: if mo.grip[i]: worst = maxf(worst, mo.strain[i]); gap = maxf(gap, mo.short[i]); sane = sane and t.global_transform.is_finite()
+		ok(sane and gap < .01 and rad_to_deg(worst) < 60 and (mo.grip[0] != null) == (n == "lute") and mo.grip[1] != null, "%s: wrist at most %.0f degrees, %.3f m out of reach" % [n, rad_to_deg(worst), gap])
+		if n == "tankard":
+			mo.posture = 0; mo.held.lift = 1.0; mo.fresh = true; for k in 30: mo.advance(step)
+			var rim: Vector3 = f.skeleton.global_transform.affine_inverse()*(t.global_transform*V3(0,.155,.06)); ok(rim.distance_to(mo.lips().origin) < .01, "drinks from the rim, %.3f from the lips" % rim.distance_to(mo.lips().origin))
+		mo.held.lift = 0.0; mo.held.take(null); for k in 60: mo.advance(step)
+		ok(mo.grip[1] == null and mo._held_weight[1] == 0.0, "lets go of it"); t.free()
+	f.queue_free(); var arms := 0
+	for path in ["items/tankard","items/teacup","items/long_pipe","items/joint","items/watering_can","items/fishing_rod","items/letter","items/lute","player/wand","grimoire/grimoire","props/petting_hand"]:
+		var t = load("res://%s.tscn" % path).instantiate(); for q in t.find_children("*","Node3D",true,false): if q.get_script() == own and q.name != "Below": arms += 1
+		t.free()
+	ok(arms == 13, "%d hands of one's own" % arms)

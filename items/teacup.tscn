@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://items/teacup.gd" id="1_ve0ep"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="6_du1uv"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tea37"]
 resource_local_to_scene = true
@@ -99,7 +100,20 @@ bus = &"Effects"
 [node name="Hand" type="Node3D" parent="." unique_id=1665227846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0.052, -0.002)
 
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.9412, 0.3143, 0.1238, -0.2498, 0.8945, -0.3708, -0.2273, 0.3181, 0.9204, -0.008, 0, 0.002)
+script = ExtResource("own59")
+side = 1
+index = Vector2(1.3143, 0.9004)
+middle = Vector2(1.5467, 1.1759)
+ring = Vector2(0.5239, 0.944)
+thumb = Vector3(0.2964, -0.2622, 0.4999)
+hold = Vector3(-0.039, 0.0032, -0.0493)
+axis = Vector3(-0.2498, 0.8945, -0.3708)
+play = 0.1
+
 [node name="Arm" type="Node3D" parent="Hand"]
+visible = false
 transform = Transform3D(0.9845, -0.0989, 0.1447, 0.0664, 0.9746, 0.214, -0.1621, -0.2011, 0.9661, -0.008, 0, 0.002)
 script = ExtResource("arm29")
 side = 1

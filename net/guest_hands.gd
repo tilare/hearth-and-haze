@@ -155,8 +155,8 @@ func _show_book(open: bool) -> void:
 ## The arms only tell the body how a thing is gripped.
 static func _hide_arms(thing: Node) -> void:
 	for node: Node in thing.find_children("*", "Node3D", true, false):
-		if node is WizardArm:
-			(node as WizardArm).hide()
+		if node is WizardArm or node is WizardOwnArm:
+			(node as Node3D).hide()
 			node.set_process(false)
 
 

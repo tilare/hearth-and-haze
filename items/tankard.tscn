@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_gulp.wav" id="8_kfqq8"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_sigh.wav" id="9_rsrux"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5bvv1"]
 render_priority = 0
@@ -75,7 +76,20 @@ bus = &"Effects"
 [node name="Hand" type="Node3D" parent="." unique_id=1665227846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.094, -0.002)
 
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.6356, 0.3856, 0.6688, -0.2454, 0.9223, -0.2986, -0.732, 0.0257, 0.6809, 0, 0.002, 0.002)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.8753, 0.8843)
+middle = Vector2(1.0075, 1.4053)
+ring = Vector2(1.1973, 1.3027)
+thumb = Vector3(0.4184, -0.3196, -0.0989)
+hold = Vector3(-0.0373, 0.0091, -0.0631)
+axis = Vector3(-0.2454, 0.9223, -0.2986)
+play = 0.1
+
 [node name="Arm" type="Node3D" parent="Hand"]
+visible = false
 transform = Transform3D(0.7631, 0.0926, 0.6396, -0.0446, 0.9949, -0.0909, -0.6447, 0.0408, 0.7633, 0, 0.002, 0.0005)
 script = ExtResource("arm29")
 side = 1

@@ -8,6 +8,7 @@
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="4_fou4a"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/letter.wav" id="8_2jwml"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sfuq0"]
 render_priority = 0
@@ -56,7 +57,20 @@ mesh = ExtResource("round_001")
 [node name="Hand" type="Node3D" parent="." unique_id=1955192442]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0, 1, 0.082, -0.142, -0.002)
 
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.55445, 0.25281, 0.79297, 0.19565, 0.88647, -0.41937, -0.8089, 0.3877, 0.442, -0.014239, 0.080754, 0.002)
+script = ExtResource("own59")
+side = 1
+index = Vector2(-0.1749, 0.1005)
+middle = Vector2(-0.1153, 0.2399)
+ring = Vector2(0.0501, 0.118)
+thumb = Vector3(0.5839, 0.2989, 0.0191)
+hold = Vector3(-0.0369, 0.0318, -0.1179)
+axis = Vector3(-0.8089, 0.3877, 0.442)
+play = 0.15
+
 [node name="Arm" type="Node3D" parent="Hand"]
+visible = false
 transform = Transform3D(0, 0.50702, 0.86193, 0, 0.86193, -0.50702, -1, 0, 0, -0.006, 0.052, 0)
 script = ExtResource("arm29")
 side = 1

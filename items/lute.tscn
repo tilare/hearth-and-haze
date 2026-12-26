@@ -69,6 +69,7 @@
 [ext_resource type="Shader" path="res://lute/note_mote.gdshader" id="20_drroq"]
 [ext_resource type="Script" path="res://lute/note_motes.gd" id="21_54ry8"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_aqqtc"]
 polyphony = 24
@@ -366,7 +367,20 @@ wakes_at = 0.65
 unique_name_in_owner = true
 transform = Transform3D(0.6, 0, -0.8, -0.8, 0, -0.6, 0, 1, 0, -0.012, 0.15, 0.066)
 
+[node name="Own" type="Node3D" parent="Hand/RightHand"]
+transform = Transform3D(-0.064, -0.74252, -0.66672, 0.9874, -0.1439, 0.0654, -0.1445, -0.65414, 0.74246, 0, -0.01, 0)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.001, 0.7406)
+middle = Vector2(-0.0211, 0.2792)
+ring = Vector2(-0.0223, 0.2703)
+thumb = Vector3(0.523, -0.3143, 0.3108)
+hold = Vector3(-0.0656, 0.0114, -0.1489)
+axis = Vector3(0.9874, -0.1439, 0.0654)
+play = 0.5
+
 [node name="Arm" type="Node3D" parent="Hand/RightHand"]
+visible = false
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("arm29")
 side = 1
@@ -383,7 +397,35 @@ sleeve_back = 0.0
 unique_name_in_owner = true
 transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 0, 0.7, 0.036)
 
+[node name="Below" type="Node3D" parent="Hand/LeftHand"]
+visible = false
+process_mode = 4
+transform = Transform3D(-0.0944, 0.4201, 0.9026, -0.1998, -0.8962, 0.3962, 0.9753, -0.1429, 0.1686, 0.002, 0.12, 0)
+script = ExtResource("own59")
+side = 0
+index = Vector2(0.5941, 0.2017)
+middle = Vector2(0.764, 0.4652)
+ring = Vector2(0.9558, 0.4404)
+thumb = Vector3(0.934, -0.5336, -0.4425)
+hold = Vector3(-0.0605, 0.0042, -0.0729)
+axis = Vector3(0.1998, 0.8962, -0.3962)
+play = 0.1
+
+[node name="Own" type="Node3D" parent="Hand/LeftHand"]
+transform = Transform3D(0.9829, 0.0882, 0.1619, -0.1169, 0.9772, 0.1775, -0.1426, -0.1934, 0.9707, 0.002, 0.04, 0.012)
+script = ExtResource("own59")
+side = 0
+index = Vector2(0.3984, 0.4928)
+middle = Vector2(0.4275, 0.4122)
+ring = Vector2(0.3101, 0.137)
+thumb = Vector3(1.2708, -0.6002, 0.5394)
+hold = Vector3(-0.0437, 0.006, -0.0654)
+axis = Vector3(0.1169, -0.9772, -0.1775)
+play = 0.1
+elbow = Vector3(-0.33, -0.5, 0)
+
 [node name="Arm" type="Node3D" parent="Hand/LeftHand"]
+visible = false
 transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("arm29")
 side = 0

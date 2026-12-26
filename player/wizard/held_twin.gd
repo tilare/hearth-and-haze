@@ -6,7 +6,7 @@ extends Node3D
 
 const TWIN_LAYERS: int = 32
 const OWN_EYES_LAYERS: int = 64
-const HANDS: Array[StringName] = [&"Hand", &"LeftHand", &"RightHand", &"Arm"]
+const HANDS: Array[StringName] = [&"Hand", &"LeftHand", &"RightHand", &"Arm", &"Own", &"Below"]
 ## Lines and trails have their ends out in the world.
 const LEFT_OUT: Array[StringName] = [&"Line", &"Lure", &"Float"]
 

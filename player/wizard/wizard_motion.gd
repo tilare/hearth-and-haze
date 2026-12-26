@@ -30,6 +30,8 @@ const SMALL_STEP_SECONDS: float = 0.26
 const DEEPEST: float = 0.045
 const CROUCHED: float = 0.34
 const BLINK_SECONDS: float = 0.17
+## From between the bones of the lips to what one drinks or smokes.
+const LIPS: Vector3 = Vector3(0.0, 0.0, 0.030)
 const SHUT: Vector2 = Vector2(0.73, -0.56)
 
 
@@ -71,8 +73,10 @@ var glance: Vector2
 var posture: Posture = Posture.STANDING
 ## The surface that is sat or lain on, above the origin of the figure.
 var seat_height: float = 0.45
-## How far the seat reaches ahead, and what is behind the back.
-var seat_depth: Vector2 = Vector2(0.20, -0.17)
+## What is below along the middle, from behind to ahead: heights above the origin every 5 cm, -INF where
+## there is nothing. Empty for a plain seat. Written by WizardSeats.
+var outline: PackedFloat32Array = []
+var outline_begins: float = -0.70
 ## Moves by itself now and then.
 var restless: bool = true
 # ---- how the wizard feels, all from 0 to 1
@@ -86,12 +90,22 @@ var talk: float = 0.0
 ## Moves to music: how strongly, and beats per second.
 var dance: float = 0.0
 var beat: float = 1.6
+## What he has in his hands, if anything.
+var held: WizardHeld = WizardHeld.new()
+## How each hand takes hold of it, and where that arm would be in the space of the skeleton. See WizardHeld.
+var grip: Array[WizardOwnArm] = [null, null]
+var grip_at: Array[Transform3D] = [Transform3D.IDENTITY, Transform3D.IDENTITY]
+## Lips around something.
+var purse: float = 0.0
 ## Starts over, without swinging along from wherever it was.
 var fresh: bool = true
 
 var bones: WizardBones
 var drape: WizardDrape
 var gesture: StringName = &""
+## Radians each wrist is bent, and by how much an arm is too short. For tests.
+var strain: PackedFloat32Array = [0.0, 0.0]
+var short: PackedFloat32Array = [0.0, 0.0]
 var hands: Array[Reach] = [Reach.new(), Reach.new()]
 var feet: Array[Foot] = [Foot.new(), Foot.new()]
 
@@ -145,6 +159,12 @@ var _fingers: Array[PackedInt32Array] = []
 var _finger_axis: Array[Vector3] = []
 var _thumb_axis: Array[Vector3] = []
 var _palms: Array[Vector3] = []
+## From the directions of WizardOwnArm to those of the skeleton, for a hand at rest.
+var _hand_frames: Array[Quaternion] = []
+var _held_weight: PackedFloat32Array = [0.0, 0.0]
+## How each hand has turned around what it holds, and its elbow around the line from shoulder to wrist.
+var _swivel: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO]
+var _last_grip: Array[WizardOwnArm] = [null, null]
 var _part: Dictionary[String, int] = {}
 
 enum { HIPS, SPINE, CHEST, NECK, HEAD }
@@ -174,6 +194,8 @@ func _ready() -> void:
 		_palms.append(palm)
 		_finger_axis.append(along.cross(palm))
 		_thumb_axis.append(along * (1.0 if side == LEFT else -1.0))
+		var ahead: Vector3 = (Vector3.BACK - along * along.z).normalized()
+		_hand_frames.append(Basis(ahead.cross(-along), ahead, -along).get_rotation_quaternion())
 	drape = WizardDrape.new(bones)
 
 
@@ -199,10 +221,13 @@ func advance(delta: float) -> void:
 	_stand(delta)
 	_walk_legs()
 	_hold_head(delta)
+	purse = 0.0
+	held.arrange(self, delta)
 	_make_face(delta)
 	_use_arms(delta)
 	drape.seat = seat_height if maxf(_chair, maxf(_crossed, _lying)) > 0.55 else -INF
-	drape.seat_depth = seat_depth if _chair > 0.5 else Vector2(9.0, -9.0)
+	drape.surface = surface
+	drape.leans = _behind() > -0.45
 	drape.sitting = _chair
 	drape.crossed = _crossed
 	drape.lying = _lying
@@ -211,6 +236,37 @@ func advance(delta: float) -> void:
 	drape.hang(delta, figure.skeleton.global_transform, into)
 	bones.commit()
 	fresh = false
+
+
+## How high whatever one sits or lies on is, that far ahead of the hips.
+func surface(ahead: float) -> float:
+	if outline.is_empty():
+		if posture == Posture.CHAIR and (ahead > 0.24 or ahead < -0.20):
+			return -INF
+		return seat_height
+	var at: float = (ahead - outline_begins) / 0.05
+	var i: int = floori(at)
+	if i < 0 or i >= outline.size() - 1:
+		return -INF
+	if outline[i] == -INF or outline[i + 1] == -INF:
+		return outline[roundi(at)]
+	return lerpf(outline[i], outline[i + 1], at - i)
+
+
+## How far behind the hips a backrest begins; far below 0 without one.
+func _behind() -> float:
+	for k: int in range(1, 11):
+		if surface(-0.05 * k) > seat_height + 0.12:
+			return -0.05 * k
+	return -9.0
+
+
+## How far ahead of the hips the seat ends.
+func _edge() -> float:
+	var edge: float = 0.0
+	while edge < 0.6 and surface(edge + 0.05) > seat_height - 0.07:
+		edge += 0.05
+	return edge
 
 
 static func _ease(rate: float, delta: float) -> float:
@@ -379,8 +435,12 @@ func _stand(delta: float) -> void:
 		at.x = lerpf(at.x, 0.0, sit)
 		at.z = lerpf(at.z, 0.0, sit)
 		# One leans ahead on the way down and up.
+		var back: float = _behind()
+		var leans: float = clampf((-back - 0.10) * 1.3, 0.0, 0.26) if back > -1.0 else 0.0
+		# A hammock sags: the back follows its curve.
+		var rises: float = atan2(maxf(surface(-0.38), seat_height - 0.1) - seat_height, 0.38)
 		var tips: float = sin(PI * _chair) * 0.62 + sin(PI * _crossed) * 0.5
-		goes = goes.slerp(_bent(-0.16 * chair - 0.10 * crossed - 1.36 * lying + tips, 0.0, 0.0), sit)
+		goes = goes.slerp(_bent((-0.16 - leans) * chair - 0.10 * crossed - (1.46 - rises) * lying + tips, 0.0, 0.0), sit)
 		spine = spine.lerp(Vector3(0.10 * chair + 0.14 * crossed + 0.10 * lying, 0.0, 0.0), sit)
 		chest = chest.lerp(Vector3(0.10 * chair + 0.10 * crossed + 0.12 * lying + 0.014 * breath, _look.x * 0.16, 0.0), sit)
 	# No leg is longer than a leg, but rather a heel comes up than the whole wizard goes down.
@@ -438,14 +498,13 @@ func _walk_legs() -> void:
 			ankle = ankle.lerp(hangs, _air)
 			turn = turn.slerp(_bent(0.35 + 0.25 * tuck, out * 0.12), _air)
 		if chair > 0.0:
-			var there: Vector3 = Vector3(out * 0.095, bones.rest[leg[2]].y, 0.37)
-			var hip: Vector3 = bones.at[_trunk[HIPS]]
-			var turn_there: Quaternion = _bent(0.0, out * 0.14)
-			if hip.y - there.y > 0.60:
-				# Too high up to reach the floor: they dangle, and swing a little.
-				var dangle: float = sin(_time * 1.7 + out * 1.2) * 0.07
-				there = Vector3(out * 0.095, hip.y - 0.02 - 0.34, 0.37 + dangle)
-				turn_there = _bent(0.30 + dangle, out * 0.1)
+			var floor_ankle: float = bones.rest[leg[2]].y
+			var there: Vector3 = Vector3(out * 0.095, floor_ankle, clampf(_edge() + 0.11, 0.36, 0.44))
+			# Short legs: on a high seat only the toes touch the floor, or nothing does, and they swing a little.
+			var lifted: float = maxf(seat_height - 0.235 - floor_ankle, 0.0)
+			var dangle: float = sin(_time * 1.7 + out * 1.2) * 0.05 * smoothstep(0.10, 0.18, lifted)
+			there += Vector3(0.0, lifted, dangle)
+			var turn_there: Quaternion = _bent(minf(lifted * 6.5, 0.62) + dangle, out * 0.14)
 			ankle = ankle.lerp(there, chair)
 			turn = turn.slerp(turn_there, chair)
 			knee = knee.lerp(Vector3(out * 0.12, 0.7, 1.0), chair)
@@ -455,7 +514,7 @@ func _walk_legs() -> void:
 			knee = knee.lerp(Vector3(out * 1.0, 0.10, 0.45), crossed)
 		if lying > 0.0:
 			var over: float = 1.0 if side == RIGHT else 0.0
-			ankle = ankle.lerp(Vector3(out * 0.075 + over * 0.13, seat_height + 0.10 + over * 0.085, 0.665 - over * 0.02), lying)
+			ankle = ankle.lerp(Vector3(out * 0.075 + over * 0.13, maxf(surface(0.70), seat_height - 0.2) + 0.095 + over * 0.085, 0.655 - over * 0.02), lying)
 			turn = turn.slerp(_bent(-1.15, out * 0.25), lying)
 			knee = knee.lerp(Vector3(out * 0.25, 1.0, 0.0), lying)
 		if maxf(chair, maxf(crossed, lying)) > 0.0:
@@ -541,6 +600,7 @@ func _make_face(delta: float) -> void:
 	var mouth: Vector3 = Vector3(maxf(talk, maxf(_open, 0.42 * stares)), happy - 0.9 * cross + 0.25 * sin(_time * 0.3), maxf(_round, 0.7 * stares))
 	if talk > 0.02:
 		mouth.z = maxf(mouth.z, 0.45 + 0.45 * sin(_time * 9.0))
+	mouth = mouth.lerp(Vector3(0.10, 0.0, 1.0), purse)
 	_mouth = mouth if fresh else _mouth.lerp(mouth, _ease(22.0, delta))
 	var shut: float = 1.0 - smoothstep(0.0, 0.40, _mouth.x)
 	bones.bend(_part["jaw"], _bent(-0.066 * shut + 0.17 * _mouth.x))
@@ -553,10 +613,10 @@ func _make_face(delta: float) -> void:
 		bones.bend(_part["lid_up" + end], _bent(upper, 0.0, out * 0.24 * cross))
 		bones.bend(_part["lid_low" + end], _bent(lower))
 		var brow: float = 0.012 * happy - 0.024 * cross + 0.030 * stares - 0.006 * sleepy + 0.02 * _brows - 0.008 * sin(_blink * PI)
-		bones.bend(_part["brow" + end], _bent(0.0, 0.0, out * (0.07 * happy + 0.38 * cross - 0.20 * sleepy)), Vector3(-out * 0.010 * cross, brow, 0.0))
+		bones.bend(_part["brow" + end], _bent(0.0, 0.0, out * (0.07 * happy + 0.38 * cross - 0.20 * sleepy)), Vector3(-out * 0.010 * cross, brow, -1.05 * brow))
 		bones.bend(_part["brow_out" + end], _bent(0.0, 0.0, -out * (0.16 * sleepy + 0.10 * stares)))
 		bones.bend(_part["corner" + end], Quaternion.IDENTITY, Vector3(out * (0.013 * _mouth.y - 0.020 * _mouth.z), 0.015 * _mouth.y, -0.008 * maxf(_mouth.y, 0.0)))
-		bones.bend(_part["stache" + end], _bent(0.0, 0.0, out * (0.32 * happy * (0.4 + 0.6 * _mouth.x) - 0.12 * cross + 0.10 * _mouth.x)))
+		bones.bend(_part["stache" + end], _bent(0.0, 0.0, out * (0.20 * happy * (0.4 + 0.6 * _mouth.x) - 0.12 * cross + 0.06 * _mouth.x)))
 		bones.bend(_part["ear" + end], _bent(0.0, 0.0, out * (0.10 * happy + 0.16 * stares - 0.12 * cross - 0.18 * sleepy)))
 
 
@@ -573,6 +633,8 @@ func _use_arms(delta: float) -> void:
 		var arm: PackedInt32Array = _arms[side]
 		var out: float = 1.0 if side == LEFT else -1.0
 		var swing: float = stride * out * lerpf(0.30, 0.72, pace)
+		if figure.robe == &"Night" and swing > 0.0:
+			swing *= 0.45
 		bones.bend(arm[0], _bent(0.0, 0.0, out * (0.02 + 0.022 * breath + 0.22 * _shoulders + 0.18 * _air + 0.9 * _squash)))
 		# They hang from the shoulders, whichever way the chest leans.
 		var hangs: Quaternion = bones.turned[arm[0]].slerp(bones.turned[_trunk[HIPS]].slerp(Quaternion.IDENTITY, 0.8), 0.7 * (1.0 - _lying))
@@ -586,6 +648,8 @@ func _use_arms(delta: float) -> void:
 		var curl: Vector2 = Vector2(0.20 + 0.45 * pace * walk + 0.05 * sin(_time * 0.7 + out), 0.10) + _curls[side]
 		if rests > 0.0:
 			_rest_hand(side, out, rests)
+		if _last_grip[side] and _held_weight[side] > 0.99:
+			reach.weight = 0.0
 		if reach.weight > 0.001:
 			var weight: float = smoothstep(0.0, 1.0, reach.weight)
 			var fingers: Vector3 = (bones.turned[reach.bone] * reach.fingers).normalized()
@@ -597,9 +661,83 @@ func _use_arms(delta: float) -> void:
 			var pole: Vector3 = reach.elbow if reach.elbow != Vector3.ZERO else Vector3(out * 0.7, -0.75, -0.35)
 			_two_bones(arm[1], arm[2], arm[4], wrist, bones.turned[_trunk[CHEST]] * pole, Vector3(out * 0.35, 0.0, -1.0), weight)
 			hand = hand.slerp(WizardBones.between(_finger_rest(side), _palms[side], fingers, palm), weight)
+		var holds: float = smoothstep(0.0, 1.0, _held_weight[side]) if _last_grip[side] else 0.0
+		if holds > 0.0:
+			hand = hand.slerp(_grasp(side, holds, delta), holds)
 		bones.turn_to(arm[3], bones.turned[arm[2]].slerp(hand, 0.5))
 		bones.turn_to(arm[4], hand)
-		_curl_hand(side, curl)
+		_curl_hand(side, curl, holds)
+
+
+## Around what things are held: it goes along with the chest, but stays nearly upright.
+func chest_frame(middle: Vector3) -> Transform3D:
+	var chest: int = _trunk[CHEST]
+	var turn: Quaternion = bones.turned[chest].slerp(bones.turned[_trunk[HIPS]].slerp(Quaternion.IDENTITY, 0.6), 0.7 * (1.0 - _lying))
+	return Transform3D(Basis(turn), bones.at[chest] + turn * (middle - bones.rest[chest]))
+
+
+## 1 for whoever sits on something, with crossed legs too.
+func seated() -> float:
+	return smoothstep(0.0, 1.0, maxf(_chair, _crossed))
+
+
+## The middle of the lips.
+func lips() -> Transform3D:
+	var head: int = _trunk[HEAD]
+	var middle: Vector3 = (bones.rest[_part["lip_up"]] + bones.rest[_part["lip_low"]]) * 0.5 + LIPS
+	return Transform3D(Basis(bones.turned[head]), bones.carried(head, middle))
+
+
+## Hands go to a thing and leave it in their own time.
+func settle_grips(delta: float) -> void:
+	for side: int in 2:
+		if grip[side]:
+			if _last_grip[side] != grip[side]:
+				_swivel[side] = Vector2.ZERO
+			_last_grip[side] = grip[side]
+			_held_weight[side] = 1.0 if fresh else minf(_held_weight[side] + delta * 3.0, 1.0)
+
+
+## Puts a hand to what it holds, exactly as the player's own hand does. Of all ways the grip allows
+## it takes the one that leaves the wrist straightest.
+func _grasp(side: int, weight: float, delta: float) -> Quaternion:
+	var how: WizardOwnArm = _last_grip[side]
+	var arm: PackedInt32Array = _arms[side]
+	var out: float = 1.0 if side == LEFT else -1.0
+	var held_by: Basis = grip_at[side].basis.orthonormalized()
+	var about: Vector3 = how.axis.normalized()
+	var shoulder: Vector3 = bones.at[arm[1]]
+	var upper: float = (bones.rest[arm[2]] - bones.rest[arm[1]]).length()
+	var lower: float = (bones.rest[arm[4]] - bones.rest[arm[2]]).length()
+	var pole: Vector3 = bones.turned[_trunk[CHEST]] * Vector3(out * 0.75, -0.80, -0.25)
+	var best: Vector2 = Vector2.ZERO
+	var least: float = INF
+	for i: int in 9:
+		var swivel: float = how.play * (i - 4) / 4.0
+		var turn: Basis = held_by * Basis(about, swivel)
+		var wrist: Vector3 = grip_at[side].origin + turn * (WizardOwnArm.WRIST - how.held_at())
+		var way: Vector3 = wrist - shoulder
+		var far: float = clampf(way.length(), 0.05, (upper + lower) * 0.999)
+		var line: Vector3 = way.normalized()
+		var along: float = (upper * upper - lower * lower + far * far) / (2.0 * far)
+		var off: float = sqrt(maxf(upper * upper - along * along, 0.0))
+		for k: int in 7:
+			var raised: float = -0.6 + 0.3 * k
+			var sideways: Vector3 = Quaternion(line, out * raised) * pole.slide(line).normalized()
+			var elbow: Vector3 = shoulder + line * along + sideways * off
+			var bent: float = (turn * Vector3.BACK).angle_to(elbow - wrist)
+			var cost: float = bent * bent + 0.10 * raised * raised + 0.02 * swivel * swivel + 0.04 * (Vector2(swivel, raised) - _swivel[side]).length_squared() + 40.0 * maxf(way.length() - upper - lower, 0.0)
+			if cost < least:
+				least = cost
+				best = Vector2(swivel, raised)
+	_swivel[side] = best if fresh else _swivel[side].lerp(best, _ease(9.0, delta))
+	var final: Basis = held_by * Basis(about, _swivel[side].x)
+	var goal: Vector3 = grip_at[side].origin + final * (WizardOwnArm.WRIST - how.held_at())
+	var to: Vector3 = (goal - shoulder).normalized()
+	_two_bones(arm[1], arm[2], arm[4], goal, Quaternion(to, out * _swivel[side].y) * pole.slide(to).normalized(), Vector3(out * 0.35, 0.0, -1.0), weight)
+	strain[side] = (final * Vector3.BACK).angle_to(bones.at[arm[2]] - goal)
+	short[side] = maxf(shoulder.distance_to(goal) - upper - lower, 0.0)
+	return final.get_rotation_quaternion() * _hand_frames[side].inverse()
 
 
 ## In a seat the hands lie on the thighs, lying down on the belly.
@@ -615,6 +753,15 @@ func _rest_hand(side: int, out: float, rests: float) -> void:
 		reach.fingers = Vector3(-out * 1.0, 0.25, 0.0)
 		reach.palm = Vector3(0.0, 0.0, -1.0)
 		reach.elbow = Vector3(out * 1.0, -0.3, 0.1)
+	elif _crossed > 0.3:
+		# On the knees, which point to the sides.
+		var hips: int = _trunk[HIPS]
+		var back: Quaternion = bones.turned[hips].inverse()
+		var knee: Vector3 = bones.at[_legs[side][0]].lerp(bones.at[_legs[side][1]], 0.80) + Vector3(0.0, 0.105, 0.0)
+		reach.bone = hips
+		reach.place = bones.rest[hips] + back * (knee - bones.at[hips])
+		reach.fingers = back * Vector3(out * 0.45, -0.30, 1.0)
+		reach.palm = back * Vector3.DOWN
 	else:
 		var leg: int = _legs[side][0]
 		reach.bone = leg
@@ -623,11 +770,18 @@ func _rest_hand(side: int, out: float, rests: float) -> void:
 		reach.palm = Vector3(0.0, 0.0, -1.0)
 
 
-func _curl_hand(side: int, curl: Vector2) -> void:
+func _curl_hand(side: int, curl: Vector2, holds: float) -> void:
+	var turns: Array[Quaternion] = []
+	if holds > 0.0:
+		turns = _last_grip[side].finger_turns(1.0)
 	for i: int in 12:
 		var thumb: bool = i >= 9
 		var by: float = curl.y if thumb else curl.x * (1.0 + 0.12 * (i / 3))
-		bones.bend(_fingers[side][i], Quaternion(_thumb_axis[side] if thumb else _finger_axis[side], by))
+		var turn: Quaternion = Quaternion(_thumb_axis[side] if thumb else _finger_axis[side], by)
+		if holds > 0.0:
+			var frame: Quaternion = _hand_frames[side]
+			turn = turn.slerp(frame * turns[i] * frame.inverse(), holds)
+		bones.bend(_fingers[side][i], turn)
 
 
 # ---- gestures
@@ -755,6 +909,10 @@ func _do_gesture(delta: float) -> void:
 
 func _let_go(delta: float) -> void:
 	for side: int in 2:
+		if not grip[side] or not is_instance_valid(_last_grip[side]):
+			_held_weight[side] = maxf(_held_weight[side] - delta * 3.0, 0.0)
+			if _held_weight[side] == 0.0 or not is_instance_valid(_last_grip[side]):
+				_last_grip[side] = null
 		if not _asked[side]:
 			hands[side].weight = maxf(hands[side].weight - delta * 3.0, 0.0)
 

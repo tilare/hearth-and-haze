@@ -1,0 +1,86 @@
+class_name WizardSeats
+## Puts the slim wizard onto the seats of the tower as they really are: where the cushion ends, what is
+## behind the back, how a hammock sags. The table is measured by dev/seats58.gd; run it after changing a seat.
+
+const NO: float = -9.0
+const GAP: float = 0.05
+const BEGINS: float = -0.70
+## From hip to knee, and how far the hips are above what one sits on.
+const THIGH: float = 0.345
+const HIPS_ABOVE: float = 0.112
+## With a higher seat than this the feet dangle.
+const HIGHEST: float = 0.60
+## How far ahead of the eyes the hips are when lying.
+const LIES_AHEAD: float = 0.60
+
+## Heights compared to the eyes, from BEGINS on, a value every GAP. NO where there is nothing.
+const OUTLINES: Dictionary[String, Array] = {
+	"armchair/Seat": [NO, NO, NO, 0.07, 0.1, 0.09, 0.05, -0.12, -0.47, -0.38, -0.37, -0.4, -0.5, -0.67, -0.67, -0.67, -0.67, -0.67, -0.67, -0.67, -0.67, -0.68, -0.69, -0.73, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"chessboard/BlackSeat": [NO, NO, NO, NO, NO, NO, NO, NO, -0.82, -0.78, -0.77, -0.77, -0.77, -0.76, -0.77, -0.77, -0.77, -0.77, -0.77, -0.79, -0.83, -0.63, -0.61, -0.53, -0.54, -0.55, -0.55, -0.6, -0.57, -0.53, -0.6, -0.61, NO, -0.8, -0.77, -0.76, -0.76, -0.76, -0.77, -0.77, -0.76, -0.76, -0.76, -0.76, -0.78, -0.82],
+	"chessboard/WhiteSeat": [NO, NO, NO, NO, NO, NO, NO, NO, -0.8, -0.77, -0.76, -0.76, -0.76, -0.76, -0.77, -0.76, -0.76, -0.76, -0.76, -0.77, -0.81, -0.63, -0.61, -0.6, -0.53, -0.57, -0.6, -0.55, -0.55, -0.54, -0.53, -0.61, -0.89, -0.82, -0.78, -0.77, -0.77, -0.77, -0.77, -0.77, -0.76, -0.77, -0.77, -0.78, -0.79, -0.83],
+	"garden_chair/Seat": [NO, NO, NO, NO, NO, NO, NO, NO, -0.18, -0.18, -0.43, -0.65, -0.67, -0.67, -0.67, -0.67, -0.67, -0.67, -0.68, -0.73, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"hammock/Seat": [0.25, 0.25, 0.2, 0.13, 0.06, 0.0, -0.05, -0.11, -0.05, -0.04, -0.05, -0.08, -0.11, -0.14, -0.18, -0.38, -0.4, -0.43, -0.44, -0.46, -0.48, -0.49, -0.5, -0.51, -0.51, -0.52, -0.52, -0.52, -0.52, -0.51, -0.5, -0.49, -0.47, -0.46, -0.45, -0.43, -0.38, -0.36, -0.33, -0.3, -0.27, -0.25, -0.2, -0.19, -0.15, -0.11],
+	"hearth_cushion/Seat": [NO, NO, NO, NO, NO, NO, NO, NO, -0.82, -0.79, -0.78, -0.78, -0.78, -0.79, -0.8, -0.79, -0.78, -0.78, -0.78, -0.79, -0.82, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"hot_tub/BenchSeat": [NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.72, -0.63, -0.63, -0.63, -0.63, -0.63, -0.63, -0.63, -0.72, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.11, -0.09, -0.09, -0.09, -0.1, -0.89, -0.87, -0.87, -0.89, -0.87, -0.87, -0.89, -0.87, -0.87, -0.89],
+	"hot_tub/EdgeSeat": [NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.64, -0.64, -0.64, -0.64, -0.64, -0.65, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, -1.4, -1.38, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38, NO, NO, -1.38],
+	"rocking_chair/Seat": [NO, NO, NO, NO, NO, NO, NO, 0.01, -0.07, -0.34, -0.34, -0.36, -0.44, -0.71, -0.7, -0.68, -0.69, -0.69, -0.69, -0.7, -0.72, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"stool/Seat": [NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, -0.7, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"window_seat/Seat": [NO, NO, -0.96, -0.96, -0.92, -0.89, -0.88, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.87, -0.3, -0.29, -0.29, -0.29, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+}
+
+
+## The outline of a seat, or nothing if it was never measured.
+static func outline_of(seat: Seat) -> Array:
+	var whole: Node = seat.owner if seat.owner else seat.get_parent()
+	return OUTLINES.get("%s/%s" % [whole.scene_file_path.get_file().get_basename(), whole.get_path_to(seat)], [])
+
+
+## Height at a place ahead of the eyes.
+static func height(outline: Array, ahead: float) -> float:
+	var at: float = (ahead - BEGINS) / GAP
+	var i: int = floori(at)
+	if i < 0 or i >= outline.size() - 1:
+		return NO
+	var a: float = outline[i]
+	var b: float = outline[i + 1]
+	if a <= NO or b <= NO:
+		return maxf(a, b) if roundi(at) == (i if a > NO else i + 1) else NO
+	return lerpf(a, b, at - i)
+
+
+## Sets posture and place of a wizard for a seat. `floor_y` is the floor before it, in the world.
+static func place(seat: Seat, figure: Node3D, motion: WizardMotion, floor_y: float) -> void:
+	var eye: Transform3D = seat.eye.global_transform.orthonormalized()
+	var outline: Array = outline_of(seat)
+	var hips: float = -0.04
+	var level: float = -0.68
+	motion.posture = WizardMotion.Posture.CHAIR
+	if seat.lying:
+		motion.posture = WizardMotion.Posture.LYING
+		hips = LIES_AHEAD
+		level = -0.47
+	elif seat.cross_legged:
+		motion.posture = WizardMotion.Posture.CROSSED
+		hips = -0.02
+		level = -0.84
+	if height(outline, 0.0) > NO:
+		if motion.posture == WizardMotion.Posture.CHAIR:
+			# The knees have to come over the edge, so one sits further ahead on a deep seat.
+			var front: float = 0.0
+			while height(outline, front + GAP) > height(outline, 0.0) - 0.07 and front < 0.6:
+				front += GAP
+			hips = maxf(hips, front - THIGH + 0.03)
+		level = (height(outline, hips - 0.05) + height(outline, hips) + height(outline, hips + 0.05)) / 3.0
+	var surface: Vector3 = eye * Vector3(0.0, level, -hips)
+	var above: float = 0.45
+	if motion.posture == WizardMotion.Posture.CHAIR:
+		above = clampf(surface.y - floor_y, 0.05, HIGHEST)
+	elif motion.posture == WizardMotion.Posture.CROSSED:
+		above = 0.02
+	motion.seat_height = above
+	motion.outline.clear()
+	for i: int in outline.size():
+		var y: float = outline[i]
+		motion.outline.append(y - level + above if y > NO else -INF)
+	motion.outline_begins = BEGINS - hips
+	figure.global_transform = Transform3D(eye.basis, surface - eye.basis.y * above)

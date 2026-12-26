@@ -42,7 +42,11 @@ const TRINKETS: Array[StringName] = [&"Moon", &"Star", &"Bell", &"Crystal", &"Mu
 		trinket = value
 		_dress()
 
-var cloth: ShaderMaterial = ShaderMaterial.new()
+## The robe the player wears.
+static var worn: StringName = &"Panel"
+static var _own: ShaderMaterial
+
+var cloth: ShaderMaterial = new_cloth()
 var eyes: ShaderMaterial = ShaderMaterial.new()
 var skeleton: Skeleton3D
 
@@ -51,14 +55,6 @@ var _parts: Dictionary[String, MeshInstance3D] = {}
 
 func _ready() -> void:
 	skeleton = $Model.find_children("*", "Skeleton3D", true, false)[0]
-	var colors: PackedColorArray = []
-	var nature: PackedVector4Array = []
-	for dye: Array in DYES:
-		colors.append(Color(dye[1] as String))
-		nature.append(Vector4(dye[2] as float, dye[3] as float, dye[4] as float, dye[5] as float))
-	cloth.shader = CLOTH
-	cloth.set_shader_parameter("colors", colors)
-	cloth.set_shader_parameter("nature", nature)
 	eyes.shader = EYE
 	eyes.set_shader_parameter("iris", Color("f0a01e"))
 	eyes.set_shader_parameter("iris_reach", 0.235)
@@ -71,12 +67,33 @@ func _ready() -> void:
 	_dress()
 
 
+## A material in the colors of the outfit.
+static func new_cloth() -> ShaderMaterial:
+	var made: ShaderMaterial = ShaderMaterial.new()
+	var colors: PackedColorArray = []
+	var nature: PackedVector4Array = []
+	for dye: Array in DYES:
+		colors.append(Color(dye[1] as String))
+		nature.append(Vector4(dye[2] as float, dye[3] as float, dye[4] as float, dye[5] as float))
+	made.shader = CLOTH
+	made.set_shader_parameter("colors", colors)
+	made.set_shader_parameter("nature", nature)
+	return made
+
+
+## The one that everything the player wears shares.
+static func own_cloth() -> ShaderMaterial:
+	if not _own:
+		_own = new_cloth()
+	return _own
+
+
 func _dress() -> void:
 	if _parts.is_empty():
 		return
-	var worn: PackedStringArray = ["Body", "Eyes"]
-	worn.append("Robe_" + String(robe))
-	worn.append("Trinket_" + String(trinket))
-	worn.append_array(PackedStringArray(ROBES[robe]))
+	var shown: PackedStringArray = ["Body", "Eyes"]
+	shown.append("Robe_" + String(robe))
+	shown.append("Trinket_" + String(trinket))
+	shown.append_array(PackedStringArray(ROBES[robe]))
 	for part: String in _parts:
-		_parts[part].visible = worn.has(part)
+		_parts[part].visible = shown.has(part)

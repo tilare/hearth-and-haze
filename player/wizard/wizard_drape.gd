@@ -15,10 +15,14 @@ const THIGH: float = 0.088
 const SHIN: float = 0.072
 ## How thick a leg is for the cloth beside it, and how much further that cloth goes along.
 const LEG_ROOM: float = 0.095
+const LAP_ROOM: float = 0.075
 ## The mantle over the robe.
 const ROBE_ROOM: float = 0.055
 const LEG_WIDTH: Vector2 = Vector2(0.12, 0.27)
 const TRUNK: float = 0.165
+## A sleeve before the mantle, and how far to its sides the cloth goes along.
+const SLEEVE_ROOM: float = 0.075
+const SLEEVE_WIDTH: Vector2 = Vector2(0.07, 0.20)
 
 
 class Chain:
@@ -35,13 +39,17 @@ class Chain:
 	## Outward at rest.
 	var out: Vector3
 	var angle: float = 0.0
-	## Radians off its place at most.
+	## Radians off its place at most, and what each further joint may add.
 	var room: float = 9.0
+	var more: float = 0.0
 
 
-## Sitting surface above the skeleton's origin, how far it reaches ahead and behind.
+## Sitting surface above the skeleton's origin.
 var seat: float = -INF
-var seat_depth: Vector2 = Vector2(9.0, -9.0)
+## Its height that far ahead of the hips, see WizardMotion.
+var surface: Callable
+## Whether there is something behind the back.
+var leans: bool = false
 var sitting: float = 0.0
 var crossed: float = 0.0
 var lying: float = 0.0
@@ -66,6 +74,9 @@ var _thighs: PackedInt32Array
 var _shins: PackedInt32Array
 var _ankles: PackedInt32Array
 var _toes: PackedInt32Array
+var _shoulders: PackedInt32Array
+var _elbows: PackedInt32Array
+var _wrists: PackedInt32Array
 var _was_at: Vector3
 ## How fast the body goes, in the skeleton's space: the air inside a robe goes along with it.
 var _carried: Vector3
@@ -89,6 +100,9 @@ func _init(of: WizardBones) -> void:
 	_shins = of.pair("lowerleg")
 	_ankles = of.pair("foot")
 	_toes = of.pair("toes")
+	_shoulders = of.pair("upperarm")
+	_elbows = of.pair("lowerarm")
+	_wrists = of.pair("hand")
 	for i: int in SKIRTS:
 		var strip: Chain = _chain(["skirt_%d_0" % i, "skirt_%d_1" % i, "skirt_%d_2" % i], 0.214, 115.0, 9.5, 2.4)
 		strip.angle = TAU * i / SKIRTS
@@ -102,7 +116,9 @@ func _init(of: WizardBones) -> void:
 	_beard = _chain(["beard_0", "beard_1", "beard_2", "beard_3"], 0.127, 210.0, 13.0, 2.0)
 	_beard.room = 0.9
 	_hat = _chain(["hat_1", "hat_2", "hat_3", "hat_4"], 0.09, 520.0, 20.0, 1.2)
-	_hat.room = 0.26
+	# Its wide lower part hardly bends, or the cloth folds into itself.
+	_hat.room = 0.035
+	_hat.more = 0.085
 	_trinket = _chain(["trinket"], 0.119, 26.0, 2.6, 6.0)
 	_hair = [_chain(["hair_0", "hair_1"], 0.20, 150.0, 12.0, 2.0), _chain(["side.l"], 0.29, 130.0, 11.0, 2.0), _chain(["side.r"], 0.29, 130.0, 11.0, 2.0)]
 	for hair: Chain in _hair:
@@ -147,7 +163,7 @@ func hang(delta: float, out: Transform3D, into: Transform3D) -> void:
 	for hair: Chain in _hair:
 		var turn: Quaternion = _b.turned[_head].slerp(_b.turned[_chest], 0.35)
 		for j: int in hair.bones.size():
-			_swing(hair, j, turn, turn * Vector3.BACK * (-1.0 if hair == _hair[0] else 0.0), 0)
+			_swing(hair, j, turn, turn * Vector3.BACK * (-1.0 if hair == _hair[0] else 0.0), 4 if lying > 0.5 else 0)
 	_hang_skirt()
 	_hang_cape()
 
@@ -179,8 +195,9 @@ func _swing(chain: Chain, j: int, turn: Quaternion, out: Vector3, against: int) 
 	var way: Vector3 = (now - root).normalized()
 	var rest_way: Vector3 = aim / length
 	var off: float = rest_way.angle_to(way)
-	if off > chain.room:
-		way = rest_way.slerp(way, chain.room / off)
+	var most: float = chain.room + chain.more * j
+	if off > most:
+		way = rest_way.slerp(way, most / off)
 	if _least > -9.0:
 		var under: Vector3 = _b.turned[_hips] * Vector3.DOWN
 		if atan2(way.dot(out), way.dot(under)) < _least:
@@ -229,8 +246,14 @@ func _kept_out(point: Vector3, out: Vector3, against: int) -> Vector3:
 		point = _beside(point, _b.at[_hips], _b.at[_chest] + _b.turned[_chest] * Vector3(0.0, 0.10, 0.0), TRUNK, out)
 	if against & 4:
 		point.y = maxf(point.y, 0.012)
-		if point.y < seat + 0.012 and point.z < seat_depth.x and point.y > seat - 0.30:
-			point.y = seat + 0.012
+		if leans and sitting > 0.5:
+			# Between the armrests.
+			point.x = clampf(point.x, -0.25, 0.25)
+		if seat > -INF and absf(point.x) < 0.42:
+			var under: float = surface.call(point.z)
+			# Whatever stands out higher is a table or a backrest.
+			if under < seat + (0.10 if lying < 0.5 else 0.6) and point.y < under + 0.015 and point.y > under - 0.30:
+				point.y = under + 0.015
 	return point
 
 
@@ -265,6 +288,12 @@ func _hang_skirt() -> void:
 			var knee: Vector3 = _b.at[_shins[side]]
 			var ankle: Vector3 = _b.at[_ankles[side]]
 			_inside.append_array([_b.at[_thighs[side]].lerp(knee, 0.35), _b.at[_thighs[side]].lerp(knee, 0.7), knee, knee.lerp(ankle, 0.35), knee.lerp(ankle, 0.7), ankle, ankle + (ankle - knee) * 0.12])
+	var lap: PackedVector3Array = []
+	if crossed > 0.6:
+		# Folded legs lie right under the cloth, boots on top.
+		for side: int in 2:
+			var ankle: Vector3 = _b.at[_ankles[side]]
+			lap.append_array([_b.at[_shins[side]], _b.at[_shins[side]].lerp(ankle, 0.5), ankle, _b.at[_toes[side]], _b.at[_toes[side]] + _b.turned[_toes[side]] * Vector3(0.0, 0.05, 0.10)])
 	for j: int in 3:
 		for strip: Chain in _skirt:
 			var ahead: float = strip.out.z
@@ -294,7 +323,12 @@ func _hang_skirt() -> void:
 				# Spread over the knees like a blanket.
 				turn = turn.slerp(upright * Quaternion(strip.out.cross(Vector3.UP).normalized(), [1.30, 1.22, 0.55][j] as float), crossed * smoothstep(-0.4, 0.4, ahead + absf(strip.out.x) * 0.5))
 			if _inside.is_empty():
-				_swing(strip, j, turn, turn * strip.out, 7 if j > 0 else 5)
+				if not lap.is_empty():
+					_inside = lap
+					_least = _opening(strip, j, hips * strip.out, LAP_ROOM + thick)
+					_inside = []
+				_swing(strip, j, turn, hips * strip.out if not lap.is_empty() else turn * strip.out, 7 if j > 0 else 5)
+				_least = -9.0
 			else:
 				var away: Vector3 = hips * strip.out
 				_least = _opening(strip, j, away, LEG_ROOM + thick)
@@ -319,9 +353,11 @@ func _smooth(strips: Array[Chain], j: int, closed: bool) -> void:
 
 func _hang_cape() -> void:
 	var chest: Quaternion = _b.turned[_chest]
-	var upright: Quaternion = chest.slerp(_b.turned[_hips], 0.3).slerp(Quaternion.IDENTITY, 0.55 * (1.0 - lying))
+	var hips: Quaternion = _b.turned[_hips]
+	var upright: Quaternion = chest.slerp(hips, 0.3).slerp(Quaternion.IDENTITY, 0.55 * (1.0 - lying))
 	var seated: float = maxf(sitting, crossed)
-	if not _inside.is_empty():
+	var over_robe: bool = not _inside.is_empty()
+	if over_robe:
 		# It hangs over the robe, and over the boots behind.
 		for side: int in 2:
 			_inside.append(_b.at[_ankles[side]] + _b.turned[_ankles[side]] * Vector3(0.0, -0.03, -0.06))
@@ -332,25 +368,70 @@ func _hang_cape() -> void:
 					var tip: Vector3 = _into * strip.tips[j]
 					_inside.append_array([above.lerp(tip, 0.5), tip])
 					above = tip
+	var arms: PackedVector3Array = []
+	if lying < 0.5:
+		for side: int in 2:
+			var elbow: Vector3 = _b.at[_elbows[side]]
+			arms.append_array([_b.at[_shoulders[side]].lerp(elbow, 0.6), elbow, elbow.lerp(_b.at[_wrists[side]], 0.5), _b.at[_wrists[side]]])
 	for j: int in 3:
-		for strip: Chain in _cape:
+		for i: int in CAPES:
+			var strip: Chain = _cape[i]
 			var turn: Quaternion = upright
 			if j == 0:
 				turn = chest.slerp(upright, 0.6)
 			if seated > 0.0 and j > 0:
-				# One sits on it: down the back, then ahead under the robe.
-				turn = turn.slerp(Quaternion(Vector3.DOWN, Vector3(0.22 * strip.out.x, -0.25 if j == 1 else 0.02, 1.0).normalized()), seated)
+				turn = turn.slerp(_seated_fold(i, j), seated)
 			if lying > 0.0:
-				turn = turn.slerp(_b.turned[_hips], lying)
-			if not _inside.is_empty():
-				var away: Vector3 = _b.turned[_hips] * strip.out
-				_least = _opening(strip, j, away, ROBE_ROOM)
-				_swing(strip, j, turn, away, 6 if j == 0 else 4)
-				_least = -9.0
-				continue
-			_swing(strip, j, turn, turn * strip.out if j == 0 else upright * strip.out, 6 if j == 0 else 4 if seated > 0.2 else 7)
+				turn = turn.slerp(hips, lying)
+			var away: Vector3 = hips * strip.out
+			var least: float = -9.0
+			if over_robe:
+				least = _opening(strip, j, away, ROBE_ROOM)
+			if j < 2 and not arms.is_empty():
+				least = maxf(least, _behind_arms(strip, j, away, arms))
+			_least = least
+			_swing(strip, j, turn, away if over_robe else turn * strip.out if j == 0 else upright * strip.out, 6 if j == 0 else 4 if over_robe or seated > 0.2 else 7)
+			_least = -9.0
 		if not fresh:
 			_smooth(_cape, j, false)
+
+
+## How a strip of the mantle falls when sitting. No two alike, or it would look like a board.
+func _seated_fold(i: int, j: int) -> Quaternion:
+	var side: float = float(i - 2) * -0.5
+	var way: Vector3
+	if crossed > 0.5:
+		# It trails over the floor behind him.
+		way = Vector3(side * 0.25, -0.62, -0.78 + 0.10 * absf(side)) if j == 1 else Vector3(side * 0.35, -0.06, -1.0)
+	elif leans:
+		# There is something behind the back: down to the seat, then spread out beside the legs.
+		if j == 1:
+			way = Vector3(side * 0.16, -0.75 + 0.15 * absf(side), 0.35 + 0.35 * absf(side))
+		else:
+			way = Vector3(side * -0.06, -0.10 - 0.45 * absf(side), 0.75 - 0.15 * absf(side))
+	else:
+		# It falls behind the seat, bulging a little where it comes over the edge.
+		way = Vector3(side * 0.16, -1.0, [-0.30, -0.12, -0.22, -0.10, -0.26][i] as float) if j == 1 else Vector3(side * 0.05, -1.0, [0.16, 0.02, 0.14, 0.05, 0.10][i] as float)
+	return Quaternion(Vector3.DOWN, way.normalized())
+
+
+## How far a strip has to open so that an arm swinging back pushes it instead of going through.
+func _behind_arms(strip: Chain, j: int, out: Vector3, arms: PackedVector3Array) -> float:
+	var bone: int = strip.bones[j]
+	var up: int = _b.parent(bone)
+	var root: Vector3 = _b.at[up] + _b.turned[up] * (_b.rest[bone] - _b.rest[up])
+	var under: Vector3 = _b.turned[_hips] * Vector3.DOWN
+	var most: float = -9.0
+	for place: Vector3 in arms:
+		var off: Vector3 = place - root
+		var ahead: float = off.dot(out)
+		var deep: float = off.dot(under)
+		if ahead < -0.16 or deep < 0.04 or deep > strip.lengths[j] * 1.15:
+			continue
+		var beside: float = (off - out * ahead - under * deep).length()
+		if beside < SLEEVE_WIDTH.y:
+			most = maxf(most, atan2(ahead + SLEEVE_ROOM * (1.0 - smoothstep(SLEEVE_WIDTH.x, SLEEVE_WIDTH.y, beside)) - 0.12 * smoothstep(SLEEVE_WIDTH.x, SLEEVE_WIDTH.y, beside), deep))
+	return minf(most, 1.2)
 
 
 ## How far a place is outside the robe, seen from the middle; far below 0 if there is no cloth at that height.

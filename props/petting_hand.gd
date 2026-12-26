@@ -10,7 +10,7 @@ const WAITING: Vector3 = Vector3(-0.36, -0.62, -0.22)
 ## How far the hand is raised halfway from one place to the next.
 const ARC: float = 0.075
 ## From the wrist to the end of the sleeve, before it is stretched.
-const ARM_LENGTH: float = 0.36
+const ARM_LENGTH: float = WizardOwnArm.ARM_LENGTH * 0.78
 ## The hand turns this far inward at the wrist.
 const WRIST_BEND: float = 0.22
 ## How much it stays level instead of following a slope.
@@ -19,7 +19,7 @@ const LEVELNESS: float = 0.3
 ## Where the current move began, in the camera's space.
 var _from: Transform3D
 
-@onready var _arm: WizardArm = %Arm
+@onready var _arm: WizardOwnArm = %Arm
 
 
 func _ready() -> void:

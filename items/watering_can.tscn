@@ -12,6 +12,7 @@
 [ext_resource type="Material" path="res://materials/ink.tres" id="4_ykbeg"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/water_pour.wav" id="8_i58ro"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="Gradient" id="Gradient_enw42"]
 colors = PackedColorArray(0.62, 0.82, 1, 0.85, 0.7, 0.88, 1, 0.5)
@@ -91,7 +92,21 @@ mesh = ExtResource("round_005")
 [node name="Hand" type="Node3D" parent="." unique_id=307228899]
 transform = Transform3D(0.9975641, -0.06975647, 0, 0.06937434, 0.99209934, 0.104528464, -0.007291537, -0.10427384, 0.9945219, 0.004, 0.106, 0.134)
 
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.9265, 0.34443, 0.15115, -0.1556, 0.71669, -0.67977, -0.34255, 0.60636, 0.71765, -0.0036032, 0.0058145, 0.0046053)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.4955, 1.0125)
+middle = Vector2(1.5421, 1.0196)
+ring = Vector2(1.0736, 0.9683)
+thumb = Vector3(0.5919, 0.4053, 0.3382)
+hold = Vector3(-0.0407, 0.0189, -0.0548)
+axis = Vector3(-0.1259, 0.7983, -0.5889)
+play = 0.1
+elbow = Vector3(0.38, -0.6, 0)
+
 [node name="Arm" type="Node3D" parent="Hand"]
+visible = false
 transform = Transform3D(0.99679, 0.0074108, -0.079588, -0.032049, 0.94891, -0.31386, 0.073127, 0.31543, 0.94618, -0.0036396, 0.0052932, 0.0095779)
 script = ExtResource("arm29")
 side = 1

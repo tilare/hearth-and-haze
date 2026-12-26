@@ -262,4 +262,4 @@ def main():
     bpy.ops.object.mode_set(mode='OBJECT'); mats = {k: bpy.data.materials.new(k) for k in ('Cloth', 'Eye')}
     [build(k, v, rig, mats) for k, v in every.items()]; eyes(rig, mats['Eye']); print('BONES', len(B))
     bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_animations=False, export_skins=True, export_def_bones=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_materials='EXPORT', export_yup=True, export_normals=True, export_texcoords=True)
-main()
+if __name__ == '__main__': main()

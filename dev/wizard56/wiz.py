@@ -39,7 +39,7 @@ def hat_brim(c, r0, r1, seed=0, wave=.02, droop=.03, lift=.03, side=0.0, tilt=.1
     return fn
 def tilt_hat(spine, tilt, roll, z0): return [(x, y, z) for x, y, z in spine]
 @tagged('head')
-def head(c, hw, hh, hd, eyes, nose, jaw=(.8, .55), cheek=.45, ears=None, lids=(.62, 0), squint=0, neck=.045, hue=None, red=0, look=(0, 0), iris=.64, res=.0030, bags=0, brow=0, blush=1, nz=0):
+def head(c, hw, hh, hd, eyes, nose, jaw=(.8, .55), cheek=.45, ears=None, lids=(.62, 0), squint=0, neck=.045, hue=None, red=0, look=(0, 0), iris=.64, res=.0030, bags=0, brow=0, blush=1, nz=0, muzzle=None):
     """eyes: x, y, z beside the middle of the head, radius. lids: opening's half height in radii, how far it is shifted down. nose: rows x,y,z,r beside the middle"""
     c = A(*c); ex, ey, ez, er = eyes; e = A(ex, ey, ez); top = ell((0, 0, hh*.18), (hw, hd, hh*.82)); low = ell((0, -hd*.10, -hh*.45), (hw*jaw[0], hd*.86, hh*jaw[1])); f = join(.05, top, low)
     f = join(.02, f, mirror(ell((hw*cheek*1.25, -hd*.72, ez-er*1.25), (hw*.34, hd*.30, hw*.27))))
@@ -47,6 +47,7 @@ def head(c, hw, hh, hd, eyes, nose, jaw=(.8, .55), cheek=.45, ears=None, lids=(.
     if bags: f = join(.010, f, mirror(chain([(ex-er*.75, ey-er*.72, ez-er*.62), (ex, ey-er*.88, ez-er*.90), (ex+er*.8, ey-er*.55, ez-er*.66)], [er*.07, er*.17*bags, er*.06], 12)))
     N = [A(*q[:3]) for q in nose]; f = join(.022, f, chain([tuple(q) for q in N], [q[3] for q in nose], 16)); t = nose[-1]
     f = join(.010, f, mirror(ell((t[3]*.95, t[1]+t[3]*.55, t[2]+t[3]*.15), (t[3]*.55, t[3]*.65, t[3]*.5))))
+    if muzzle: f = join(.020, f, ell(muzzle[0], muzzle[1]))       # what the moustache lies on
     if ears:
         ew, el, ea, eh = ears      # width, length, how far up it points, height
         a, b = A(hw*.92, .012, eh), A(hw*.92+el*math.cos(ea), .05+el*.25, eh+el*math.sin(ea)); m = (a+b)/2; di = unit(b-a); up = unit(np.cross(A(0, -1, 0), di)); up = up if up[2] > 0 else -up; nn = np.cross(di, up)
@@ -76,20 +77,24 @@ def beard(c, jw, jd, z0, tipz, front, wid=(1, 1.02, .8, .42, .05), n=(15, 11, 7)
             ph = r.random()*6; x = x+wave*np.sin(freq*t+ph*.35+sx*2)*ss(.1, .6, t); z = z+curlz*ss(.8, 1, t)*L*.05
             lock(np.stack([x, y, z], 1), w*(1.05-.12*lay)*(.85+.3*r.random())*(1-.25*abs(sx)), flat=.62, up=(math.sin(th)*.8, -1, .0), seed=r.random()*9, grooves=3, root=.8)
 @tagged('stache')
-def stache(c, y, z, half, drop, w=.022, n=3, up=0.0, bulge=.02, thick=1.0, ends=0):
+def stache(c, y, z, half, drop, w=.022, n=3, up=0.0, bulge=.02, thick=1.0, ends=0, on=None):
     """from under the nose outward; up lets the ends rise"""
     for s in (1, -1):
         for k in range(n):
             o = k/(max(n-1, 1)); h = half*(1-.22*o); P = [(s*.002, y+.004, z+.004-.004*k), (s*h*.30, y-bulge, z+.003-drop*.10-o*.006), (s*h*.66, y-bulge*.4, z-drop*.55-o*.012), (s*h*.92, min(y+.018, ends), z-drop*(1-o*.05)-o*.010+up*.35), (s*h*1.03, min(y+.026, ends+.004), z-drop*1.02+up)]
-            lock(np.array(P), w*(1-.18*o)*thick, flat=.75, up=(0, -1, .2), seed=k+2*s, root=.62)
+            P = curve(np.array(P), np.linspace(0, 1, 12)) if on else np.array(P)
+            if on: P[:, 1] = on(P[:, 0], P[:, 2], w*.75*(1-.18*o))
+            lock(P, w*(1-.18*o)*thick, flat=.75, up=(0, -1, .2), seed=k+2*s, root=.62)
 @tagged('brow')
-def brows(c, eyes, w=.013, up=.012, tilt=.0, n=3, over=1.12, long=1.0, arch=.35):
+def brows(c, eyes, w=.013, up=.012, tilt=.0, n=3, over=1.12, long=1.0, arch=.35, on=None):
     """tilt lifts the outer ends"""
     ex, ey, ez, er = eyes; c = A(*c)
     for s in (1, -1):
         for k in range(n):
             o = k/max(n-1, 1)-.5; t = np.linspace(-.92, 1.05*long, 7); x = ex+er*t; z = ez+er*over+up+er*arch*(1-t**2)*.5+tilt*er*t+o*.010; y = ey-er*(.62-.30*np.clip(t, 0, 2)**2)-.006
-            lock(c+np.stack([s*x, y, z], 1), w*(1-.2*abs(o)), flat=.75, up=(0, -1, .3), seed=k*3+s, root=.55, steps=30)
+            Q = c+np.stack([s*x, y, z], 1)
+            if on: Q[:, 1] = on(Q[:, 0], Q[:, 2], w*.75)
+            lock(Q, w*(1-.2*abs(o)), flat=.75, up=(0, -1, .3), seed=k*3+s, root=.55, steps=30)
 @tagged('side')
 def sidehair(c, hw, z0, z1, y=.02, w=.024, n=4, out=.01, seed=3, wave=.012, deep=.05):
     r = np.random.default_rng(seed); c = A(*c)

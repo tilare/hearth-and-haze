@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/catch_land.wav" id="17_8dx7s"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/catch_thrown.wav" id="18_j2wqa"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2f0sh"]
 render_priority = 0
@@ -158,7 +159,20 @@ mesh = SubResource("SphereMesh_076eg")
 [node name="Hand" type="Node3D" parent="." unique_id=104449676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, 0)
 
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.9205, -0.2685, -0.2839, -0.0058, 0.7171, -0.697, 0.3907, 0.6432, 0.6585, 0, 0, 0)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.8436, 0.9615)
+middle = Vector2(0.7753, 1.0265)
+ring = Vector2(1.105, 0.8275)
+thumb = Vector3(0.0702, 0.2043, -0.1808)
+hold = Vector3(-0.039, 0.0097, -0.0379)
+axis = Vector3(-0.0058, 0.7171, -0.697)
+play = 1.4
+
 [node name="Arm" type="Node3D" parent="Hand"]
+visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("arm29")
 side = 1

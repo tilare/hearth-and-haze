@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ember.wav" id="11_yy8uo"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_pinch.wav" id="12_pgawv"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvnmo"]
 shading_mode = 0
@@ -177,7 +178,20 @@ script = ExtResource("1_wfq5f")
 [node name="Grip" type="Node3D" parent="." unique_id=1066846199]
 unique_name_in_owner = true
 
+[node name="Own" type="Node3D" parent="Grip"]
+transform = Transform3D(0.3558, 0.7466, 0.5622, -0.9346, 0.2796, 0.2201, 0.0071, -0.6037, 0.7972, 0, 0, -0.03)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.1279, 1.057)
+middle = Vector2(1.1113, 0.9076)
+ring = Vector2(1.5366, 0.4693)
+thumb = Vector3(0.7269, 0.4476, -0.0345)
+hold = Vector3(-0.0406, 0.0427, -0.0897)
+axis = Vector3(0.0071, -0.6037, 0.7972)
+play = 0.5
+
 [node name="Arm" type="Node3D" parent="Grip"]
+visible = false
 transform = Transform3D(0.8053, -0.4714, -0.3595, 0.5868, 0.72, 0.3705, 0.0842, -0.5093, 0.8565, 0, 0, -0.035)
 script = ExtResource("arm29")
 side = 1

@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip2.ogg" id="13_hrnpt"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill.wav" id="14_w8bnq"]
 [ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rp2yl"]
 render_priority = 0
@@ -171,7 +172,21 @@ mesh = ExtResource("round_012")
 
 [node name="Hand" type="Node3D" parent="Book/LeftHalf" unique_id=1326892494]
 
+[node name="Own" type="Node3D" parent="Book/LeftHalf/Hand"]
+transform = Transform3D(0.7766, 0.3232, -0.5407, -0.2974, 0.9448, 0.1376, 0.5553, 0.054, 0.8299, -0.17, -0.075, -0.012)
+script = ExtResource("own59")
+side = 0
+index = Vector2(-0.1075, 0.2196)
+middle = Vector2(0.053, 0.1375)
+ring = Vector2(0.0759, 0.0374)
+thumb = Vector3(1.1238, -0.2261, -0.2515)
+hold = Vector3(-0.0388, 0.0319, -0.1191)
+axis = Vector3(0.5553, 0.054, 0.8299)
+play = 0.15
+elbow = Vector3(-0.33, -0.5, 0)
+
 [node name="Arm" type="Node3D" parent="Book/LeftHalf/Hand"]
+visible = false
 transform = Transform3D(0, -0.50702, -0.86193, 0, 0.86193, -0.50702, 1, 0, 0, -0.188, -0.08, -0.012)
 script = ExtResource("arm29")
 side = 0
@@ -217,7 +232,20 @@ mesh = SubResource("ArrayMesh_8061y")
 
 [node name="Hand" type="Node3D" parent="Book/RightHalf" unique_id=1601787112]
 
+[node name="Own" type="Node3D" parent="Book/RightHalf/Hand"]
+transform = Transform3D(0.7766, -0.3232, 0.5407, 0.2974, 0.9448, 0.1376, -0.5553, 0.054, 0.8299, 0.17, -0.075, -0.012)
+script = ExtResource("own59")
+side = 1
+index = Vector2(-0.1075, 0.2196)
+middle = Vector2(0.053, 0.1375)
+ring = Vector2(0.0759, 0.0374)
+thumb = Vector3(1.1238, -0.2261, -0.2515)
+hold = Vector3(-0.0388, 0.0319, -0.1191)
+axis = Vector3(-0.5553, 0.054, 0.8299)
+play = 0.15
+
 [node name="Arm" type="Node3D" parent="Book/RightHalf/Hand"]
+visible = false
 transform = Transform3D(0, 0.50702, 0.86193, 0, 0.86193, -0.50702, -1, 0, 0, 0.188, -0.08, -0.012)
 script = ExtResource("arm29")
 side = 1

@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://props/petting_hand.gd" id="1_wq5ws"]
-[ext_resource type="Script" path="res://player/wizard/wizard_arm.gd" id="arm29"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
 [node name="PettingHand" type="Node3D" unique_id=914210460]
 script = ExtResource("1_wq5ws")
@@ -9,16 +9,11 @@ script = ExtResource("1_wq5ws")
 [node name="Arm" type="Node3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
-script = ExtResource("arm29")
+script = ExtResource("own59")
 side = 0
-forearm = Vector3(0, 0, 1)
-axis = Vector3(0, 1, 0)
-play = 0.0
+index = Vector2(-0.02, -0.28)
+middle = Vector2(0, -0.28)
+ring = Vector2(-0.02, -0.28)
+thumb = Vector3(-0.15, 0.1, -0.1)
+hold = Vector3(-0.025, 0, -0.085)
 follows = false
-elbow = Vector3(-0.33, -0.5, 0)
-sleeve_back = 0.09
-index = Vector2(0.12, 0.2)
-fingers = Vector2(0.12, 0.2)
-thumb = Vector3(0.1, 0, 0.1)
-hold = Vector3(0.845, -0.031, 0.004)
-

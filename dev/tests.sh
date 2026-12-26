@@ -9,7 +9,7 @@ D="isolated/save/Godot/app_userdata/Hearth & Haze"
 { go test6 save1 save; go test6 save2 save; echo "garbage [[[" > "$D/progress.cfg"; go test6 save3 save; } &
 { go test8 keep1 keep; go test8 keep2 keep; } &
 { go test9 skeep1 skeep; go test9 skeep2 skeep; } &
-each test15 figure motion ways reach ring seats ceiling arrival chimneys fireworks curios train slip dome shelf sky
+each test15 figure motion grasp ways reach ring seats ceiling arrival chimneys fireworks curios train slip dome shelf sky
 each test13 setup page keys texts
 each test12 rod catches keepsakes globe mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower
 each test11 lantern board meteors opening menu venom places wand ward small

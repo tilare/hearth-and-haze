@@ -15,6 +15,12 @@ def tree(tags=None):
     return BVHTree.FromPolygons(V, T)
 def front_at(tr, x, z):
     q = tr.ray_cast((x, -1, z), (0, 1, 0)); return None if q[0] is None else q[0][1]
+def lies_on(tags, deep=.35, far=-9):
+    """for hair that lies on something: how far forward its middle is, sunk in by a share of its thickness"""
+    tr = tree(tags)
+    def on(x, z, r):
+        q = [min([y for y in (front_at(tr, float(a)+d, float(b)+e) for d in (-.006, 0, .006) for e in (-.006, 0, .006)) if y is not None and y < -.06] or [np.nan]) for a, b in zip(x, z)]; q = np.array(q); i = np.arange(len(q)); g = ~np.isnan(q); q = np.interp(i, i[g], q[g]); q = np.convolve(np.pad(q, 1, 'edge'), (.25, .5, .25), 'valid'); return np.maximum(q, far)-r*(1-2*deep)
+    return on
 # ---- a belt around whatever is worn: the hull of the cloth at that height
 def girdle(z=.594, h=.034, m='leather', lift=.0035, puff=.0035, thick=.007):
     P = [v.co for ob, t, _ in kit.MADE if t == 'cloth' for v in ob.data.vertices if abs(v.co.z-z) < h/2+.004]; P = np.array([(p.x, p.y) for p in P]); c = A(0, .004); D = P-c; a = np.linspace(0, TAU, 361)[:-1]; N = np.stack([np.sin(a), -np.cos(a)], 1); H = np.array([(D@n).max() for n in N])

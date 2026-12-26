@@ -6,10 +6,10 @@ def run():
     for i in range(12): sew(robe, i*TAU/12+.1, .932, .0110, 'moon' if i % 2 else 'star5', lift=.003)
     medal(girdle(.594, .036))
     TAGS.append('cape')
-    m = cloth([(.880, .086, .076, .010), (.850, .108, .088, .014), (.790, .128, .094, .022), (.62, .150, .104, .034), (.40, .178, .122, .040), (.09, .205, .140, .046)], 9, .30, 8, .1, .006, .018); a = lambda v: 1.02+.42*ss(.05, .45, v)-.10*ss(.6, 1, v); g = open_cloth(m, a, lambda v: TAU-a(v), VS(170), 'deep', [(.985, .0046)], .0046, 300, .008, lining='night')
+    m = cloth([(.880, .086, .076, .010), (.850, .108, .088, .014), (.790, .128, .094, .022), (.62, .150, .104, .034), (.40, .178, .122, .040), (.09, .205, .140, .046)], 9, .30, 8, .1, .006, .018); a = lambda v: 1.02+1.00*ss(.14, .46, v)-.30*ss(.70, 1, v); g = open_cloth(m, a, lambda v: TAU-a(v), VS(170), 'deep', [(.985, .0046)], .0046, 300, .008, lining='night')
     r = np.random.default_rng(3); P0 = lambda u, v: m(u, v)
     for i in range(90):                 # stars on the lining, seen between body and mantle
-        v = r.uniform(.42, .95); u = (1 if i % 2 else -1)*r.uniform(1.40, 2.5); p = m(A(u), A(v))[0]; c = A(0, p[1]*0+.04, p[2]); d = unit(c-p); q = p+d*.012; solidball2(q, r.uniform(.0018, .0042), 'starlight')
+        v = r.uniform(.42, .95); u = (1 if i % 2 else -1)*r.uniform(float(a(np.float64(v)))+.10, 2.95); p = m(A(u), A(v))[0]; c = A(0, p[1]*0+.04, p[2]); d = unit(c-p); q = p+d*.012; solidball2(q, r.uniform(.0018, .0042), 'starlight')
     TAGS.pop()
     TAGS.append('collar')
     col = cloth([(.872, .100, .086, .008), (.902, .100, .094, .012), (.938, .140, .132, .020), (.985, .186, .176, .028)], 6, .10, 5, 0, .004, .006); w = lambda v: .80+.75*ss(.25, 1, v); open_cloth(col, w, lambda v: TAU-w(v), VS(60), 'deep', [(.985, .0042)], .0042, 200, .008, lining='night')

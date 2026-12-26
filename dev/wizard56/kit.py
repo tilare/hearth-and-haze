@@ -110,12 +110,12 @@ def lock(path, w, mat_='hair', flat=.55, up=(0, 1, 0), seed=0, grooves=3, root=.
     return tube(path, rf, mat_, 20, steps, flat=flat, up=up, shape=sh, tint=lambda T, a: (.80+.2*np.abs(np.sin(a*grooves+seed+1.6*T*np.sin(seed*7)))**.6)[:, None]*(.93+.07*math.sin(seed*13.7)), name='lock')
 # ---- hand: hangs along -Z, palm toward -X, thumb to the front (-Y)
 @tagged('hand')
-def hand(at, d, s=1.0, side=1, long=1.0, curl=.35, slim=1.0, front=(0, -1, 0), sleeve=None):
+def hand(at, d, s=1.0, side=1, long=1.0, curl=.35, slim=1.0, front=(0, -1, 0), cell=.0028):
     q = slim; J = []
     J.append(chain([(0, 0, .05), (0, 0, .0), (0, .0, -.03)], [.019*q, .017*q, .022*q]))
     J.append(ell((0, .001, -.045), (.017, .030*q, .036)))
     for y, l, r in ((-.021, .072, .0088), (.000, .080, .0092), (.021, .068, .0085)):
         l *= long; J.append(chain([(0, y, -.062), (-.006*curl*2, y*1.25, -.066-l*.42), (-.030*curl*2, y*1.35, -.066-l*.78), (-.060*curl*2, y*1.3, -.066-l)], [r*1.15*q, r*1.12*q, r*q, r*.9*q], 9))
     J.append(chain([(0, -.016, -.022), (-.006, -.040, -.040), (-.016, -.050, -.066), (-.024, -.050, -.066-.022*long)], [.0125*q, .0115*q, .0100*q, .0088*q], 8))
-    f = join(.011, J[0], J[1], J[5]); g = join(.0035, J[2], J[3], J[4]); F = join(.010, f, g); z = -unit(A(*d)); y = A(*front); y = -unit(y-z*(y@z)); x = np.cross(y, z); R = np.stack([x*side, y, z], 1); v = skin(F, (-.10, -.085, -.21), (.045, .06, .058), .0028)
+    f = join(.011, J[0], J[1], J[5]); g = join(.0035, J[2], J[3], J[4]); F = join(.010, f, g); z = -unit(A(*d)); y = A(*front); y = -unit(y-z*(y@z)); x = np.cross(y, z); R = np.stack([x*side, y, z], 1); v = skin(F, (-.10, -.085, -.21), (.045, .06, .058), cell)
     P = (v.v*s)@R.T+A(*at); T = v.f if np.linalg.det(R) < 0 else v.f[:, ::-1]; nails = ss(-.052, -.02, v.v[:, 2]); t = np.stack([1+0*nails, .86+.14*nails, .80+.20*nails], 1); mesh('hand', P, T, 'skin', None, t); return R
