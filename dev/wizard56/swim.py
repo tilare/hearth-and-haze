@@ -28,8 +28,8 @@ def run():
     f = push(f, lambda p: .0016*np.sin(p[:, 2]*95+np.sin(p[:, 0]*50)*1.4+p[:, 1]*30)*ss(.80, .70, p[:, 2])+.0010*np.sin(p[:, 0]*160+p[:, 2]*40)*ss(.52, .47, p[:, 2]))
     f = cut(.004, f, ell((0, -.030, .872), (.052, .070, .062)))                                   # the neckline
     f = cut(.003, f, lambda p: p[:, 2]-.386)
-    for s in (1, -1): d = unit(EL_-SH_)*A(s, 1, 1); q = (SH_*.55+EL_*.45)*A(s, 1, 1); f = cut(.003, f, lambda p, d=d, q=q, s=s: np.where(p[:, 0]*s > .07, -((p-q)@d), 1.))
-    g = skin(f, (-.15, -.10, .37), (.15, .09, .87), .0032); v, T = split(g.v, g.f[:, ::-1], np.arange(.385, .87, STRIPE)); z = v[T].mean(1)[:, 2]; TAGS.append('suit')
+    for s in (1, -1): d = unit(EL_-SH_)*A(s, 1, 1); q = (SH_*.55+EL_*.45)*A(s, 1, 1); f = cut(.003, f, lambda p, d=d, q=q, s=s: np.where((p[:, 0]*s > .07) & (p[:, 2] > .665), -((p-q)@d), 1.))          # only at the arm, or it slices the side off the shorts
+    g = skin(f, (-.15, -.10, .37), (.15, .09, .87), STRIPE/7.5); v, T = split(g.v, g.f[:, ::-1], np.arange(.385, .87, STRIPE)); z = v[T].mean(1)[:, 2]; TAGS.append('suit')          # seven and a half rows to a stripe: a stripe that begins right on a row leaves folded slivers
     mesh('suit', v, T, ['sock', 'sock2'], (np.floor((z-.385)/STRIPE).astype(int) % 2).tolist(), (.88+.24*noise3(v*70))[:, None]*A(1, 1, 1))
     # hems, and buttons down to the belly, two of which hold
     hem = lambda c, n, r, w: tube([c+w*(math.cos(k)*x+math.sin(k)*y) for k in np.linspace(0, TAU, 24, endpoint=False) for x, y in [frame(n)]], r, 'trim', 10, 60, closed=True, name='hem')

@@ -1,8 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_bed.res" id="made_aquarium_bed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_weed.res" id="made_aquarium_weed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/002.res" id="round_002"]
 [ext_resource type="Script" path="res://props/aquarium.gd" id="1_pbrae"]
 [ext_resource type="Shader" path="res://props/aquarium_glass.gdshader" id="20_ggw3c"]
@@ -125,7 +125,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
 
 [node name="Bed" type="MeshInstance3D" parent="Visual/Water" unique_id=1526326021]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_aquarium_bed")
 
 [node name="Weed" type="MeshInstance3D" parent="Visual/Water" unique_id=601623699]
 cast_shadow = 0

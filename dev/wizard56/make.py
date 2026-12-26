@@ -140,8 +140,8 @@ def suit_w(P):
     W = {}; z = P[:, 2]; x = P[:, 0]; a = ss(.058, .092, np.abs(x))*ss(.690, .745, z); g = (1-a)*(1-ss(.455, .560, z)); b = (1-a)*(1-ss(.455, .560, z)*0-(1-ss(.455, .560, z))); c = ss(.655, .745, z); s = ss(.575, .635, z)*(1-c); nk = ss(.850, .895, z)*.6
     put(W, 'chest', b*c*(1-nk)); put(W, 'neck', b*c*nk); put(W, 'spine', b*s); put(W, 'hips', b*(1-c-s))
     for n, w in arm_w(P).items(): put(W, n, w*a)
-    h = ss(.440, .540, z)*.7
-    for n, s_ in (('l', 1), ('r', -1)): me = ss(-.016, .016, x*s_); put(W, 'hips', g*me*h); put(W, 'upperleg.'+n, g*me*(1-h))
+    h = ss(.455, .540, z)*.7; w_ = .0002+.016*ss(.455, .485, z)          # below the crotch every point belongs to one leg, exactly like the skin
+    for n, s_ in (('l', 1), ('r', -1)): me = ss(-w_, w_, x*s_); put(W, 'hips', g*me*h); put(W, 'upperleg.'+n, g*me*(1-h))
     return W
 def bareleg_w(P):
     """leg and foot in one"""
@@ -170,7 +170,8 @@ def bare(S, group=''):
     """without what can never be seen"""
     P, N, T, C, I, t, name = S
     if t == 'arm': r, x = along(P, [SH, EL, WR]); r2, x2 = along(P, [q*A(-1, 1, 1) for q in (SH, EL, WR)]); T = T[(np.where(P[:, 0] > 0, x, x2)[T] > 1.72).any(1)]
-    if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[(x[T] < 1.75).all(1)]
+    if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[((x[T] < 1.75) & (x[T] > .30)).all(1)]
+    if t == 'bareleg': T = T[(P[T][:, :, 2] < .412).any(1)]          # what is inside the suit cannot come through it
     if t == 'head': T = T[(P[T][:, :, 2] < 1.115).any(1)]
     if group == 'Robe_Panel' and name == 'robe': q = P[T]; T = T[~((np.abs(q[:, :, 0]) < .046) & (q[:, :, 1] < 0) & (q[:, :, 2] > .200) & (q[:, :, 2] < .84)).all(1)]          # or it would show through the panel at every step
     return P, N, T, C, I, t, name
