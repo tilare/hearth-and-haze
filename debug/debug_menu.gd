@@ -102,6 +102,7 @@ func _build() -> void:
 	_add_section("Fishing")
 	_add_button("Something bites", func() -> void: get_tree().call_group(FishingRod.GROUP, "bite"))
 	_add_button("Next catch is a fish", func() -> void: get_tree().call_group(FishingRod.GROUP, "make_next_a_fish"))
+	_add_button("Add all fish", func() -> void: get_tree().call_group(Aquarium.GROUP, "fill"))
 
 	_add_section("Melodies and stars")
 	for file: String in ResourceLoader.list_directory(Lute.MELODIES_DIR):

@@ -3,6 +3,7 @@ extends Node3D
 ## A globe of water for whatever fish the valley gives up. Lean in to get to know them,
 ## and click to tap the glass, which they do not care for.
 
+const GROUP: StringName = &"aquarium"
 const FLIGHT_SECONDS: float = 3.6
 const ARCH: Vector3 = Vector3(0.0, 1.9, -5.6)
 const GATHER_SECONDS: float = 3.5
@@ -33,7 +34,8 @@ var _slosh: float = 0.0
 
 func _ready() -> void:
 	_bubble.hide()
-	Party.room.share(self, {&"tap": [TYPE_VECTOR3]})
+	add_to_group(GROUP)
+	Party.room.share(self, {&"tap": [TYPE_VECTOR3], &"fill": []}, [&"fill"])
 	for data: CatchData in CatchLibrary.of_kind(CatchData.Kind.FISH):
 		for index: int in Progress.count(data.count_key()):
 			_add(data, Vector3(0.1 * index, 0.0, 0.18))
@@ -105,12 +107,37 @@ func _on_tapped() -> void:
 	Party.room.ask(self, &"tap", [_lean.global_position])
 
 
-func perform(_action: StringName, args: Array, mine: bool) -> void:
+## For the debug menu: as many of every fish as there is room for.
+func fill() -> void:
+	Party.room.ask(self, &"fill")
+
+
+func perform(action: StringName, args: Array, mine: bool) -> void:
+	if action == &"fill":
+		_fill(mine)
+		return
 	_tap.play()
 	for one: Fish in fish:
 		one.startle(_water.to_local(args[0]))
 	if mine:
 		Events.happened.emit(&"glass_tapped")
+
+
+func _fill(mine: bool) -> void:
+	var added: int = 0
+	for data: CatchData in CatchLibrary.of_kind(CatchData.Kind.FISH):
+		while data.is_wanted():
+			Progress.add_to_count(data.count_key())
+			_add(data, Vector3(0.12, 0.0, 0.0).rotated(Vector3.UP, added * 2.4))
+			added += 1
+	if added == 0:
+		return
+	Codex.set_state(&"fish", true)
+	_splash.play()
+	_stir(MOST_SLOSH * 0.7, Vector3.RIGHT)
+	if mine:
+		Events.happened.emit(&"fish_kept")
+		Events.happened.emit(&"globe_full")
 
 
 func _on_bumped(push: Vector3, strength: float) -> void:

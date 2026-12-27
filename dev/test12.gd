@@ -100,6 +100,11 @@ func t_habits() -> void:
 		for i in range(0, sand.size(), 3): var hit = Geometry3D.ray_intersects_triangle(V3(x,.2,z), Vector3.DOWN, sand[i], sand[i+1], sand[i+2]); if hit != null: top = maxf(top, hit.y)
 		off = maxf(off, absf(top-crab.height(x,z)))
 	ok(off < .006, "the script knows the sand of the model %.4f" % off)
+func t_fill() -> void:
+	var g = N("Aquarium"); var most := 0; Pr.add_to_count("fish/goldfish"); g._add(Lib.find(&"goldfish"), V3(0,.1,0))
+	for d in Lib.of_kind(2): most += d.most
+	main.get_node("DebugMenu").press("Add all fish"); await secs(1.0); ok(g.fish.size() == most, "all %d fish, those already there included" % most); ok(Lib.of_kind(2).all(func(d): return Pr.count(d.count_key()) == d.most), "and counted"); ok(K.holds(&"fish"), "the cat knows")
+	main.get_node("DebugMenu").press("Add all fish"); await secs(.3); ok(g.fish.size() == most, "never more than fit")
 func t_mirror() -> void:
 	var m = N("Mirror"); var cam = pl._camera; var h = pl.get_node("Head"); var g = m.get_node("%Glass"); pl.set_physics_process(false); pl.set_process(false); var worst := 0.0; var frame: Transform3D = g.global_transform.orthonormalized(); var tried := 0
 	for eye in [V3(0,.5,1.5),V3(.8,.4,2.5),V3(-.9,-.6,1.0),V3(.2,.5,4)]:

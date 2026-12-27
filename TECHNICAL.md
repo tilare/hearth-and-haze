@@ -407,7 +407,7 @@ A rod on the balcony railing. A cast tears open a portal in the air, to a world 
 - `fishing/catch_data.gd`, files in `fishing/catches/` (40), models in `fishing/models/`, hanging from their origin. Kinds: ODD (20, thrown back), KEEPSAKE (8, once each), FISH (12; `most` of a kind fit the aquarium). `needs`, `any_of` (codex states) and `effect` (a trip) decide when it may bite.
 - `fishing/catch_library.gd` decides: the first catch ever is the left boot; a fish with a share of 0.17, at the latest after 8 others (`PATIENCE`, saved as `fishless`); a keepsake 0.22; odd things do not return before 9 others. Fish that need this very moment come first. Once there is no room left, fish are let go with a remark.
 - `Events.catch_landed(data, from)` sends it off. A `fishing/keepsake.gd` node (all in `fishing/keepsakes.tscn`) hides its child until it was caught, then lets it float in through the arch. `fishing/small_cloud.gd` rains into the aquarium, `fishing/weathervane.gd` follows `Wind`.
-- States `line_out`, `bite`; moments `caught:<id>`, `caught_odd`, `caught_fish`, `keepsake`, `keepsakes_all`. Saved: discoveries `catch/<id>`, counts `fish/<id>`. A line that is out is not saved. F1 has "Something bites" and "Next catch is a fish".
+- States `line_out`, `bite`; moments `caught:<id>`, `caught_odd`, `caught_fish`, `keepsake`, `keepsakes_all`. Saved: discoveries `catch/<id>`, counts `fish/<id>`. A line that is out is not saved. F1 has "Something bites", "Next catch is a fish" and "Add all fish" (fills the aquarium for good, for everybody in company; the action `fill` is for the host alone).
 - Sounds: jobs `fishing` and `globe` in `dev/audio.js`.
 
 ## 30. Aquarium

@@ -1359,7 +1359,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `POUR_SECONDS = 1.9`, `MOVE_SECONDS = 0.45`, `ASH_PER_JOINT = 0.18`, `VENOM_SECONDS = 2.2`
 
 **`aquarium.gd`** Aquarium < Node3D: A globe of water for whatever fish the valley gives up. Lean in to get to know them, and click to tap the glass, which they do not care for.
-- Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`
+- Methods: `fill() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`
 - State: `fish: Array[Fish]`
 - Tuning: `FLIGHT_SECONDS = 3.6`, `GATHER_SECONDS = 3.5`, `SLOSH_SECONDS = 4.0`, `MOST_SLOSH = 0.22`
 
