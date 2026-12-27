@@ -433,3 +433,50 @@ func t_looks() -> void:
 	await both("and gone", func(): return body.state.stars < .01 and not T.is_active())
 	if not host: P.leave(); ok(await alone(), "home"); ok(not N("Wardrobe").swims, "dressed at home, as they left")
 	else: await until(func(): return P.members.size() == 1)
+# A match of chess between a host and a visitor, watched by one who comes late.
+func sq(n: String) -> int: return "abcdefgh".find(n[0]) + 8*(int(n[1])-1)
+func click71(b, n: String) -> void: b._pointer = Vector2(b.place_of(sq(n)).x, b.place_of(sq(n)).z); b._refresh_marks(); await secs(.05); b._confirm(); await secs(.12)
+func go71(b, n: String) -> void: await click71(b, n.left(2)); await click71(b, n.right(2))
+func stands(b, n: String, who: String) -> bool: var p = b._standing.get(sq(n)); return p != null and str(p.name).begins_with(who) and p.get_meta("square") == n and p.position.distance_to(b.place_of(sq(n))) < .002
+func t_chess() -> void:
+	var host := role == "host"; var here := func(n: int) -> bool: return P.members.size() == n and P.guests().size() == n-1
+	if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	elif role == "v1": ok(await go_in(), "came in")
+	else: await marked("moves_done", 60.0); ok(await go_in(), "came in late")
+	var b = N("Chessboard"); var own = b._white if host else b._black; var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var lean = b._lean; var use = b.get_node("Interactable")
+	if role != "v2":
+		if host: own.interactable.interact(); await secs(2.0); ok(b.game == null, "alone on a cushion nothing begins")
+		await step("sit"); if not host: ok(b._white.interactable.taken, "White is taken"); own.interactable.interact()
+		await both("a match", func(): return b.is_on() and K.holds(&"chess"), 8.0); await secs(3.0); ok(b._standing.size() == 32 and stands(b,"e1","WhiteKing") and stands(b,"d8","BlackQueen") and stands(b,"a2","WhitePawn") and stands(b,"h8","BlackRook2"), "all 32 at home"); ok(seen.count("chess_begun") == int(host), "counted once")
+		use.interact(); await secs(.8); ok(lean.active, "leans in from the cushion"); ok(b._my_seat() == own and b._is_my_turn() == host, "White begins"); await step("lean")
+		if not host: await go71(b,"e7e5"); ok(b.game.moves.is_empty() and b._lifted == -1, "Black has to wait"); P.room.ask(b, &"move", [0, b.game.move_of(sq("e7"),sq("e5"))]); P.room.ask(b, &"begin"); P.room.ask(b, &"give_up", [true]); P.room.ask(b, &"move", [0, b.game.move_of(sq("e2"),sq("e4"))]); await secs(.5); ok(b.game.moves.is_empty() and b.is_on(), "however loudly they ask")
+		await step("cheat")
+		if host: await click71(b,"e2"); ok(b._lifted == sq("e2") and b._targets.size() == 2, "lifted"); await click71(b,"e5"); ok(b._lifted == -1 and b.game.moves.is_empty(), "not there"); await go71(b,"f2f3")
+		await both("one move", func(): return b.game.moves.size() == 1 and stands(b,"f3","WhitePawn6"))
+		if not host: await go71(b,"e7e5")
+		await both("two moves", func(): return b.game.moves.size() == 2 and stands(b,"e5","BlackPawn5"))
+		# a break: Black gets up, and nothing moves until they are back
+		if not host: lean.leave(); await secs(.8); me().get_up(); await secs(1.5)
+		await both("a break", func(): return not b.both_seated() and b.is_on()); if host: await go71(b,"g2g4"); ok(b.game.moves.size() == 2 and b._lifted == -1, "the match waits")
+		await step("waits"); if host: mark("moves_done")
+	await all3("three of us", func(): return here.call(3), 40.0); await secs(.5); await all3("same board", func(): return b.is_on() and b.game.moves.size() == 2 and stands(b,"e5","BlackPawn5") and stands(b,"f3","WhitePawn6") and b._standing.size() == 32)
+	if role == "v2": use.interact(); await secs(.8); ok(lean.active and b._my_seat() == null, "one can watch"); await go71(b,"g2g4"); ok(b._lifted == -1, "but only watch")
+	if role == "v1": own.interactable.interact(); await secs(1.5); ok(own.occupied, "back again"); use.interact(); await secs(.8); ok(lean.active, "and leaning in")
+	await all3("goes on", func(): return b.both_seated() and b.is_on() and b.game.moves.size() == 2)
+	if host: await go71(b,"g2g4")
+	await all3("third move", func(): return b.game.moves.size() == 3 and stands(b,"g4","WhitePawn7")); seen.clear()
+	if role == "v1": await go71(b,"d8h4")
+	await all3("mate", func(): return b.game.reason == &"mate" and b.game.result == 2 and not K.holds(&"chess") and stands(b,"h4","BlackQueen")); ok(seen.count("chess_mate") == int(role == "v1"), "to whoever did it"); await secs(1.6); ok(b.game != null and not b.is_on(), "it stays there as it ended")
+	# another one, given up by holding the king
+	if role == "v1": lean.leave(); await secs(.8); me().get_up(); await secs(2.6); own.interactable.interact()
+	await all3("another match", func(): return b.is_on() and b.game.moves.is_empty() and b._standing.size() == 32, 14.0); await secs(3.0)
+	if host:
+		if not lean.active: use.interact(); await secs(.8)
+		Input.action_press("use_item"); await click71(b,"e1"); await secs(.8); ok(b.is_on() and b._holding > .5, "holding"); Input.action_release("use_item"); await secs(1.5); ok(b.is_on() and b._holding < 0, "let go, nothing happened"); b._put_down(); Input.action_press("use_item"); await click71(b,"e1"); await secs(2.2); Input.action_release("use_item")
+	await all3("given up", func(): return b.game.reason == &"given_up" and b.game.result == 2); await secs(.8); ok(absf(b._standing[sq("e1")].basis.y.y) < .2, "the king lies"); await all3("lying", func(): return true)
+	if role == "v2": P.leave(); ok(await alone(), "home"); ok(N("Chessboard").game == null, "the old game at home"); mark("v2_out"); return
+	await marked("v2_out", 40.0); await until(func(): return here.call(2)); ok(b.game != null, "two are company enough"); await step("two")
+	if not host: P.leave(); ok(await alone(), "home"); ok(N("Chessboard").game == null and not K.holds(&"chess"), "the old game at home"); return
+	ok(await until(func(): return b.game == null, 30.0), "alone: the match is gone"); await secs(2.0); var wrong := []; var fresh = load("res://props/chessboard.tscn").instantiate()
+	for p in b._pieces.get_children(): var o = fresh.get_node("Visual/Pieces/"+str(p.name)); if not p.transform.is_equal_approx(o.transform) or p.mesh != o.mesh or p.get_meta("square") != o.get_meta("square"): wrong.append(p.name)
+	fresh.free(); ok(wrong.is_empty(), "every piece back in the Immortal Game %s" % str(wrong)); ok(not K.holds(&"chess") and use.id == &"chessboard" and not lean.active, "as if nothing had been"); ok(P.stage == P.Stage.HOSTING, "and the tower still open")

@@ -475,3 +475,45 @@ func t_chronicle() -> void:
 	b._lean.interactable.interact(); await secs(1.6); ok(b._page == page and "foretold" in seen and not b._is_news, "and one reads it there"); b._lean.leave(); K.set_state(&"passer:witch", false); await secs(1.2)
 	b._idle(); await secs(1.3); ok(b._page == page+2, "leafs about by itself"); Pr.saving.emit(); ok(int(Pr.recall("book_page", 0)) == b._page, "the page is remembered"); ok(b._open.render_target_update_mode in [SubViewport.UPDATE_ONCE, SubViewport.UPDATE_DISABLED], "nothing drawn while nothing changes")
 	var perch = N("RavenPerch"); perch.call_raven(); await secs(.1); ok(K.holds(&"raven_coming"), "the raven is on its way"); await secs(14.0); ok(K.holds(&"raven_here") and not K.holds(&"raven_coming"), "and there")
+# The rules of chess: positions counted against the known numbers, and every way a match can end.
+func fen71(text: String) -> RefCounted:
+	var g = load("res://props/chess/chess_game.gd").new(); var p := text.split(" "); g.board.fill(0); g._seen.clear(); var at := 56
+	for ch in p[0]:
+		if ch == "/": at -= 16
+		elif ch.is_valid_int(): at += int(ch)
+		else: var k: int = "pnbrqk".find(ch.to_lower())+1; g.board[at] = k if ch == ch.to_upper() else -k; at += 1
+	g.white_moves = p[1] == "w"; g.castling = 0
+	for ch in p[2]: if ch != "-": g.castling |= 1 << "KQkq".find(ch)
+	g.passant = -1 if p[3] == "-" else "abcdefgh".find(p[3][0]) + 8*(int(p[3][1])-1); g._seen[g._position()] = 1; return g
+func count71(g, deep: int) -> int:
+	var n := 0
+	for from in 64:
+		for to in g.targets_of(from):
+			for kind in (g.PROMOTIONS if g.promotes(from,to) else [0]):
+				if deep == 1: n += 1; continue
+				var was := [g.board,g.white_moves,g.castling,g.passant,g.quiet,g._seen.duplicate()]; g.play(g.move_of(from,to,kind)); n += count71(g,deep-1)
+				g.board = was[0]; g.white_moves = was[1]; g.castling = was[2]; g.passant = was[3]; g.quiet = was[4]; g._seen = was[5]; g.result = 0; g.reason = &""; g.moves.resize(g.moves.size()-1)
+	return n
+func sq71(n: String) -> int: return "abcdefgh".find(n[0]) + 8*(int(n[1])-1)
+func play71(g, line: String) -> bool:
+	for m in line.split(" "): if not g.play(g.move_of(sq71(m.left(2)), sq71(m.substr(2,2)), "?pnbrq".find(m[4]) if m.length() > 4 else 0)): print("REFUSED ", m); return false
+	return true
+func t_chessrules() -> void:
+	var G = load("res://props/chess/chess_game.gd"); ok(count71(G.new(),3) == 8902, "8902 ways to begin")
+	for q in [["r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -",2,2039],["8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -",3,2812],["r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq -",2,264],["rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ -",2,1486]]:
+		var n := count71(fen71(q[0]),q[1]); ok(n == q[2], "%d positions, %d known" % [n,q[2]])
+	var g = G.new(); ok(play71(g,"f2f3 e7e5 g2g4 d8h4") and g.result == 2 and g.reason == &"mate" and not g.is_legal(G.move_of(sq71("a2"),sq71("a3"))), "fool's mate, and nothing after it")
+	g = fen71("7k/5Q2/8/8/8/8/8/K7 w - -"); g.play(G.move_of(sq71("f7"),sq71("f6"))); ok(g.is_open() and g.is_in_check(), "check"); g = fen71("7k/8/5Q2/8/8/8/8/K7 w - -"); g.play(G.move_of(sq71("f6"),sq71("f7"))); ok(g.reason == &"stalemate" and g.result == 3, "stalemate")
+	g = G.new(); ok(play71(g,"g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1") and g.is_open() and play71(g,"f6g8") and g.reason == &"repeated", "three times the same")
+	g = fen71("7k/8/8/8/8/8/6p1/K6B w - -"); g.play(G.move_of(sq71("h1"),sq71("g2"))); ok(g.reason == &"material", "too little left"); g = fen71("7k/8/8/8/8/8/8/K6R w - -"); g.quiet = 99; g.play(G.move_of(sq71("h1"),sq71("g1"))); ok(g.reason == &"fifty", "fifty quiet moves")
+	g = fen71("4k3/P7/8/8/8/8/8/4K3 w - -"); ok(not g.is_legal(G.move_of(sq71("a7"),sq71("a8"))) and not g.is_legal(G.move_of(sq71("a7"),sq71("a8"),6)) and g.is_legal(G.move_of(sq71("a7"),sq71("a8"),2)), "a pawn has to become something, but no king"); var fine := true
+	for m in [-1,-99999,4096*9,1<<40,9223372036854775807]: fine = fine and not g.is_legal(m)
+	ok(fine, "nonsense is refused")
+	var sent := {}; for who in ["skull","toad","raven"]: for l in load("res://characters/data/%s.tres" % who).lines: if str(l.topic).begins_with("chess_"): sent[str(l.topic)] = 1
+	ok(sent.keys().all(func(t): return t in ["chess_begun","chess_queen_taken","chess_promoted","chess_check","chess_mate","chess_given_up","chess_draw"]) and sent.size() == 7, "a word for every moment")
+	var b = N("Chessboard"); b._interactable.interact(); await secs(.4); ok(pl.state == 0 and not b._lean.active and b.game == null, "alone, only a remark"); b.game = G.new(); b._set_up(false); var over := 0
+	for line in ["e2e4","d7d5","e4d5","d8d5","b1c3","d5c5","d2d4","c5d4","d1d4"]: var m: int = G.move_of(sq71(line.left(2)), sq71(line.right(2))); b._carry_out(m, true); b.game.play(m); await secs(.05)
+	await secs(2.0); var all = b._pieces.get_children()
+	for i in all.size(): for k in i: over += int(all[i].position.distance_to(all[k].position) < .034)
+	ok(over == 0 and b._standing.size() == 28, "none stands in another"); for n in b._standing: ok(signi(b.game.board[n]) == (1 if b._is_white(b._standing[n]) else -1), "board and rules agree on " + G.name_of(n)) if signi(b.game.board[n]) != (1 if b._is_white(b._standing[n]) else -1) else null
+	var h = main.get_node("Hud"); E.lean_requested.emit(b._lean); await secs(.8); E.lean_described.emit("Your move"); E.remarked.emit("Skull:  Ha."); await secs(.2); ok(h._lean_text.text == "Skull:  Ha." and h._remark.modulate.a < .05, "one hears the skull while leaning in"); await secs(5.0); ok(h._lean_text.text == "Your move", "then it is about the match again")

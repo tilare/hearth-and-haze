@@ -31,7 +31,7 @@ The original brief was deleted by the user; the decisions below replace it.
 9. Polish pass, in three parts, each ending with feedback from the user:
    - Part 1, furnishings, lighting, balcony and valley: **built**; then, by request: covered balcony with rocking chair and hand-lit lantern, second window by the hammock, technical document: **built**; then rain kept out of the balcony, snow patch removed, kitchen with tea: **built, waiting for feedback**
    - By request: magic lantern for YouTube, stars in the Star Tincture bottles, meteor shower, decorative chessboard: **done, sound approved**
-   - Undecided: whether the chessboard becomes playable. Foods for the kitchen cabinet: later, "forget about foods for now"
+   - Foods for the kitchen cabinet: later, "forget about foods for now"
    - Part 2, better smoke shapes, small reactions (things respond when bumped), smoother animation: **built, waiting for feedback**
    - Part 3, opening and menus: **built, feedback applied** (Fullscreen setting). The full check was dropped by the user. With this the original roadmap is complete; next come new ideas, chosen by the user
    - By request: thinner room haze, rarer raven, Toad Nectar became Toad Venom with a breakthrough: **built, waiting for feedback**
@@ -68,6 +68,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request: nothing to use from aboard the train, gestures and dances on a wheel (Q, 49 in `TECHNICAL.md`), sitting no longer speeds up time, palms outward behind the back: **built, waiting for feedback**; then applause with hands that meet and recorded claps: **built, waiting for feedback**; records no longer set the beat of dances, by request. Offered, undecided: seeing oneself from outside while dancing
    - By request: the Grimoire as a picture book (16 in `TECHNICAL.md`): 58 pictures in seven chapters and "Lately", colored tabs, a quill as pointer, 36 former entries as notes in the margin, 5 cut: **"excellent, I love it"**
    - By request: the self-turning book writes a novel about The Wizard in place of riddles (50 in `TECHNICAL.md`), on a new lectern the user chose from three (tree, lectern, **a mix of both**): **built, waiting for feedback**
+   - By request: the chessboard can be played in company (25 in `TECHNICAL.md`): both seated, a break by getting up, never saved, the Immortal Game returns once the host is alone; not wanted: playing alone, draws by agreement: **built, waiting for feedback**
    - Addons were looked into on 2026-12-27: none are needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat). Offered, undecided: a soft stone echo for the tower with Godot's own reverb
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
@@ -106,6 +107,7 @@ Run from Git Bash. They use a temporary save in `dev/isolated/`, never the real 
 - `bash dev/dn.sh <robe> <dances>` strips of dances into `dev/a.jpg`, with `ACT=back` or `front` gestures (49 in `TECHNICAL.md`)
 - The Grimoire (16 in `TECHNICAL.md`): `python dev/book69.py` writes all its words, `bash dev/pics69.sh [names]` photographs its pictures, `bash dev/made36.sh book` tabs and quill; pictures with `SHOT=shot69`: `book69 <time> <chapter>`, `fresh69 <time>`, `odd69 <sit|tiny|mirror>`
 - The self-turning book (50 in `TECHNICAL.md`): `python dev/chronicle70.py` writes all its words, `bash dev/made36.sh lectern` and `python dev/lectern70.py` model and scenes; pictures with `SHOT=shot70`
+- Chess (25 in `TECHNICAL.md`): `bash dev/pair.sh chess`, `bash dev/some.sh test15 chessrules`, model `bash dev/made36.sh chess`, pictures with `SHOT=shot71`
 - `python dev/doc.py`: rewrites `TECHNICAL_REFERENCE.md` and checks both documents (`--check` only checks; last step of `tests.sh`).
 - `node dev/smoke.js` bakes the smoke volumes, `bash dev/smoke.sh [time]` photographs every shape. `python crop.py out.jpg <columns> <name:x:y:w>` cuts details out of screenshots.
 - `look.sh` makes the standard sheets: `a.jpg` room, `b.jpg` light, `c.jpg` valley.
@@ -178,7 +180,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Moon Caps | As small as whoever lives behind the small door |
 | Passers-by | Dragon by day, far away; witch by night, of normal size and closer; every 3 to 8 minutes |
 | Skull voice | `hollow` |
-| Chessboard | Decoration for now, perhaps playable later |
+| Chessboard | Played only in company, by two on the cushions; getting up interrupts it; gone when the host is alone; hold the click on the king to give up; no clock, score or offered draws |
 | Telescope | Connect stars freely; matching a hidden pattern unlocks it |
 | Settings | Five tabs: Display, Graphics, Sound, Controls, Comfort (40 in `TECHNICAL.md`); upscaling off until chosen; NVIDIA's files only through the button, after everybody's own consent |
 | Choosing in close-ups | W/S the row, A/D or wheel what is in it, click does it; the same wherever there is more than one list |

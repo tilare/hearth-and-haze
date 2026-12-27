@@ -21,6 +21,10 @@ var _note_tween: Tween
 var _focused: Interactable
 var _seated: bool = false
 var _leaning: bool = false
+## What a close-up says about itself, while a remark takes its place.
+var _described: String = ""
+var _hears: bool = false
+var _heard_tween: Tween
 var _reading: bool = false
 var _adrift: bool = false
 var _note_waits: bool = false
@@ -42,7 +46,7 @@ var _at_ease: bool = false
 @onready var _note_sound: AudioStreamPlayer = %NoteSound
 @onready var _lean_panel: Control = %LeanPanel
 @onready var _lean_text: RichTextLabel = %LeanText
-@onready var _lean_hint: Label = %LeanHint
+@onready var _lean_hint: KeyText = %LeanHint
 @onready var _lean_rows: LeanRows = %LeanRows
 @onready var _get_up_text: String = _seat_hint.text
 @onready var _note_text: String = _note.text
@@ -116,10 +120,11 @@ func _on_focus_changed(interactable: Interactable) -> void:
 
 ## The ring around the key closes while it is held down.
 func _on_hold_changed(share: float) -> void:
+	var line: KeyText = _lean_hint if _leaning else _prompt
 	if share >= 1.0:
-		_prompt.complete_ring()
+		line.complete_ring()
 	else:
-		_prompt.ring = share
+		line.ring = share
 
 
 func _on_seated_changed(seat: Seat) -> void:
@@ -131,6 +136,11 @@ func _on_lean_changed(lean: LeanIn) -> void:
 	_leaning = lean != null
 	_lean_panel.visible = _leaning
 	_lean_rows.visible = _leaning and lean.has_rows
+	_hears = _leaning and lean.hears
+	if _heard_tween:
+		_heard_tween.kill()
+	_lean_hint.ring = 0.0
+	_lean_hint.ringed = lean.ringed if lean else -1
 	if lean:
 		_lean_hint.text = KeyNames.fill(lean.hint)
 		# The panel takes the place of whatever was being said.
@@ -141,8 +151,24 @@ func _on_lean_changed(lean: LeanIn) -> void:
 
 
 func _on_lean_described(text: String) -> void:
+	_described = text
+	if not (_heard_tween and _heard_tween.is_running()):
+		_write_lean_text(text)
+
+
+func _write_lean_text(text: String) -> void:
 	_lean_text.text = text
 	_lean_text.visible = text != ""
+
+
+## Said by somebody else during a close-up. What it is about returns afterwards.
+func _overhear(text: String) -> void:
+	if _heard_tween:
+		_heard_tween.kill()
+	_write_lean_text(text.replace("[", "[lb]"))
+	_heard_tween = create_tween()
+	_heard_tween.tween_interval(REMARK_SECONDS)
+	_heard_tween.tween_callback(func() -> void: _write_lean_text(_described))
 
 
 func _on_reading_changed(reading: bool) -> void:
@@ -239,6 +265,9 @@ func _refresh_seat_hint() -> void:
 ## News of the room does not reach whoever is elsewhere.
 func _on_remarked(text: String) -> void:
 	if _adrift or _reading or Party.shown.is_echo:
+		return
+	if _hears:
+		_overhear(text)
 		return
 	_remark.text = text
 	_tween = _flash(_remark, _tween, REMARK_SECONDS)

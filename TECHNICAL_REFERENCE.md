@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
-| `hold_changed(share: float)` | interactor.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
@@ -41,7 +41,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `lean_requested(lean: LeanIn)` | lean_in.gd | player.gd |
 | `lean_ended` | lean_in.gd | player.gd |
 | `lean_changed(lean: LeanIn)` | player.gd | talker.gd, hands.gd, interactor.gd, emote_wheel.gd, hud.gd |
-| `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
+| `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
 | `lean_listed(rows: Array[LeanRow], chosen: int)` | hourglass.gd, record_crate.gd, wardrobe.gd | hud.gd |
 | `trip_started(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, trip_sound.gd |
 | `trip_peaked(trip: TripData)` | trips.gd | codex.gd |
@@ -177,6 +177,7 @@ Discoveries are ids in the list `progress/found`:
 | props/bottle_ship.gd | `&"bottle_whale"`, `&"ship_blown"` |  |
 | props/bottled_storm.gd | `&"storm_let_go"`, `&"storm_fed"` |  |
 | props/cat.gd | `&"cat_moved"`, `&"cat_on_lap"`, `&"cat_hunted"`, `&"cat_petted"` |  |
+| props/chessboard.gd | `&"chess_begun"`, `&"chess_queen_taken"`, `&"chess_promoted"`, `&"chess_check"`, `&"chess_draw" if game.result == ChessGame.Result.DRAW else StringName("chess_" + game.reason)` | `&"chess"` |
 | props/crystals.gd | `&"crystal_rung"` |  |
 | props/fireplace.gd | `&"fire_lit" if lit else &"fire_out"` |  |
 | props/hot_tub.gd | `&"duck_squeezed"`, `&"tub_splash"`, `&"tub_soaked"` | `&"tub_warm"` |
@@ -482,10 +483,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `raven.tres` | title: Raven; 66 lines; topics: bumped:perch, caught_fish, caught_odd, chat, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 69 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
-| `skull.tres` | title: Skull; 137 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 100 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 146 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 108 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
@@ -1140,6 +1141,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`bump.gd`** Bump < Node3D: Put under anything solid that should notice being walked into. It rocks, things on it rattle, and it makes a small noise. A heavy landing nearby only rattles it.
 - Exports: `body: Node3D`, `target: Node3D`, `rocks_body_meshes: bool = false`, `tilt: float = 1.2`, `rattles: Array[Node3D] = []`, `rattling_groups: Array[Node3D] = []`, `sound: AudioStream`, `volume_db: float = -14.0`, `moment: StringName`
+- Methods: `rest_at(thing: Node3D, turn: Vector3) -> void`
 - Tuning: `ROCKING = 15.0`, `SETTLING = 6.0`, `SHAKE_SECONDS = 0.8`, `SHAKE_ANGLE = 0.07`, `USUAL_SPEED = 2.1`, `LANDING_REACH = 2.6`, `LANDING_SPEED = 4.0`, `SOUND_GAP = 0.3`
 
 **`interactable.gd`** Interactable < Area3D: Makes its parent usable. Add as a child with a collision shape slightly larger than the parent's solid shapes, so the player's ray reaches it first.
@@ -1153,9 +1155,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `is_away() -> bool`, `request() -> void`, `is_used() -> bool`, `set_taken(taken: bool) -> void`, `give() -> void`, `receive() -> void`
 
 **`lean_in.gd`** LeanIn < Node3D: A close-up on something. The player's eyes move to this node and look along its -Z, and the mouse, the wheel, A/D and click go to the prop instead of the player. The node may move while in use.
-- Exports: `interactable: Interactable`, `hint: String`, `fov: float = 52.0`, `from_seat: bool = false`, `only_one: bool = false`, `has_rows: bool = false`
+- Exports: `interactable: Interactable`, `hint: String`, `fov: float = 52.0`, `from_seat: bool = false`, `only_one: bool = false`, `has_rows: bool = false`, `hears: bool = false`, `ringed: int = -1`
 - Methods: `is_used() -> bool`, `set_taken(taken: bool) -> void`, `leave() -> void`, `handle_input(event: InputEvent) -> void`
-- State: `active: bool`
+- State: `refusal: Callable`, `active: bool`
 
 **`lean_row.gd`** LeanRow < RefCounted: One row of the list beside a close-up: what it is about, and what is chosen in it.
 - State: `title: String`, `value: String`, `index: int`, `count: int`, `is_pending: bool`
@@ -1285,14 +1287,14 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
 - Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `start_anew() -> void`, `own_player() -> Player`, `heads() -> Array[Vector3]`, `nearest_eyes(place: Vector3) -> Vector3`, `others_see(place: Vector3) -> bool`, `path_of(node: Node) -> String`, `find(path: String) -> Node`, `shared_seconds() -> float`, `anyone_dances() -> bool`, `push_at(place: Vector3) -> Vector3`
 - State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`
-- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 7`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
+- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 8`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
 
 **`presence.gd`** (no class) < Node: What friends see on Discord: that somebody is here, where they sit, the hour, the weather and how many wizards there are. Never the code of the tower, and nothing about beer, smoke or trips. Only while the game is played, not in tests, and only if the setting allows it.
 - Methods: `is_wanted() -> bool`, `describe() -> Dictionary`
 - Tuning: `LOOK_SECONDS = 5.0`
 
 **`shared_room.gd`** SharedRoom < Node: Keeps one room the same on every computer. The host decides, everybody performs. A prop registers with share() and names its actions. Then ask(prop, action, args) something happens to the room: the host says when, and all perform it tell(prop, action, args) it already happened here, and the others follow and the prop has perform(action, args, mine). Only the one who did it gets remarks and moments for the Grimoire, hence `mine`. Alone, ask() is a plain call and tell() is nothing. Optional: may(action, args, who) refuses on the host; shared_state() and take_state(state) for what is not in the save; drift() and follow(state) for numbers that creep apart. What exists only once (seats, lute, rod, can, some close-ups) is claimed before it is used.
-- Methods: `share(prop: Node, actions: Dictionary, reserved: Array[StringName] = []) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
+- Methods: `share(prop: Node, actions: Dictionary, reserved: Array[StringName] = []) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `holder_of(user: Node) -> int`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
 - Tuning: `DRIFT_SECONDS = 2.0`, `CLAIM_SECONDS = 2.0`, `LONGEST_TEXT = 400`, `MOST_ENTRIES = 1000`, `MOST_WAITING = 500`
 
 **`shown.gd`** Shown < Node: What wizards see and hear of each other in a single moment: a breath of smoke, a note, a spell, a stumble, a joint handed over. Whatever lasts (walking, sitting, holding) is in WizardState. Things that touch the room (steps, notes, melodies, bumps) are sent through Events again on the other computers, with `is_echo` set. Then furniture rattles and candles answer, but no remark appears and the Grimoire counts nothing, because somebody else did it.
@@ -1478,7 +1480,19 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `awake: float`, `content: float`, `on_lap: bool`
 - Tuning: `MOVE_GAP = Vector2(80.0, 200.0)`, `RETRY_SECONDS = 4.0`, `PRIVACY = 1.3`, `LAP_AFTER = 25.0`, `ON_ROBE = Vector2(0.24, 0.14)`, `CALM_HASTE = 3.0`, `LAP_PATIENCE = 25.0`, `HOP_SECONDS = 0.75`, `HOP_HEIGHT = 0.55`, `SMOKE_SIGHT = 4.5`, `PAW_REACH = 0.95`, `AWAKE_SECONDS = 6.0`, `STROKE_SECONDS = 1.35`, `REACH_SECONDS = 0.5`, `WITHDRAW_SECONDS = 0.5`, `SCRATCH_EVERY = 3`, `SCRATCH_SECONDS = 0.9`, `SCRATCH_SIZE = 0.011`, `FIRST_STROKE_AFTER = 0.4`, `STROKE_FROM = 0.225`, `STROKE_TO = -0.22`, `STROKE_SIDE = 0.035`, `ENOUGH_STROKES = 12`, `THEIR_NEXT = 5.0`, `CONTENT_PER_STROKE = 0.3`, `CONTENT_SECONDS = 40.0`, `SILENT_DB = -50.0`, `PURR_DB = -16.0`
 
-**`chessboard.gd`** Chessboard < Node3D: A game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. Only to look at for now. Every piece is its own node and knows its square (metadata "square", empty when taken), so it could be played one day. There is a cushion on either side to sit on.
+### `props/chess/`
+
+**`chess_game.gd`** ChessGame < RefCounted: The rules of chess and one match, without a board to look at. A square is a number: its file from 0 (a) plus eight times its rank from 0 (1). A move is one number too, so it is easily sent.
+- Methods: `move_of(from: int, to: int, promoted: Kind = Kind.NONE) -> int`, `from_of(move: int) -> int`, `to_of(move: int) -> int`, `promoted_of(move: int) -> int`, `name_of(square: int) -> String`, `is_open() -> bool`, `is_of(square: int, white: bool) -> bool`, `king_of(white: bool) -> int`, `is_in_check() -> bool`, `targets_of(from: int) -> PackedInt32Array`, `promotes(from: int, to: int) -> bool`, `is_legal(move: int) -> bool`, `taken_by(move: int) -> int`, `rook_with(move: int) -> int`, `play(move: int) -> bool`, `give_up(white: bool) -> void`
+- State: `board: PackedInt32Array`, `white_moves: bool`, `castling: int`, `passant: int`, `quiet: int`, `moves: PackedInt32Array`, `result: Result`, `reason: StringName`
+- Tuning: `SIDE = 8`, `SQUARES = 64`, `NOWHERE = -1`, `KING_FILE = 4`, `QUIET_LIMIT = 100`, `REPEATS = 3`, `ALL_CASTLING = 15`
+
+### `props/`
+
+**`chessboard.gd`** Chessboard < Node3D: Alone, a game somebody left standing: Anderssen against Kieseritzky, London 1851, after the last move. In company, a real one: as soon as two wizards sit on the two cushions, the pieces float to where they begin. Whoever gets up only interrupts it. It lasts as long as the company does, is never saved, and the old game returns once the host is alone. The rules are in ChessGame. The host starts and allows, everybody plays every move.
+- Methods: `is_on() -> bool`, `both_seated() -> bool`, `may(action: StringName, args: Array, who: int) -> bool`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `place_of(square: int) -> Vector3`
+- State: `game: ChessGame`
+- Tuning: `RINGED_KEY = 2`, `SQUARE = 0.046`, `TRAY_ROW = 0.046`, `EYE_HEIGHT = 0.76`, `EYE_AWAY = 0.36`, `EYE_PITCH = -0.98`, `POINTING = 0.00045`, `LIFTED = 0.030`, `FOLLOWING = 16.0`, `MOVE_SECONDS = 0.65`, `BEGIN_SECONDS = 0.9`, `BEGIN_STAGGER = 0.045`, `FALL_SECONDS = 0.5`, `BEGIN_AFTER = 1.2`, `ANSWER_SECONDS = 3.0`, `GIVE_UP_SECONDS = 1.8`, `MARK_SPEED = 7.0`
 
 **`crystals.gd`** Crystals < Node3D: Eight crystals in a bed of pebbles, tuned like the strings of the lute. A touch makes one ring, the lute makes them all ring along, and they grow a little for the attention.
 - Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`, `choose(step: int) -> void`
@@ -1940,6 +1954,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
 | `props/bubble_ring.gdshader` | The film in the brass ring on the rim of the tub, always ready for one more bubble. |  |
+| `props/chess/board_light.gdshader` | Light on the squares of the chessboard: where one points, where a piece may go, the last move, a king in check. One quad over the board; props/chessboard.gd says what glows. | marks, brightness |
 | `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
 | `props/curiosities/crystal.gdshader` | A crystal one can almost look into: cloudy at the foot, clear at the tip, with a light of its own that swells when it rings. Each has its color per instance. |  |
 | `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. |  |
@@ -2081,4 +2096,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-218 scripts, 158 scenes, 99 shaders, 79 interactables, 290 data files.
+219 scripts, 158 scenes, 100 shaders, 79 interactables, 290 data files.

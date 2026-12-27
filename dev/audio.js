@@ -733,4 +733,13 @@ jobs.emotes = () => {
   // a bead on a string, for going around the wheel
   out('wheel_tick', .12, .3, b => { mix(b, mono(.1, t => (Math.sin(TAU * 1050 * t) + .4 * Math.sin(TAU * 1720 * t)) * Math.exp(-t * 85) * Math.min(1, t * 3000)), 0, .6); mix(b, noiseHit(.006, 500, 900, 5000), 0, .25); });
 };
+// The chessboard: a piece with felt under it set down, one brought to its tray, a king lying down.
+jobs.chess = () => {
+  const { out } = kit27();
+  const knock = (f, k, g) => mono(.16, t => (Math.sin(TAU * f * t) + .55 * Math.sin(TAU * f * 1.83 * t) * Math.exp(-t * 60) + .3 * Math.sin(TAU * f * 3.1 * t) * Math.exp(-t * 110)) * Math.exp(-t * k) * Math.min(1, t * 1500) * g);
+  const felt = g => noiseHit(.03, 120, 200, 1500).map(v => v * g);
+  out('chess_place', .35, .42, b => { mix(b, knock(410, 42, .8), 0, 1); mix(b, felt(.7), 0, .8); mix(b, knock(520, 70, .25), .045, .7); });
+  out('chess_taken', .45, .36, b => { mix(b, knock(290, 34, .8), 0, 1); mix(b, felt(.9), 0, .8); mix(b, knock(335, 50, .4), .07, .8, .1); });
+  out('chess_king_falls', 1.0, .42, b => { mix(b, knock(330, 30, .9), 0, 1); mix(b, felt(.6), 0, .8); [.13, .22, .285, .33, .365].forEach((t, i) => mix(b, knock(300 + i * 14, 46, .55 * .72 ** i), t, .9, .1 - .05 * i)); });
+};
 jobs[job]();

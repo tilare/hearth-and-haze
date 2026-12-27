@@ -183,6 +183,11 @@ func share_use(user: Node) -> void:
 	user.tree_exited.connect(_forget.bind(key, user))
 
 
+## The number of the computer whose player is using this, or 0.
+func holder_of(user: Node) -> int:
+	return _holders.get(_key(user), 0)
+
+
 ## Calls `go` if nobody else is using this, as soon as that is certain.
 func claim(user: Node, go: Callable) -> void:
 	var key: String = _key(user)

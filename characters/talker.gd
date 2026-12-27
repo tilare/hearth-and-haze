@@ -75,7 +75,7 @@ func _ready() -> void:
 	_idle_in = randf_range(idle_gap.x, idle_gap.y) * 0.6
 	Codex.moment_passed.connect(_on_moment_passed)
 	Events.reading_changed.connect(func(reading: bool) -> void: _busy_player = reading)
-	Events.lean_changed.connect(func(lean: LeanIn) -> void: _busy_player = lean != null)
+	Events.lean_changed.connect(func(lean: LeanIn) -> void: _busy_player = lean != null and not lean.hears)
 	Events.adrift_changed.connect(func(adrift: bool) -> void: _player_adrift = adrift)
 
 

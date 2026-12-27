@@ -27,6 +27,14 @@ signal cleared
 ## For more than one thing to choose: W and S go from row to row, and the wheel does the same as
 ## A and D. The rows are shown with Events.lean_listed.
 @export var has_rows: bool = false
+## For something that takes a while: what characters say reaches whoever leans in, in place of
+## the text of the close-up.
+@export var hears: bool = false
+## Which key of the hint is held down for something, counted from 0. A ring closes around it.
+@export var ringed: int = -1
+
+## Returns why there is nothing to lean into right now, or nothing. Set by the prop.
+var refusal: Callable
 
 var active: bool = false:
 	set(value):
@@ -47,6 +55,10 @@ func _ready() -> void:
 
 
 func _ask() -> void:
+	var why: String = refusal.call() if refusal.is_valid() else ""
+	if why:
+		Events.remarked.emit(why)
+		return
 	if only_one:
 		Party.room.claim(self, Events.lean_requested.emit.bind(self))
 	else:

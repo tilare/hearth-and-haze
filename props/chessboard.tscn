@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_tray.res" id="made_chess_tray"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_lilac.res" id="made_cushion_lilac"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_amber.res" id="made_cushion_amber"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/000.res" id="round_000"]
@@ -32,12 +33,25 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/027.res" id="round_027"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/028.res" id="round_028"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/030.res" id="round_030"]
 [ext_resource type="Script" path="res://props/chessboard.gd" id="1_jm88j"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="10_62i8w"]
 [ext_resource type="Script" path="res://interaction/seat.gd" id="seat_43"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="lean_71"]
+[ext_resource type="Shader" path="res://props/chess/board_light.gdshader" id="light_shader"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/chess_place.wav" id="snd_place"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/bump_wood.wav" id="snd_bump_wood"]
+
+[sub_resource type="ShaderMaterial" id="light_look"]
+render_priority = 0
+shader = ExtResource("light_shader")
+
+[sub_resource type="PlaneMesh" id="light_mesh"]
+material = SubResource("light_look")
+size = Vector2(0.368, 0.368)
+
+[sub_resource type="BoxShape3D" id="trays_71"]
+size = Vector3(0.77, 0.28, 0.44)
 
 [sub_resource type="BoxShape3D" id="cushion_43"]
 size = Vector3(0.56, 0.3, 0.52)
@@ -46,7 +60,7 @@ size = Vector3(0.56, 0.3, 0.52)
 size = Vector3(0.5, 0.3, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_atblv"]
-size = Vector3(0.56, 0.42, 0.56)
+size = Vector3(0.82, 0.42, 0.56)
 
 [node name="Chessboard" type="Node3D" unique_id=990266332]
 script = ExtResource("1_jm88j")
@@ -176,39 +190,64 @@ mesh = ExtResource("round_023")
 metadata/square = "g1"
 
 [node name="WhiteQueen1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=605958342]
-transform = Transform3D(-0.99485576, 0, -0.10130174, 0, 1, 0, 0.10130174, 0, -0.99485576, 0.2245432, -0.01, 0.030053733)
+transform = Transform3D(-0.99485576, 0, -0.10130174, 0, 1, 0, 0.10130174, 0, -0.99485576, 0.29, -0.0415, -0.023)
 mesh = ExtResource("round_024")
 metadata/square = ""
 
 [node name="WhiteRook1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=179657197]
-transform = Transform3D(-0.99995214, 0, -0.009780815, 0, 1, 0, 0.009780815, 0, -0.99995214, 0.22427852, -0.01, 0.07654668)
+transform = Transform3D(-0.99995214, 0, -0.009780815, 0, 1, 0, 0.009780815, 0, -0.99995214, 0.29, -0.0415, -0.115)
 mesh = ExtResource("round_025")
 metadata/square = ""
 
 [node name="WhiteRook2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=693142479]
-transform = Transform3D(-0.9963061, 0, 0.08587253, 0, 1, 0, -0.08587253, 0, -0.9963061, 0.22447619, -0.01, -0.07341245)
+transform = Transform3D(-0.9963061, 0, 0.08587253, 0, 1, 0, -0.08587253, 0, -0.9963061, 0.29, -0.0415, 0.023)
 mesh = ExtResource("round_026")
 metadata/square = ""
 
 [node name="WhiteBishop2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1541002005]
-transform = Transform3D(-0.99167967, 0, 0.12872986, 0, 1, 0, -0.12872986, 0, -0.99167967, 0.22201027, -0.01, -0.027795132)
+transform = Transform3D(-0.99167967, 0, 0.12872986, 0, 1, 0, -0.12872986, 0, -0.99167967, 0.29, -0.0415, -0.069)
 mesh = ExtResource("round_027")
 metadata/square = ""
 
 [node name="BlackPawn6" type="MeshInstance3D" parent="Visual/Pieces" unique_id=2003649062]
-transform = Transform3D(0.9998607, 0, 0.016691718, 0, 1, 0, -0.016691718, 0, 0.9998607, -0.22397865, -0.01, -0.04100526)
+transform = Transform3D(0.9998607, 0, 0.016691718, 0, 1, 0, -0.016691718, 0, 0.9998607, -0.29, -0.0415, 0.115)
 mesh = ExtResource("round_028")
 metadata/square = ""
 
 [node name="BlackPawn7" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1989388646]
-transform = Transform3D(0.9951885, 0, 0.09797924, 0, 1, 0, -0.09797924, 0, 0.9951885, -0.22655892, -0.01, 0.0075839134)
+transform = Transform3D(0.9951885, 0, 0.09797924, 0, 1, 0, -0.09797924, 0, 0.9951885, -0.29, -0.0415, 0.069)
 mesh = ExtResource("round_029")
 metadata/square = ""
 
-[node name="BlackBishop3" type="MeshInstance3D" parent="Visual/Pieces" unique_id=579845389]
-transform = Transform3D(0.99906456, 0, -0.043243505, 0, 1, 0, 0.043243505, 0, 0.99906456, -0.22664517, -0.01, 0.057926442)
-mesh = ExtResource("round_030")
+[node name="BlackPawn8" type="MeshInstance3D" parent="Visual/Pieces" unique_id=579845389]
+transform = Transform3D(0.99906456, 0, -0.043243505, 0, 1, 0, 0.043243505, 0, 0.99906456, -0.29, -0.0415, 0.023)
+mesh = ExtResource("round_028")
 metadata/square = ""
+
+[node name="WhitePawn7" type="MeshInstance3D" parent="Visual/Pieces"]
+transform = Transform3D(-0.996, 0, 0.0893, 0, 1, 0, -0.0893, 0, -0.996, 0.29, -0.0415, 0.069)
+mesh = ExtResource("round_015")
+metadata/square = ""
+
+[node name="WhitePawn8" type="MeshInstance3D" parent="Visual/Pieces"]
+transform = Transform3D(-0.996, 0, -0.0893, 0, 1, 0, 0.0893, 0, -0.996, 0.29, -0.0415, 0.115)
+mesh = ExtResource("round_015")
+metadata/square = ""
+
+[node name="TrayWhite" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0, 0)
+mesh = ExtResource("made_chess_tray")
+
+[node name="TrayBlack" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.31, 0, 0)
+mesh = ExtResource("made_chess_tray")
+
+[node name="Light" type="MeshInstance3D" parent="Visual"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2928, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("light_mesh")
 
 [node name="CushionA" type="MeshInstance3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.62)
@@ -225,6 +264,10 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 shape = SubResource("BoxShape3D_r1638")
 
+[node name="Trays" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("trays_71")
+
 [node name="Interactable" type="Area3D" parent="." unique_id=934631546]
 collision_layer = 2
 collision_mask = 0
@@ -236,6 +279,25 @@ prompt = "Consider the position"
 [node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=677388941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 shape = SubResource("BoxShape3D_atblv")
+
+[node name="LeanIn" type="Node3D" parent="." node_paths=PackedStringArray("interactable")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 0.75, 0.4)
+script = ExtResource("lean_71")
+interactable = NodePath("../Interactable")
+fov = 52.0
+from_seat = true
+hears = true
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+stream = ExtResource("snd_place")
+volume_db = -12.0
+max_db = -8.0
+unit_size = 3.0
+max_polyphony = 4
+bus = &"Effects"
 
 [node name="WhiteSeat" type="Node3D" parent="." node_paths=PackedStringArray("eye", "exit", "interactable")]
 unique_name_in_owner = true

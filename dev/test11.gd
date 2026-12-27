@@ -16,7 +16,7 @@ func V3(x: float, y: float, z: float) -> Vector3: return Vector3(x,y,z)
 func t_board() -> void:
 	var b = N("Chessboard"); var all = b.get_node("%Pieces").get_children(); var on := {}
 	for n in all: if n.get_meta("square") != "": on[n.get_meta("square")] = str(n.name)
-	ok(on.size() == 23 and all.size() == 30, "%d pieces stand, %d in all" % [on.size(), all.size()]); ok(on.get("e7","").begins_with("WhiteBishop") and on.get("d8","").begins_with("BlackKing") and on.get("a1","").begins_with("BlackQueen") and on.get("e2","").begins_with("WhiteKing"), "the Immortal Game, after the last move")
+	ok(on.size() == 23 and all.size() == 32, "%d pieces stand, %d in all" % [on.size(), all.size()]); ok(on.get("e7","").begins_with("WhiteBishop") and on.get("d8","").begins_with("BlackKing") and on.get("a1","").begins_with("BlackQueen") and on.get("e2","").begins_with("WhiteKing"), "the Immortal Game, after the last move")
 	b.get_node("Interactable").interact(); await secs(.1); ok(N("ApothecaryTable").get_node("Visual/StarTincture").has_node("Flask"), "stars in the bottle")
 func t_meteors() -> void:
 	C = root.get_node("Climate"); C.speed = 0; await at_time("night", "meteor_shower"); await secs(4); ok(C.weather.id == &"meteor_shower" and C.air.meteors > .99, "the shower arrives"); var most := [0.0]; E.meteor_passed.connect(func(_h, _t, s): most[0] = maxf(most[0], s))

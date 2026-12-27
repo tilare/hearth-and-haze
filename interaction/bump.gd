@@ -74,6 +74,14 @@ func _ready() -> void:
 	set_process(false)
 
 
+## Something that rattles lies differently from now on.
+func rest_at(thing: Node3D, turn: Vector3) -> void:
+	var index: int = rattles.find(thing)
+	if index >= 0:
+		_rattle_rests[index] = turn
+		thing.rotation = turn
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	_quiet += delta
