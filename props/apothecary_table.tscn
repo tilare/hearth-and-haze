@@ -60,7 +60,7 @@
 [ext_resource type="Material" path="res://materials/venom.tres" id="24_1f086"]
 [ext_resource type="Script" path="res://interaction/item_home.gd" id="24_4evb8"]
 [ext_resource type="PackedScene" path="res://items/tankard.tscn" id="25_2k88c"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="26_1f086"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="26_1f086"]
 [ext_resource type="PackedScene" path="res://items/joint.tscn" id="27_hftyi"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/roll_paper.wav" id="29_ul6ib"]
 [ext_resource type="Script" path="res://trips/dose.gd" id="31_54fm5"]
@@ -517,7 +517,7 @@ material_override = ExtResource("24_1f086")
 cast_shadow = 0
 mesh = ExtResource("made_venom_thread")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("26_1f086")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("26_1f086")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.8, 1.07, 0.19)
 part = 1
 wakes_at = 0.55

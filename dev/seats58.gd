@@ -1,7 +1,7 @@
 extends "viewer56.gd"
 # Measures the outline of every seat from its real meshes and writes them into player/wizard/wizard_seats.gd: RUN_TIMEOUT=200 bash dev/run.sh seats58 seats58
 # Run it again after changing a seat. Heights compared to the eyes, every 5 cm from 0.70 m behind them to 1.55 m ahead.
-const NOT := ["TripFace","Water","Steam","Haze","Film","Ring","Duck","Puffs","Cloud","Stand"]
+const NOT := ["TripHum","Water","Steam","Haze","Film","Ring","Duck","Puffs","Cloud","Stand"]
 func outline(s, half := .10) -> Array:
 	var e: Transform3D = s.eye.global_transform; var into := Transform3D(Basis(Vector3.UP, s.facing_yaw()+PI), e.origin).affine_inverse(); var tops := {}; var whole: Node = s.owner if s.owner else s.get_parent()
 	for m in whole.find_children("*","MeshInstance3D",true,false):

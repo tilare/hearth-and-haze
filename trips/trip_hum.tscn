@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://trips/trip_hum.gd" id="1_hum"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/hum.wav" id="2_hum"]
+
+[node name="TripHum" type="AudioStreamPlayer3D"]
+stream = ExtResource("2_hum")
+volume_db = -60.0
+unit_size = 3.0
+bus = &"Voices"
+script = ExtResource("1_hum")

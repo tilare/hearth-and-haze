@@ -2,7 +2,7 @@ extends SceneTree
 # Writes the real shape of everything held, for fit59.py: bash dev/fits.sh. Headless.
 const THINGS := {"tankard":["res://items/tankard.tscn","."],"teacup":["res://items/teacup.tscn","."],"joint":["res://items/joint.tscn","."],"pipe":["res://items/long_pipe.tscn","."],"can":["res://items/watering_can.tscn","."],
 	"rod":["res://items/fishing_rod.tscn","."],"letter":["res://items/letter.tscn","."],"lute":["res://items/lute.tscn","."],"wand":["res://player/wand.tscn","Grip"],"book":["res://grimoire/grimoire.tscn","Book"]}
-const OUT := ["Arm","Own","Line","Lure","Float","Tip","Beer","BeerTop","Lace","Tea","Dregs","Motes","TripFace"]
+const OUT := ["Arm","Own","Line","Lure","Float","Tip","Beer","BeerTop","Lace","Tea","Dregs","Motes","TripHum"]
 func _initialize() -> void:
 	var all := {}
 	for n in THINGS:

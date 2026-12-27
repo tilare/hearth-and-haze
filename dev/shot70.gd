@@ -24,5 +24,3 @@ func hurry70(a) -> void:
 func cover70(a) -> void:
 	await begin70(a, true); if not sb._open.is_writing(): sb._write_on()
 	await secs(1.8); sb.cover(); await _frames70("cv", 3, .5)
-func faces70(a) -> void:
-	await begin70(a, false); var q = sb.get_node("Visual/TripFace"); q.set_process(false); q.show(); await cam33(sb.to_global(V(.2,1.1,1.5)), sb.to_global(V(0,.7,0)), 45, "fc70")

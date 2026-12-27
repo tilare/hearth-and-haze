@@ -191,7 +191,7 @@ needs = Array[StringName]([&"tripping:moon_caps"])
 [sub_resource type="Resource" id="Resource_r0g7t"]
 script = ExtResource("1_wu1eh")
 topic = &"chat"
-text = "Everybody has a face today. Welcome to how I feel about furniture."
+text = "The furniture is humming. I know the tune. I wish I did not."
 needs = Array[StringName]([&"tripping:toad_venom"])
 
 [sub_resource type="Resource" id="Resource_gi8dr"]

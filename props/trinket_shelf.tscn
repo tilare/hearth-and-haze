@@ -47,7 +47,7 @@
 [ext_resource type="Material" path="res://materials/amber.tres" id="14_k6xam"]
 [ext_resource type="Material" path="res://materials/lilac.tres" id="15_65slu"]
 [ext_resource type="Material" path="res://materials/iron.tres" id="16_esomm"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="17_o7wd5"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="17_o7wd5"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="18_leooc"]
 [ext_resource type="Script" path="res://interaction/lean_in.gd" id="19_ejopa"]
 [ext_resource type="Script" path="res://interaction/item_home.gd" id="20_45n1h"]
@@ -290,7 +290,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
 material_override = ExtResource("8_b7ii4")
 mesh = ExtResource("round_031")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("17_o7wd5")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("17_o7wd5")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -0.48, 0.09, 0.2)
 part = 4
 wakes_at = 0.7

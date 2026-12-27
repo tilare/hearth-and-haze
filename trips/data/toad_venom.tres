@@ -20,6 +20,7 @@ effects = Dictionary[StringName, float]({
 &"faces": 1.0,
 &"flow": 0.8,
 &"geometry": 1.0,
+&"humming": 1.0,
 &"sway": 0.3,
 &"trails": 0.6,
 &"warble": 0.45,

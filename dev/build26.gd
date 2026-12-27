@@ -44,7 +44,7 @@ func piping(k, mat: String, size: Vector2, r: float, pos: Vector3, rot := Vector
 
 func chair26() -> void:
 	var r := edit("props/armchair.tscn"); var v: Node = r.get_node("Visual"); var cu: Node = v.get_node("Cushion")
-	for c in v.get_children(): if c.name != "Cushion" and c.name != "TripFace": c.free()
+	for c in v.get_children(): if c.name != "Cushion" and c.name != "TripHum": c.free()
 	for c in cu.get_children(): c.free()
 	var k = kit()
 	# legs, turned in front, raked behind

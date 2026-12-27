@@ -52,7 +52,7 @@ func _initialize() -> void:
 			elif not n is MeshInstance3D and (n is GPUParticles3D or n is Label3D and not n.is_visible_in_tree()): n.hide()
 		for n in hidden: if n: n.hide()
 		for t in shown: var up: Node = t; while up != vp: up.show(); up = up.get_parent()
-		for n in s.find_children("*TripFace*", "", true, false) + s.find_children("Own", "", true, false): n.hide()
+		for n in s.find_children("*TripHum*", "", true, false) + s.find_children("Own", "", true, false): n.hide()
 		var b := AABB(); var first := true
 		for t in shown: for m in meshes(t): if m.is_visible_in_tree() and m.mesh: m.layers = 1; var g: AABB = m.global_transform * m.mesh.get_aabb(); b = g if first else b.merge(g); first = false
 		if q.size() > 6: b = AABB(b.position + Vector3(0, q[6], 0), Vector3(b.size.x, q[7], b.size.z))

@@ -2,7 +2,7 @@ extends Node
 ## Runs one trip at a time: it builds up, peaks and fades into an afterglow.
 ## Everything that shows a trip reads Trips.amount() with the name of an effect.
 ##
-## Effects: shrink, fungi, cosmos, stardust, breathing, faces, geometry, trails, flow,
+## Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow,
 ##   ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
 
 enum Stage { NONE, BUILD, PEAK, AFTERGLOW, SOBERING }

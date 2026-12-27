@@ -147,6 +147,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Smoke | Real volumes drawn by a shader (since stage 9 part 2) plus particle wisps; a plain puff by default, ring first, other shapes discovered through play and chosen each time with the wheel |
 | Trips | ~5 min (Toad Venom under 4, a DMT-like breakthrough that leaves the room), strong but comfortable, no harsh flashing; a second item is refused with a joke |
 | Sober up | Ring the brass bell (no pause menu button); ~2 s collapse, no afterglow, clears beer and joint buzz too. Toad Venom cannot be left early: it is short enough to wait out |
+| Toad Venom | The furniture breathes and hums, without faces; only wizards get the toad face |
 | Buzz | Beer and joints stack gently to a soft cap |
 | Saved | Grimoire, plant, trinkets, time, weather, fire, traces of use, venom unlock, settings. NOT character memory |
 | Characters | Floating text plus mumbles; occasional unprompted remarks; dry deadpan mixed with stoner comedy |

@@ -12,7 +12,7 @@
 [ext_resource type="Shader" path="res://materials/flame.gdshader" id="13_aa8xa"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="14_wlwvs"]
 [ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="15_j3spn"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="15_nbus6"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="15_nbus6"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="16_v714y"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/fire_loop.wav" id="17_ekrq6"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/fire_ignite.wav" id="18_76xrp"]
@@ -357,7 +357,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.735, 0)
 cast_shadow = 0
 mesh = ExtResource("candle_flame")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("15_nbus6")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("15_nbus6")]
 transform = Transform3D(3.4, 0, 0, 0, 3.4, 0, 0, 0, 3.4, 0, 2.28, -0.125)
 wakes_at = 0.3
 

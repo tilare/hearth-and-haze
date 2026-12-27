@@ -18,8 +18,8 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
 | `seat_requested(seat: Seat)` | seat.gd | player.gd |
 | `seated_changed(seat: Seat)` | player.gd | codex.gd, fishing_rod.gd, emotes.gd, interactor.gd, cat.gd, hud.gd |
-| `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
-| `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_face.gd, trip_sound.gd |
+| `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
+| `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
 | `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
 | `item_requested(home: ItemHome)` | item_home.gd | hands.gd |
@@ -844,7 +844,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `moon_caps.tres` | title: Moon Caps; effects: { echo: 0.75, fungi: 1.0, shrink: 1.0, softness: 0.3, sway: 0.35 } |
 | `prism_tabs.tres` | title: Prism Tabs; effects: { color_shift: 0.8, flow: 1.0, geometry: 1.0, ripples: 1.0, sway: 0.35, trails: 1.0, warble: 0.5, warp: 0.35 } |
 | `star_tincture.tres` | title: Star Tincture; effects: { cosmos: 1.0, echo: 0.55, softness: 0.35, stardust: 1.0, sway: 0.45, warble: 0.2 } |
-| `toad_venom.tres` | title: Toad Venom; effects: { breakthrough: 1.0, breathing: 1.0, color_shift: 0.9, echo: 0.8, faces: 1.0, flow: 0.8, geometry: 1.0, sway: 0.3, trails: 0.6, warble: 0.45, warp: 0.8 }; build_seconds: 30.0; peak_seconds: 135.0; afterglow_seconds: 60.0 |
+| `toad_venom.tres` | title: Toad Venom; effects: { breakthrough: 1.0, breathing: 1.0, color_shift: 0.9, echo: 0.8, faces: 1.0, flow: 0.8, geometry: 1.0, humming: 1.0, sway: 0.3, trails: 0.6, warble: 0.45, warp: 0.8 }; build_seconds: 30.0; peak_seconds: 135.0; afterglow_seconds: 60.0 |
 
 ### `trips/places/` (8)
 
@@ -1795,9 +1795,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `id: StringName`, `title: String`, `build_seconds: float = 50.0`, `peak_seconds: float = 180.0`, `afterglow_seconds: float = 70.0`, `outlasts_bell: bool = false`, `effects: Dictionary[StringName, float] = {}`, `tint: Color = Color.WHITE`, `sound: AudioStream`, `sound_db: float = -14.0`, `onset: AudioStream`, `taken_line: String`, `lines: Array[String] = []`, `end_line: String`, `keepsakes: Array[String] = []`, `refusals: Array[String] = []`
 - Methods: `seconds() -> float`
 
-**`trip_face.gd`** TripFace < Node3D: A face that appears on furniture, watches the player and hums its part in a slow chord. Put one under a prop's Visual, looking along +Z.
+**`trip_hum.gd`** TripHum < AudioStreamPlayer3D: A piece of furniture hums its part in a slow chord during Toad Venom. Put one under a prop's Visual.
 - Exports: `part: int = 0`, `wakes_at: float = 0.2`
-- Tuning: `CHORD_SECONDS = 7.0`, `GLIDE = 1.6`, `LOUD_DB = -15.0`, `DUCK_DB = -8.0`, `PUPIL_REACH = 0.45`
+- Tuning: `CHORD_SECONDS = 7.0`, `GLIDE = 1.6`, `LOUD_DB = -15.0`, `DUCK_DB = -8.0`
 
 **`trip_lens.gd`** TripLens < CanvasLayer: What a trip does to the eyes: color, softness, a slow warp and light trails.
 - Exports: `camera: Camera3D`
@@ -1816,7 +1816,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `strength: float`, `frame_seconds: float`
 - Tuning: `GROUP_SIZE = 8`
 
-**`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
+**`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
 - Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
 - State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`, `shared_plan: Dictionary`
 - Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `MOST_BEHIND = 0.15`

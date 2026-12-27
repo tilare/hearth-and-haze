@@ -50,13 +50,6 @@ func faraway(_a) -> void:
 	await cam33(t*V(.45,1.8,.75), t*V(0,1.62,0), 32, "f_raven")
 	await cam33(V(16,2,-22), V(0,1.5,-2), 45, "f_tower")
 
-# faces: what the faces of Toad Venom look like on the things that have them, while it wears off
-func faces(_a) -> void:
-	main.get_node("Hud").hide(); await sky("day","clear"); at(V(0,.02,.6), 0, 0); pl.get_node("Head/Camera/Hands").hide(); await secs(1.0)
-	for f in main.find_children("TripFace*","",true,false): f.set_process(false); f.show(); f.scale = f.scale if f.scale.x > .01 else Vector3.ONE
-	for q in [["PipeStand",V(.4,1.2,1.7),V(0,.7,0)],["Fireplace",V(.5,1.6,2.9),V(0,1.2,0)],["ApothecaryTable",V(-.5,1.4,1.2),V(-.7,1.1,0)],["OrbAlcove",V(.3,1.5,2.4),V(0,1.2,0)],["Armchair",V(.5,1.3,1.5),V(0,.8,0)],["RecordPlayer",V(.4,1.4,1.5),V(0,.8,0)]]:
-		var t: Transform3D = N(q[0]).global_transform; await cam33(t*q[1], t*q[2], 50, "t_"+q[0])
-
 # wardrobe37 [frames]: the doors opening, picture by picture
 func wardrobe37(_a) -> void:
 	main.get_node("Hud").hide(); await sky("day","clear"); var w = N("Wardrobe"); var t: Transform3D = w.global_transform; at(V(.7,.02,3.0), 180, 0); await secs(1.0)

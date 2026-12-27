@@ -28,7 +28,7 @@
 [ext_resource type="Material" path="res://materials/leaf.tres" id="5_78tkj"]
 [ext_resource type="Material" path="res://materials/lilac.tres" id="6_nq57d"]
 [ext_resource type="Material" path="res://materials/amber.tres" id="7_ldpi3"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="8_me256"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="8_me256"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="9_j6est"]
 [ext_resource type="Script" path="res://interaction/waterable.gd" id="10_12o2q"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/plant_bloom.wav" id="11_uuvi6"]
@@ -423,7 +423,7 @@ visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
 process_material = SubResource("ParticleProcessMaterial_paw3y")
 draw_pass_1 = SubResource("SphereMesh_ruuwo")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("8_me256")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("8_me256")]
 transform = Transform3D(1.05, 0, 0, 0, 1.0340481, 0.18233058, 0, -0.18233058, 1.0340481, 0, 0.21, 0.225)
 part = 4
 wakes_at = 0.6

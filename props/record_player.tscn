@@ -39,7 +39,7 @@
 [ext_resource type="Material" path="res://materials/red_cap.tres" id="13_olx3t"]
 [ext_resource type="Material" path="res://materials/lilac.tres" id="14_kqunf"]
 [ext_resource type="Material" path="res://materials/leather.tres" id="15_tlegy"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="16_bwvue"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="16_bwvue"]
 [ext_resource type="Material" path="res://materials/wood_light.tres" id="16_frewd"]
 [ext_resource type="Material" path="res://materials/brass.tres" id="17_jqi2i"]
 [ext_resource type="Material" path="res://materials/ink.tres" id="18_cnewj"]
@@ -286,7 +286,7 @@ visibility_aabb = AABB(-2, -1, -2, 4, 5, 4)
 process_material = SubResource("ParticleProcessMaterial_5xtga")
 draw_pass_1 = SubResource("SphereMesh_1v8qs")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("16_bwvue")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("16_bwvue")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.24, 0.42, 0.27)
 part = 3
 wakes_at = 0.5

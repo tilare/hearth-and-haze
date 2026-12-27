@@ -13,7 +13,7 @@ func run() -> void:
 
 func t_course() -> void:
 	ok(T.all.size() == 4 and not T.is_active(), "four trips, none running")
-	var known := ["shrink","fungi","cosmos","stardust","breathing","faces","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough"]; var bad := []
+	var known := ["shrink","fungi","cosmos","stardust","breathing","faces","humming","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough"]; var bad := []
 	for t in T.all:
 		for k in t.effects: if not str(k) in known: bad.append(k)
 		if (t.lines.is_empty() and not t.effects.has(&"breakthrough")) or t.refusals.size() < 2 or t.sound == null or t.sound.loop_end <= t.sound.loop_begin: bad.append(t.id)
@@ -92,7 +92,7 @@ func t_orb() -> void:
 func t_toad() -> void:
 	var tb = main.get_node(P+"ApothecaryTable"); var i = tb.get_node("ToadVenom"); ok(not i.enabled and not tb.get_node("%VenomVial").visible, "no venom yet"); i.interact(); await secs(2); ok(not T.is_active(), "cannot be taken yet")
 	use("Toad"); await secs(.3); use("Toad"); await secs(.3); ok(not i.enabled, "two questions are not enough"); use("Toad"); await secs(.5); ok(tb.get_node("%VenomVial").visible and not i.enabled, "vial drifts over"); await secs(2.2); ok(i.enabled and Pr.has("toad_venom_given"), "and stays"); var home: Vector3 = tb.get_node("%VenomVial").global_position; use("Toad"); await secs(.5); ok(tb.get_node("%VenomVial").global_position == home, "given once"); i.interact(); await secs(4.2); ok(str(T.current.id) == "toad_venom", "one drop")
-	T.skip_stage(); await secs(1.5); var faces := main.find_children("TripFace", "", true, false); ok(faces.size() == 11 and faces.all(func(f): return f.visible and f.get_node("Hum").playing), "%d faces, all humming" % faces.size()); ok(main.get_node(P+"Armchair/Visual").scale != Vector3.ONE, "breathing"); T._finish(); await secs(2.6); ok(faces.all(func(f): return not f.visible and not f.get_node("Hum").playing), "faces gone"); ok(main.get_node("TowerRoom/Props").get_children().all(func(p): return not p.has_node("Visual") or p.get_node("Visual").scale.is_equal_approx(Vector3.ONE)), "furniture holds still")
+	T.skip_stage(); await secs(1.5); var hums := main.find_children("TripHum", "", true, false); ok(hums.size() == 11 and hums.all(func(f): return f.playing), "%d things hum" % hums.size()); ok(main.get_node(P+"Armchair/Visual").scale != Vector3.ONE, "breathing"); T._finish(); await secs(2.6); ok(hums.all(func(f): return not f.playing), "humming over"); ok(main.get_node("TowerRoom/Props").get_children().all(func(p): return not p.has_node("Visual") or p.get_node("Visual").scale.is_equal_approx(Vector3.ONE)), "furniture holds still")
 	for b in ["Music","Effects","Voices"]:
 		var x := AudioServer.get_bus_index(b); for s in AudioServer.get_bus_effect_count(x): if AudioServer.get_bus_effect(x,s) is AudioEffectReverb and AudioServer.is_bus_effect_enabled(x,s): ok(false, "echo left on " + b)
 	Pr.save(); ok(FileAccess.get_file_as_string("user://progress.cfg").contains("toad_venom_given"), "saved")

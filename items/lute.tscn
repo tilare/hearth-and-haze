@@ -65,7 +65,7 @@
 [ext_resource type="Material" path="res://materials/amber.tres" id="14_k8sj4"]
 [ext_resource type="Material" path="res://materials/brass.tres" id="15_4p0wp"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="16_nvix0"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="17_abf6v"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="17_abf6v"]
 [ext_resource type="Shader" path="res://lute/note_mote.gdshader" id="20_drroq"]
 [ext_resource type="Script" path="res://lute/note_motes.gd" id="21_54ry8"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
@@ -355,7 +355,7 @@ material_override = ExtResource("16_nvix0")
 cast_shadow = 0
 mesh = ExtResource("round_048")
 
-[node name="TripFace" parent="Visual" unique_id=507237781 instance=ExtResource("17_abf6v")]
+[node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("17_abf6v")]
 transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0.33, 0.075)
 part = 3
 wakes_at = 0.65

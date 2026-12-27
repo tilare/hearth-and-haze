@@ -60,7 +60,7 @@ open('props/self_turning_book.tscn', 'w', encoding='utf8', newline='\n').write(f
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lectern.res" id="lectern"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="interactable"]
 [ext_resource type="Script" path="res://interaction/lean_in.gd" id="lean"]
-[ext_resource type="PackedScene" path="res://trips/trip_face.tscn" id="face"]
+[ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="face"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="flicker"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip1.ogg" id="flip"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill.wav" id="quill"]
@@ -106,7 +106,7 @@ amount = 0.12
 sway = 0.004
 follows_time = true
 
-[node name="TripFace" parent="Visual" instance=ExtResource("face")]
+[node name="TripHum" parent="Visual" instance=ExtResource("face")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0.55, 0.092)
 part = 4
 wakes_at = 0.65
