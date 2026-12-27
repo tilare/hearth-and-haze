@@ -8,7 +8,6 @@ script = ExtResource("2_155ce")
 id = &"jellyfish"
 title = "Jellyfish"
 scene = ExtResource("1_fkqqt")
-riddle = "Lie down between two posts. Breathe in until there is no more in. Now let the sea out."
 unlock_remark = "It has no brain and no plans. An inspiration."
 lifetime = 15.0
 sizes = Vector2(0.8, 1.7)

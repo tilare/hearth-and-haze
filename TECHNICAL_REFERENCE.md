@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, self_turning_book.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
@@ -80,6 +80,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | autoload/settings.gd | `changed(key: StringName)`, `quality_changed` |
 | characters/raven.gd | `landed`, `departed` |
 | characters/talker.gd | `started`, `finished` |
+| chronicle/chronicle_spread.gd | `finished` |
 | codex/codex.gd | `moment_passed(moment: StringName)` |
 | interaction/bump.gd | `bumped(push: Vector3, strength: float)` |
 | interaction/interactable.gd | `interacted`, `held` |
@@ -124,6 +125,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | props/railway.gd | `train_buttons` |
 | props/raven_perch.gd | `raven_crumbs`, `raven_gifts`, `raven_parcel` |
 | props/record_player.gd | `record` |
+| props/self_turning_book.gd | `book_page` |
 | props/skull.gd | `skull_best` |
 | props/small_door.gd | `small_door_visits` |
 | props/table_lantern.gd | `lantern_lit` |
@@ -188,8 +190,9 @@ Discoveries are ids in the list `progress/found`:
 | props/mysterious_egg.gd | `&"egg_wiggled"`, `&"egg_glowed"`, `&"egg_answered"`, `&"egg_excited"` | `&"fire_lit"`, `&"fire_out"` |
 | props/orb_alcove.gd | `&"vision:any"`, `StringName("vision:%s" % vision.id)` |  |
 | props/railway.gd | `&"train_called"`, `&"train_ridden"`, `&"train_boarded"` |  |
-| props/raven_perch.gd | `&"raven_landed"`, `&"raven_fed"` | `&"raven_here"` |
+| props/raven_perch.gd | `&"raven_landed"`, `&"raven_fed"` | `&"raven_coming"`, `&"raven_here"` |
 | props/record_player.gd | `&"record"` |  |
+| props/self_turning_book.gd | `&"foretold"` |  |
 | props/skull.gd | `&"skull_impressed"` |  |
 | props/small_door.gd | `&"small_door"` |  |
 | props/specimens.gd | `MOMENTS[jar]` |  |
@@ -484,6 +487,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `skull.tres` | title: Skull; 137 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
 | `toad.tres` | title: Toad; 100 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
+### `chronicle/` (1)
+
+| File | Contents |
+|---|---|
+| `chronicle.tres` |  |
+
 ### `climate/times/` (4)
 
 | File | Contents |
@@ -507,7 +516,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (94)
+### `codex/entries/` (95)
 
 | File | Contents |
 |---|---|
@@ -522,7 +531,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 15; trigger: vision:any; needs: fire_out |
 | `crystals.tres` | title: The Crystals; chapter: Music; order: 5; trigger: crystal_rung |
 | `danced.tres` | title: Dancing; chapter: Music; order: 10; trigger: danced |
-| `dawn_chair.tres` | chapter: Curiosities; note_of: polite_glass; order: 13; trigger: time:morning; needs: seated |
+| `dawn_chair.tres` | chapter: Curiosities; note_of: polite_glass; order: 14; trigger: time:morning; needs: seated |
 | `dragon.tres` | title: The Tiny Dragon; chapter: Smoke; order: 13; needs: found:smoke/dragon |
 | `dragon_ring.tres` | chapter: Smoke; note_of: dragon; order: 14; trigger: dragon_puffed |
 | `dressed.tres` | title: The Wardrobe; chapter: Curiosities; order: 7; trigger: dressed |
@@ -534,6 +543,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `fifth_beer.tres` | chapter: Brews; note_of: beer; order: 1; trigger: beer_finished; times: 5 |
 | `first_boot.tres` | title: The Left Boot; chapter: Water; order: 6; trigger: caught:left_boot |
 | `first_fish.tres` | title: The Fish; chapter: Creatures; order: 10; trigger: fish_kept |
+| `foretold.tres` | chapter: Curiosities; note_of: polite_glass; order: 13; trigger: foretold |
 | `full_breath.tres` | chapter: Smoke; note_of: ring; order: 8; trigger: full:ring |
 | `globe_full.tres` | chapter: Creatures; note_of: first_fish; order: 12; trigger: globe_full |
 | `grudging_eight.tres` | chapter: Creatures; note_of: skull; order: 6; trigger: skull_impressed |
@@ -934,6 +944,29 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `say(text: String) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `say_about(topic: StringName, values: Dictionary = {}) -> bool`, `hush() -> void`, `is_room_quiet(seconds: float) -> bool`, `can_be_heard() -> bool`, `has_listeners() -> bool`
 - State: `present: bool`, `talking: bool`, `mouth: float`, `quiet_seconds: float`
 - Tuning: `LETTERS_PER_SECOND = 30.0`, `LINE_LETTERS = 32`, `LINGER_SECONDS = 1.7`, `LINGER_PER_LETTER = 0.045`, `FADE_SECONDS = 0.5`, `QUIET_FOR_REACTION = 5.0`, `QUIET_FOR_IDLE = 25.0`, `REACTION_DELAY = Vector2(0.9, 1.9)`, `EARSHOT = 8.5`, `OUTLINE = 18`, `BACKED_OUTLINE = 44`, `TEXT_SCALE = 0.00092`, `TEXT_DISTANCE = Vector2(0.7, 5.0)`
+
+### `chronicle/`
+
+**`chronicle.gd`** Chronicle < Resource: Everything the self-turning book knows how to say. Written by dev/chronicle70.py.
+- Exports: `lines: Array[ChronicleLine] = []`
+
+**`chronicle_drawing.gd`** ChronicleDrawing < Control: A picture out of the Grimoire, redrawn by another book: in ink, quickly, and without asking.
+- Methods: `show_picture(id: StringName) -> void`
+- State: `drawn: float`
+
+**`chronicle_line.gd`** ChronicleLine < Resource: Something the self-turning book may write about The Wizard. With a `moment` it is written some time after that has happened. With `foretells` it is written as soon as that state begins, before anybody can have seen what it is about. Otherwise it fits whenever all of `needs` hold.
+- Exports: `when: When = When.NOW`, `text: String`, `moment: StringName`, `foretells: StringName`, `needs: Array[StringName] = []`, `picture: StringName`
+- Methods: `fits() -> bool`, `is_about_now() -> bool`
+
+**`chronicle_spread.gd`** ChronicleSpread < SubViewport: Two facing pages of the self-turning book: a drawing on the left, and on the right what it is about, written while somebody looks. It is drawn only while something changes.
+- Methods: `show_line(next: ChronicleLine, number: int, is_written: bool) -> void`, `show_refusal(words: String) -> void`, `write() -> void`, `is_writing() -> bool`, `hold(still: bool) -> void`, `finish() -> void`
+- State: `line: ChronicleLine`, `page: int`
+- Tuning: `LETTERS_PER_SECOND = 34.0`, `DRAWING_SECONDS = 2.4`, `DOUBT_SECONDS = 0.55`
+
+**`chronicler.gd`** Chronicler < Node: Decides what the self-turning book writes next: what is about to happen, what has just happened, or how things stand.
+- Exports: `chronicle: Chronicle`
+- Methods: `foretell() -> ChronicleLine`, `next_line() -> ChronicleLine`, `murmur() -> ChronicleLine`
+- Tuning: `MEMORY_SECONDS = 720.0`, `MOST_MOMENTS = 6`, `FORGETS_AFTER = 14`, `LOOKS_UP = 0.4`
 
 ### `climate/`
 
@@ -1574,9 +1607,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `release(amount: float, color: Color) -> void`, `hangs_here() -> float`
 - Tuning: `BALLS = 18`, `SECONDS = 44.0`, `QUEUE = 2.6`, `FAN = 62.0`, `BREADTH = 0.42`, `LAMP = 2.2`
 
-**`self_turning_book.gd`** SelfTurningBook < Node3D: Turns its own pages. Until everything is discovered, it reads out riddles.
-- Exports: `library: SmokeLibrary`
-- Tuning: `IDLE_SECONDS = Vector2(7.0, 16.0)`
+**`self_turning_book.gd`** SelfTurningBook < Node3D: A book that is still being written, by itself, about whoever lives here. It turns its own pages, and when somebody leans in it writes: what they did, what they are doing, and now and then what is about to happen. In that case it rustles loudly enough to be noticed.
+- Methods: `leaf(step: int) -> void`, `cover() -> void`
+- Tuning: `IDLE_SECONDS = Vector2(9.0, 20.0)`, `TURN_SECONDS = 0.95`, `HURRY_SECONDS = 0.6`, `HURRY_GAP = 0.14`, `HURRY_SHEETS = 3`, `LOOK_SECONDS = 0.5`, `PATIENCE = 24.0`, `NEWS_SECONDS = 45.0`, `FORETELL_SECONDS = 0.5`, `SECRETIVE = 0.22`, `HIDDEN_SECONDS = 1.9`, `FIRST_PAGE = 211`, `MOST_HISTORY = 12`
 
 **`skull.gd`** Skull < Node3D: A critic. Rates every smoke shape it can see and keeps the best score on a slate.
 - Methods: `score(shape: StringName, charge: float) -> int`, `perform(_action: StringName, args: Array, _mine: bool) -> void`
@@ -1690,7 +1723,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `DRAG = 0.55`, `SMOKE_LAYER = 5`, `HEARTH_REACH = 0.85`, `RING_RADIUS = 0.2`, `BODY_RADIUS = 0.24`, `GLOW_INSIDE = 0.26`, `GLOW_OUTSIDE = 0.6`, `DRAGON_PUFF_AGE = 4.2`, `FORM_SECONDS = 1.15`, `SPLAT_SECONDS = 1.1`, `SPLAT_WIDTH = 1.3`, `BECOMES_HAZE = 0.3`, `HAZE_OF_PUFF = 0.04`, `HAZE_OF_SHAPE = 0.08`
 
 **`smoke_shape_data.gd`** SmokeShapeData < Resource: One smoke trick. Add a new one here and in smoke_library.tres.
-- Exports: `id: StringName`, `title: String`, `scene: PackedScene`, `unlocked_at_start: bool = false`, `riddle: String`, `unlock_remark: String`, `lifetime: float = 11.0`, `sizes: Vector2 = Vector2(0.5, 1.3)`, `speeds: Vector2 = Vector2(1.9, 1.1)`
+- Exports: `id: StringName`, `title: String`, `scene: PackedScene`, `unlocked_at_start: bool = false`, `unlock_remark: String`, `lifetime: float = 11.0`, `sizes: Vector2 = Vector2(0.5, 1.3)`, `speeds: Vector2 = Vector2(1.9, 1.1)`
 - Methods: `progress_id() -> String`
 
 ### `stars/`
@@ -1855,6 +1888,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Purpose | Uniforms (global ones in bold) |
 |---|---|---|
+| `chronicle/chronicle_page.gdshader` | One sheet of the self-turning book. The mesh is flat, from the spine (x = 0) to the edge (1); `turn` takes it from the right half (0) to the left one (1), lifted by its lower corner, and it always comes to rest on the pages below. | front, back, front_scrawled, back_scrawled, turn, lift, page_size, paper, aged, ink, glow |
+| `chronicle/ink_sketch.gdshader` | Turns a colored picture into a quick drawing: lines where something ends or changes, and strokes across whatever is dark. `drawn` goes from nothing to all of it, line by line. | drawn, known, ink, width, strokes |
 | `climate/bird.gdshader` | Flaps a feathered bird: the further out along X, the higher the wing goes, and its tip comes last. The colors are painted into the mesh (dev/props36/make_valley.py), where .5 leaves the tint as it is. | tint |
 | `climate/chimney_smoke.gdshader` | Smoke out of chimneys. Every puff is a square that faces the eyes and finds its own way: out of the pot as thick as the pot is wide, up while it is warm, then along with the wind, wider and thinner. One MultiMesh for all chimneys: its color holds chance values, custom data the rest. | seconds, wind, bright, dark, light_from, busy, thickness, life, mouth, widest, rise |
 | `climate/drifting.gdshader` | Leaves on the wind and fireflies: as far as one can see, on every side of the tower. | tint, shine |
@@ -2046,4 +2081,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-213 scripts, 157 scenes, 97 shaders, 79 interactables, 288 data files.
+218 scripts, 158 scenes, 99 shaders, 79 interactables, 290 data files.

@@ -8,7 +8,6 @@ script = ExtResource("2_q6bl2")
 id = &"leapfrog"
 title = "Ring Through a Ring"
 scene = ExtResource("1_156n6")
-riddle = "The large and patient goes ahead. The small and hasty finds the door in it."
 unlock_remark = "The rings have agreed to take turns."
 lifetime = 13.0
 sizes = Vector2(0.6, 1.35)

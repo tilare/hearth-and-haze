@@ -8,7 +8,6 @@ script = ExtResource("2_4dwnm")
 id = &"dragon"
 title = "Tiny Dragon"
 scene = ExtResource("1_0f0un")
-riddle = "Feed a ring to the thing that eats logs. Something will be hatched, and offended."
 unlock_remark = "It is very small and must not be told."
 lifetime = 16.0
 sizes = Vector2(0.8, 1.6)

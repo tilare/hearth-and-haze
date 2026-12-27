@@ -433,3 +433,45 @@ func t_emotes() -> void:
 	press.call(true); E.menu_opened.emit(true); ok(not W.is_open, "a menu closes it"); E.menu_opened.emit(false)
 	for id in EM.DANCES: me.perform(id); me._count()
 	ok(&"every_dance" in seen, "every dance"); me.stop()
+# The self-turning book: what it writes about and when, its habits, and that every line can be true and fits its page.
+func t_chronicle() -> void:
+	var b = N("SelfTurningBook"); var c = b._chronicler; var K = root.get_node("Codex"); var Pr = root.get_node("Progress"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var lines: Array = c.chronicle.lines; b._timer.stop()
+	var source := ""; for f in ["res://codex/codex.gd"]: source += FileAccess.get_file_as_string(f)
+	var ids := {}; for i in main.find_children("*","Area3D",true,false): if "id" in i: ids["used:%s" % i.id] = 1
+	var wrong := []; for l in lines:
+		var names: Array = l.needs.duplicate(); if l.foretells: names.append(l.foretells)
+		if l.moment: names.append(l.moment)
+		for n in names:
+			var s := str(n); var known: bool = ids.has(s) or s.trim_suffix(":") in source or (":" in s and not s.begins_with("used:") and s.get_slice(":",0)+":<" in source)
+			if not known: wrong.append(s)
+	ok(wrong.is_empty(), "everything it waits for exists: %s" % str(wrong)); var long := []
+	for l in lines:
+		b._open.show_line(l, 1213, true); await process_frame; if b._open._text.get_content_height() > b._open._text.size.y: long.append(l.text)
+	ok(long.is_empty(), "%d lines fit the page: %s" % [lines.size(), long])
+	var near := []; var desk := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(22)), V3(0,1.03,0))
+	for o in ["Mirror","RecordPlayer","OrbAlcove"]:
+		for m in N(o).find_children("*","MeshInstance3D",true,false):
+			if m.layers & 32 or not m.is_visible_in_tree() or not m.mesh: continue
+			var to: Transform3D = b.global_transform.affine_inverse()*m.global_transform
+			for v in m.mesh.get_faces():
+				var p: Vector3 = to*v; var q: Vector3 = desk.affine_inverse()*p; if (absf(q.x) < .30 and absf(q.z) < .22 and q.y > -.05 and q.y < .09) or (Vector2(p.x,p.z).length() < .224 and p.y < .1) or (Vector2(p.x-.37,p.z+.1).length() < .06 and p.y > .95 and p.y < 1.3): near.append(o+"/"+m.name); break
+	ok(near.is_empty(), "touches nothing beside it %s" % str(near))
+	# when: what happened comes first, the latest before the rest, each of it once
+	c._moments.clear(); c._ages.clear(); E.happened.emit(&"kettle_sang"); E.happened.emit(&"cat_petted"); ok(c._moments.size() >= 2, "it noticed"); var l1 = c.next_line(); ok(l1.moment == &"cat_petted", "the latest first"); c._looked_back = false; ok(c.next_line().moment == &"kettle_sang", "then the one before"); c._looked_back = false; ok(c.next_line().is_about_now(), "then how things are")
+	var told := {}; for i in 12: told[c.next_line().text] = 1
+	ok(told.size() == 12, "no line twice in a row of twelve"); E.happened.emit(&"cat_petted"); c._process(800.0); ok(c._moments.is_empty(), "old news is dropped")
+	# reading
+	var page: int = b._page; b._lean.interactable.interact(); await secs(2.4); ok(b._lean.active and b._open.is_writing() and b._page == page+2, "it writes when somebody leans in"); ok(b._quill_sound.playing, "one hears the quill"); b.leaf(1); ok(not b._open.is_writing() and b._page == page+2, "a click finishes the line"); var first = b._open.line
+	b.leaf(1); await secs(1.3); ok(b._page == page+4 and b._open.line != first, "another turns the page"); b._open.finish(); b.leaf(-1); await secs(1.3); ok(b._page == page+2 and b._open.line == first and not b._open.is_writing(), "and back again")
+	for i in 30: b.leaf(-1); await secs(1.1)
+	ok(b._at == 0, "to the beginning and no further"); b.leaf(1); await secs(1.2); ok(b._at == 1, "and forward")
+	# crossed out
+	var l = lines.filter(func(x): return "{graceful|brave}" in x.text)[0]; b._add(l); b._turn(l, 1, 1, true); await secs(1.2); ok(not "[s]" in b._open._text.text, "not yet"); await secs(3.0); ok("[s]graceful[/s] brave." in b._open._text.text and b._open._text.get_parsed_text() == "They danced. It was graceful brave.", b._open._text.text)
+	# secretive
+	b._add(l); await b._turn(l, 1, 1, true); await secs(.6); var at_: int = b._open._text.visible_characters; b.cover(); await secs(1.2); ok(b._sheets[0].visible and b._other._refusal.visible and b._open._text.visible_characters <= at_+3, "covered, and it holds still"); await secs(2.6); ok(not b._sheets[0].visible and not b._busy, "uncovered"); await secs(3.0); ok(not b._open.is_writing() and "brave" in b._open._text.text, "and finished")
+	# what is about to happen
+	seen.clear(); K.set_state(&"passer:dragon", true); await secs(2.6); ok(b._open.line.foretells == &"passer:dragon" and "foretold" in seen, "the dragon, announced to whoever reads"); var again = b._at; await secs(1.5); ok(b._at == again, "once"); K.set_state(&"passer:dragon", false)
+	b._lean.leave(); await secs(1.5); ok(not b._lean.active and not b._timer.is_stopped(), "left alone"); seen.clear(); K.set_state(&"passer:witch", true); await secs(2.5); ok(b._is_news and b._open.line.foretells == &"passer:witch" and not "foretold" in seen and b._timer.time_left > 30, "it holds the page open"); page = b._page
+	b._lean.interactable.interact(); await secs(1.6); ok(b._page == page and "foretold" in seen and not b._is_news, "and one reads it there"); b._lean.leave(); K.set_state(&"passer:witch", false); await secs(1.2)
+	b._idle(); await secs(1.3); ok(b._page == page+2, "leafs about by itself"); Pr.saving.emit(); ok(int(Pr.recall("book_page", 0)) == b._page, "the page is remembered"); ok(b._open.render_target_update_mode in [SubViewport.UPDATE_ONCE, SubViewport.UPDATE_DISABLED], "nothing drawn while nothing changes")
+	var perch = N("RavenPerch"); perch.call_raven(); await secs(.1); ok(K.holds(&"raven_coming"), "the raven is on its way"); await secs(14.0); ok(K.holds(&"raven_here") and not K.holds(&"raven_coming"), "and there")

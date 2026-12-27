@@ -8,7 +8,6 @@ script = ExtResource("2_jssjd")
 id = &"ship"
 title = "Sailing Ship"
 scene = ExtResource("1_v7ppo")
-riddle = "A circle, given to the open sky, comes home with sails."
 unlock_remark = "Crewed entirely by smoke. Morale is excellent."
 lifetime = 15.0
 sizes = Vector2(0.75, 1.7)

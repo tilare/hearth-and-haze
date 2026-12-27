@@ -96,6 +96,15 @@ func kind39(n: Node) -> String:
 	var f: String = n.get_script().resource_path.get_file() if n.get_script() else ""
 	return {"lean_in.gd":"lean","seat.gd":"seat","interactable.gd":"use","cat_spot.gd":"cat"}.get(f,"")
 ## Every solid thing in the room as triangles in the space of the world, for fungi39.py.
+func hull39(s: Shape3D) -> PackedVector3Array:
+	var mesh: Mesh = null
+	if s is ConcavePolygonShape3D: return s.get_faces()
+	if s is BoxShape3D: mesh = BoxMesh.new(); mesh.size = s.size
+	elif s is CylinderShape3D: mesh = CylinderMesh.new(); mesh.top_radius = s.radius; mesh.bottom_radius = s.radius; mesh.height = s.height
+	elif s is SphereShape3D: mesh = SphereMesh.new(); mesh.radius = s.radius; mesh.height = s.radius*2
+	elif s is CapsuleShape3D: mesh = CapsuleMesh.new(); mesh.radius = s.radius; mesh.height = s.height
+	elif s is ConvexPolygonShape3D: mesh = s.get_debug_mesh(); print("CONVEX, only its lines")
+	return mesh.get_faces() if mesh else PackedVector3Array()
 func dump39() -> void:
 	var m: Node = load("res://main.tscn").instantiate(); root.add_child(m); for i in 40: await process_frame
 	var out := FileAccess.open("res://dev/isolated/room39.bin", FileAccess.WRITE); var names := []; var count := 0
@@ -116,6 +125,12 @@ func dump39() -> void:
 			if a[Mesh.ARRAY_INDEX]: for k in a[Mesh.ARRAY_INDEX]: pts.append(t*ps[k])
 			else: for k in ps: pts.append(t*k)
 		names.append([str(m.get_path_to(n)), pts.size()]); count += pts.size(); out.store_buffer(pts.to_byte_array())
+	# what one bumps into is coarser than what one sees
+	for c in m.get_node("TowerRoom").find_children("*","CollisionShape3D",true,false):
+		var b: Node = c.get_parent(); var where := str(m.get_path_to(b))
+		if not b is StaticBody3D or not b.collision_layer & 1 or not c.shape or "Floor" in where or "ApothecaryTable" in where or "Lute" in where: continue
+		var pts := PackedVector3Array(); for k in hull39(c.shape): pts.append(c.global_transform*k)
+		names.append(["BODY:"+where, pts.size()]); count += pts.size(); out.store_buffer(pts.to_byte_array())
 	var views := []
 	for n in m.find_children("*","Node3D",true,false):
 		var w := kind39(n)

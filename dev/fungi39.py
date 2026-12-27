@@ -6,11 +6,12 @@ import numpy as np
 R=np.random.default_rng(39); names,views=json.load(open('isolated/room39.json')); T=np.fromfile('isolated/room39.bin','<f4').reshape(-1,3,3)
 C=.02; LO=np.array([-5.7,-.1,-5.7]); N=np.array([570,270,570]); full=np.zeros(N,bool)
 SKIP=('Structure/Seam','/Arm/','CatchModel','Portal','DustMotes','Steam')
-i=0; keep=np.ones(len(T),bool)
+i=0; keep=np.ones(len(T),bool); bodies=np.zeros(len(T),bool)
 for n,c in names:
-    if any(k in n for k in SKIP): keep[i//3:(i+c)//3]=False
+    if n.startswith('BODY:'): bodies[i//3:(i+c)//3]=True
+    elif any(k in n for k in SKIP): keep[i//3:(i+c)//3]=False
     i+=c
-T=T[keep]; T=T[(np.abs(T[:,:,[0,2]]).max((1,2))<8)]
+B=T[bodies]; T=T[keep&~bodies]; T=T[(np.abs(T[:,:,[0,2]]).max((1,2))<8)]
 def fill(t):
     # points on every triangle, close enough to leave no hole
     e=np.maximum(np.linalg.norm(t[:,1]-t[:,0],axis=1),np.maximum(np.linalg.norm(t[:,2]-t[:,0],axis=1),np.linalg.norm(t[:,2]-t[:,1],axis=1))); k=np.ceil(e/(C*.7)).astype(int).clip(1,900)
@@ -19,6 +20,7 @@ def fill(t):
         for j in range(0,len(q),max(1,4000000//len(a))):
             w=q[j:j+max(1,4000000//len(a))]; p=w[:,None,0]+(w[:,1]-w[:,0])[:,None]*a[None,:,None]+(w[:,2]-w[:,0])[:,None]*b[None,:,None]
             g=((p.reshape(-1,3)-LO)/C).astype(int); g=g[((g>=0)&(g<N)).all(1)]; full[g[:,0],g[:,1],g[:,2]]=True
+fill(B[np.abs(B[:,:,[0,2]]).max((1,2))<8]); solid=np.argwhere(full)*C+LO+C/2; full[:]=False                   # what one bumps into
 fill(T)
 # The wall itself
 x=LO[0]+C*(np.arange(N[0])+.5); z=LO[2]+C*(np.arange(N[2])+.5); rad=np.hypot(x[:,None],z[None]); full|=(rad>5.42)[:,None,:]
@@ -91,6 +93,7 @@ def fits(x,y,z,h,f,e):
     P=body(f,h,*e)+(x,y,z); P=P[P[:,1]>y+.03]; g=((P-LO)/C).astype(int)
     if ((g<1)|(g>=N-1)).any(): return False
     if full[g[:,0],g[:,1],g[:,2]].any(): return False
+    if ((solid-(x,y+h*.88+.03,z))**2).sum(1).min()<(h*.17+.03)**2: return False        # its cap touches no body either, as the test asks
     c=P[P[:,1]>y+.6*h]; g=((c-LO)/C).astype(int); return air[g[:,0],g[:,1],g[:,2]].mean()>.55
 near=np.zeros(N[[0,2]],bool); near=full[:,8:60].any(1)
 def put(count,sizes,place,forms='abbcc',tries=26000,gap=.02):

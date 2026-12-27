@@ -66,7 +66,9 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request: "Add all fish" and "Forget everything" in F1, rows with one set of keys for hourglass, records and wardrobe (5 in `TECHNICAL.md`), Discord (48 in `TECHNICAL.md`): **built, waiting for feedback**
    - The user tried company over the real Steam with a friend on 2026-12-26: "nearly perfect", no faults seen
    - By request: nothing to use from aboard the train, gestures and dances on a wheel (Q, 49 in `TECHNICAL.md`), sitting no longer speeds up time, palms outward behind the back: **built, waiting for feedback**; then applause with hands that meet and recorded claps: **built, waiting for feedback**; records no longer set the beat of dances, by request. Offered, undecided: seeing oneself from outside while dancing
-   - By request: the Grimoire as a picture book (16 in `TECHNICAL.md`): 58 pictures in seven chapters and "Lately", colored tabs, a quill as pointer, 36 former entries as notes in the margin, 5 cut: **built, waiting for feedback**
+   - By request: the Grimoire as a picture book (16 in `TECHNICAL.md`): 58 pictures in seven chapters and "Lately", colored tabs, a quill as pointer, 36 former entries as notes in the margin, 5 cut: **"excellent, I love it"**
+   - By request: the self-turning book writes a novel about The Wizard in place of riddles (50 in `TECHNICAL.md`), on a new lectern the user chose from three (tree, lectern, **a mix of both**): **built, waiting for feedback**
+   - Addons were looked into on 2026-12-27: none are needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat). Offered, undecided: a soft stone echo for the tower with Godot's own reverb
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
 ## Commands
@@ -103,6 +105,7 @@ Run from Git Bash. They use a temporary save in `dev/isolated/`, never the real 
 - Hands of the wizard: `bash dev/wizard56/arms.sh` builds them, `bash dev/fits.sh [names]` fits grips to the real things, `python dev/arms59.py` writes them into the scenes, `bash dev/looks.sh [names]` draws them without the game; pictures `bash dev/own59.sh [names]`, `bash dev/held59.sh <robe> [names]`, `SHOT=shot59` and `SHOT=shot58`; in the mirror, on seats, on trips and arriving `SHOT=shot61` (32 in `TECHNICAL.md`)
 - `bash dev/dn.sh <robe> <dances>` strips of dances into `dev/a.jpg`, with `ACT=back` or `front` gestures (49 in `TECHNICAL.md`)
 - The Grimoire (16 in `TECHNICAL.md`): `python dev/book69.py` writes all its words, `bash dev/pics69.sh [names]` photographs its pictures, `bash dev/made36.sh book` tabs and quill; pictures with `SHOT=shot69`: `book69 <time> <chapter>`, `fresh69 <time>`, `odd69 <sit|tiny|mirror>`
+- The self-turning book (50 in `TECHNICAL.md`): `python dev/chronicle70.py` writes all its words, `bash dev/made36.sh lectern` and `python dev/lectern70.py` model and scenes; pictures with `SHOT=shot70`
 - `python dev/doc.py`: rewrites `TECHNICAL_REFERENCE.md` and checks both documents (`--check` only checks; last step of `tests.sh`).
 - `node dev/smoke.js` bakes the smoke volumes, `bash dev/smoke.sh [time]` photographs every shape. `python crop.py out.jpg <columns> <name:x:y:w>` cuts details out of screenshots.
 - `look.sh` makes the standard sheets: `a.jpg` room, `b.jpg` light, `c.jpg` valley.
@@ -150,6 +153,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Cat | Fat orange tabby |
 | Toad | Past never confirmed. Gives the venom vial once; it then stays on the apothecary table |
 | Grimoire | Physical 3D book in hand, close, with a quill as mouse pointer; a picture book of chapters with tabs, plain silhouettes with a riddle for what is not found, few words; only pictures are announced; finishing a chapter changes nothing; calls the player "The Wizard" |
+| Self-turning book | A vain novelist: writes about what The Wizard did and does, and rustles just before something happens; ink drawings; crosses words out, covers its page |
 | Lute | Keys 1-8, pentatonic |
 | Kitchen | Southwest wall; tea with four leaves, each its own mood; cabinet empty until foods are decided |
 | Ward | Soap film over the arch, cast and popped with E at a rune stone left of it, inside only; the opening never shows a prompt; people pass, smoke does not |

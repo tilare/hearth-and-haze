@@ -37,9 +37,6 @@ func run() -> void:
 		t.get_node("Tray").interact(); await secs(3.5); ok(j.left == 1 and j.visible, "rolls a fresh one"); await key("put_away"); await secs(1.2); ok(j.visible and t.get_node("Tray").prompt == "Take the joint", "unfinished joint waits")
 		t.get_node("Tray").interact(); await secs(1); ok(hands.home.item == j and hands.state == 2, "takes it again")
 		E.buzz_added.emit(&"beer", .5); main.get_node("DebugMenu").press("Sober up"); await secs(3); ok(bz.total() == 0, "debug sober up")
-		var b = main.get_node(P+"SelfTurningBook/Interactable"); var rid := {}
-		for i in 4: b.interact(); rid[said[-1]] = 1
-		ok(rid.size() == 4, "book cycles four riddles")
 	if part in ["unlock", "dragon"]:
 		var pipe = st.get_node("%PipeHome").item; st.get_node("Jar3").interact(); await secs(1.2); ok(hands.home.item == pipe and pipe.weed.title == "Emberleaf", "jar packs and hands over the pipe")
 		await key("shape_next"); ok(tr.unlocked().size() == 1, "only the ring at first")

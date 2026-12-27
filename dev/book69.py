@@ -92,6 +92,7 @@ BOOK = [
   ('mirror_insult', 'Was rude. I have looked for a flaw in the argument, and will keep looking.', 'mirror_insult', {}),
  ('polite_door', 'The Polite Door', 'The arch lets everything in and never asks. The glowing stone beside it knows some manners.', 'The Wizard hung a bubble in the doorway. The wind knocked, was not admitted, and wrote its name on the outside.', 'ward_raised', {}),
  ('polite_glass', 'The Hourglass', 'Ask the sand for exactly what you already have.', 'The Wizard demanded the present moment, and received it. The hourglass calls this its easiest shift.', 'hourglass_agreed', dict(tally=('Time spent sitting', 'seated'))),
+  ('foretold', 'The book on the lectern knew about it beforehand. It has been unbearable ever since.', 'foretold', {}),
   ('dawn_chair', 'The sun came up and found The Wizard already seated. It assumed an early riser.', 'time:morning', dict(needs=['seated'])),
 ], [ # ---------------- Music
  ('lullaby', 'Lullaby for a Fireplace', 'Five steps down the stairs, and then the fire yawns.', 'The flames lay down like dogs. The Wizard then forgot the ending, so they are still waiting for it.', 'melody:lullaby', dict(tally=('Fires snuffed without it', 'fire_out'))),

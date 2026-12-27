@@ -113,6 +113,7 @@ func call_raven() -> void:
 ## The host's raven makes the decisions, all others follow it.
 func _become(next: State) -> void:
 	state = next
+	Codex.set_state(&"raven_coming", state == State.ARRIVING)
 	Party.room.tell(self, &"become", [next, crumbs])
 
 
@@ -142,6 +143,7 @@ func _follow(next: State, left: float) -> void:
 		State.LEAVING:
 			_go()
 	state = next
+	Codex.set_state(&"raven_coming", state == State.ARRIVING)
 
 
 ## For somebody who comes in while it is here.
@@ -196,6 +198,7 @@ func _wait() -> void:
 func _on_landed() -> void:
 	_timer = PATIENCE
 	_caw.play()
+	Codex.set_state(&"raven_coming", false)
 	Codex.set_state(&"raven_here", true)
 	Events.happened.emit(&"raven_landed")
 	if Party.is_visiting():

@@ -17,6 +17,7 @@ extends Node
 ##   bumped:toad, bumped:hearth, bumped:perch, bumped:small_door (walked into),
 ##   picture (a video started on the magic lantern),
 ##   ward_raised, ward_popped, ward_crossed, ward_smoke (smoke spread on it),
+##   tub_soaked, tub_splash, dressed, every_robe,
 ##   swimwear_on, swimwear_off (at the stool by the hot tub), dome_raised, dome_popped, dome_full, cloud_released (the dome over the hot tub),
 ##   caught_odd, caught_fish, caught:<id> (off the end of the line), fish_kept, globe_full,
 ##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
@@ -25,9 +26,9 @@ extends Node
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
 ##   drain_startled, mandrake_woken, teeth_answered, tuesday_again, storm_let_go, storm_fed
 ##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap),
-##   emote:<id> (a gesture), danced (for a while), every_dance.
+##   emote:<id> (a gesture), danced (for a while), every_dance, foretold (read in the self-turning book before it happened).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
-##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_here,
+##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_coming (on its way in), raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, found:<progress id>. Props set their own states with set_state().
 

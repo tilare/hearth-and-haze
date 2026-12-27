@@ -7,7 +7,6 @@ extends Resource
 @export var scene: PackedScene
 @export var unlocked_at_start: bool = false
 ## Cryptic clue, read from the self-turning book until discovered.
-@export_multiline var riddle: String
 @export_multiline var unlock_remark: String
 @export var lifetime: float = 11.0
 ## Size at the shortest and longest draw.
