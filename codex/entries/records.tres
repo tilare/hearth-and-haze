@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"records"
+chapter = 6
+order = 6
+title = "The Record Player"
+riddle = "A horn stands in the corner, waiting for somebody to put something on."
+text = "It plays what it is given and passes no remarks. I have been asked to learn from this."
+tally = "Records played"
+tally_of = &"record"
+trigger = &"record"

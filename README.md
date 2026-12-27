@@ -80,7 +80,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   </tr>
 </table>
 
-**And also:** a lute whose melodies do things · a telescope for joining stars into figures · a Grimoire that writes itself, 80 entries long · a kitchen with four teas and four moods · a universe in a jar · an egg nobody will explain · an aquarium for the few real fish · records for the gramophone · a magic lantern that plays YouTube on a bedsheet · nine kinds of weather, through mornings, days, sunsets and nights.
+**And also:** a lute whose melodies do things · a telescope for joining stars into figures · a Grimoire that draws what you find, 58 pictures with remarks · a kitchen with four teas and four moods · a universe in a jar · an egg nobody will explain · an aquarium for the few real fish · records for the gramophone · a magic lantern that plays YouTube on a bedsheet · nine kinds of weather, through mornings, days, sunsets and nights.
 
 <table>
   <tr>

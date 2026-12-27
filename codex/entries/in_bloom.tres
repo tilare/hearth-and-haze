@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_xp76y"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_xp76y")
+script = ExtResource("1_entry")
 id = &"in_bloom"
-section = 2
-order = 8
-title = "A Mood, Flowering"
+chapter = 2
+order = 16
+title = "The Plant"
 riddle = "It drinks, it sulks, it listens to records. Be kind to it for a whole day and do not mention it."
 text = "It bloomed. The Wizard stood in front of it for some time and then apologized for things that they had not done yet."
 trigger = &"plant_bloomed"

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"the_long_pipe"
-section = 3
-order = 3
+chapter = 3
+order = 2
 title = "The Long Pipe"
 riddle = "A line of stars, slightly bent, with a warm one at the end."
 text = "The red star brightens every few minutes. I have decided not to think about who is on the other end."

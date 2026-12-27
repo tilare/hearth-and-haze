@@ -49,3 +49,5 @@ func held47(a) -> void:
 func toad47(a) -> void:
 	await calm(a[0], "clear"); var o := outfits(); main.get_node("Hud").hide(); guest47("Hilda", o[0], V(-.55,.02,0), PI, {"toad":1.0}); guest47("Rowan", o[1], V(.55,.02,0), PI, {}); guest47("Wim", o[2], V(1.6,.02,.3), PI, {"toad":.6,"adrift":true,"walking":false,"eyes":V(1.6,.8,.3)})
 	await secs(4.5); await cam33(V(.45,1.55,2.3), V(.45,1.2,0), 50, "td_1"); await cam33(V(-.5,1.6,.85), V(-.55,1.55,0), 45, "td_2")
+func reads47(a) -> void:          # reads47 <time>: a visitor with the Grimoire, from the front and over the shoulder
+	await calm(a[0], "clear"); var g = guest47("Vera", outfits()[0], V(0,0,0), PI, {"reading": true}); await secs(2.0); await cam33(V(.45,1.4,1.5),V(0,1.05,0),44,"reads_front"); await cam33(V(.55,1.9,-.9),V(0,1.2,.4),50,"reads_back")

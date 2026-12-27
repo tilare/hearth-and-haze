@@ -5,10 +5,9 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"fifth_beer"
-section = 2
+chapter = 2
 order = 1
-title = "The Fifth Tankard"
-riddle = "The rings on the table are counting. Let them reach a full hand."
-text = "By the fifth, The Wizard had solved everything. The solution was written on a coaster. We do not own coasters."
+note_of = &"beer"
+text = "By the fifth, everything was solved. The solution is on a coaster. We own no coasters."
 trigger = &"beer_finished"
 times = 5

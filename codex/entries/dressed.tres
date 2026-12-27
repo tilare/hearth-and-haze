@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_ptgqq"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_ptgqq")
+script = ExtResource("1_entry")
 id = &"dressed"
-section = 5
-order = 30
-title = "A Change of Robes"
+chapter = 5
+order = 7
+title = "The Wardrobe"
 riddle = "There are clothes standing in a cupboard with nobody inside. Do them a favor."
 text = "The Wizard put on something else. The tower took a moment to recognize them, and then pretended that it had known all along."
 trigger = &"dressed"

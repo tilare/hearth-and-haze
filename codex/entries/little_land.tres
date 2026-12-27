@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"little_land"
-section = 5
-order = 52
-title = "Regarded Highly"
+chapter = 5
+order = 2
+title = "The Little Land"
 riddle = "Seven people live under glass. Keep looking in on them, and they will draw conclusions."
-text = "They have put up a statue of somebody very large, with a pointed hat and crumbs in the beard. The Wizard was moved, and tries to look in more thoughtfully now."
+text = "They have put up a statue of somebody very large, with a pointed hat. The Wizard tries to look in more thoughtfully now."
 trigger = &"land_statue"

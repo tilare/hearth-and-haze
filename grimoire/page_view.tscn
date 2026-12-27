@@ -2,98 +2,178 @@
 
 [ext_resource type="Script" path="res://grimoire/page_view.gd" id="1_w0wyh"]
 [ext_resource type="Theme" path="res://grimoire/page_theme.tres" id="2_xnegs"]
-[ext_resource type="Script" path="res://grimoire/section_emblem.gd" id="3_w6epi"]
+[ext_resource type="PackedScene" path="res://grimoire/page_picture.tscn" id="3_pic"]
+[ext_resource type="Script" path="res://grimoire/page_plate.gd" id="4_plate"]
 
-[node name="PageView" type="SubViewport" unique_id=1260588852]
+[node name="PageView" type="SubViewport"]
 disable_3d = true
 transparent_bg = true
 gui_disable_input = true
-size = Vector2i(1024, 1422)
+size = Vector2i(1280, 1778)
+size_2d_override = Vector2i(1024, 1422)
+size_2d_override_stretch = true
 render_target_update_mode = 0
 script = ExtResource("1_w0wyh")
 
-[node name="Page" type="MarginContainer" parent="." unique_id=1524965019]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme = ExtResource("2_xnegs")
-theme_override_constants/margin_left = 124
-theme_override_constants/margin_top = 104
-theme_override_constants/margin_right = 124
-theme_override_constants/margin_bottom = 150
-
-[node name="Rows" type="VBoxContainer" parent="Page" unique_id=1887726613]
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="Heading" type="Label" parent="Page/Rows" unique_id=1323495288]
+[node name="Left" type="Control" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1024.0
+offset_bottom = 1422.0
+mouse_filter = 2
+theme = ExtResource("2_xnegs")
+
+[node name="Heading" type="Label" parent="Left"]
+unique_name_in_owner = true
+offset_left = 40
+offset_top = 46
+offset_right = 984
+offset_bottom = 166
+mouse_filter = 2
 theme_type_variation = &"PageHeading"
 horizontal_alignment = 1
-autowrap_mode = 3
-visible_characters_behavior = 1
 
-[node name="Emblem" type="Control" parent="Page/Rows" unique_id=1526921029]
+[node name="Remark" type="Label" parent="Left"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 280)
-layout_mode = 2
-script = ExtResource("3_w6epi")
-
-[node name="Body" type="RichTextLabel" parent="Page/Rows" unique_id=797691302]
-unique_name_in_owner = true
-layout_mode = 2
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-
-[node name="Title1" type="Label" parent="Page/Rows" unique_id=1026047951]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PageTitle"
+offset_left = 80
+offset_top = 166
+offset_right = 944
+offset_bottom = 270
+mouse_filter = 2
+theme_type_variation = &"PageRemark"
 horizontal_alignment = 1
 autowrap_mode = 3
-visible_characters_behavior = 1
-
-[node name="Text1" type="Label" parent="Page/Rows" unique_id=1467709218]
+[node name="Cells" type="Control" parent="Left"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PageText"
-autowrap_mode = 3
-visible_characters_behavior = 1
+anchors_preset = 0
+mouse_filter = 2
 
-[node name="Divider" type="Label" parent="Page/Rows" unique_id=633058815]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.6)
-layout_mode = 2
-theme_type_variation = &"PageHeading"
-text = "~"
-horizontal_alignment = 1
-autowrap_mode = 3
-visible_characters_behavior = 1
+[node name="Picture1" parent="Left/Cells" instance=ExtResource("3_pic")]
 
-[node name="Title2" type="Label" parent="Page/Rows" unique_id=1719182579]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PageTitle"
-horizontal_alignment = 1
-autowrap_mode = 3
-visible_characters_behavior = 1
+[node name="Picture2" parent="Left/Cells" instance=ExtResource("3_pic")]
 
-[node name="Text2" type="Label" parent="Page/Rows" unique_id=606112429]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PageText"
-autowrap_mode = 3
-visible_characters_behavior = 1
+[node name="Picture3" parent="Left/Cells" instance=ExtResource("3_pic")]
 
-[node name="Number" type="Label" parent="." unique_id=1617896098]
+[node name="Picture4" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Picture5" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Picture6" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Picture7" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Picture8" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Picture9" parent="Left/Cells" instance=ExtResource("3_pic")]
+
+[node name="Count" type="Label" parent="Left"]
 unique_name_in_owner = true
-anchors_preset = -1
-anchor_top = 0.905
-anchor_right = 1.0
-anchor_bottom = 0.955
-theme = ExtResource("2_xnegs")
+offset_left = 80
+offset_top = 1340
+offset_right = 944
+offset_bottom = 1392
+mouse_filter = 2
 theme_type_variation = &"PageNumber"
 horizontal_alignment = 1
+
+[node name="Right" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1024.0
+offset_bottom = 1422.0
+mouse_filter = 2
+theme = ExtResource("2_xnegs")
+
+[node name="Plate" type="Control" parent="Right"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 64.0
+offset_right = 912.0
+offset_bottom = 574.0
+mouse_filter = 2
+script = ExtResource("4_plate")
+
+[node name="Rows" type="VBoxContainer" parent="Right"]
+anchors_preset = 0
+offset_left = 118.0
+offset_top = 604.0
+offset_right = 916.0
+offset_bottom = 1330.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Right/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Text" type="Label" parent="Right/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageText"
+horizontal_alignment = 1
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Gap" type="Control" parent="Right/Rows"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Notes" type="VBoxContainer" parent="Right/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Note1" type="Label" parent="Right/Rows/Notes"]
+layout_mode = 2
+theme_type_variation = &"PageNote"
+horizontal_alignment = 0
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Note2" type="Label" parent="Right/Rows/Notes"]
+layout_mode = 2
+theme_type_variation = &"PageNote"
+horizontal_alignment = 0
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Note3" type="Label" parent="Right/Rows/Notes"]
+layout_mode = 2
+theme_type_variation = &"PageNote"
+horizontal_alignment = 0
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Note4" type="Label" parent="Right/Rows/Notes"]
+layout_mode = 2
+theme_type_variation = &"PageNote"
+horizontal_alignment = 0
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Note5" type="Label" parent="Right/Rows/Notes"]
+layout_mode = 2
+theme_type_variation = &"PageNote"
+horizontal_alignment = 0
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Tally" type="Label" parent="Right"]
+unique_name_in_owner = true
+offset_left = 80
+offset_top = 1340
+offset_right = 944
+offset_bottom = 1392
+mouse_filter = 2
+theme_type_variation = &"PageNumber"
+horizontal_alignment = 1
+

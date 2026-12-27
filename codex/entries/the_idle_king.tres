@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"the_idle_king"
-section = 3
+chapter = 3
 order = 0
 title = "The Idle King"
 riddle = "Seven stars have been sitting down since before there were chairs."

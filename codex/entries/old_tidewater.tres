@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"old_tidewater"
-section = 2
-order = 3
-title = "Old Tidewater"
-riddle = "A jar the color of a lake that you have not been to."
-text = "Tastes of rain. The Wizard claims it improves the memory, and has claimed so four times this evening."
+chapter = 0
+order = 1
+note_of = &"pipe"
+text = "Old Tidewater: tastes of rain. Improves the memory, The Wizard said, four times."
 trigger = &"packed:old_tidewater"

@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"needless_bell"
-section = 5
-order = 8
-title = "Nothing to Declare"
-riddle = "Ring for clarity when you already have some."
-text = "The Wizard rang the bell while perfectly sober. The bell checked twice. It has asked for that to be on record."
+chapter = 2
+order = 13
+note_of = &"sobered"
+text = "Rung once while perfectly sober. The bell checked twice."
 trigger = &"sobered_for_nothing"

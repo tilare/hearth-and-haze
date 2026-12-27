@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"tree_dream"
-section = 5
-order = 6
-title = "Do Not Bring It Up"
-riddle = "Play the tower its dream while the leaves are leaving."
-text = "The beams creaked. A leaf came in through the arch and lay down in the middle of the floor. We said nothing."
+chapter = 6
+order = 8
+note_of = &"records"
+text = "Played the tower its dream. A leaf came in and lay down. We said nothing."
 needs = Array[StringName]([&"record:the_tower_dreams_of_being_a_tree", &"weather:autumn_wind"])

@@ -77,9 +77,9 @@ func _show_page(page: Control, focus: Button) -> void:
 
 ## What the room is up to, and how much of it is written down.
 func _describe_now() -> void:
-	var found: int = Codex.entries.filter(Codex.is_found).size()
+	var pictures: Array[CodexEntry] = Codex.pictures()
 	var lines: String = "%s, %s" % [Climate.phase.title, Climate.weather.title.to_lower()]
-	_now.text = "%s\n%d of %d things in the Grimoire" % [lines, found, Codex.entries.size()]
+	_now.text = "%s\n%d of %d pictures in the Grimoire" % [lines, pictures.filter(Codex.is_found).size(), pictures.size()]
 
 
 func _on_quit_pressed() -> void:

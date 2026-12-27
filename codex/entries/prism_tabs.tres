@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"prism_tabs"
-section = 1
-order = 4
+chapter = 2
+order = 10
 title = "Prism Tabs"
 riddle = "A tin that hums in a color. Its contents are flat. Nothing else will be."
 text = "The rug went out with the tide. The Wizard spent an hour apologizing to a corner for not noticing it sooner."

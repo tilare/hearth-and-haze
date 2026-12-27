@@ -5,10 +5,9 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"cold_ponder"
-section = 5
-order = 0
-title = "The Cold Ponder"
-riddle = "Put out the warm light, and ask the round one what it is like in there."
-text = "With the fire out, the orb had no reflections to hide behind. We have agreed to let it keep most of what it said."
+chapter = 2
+order = 15
+note_of = &"orb"
+text = "Asked with the fire out, it said more. We let it keep most of it."
 trigger = &"vision:any"
 needs = Array[StringName]([&"fire_out"])

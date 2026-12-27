@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"emberleaf"
-section = 2
-order = 5
-title = "Emberleaf"
-riddle = "The warmest jar. Small dragons approve of it."
-text = "Pairs well with fire, wool and not going outside. The Wizard has paired it with all three."
+chapter = 0
+order = 3
+note_of = &"pipe"
+text = "Emberleaf: goes well with fire, wool and not going outside."
 trigger = &"packed:emberleaf"

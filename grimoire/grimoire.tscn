@@ -35,6 +35,16 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip2.ogg" id="13_hrnpt"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill.wav" id="14_w8bnq"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_0.res" id="tab_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_1.res" id="tab_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_2.res" id="tab_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_3.res" id="tab_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_4.res" id="tab_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_5.res" id="tab_5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_6.res" id="tab_6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_7.res" id="tab_7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/quill.res" id="quill"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="fell_sc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rp2yl"]
 render_priority = 0
@@ -172,7 +182,7 @@ mesh = ExtResource("round_012")
 [node name="Hand" type="Node3D" parent="Book/LeftHalf" unique_id=1326892494]
 
 [node name="Own" type="Node3D" parent="Book/LeftHalf/Hand"]
-transform = Transform3D(0.8386, -0.4413, -0.3192, 0.0994, 0.7003, -0.7069, 0.5355, 0.5611, 0.6312, -0.184, -0.08, -0.012)
+transform = Transform3D(0.8386, -0.4413, -0.3192, 0.0994, 0.7003, -0.7069, 0.5355, 0.5611, 0.6312, -0.199, -0.118, -0.012)
 script = ExtResource("own59")
 side = 0
 index = Vector2(0.1783, -0.05)
@@ -219,7 +229,7 @@ mesh = SubResource("ArrayMesh_8061y")
 [node name="Hand" type="Node3D" parent="Book/RightHalf" unique_id=1601787112]
 
 [node name="Own" type="Node3D" parent="Book/RightHalf/Hand"]
-transform = Transform3D(0.8386, 0.4413, 0.3192, -0.0994, 0.7003, -0.7069, -0.5355, 0.5611, 0.6312, 0.184, -0.08, -0.012)
+transform = Transform3D(0.8386, 0.4413, 0.3192, -0.0994, 0.7003, -0.7069, -0.5355, 0.5611, 0.6312, 0.199, -0.118, -0.012)
 script = ExtResource("own59")
 side = 1
 index = Vector2(0.1783, -0.05)
@@ -230,6 +240,163 @@ hold = Vector3(-0.0321, 0.0127, -0.079)
 close = 0.1434
 axis = Vector3(-0.5355, 0.5611, 0.6312)
 play = 0.15
+
+[node name="Tabs" type="Node3D" parent="Book/RightHalf"]
+unique_name_in_owner = true
+
+[node name="Tab0" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.1090, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_0")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab1" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.0878, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_1")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab2" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.0666, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_2")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab3" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.0454, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_3")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab4" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.0242, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_4")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab5" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.0030, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_5")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab6" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, -0.0182, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_6")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Tab7" type="MeshInstance3D" parent="Book/RightHalf/Tabs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, -0.0394, -0.0012)
+cast_shadow = 0
+mesh = ExtResource("tab_7")
+
+[node name="Name" type="Label3D" parent="Book/RightHalf/Tabs/Tab7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0245, 0.0004, 0.0004)
+pixel_size = 0.00008
+shaded = false
+double_sided = false
+texture_filter = 5
+font = ExtResource("fell_sc")
+font_size = 88
+outline_size = 10
+outline_modulate = Color(0.12, 0.06, 0.1, 0.55)
+text = "Tab"
+
+[node name="Quill" type="MeshInstance3D" parent="Book"]
+unique_name_in_owner = true
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+visible = false
+cast_shadow = 0
+mesh = ExtResource("quill")
+
+[node name="ReadingLight" type="OmniLight3D" parent="Book"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.08, 0.3)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.3
+light_specular = 0.0
+light_volumetric_fog_energy = 0.0
+light_cull_mask = 64
+omni_range = 0.9
+omni_attenuation = 0.5
 
 [node name="Spine" type="Node3D" parent="Book" unique_id=1780384097]
 unique_name_in_owner = true

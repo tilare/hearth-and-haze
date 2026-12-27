@@ -6,6 +6,8 @@ const REMARK_SECONDS: float = 4.5
 const HINT_SECONDS: float = 5.0
 const SHAPE_SECONDS: float = 1.6
 const NOTE_SECONDS: float = 6.0
+## So many names at once.
+const MOST_NEWS: int = 3
 ## The prompt and crosshair ease in and out instead of blinking.
 const FOCUS_SECONDS: float = 0.12
 const LEAN_SIZE: float = 24.0
@@ -22,6 +24,8 @@ var _leaning: bool = false
 var _reading: bool = false
 var _adrift: bool = false
 var _note_waits: bool = false
+## Pictures found since the note was last read or gone.
+var _news: PackedStringArray = []
 ## Sitting, with nothing else going on.
 var _at_ease: bool = false
 
@@ -100,7 +104,7 @@ func _on_setting_changed(key: StringName) -> void:
 				_lean_text.add_theme_font_size_override(style + "_font_size", roundi(LEAN_SIZE * Settings.text_size))
 		Settings.KEYS:
 			_seat_hint.text = KeyNames.fill(_get_up_text)
-			_note.text = KeyNames.fill(_note_text)
+			_name_news()
 			_show_offer()
 			_refresh()
 
@@ -147,6 +151,12 @@ func _on_reading_changed(reading: bool) -> void:
 	if reading and _note_tween:
 		_note_tween.kill()
 		_note.modulate.a = 0.0
+	if reading:
+		_news.clear()
+		# It would lie across the pages.
+		if _tween:
+			_tween.kill()
+			_remark.modulate.a = 0.0
 	_refresh()
 
 
@@ -161,17 +171,32 @@ func _on_adrift_changed(adrift: bool) -> void:
 		_note.modulate.a = 0.0
 	elif _note_waits:
 		_note_waits = false
-		_on_codex_entry_found(null)
+		_show_news()
 	_refresh()
 
 
-func _on_codex_entry_found(_entry: CodexEntry) -> void:
+## Only pictures are news. What appears in a margin is for whoever looks there.
+func _on_codex_entry_found(entry: CodexEntry) -> void:
+	if entry.is_note():
+		return
+	if not _note_waits and not (_note_tween and _note_tween.is_running()):
+		_news.clear()
+	_news.append(entry.title)
 	if _adrift:
 		_note_waits = true
 		return
+	_show_news()
+
+
+func _show_news() -> void:
+	_name_news()
 	_note_tween = _flash(_note, _note_tween, NOTE_SECONDS)
 	if not _note_sound.playing:
 		_note_sound.play()
+
+
+func _name_news() -> void:
+	_note.text = KeyNames.fill(_note_text) % ", ".join(_news.slice(-MOST_NEWS))
 
 
 func _refresh() -> void:
@@ -213,7 +238,7 @@ func _refresh_seat_hint() -> void:
 
 ## News of the room does not reach whoever is elsewhere.
 func _on_remarked(text: String) -> void:
-	if _adrift or Party.shown.is_echo:
+	if _adrift or _reading or Party.shown.is_echo:
 		return
 	_remark.text = text
 	_tween = _flash(_remark, _tween, REMARK_SECONDS)

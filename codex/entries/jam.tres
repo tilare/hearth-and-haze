@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_bpueq"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_bpueq")
+script = ExtResource("1_entry")
 id = &"jam"
-section = 5
-order = 19
-title = "Session Musician"
-riddle = "When the horn is singing, sit in. Nobody will ask for your papers."
-text = "The Wizard joined the record halfway through, and left before the end. I am told that this is called jazz."
+chapter = 6
+order = 7
+note_of = &"records"
+text = "The Wizard joined in halfway and left before the end. This is called jazz."
 trigger = &"jam"

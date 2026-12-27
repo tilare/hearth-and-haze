@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"full_breath"
-section = 0
-order = 7
-title = "The Whole Breath"
-riddle = "Draw until the pipe has nothing left to tell you. Then shape it."
-text = "Lungs of considerable ambition. The ring was large enough to post a cat through. The cat has declined."
+chapter = 0
+order = 8
+note_of = &"ring"
+text = "One of them was large enough to post a cat through. The cat has declined."
 trigger = &"full:ring"

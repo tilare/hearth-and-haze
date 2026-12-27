@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_6tr7u"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_6tr7u")
+script = ExtResource("1_entry")
 id = &"first_fish"
-section = 5
-order = 24
-title = "Against All Odds, a Fish"
+chapter = 1
+order = 10
+title = "The Fish"
 riddle = "The water gives back everybody's laundry first. Be patient. Something in there has fins."
-text = "It was a fish. The Wizard looked at it, it looked at The Wizard, and neither had prepared anything. It lives in the globe now."
+text = "The Wizard looked at it, it looked at The Wizard, and neither had prepared anything. It lives in the globe now."
 trigger = &"fish_kept"

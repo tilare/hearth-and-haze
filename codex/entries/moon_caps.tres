@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"moon_caps"
-section = 1
-order = 1
+chapter = 2
+order = 8
 title = "Moon Caps"
 riddle = "Eat the small lamps. The ceiling will leave without moving."
-text = "The Wizard became very small, or the room became very generous. A footstool was addressed as \"Your Majesty\"."
+text = "The Wizard became very small, or the room became very generous. A footstool was addressed as “Your Majesty”."
 trigger = &"trip:moon_caps"

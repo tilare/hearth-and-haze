@@ -168,6 +168,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if not motion or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	# The mouse moves the quill then.
+	if _reading:
+		return
 	if state == State.WALKING or state == State.SEATED:
 		var turn: Vector2 = motion.relative * MOUSE_SENSITIVITY * Settings.mouse_sensitivity
 		_head.rotation.y = wrapf(_head.rotation.y - turn.x, -PI, PI)

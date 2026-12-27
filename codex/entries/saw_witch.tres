@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"saw_witch"
-section = 5
-order = 44
-title = "Traffic, After Dark"
-riddle = "At night somebody has a longer way home than you."
-text = "A witch went by on a broom, with a lantern in front and a cat behind. The Wizard has a tower instead, which is slower."
+chapter = 1
+order = 14
+title = "The Witch"
+riddle = "At night, somebody has a longer way home than you."
+text = "Went by on a broom, with a lantern in front and a cat behind. The Wizard has a tower instead, which is slower."
 trigger = &"saw:witch"

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"ship"
-section = 0
-order = 3
+chapter = 0
+order = 10
 title = "The Sailing Ship"
 riddle = "A circle, given to the open sky, comes home with sails."
 text = "It has a full crew, no cargo and no destination. The Wizard says it reminds them of someone."

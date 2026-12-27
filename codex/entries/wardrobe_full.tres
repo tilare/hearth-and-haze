@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_3mk75"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_3mk75")
+script = ExtResource("1_entry")
 id = &"wardrobe_full"
-section = 5
-order = 31
-title = "Four Robes"
-riddle = "Four robes share one wardrobe, and each of them believes that it is the good one."
-text = "The Wizard has now worn all four robes. They stood before the open doors for a long time afterwards, and then put on the one that was nearest."
+chapter = 5
+order = 8
+note_of = &"dressed"
+text = "Has worn all four robes. Went back to the one that was nearest."
 trigger = &"every_robe"

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"the_ascending_toad"
-section = 3
-order = 4
+chapter = 3
+order = 1
 title = "The Ascending Toad"
 riddle = "Wide, low, and higher than it has any right to be."
 text = "I showed this page to the toad. It looked at it for a long time, and then asked who else knew."

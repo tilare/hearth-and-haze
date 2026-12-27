@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_18r8m"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_18r8m")
+script = ExtResource("1_entry")
 id = &"jar_universe"
-section = 5
-order = 40
+chapter = 5
+order = 0
 title = "Some Night, Bottled"
 riddle = "Between the bell and the hammock stands a jar. Whatever is in it was not pickled."
-text = "It holds one universe, lightly used. The Wizard tapped on the glass and there was a star more than before. They looked around to see whether anybody had noticed."
+text = "One universe, lightly used. The Wizard tapped on the glass, and there was a star more than before."
 trigger = &"star_made"

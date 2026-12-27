@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"lullaby"
-section = 4
+chapter = 6
 order = 0
 title = "Lullaby for a Fireplace"
 riddle = "Five steps down the stairs, and then the fire yawns."
 text = "The flames lay down like dogs. The Wizard then forgot the ending, so they are still waiting for it."
+tally = "Fires snuffed without it"
+tally_of = &"fire_out"
 trigger = &"melody:lullaby"

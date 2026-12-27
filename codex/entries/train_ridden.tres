@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"train_ridden"
-section = 5
-order = 56
-title = "One Return, Please"
-riddle = "The coaches have cushions. Somebody must be the right size for them."
-text = "Under the floor there is a cellar nobody stocked, a lake nobody dug, and everything The Wizard ever lost behind the furniture. The Wizard saw all of it from an upholstered seat, waved once, and was eleven minutes late."
+chapter = 5
+order = 6
+note_of = &"train_called"
+text = "Rode it all the way around. Saw everything we ever lost behind the furniture."
 trigger = &"train_ridden"

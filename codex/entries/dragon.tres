@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"dragon"
-section = 0
-order = 5
+chapter = 0
+order = 13
 title = "The Tiny Dragon"
 riddle = "Feed a ring to the thing that eats logs. Something will be hatched, and offended."
 text = "Four inches of fury. It believes it is guarding the armchair. Nobody has told it otherwise."

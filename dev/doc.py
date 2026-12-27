@@ -129,10 +129,10 @@ use_count = len(rows)
 
 # ---- Data
 section('Data files', 'Adding one of these needs no code unless `TECHNICAL.md` says so.')
-FIELDS = ['title', 'section', 'order', 'center', 'trigger', 'times', 'needs', 'any_of', 'live', 'effects', 'phrases', 'style',
+FIELDS = ['title', 'chapter', 'note_of', 'order', 'center', 'trigger', 'times', 'needs', 'any_of', 'live', 'effects', 'phrases', 'style',
           'night_only', 'place', 'reach', 'is_moon', 'daylight', 'candles', 'valley_mist', 'overcast', 'wind', 'rain', 'snow',
           'leaves', 'lightning', 'cold', 'fog_density', 'fog_on_sky', 'build_seconds', 'peak_seconds', 'afterglow_seconds', 'lifetime', 'unlocked_at_start']
-SECTIONS = ['Smoke', 'Visions', 'Elixirs', 'Constellations', 'Melodies', 'Secrets']
+CHAPTERS = ['Smoke', 'Creatures', 'Brews', 'Sky', 'Water', 'Curiosities', 'Music']
 groups = collections.defaultdict(list)
 for f in files('*.tres'):
     s = read(f)
@@ -152,7 +152,7 @@ for d in data_dirs:
             v = re.sub(r'(?:Array|Dictionary)\[[^\]]*\]\(|PackedStringArray\(|StringName', '', m[1])
             v = ' '.join(v.replace('&"', '"').replace('"', '').strip().split()).strip('()')
             v = re.sub(r'^\[(.*?)\]?$', r'\1', v)
-            bits.append('%s: %s' % (k, SECTIONS[int(v)] if k == 'section' else v))
+            bits.append('%s: %s' % (k, CHAPTERS[int(v)] if k == 'chapter' else v))
         if 'topic = ' in s:
             topics = sorted(set(re.findall(r'topic = &"([^"]+)"', s)))
             bits.append('%d lines; topics: %s' % (s.count('\ntopic = '), ', '.join(topics)))

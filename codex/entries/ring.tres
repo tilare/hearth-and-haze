@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"ring"
-section = 0
-order = 1
+chapter = 0
+order = 7
 title = "The Ring"
 riddle = "Breathe out a door with nothing on either side."
 text = "A hole, politely surrounded. The Wizard looked at me as if I should clap. I am a book."
+tally = "Rings blown"
+tally_of = &"smoke:ring"
 trigger = &"smoke:ring"

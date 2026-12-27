@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"mossback"
-section = 2
-order = 4
-title = "Mossback"
-riddle = "A troll is asleep on the reason that this one tastes so good."
-text = "Cured slowly, beneath something that snores. The Wizard has since become noticeably harder to move."
+chapter = 0
+order = 2
+note_of = &"pipe"
+text = "Mossback: cured beneath a troll. The Wizard is now harder to move."
 trigger = &"packed:mossback"

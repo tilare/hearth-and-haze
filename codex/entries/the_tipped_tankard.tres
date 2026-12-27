@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"the_tipped_tankard"
-section = 3
-order = 1
+chapter = 3
+order = 3
 title = "The Tipped Tankard"
 riddle = "Someone up there has spilled something. That is what the milky part is."
 text = "It pours all night and is never empty. The Wizard wept a little and blamed the lens."

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"mandrake"
-section = 5
-order = 53
-title = "It Said Not To"
+chapter = 5
+order = 3
+title = "The Mandrake"
 riddle = "One of the labels on the shelf is a clear instruction. You know what to do."
-text = "The jar said not to wake it. The Wizard would like it noted that they only tapped. It has gone back to sleep, and holds a grudge there."
+text = "The jar said not to wake it. The Wizard only tapped. It has gone back to sleep, and holds a grudge there."
 trigger = &"mandrake_woken"

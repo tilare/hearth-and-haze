@@ -83,7 +83,7 @@ func _build() -> void:
 	_add_button("Sober up", func() -> void: Events.sober_requested.emit())
 
 	_add_section("Grimoire")
-	_add_button("Reveal all entries", Codex.reveal_all)
+	_add_button("Find everything", Codex.reveal_all)
 	_add_button("Save now", Progress.save)
 
 	_add_section("Trips")

@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"widows_plum"
-section = 2
-order = 6
-title = "Widow's Plum"
-riddle = "A purple jar that finishes your sentences."
-text = "Sweet and dark, with excellent conversation. The Wizard lost an argument to it and asked for a second bowl."
+chapter = 0
+order = 4
+note_of = &"pipe"
+text = "Widow's Plum: lost an argument to it. Asked for a second bowl."
 trigger = &"packed:widows_plum"

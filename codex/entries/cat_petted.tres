@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_oj3y7"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_oj3y7")
+script = ExtResource("1_entry")
 id = &"cat_petted"
-section = 5
-order = 10
-title = "An Audience with the Cat"
-riddle = "By the warm place lies a small orange landlord. Pay in strokes. Seven will do."
-text = "The Wizard paid the rent. The cat has issued a receipt, in the form of hair, on everything that we own."
+chapter = 1
+order = 0
+title = "The Cat"
+riddle = "By the warm place lies a small orange landlord. Pay in strokes."
+text = "Small, orange, and the owner of the building. The Wizard pays rent in strokes. Receipts are issued as hair."
+tally = "Strokes paid"
+tally_of = &"cat_petted"
 trigger = &"cat_petted"
-times = 7

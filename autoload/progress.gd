@@ -70,6 +70,14 @@ func discover(id: String) -> bool:
 	return true
 
 
+## Ids that begin like this, the last one found first.
+func latest(beginning: String) -> Array[String]:
+	var ids: Array[String] = _finds(beginning).keys().filter(
+			func(id: String) -> bool: return id.begins_with(beginning))
+	ids.reverse()
+	return ids
+
+
 func forget(id: String) -> void:
 	if _finds(id).erase(id):
 		_write()

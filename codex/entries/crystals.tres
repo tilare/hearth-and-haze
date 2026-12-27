@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"crystals"
-section = 5
-order = 49
-title = "In Tune, More or Less"
+chapter = 6
+order = 5
+title = "The Crystals"
 riddle = "Eight things on a shelf know the same notes as the lute. Touch one."
-text = "The crystals are tuned to the lute, or the lute to them. The Wizard rang one, and it rang on for as long as it liked. They seem a little larger than yesterday."
+text = "The Wizard rang one, and it rang on for as long as it liked. They seem a little larger than yesterday."
 trigger = &"crystal_rung"

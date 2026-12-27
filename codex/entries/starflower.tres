@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_bls7w"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_bls7w")
+script = ExtResource("1_entry")
 id = &"starflower"
-section = 2
-order = 10
-title = "Starflower"
-riddle = "Blue leaves, best taken after dark, though they bring their own."
-text = "Small lights kept The Wizard company as far as the balcony. They did not say what they wanted. Nobody asked."
+chapter = 2
+order = 5
+note_of = &"tea"
+text = "Starflower: small lights came along. Nobody asked."
 trigger = &"tea:starflower"

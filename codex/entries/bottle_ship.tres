@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"bottle_ship"
-section = 5
-order = 50
-title = "Fair Wind, Smelling of Beer"
+chapter = 4
+order = 9
+title = "The S.S. Unlikely"
 riddle = "A ship is under way and will never arrive. It could use some breath."
-text = "The Wizard blew against the bottle, and the S.S. Unlikely gathered speed. Its captain writes everything down. In there, that is most of the job."
+text = "The Wizard blew against the bottle, and it gathered speed. Its captain writes everything down. In there, that is most of the job."
 trigger = &"ship_blown"

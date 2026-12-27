@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_pw8cb"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_pw8cb")
+script = ExtResource("1_entry")
 id = &"tub_splash"
-section = 5
-order = 47
-title = "The Other Way In"
-riddle = "The tub has steps. They are a suggestion."
-text = "The Wizard entered the bath from above. Some of the water has since been reported in the valley, moving downward with great purpose."
+chapter = 4
+order = 1
+note_of = &"hot_tub"
+text = "Entered from above. Some of the water has been reported in the valley."
 trigger = &"tub_splash"

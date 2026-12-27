@@ -1,14 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nmr5q"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nmr5q")
+script = ExtResource("1_entry")
 id = &"cat_moved"
-section = 5
-order = 11
-title = "It Was Over There"
-riddle = "Look away. Look back. Look away again. Three times it will not have moved."
-text = "The cat has now been in three places. There are no witnesses to any of the journeys, and I have a page facing the room."
+chapter = 1
+order = 3
+note_of = &"cat_petted"
+text = "Was in three places today. No witnesses."
 trigger = &"cat_moved"
 times = 3

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"skull"
+chapter = 1
+order = 5
+title = "The Skull"
+riddle = "The one without a throat has opinions about breath. Ask for one."
+text = "Reviews smoke for a living, which is generous on both counts. It has seldom been impressed by anything with lungs."
+trigger = &"used:skull"

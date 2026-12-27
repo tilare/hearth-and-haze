@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"pipe"
+chapter = 0
+order = 0
+title = "The Pipe"
+riddle = "It is long, it is bent, and it is resting on its stand. It has been resting all day."
+text = "Older than The Wizard and in better shape. Between the two of them they have one good idea an evening."
+trigger = &"used:long_pipe"

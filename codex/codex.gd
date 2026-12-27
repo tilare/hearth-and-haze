@@ -40,7 +40,7 @@ const FULL_DRAW: float = 0.97
 const SEATED_KEY: String = "seated_seconds"
 const FOUND_PREFIX: String = "found:"
 
-## Every entry, by section and then order.
+## Every picture and note of the Grimoire, by chapter and then order.
 var entries: Array[CodexEntry] = []
 var seated_seconds: float = 0.0
 
@@ -54,13 +54,13 @@ func _ready() -> void:
 	for file: String in ResourceLoader.list_directory(ENTRIES_DIR):
 		entries.append(load(ENTRIES_DIR.path_join(file)) as CodexEntry)
 	entries.sort_custom(func(a: CodexEntry, b: CodexEntry) -> bool:
-		return a.order < b.order if a.section == b.section else a.section < b.section)
+		return a.order < b.order if a.chapter == b.chapter else a.chapter < b.chapter)
 	seated_seconds = float(Progress.recall(SEATED_KEY, 0.0))
 	Progress.saving.connect(func() -> void: Progress.remember(SEATED_KEY, seated_seconds))
 	_states[_name("time", Climate.phase.id)] = true
 	_states[_name("weather", Climate.weather.id)] = true
 	_listen()
-	# Catches up on anything done before its entry existed.
+	_catch_up()
 	_check.call_deferred(&"")
 
 
@@ -82,20 +82,69 @@ func is_found(entry: CodexEntry) -> bool:
 	return Progress.has(entry.progress_id())
 
 
-func in_section(section: CodexEntry.Section) -> Array[CodexEntry]:
-	return entries.filter(func(entry: CodexEntry) -> bool: return entry.section == section)
+## The pictures of a chapter, found or not.
+func pictures_of(chapter: CodexEntry.Chapter) -> Array[CodexEntry]:
+	return pictures().filter(func(entry: CodexEntry) -> bool: return entry.chapter == chapter)
 
 
-## Found entries the player has not read yet.
-func unread() -> Array[CodexEntry]:
+func pictures() -> Array[CodexEntry]:
+	return entries.filter(func(entry: CodexEntry) -> bool: return not entry.is_note())
+
+
+## What is written in the margin of a picture so far.
+func notes_of(picture: CodexEntry) -> Array[CodexEntry]:
 	return entries.filter(func(entry: CodexEntry) -> bool:
-		return is_found(entry) and not Progress.has(entry.seen_id()))
+		return entry.note_of == picture.id and is_found(entry))
+
+
+func entry_by_id(id: StringName) -> CodexEntry:
+	for entry: CodexEntry in entries:
+		if entry.id == id:
+			return entry
+	return null
+
+
+## Whether the player has looked at it in the book.
+func is_seen(entry: CodexEntry) -> bool:
+	return Progress.has(entry.seen_id())
+
+
+## Found, and not looked at yet.
+func is_new(entry: CodexEntry) -> bool:
+	return is_found(entry) and not is_seen(entry)
+
+
+func mark_seen(entry: CodexEntry) -> void:
+	Progress.discover(entry.seen_id())
+
+
+## The pictures something happened to last, newest first. A new note brings its picture along.
+func latest(most: int) -> Array[CodexEntry]:
+	var found: Array[CodexEntry] = []
+	for id: String in Progress.latest("codex/"):
+		var entry: CodexEntry = entry_by_id(StringName(id.trim_prefix("codex/")))
+		if entry and entry.is_note():
+			entry = entry_by_id(entry.note_of)
+		if entry and is_found(entry) and entry not in found:
+			found.append(entry)
+			if found.size() == most:
+				break
+	return found
 
 
 ## Debug.
 func reveal_all() -> void:
 	for entry: CodexEntry in entries:
 		Progress.discover(entry.progress_id())
+
+
+## Quietly finds what was done before its entry existed, or before notes had pictures.
+func _catch_up() -> void:
+	for entry: CodexEntry in entries:
+		if entry.trigger and entry.needs.is_empty() and Progress.count(entry.trigger) >= entry.times:
+			Progress.discover(entry.progress_id())
+		if entry.is_note() and is_found(entry):
+			Progress.discover(entry_by_id(entry.note_of).progress_id())
 
 
 func _listen() -> void:
@@ -136,8 +185,15 @@ func _happen(moment: StringName) -> void:
 func _check(moment: StringName) -> void:
 	for entry: CodexEntry in entries:
 		if not is_found(entry) and _is_met(entry, moment):
-			Progress.discover(entry.progress_id())
-			Events.codex_entry_found.emit(entry)
+			# Nothing can be written beside a picture that is not there.
+			if entry.is_note():
+				_find(entry_by_id(entry.note_of))
+			_find(entry)
+
+
+func _find(entry: CodexEntry) -> void:
+	if Progress.discover(entry.progress_id()):
+		Events.codex_entry_found.emit(entry)
 
 
 func _is_met(entry: CodexEntry, moment: StringName) -> bool:

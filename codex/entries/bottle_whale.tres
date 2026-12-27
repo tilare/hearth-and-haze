@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_nxixx"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_nxixx")
+script = ExtResource("1_entry")
 id = &"bottle_whale"
-section = 5
-order = 51
-title = "There She Blows, Quietly"
-riddle = "Watch the smallest sea in the tower for long enough. It is deeper than its bottle."
-text = "Something came up beside the ship, breathed, and went back down. The bottle is as deep as a hand. The Wizard has decided not to measure it again."
+chapter = 4
+order = 10
+note_of = &"bottle_ship"
+text = "Something came up beside it, breathed, and went back down."
 trigger = &"bottle_whale"

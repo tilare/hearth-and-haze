@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_044n3"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_044n3")
+script = ExtResource("1_entry")
 id = &"thrown_stars"
-section = 5
-order = 21
-title = "Things the Sky No Longer Needs"
+chapter = 3
+order = 6
+title = "Falling Stars"
 riddle = "One of the glass's sands is blue-white and in a hurry. Turn it over, then look north."
 text = "Several hundred stars left without notice. The Wizard made one wish, forgot which, and approved of the arrangement."
 trigger = &"weather:meteor_shower"

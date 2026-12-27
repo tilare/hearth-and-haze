@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"the_unmoved_cat"
-section = 3
-order = 2
+chapter = 3
+order = 4
 title = "The Unmoved Cat"
 riddle = "The other stars go around it. It has not asked them to."
 text = "Every star turns except these. Sailors steer by it. It has never acknowledged them."

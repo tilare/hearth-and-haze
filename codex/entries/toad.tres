@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"toad"
+chapter = 1
+order = 4
+title = "The Toad"
+riddle = "A wide philosopher sits by the wardrobe. It will not begin the conversation."
+text = "It was here before the stool. Asked where it came from, it blinked, one eye at a time. The Wizard wrote that down."
+trigger = &"used:toad"

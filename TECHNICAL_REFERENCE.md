@@ -511,100 +511,100 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `balanced_diet.tres` | title: A Balanced Diet; section: Elixirs; order: 7; needs: buzz:beer, buzz:joint |
-| `beer.tres` | title: Beer, Tower Style; section: Elixirs; order: 0; trigger: beer_finished |
-| `bottle_ship.tres` | title: Fair Wind, Smelling of Beer; section: Secrets; order: 50; trigger: ship_blown |
-| `bottle_whale.tres` | title: There She Blows, Quietly; section: Secrets; order: 51; trigger: bottle_whale |
-| `cat_hunted.tres` | title: Big Game; section: Secrets; order: 13; trigger: cat_hunted |
-| `cat_moved.tres` | title: It Was Over There; section: Secrets; order: 11; trigger: cat_moved; times: 3 |
-| `cat_on_lap.tres` | title: Pinned; section: Secrets; order: 12; trigger: cat_on_lap |
-| `cat_petted.tres` | title: An Audience with the Cat; section: Secrets; order: 10; trigger: cat_petted; times: 7 |
-| `cloud_released.tres` | title: Weather, Homemade; section: Secrets; order: 58; trigger: cloud_released |
-| `cold_ponder.tres` | title: The Cold Ponder; section: Secrets; order: 0; trigger: vision:any; needs: fire_out |
-| `crystals.tres` | title: In Tune, More or Less; section: Secrets; order: 49; trigger: crystal_rung |
-| `danced.tres` | title: Movement Without Destination; section: Secrets; order: 59; trigger: danced |
-| `dawn_chair.tres` | title: Accidentally Morning; section: Secrets; order: 3; trigger: time:morning; needs: seated |
-| `dragon.tres` | title: The Tiny Dragon; section: Smoke; order: 5; needs: found:smoke/dragon |
-| `dragon_ring.tres` | title: Professional Pride; section: Smoke; order: 6; trigger: dragon_puffed |
-| `dressed.tres` | title: A Change of Robes; section: Secrets; order: 30; trigger: dressed |
-| `dusk_chamomile.tres` | title: Dusk Chamomile; section: Elixirs; order: 8; trigger: tea:dusk_chamomile |
-| `egg.tres` | title: Not Breakfast; section: Secrets; order: 42; trigger: egg_answered |
-| `emberleaf.tres` | title: Emberleaf; section: Elixirs; order: 5; trigger: packed:emberleaf |
-| `every_dance.tres` | title: The Complete Repertoire; section: Secrets; order: 60; trigger: every_dance |
-| `every_leaf.tres` | title: The Whole Shelf; section: Elixirs; order: 12; trigger: every_leaf |
-| `fifth_beer.tres` | title: The Fifth Tankard; section: Elixirs; order: 1; trigger: beer_finished; times: 5 |
-| `first_boot.tres` | title: Gone Fishing; section: Secrets; order: 23; trigger: caught:left_boot |
-| `first_fish.tres` | title: Against All Odds, a Fish; section: Secrets; order: 24; trigger: fish_kept |
-| `frozen_out.tres` | title: A Matter of Principle; section: Secrets; order: 4; trigger: fire_out; needs: weather:blizzard |
-| `full_breath.tres` | title: The Whole Breath; section: Smoke; order: 7; trigger: full:ring |
-| `globe_full.tres` | title: The Complete Pond; section: Secrets; order: 27; trigger: globe_full |
-| `grudging_eight.tres` | title: A Grudging Eight; order: 8; trigger: skull_impressed |
-| `hearthroot.tres` | title: Hearthroot; section: Elixirs; order: 9; trigger: tea:hearthroot |
-| `hot_tub.tres` | title: Wizard Soup; section: Secrets; order: 46; trigger: tub_soaked |
-| `impossible_fish.tres` | title: A Fish with Corners; section: Visions; order: 6; trigger: caught:impossible_fish |
-| `in_bloom.tres` | title: A Mood, Flowering; section: Elixirs; order: 8; trigger: plant_bloomed |
-| `jam.tres` | title: Session Musician; section: Secrets; order: 19; trigger: jam |
-| `jar_universe.tres` | title: Some Night, Bottled; section: Secrets; order: 40; trigger: star_made |
-| `jellyfish.tres` | title: The Jellyfish; section: Smoke; order: 4; needs: found:smoke/jellyfish |
-| `joint.tres` | title: The Small Scroll; section: Elixirs; order: 2; trigger: joint_finished |
-| `keepsake.tres` | title: Finders, Keepers; section: Secrets; order: 25; trigger: keepsake |
-| `keepsakes_all.tres` | title: The Water Would Like a Word; section: Secrets; order: 26; trigger: keepsakes_all |
-| `leapfrog.tres` | title: A Ring Through a Ring; section: Smoke; order: 2; needs: found:smoke/leapfrog |
-| `little_land.tres` | title: Regarded Highly; section: Secrets; order: 52; trigger: land_statue |
-| `lullaby.tres` | title: Lullaby for a Fireplace; section: Melodies; order: 0; trigger: melody:lullaby |
-| `mandrake.tres` | title: It Said Not To; section: Secrets; order: 53; trigger: mandrake_woken |
-| `mirror_insult.tres` | title: An Honest Opinion; section: Secrets; order: 29; trigger: mirror_insult |
-| `moon_caps.tres` | title: Moon Caps; section: Visions; order: 1; trigger: trip:moon_caps |
-| `mossback.tres` | title: Mossback; section: Elixirs; order: 4; trigger: packed:mossback |
-| `moving_pictures.tres` | title: The Restless Bedsheet; section: Secrets; order: 20; trigger: picture |
-| `needless_bell.tres` | title: Nothing to Declare; section: Secrets; order: 8; trigger: sobered_for_nothing |
-| `northern_jellyfish.tres` | title: Two Tides; section: Secrets; order: 5; trigger: smoke:jellyfish; needs: weather:aurora |
-| `old_tidewater.tres` | title: Old Tidewater; section: Elixirs; order: 3; trigger: packed:old_tidewater |
-| `orb.tres` | title: The Orb, Pondered; section: Visions; order: 0; trigger: vision:any |
-| `own_constellation.tres` | title: A Constellation of One's Own; section: Constellations; order: 5; trigger: constellation:own |
-| `persistent_reader.tres` | title: The Other Book; section: Secrets; order: 9; trigger: used:self_turning_book; times: 7 |
-| `plain_puff.tres` | title: The Plain Puff; section: Smoke; order: 0; trigger: puffed |
-| `polite_door.tres` | title: The Polite Door; section: Secrets; order: 22; trigger: ward_raised |
-| `polite_glass.tres` | title: Agreeing with the Sand; section: Secrets; order: 7; trigger: hourglass_agreed |
-| `prism_tabs.tres` | title: Prism Tabs; section: Visions; order: 4; trigger: trip:prism_tabs |
-| `ravens_complaint.tres` | title: The Raven's Complaint; section: Melodies; order: 1; trigger: melody:ravens_complaint |
-| `ravens_post.tres` | title: Second-Class Post; section: Secrets; order: 14; trigger: letter |
-| `recital.tres` | title: An Evening of Song; section: Secrets; order: 18; trigger: recital |
-| `ring.tres` | title: The Ring; section: Smoke; order: 1; trigger: smoke:ring |
-| `saw_dragon.tres` | title: Large, Red, Not Stopping; section: Secrets; order: 43; trigger: saw:dragon |
-| `saw_fireworks.tres` | title: Somebody Else's Occasion; section: Secrets; order: 48; trigger: saw:fireworks |
-| `saw_witch.tres` | title: Traffic, After Dark; section: Secrets; order: 44; trigger: saw:witch |
-| `shelf_full.tres` | title: The Collection; section: Secrets; order: 15; trigger: shelf_full |
-| `ship.tres` | title: The Sailing Ship; section: Smoke; order: 3; needs: found:smoke/ship |
-| `sky_tapped.tres` | title: The Other Side of the Glass; section: Secrets; order: 41; trigger: sky_tapped |
-| `small_door.tres` | title: The Downstairs Neighbor; section: Secrets; order: 16; trigger: small_door |
-| `sobered.tres` | title: The Clear Note; section: Visions; order: 5; trigger: sobered |
-| `star_tincture.tres` | title: Star Tincture; section: Visions; order: 2; trigger: trip:star_tincture |
-| `starflower.tres` | title: Starflower; section: Elixirs; order: 10; trigger: tea:starflower |
-| `storm_fed.tres` | title: Reduced Thunderstorm; section: Secrets; order: 54; trigger: storm_fed |
-| `storm_hammock.tres` | title: Front Row to the Weather; section: Secrets; order: 2; needs: seated:hammock, weather:thunderstorm |
-| `swimwear.tres` | title: Dressed for Soup; section: Secrets; order: 50; trigger: swimwear_on |
-| `the_ascending_toad.tres` | title: The Ascending Toad; section: Constellations; order: 4; trigger: constellation:the_ascending_toad |
-| `the_idle_king.tres` | title: The Idle King; section: Constellations; order: 0; trigger: constellation:the_idle_king |
-| `the_long_pipe.tres` | title: The Long Pipe; section: Constellations; order: 3; trigger: constellation:the_long_pipe |
-| `the_other_wizard.tres` | title: The Other Wizard; section: Secrets; order: 28; trigger: used:mirror |
-| `the_tipped_tankard.tres` | title: The Tipped Tankard; section: Constellations; order: 1; trigger: constellation:the_tipped_tankard |
-| `the_unmoved_cat.tres` | title: The Unmoved Cat; section: Constellations; order: 2; trigger: constellation:the_unmoved_cat |
-| `through_the_rigging.tres` | title: Through the Rigging; section: Secrets; order: 1; trigger: thread:ship |
-| `thrown_stars.tres` | title: Things the Sky No Longer Needs; section: Secrets; order: 21; trigger: weather:meteor_shower |
-| `thunderleaf.tres` | title: Thunderleaf; section: Elixirs; order: 11; trigger: tea:thunderleaf |
-| `toad_venom.tres` | title: Toad Venom; section: Visions; order: 3; trigger: trip:toad_venom |
-| `toads_waltz.tres` | title: The Toad's Waltz; section: Melodies; order: 2; trigger: melody:toads_waltz |
-| `train_called.tres` | title: The Local Service; section: Secrets; order: 55; trigger: train_called |
-| `train_ridden.tres` | title: One Return, Please; section: Secrets; order: 56; trigger: train_ridden |
-| `tree_dream.tres` | title: Do Not Bring It Up; section: Secrets; order: 6; needs: record:the_tower_dreams_of_being_a_tree, weather:autumn_wind |
-| `tub_dome.tres` | title: A Private Climate; section: Secrets; order: 57; trigger: dome_raised |
-| `tub_splash.tres` | title: The Other Way In; section: Secrets; order: 47; trigger: tub_splash |
-| `unfinished_nap.tres` | title: Song of the Unfinished Nap; section: Melodies; order: 3; trigger: melody:unfinished_nap |
-| `wardrobe_full.tres` | title: Four Robes; section: Secrets; order: 31; trigger: every_robe |
-| `watcher.tres` | title: Mutual Observation; section: Secrets; order: 17; trigger: sight:watcher |
-| `water_portal.tres` | title: A Hole with Water in It; section: Secrets; order: 45; trigger: portal_opened |
-| `widows_plum.tres` | title: Widow's Plum; section: Elixirs; order: 6; trigger: packed:widows_plum |
+| `beer.tres` | title: Beer; chapter: Brews; order: 0; trigger: beer_finished |
+| `bottle_ship.tres` | title: The S.S. Unlikely; chapter: Water; order: 9; trigger: ship_blown |
+| `bottle_whale.tres` | chapter: Water; note_of: bottle_ship; order: 10; trigger: bottle_whale |
+| `cat_hunted.tres` | chapter: Creatures; note_of: cat_petted; order: 2; trigger: cat_hunted |
+| `cat_moved.tres` | chapter: Creatures; note_of: cat_petted; order: 3; trigger: cat_moved; times: 3 |
+| `cat_on_lap.tres` | chapter: Creatures; note_of: cat_petted; order: 1; trigger: cat_on_lap |
+| `cat_petted.tres` | title: The Cat; chapter: Creatures; order: 0; trigger: cat_petted |
+| `cloud_released.tres` | chapter: Water; note_of: tub_dome; order: 4; trigger: cloud_released |
+| `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 15; trigger: vision:any; needs: fire_out |
+| `crystals.tres` | title: The Crystals; chapter: Music; order: 5; trigger: crystal_rung |
+| `danced.tres` | title: Dancing; chapter: Music; order: 10; trigger: danced |
+| `dawn_chair.tres` | chapter: Curiosities; note_of: polite_glass; order: 13; trigger: time:morning; needs: seated |
+| `dragon.tres` | title: The Tiny Dragon; chapter: Smoke; order: 13; needs: found:smoke/dragon |
+| `dragon_ring.tres` | chapter: Smoke; note_of: dragon; order: 14; trigger: dragon_puffed |
+| `dressed.tres` | title: The Wardrobe; chapter: Curiosities; order: 7; trigger: dressed |
+| `dusk_chamomile.tres` | chapter: Brews; note_of: tea; order: 3; trigger: tea:dusk_chamomile |
+| `egg.tres` | title: The Egg; chapter: Creatures; order: 9; trigger: egg_answered |
+| `emberleaf.tres` | chapter: Smoke; note_of: pipe; order: 3; trigger: packed:emberleaf |
+| `every_dance.tres` | chapter: Music; note_of: danced; order: 11; trigger: every_dance |
+| `every_leaf.tres` | chapter: Brews; note_of: tea; order: 7; trigger: every_leaf |
+| `fifth_beer.tres` | chapter: Brews; note_of: beer; order: 1; trigger: beer_finished; times: 5 |
+| `first_boot.tres` | title: The Left Boot; chapter: Water; order: 6; trigger: caught:left_boot |
+| `first_fish.tres` | title: The Fish; chapter: Creatures; order: 10; trigger: fish_kept |
+| `full_breath.tres` | chapter: Smoke; note_of: ring; order: 8; trigger: full:ring |
+| `globe_full.tres` | chapter: Creatures; note_of: first_fish; order: 12; trigger: globe_full |
+| `grudging_eight.tres` | chapter: Creatures; note_of: skull; order: 6; trigger: skull_impressed |
+| `hearthroot.tres` | chapter: Brews; note_of: tea; order: 4; trigger: tea:hearthroot |
+| `hot_tub.tres` | title: The Hot Tub; chapter: Water; order: 0; trigger: tub_soaked |
+| `impossible_fish.tres` | chapter: Creatures; note_of: first_fish; order: 11; trigger: caught:impossible_fish |
+| `in_bloom.tres` | title: The Plant; chapter: Brews; order: 16; trigger: plant_bloomed |
+| `jam.tres` | chapter: Music; note_of: records; order: 7; trigger: jam |
+| `jar_universe.tres` | title: Some Night, Bottled; chapter: Curiosities; order: 0; trigger: star_made |
+| `jellyfish.tres` | title: The Jellyfish; chapter: Smoke; order: 12; needs: found:smoke/jellyfish |
+| `joint.tres` | title: The Small Scroll; chapter: Smoke; order: 5; trigger: joint_finished |
+| `keepsake.tres` | title: Finders, Keepers; chapter: Water; order: 7; trigger: keepsake |
+| `keepsakes_all.tres` | chapter: Water; note_of: keepsake; order: 8; trigger: keepsakes_all |
+| `leapfrog.tres` | title: A Ring Through a Ring; chapter: Smoke; order: 9; needs: found:smoke/leapfrog |
+| `little_land.tres` | title: The Little Land; chapter: Curiosities; order: 2; trigger: land_statue |
+| `lullaby.tres` | title: Lullaby for a Fireplace; chapter: Music; order: 0; trigger: melody:lullaby |
+| `mandrake.tres` | title: The Mandrake; chapter: Curiosities; order: 3; trigger: mandrake_woken |
+| `mirror_insult.tres` | chapter: Curiosities; note_of: the_other_wizard; order: 10; trigger: mirror_insult |
+| `moon_caps.tres` | title: Moon Caps; chapter: Brews; order: 8; trigger: trip:moon_caps |
+| `mossback.tres` | chapter: Smoke; note_of: pipe; order: 2; trigger: packed:mossback |
+| `moving_pictures.tres` | title: The Restless Bedsheet; chapter: Music; order: 9; trigger: picture |
+| `needless_bell.tres` | chapter: Brews; note_of: sobered; order: 13; trigger: sobered_for_nothing |
+| `old_tidewater.tres` | chapter: Smoke; note_of: pipe; order: 1; trigger: packed:old_tidewater |
+| `orb.tres` | title: The Orb; chapter: Brews; order: 14; trigger: vision:any |
+| `own_constellation.tres` | title: One of One's Own; chapter: Sky; order: 5; trigger: constellation:own |
+| `pipe.tres` | title: The Pipe; chapter: Smoke; order: 0; trigger: used:long_pipe |
+| `plain_puff.tres` | title: The Plain Puff; chapter: Smoke; order: 6; trigger: puffed |
+| `polite_door.tres` | title: The Polite Door; chapter: Curiosities; order: 11; trigger: ward_raised |
+| `polite_glass.tres` | title: The Hourglass; chapter: Curiosities; order: 12; trigger: hourglass_agreed |
+| `prism_tabs.tres` | title: Prism Tabs; chapter: Brews; order: 10; trigger: trip:prism_tabs |
+| `ravens_complaint.tres` | title: The Raven's Complaint; chapter: Music; order: 1; trigger: melody:ravens_complaint |
+| `ravens_post.tres` | title: The Raven; chapter: Creatures; order: 7; trigger: letter |
+| `recital.tres` | chapter: Music; note_of: unfinished_nap; order: 4; trigger: recital |
+| `records.tres` | title: The Record Player; chapter: Music; order: 6; trigger: record |
+| `ring.tres` | title: The Ring; chapter: Smoke; order: 7; trigger: smoke:ring |
+| `saw_dragon.tres` | title: The Dragon; chapter: Creatures; order: 13; trigger: saw:dragon |
+| `saw_fireworks.tres` | title: Fireworks; chapter: Sky; order: 7; trigger: saw:fireworks |
+| `saw_witch.tres` | title: The Witch; chapter: Creatures; order: 14; trigger: saw:witch |
+| `shelf_full.tres` | chapter: Creatures; note_of: ravens_post; order: 8; trigger: shelf_full |
+| `ship.tres` | title: The Sailing Ship; chapter: Smoke; order: 10; needs: found:smoke/ship |
+| `skull.tres` | title: The Skull; chapter: Creatures; order: 5; trigger: used:skull |
+| `sky_tapped.tres` | chapter: Curiosities; note_of: jar_universe; order: 1; trigger: sky_tapped |
+| `small_door.tres` | title: The Neighbor; chapter: Creatures; order: 15; trigger: small_door |
+| `sobered.tres` | title: The Bell; chapter: Brews; order: 12; trigger: sobered |
+| `star_tincture.tres` | title: Star Tincture; chapter: Brews; order: 9; trigger: trip:star_tincture |
+| `starflower.tres` | chapter: Brews; note_of: tea; order: 5; trigger: tea:starflower |
+| `storm_fed.tres` | title: Bottled Lightning; chapter: Curiosities; order: 4; trigger: storm_fed |
+| `swimwear.tres` | chapter: Water; note_of: hot_tub; order: 2; trigger: swimwear_on |
+| `tea.tres` | title: Tea; chapter: Brews; order: 2; trigger: kettle_sang |
+| `the_ascending_toad.tres` | title: The Ascending Toad; chapter: Sky; order: 1; trigger: constellation:the_ascending_toad |
+| `the_idle_king.tres` | title: The Idle King; chapter: Sky; order: 0; trigger: constellation:the_idle_king |
+| `the_long_pipe.tres` | title: The Long Pipe; chapter: Sky; order: 2; trigger: constellation:the_long_pipe |
+| `the_other_wizard.tres` | title: The Other Wizard; chapter: Curiosities; order: 9; trigger: used:mirror |
+| `the_tipped_tankard.tres` | title: The Tipped Tankard; chapter: Sky; order: 3; trigger: constellation:the_tipped_tankard |
+| `the_unmoved_cat.tres` | title: The Unmoved Cat; chapter: Sky; order: 4; trigger: constellation:the_unmoved_cat |
+| `through_the_rigging.tres` | chapter: Smoke; note_of: ship; order: 11; trigger: thread:ship |
+| `thrown_stars.tres` | title: Falling Stars; chapter: Sky; order: 6; trigger: weather:meteor_shower |
+| `thunderleaf.tres` | chapter: Brews; note_of: tea; order: 6; trigger: tea:thunderleaf |
+| `toad.tres` | title: The Toad; chapter: Creatures; order: 4; trigger: used:toad |
+| `toad_venom.tres` | title: Toad Venom; chapter: Brews; order: 11; trigger: trip:toad_venom |
+| `toads_waltz.tres` | title: The Toad's Waltz; chapter: Music; order: 2; trigger: melody:toads_waltz |
+| `train_called.tres` | title: The Local Service; chapter: Curiosities; order: 5; trigger: train_called |
+| `train_ridden.tres` | chapter: Curiosities; note_of: train_called; order: 6; trigger: train_ridden |
+| `tree_dream.tres` | chapter: Music; note_of: records; order: 8; needs: record:the_tower_dreams_of_being_a_tree, weather:autumn_wind |
+| `tub_dome.tres` | title: The Bubble; chapter: Water; order: 3; trigger: dome_raised |
+| `tub_splash.tres` | chapter: Water; note_of: hot_tub; order: 1; trigger: tub_splash |
+| `unfinished_nap.tres` | title: Song of the Unfinished Nap; chapter: Music; order: 3; trigger: melody:unfinished_nap |
+| `wardrobe_full.tres` | chapter: Curiosities; note_of: dressed; order: 8; trigger: every_robe |
+| `watcher.tres` | title: The Watcher; chapter: Sky; order: 8; trigger: sight:watcher |
+| `water_portal.tres` | title: A Hole with Water in It; chapter: Water; order: 5; trigger: portal_opened |
+| `widows_plum.tres` | chapter: Smoke; note_of: pipe; order: 4; trigger: packed:widows_plum |
 
 ### `fishing/catches/` (40)
 
@@ -886,7 +886,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting. In somebody else's tower everything about the room comes from them and is forgotten on leaving. What belongs to the wizard is still read from and written to the own file.
-- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `forget_everything() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
+- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `latest(beginning: String) -> Array[String]`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `forget_everything() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
 - Tuning: `AUTOSAVE_SECONDS = 20.0`
 
 **`setting.gd`** Setting < RefCounted: One line of the settings page: what it is called, which values it may have, and where it is saved. The list of all of them is in Settings; the page, saving and resetting follow from it.
@@ -975,13 +975,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `codex/`
 
 **`codex.gd`** (no class) < Node: Watches what the player does and decides which Grimoire entries are found. Moments happen once and are counted. States hold for a while. Both are names that entries refer to. New systems can send any moment with Events.happened.
-- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `in_section(section: CodexEntry.Section) -> Array[CodexEntry]`, `unread() -> Array[CodexEntry]`, `reveal_all() -> void`, `holds(state: StringName) -> bool`, `holds_any(beginning: String) -> bool`, `set_state(state: StringName, holds: bool) -> void`
+- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `pictures_of(chapter: CodexEntry.Chapter) -> Array[CodexEntry]`, `pictures() -> Array[CodexEntry]`, `notes_of(picture: CodexEntry) -> Array[CodexEntry]`, `entry_by_id(id: StringName) -> CodexEntry`, `is_seen(entry: CodexEntry) -> bool`, `is_new(entry: CodexEntry) -> bool`, `mark_seen(entry: CodexEntry) -> void`, `latest(most: int) -> Array[CodexEntry]`, `reveal_all() -> void`, `holds(state: StringName) -> bool`, `holds_any(beginning: String) -> bool`, `set_state(state: StringName, holds: bool) -> void`
 - State: `entries: Array[CodexEntry]`, `seated_seconds: float`
 - Tuning: `BALCONY_Z = -6.0`, `FULL_DRAW = 0.97`
 
-**`codex_entry.gd`** CodexEntry < Resource: One entry of the Grimoire. Save it in codex/entries/ and it appears in the book. It is found when `trigger` happens while every state in `needs` holds. codex.gd lists the moments and states there are.
-- Exports: `id: StringName`, `section: Section`, `order: int = 0`, `title: String`, `riddle: String`, `text: String`, `trigger: StringName`, `times: int = 1`, `needs: Array[StringName] = []`
-- Methods: `progress_id() -> String`, `seen_id() -> String`
+**`codex_entry.gd`** CodexEntry < Resource: One thing in the Grimoire: a picture with a page of its own, or a note in the margin of one. Save it in codex/entries/ and it appears in the book; a picture also needs grimoire/pictures/<id>.png. dev/book69.py writes all of them. It is found when `trigger` happens while every state in `needs` holds. codex.gd lists the moments and states there are.
+- Exports: `id: StringName`, `chapter: Chapter`, `order: int = 0`, `note_of: StringName`, `title: String`, `riddle: String`, `text: String`, `tally: String`, `tally_of: StringName`, `trigger: StringName`, `times: int = 1`, `needs: Array[StringName] = []`
+- Methods: `is_note() -> bool`, `progress_id() -> String`, `seen_id() -> String`
 
 ### `debug/`
 
@@ -1078,24 +1078,30 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `grimoire/`
 
-**`grimoire.gd`** Grimoire < Node3D: The Grimoire of Idle Wisdom, a real book held up in front of the camera. G opens and closes it, the wheel turns pages, and A and D jump between sections.
+**`grimoire.gd`** Grimoire < Node3D: The Grimoire of Idle Wisdom, a real book held up in front of the camera. G opens and closes it. The mouse moves a quill over it: a click on a picture shows it large on the right page, a click on a tab turns to that chapter, and so do the wheel, A and D.
 - Exports: `player: Player`
 - Methods: `is_open() -> bool`, `show_open(value: bool) -> void`, `open() -> void`, `close() -> void`
 - State: `is_puppet: bool`, `state: State`
-- Tuning: `OPEN_SECONDS = 0.85`, `CLOSE_SECONDS = 0.6`, `TURN_SECONDS = 0.5`, `SECTION_TURN_SECONDS = 0.7`, `CURL = 1.1`, `BULGE = 0.012`, `DROP = 0.36`, `HALF_PAGE = 0.09`
+- Tuning: `OPEN_SECONDS = 0.85`, `CLOSE_SECONDS = 0.6`, `TURN_SECONDS = 0.5`, `CURL = 1.1`, `BULGE = 0.012`, `DROP = 0.36`, `PAGE = Vector2(0.18, 0.25)`, `FILLS = Vector2(0.96, 0.88)`, `RAISED = 0.006`, `TAB_OUT = 0.009`, `TAB_POINTED = 0.004`, `TAB_SIZE = Vector2(0.05, 0.0186)`, `QUILL_RATE = 30.0`, `QUILL_LEANS = 1.6`
 
-**`grimoire_page.gd`** GrimoirePage < RefCounted: What is on one page, and the order of every page in the book.
-- Methods: `build_all() -> Array[GrimoirePage]`, `heading() -> String`, `body() -> String`
-- State: `kind: Kind`, `section: CodexEntry.Section`, `entries: Array[CodexEntry]`
-- Tuning: `ENTRIES_PER_PAGE = 2`
+**`grimoire_chapter.gd`** GrimoireChapter < RefCounted: One spread of the Grimoire: pictures on the left, whatever is chosen among them on the right. The first spread, "Lately", collects from all others.
+- Methods: `count() -> int`, `number_of(picture: CodexEntry) -> int`, `title() -> String`, `remark() -> String`, `pictures() -> Array[CodexEntry]`, `tally() -> String`, `has_news() -> bool`
+- State: `number: int`
+- Tuning: `LATELY = 0`, `MOST_PICTURES = 9`
 
-**`page_view.gd`** PageView < SubViewport: Draws one page of the Grimoire, and writes newly found entries by hand.
-- Methods: `show_page(page: GrimoirePage, number: int) -> void`, `write(delay: float) -> float`, `stop_writing() -> void`
-- Tuning: `LETTERS_PER_SECOND = 46.0`
+**`page_picture.gd`** PagePicture < Control: One of the pictures of a chapter, with its name below.
+- Methods: `show_entry(new_entry: CodexEntry) -> void`, `refresh() -> void`
+- State: `entry: CodexEntry`, `is_pointed_at: bool`, `is_chosen: bool`
+- Tuning: `GROWS = 1.06`, `SECONDS = 0.12`
 
-**`section_emblem.gd`** SectionEmblem < Control: A small ink drawing for each section of the Grimoire.
-- State: `section: CodexEntry.Section`
-- Tuning: `WIDTH = 7.0`
+**`page_plate.gd`** PagePlate < Control: A picture on a page: as large as fits, standing on the lower edge. It is an outline until found.
+- Methods: `path_of(entry: CodexEntry) -> String`, `show_picture(entry: CodexEntry) -> void`
+- State: `found: float`
+
+**`page_view.gd`** PageView < SubViewport: Draws one page of the Grimoire: the pictures of a chapter, or one of them with all that is known about it. What is new is written by hand while the player looks.
+- Methods: `show_chapter(chapter: GrimoireChapter, chosen: CodexEntry) -> void`, `choose(chosen: CodexEntry) -> void`, `picture_at(place: Vector2) -> PagePicture`, `show_entry(entry: CodexEntry) -> void`, `change_to(entry: CodexEntry) -> void`, `write() -> float`, `stop_writing() -> void`
+- State: `cells: Array[PagePicture]`
+- Tuning: `LETTERS_PER_SECOND = 60.0`, `COLOR_SECONDS = 1.5`, `FADE_SECONDS = 0.11`, `COLUMNS = 3`, `FIRST_CELL = Vector2(52.0, 286.0)`, `CELL_STEP = Vector2(308.0, 346.0)`, `LAYOUT = Vector2(1024.0, 1422.0)`
 
 ### `interaction/`
 
@@ -1802,7 +1808,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`frame_rate.gd`** (no class) < CanvasLayer: Frames per second in the corner, over every menu, so a setting shows at once what it costs.
 
 **`hud.gd`** Hud < CanvasLayer: Crosshair, interaction prompt, control hints and short remarks.
-- Tuning: `REMARK_SECONDS = 4.5`, `HINT_SECONDS = 5.0`, `SHAPE_SECONDS = 1.6`, `NOTE_SECONDS = 6.0`, `FOCUS_SECONDS = 0.12`, `LEAN_SIZE = 24.0`
+- Tuning: `REMARK_SECONDS = 4.5`, `HINT_SECONDS = 5.0`, `SHAPE_SECONDS = 1.6`, `NOTE_SECONDS = 6.0`, `MOST_NEWS = 3`, `FOCUS_SECONDS = 0.12`, `LEAN_SIZE = 24.0`
 
 **`key_names.gd`** KeyNames < RefCounted: What keys are called, read from the input map, so no text can be wrong about them. Texts name actions in braces: "[{interact}] Pet the cat".
 - Methods: `of_action(action: StringName) -> String`, `of_event(event: InputEvent) -> String`, `fill(text: String) -> String`
@@ -1866,6 +1872,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `fishing/star_thread.gdshader` | The lines between star sprats, thinned out like the fins, so that the glass shows them. | color |
 | `fishing/weed.gdshader` | Water plants that lean with a slow current, more toward the top. | albedo, roughness, root_y |
 | `grimoire/page.gdshader` | A sheet of paper hinged at the spine. The mesh runs from x = 0 (spine) to 1 (edge); `turn` swings it from the right half (0) to the left half (1). | front_ink, back_ink, paper, aged, page_size, turn, curl, bulge, lift, glow |
+| `grimoire/plate.gdshader` | A picture in the Grimoire. What is not found is only its outline, in thin ink; while it is being written down, color spreads through it from below. | found, ink, shade, falls |
 | `items/beer.gdshader` | The top of the beer: dark amber with bubbles, and a head of foam that is thick at first and then breaks up. The mesh is a disc that this bends into place. | deep, amber, cream, foam |
 | `items/beer_lace.gdshader` | Lace: what the foam leaves on the wood when the beer goes down. | cream, mark, sticks |
 | `items/joint_ember.gdshader` | The burning end: gray ash with the fire in its cracks, brighter with every draw. | emission_energy |
@@ -2039,4 +2046,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-212 scripts, 156 scenes, 96 shaders, 79 interactables, 288 data files.
+213 scripts, 157 scenes, 97 shaders, 79 interactables, 288 data files.

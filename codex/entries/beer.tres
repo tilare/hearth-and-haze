@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"beer"
-section = 2
+chapter = 2
 order = 0
-title = "Beer, Tower Style"
+title = "Beer"
 riddle = "It sleeps in oak and wakes up in your hand. See it through to the bottom."
-text = "Notes of bread, honey and Tuesday. The Wizard finished it in five gulps and pronounced it \"a drink\"."
+text = "Notes of bread, honey and Tuesday. The Wizard finished it in five gulps and pronounced it “a drink”."
+tally = "Tankards emptied"
+tally_of = &"beer_finished"
 trigger = &"beer_finished"

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_s5sqp"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_s5sqp")
+script = ExtResource("1_entry")
 id = &"own_constellation"
-section = 3
+chapter = 3
 order = 5
-title = "A Constellation of One's Own"
+title = "One of One's Own"
 riddle = "Introduce five stars to each other, then step back and let them talk."
 text = "It resembles nothing. The Wizard named it at once. I have checked, and it was there all along."
 trigger = &"constellation:own"

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_tg51w"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_tg51w")
+script = ExtResource("1_entry")
 id = &"polite_door"
-section = 5
-order = 22
+chapter = 5
+order = 11
 title = "The Polite Door"
 riddle = "The arch lets everything in and never asks. The glowing stone beside it knows some manners."
 text = "The Wizard hung a bubble in the doorway. The wind knocked, was not admitted, and wrote its name on the outside."

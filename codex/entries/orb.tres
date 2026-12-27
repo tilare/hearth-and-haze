@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"orb"
-section = 1
-order = 0
-title = "The Orb, Pondered"
+chapter = 2
+order = 14
+title = "The Orb"
 riddle = "Something round has been waiting for you to look at it properly."
 text = "The Wizard pondered the orb. The orb, for its part, had been pondering The Wizard for some time, and has notes."
 trigger = &"vision:any"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"tea"
+chapter = 2
+order = 2
+title = "Tea"
+riddle = "Four tins stand in the kitchen beside something that would like to sing."
+text = "Hot water with a purpose. The kettle sang, The Wizard listened to the end, and only then remembered the cup."
+trigger = &"kettle_sang"

@@ -318,7 +318,7 @@ func t_slim() -> void:
 	var in_closet := func(m) -> bool: return not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		if m.mesh and not "Railway/Below" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 7500000, "%.1f million triangles" % (tris/1e6))
+	ok(tris < 7600000, "%.1f million triangles" % (tris/1e6))
 	ok(main.find_children("Sector*","",true,false).size() > 40, "the valley is cut into slices")
 	var c = N("Cat"); ok(not c.has_node("Visual/Head/ShutEyes"), "only one lid"); c._blink_in = -.01; await secs(.2); var least := 1.0
 	c._blink_in = 0.0

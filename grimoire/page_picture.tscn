@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://grimoire/page_picture.gd" id="1_pic"]
+[ext_resource type="Script" path="res://grimoire/page_plate.gd" id="2_plate"]
+
+[sub_resource type="StyleBoxFlat" id="Badge"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6, 0.35, 0.11, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="PagePicture" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 304.0
+offset_bottom = 340.0
+mouse_filter = 2
+script = ExtResource("1_pic")
+
+[node name="Plate" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 22.0
+offset_top = 6.0
+offset_right = 282.0
+offset_bottom = 264.0
+mouse_filter = 2
+script = ExtResource("2_plate")
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 0.0
+offset_top = 268.0
+offset_right = 304.0
+offset_bottom = 344.0
+mouse_filter = 2
+theme_type_variation = &"PageName"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="New" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 218.0
+offset_top = 4.0
+offset_right = 290.0
+offset_bottom = 44.0
+rotation = 0.12
+mouse_filter = 2
+theme_type_variation = &"PageBadge"
+theme_override_styles/normal = SubResource("Badge")
+text = "new"
+horizontal_alignment = 1

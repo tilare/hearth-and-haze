@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"polite_glass"
-section = 5
-order = 7
-title = "Agreeing with the Sand"
+chapter = 5
+order = 12
+title = "The Hourglass"
 riddle = "Ask the sand for exactly what you already have."
-text = "The Wizard demanded the present moment, and received it. The hourglass has described this as its easiest shift."
+text = "The Wizard demanded the present moment, and received it. The hourglass calls this its easiest shift."
+tally = "Time spent sitting"
+tally_of = &"seated"
 trigger = &"hourglass_agreed"

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_gn2h1"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_gn2h1")
+script = ExtResource("1_entry")
 id = &"saw_dragon"
-section = 5
-order = 43
-title = "Large, Red, Not Stopping"
+chapter = 1
+order = 13
+title = "The Dragon"
 riddle = "In fair weather, by day, keep an eye on the far side of the valley."
-text = "A dragon crossed the valley without looking down. The Wizard waved. It is not certain what they would have done if it had waved back."
+text = "Crossed the valley without looking down. The Wizard waved. It is not certain what they would have done if it had waved back."
 trigger = &"saw:dragon"

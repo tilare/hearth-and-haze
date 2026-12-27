@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_120bg"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_120bg")
+script = ExtResource("1_entry")
 id = &"ravens_post"
-section = 5
-order = 14
-title = "Second-Class Post"
+chapter = 1
+order = 7
+title = "The Raven"
 riddle = "Leave a little bread for somebody in a black coat. They always pay."
-text = "A letter arrived, already opened, with crumbs in it and one correction in the margin. The correction was right."
+text = "Delivers letters, already opened, with crumbs in them and one correction in the margin. The correction is always right."
 trigger = &"letter"

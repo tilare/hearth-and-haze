@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"joint"
-section = 2
-order = 2
+chapter = 0
+order = 5
 title = "The Small Scroll"
 riddle = "A letter rolled up tight, meant to be read with fire. Read it to the end."
-text = "Rolled by magic, smoked by hand. The Wizard then looked at the fire for nine minutes and said \"exactly\"."
+text = "Rolled by magic, smoked by hand. The Wizard then looked at the fire for nine minutes and said “exactly”."
+tally = "Joints concluded"
+tally_of = &"joint_finished"
 trigger = &"joint_finished"

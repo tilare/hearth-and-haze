@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"dragon_ring"
-section = 0
-order = 6
-title = "Professional Pride"
-riddle = "Let the small one finish. It has been practicing."
-text = "The dragon blew a ring of its own. It was better than The Wizard's. I have promised not to say so out loud."
+chapter = 0
+order = 14
+note_of = &"dragon"
+text = "Blew a ring of its own. It was better than The Wizard's."
 trigger = &"dragon_puffed"

@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CodexEntry" format=3]
 
-[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_qybbk"]
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
 
 [resource]
-script = ExtResource("1_qybbk")
+script = ExtResource("1_entry")
 id = &"sky_tapped"
-section = 5
-order = 41
-title = "The Other Side of the Glass"
-riddle = "In the smallest place in the jar somebody is home. It would be polite to knock."
-text = "The Wizard tapped on a very small sky. Shortly afterward, something tapped on theirs. They have been polite to the ceiling ever since."
+chapter = 5
+order = 1
+note_of = &"jar_universe"
+text = "Tapped on a very small sky. Something then tapped on ours."
 trigger = &"sky_tapped"
