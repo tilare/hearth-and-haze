@@ -1,7 +1,7 @@
 class_name Wardrobe
 extends Node3D
-## Everything the wizard could wear, worn by nobody in the meantime. Lean in, choose a
-## piece with A and D, go through what there is with the wheel, and click to put it on.
+## Everything the wizard could wear, worn by nobody in the meantime. Lean in, try
+## things on piece by piece, and click to put on all of them together.
 ## All of it is there from the start.
 
 ## In the order of WizardClothing.Slot.
@@ -27,7 +27,7 @@ const VIEW_RATE: float = 6.0
 ## Under this and its id a robe is remembered that was worn at least once.
 const WORN_ID: String = "garment/%s"
 
-## By slot: what the wizard has on, and what is looked at.
+## By slot: what the wizard has on, and what nobody is trying on for them.
 var worn: Array[WizardClothing] = []
 var chosen: PackedInt32Array = []
 var piece: int = 0
@@ -62,8 +62,8 @@ func _ready() -> void:
 	_recall()
 	_lean.entered.connect(_on_entered)
 	_lean.left.connect(_on_left)
-	_lean.wheel_turned.connect(_step)
-	_lean.side_pressed.connect(_change_piece)
+	_lean.row_pressed.connect(_change_piece)
+	_lean.side_pressed.connect(_step)
 	_lean.confirmed.connect(_wear)
 	_lean.looked.connect(func(motion: Vector2) -> void: _turn_goal += motion.x * TURN_PER_PIXEL)
 	_place_doors(0.0)
@@ -85,6 +85,13 @@ func _view() -> Vector3:
 
 func looked_at() -> WizardClothing:
 	return WizardClothing.of_slot(piece)[chosen[piece]]
+
+
+func _tried_on() -> Array[WizardClothing]:
+	var outfit: Array[WizardClothing] = []
+	for slot: int in PIECES.size():
+		outfit.append(WizardClothing.of_slot(slot)[chosen[slot]])
+	return outfit
 
 
 func _recall() -> void:
@@ -138,8 +145,6 @@ func _step(step: int) -> void:
 
 
 func _change_piece(step: int) -> void:
-	# What was only looked at goes back on its hook.
-	chosen[piece] = WizardClothing.of_slot(piece).find(worn[piece])
 	piece = posmod(piece + step, PIECES.size())
 	_flip_sound.pitch_scale = 0.8
 	_flip_sound.play()
@@ -147,10 +152,10 @@ func _change_piece(step: int) -> void:
 
 
 func _wear() -> void:
-	var picked: WizardClothing = looked_at()
-	if worn[piece] == picked and not swims:
+	var outfit: Array[WizardClothing] = _tried_on()
+	if worn == outfit and not swims:
 		return
-	worn[piece] = picked
+	worn = outfit
 	# Nobody tries on a coat over a bathing suit.
 	_set_swims(false)
 	var kept: Dictionary = WizardClothing.kept_from(worn)
@@ -170,22 +175,20 @@ func _count_robes() -> void:
 
 
 func _show_choice() -> void:
-	var picked: WizardClothing = looked_at()
-	var clothes: Array[WizardClothing] = worn.duplicate()
-	clothes[piece] = picked
-	_nobody.wear(clothes)
+	_nobody.wear(_tried_on())
 	# Most robes would hide them.
 	_nobody.has_robe = piece != WizardClothing.Slot.PANTS
-	_describe(picked)
+	_describe()
 
 
-func _describe(picked: WizardClothing) -> void:
-	var tabs: PackedStringArray = []
-	for index: int in PIECES.size():
-		tabs.append("[color=#ffd08a][b]%s[/b][/color]" % PIECES[index] if index == piece else "[color=#a893b0]%s[/color]" % PIECES[index])
-	var note: String = "   [color=#8fe6dc]worn[/color]" if worn[piece] == picked else ""
-	Events.lean_described.emit("[color=#a893b0]A[/color]   %s   [color=#a893b0]D[/color]\n[font_size=34]%s[/font_size]   %d / %d%s\n%s" % [
-		"    ".join(tabs), picked.title, chosen[piece] + 1, WizardClothing.of_slot(piece).size(), note, picked.text])
+func _describe() -> void:
+	var rows: Array[LeanRow] = []
+	for slot: int in PIECES.size():
+		var all: Array[WizardClothing] = WizardClothing.of_slot(slot)
+		var each: WizardClothing = all[chosen[slot]]
+		rows.append(LeanRow.new(PIECES[slot], each.title, chosen[slot], all.size(), worn[slot] != each))
+	Events.lean_listed.emit(rows, piece)
+	Events.lean_described.emit(looked_at().text)
 
 
 func _move_doors(angle: float) -> void:

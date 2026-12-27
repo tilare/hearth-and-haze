@@ -48,14 +48,14 @@ func run() -> void:
 		ok(pl.state != 0 and cr._lean.active and not ci.enabled, "leans in"); ok(mu.playing and log_.size() == 1, "plays: " + str(log_))
 		var s0: int = cr._selected
 		for k in n: await act("shape_next")
-		ok(cr._selected == s0, "wheel goes all the way round"); await act("shape_previous"); ok(cr._selected == posmod(s0-1, n), "and backwards")
+		ok(cr._selected == s0, "wheel goes all the way round"); await act("shape_previous"); ok(cr._selected == posmod(s0+1, n), "and the other way"); await act("move_forward")
 		var seen := {}
 		for k in cr._styles.size(): await act("move_right"); seen[cr._styles[cr._style]] = cr._shown.size()
 		ok(seen.get("Ambient") == 4 and seen.get("Medieval") == 4 and seen.All == n, "styles %s" % str(seen))
 		await act("put_away"); await secs(1); ok(pl.state == 0 and not cr._lean.active and ci.enabled, "right mouse steps back")
 		for k in n:
-			ci.interact(); await secs(.8); await act("move_right"); await act("move_left")
-			for q in k: await act("shape_next")
+			ci.interact(); await secs(.8); await act("move_forward"); await act("move_right"); await act("move_left"); await act("move_back")
+			for q in k: await act("move_right")
 			var want: String = cr.selected_record().title; await act("use_item"); await secs(7); ok(mu.playing and r.current.title == want, "clicked and plays " + want)
 		if OS.get_environment("DROP") != "": ok(cr._styles.has("Unsorted"), "dropped file found: " + str(cr._records.map(func(d): return d.title)))
 		ok(r.get_node("%Disc").position.distance_to(r._disc_home) < .001, "disc back on deck")

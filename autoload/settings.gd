@@ -93,6 +93,10 @@ var smoke: int:
 var mirror: int:
 	get: return _values[&"mirror"]
 
+## Whether friends on Discord see that somebody is here. See net/presence.gd.
+var discord: bool:
+	get: return _values[&"discord"]
+
 var _values: Dictionary[StringName, Variant] = {}
 var _by_key: Dictionary[StringName, Setting] = {}
 var _first_keys: Dictionary[StringName, Array] = {}
@@ -268,6 +272,7 @@ func _describe() -> void:
 	_add(&"head_sway", COMFORT, "comfort", "Head sway", 1.0, "How much beer and smoke move the view.")
 	_add(&"flashing", COMFORT, "comfort", "Lightning flashes", 0.7, "How bright lightning is.")
 	_add(&"trip_intensity", COMFORT, "comfort", "Trip intensity", 1.0, "The strength of everything a trip does.").between(0.2, 1.0, 0.05)
+	_add(&"discord", COMFORT, "comfort", "Show on Discord", true, "Friends there see that you are in the tower, where you sit, the hour and the weather. Never the code of the tower, nor what you smoke.")
 
 
 func _add(key: StringName, tab: StringName, section: String, title: String, fallback: Variant, help: String) -> Setting:

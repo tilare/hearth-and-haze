@@ -496,9 +496,20 @@ func _go_home(why: String) -> void:
 	told.emit(why)
 
 
+## Forgets the whole tower with everything ever found in it, and begins again. Only alone.
+func start_anew() -> void:
+	if stage != Stage.ALONE:
+		return
+	_set_stage(Stage.LEAVING)
+	await _veil.close("Once upon a time there was an empty tower.")
+	_change_room({}, true)
+	_set_stage(Stage.ALONE)
+	await _veil.open()
+
+
 ## Builds the room anew: that of the host, or without one the own. No prop may be there while
 ## Progress changes sides, or it would write one room into the save of the other.
-func _change_room(theirs: Dictionary) -> void:
+func _change_room(theirs: Dictionary, forgets: bool = false) -> void:
 	Progress.save()
 	var old: Node = _main()
 	var was_current: bool = old != null and get_tree().current_scene == old
@@ -513,6 +524,9 @@ func _change_room(theirs: Dictionary) -> void:
 		Progress.visit(theirs)
 	else:
 		Progress.go_home()
+	if forgets:
+		Progress.forget_everything()
+		Codex.seated_seconds = 0.0
 	Climate.start_over()
 	Trips.start_over()
 	Codex.start_over()

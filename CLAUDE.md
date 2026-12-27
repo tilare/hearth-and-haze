@@ -63,6 +63,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request, after the train ("looks and plays great"): rails on the mantel, a reflection as small as oneself on Moon Caps, a dome of soap over the hot tub that fills with haze (45), a town of mice on the high shelf (46): **done, "excellent work"**; then books, cook's stand, buttons and keys that no longer clip or float, and beams, chandelier and all that hangs there gone from the open roof of Star Tincture: **built, waiting for feedback**. Offered, undecided: a gentle buzz from sitting in the full dome
    - By request: a slim wizard in place of today's (32 in `TECHNICAL.md`), built on a branch of its own (now deleted), in five stages. Stage 1, model and skeleton: **approved, six faults corrected**; stage 2, all movement made new: **approved, six faults corrected**; stage 3, own arms, and he holds everything himself: the user found most grips bad (tankard, teacup, wand, can, joint, letter, Grimoire; the pipe was fine), so the hand became sturdier and every grip was fitted anew: **built, waiting for feedback**; stage 4, the wardrobe with four robes, colors, trinkets, everything there from the start: **approved but for some grips and floating above seats, corrected**; stage 5, he is the wizard in the mirror and of every visitor, the old one is gone: **"very good"**; then the robe lies over folded legs, and one sits along the window seat with the back against its pillow: **approved**; last, folded boots no longer stretch, and everybody sees the toad face on whoever took Toad Venom (all other trips stay in one's own eyes, decided by the user): **approved, and brought to `main` on 2026-12-26 at the word of the user**
    - By request, 6 points: stars of Star Tincture in the eyes for everybody to see, a surface on the aquarium's water, the small house and its wizard made new (47 in `TECHNICAL.md`), hat and cloak on the mirror made new, a bathing suit from the stool by the hot tub: **"nearly perfect"**; then bathing suit without skin through the shorts, and new sand in the aquarium: **"great work"**; then sleeves and bare arms of the bathing suit, all fish made new with habits of their own, water plants, a pufferfish and a hermit crab in a teacup (30 in `TECHNICAL.md`): **"great work"**; then a rounded seat for the bathing suit: **"good work"**; then a hat whose lining no longer shows when it jiggles: **built, waiting for feedback**
+   - By request: "Add all fish" and "Forget everything" in F1, rows with one set of keys for hourglass, records and wardrobe (5 in `TECHNICAL.md`), Discord (48 in `TECHNICAL.md`): **built, waiting for feedback**
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
 ## Commands
@@ -156,7 +157,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Wizard's body | Slim, long face, huge amber eyes, full white beard, thin limbs; four robes (never checkered); smooth, not faceted; touches whatever he sits on |
 | Mirror's cost | Only subtle losses; nothing drawn while it cannot be seen |
 | Newer models | Smooth and rounded, painted; hourglass in celestial brass with sun and moon |
-| Wardrobe | Between toad and orb, cat on top; lean in, A/D the piece, wheel the choice, click wears; everything is there from the start |
+| Wardrobe | Between toad and orb, cat on top; lean in, a row for each piece, try on as much as one likes, one click wears all; everything is there from the start |
 | Bathing suit | At the stool by the hot tub, on and off; striped, bare feet, the hat stays on; one gets back into exactly what was worn before |
 | Jar | Between bell and hammock; wheel goes galaxy, sun, small world; a tap makes a star for good |
 | Egg | On the hearthstone; answers knocks, never hatches, never explained |
@@ -170,6 +171,8 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Chessboard | Decoration for now, perhaps playable later |
 | Telescope | Connect stars freely; matching a hidden pattern unlocks it |
 | Settings | Five tabs: Display, Graphics, Sound, Controls, Comfort (40 in `TECHNICAL.md`); upscaling off until chosen; NVIDIA's files only through the button, after everybody's own consent |
+| Choosing in close-ups | W/S the row, A/D or wheel what is in it, click does it; the same wherever there is more than one list |
+| Discord | Place in the room, hour, weather, how many; never the code, beer, smoke or trips; can be switched off |
 | Performance | "High" preset at 120+ fps on an RTX 4080 Super at 1440p; optional "Max Beauty" |
 | Company | Steam, code of four characters, no lists, no talking in the game; room is the host's, Grimoire, tricks and clothes are one's own; own pipe, tankard, joint, tea and doses for everybody, one lute, rod and can; trips together only by pressing a key oneself |
 | Launcher | A picture of the valley by time of day; friendly notes, technical ones folded; Update replaces Play, with a small "Play without updating"; button for the Godot editor |

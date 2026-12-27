@@ -1,12 +1,12 @@
 class_name Hourglass
 extends Node3D
-## Sets the time of day and the weather. Lean in, dial with A/D and the wheel, then
-## click to flip the glass. The sand is the color of the weather and runs with the day.
+## Sets the time of day and the weather. Lean in, choose both, then click to flip
+## the glass. The sand is the color of the weather and runs with the day.
 ## A sun stands on one end and a moon on the other, so every flip leaves the other one up.
 
+enum Row { TIME, WEATHER }
+
 const FLIP_SECONDS: float = 1.3
-const DIAL_COLOR: String = "#ffd08a"
-const FAINT_COLOR: String = "#a893b0"
 ## Heights of the sand in meters, in either half when it is full, and how steep it lies.
 const HALF: float = 0.262
 const FULL_TOP: float = 0.185
@@ -16,6 +16,7 @@ const PILE: float = 0.046
 
 var _time: TimePhase
 var _weather: WeatherData
+var _row: int = Row.TIME
 var _flipping: bool = false
 ## How far the sand has run, from 0 (all on top) to 1.
 var _run: float = 0.0
@@ -46,9 +47,8 @@ func _ready() -> void:
 	Party.room.share(self, {&"turn": [TYPE_STRING, TYPE_STRING]})
 	_lean.entered.connect(_on_entered)
 	_lean.left.connect(_on_left)
-	# Scrolling down moves right through the list.
-	_lean.wheel_turned.connect(func(step: int) -> void: _turn_weather(-step))
-	_lean.side_pressed.connect(_turn_time)
+	_lean.row_pressed.connect(_change_row)
+	_lean.side_pressed.connect(func(step: int) -> void: _turn_time(step) if _row == Row.TIME else _turn_weather(step))
 	_lean.confirmed.connect(_flip)
 	Events.weather_changed.connect(func(weather: WeatherData) -> void: _tint_to(weather.sand_color))
 
@@ -80,6 +80,7 @@ func _pour_sand() -> void:
 func _on_entered() -> void:
 	_time = Climate.phase
 	_weather = Climate.weather
+	_row = Row.TIME
 	_describe()
 
 
@@ -88,6 +89,11 @@ func _on_left() -> void:
 		_lean.interactable.enabled = false
 	else:
 		_tint_to(Climate.weather.sand_color)
+
+
+func _change_row(step: int) -> void:
+	_row = posmod(_row + step, Row.size())
+	_describe()
 
 
 func _turn_weather(step: int) -> void:
@@ -173,16 +179,10 @@ func _show_sand(color: Color) -> void:
 	_glow.light_color = color
 
 
+## What differs from how it is now is only dialed, not yet flipped.
 func _describe() -> void:
-	var times: PackedStringArray = []
-	for time: TimePhase in Climate.times:
-		times.append(_word(time.title, time == _time))
-	var weathers: PackedStringArray = []
-	for weather: WeatherData in Climate.weathers:
-		weathers.append(_word(weather.title, weather == _weather))
-	Events.lean_described.emit("[color=%s]A[/color]   %s   [color=%s]D[/color]\n%s" % [
-		FAINT_COLOR, "    ".join(times), FAINT_COLOR, "    ".join(weathers)])
-
-
-func _word(text: String, chosen: bool) -> String:
-	return "[color=%s][b]%s[/b][/color]" % [DIAL_COLOR, text] if chosen else "[color=%s]%s[/color]" % [FAINT_COLOR, text]
+	Events.lean_listed.emit([
+		LeanRow.new("Time", _time.title, Climate.times.find(_time), Climate.times.size(), _time != Climate.phase),
+		LeanRow.new("Weather", _weather.title, Climate.weathers.find(_weather), Climate.weathers.size(), _weather != Climate.weather),
+	] as Array[LeanRow], _row)
+	Events.lean_described.emit("")

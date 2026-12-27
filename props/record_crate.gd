@@ -1,9 +1,11 @@
 class_name RecordCrate
 extends Node3D
-## A crate of sleeves to flip through. Lean in, use the wheel to flip, A and D to
-## change style, and click to play. Holds however many records it is given.
+## A crate of sleeves to flip through. Lean in, go through the records or the styles, and
+## click to play. Holds however many records it is given.
 
 signal picked(record: RecordData)
+
+enum Row { STYLE, RECORD }
 
 const ALL_STYLES: String = "All"
 ## Room for sleeves inside the crate, front to back.
@@ -23,6 +25,7 @@ var _style: int = 0
 var _shown: Array[int] = []
 var _selected: int = 0
 var _playing: RecordData
+var _row: int = Row.RECORD
 
 @onready var _lean: LeanIn = $LeanIn
 @onready var _rack: Node3D = %Rack
@@ -31,8 +34,8 @@ var _playing: RecordData
 
 func _ready() -> void:
 	_lean.entered.connect(_on_entered)
-	_lean.wheel_turned.connect(_flip)
-	_lean.side_pressed.connect(_change_style)
+	_lean.row_pressed.connect(_change_row)
+	_lean.side_pressed.connect(func(step: int) -> void: _flip(step) if _row == Row.RECORD else _change_style(step))
 	_lean.confirmed.connect(_pick)
 
 
@@ -72,6 +75,12 @@ func selected_record() -> RecordData:
 
 
 func _on_entered() -> void:
+	_row = Row.RECORD
+	_describe()
+
+
+func _change_row(step: int) -> void:
+	_row = posmod(_row + step, Row.size())
 	_describe()
 
 
@@ -121,11 +130,14 @@ func _place(order: int) -> Transform3D:
 
 
 func _describe() -> void:
-	var tabs: PackedStringArray = []
-	for index: int in _styles.size():
-		tabs.append("[color=#ffd08a][b]%s[/b][/color]" % _styles[index] if index == _style else "[color=#a893b0]%s[/color]" % _styles[index])
 	var record: RecordData = selected_record()
-	var note: String = "   [color=#8fe6dc]playing[/color]" if record == _playing else ""
-	var credit: String = "   [color=#a893b0]by %s[/color]" % record.credit if record.credit else ""
-	Events.lean_described.emit("[color=#a893b0]A[/color]   %s   [color=#a893b0]D[/color]\n[font_size=34]%s[/font_size]\n%d / %d%s%s" % [
-		"    ".join(tabs), record.title, _selected + 1, _shown.size(), credit, note])
+	Events.lean_listed.emit([
+		LeanRow.new("Style", _styles[_style], _style, _styles.size()),
+		LeanRow.new("Record", record.title, _selected, _shown.size()),
+	] as Array[LeanRow], _row)
+	var parts: PackedStringArray = []
+	if record.credit:
+		parts.append("[color=#a893b0]by %s[/color]" % record.credit)
+	if record == _playing:
+		parts.append("[color=#8fe6dc]playing[/color]")
+	Events.lean_described.emit("   ".join(parts))

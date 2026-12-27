@@ -12,7 +12,7 @@ func other(setting) -> Variant:
 	for c in setting.choices: if c[0] != S.value_of(setting.key): return c[0]
 	return S.value_of(setting.key)
 func t_setup() -> void:
-	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 37, "%d settings" % S.all.size()); var names := {}
+	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 38, "%d settings" % S.all.size()); var names := {}
 	for s in S.all:
 		names[s.key] = 1; if not s.title or not s.help.ends_with(".") or s.tab not in S.TABS or s.fit(s.fallback) != s.fallback: ok(false, "incomplete: %s" % s.key)
 	ok(names.size() == S.all.size(), "each its own name")
@@ -86,3 +86,20 @@ func t_texts() -> void:
 	S = root.get_node("Settings"); var H = main.get_node("Hud"); var small: int = H._prompt.get_theme_font_size("font_size"); S.put(&"text_size", 1.5); ok(small == 24 and H._prompt.get_theme_font_size("font_size") == 36 and H._controls.get_theme_font_size("font_size") == 30, "half as large again")
 	var t = N("Skull")._talker; pl.global_position = N("Skull").global_position + V3(0,-1,0) + N("Skull").global_basis.z * 2; t.say("Well."); await secs(.5); var big: float = t._label.global_basis.get_scale().x; S.put(&"text_size", 1.0); await secs(.3); ok(big / t._label.global_basis.get_scale().x > 1.4, "the skull too %.2f" % (big / t._label.global_basis.get_scale().x))
 	E.remarked.emit("A remark."); await secs(.3); var plate = H._remark.get_children().filter(func(c): return c is Panel)[0]; ok(not plate.visible, "no plate"); S.put(&"text_backing", true); await secs(.2); ok(plate.visible and plate.size.x < 300 and plate.size.x > 80 and absf(plate.position.x + plate.size.x*.5 - H._remark.size.x*.5) < 2, "a plate as large as the words %s" % plate.size); ok(not H._shape.get_child(0).visible, "none without words"); S.put(&"show_fps", true); await secs(.1); ok(main.get_node("FrameRate").visible and "fps" in main.get_node("FrameRate/Number").text, "frames per second"); S.reset(); ok(not main.get_node("FrameRate").visible, "gone")
+# What friends on Discord read, without Discord.
+func t_discord() -> void:
+	S = root.get_node("Settings"); var D = root.get_node("Presence"); var P = root.get_node("Party"); C = root.get_node("Climate"); ok(S.discord and not D.is_wanted() and D._discord == null, "nothing is told from a test")
+	var a: Dictionary = D.describe(); ok(a.details == D.IDLE and a.state == "%s, %s" % [C.phase.title, C.weather.title.to_lower()] and not a.has("party"), "%s / %s" % [a.details, a.state])
+	N("Armchair").get_node("Interactable").interact(); await secs(1.5); ok(D.describe().details == "In the armchair by the fire", "in the chair"); pl.get_up(); await secs(1.5); ok(D.describe().details == D.IDLE, "and up")
+	var used := {}; for seat in main.find_children("*","Node3D",true,false): if "yaw_limit" in seat: var k := "seated:" + String(seat.get_parent().name).to_snake_case(); var hit := false; for b in D.SEATS: if k.begins_with(b): hit = true; used[b] = 1
+	ok(used.size() == D.SEATS.size(), "every place named is a seat: %s" % str(D.SEATS.keys().filter(func(b): return not used.has(b)))); current_scene = main; ok(D.is_wanted(), "but from a game"); S.put(&"discord", false); ok(not D.is_wanted(), "unless switched off"); current_scene = null; S.put(&"discord", true)
+	P.members[1] = {}; P.members[2] = {}; P.code = "ABCD"; a = D.describe(); ok(a.party.size == [2, 4] and not "ABCD" in str(a), "two of four, and never the code"); P.members.clear(); P.code = ""
+# F1, Forget everything: as on the first day.
+func t_anew() -> void:
+	var Pr = root.get_node("Progress"); var P = root.get_node("Party"); var K = root.get_node("Codex"); S = root.get_node("Settings"); C = root.get_node("Climate"); var D = main.get_node("DebugMenu"); S.put(&"head_bob", false)
+	D.press("Reveal all entries"); D.press("Add all fish"); D.press("Unlock all shapes"); C.set_weather(C.find_weather(&"snowfall")); var w = N("Wardrobe"); w.chosen[0] = 1; w._wear(); K.seated_seconds = 50.0; await secs(1.0); Pr.save()
+	D.press("Forget everything"); await secs(.2); ok(P.stage == 0 and Pr.count("fish/goldfish") > 0, "one click only asks"); D.press("Really? Click once more"); await create_timer(3.0).timeout; await secs(1.0)
+	ok(not is_instance_valid(D) and P.stage == 0, "a new room"); main = get_nodes_in_group("player")[0].owner; var file := ConfigFile.new(); file.load("user://progress.cfg")
+	ok(file.get_value("progress","found").is_empty() or file.get_value("progress","found").size() < 6, "nothing found: %s" % str(file.get_value("progress","found"))); ok(K.entries.filter(func(e): return K.is_found(e)).size() < 3, "the Grimoire is empty"); ok(N("Aquarium").fish.is_empty() and Pr.count("fish/goldfish") == 0 and not K.holds(&"fish"), "no fish"); ok(N("Wardrobe").chosen[0] == 0 and load("res://player/wizard/wizard_figure.gd").worn == &"Panel", "the first clothes"); ok(C.weather.id == &"clear" and C.phase.id == &"sunset", "a clear sunset: %s %s" % [C.weather.id, C.phase.id]); ok(K.seated_seconds < 5.0, "never sat"); ok(not S.head_bob, "settings stay")
+	ok(FileAccess.file_exists("user://progress_before_reset.cfg"), "a copy for whoever regrets it"); var old := ConfigFile.new(); old.load("user://progress_before_reset.cfg"); ok(int(old.get_value("counts","fish/goldfish",0)) > 0, "with everything in it")
+	P.stage = 2; main.get_node("DebugMenu").press("Forget everything"); ok(main.get_node("DebugMenu")._forget.text == "Forget everything", "not while others may come in"); P.stage = 0

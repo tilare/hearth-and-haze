@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/lean_rows.gd" id="9_rows"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_rbyyf"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_276te"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill_note.wav" id="3_546lt"]
@@ -152,6 +153,23 @@ modulate = Color(1, 1, 1, 0.75)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
+
+[node name="LeanRows" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.015
+anchor_top = 0.42
+anchor_right = 0.015
+anchor_bottom = 0.42
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_276te")
+theme_override_styles/panel = SubResource("StyleBoxFlat_276te")
+script = ExtResource("9_rows")
+
+[node name="List" type="VBoxContainer" parent="LeanRows"]
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Note" type="Label" parent="." unique_id=2033821622]
 unique_name_in_owner = true

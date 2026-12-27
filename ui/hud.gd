@@ -39,6 +39,7 @@ var _at_ease: bool = false
 @onready var _lean_panel: Control = %LeanPanel
 @onready var _lean_text: RichTextLabel = %LeanText
 @onready var _lean_hint: Label = %LeanHint
+@onready var _lean_rows: LeanRows = %LeanRows
 @onready var _get_up_text: String = _seat_hint.text
 @onready var _note_text: String = _note.text
 ## Everything that grows with the text size, and how large it is in the scene.
@@ -52,6 +53,7 @@ func _ready() -> void:
 	_controls.modulate.a = 0.0
 	_note.modulate.a = 0.0
 	_lean_panel.hide()
+	_lean_rows.hide()
 	_refresh()
 	Party.circle.changed.connect(_show_offer)
 	Settings.changed.connect(_on_setting_changed)
@@ -70,7 +72,8 @@ func _ready() -> void:
 	Events.reading_changed.connect(_on_reading_changed)
 	Events.adrift_changed.connect(_on_adrift_changed)
 	Events.codex_entry_found.connect(_on_codex_entry_found)
-	Events.lean_described.connect(func(text: String) -> void: _lean_text.text = text)
+	Events.lean_described.connect(_on_lean_described)
+	Events.lean_listed.connect(_lean_rows.show_rows)
 	Events.smoke_shape_selected.connect(_on_shape_selected)
 
 
@@ -123,6 +126,7 @@ func _on_seated_changed(seat: Seat) -> void:
 func _on_lean_changed(lean: LeanIn) -> void:
 	_leaning = lean != null
 	_lean_panel.visible = _leaning
+	_lean_rows.visible = _leaning and lean.has_rows
 	if lean:
 		_lean_hint.text = KeyNames.fill(lean.hint)
 		# The panel takes the place of whatever was being said.
@@ -130,6 +134,11 @@ func _on_lean_changed(lean: LeanIn) -> void:
 			_tween.kill()
 		_remark.modulate.a = 0.0
 	_refresh()
+
+
+func _on_lean_described(text: String) -> void:
+	_lean_text.text = text
+	_lean_text.visible = text != ""
 
 
 func _on_reading_changed(reading: bool) -> void:

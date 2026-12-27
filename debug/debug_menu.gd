@@ -12,6 +12,11 @@ const TIME_SPEEDS: Array[float] = [1.0, 20.0, 100.0]
 @export var tricks: SmokeTricks
 @export var weather_effects: WeatherEffects
 
+const FORGET: String = "Forget everything"
+const FORGET_SURE: String = "Really? Click once more"
+const SURE_SECONDS: float = 4.0
+
+var _forget: Button
 var _time_speed: int = 0
 var _sections: Array[VBoxContainer] = []
 
@@ -68,6 +73,7 @@ func _build() -> void:
 	_add_button("Reset position", func() -> void: player.respawn())
 	_add_button("Finish slow changes", func() -> void: Events.slow_changes_skipped.emit())
 	_add_button("Take screenshot", _screenshot)
+	_forget = _add_button(FORGET, _forget_everything)
 	_add_section("Smoke")
 	_add_button("Unlock all shapes", func() -> void: tricks.unlock_all())
 	_add_button("Forget all shapes", func() -> void: tricks.forget_all())
@@ -78,7 +84,6 @@ func _build() -> void:
 
 	_add_section("Grimoire")
 	_add_button("Reveal all entries", Codex.reveal_all)
-	_add_button("Forget all entries", Codex.forget_all)
 	_add_button("Save now", Progress.save)
 
 	_add_section("Trips")
@@ -166,12 +171,25 @@ func _add_section(title: String) -> void:
 	_sections.back().add_child(label)
 
 
-func _add_button(text: String, action: Callable) -> void:
+func _add_button(text: String, action: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = text
 	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(action)
 	_sections.back().add_child(button)
+	return button
+
+
+## Tower, save and Grimoire, all of it. Settings stay.
+func _forget_everything() -> void:
+	if Party.stage != Party.Stage.ALONE:
+		Events.remarked.emit("Not while the tower is open to others. Close it first.")
+	elif _forget.text == FORGET:
+		_forget.text = FORGET_SURE
+		get_tree().create_timer(SURE_SECONDS).timeout.connect(_forget.set_text.bind(FORGET))
+	else:
+		set_open(false)
+		Party.start_anew()
 
 
 ## The shelf shows it after a restart.

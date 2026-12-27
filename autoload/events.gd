@@ -68,6 +68,8 @@ signal lean_ended
 signal lean_changed(lean: LeanIn)
 ## Text to show while leaning in. Accepts BBCode.
 signal lean_described(text: String)
+## The rows to choose from while leaning in, and the one that is chosen. See LeanIn.has_rows.
+signal lean_listed(rows: Array[LeanRow], chosen: int)
 
 ## A trip was swallowed, reached its peak, or is completely over.
 signal trip_started(trip: TripData)

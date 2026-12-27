@@ -97,13 +97,6 @@ func reveal_all() -> void:
 		Progress.discover(entry.progress_id())
 
 
-## Debug.
-func forget_all() -> void:
-	for entry: CodexEntry in entries:
-		Progress.forget(entry.progress_id())
-		Progress.forget(entry.seen_id())
-
-
 func _listen() -> void:
 	Events.happened.connect(_happen)
 	Events.interacted.connect(func(id: StringName) -> void: _happen(_name("used", id)))
@@ -161,6 +154,11 @@ func holds(state: StringName) -> bool:
 	if text.begins_with(FOUND_PREFIX):
 		return Progress.has(text.trim_prefix(FOUND_PREFIX))
 	return _states.has(state)
+
+
+## Whether any state begins like this, such as one of several cushions.
+func holds_any(beginning: String) -> bool:
+	return _states.keys().any(func(state: StringName) -> bool: return String(state).begins_with(beginning))
 
 
 ## Also used by props to report a state that others may care about.

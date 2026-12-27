@@ -13,6 +13,8 @@ signal saving
 const PATH: String = "user://progress.cfg"
 const BACKUP_PATH: String = "user://progress.bak"
 const DRAFT_PATH: String = "user://progress.tmp"
+## Everything as it was before it was last forgotten, in case somebody regrets it.
+const REGRET_PATH: String = "user://progress_before_reset.cfg"
 const AUTOSAVE_SECONDS: float = 20.0
 const ROOM: String = "room"
 const COUNTS: String = "counts"
@@ -104,6 +106,17 @@ func add_to_count(key: String) -> void:
 func save() -> void:
 	saving.emit()
 	_write()
+
+
+## As if nobody had ever lived here. Only while no room is loaded, or its props would remember
+## themselves: use Party.start_anew(). Settings stay.
+func forget_everything() -> void:
+	_write()
+	DirAccess.copy_absolute(PATH, REGRET_PATH)
+	_file.clear()
+	_found.clear()
+	_write()
+	DirAccess.copy_absolute(PATH, BACKUP_PATH)
 
 
 ## Everything a visitor needs to build this room, and nothing that is only the wizard's.

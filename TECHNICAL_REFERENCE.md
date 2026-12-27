@@ -42,6 +42,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `lean_ended` | lean_in.gd | player.gd |
 | `lean_changed(lean: LeanIn)` | player.gd | talker.gd, hands.gd, interactor.gd, hud.gd |
 | `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
+| `lean_listed(rows: Array[LeanRow], chosen: int)` | hourglass.gd, record_crate.gd, wardrobe.gd | hud.gd |
 | `trip_started(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, trip_sound.gd |
 | `trip_peaked(trip: TripData)` | trips.gd | codex.gd |
 | `trip_ended(trip: TripData)` | trips.gd | codex.gd, railway.gd, breakthrough.gd, dose.gd |
@@ -74,6 +75,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 
 | Script | Signals |
 |---|---|
+| addons/discord_rich_presence/discord_rich_presence.gd | `presence_connected(user: Dictionary)`, `presence_disconnected` |
 | autoload/progress.gd | `saving` |
 | autoload/settings.gd | `changed(key: StringName)`, `quality_changed` |
 | characters/raven.gd | `landed`, `departed` |
@@ -82,7 +84,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | interaction/bump.gd | `bumped(push: Vector3, strength: float)` |
 | interaction/interactable.gd | `interacted`, `held` |
 | interaction/item_home.gd | `taken`, `returned` |
-| interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
+| interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `row_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
 | interaction/seat.gd | `occupied_changed(occupied: bool)` |
 | interaction/waterable.gd | `watered(seconds: float)`, `refused` |
 | items/fishing_rod.gd | `line_changed`, `parted(data: CatchData, from: Vector3, kept: bool)` |
@@ -162,6 +164,7 @@ Discoveries are ids in the list `progress/found`:
 | items/fishing_rod.gd | `&"caught_fish" if is_fish else &"caught_odd"`, `caught.moment()` | `&"line_out"`, `&"bite"` |
 | items/lute.gd | `&"jam"`, `melody.moment()`, `&"recital"` | `&"music"` |
 | items/teacup.gd | `tea.state()` |  |
+| net/presence.gd |  | `&"line_out"`, `&"picture"`, `&"music"` |
 | net/shown.gd | `&"joint_shared"` |  |
 | player/tea_mood.gd | `EVERY_LEAF` |  |
 | props/aquarium.gd | `&"glass_tapped"`, `&"fish_kept"`, `&"globe_full"` | `&"fish"` |
@@ -860,6 +863,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ## Scripts
 
+### `addons/discord_rich_presence/`
+
+**`discord_rich_presence.gd`** DiscordRichPresence < Node: Discord Rich Presence in pure GDScript. No GDExtension, no Game SDK. Talks directly to the Discord client over its local IPC channel. A frame is [opcode u32][length u32] in little endian, then a JSON body. Handshake with your application id (op 0), then SET_ACTIVITY (op 1) when the presence changes. CHANGED FOR HEARTH & HAZE: on Windows the channel is a named pipe. Godot 4.8 looks at a file before opening it, which already uses up the one connection Discord keeps ready, so FileAccess always finds it busy. The PowerShell that is part of Windows bridges it instead, and is started only if there is a pipe. Whichever pipe belongs to nobody logged in is skipped. On macOS and Linux it is a unix socket, which GDScript cannot open, so the addon bridges it through the system netcat with OS.execute_with_pipe (Godot 4.4+). On any platform where no channel is available (web, mobile, headless), this node does nothing. Discord not running is not an error either: the client retries alone. Usage: var presence := DiscordRichPresence.new() presence.app_id = "1234567890123456789" add_child(presence) presence.set_activity({"details": "In the Hub", "state": "Level 12"})
+- Exports: `app_id: String = ""`
+- Methods: `connect_now() -> void`, `set_activity(activity: Dictionary) -> void`, `clear_activity() -> void`
+- Tuning: `_OP_HANDSHAKE = 0`, `_OP_FRAME = 1`, `_OP_CLOSE = 2`, `_OP_PING = 3`, `_OP_PONG = 4`, `_MAX_PIPE_INDEX = 9`, `_RETRY_SECONDS = 20.0`
+
 ### `autoload/`
 
 **`events.gd`** (no class) < Node: Central event bus. Systems emit here so the codex, characters and room can react without knowing about each other.
@@ -869,7 +879,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting. In somebody else's tower everything about the room comes from them and is forgotten on leaving. What belongs to the wizard is still read from and written to the own file.
-- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
+- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `forget_everything() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
 - Tuning: `AUTOSAVE_SECONDS = 20.0`
 
 **`setting.gd`** Setting < RefCounted: One line of the settings page: what it is called, which values it may have, and where it is saved. The list of all of them is in Settings; the page, saving and resetting follow from it.
@@ -878,7 +888,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`settings.gd`** (no class) < Node: Player preferences, saved to user://settings.cfg shortly after a change. _describe() lists every one of them; the settings page is built from that list. Keys are here too.
 - Methods: `find(key: StringName) -> Setting`, `value_of(key: StringName) -> Variant`, `put(key: StringName, value: Variant) -> void`, `get_volume(bus: StringName) -> float`, `get_loudness(bus: StringName) -> float`, `set_volume(bus: StringName, volume: float) -> void`, `reset(tab: StringName = &"") -> void`, `bind(action: StringName, event: InputEvent) -> void`, `can_bind(event: InputEvent) -> bool`, `refresh_choices() -> void`
-- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `frame_generation: bool`, `reflex: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`
+- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `frame_generation: bool`, `reflex: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`, `discord: bool`
 - Tuning: `SAVE_DELAY = 0.5`, `DEFAULT_VOLUME = 0.8`, `NORMAL_WINDOW = 0`
 
 **`wind.gd`** (no class) < Node: Air movement anywhere in the tower. A breeze enters by the balcony arch and fades with distance. The weather changes `strength` from stage 4.
@@ -958,7 +968,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `codex/`
 
 **`codex.gd`** (no class) < Node: Watches what the player does and decides which Grimoire entries are found. Moments happen once and are counted. States hold for a while. Both are names that entries refer to. New systems can send any moment with Events.happened.
-- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `in_section(section: CodexEntry.Section) -> Array[CodexEntry]`, `unread() -> Array[CodexEntry]`, `reveal_all() -> void`, `forget_all() -> void`, `holds(state: StringName) -> bool`, `set_state(state: StringName, holds: bool) -> void`
+- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `in_section(section: CodexEntry.Section) -> Array[CodexEntry]`, `unread() -> Array[CodexEntry]`, `reveal_all() -> void`, `holds(state: StringName) -> bool`, `holds_any(beginning: String) -> bool`, `set_state(state: StringName, holds: bool) -> void`
 - State: `entries: Array[CodexEntry]`, `seated_seconds: float`
 - Tuning: `BALCONY_Z = -6.0`, `FULL_DRAW = 0.97`
 
@@ -971,7 +981,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`debug_menu.gd`** DebugMenu < CanvasLayer: Testing tools in one menu, opened with F1. The game keeps running behind it. Removes itself outside debug builds.
 - Exports: `player: Player`, `tricks: SmokeTricks`, `weather_effects: WeatherEffects`
 - Methods: `set_open(open: bool) -> void`, `press(text: String) -> void`
-- Tuning: `COLUMN_WIDTH = 240.0`, `MARGIN = 24.0`
+- Tuning: `COLUMN_WIDTH = 240.0`, `MARGIN = 24.0`, `SURE_SECONDS = 4.0`
 
 ### `fishing/`
 
@@ -1097,9 +1107,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `is_away() -> bool`, `request() -> void`, `is_used() -> bool`, `set_taken(taken: bool) -> void`, `give() -> void`, `receive() -> void`
 
 **`lean_in.gd`** LeanIn < Node3D: A close-up on something. The player's eyes move to this node and look along its -Z, and the mouse, the wheel, A/D and click go to the prop instead of the player. The node may move while in use.
-- Exports: `interactable: Interactable`, `hint: String`, `fov: float = 52.0`, `from_seat: bool = false`, `only_one: bool = false`
+- Exports: `interactable: Interactable`, `hint: String`, `fov: float = 52.0`, `from_seat: bool = false`, `only_one: bool = false`, `has_rows: bool = false`
 - Methods: `is_used() -> bool`, `set_taken(taken: bool) -> void`, `leave() -> void`, `handle_input(event: InputEvent) -> void`
 - State: `active: bool`
+
+**`lean_row.gd`** LeanRow < RefCounted: One row of the list beside a close-up: what it is about, and what is chosen in it.
+- State: `title: String`, `value: String`, `index: int`, `count: int`, `is_pending: bool`
 
 **`seat.gd`** Seat < Node3D: Somewhere to sit or lie. The player moves to the eye point and may look around; the parent prop decides what occupying it does.
 - Exports: `eye: Node3D`, `exit: Node3D`, `interactable: Interactable`, `yaw_limit: float = deg_to_rad(110.0)`, `rest_pitch: float = 0.0`, `lying: bool = false`, `cross_legged: bool = false`, `legs_up: bool = false`, `view_turn: float = 0.0`, `turns_along: bool = false`, `for_the_tiny: bool = false`
@@ -1224,9 +1237,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `port: int`, `player_name: String`
 
 **`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
-- Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `own_player() -> Player`, `heads() -> Array[Vector3]`, `nearest_eyes(place: Vector3) -> Vector3`, `others_see(place: Vector3) -> bool`, `path_of(node: Node) -> String`, `find(path: String) -> Node`, `seated_share(me: bool) -> float`, `push_at(place: Vector3) -> Vector3`
+- Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `start_anew() -> void`, `own_player() -> Player`, `heads() -> Array[Vector3]`, `nearest_eyes(place: Vector3) -> Vector3`, `others_see(place: Vector3) -> bool`, `path_of(node: Node) -> String`, `find(path: String) -> Node`, `seated_share(me: bool) -> float`, `push_at(place: Vector3) -> Vector3`
 - State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`
 - Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 7`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
+
+**`presence.gd`** (no class) < Node: What friends see on Discord: that somebody is here, where they sit, the hour, the weather and how many wizards there are. Never the code of the tower, and nothing about beer, smoke or trips. Only while the game is played, not in tests, and only if the setting allows it.
+- Methods: `is_wanted() -> bool`, `describe() -> Dictionary`
+- Tuning: `LOOK_SECONDS = 5.0`
 
 **`shared_room.gd`** SharedRoom < Node: Keeps one room the same on every computer. The host decides, everybody performs. A prop registers with share() and names its actions. Then ask(prop, action, args) something happens to the room: the host says when, and all perform it tell(prop, action, args) it already happened here, and the others follow and the prop has perform(action, args, mine). Only the one who did it gets remarks and moments for the Grimoire, hence `mine`. Alone, ask() is a plain call and tell() is nothing. Optional: may(action, args, who) refuses on the host; shared_state() and take_state(state) for what is not in the save; drift() and follow(state) for numbers that creep apart. What exists only once (seats, lute, rod, can, some close-ups) is claimed before it is used.
 - Methods: `share(prop: Node, actions: Dictionary, reserved: Array[StringName] = []) -> void`, `ask(prop: Node, action: StringName, args: Array = []) -> void`, `tell(prop: Node, action: StringName, args: Array = []) -> void`, `snapshot() -> Dictionary`, `take(sent: Dictionary) -> void`, `share_use(user: Node) -> void`, `claim(user: Node, go: Callable) -> void`, `begin() -> void`, `finish() -> void`, `release_all_of(id: int) -> void`
@@ -1420,7 +1437,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `lit: bool`, `heat: float`
 - Tuning: `HEAT_SECONDS = 45.0`, `COOL_SECONDS = 300.0`, `WARM = 0.55`, `SOAK_SECONDS = 10.0`, `RINGS = 8`, `DUCK_ROOM = 0.98`, `DUCK_MANNERS = 0.40`, `DUCK_FLOATS = -0.018`, `INSIDE = 1.15`, `SPLASH_SPEED = 2.6`, `WADE_STRIDE = 0.5`, `EMBER_GLOW = 2.4`, `WATER_LAMP = 1.15`, `STOVE_LAMP = 1.1`, `NIGHT = 0.3`, `NOON = 2.0`, `BUBBLES_DB = -16.0`, `SILENT_DB = -50.0`, `OWN = 0`, `MOST_BATHERS = 4`, `DUCK_AGREES = 1.5`
 
-**`hourglass.gd`** Hourglass < Node3D: Sets the time of day and the weather. Lean in, dial with A/D and the wheel, then click to flip the glass. The sand is the color of the weather and runs with the day. A sun stands on one end and a moon on the other, so every flip leaves the other one up.
+**`hourglass.gd`** Hourglass < Node3D: Sets the time of day and the weather. Lean in, choose both, then click to flip the glass. The sand is the color of the weather and runs with the day. A sun stands on one end and a moon on the other, so every flip leaves the other one up.
 - Methods: `may(_action: StringName, args: Array, _who: int) -> bool`, `perform(_action: StringName, args: Array, mine: bool) -> void`
 - Tuning: `FLIP_SECONDS = 1.3`, `HALF = 0.262`, `FULL_TOP = 0.185`, `FULL_BOTTOM = 0.120`, `HOLLOW = 0.050`, `PILE = 0.046`
 
@@ -1503,7 +1520,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `state: State`, `crumbs: float`
 - Tuning: `FIRST_VISIT = 140.0`, `VISIT_GAP = Vector2(420.0, 660.0)`, `HURRY = 2.5`, `PATIENCE = 50.0`, `LOOK_SECONDS = 2.0`, `EAT_SECONDS = 5.5`, `PAY_SECONDS = 1.4`, `STAY_SECONDS = 30.0`, `STORM_WIND = 2.4`
 
-**`record_crate.gd`** RecordCrate < Node3D: A crate of sleeves to flip through. Lean in, use the wheel to flip, A and D to change style, and click to play. Holds however many records it is given.
+**`record_crate.gd`** RecordCrate < Node3D: A crate of sleeves to flip through. Lean in, go through the records or the styles, and click to play. Holds however many records it is given.
 - Exports: `sleeve_scene: PackedScene`
 - Methods: `fill(records: Array[RecordData]) -> void`, `set_current(record: RecordData, playing: bool) -> void`, `selected_record() -> RecordData`
 - Tuning: `DEPTH = 0.4`, `MAX_GAP = 0.035`, `LIFT = 0.17`, `HIDDEN_Y = -0.34`, `SETTLE_RATE = 11.0`
@@ -1565,7 +1582,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `up: bool`, `haze: float`, `haze_color: Color`
 - Tuning: `RADIUS = 1.32`, `RIM = 0.95`, `RIPPLES = 12`, `RIPPLE_SPEED = 0.85`, `SPREAD_SECONDS = 1.5`, `BURST_SECONDS = 0.30`, `THRESHOLD = 0.25`, `RAIN_RATE = 9.0`, `SNOW_RATE = 5.0`, `ARRIVALS = 6`, `ARRIVAL_SECONDS = 9.0`, `MIXING_SECONDS = 14.0`, `THICKENING = 0.045`, `FULL = 0.97`, `CLOUD_FROM = 0.12`, `DRIFT_AGREES = 0.5`, `LAMP = 1.5`, `IDLE_GLOW = 0.3`, `FOCUSED_GLOW = 1.0`
 
-**`wardrobe.gd`** Wardrobe < Node3D: Everything the wizard could wear, worn by nobody in the meantime. Lean in, choose a piece with A and D, go through what there is with the wheel, and click to put it on. All of it is there from the start.
+**`wardrobe.gd`** Wardrobe < Node3D: Everything the wizard could wear, worn by nobody in the meantime. Lean in, try things on piece by piece, and click to put on all of them together. All of it is there from the start.
 - Methods: `kept_now() -> Dictionary`, `looked_at() -> WizardClothing`
 - State: `worn: Array[WizardClothing]`, `chosen: PackedInt32Array`, `piece: int`, `swims: bool`
 - Tuning: `OPEN_ANGLE = 1.62`, `DOOR_SECONDS = 0.85`, `TURN_PER_PIXEL = 0.006`, `LIGHT = 1.1`, `STEPS_OUT = Vector2(0.75, 1.55)`, `WAITING_AT = 0.030`, `SHOWN_AT = 0.205`, `WAITING_SCALE = 0.44`, `SHOWN_SCALE = 0.66`, `VIEW_RATE = 6.0`
@@ -1762,6 +1779,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `complete_ring() -> void`, `words_size() -> Vector2`
 - State: `ringed: int`, `ring: float`
 - Tuning: `CAP_SHARE = 0.86`, `RING_WIDTH = 0.15`, `RING_GAP = 0.06`, `RING_POINTS = 64`, `FULL_SECONDS = 0.35`
+
+**`lean_rows.gd`** LeanRows < PanelContainer: The list beside a close-up in which there is more than one thing to choose. W and S go from row to row, A and D or the wheel change what is in it. See LeanIn.has_rows.
+- Methods: `show_rows(rows: Array[LeanRow], chosen: int) -> void`, `text_of(index: int) -> String`
+- Tuning: `SIZE = 24.0`, `COUNT_SHARE = 0.75`, `TITLE_WIDTH = 100.0`, `VALUE_WIDTH = 290.0`, `COUNT_WIDTH = 52.0`, `ARROW_WIDTH = 16.0`
 
 **`nap.gd`** Nap < CanvasLayer: The Song of the Unfinished Nap: the eyes close, the afternoon moves on without the player, and something falls over to end it.
 - Tuning: `CLOSE_SECONDS = 1.7`, `ASLEEP_SECONDS = 1.7`, `OPEN_SECONDS = 0.9`, `MISSED = 0.06`
@@ -1985,4 +2006,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-203 scripts, 155 scenes, 95 shaders, 79 interactables, 286 data files.
+207 scripts, 155 scenes, 95 shaders, 79 interactables, 286 data files.
