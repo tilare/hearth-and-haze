@@ -28,6 +28,7 @@ Everything included is CC0, under an open font or open source license, or made f
 | [Ambient bird sounds](https://opengameart.org/content/ambient-bird-sounds) (isaiah658) | Birdsong | CC0 | `assets/audio/ambience/birds.ogg` |
 | [Crickets](https://opengameart.org/content/crickets-ambient-noise-loopable) | Clear nights | CC0 | `assets/audio/ambience/crickets.mp3` |
 | [Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow) (Kerzoven), the two purr loops | The cat's purr, joined and equalized by `dev/audio.js purr` | CC0 | `assets/audio/voices/cat_purr.wav` |
+| [Applause - One person solo](https://freesound.org/people/Vrymaa/sounds/734612/) (Vrymaa) | Eight claps for the wizard's applause, cut by `dev/audio.js emotes` | CC0 | `assets/audio/effects/clap_1.wav` to `clap_8.wav` |
 | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | Thunder | CC0 | `assets/audio/effects/thunder.ogg` |
 | [Kenney RPG Audio](https://www.kenney.nl/assets/rpg-audio) | Footsteps, book sounds, dial click | CC0 (license file included) | `assets/audio/effects/kenney_rpg_audio/` |
 | [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) (Igino Marini), regular, italic and small caps | Grimoire text | SIL Open Font License (file included); may be shared with the game, not sold alone | `assets/fonts/im_fell_english/` |

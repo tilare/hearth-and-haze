@@ -11,7 +11,14 @@
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="8"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/smoke_exhale.wav" id="9"]
 [ext_resource type="Script" path="res://player/emote_sound.gd" id="10"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/clap.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_1.wav" id="clap_68_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_2.wav" id="clap_68_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_3.wav" id="clap_68_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_4.wav" id="clap_68_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_5.wav" id="clap_68_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_6.wav" id="clap_68_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_7.wav" id="clap_68_7"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap_8.wav" id="clap_68_8"]
 
 [sub_resource type="CapsuleShape3D" id="reach"]
 radius = 0.32
@@ -26,10 +33,17 @@ stream_1/stream = ExtResource("4")
 stream_2/stream = ExtResource("5")
 
 [sub_resource type="AudioStreamRandomizer" id="claps"]
-random_pitch = 1.15
-random_volume_offset_db = 2.5
-streams_count = 1
-stream_0/stream = ExtResource("11")
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 8
+stream_0/stream = ExtResource("clap_68_1")
+stream_1/stream = ExtResource("clap_68_2")
+stream_2/stream = ExtResource("clap_68_3")
+stream_3/stream = ExtResource("clap_68_4")
+stream_4/stream = ExtResource("clap_68_5")
+stream_5/stream = ExtResource("clap_68_6")
+stream_6/stream = ExtResource("clap_68_7")
+stream_7/stream = ExtResource("clap_68_8")
 
 [node name="Guest" type="Node3D"]
 physics_interpolation_mode = 2

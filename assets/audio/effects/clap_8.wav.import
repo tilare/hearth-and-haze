@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://8qxud6yom4s6"
-path="res://.godot/imported/clap.wav-28e59341130a394f4156c96abbf5f134.sample"
+uid="uid://bkhblrcipdxro"
+path="res://.godot/imported/clap_8.wav-255c09df4de4d543a503e1f43be11570.sample"
 
 [deps]
 
-source_file="res://assets/audio/effects/clap.wav"
-dest_files=["res://.godot/imported/clap.wav-28e59341130a394f4156c96abbf5f134.sample"]
+source_file="res://assets/audio/effects/clap_8.wav"
+dest_files=["res://.godot/imported/clap_8.wav-255c09df4de4d543a503e1f43be11570.sample"]
 
 [params]
 

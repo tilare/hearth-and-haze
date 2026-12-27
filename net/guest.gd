@@ -161,7 +161,7 @@ func _hear_emote(state: WizardState, delta: float) -> void:
 	_emote_since = _emote_since + delta if now == _emote else 0.0
 	_emote = now
 	_emote_sound.global_position = state.eyes + Vector3.DOWN * 0.5 * state.size
-	_emote_sound.follow(Emotes.name_of(state.emote), _emote_since)
+	_emote_sound.follow(Emotes.name_of(state.emote), _emote_since, state.held.item if state.held else null)
 
 
 ## How many milliseconds the clock here is ahead of theirs.

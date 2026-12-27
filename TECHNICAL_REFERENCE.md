@@ -1289,11 +1289,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`emote_sound.gd`** EmoteSound < AudioStreamPlayer3D: What one hears of somebody's gestures and dances: hands that meet, and boots on the boards.
 - Exports: `claps: AudioStream`, `steps: AudioStream`
-- Methods: `follow(emote: StringName, seconds: float) -> void`
-- Tuning: `CLAPPING = Vector2(0.45, 0.45)`, `CLAP_DB = -13.0`, `STEP_DB = -20.0`
+- Methods: `follow(emote: StringName, seconds: float, held: HeldItem = null) -> void`
+- Tuning: `CLAPPING = Vector2(0.45, 0.70)`, `EARLY = 0.04`, `PAT_DB = -9.0`, `PAT_PITCH = 0.72`, `CLAP_DB = -13.0`, `STEP_DB = -20.0`, `CLOSE_DB = 13.0`
 
 **`emotes.gd`** Emotes < Node: What the player lets their wizard do for its own sake: gestures, which end by themselves, and dances, which go on until one walks off. They are chosen on the wheel (ui/emote_wheel.gd) and seen by others and in the mirror; the player feels a little of it in the view.
-- Exports: `player: Player`
+- Exports: `player: Player`, `hands: Hands`
 - Methods: `is_dance(id: StringName) -> bool`, `title(id: StringName) -> String`, `number_of(id: StringName) -> int`, `name_of(number: int) -> StringName`, `can_perform() -> bool`, `perform(id: StringName) -> void`, `stop() -> void`
 - State: `current: StringName`, `turn: int`, `seconds: float`, `shift: Vector3`, `tilt: Vector3`
 - Tuning: `GRACE = 0.6`, `COUNTS_AFTER = 4.0`, `TILTED = 0.25`
@@ -1377,9 +1377,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`wizard_motion.gd`** WizardMotion < Node: How the slim wizard moves. Nothing is played back: every frame the pose is worked out from what the wizard is doing. The feet stand on the floor where they came down and step after the body, so they never slide, whatever the direction. After the body come face, hands and cloth. Whoever uses it moves the figure and sets the variables below.
 - Exports: `figure: WizardFigure`
-- Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `chest() -> int`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`
+- Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `chest() -> int`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`, `apart(seconds: float) -> float`
 - State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: StringName`, `music: Callable`, `spin: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
-- Tuning: `CLAPS = 3.8`, `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
+- Tuning: `CLAPS = 3.8`, `FLAT_HAND = Vector2(-0.39, -0.25)`, `CLAP_HOLDS = 0.12`, `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
 **`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/wizard56/arms.py, the grips worked out by dev/fit59.py and written into the scenes by dev/arms59.py, always for a right hand: a left one is its mirror image. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
 - Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `close: float = 0.0`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`

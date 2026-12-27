@@ -18,6 +18,16 @@ const GESTURES: Dictionary[StringName, float] = {
 const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point", &"applaud", &"laugh", &"hat"]
 ## How often the hands meet in a second.
 const CLAPS: float = 3.8
+## Where the palms are and where the fingers point when they meet, left and right, fitted on the mesh
+## (meet68 in dev/shot68.gd measures it); how far each goes away from there; the curl that makes fingers flat.
+const CLAP_AT: Array[Vector3] = [Vector3(-0.052, 1.150, 0.330), Vector3(0.052, 1.170, 0.350)]
+const CLAP_FINGERS: Array[Vector3] = [Vector3(0.045, 0.72, 0.69), Vector3(-0.045, 0.88, 0.47)]
+const CLAP_AWAY: Array[Vector3] = [Vector3(0.085, -0.012, 0.0), Vector3(-0.125, 0.012, 0.0)]
+const FLAT_HAND: Vector2 = Vector2(-0.39, -0.25)
+## Where the free hand pats the thigh.
+const PAT_AT: Vector3 = Vector3(0.205, 0.845, 0.06)
+## Share of a clap for which the palms stay together.
+const CLAP_HOLDS: float = 0.12
 ## What it does by itself while nobody asks anything of it.
 const IDLE_GESTURES: Array[StringName] = [&"beard", &"look", &"heels", &"look", &"yawn", &"beard"]
 const IDLE_GAP: Vector2 = Vector2(9.0, 22.0)
@@ -993,13 +1003,25 @@ func _do_gesture(delta: float) -> void:
 			_points[RIGHT] = k
 			_brows = 0.5 * k
 		&"applaud":
-			var apart: float = absf(sin(t * CLAPS * PI))
-			_send(right, _trunk[CHEST], Vector3(-0.012 - 0.085 * apart, 1.17, 0.345), Vector3(0.18, 0.72, 0.65), Vector3(1.0, -0.12, -0.12), k, Vector3(-0.9, -0.7, -0.1))
-			_send(left, _trunk[CHEST], Vector3(0.012 + 0.085 * apart, 1.15, 0.345), Vector3(-0.30, 0.55, 0.78), Vector3(-1.0, -0.12, -0.25), k, Vector3(0.9, -0.7, -0.1))
+			var open: float = apart(t)
+			if grip[RIGHT] and not grip[LEFT]:
+				# One hand is taken, so the other pats the thigh, or whatever it lies on in a seat.
+				var lap: Reach = _laps[LEFT]
+				if _sits() > 0.5:
+					_send(left, lap.bone, lap.place - lap.palm * 0.13 * open, lap.fingers, lap.palm, k, lap.elbow)
+				else:
+					_send(left, _trunk[HIPS], PAT_AT + Vector3(0.13, 0.02, 0.03) * open, Vector3(0.12 + 0.35 * open, -0.93, 0.35), Vector3(-1.0, 0.0, -0.1), k, Vector3(0.8, 0.1, -0.7))
+				_curls[LEFT] = FLAT_HAND * 0.7 * k
+			else:
+				for side: int in 2:
+					var out: float = 1.0 if side == LEFT else -1.0
+					# The fingers open like a book, and the right hand goes further.
+					_send(hands[side], _trunk[CHEST], CLAP_AT[side] + CLAP_AWAY[side] * open, CLAP_FINGERS[side] + Vector3(out * 0.30 * open, 0.0, 0.0), Vector3(-out, 0.0, 0.0), k, Vector3(out * 0.9, -0.7, -0.1))
+					_curls[side] = FLAT_HAND * k
 			_smile = 0.9 * k
 			_brows = 0.4 * k
-			_lift = 0.006 * (1.0 - apart) * k
-			_head = Vector3(0.03 * (1.0 - apart), 0.0, 0.05) * k
+			_lift = 0.006 * (1.0 - open) * k
+			_head = Vector3(0.03 * (1.0 - open), 0.0, 0.05) * k
 		&"shrug":
 			var up: float = smoothstep(0.1, 0.5, t) * (1.0 - smoothstep(1.1, 1.7, t))
 			_shoulders = up * 1.3
@@ -1017,6 +1039,11 @@ func _do_gesture(delta: float) -> void:
 		drape.pull = Vector2.ZERO
 	elif gesture != &"beard" and gesture != &"look":
 		glance = Vector2.ZERO
+
+
+## How far the hands of somebody who applauds are from each other, 0 when they meet.
+static func apart(seconds: float) -> float:
+	return maxf(absf(sin(seconds * CLAPS * PI)) - CLAP_HOLDS, 0.0) / (1.0 - CLAP_HOLDS)
 
 
 func _do_dance(delta: float) -> void:

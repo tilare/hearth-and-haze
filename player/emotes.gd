@@ -25,6 +25,7 @@ const FELT: Vector3 = Vector3(0.45, 0.55, 0.0)
 const TILTED: float = 0.25
 
 @export var player: Player
+@export var hands: Hands
 
 ## What is being done, or nothing.
 var current: StringName = &""
@@ -103,7 +104,7 @@ func _process(delta: float) -> void:
 		elif is_dance(current) and not _counted and seconds > COUNTS_AFTER:
 			_count()
 	_feel(delta)
-	_sound.follow(current, seconds)
+	_sound.follow(current, seconds, hands.home.item if hands.home else null)
 
 
 func _walks_off() -> bool:

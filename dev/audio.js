@@ -724,8 +724,12 @@ jobs.railway = () => {
 };
 jobs.emotes = () => {
   const { hump, air, out } = kit27();
-  // two hands with a little sleeve around them
-  out('clap', .32, .5, b => { mix(b, noiseHit(.09, 62, 500, 3200), .004, 1); mix(b, noiseHit(.02, 220, 1200, 6500), .0, .7); mix(b, mono(.12, t => Math.sin(TAU * (330 - 700 * t) * t) * Math.exp(-t * 60)), .003, .5); mix(b, lp(noiseHit(.2, 24, 200, 1500), 1200), .012, .10); });
+  // Eight claps out of a CC0 recording of one person in a living room (dev/clap_src, see ASSETS.md): where each begins, in seconds
+  { const b = fs.readFileSync(path.join(__dirname, 'clap_src/one_person.wav')), rate = b.readUInt32LE(24), k = rate / SR, at = i => 44 + 2 * i < b.length ? b.readInt16LE(44 + 2 * i) / 32768 : 0;
+    [.609, .868, 1.626, 3.390, 5.408, 6.108, 6.838, 7.309].forEach((t0, n) => {
+      const o = new Float32Array(.235 * SR | 0), from = (t0 - .006) * rate;
+      for (let i = 0; i < o.length; i++) { const q = from + i * k, a = Math.floor(q), t = i / SR; o[i] = (at(a) + (q - a) * (at(a + 1) - at(a))) * Math.min(1, t / .002) * Math.min(1, (.235 - t) / .06); }
+      save('effects/clap_' + (n + 1), [o], .6); }); }
   // a bead on a string, for going around the wheel
   out('wheel_tick', .12, .3, b => { mix(b, mono(.1, t => (Math.sin(TAU * 1050 * t) + .4 * Math.sin(TAU * 1720 * t)) * Math.exp(-t * 85) * Math.min(1, t * 3000)), 0, .6); mix(b, noiseHit(.006, 500, 900, 5000), 0, .25); });
 };

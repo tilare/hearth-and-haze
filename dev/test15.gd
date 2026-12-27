@@ -412,6 +412,12 @@ func t_emotes() -> void:
 			other = at.call("hand.l"); head = at.call("head")
 			for side in ["l","r"]: longest = maxf(longest, at.call("upperarm."+side).distance_to(at.call("hand."+side)))
 		ok(sane and longest < .6 and jump < .09, "%s: arm %.2f, step %.3f" % [id, longest, jump]); ok(went > .1 or id in [&"nod", &"no"], "%s moves (%.2f)" % [id, went])
+	# Applause: the hands meet, with flat fingers side by side, and part widely; every sound comes while they are together.
+	var es = pl.emotes()._sound; mo.fresh = true; mo.dance = &""; mo.advance(.016); mo.act(&"applaud"); var met := 1.0; var parted := 0.0; var heard := 0; var off := 0.0
+	for k in 204:
+		var t := (k+1)/60.0; mo.advance(1.0/60.0); var d: float = at.call("middle_1.l").distance_to(at.call("middle_1.r")); if t > .7 and t < 2.6: met = minf(met, d); parted = maxf(parted, d)
+		es.stop(); es.follow(&"applaud", t); if es.playing: heard += 1; off = maxf(off, d)
+	es.stop(); ok(met < .09 and parted > .2, "hands meet %.3f and part %.3f" % [met, parted]); ok(heard >= 7 and off < met + .04, "%d claps heard, hands at most %.3f apart" % [heard, off])
 	f.queue_free()
 	for id in EM.DANCES.keys() + EM.GESTURES.keys(): ok(EM.name_of(EM.number_of(id)) == id, "sent as %s" % id)
 	ok(EM.name_of(63) == &"" and EM.name_of(-1) == &"", "nonsense is nothing")
