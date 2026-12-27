@@ -722,4 +722,11 @@ jobs.railway = () => {
   out('train_steam', 1.8, .22, b => { mix(b, air(1.5, t => hump(t, 0, .05, 1.5) ** 1.8, t => 3600 - 1500 * t, .9), 0, 1); for (let i = 0; i < 5; i++) mix(b, noiseHit(.02, 200, 900, 4200), .03 + i * .11 * (1 + i * .12), .22 - i * .03); });
   out('train_lever', .9, .32, b => { const click = (f, g) => mono(.16, t => (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 1.62 * t)) * Math.exp(-t * 42) * g); mix(b, click(620, 1), .01, .7); mix(b, noiseHit(.012, 300, 800, 5000), .01, .6); mix(b, click(1240, .6), .26, .5); mix(b, click(1190, .35), .36, .4); mix(b, air(.25, t => hump(t, 0, .1, .25), () => 1300, 3), .03, .2); });
 };
+jobs.emotes = () => {
+  const { hump, air, out } = kit27();
+  // two hands with a little sleeve around them
+  out('clap', .32, .5, b => { mix(b, noiseHit(.09, 62, 500, 3200), .004, 1); mix(b, noiseHit(.02, 220, 1200, 6500), .0, .7); mix(b, mono(.12, t => Math.sin(TAU * (330 - 700 * t) * t) * Math.exp(-t * 60)), .003, .5); mix(b, lp(noiseHit(.2, 24, 200, 1500), 1200), .012, .10); });
+  // a bead on a string, for going around the wheel
+  out('wheel_tick', .12, .3, b => { mix(b, mono(.1, t => (Math.sin(TAU * 1050 * t) + .4 * Math.sin(TAU * 1720 * t)) * Math.exp(-t * 85) * Math.min(1, t * 3000)), 0, .6); mix(b, noiseHit(.006, 500, 900, 5000), 0, .25); });
+};
 jobs[job]();

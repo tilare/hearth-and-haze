@@ -9,6 +9,11 @@ const ON_FLOOR: int = 4
 const ADRIFT: int = 8
 const RAISED: int = 16
 const READING: int = 32
+## The gesture or dance is told in the same number as the flags: which, and how often one has begun.
+const EMOTE_AT: int = 8
+const EMOTE_MOST: int = 63
+const TURN_AT: int = 14
+const TURNS: int = 16
 const NUMBERS: int = 20
 const LONGEST_VARIETY: int = 40
 ## Nobody can be further from the middle of the room than this.
@@ -43,6 +48,9 @@ var raised: bool = false
 var amount: float = 0.0
 var variety: String = ""
 var reading: bool = false
+## What they do for its own sake (see Emotes), and a number that changes whenever they begin.
+var emote: int = 0
+var emote_turn: int = 0
 ## How far the seat is swinging, if it can.
 var swing: float = 0.0
 
@@ -73,6 +81,8 @@ func read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void:
 	amount = held.item.amount() if held else 0.0
 	variety = held.item.variety() if held else ""
 	reading = book.is_open()
+	emote = Emotes.number_of(player.emotes().current)
+	emote_turn = player.emotes().turn
 	swing = float(seat.get_parent().call(&"swing")) if seat and seat.get_parent().has_method(&"swing") else 0.0
 
 
@@ -85,7 +95,8 @@ func numbers() -> PackedFloat32Array:
 func flags() -> int:
 	return (WALKING if walking else 0) | (LEANING if leaning else 0) \
 			| (ON_FLOOR if on_floor else 0) | (ADRIFT if adrift else 0) \
-			| (RAISED if raised else 0) | (READING if reading else 0)
+			| (RAISED if raised else 0) | (READING if reading else 0) \
+			| emote << EMOTE_AT | emote_turn << TURN_AT
 
 
 ## Takes what another computer sent. Returns false, and changes nothing, if it makes no sense.
@@ -113,6 +124,8 @@ func accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat, sent_hel
 	held = sent_held
 	raised = sent_flags & RAISED != 0
 	reading = sent_flags & READING != 0
+	emote = sent_flags >> EMOTE_AT & EMOTE_MOST
+	emote_turn = (sent_flags >> TURN_AT) % TURNS
 	amount = clampf(sent[16], 0.0, 1.0)
 	swing = clampf(sent[17], -1.0, 1.0)
 	toad = clampf(sent[18], 0.0, 1.0)
@@ -143,6 +156,8 @@ func blend(from: WizardState, to: WizardState, weight: float) -> void:
 	held = to.held
 	raised = to.raised
 	reading = to.reading
+	emote = to.emote
+	emote_turn = to.emote_turn
 	variety = to.variety
 	amount = to.amount
 	swing = lerpf(from.swing, to.swing, weight)

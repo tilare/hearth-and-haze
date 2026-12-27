@@ -10,6 +10,7 @@ const SECTIONS: Array[Array] = [
 		[[&"hurry"], "Hurry, if you must"],
 		[[&"jump"], "Jump, or get up from a seat"],
 		[[&"crouch"], "Hold to crouch"],
+		[[&"emote"], "Hold for gestures and dances"],
 	]],
 	["Things", [
 		[[&"interact"], "Use, sit down, lean in"],

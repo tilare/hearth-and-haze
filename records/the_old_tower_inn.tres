@@ -12,3 +12,4 @@ remark = "Our local. Nobody has ever found the door."
 label_color = Color(0.65882355, 0.4627451, 0.2901961, 1)
 volume_db = 2.0
 stream = ExtResource("2_omojo")
+bpm = 86.4865

@@ -18,7 +18,7 @@ func run() -> void:
 	if part == "clock":
 		ok(C.phase.id == &"sunset" and C.weather.id == &"clear", "first launch is a clear sunset"); ok(C.times.size() == 4 and C.weathers.size() == 9, "4 times, 9 weathers")
 		var a: float = C.clock; await secs(10); var walk: float = C.clock - a; main.get_node(P+"Armchair/Interactable").interact(); await secs(2); a = C.clock; await secs(10); var sit: float = C.clock - a
-		ok(absf(10/walk - 3000) < 60, "a day lasts %.0f min" % (10/walk/60)); ok(absf(sit/walk - 4) < .1, "%.1fx faster seated" % (sit/walk)); pl.respawn(); await secs(.3)
+		ok(absf(10/walk - 3000) < 60, "a day lasts %.0f min" % (10/walk/60)); ok(absf(sit/walk - 1) < .05, "no faster seated (%.2f)" % (sit/walk)); pl.respawn(); await secs(.3)
 		C.speed = 100; phases.clear(); await secs(31); ok(phases.slice(0,4) == ["night","morning","day","sunset"], "a whole day in order " + str(phases)); C.speed = 1
 		C.sweep_to(C.find_time(&"night")); C.set_weather(C.find_weather(&"aurora")); await secs(7); ok(C.air.aurora > .99 and C.phase.id == &"night", "aurora up"); ok(C.weather.id == &"aurora", "aurora stays at night"); C.sweep_to(C.find_time(&"morning")); await secs(12.5); ok(C.weather.id == &"clear" and C.air.aurora < .01, "aurora ends with the night")
 	if part == "weathers":

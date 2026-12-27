@@ -232,7 +232,7 @@ func _process(delta: float) -> void:
 	else:
 		_update_seated(delta)
 	_update_bob(delta)
-	_camera.rotation = lean + Vector3(0.0, 0.0, _roll)
+	_camera.rotation = lean + Vector3(0.0, 0.0, _roll) + emotes().tilt
 	_shrink_eyes()
 
 
@@ -504,6 +504,15 @@ func get_viewport_camera() -> Camera3D:
 	return _camera
 
 
+func emotes() -> Emotes:
+	return $Emotes as Emotes
+
+
+## Whether the Grimoire is open before the eyes.
+func is_reading() -> bool:
+	return _reading
+
+
 func tricks() -> SmokeTricks:
 	return $Head/Camera/Mouth as SmokeTricks
 
@@ -659,5 +668,6 @@ func _update_bob(delta: float) -> void:
 	var side: float = sin(_bob_phase * 0.5)
 	var strength: float = smoothstep(0.0, 1.0, _bob_strength) * size
 	_camera.position = Vector3(side * BOB_WIDTH, -side * side * BOB_HEIGHT, 0.0) * strength
+	_camera.position += emotes().shift * size
 	if Settings.head_bob:
 		_camera.position.y += _dip * size

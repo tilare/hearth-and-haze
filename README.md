@@ -120,6 +120,7 @@ The first time, GitHub asks you to sign in, because the project is private. From
 | Mouse wheel | Choose a smoke shape |
 | `1` to `8` | Strings of the lute |
 | `G` | The Grimoire |
+| `Q` | Gestures and dances: hold, move the mouse, let go |
 | `Esc` | Settings and all controls |
 
 The settings can soften trips, flashing and swaying, or turn them off. If the game runs slowly, choose a lower preset there, or switch on upscaling: FSR 2 works on every card, DLSS on NVIDIA RTX cards.

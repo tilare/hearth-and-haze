@@ -194,6 +194,12 @@ static func wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void:
 	tree.call_group(OWN_ARMS, &"dress")
 
 
+## Puts what the player wears on somebody else.
+static func dress_like_own(other: WizardFigure) -> void:
+	if not _own_clothes.is_empty():
+		other.wear(_own_clothes)
+
+
 static func color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void:
 	for each: WizardClothing in clothes:
 		dye(made, each.dyes)

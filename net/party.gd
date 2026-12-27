@@ -658,13 +658,22 @@ func _dress(worn: Dictionary) -> void:
 		_guests[id].introduce(members[id]["name"], members[id]["worn"])
 
 
-## How many of those who are here have sat down, from 0 to 1. `me` is whether the player has.
-func seated_share(me: bool) -> float:
-	var seated: int = 1 if me else 0
+## A clock that is the same for everybody in the tower, but for the length of the road.
+func shared_seconds() -> float:
+	var now: float = Time.get_ticks_msec()
+	if is_visiting() and _guests.has(1) and is_instance_valid(_guests[1]):
+		now -= _guests[1].clock_ahead()
+	return now / 1000.0
+
+
+## Whether any wizard here is dancing.
+func anyone_dances() -> bool:
+	if Codex.holds(&"dancing"):
+		return true
 	for guest: Guest in _guests.values():
-		if is_instance_valid(guest) and guest.body.state.seat:
-			seated += 1
-	return float(seated) / maxi(members.size(), 1)
+		if is_instance_valid(guest) and Emotes.is_dance(Emotes.name_of(guest.body.state.emote)):
+			return true
+	return false
 
 
 ## How others move the player aside who stands inside of them: a direction and how strongly.

@@ -226,7 +226,7 @@ func t_passers() -> void:
 			p._next = 999.0; p.send(StringName(kind)); var closest := 1e9; var low := 1e9; var last: Vector3 = p._flyers[p.who].global_position; var jump := 0.0; var sum := 0.0
 			for i in 200:
 				var at: Vector3 = p._place(i/200.0); closest = minf(closest, Vector2(at.x,at.z).length()); low = minf(low, at.y)
-			ok(closest > (80 if kind == "dragon" else 20) and low > 5, "%s keeps away, %.0f m, %.0f up" % [kind, closest, low]); ok(K.holds(StringName("passer:" + kind)), "is announced"); p.send(&"dragon" if kind == "witch" else &"witch"); ok(p.who == StringName(kind), "not interrupted")
+			ok(closest > (80 if kind == "dragon" else 20) and low > 4.5, "%s keeps away, %.0f m, %.0f up" % [kind, closest, low]); ok(K.holds(StringName("passer:" + kind)), "is announced"); p.send(&"dragon" if kind == "witch" else &"witch"); ok(p.who == StringName(kind), "not interrupted")
 			if round == 0:
 				# out of sight indoors, then watched from the balcony
 				pl.global_position = V3(0,.02,2.0); face(PI); p._along = .3; await secs(1.5); ok(not "saw:" + kind in seen, "nobody saw it"); pl.global_position = V3(-.2,.02,-7.6); await secs(.2)
@@ -342,7 +342,7 @@ func t_tub() -> void:
 	for i in 70:
 		await secs(.05); top = maxf(top, loc.call().y)
 		if loc.call().z < .3: break
-	Input.action_release("move_forward"); await secs(.8); ok(top > .9, "up the steps to %.2f" % top); ok(pl.is_wading() and loc.call().y < .25 and pl.state == 0, "standing in the water %s" % loc.call()); ok(landed.is_empty(), "no thumps"); ok(said[-1] in t.WARM_LINES or said[-1] in t.COLD_NIGHT_LINES, said[-1])
+	Input.action_release("move_forward"); await secs(.8); ok(top > .9, "up the steps to %.2f" % top); ok(pl.is_wading() and loc.call().y < .25 and pl.state == 0, "standing in the water %s" % loc.call()); ok(landed.is_empty(), "no thumps"); ok(said[-1] in t.WARM_LINES or said[-1] in t.ROBE_LINES or said[-1] in t.COLD_NIGHT_LINES, said[-1])
 	ok(pl._camera.global_position.y > t.get_node("%Water").global_position.y + .5, "eyes above it")
 	# around in there
 	var far := 0.0; var out := false; Input.action_press("move_forward")

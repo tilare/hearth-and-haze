@@ -75,7 +75,7 @@ func _got(e: InputEvent) -> void:
 			KEY_N: ni = (ni+1) % THINGS.size(); mo.held.lift = 0.0; give59(THINGS[ni]); note = "Holds: %s" % ["nothing","tankard","tea","pipe","joint","watering can","rod","letter","lute","Grimoire"][ni]
 			KEY_Q: var w: Array = ["spark","gust","ward","poke","ember","pinch"]; hands59_ready(); gh.cast(StringName(w[qi]), me.global_position+me.global_basis*V(0,1.1,-3)); mo.held.wand = gh.wand; note = "Spell: %s" % w[qi]; qi = (qi+1) % w.size()
 			KEY_B: talking = not talking
-			KEY_M: mo.dance = 1.0 - mo.dance
+			KEY_M: var all: Array = load("res://player/emotes.gd").DANCES.keys() + [&""]; mo.dance = all[(all.find(mo.dance)+1) % all.size()]; note = "Dance: %s" % mo.dance
 			KEY_SPACE:
 				if seat_: rise()
 				elif walk_.is_on_floor(): walk_.velocity.y = 3.3

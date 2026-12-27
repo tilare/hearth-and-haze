@@ -12,7 +12,12 @@ enum { LEFT, RIGHT }
 const GESTURES: Dictionary[StringName, float] = {
 	&"beard": 4.6, &"hat": 2.6, &"look": 5.0, &"yawn": 3.8, &"heels": 4.4,
 	&"wave": 2.8, &"bow": 3.0, &"laugh": 3.4, &"nod": 1.3, &"shrug": 1.8,
+	&"no": 1.7, &"point": 2.6, &"applaud": 3.4,
 }
+## Those that go on while walking.
+const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point", &"applaud", &"laugh", &"hat"]
+## How often the hands meet in a second.
+const CLAPS: float = 3.8
 ## What it does by itself while nobody asks anything of it.
 const IDLE_GESTURES: Array[StringName] = [&"beard", &"look", &"heels", &"look", &"yawn", &"beard"]
 const IDLE_GAP: Vector2 = Vector2(9.0, 22.0)
@@ -91,9 +96,13 @@ var surprise: float = 0.0
 var tipsy: float = 0.0
 ## How far the mouth is open from speaking.
 var talk: float = 0.0
-## Moves to music: how strongly, and beats per second.
-var dance: float = 0.0
-var beat: float = 1.6
+## A dance out of WizardDance, or empty.
+var dance: StringName = &""
+## Tells how many beats have passed and how many there are in a second, for a quick dance or a slow
+## one. Without it he counts by himself.
+var music: Callable
+## How far the dance has turned him around. Whoever moves the figure adds it.
+var spin: float = 0.0
 ## What he has in his hands, if anything.
 var held: WizardHeld = WizardHeld.new()
 ## How each hand takes hold of it, and where that arm would be in the space of the skeleton. See WizardHeld.
@@ -154,7 +163,17 @@ var _brows: float = 0.0
 var _smile: float = 0.0
 ## Whether the gesture needs this hand.
 var _asked: Array[bool] = [false, false]
+## Where the hands lie in a seat, below whatever else they do.
+var _laps: Array[Reach] = [Reach.new(), Reach.new()]
+## How much of the body dances, and what.
+var _danced: float = 0.0
+var _dance: WizardDance = WizardDance.new()
+var _beats: float = 0.0
 var _curls: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO]
+## An outstretched index finger, from 0 to 1.
+var _points: PackedFloat32Array = [0.0, 0.0]
+## The right hand is full, so the left one does what it was asked to.
+var _swaps: bool = false
 
 # Bones by number.
 var _trunk: PackedInt32Array
@@ -221,6 +240,7 @@ func advance(delta: float) -> void:
 	var into: Transform3D = figure.skeleton.global_transform.affine_inverse()
 	_feel(delta, into)
 	_do_gesture(delta)
+	_do_dance(delta)
 	bones.begin()
 	_step(delta, into)
 	_stand(delta)
@@ -422,6 +442,17 @@ func _step(delta: float, into: Transform3D) -> void:
 		foot.ankle = here + Vector3.UP * lifted
 		foot.ankle.y += home.y - here.y
 		foot.aim = aim
+		if _danced > 0.0 and posture == Posture.STANDING:
+			var part: float = smoothstep(0.0, 1.0, _danced)
+			var leads: float = part * _dance.leads_feet
+			foot.ankle = foot.ankle.lerp(home + _dance.feet[side], leads)
+			foot.aim = lerpf(foot.aim, outward + _dance.toes[side], leads)
+			foot.heel = lerpf(foot.heel, _dance.heels[side], part if foot.way < 0.0 else leads)
+			if leads > 0.9:
+				# They belong to the dance, and stand here when it ends.
+				foot.way = -1.0
+				foot.stands = out * home
+				foot.yaw = facing + outward
 
 
 # ---- body
@@ -438,20 +469,24 @@ func _stand(delta: float) -> void:
 	var still: float = (1.0 - walk) * (1.0 - _air)
 	var breath: float = sin(_time * lerpf(1.55, 1.1, tired))
 	var sits: float = _sits()
-	var hop: float = sin(TAU * _time * beat * 0.5) * dance
+	var dances: float = smoothstep(0.0, 1.0, _danced)
 	var at: Vector3 = rest
 	at.y = rest.y - 0.012 - 0.022 * walk - 0.02 * pace - CROUCHED * _crouch - _squash - 0.018 * tired
 	at.y += cos(TAU * 2.0 * (_phase - (1.0 - down) - 0.22)) * (0.010 + 0.022 * pace) * walk
-	at.y += _lift - 0.055 * dance * absf(sin(TAU * _time * beat * 0.5))
-	at.x += -over * lerpf(0.026, 0.010, pace) + 0.026 * _shift * still + 0.085 * hop
+	at += _dance.hips * dances
+	at.y += _lift
+	still *= 1.0 - dances
+	at.x += -over * lerpf(0.026, 0.010, pace) + 0.026 * _shift * still
 	at.z += -0.05 * _crouch - 0.10 * _bow + 0.01 * pace
 	at.x += sin(_time * 0.9) * 0.02 * tipsy
 	var pitch: float = 0.30 * _crouch + 0.10 * _squash * 4.0 + clampf(_going.z * 0.022 + _pushed.z * 0.012, -0.16, 0.24) + 0.55 * _bow
-	var roll: float = -over * 0.055 * (1.0 - pace) * -1.0 - 0.05 * _shift * still + clampf(-_going.x * 0.02 - _pushed.x * 0.012, -0.16, 0.16) + sin(_time * 0.7) * 0.045 * tipsy - 0.07 * hop
+	var roll: float = -over * 0.055 * (1.0 - pace) * -1.0 - 0.05 * _shift * still + clampf(-_going.x * 0.02 - _pushed.x * 0.012, -0.16, 0.16) + sin(_time * 0.7) * 0.045 * tipsy
 	var turn: float = stride * lerpf(-0.10, -0.20, pace)
 	var spine: Vector3 = Vector3(0.10 * _crouch + 0.03 * tired + 0.35 * _bow, -turn * 0.7, -roll * 0.75)
 	var chest: Vector3 = Vector3(0.10 * _crouch + 0.012 * breath + 0.05 * tired + 0.25 * _bow - 0.05 * _air, -turn * 0.9 + _look.x * 0.16, -roll * 0.4)
-	var goes: Quaternion = _bent(pitch, turn, roll)
+	var danced: Vector3 = _dance.lean * dances
+	var goes: Quaternion = _bent(pitch + danced.x, turn + danced.y, roll + danced.z)
+	chest += _dance.chest * dances
 	if sits > 0.0:
 		var chair: float = smoothstep(0.0, 1.0, maxf(_chair, _along))
 		var crossed: float = smoothstep(0.0, 1.0, _crossed)
@@ -468,7 +503,7 @@ func _stand(delta: float) -> void:
 		var tips: float = sin(PI * _chair) * 0.62 + sin(PI * _crossed) * 0.5 + sin(PI * _along) * 0.3
 		goes = goes.slerp(_bent((-0.16 - leans) * chair - 0.22 * smoothstep(0.0, 1.0, _along) - 0.10 * crossed - (1.46 - rises) * lying + tips, 0.0, 0.0), sit)
 		spine = spine.lerp(Vector3(0.10 * chair + 0.14 * crossed + 0.10 * lying, 0.0, 0.0), sit)
-		chest = chest.lerp(Vector3(0.10 * chair + 0.10 * crossed + 0.12 * lying + 0.014 * breath, _look.x * 0.16, 0.0), sit)
+		chest = chest.lerp(Vector3(0.10 * chair + 0.10 * crossed + 0.12 * lying + 0.014 * breath, _look.x * 0.16, 0.0) + _dance.chest * dances * (1.0 - lying), sit)
 	# No leg is longer than a leg, but rather a heel comes up than the whole wizard goes down.
 	var highest: float = at.y
 	if sits < 0.5 and _air < 0.5:
@@ -593,7 +628,7 @@ func _hold_head(delta: float) -> void:
 	var way: Vector3 = _head + drift
 	way.x += clampf(_look.y, -0.7, 0.75) + nod + 0.10 * tired + 0.5 * _squash + 0.45 * _bow + 0.05 * _crouch
 	way.y += clampf(_look.x, -1.25, 1.25)
-	way.z += sin(_time * 0.8 + 0.6) * 0.09 * tipsy + sin(TAU * _time * beat * 0.5) * 0.17 * dance - 0.02 * _shift
+	way.z += sin(_time * 0.8 + 0.6) * 0.09 * tipsy - 0.02 * _shift
 	var turn: Quaternion = _bent(-0.95 * lying) * _bent(way.x, way.y, way.z)
 	var chest: Quaternion = bones.turned[_trunk[CHEST]]
 	bones.turn_to(_trunk[NECK], chest.slerp(turn, 0.45))
@@ -671,34 +706,42 @@ func _use_arms(delta: float) -> void:
 		# They hang from the shoulders, whichever way the chest leans.
 		var hangs: Quaternion = bones.turned[arm[0]].slerp(bones.turned[_trunk[HIPS]].slerp(Quaternion.IDENTITY, 0.8), 0.7 * (1.0 - _lying))
 		var flail: float = _air * (0.75 + 0.12 * sin(_time * 13.0 + out))
-		var upper: Quaternion = hangs * _bent(swing - dance * (0.30 + 0.45 * out * sin(TAU * _time * beat * 0.5)) - 0.10 * _crouch - 0.25 * _air - 1.2 * _squash, 0.0, out * (0.03 + 1.6 * drape.thick * walk + 0.05 * pace + flail + 0.9 * _squash + 0.22 * dance + 0.05 * tipsy))
-		var elbow: float = -0.03 - 0.04 * walk - 0.55 * pace * pace * walk - 0.30 * _crouch + 0.22 * minf(swing, 0.0) - 0.45 * _air - dance * (1.15 + 0.55 * out * sin(TAU * _time * beat * 0.5)) - 1.5 * _squash
+		var upper: Quaternion = hangs * _bent(swing - 0.10 * _crouch - 0.25 * _air - 1.2 * _squash, 0.0, out * (0.03 + 1.6 * drape.thick * walk + 0.05 * pace + flail + 0.9 * _squash + 0.05 * tipsy))
+		var elbow: float = -0.03 - 0.04 * walk - 0.55 * pace * pace * walk - 0.30 * _crouch + 0.22 * minf(swing, 0.0) - 0.45 * _air - 1.5 * _squash
 		bones.turn_to(arm[1], upper)
 		bones.bend(arm[2], _bent(elbow, 0.0, out * 0.25 * _air))
 		var hand: Quaternion = bones.turned[arm[2]] * _bent(0.10 * stride * out, 0.0, -out * 0.05)
 		var reach: Reach = hands[side]
 		var curl: Vector2 = Vector2(0.20 + 0.45 * pace * walk + 0.05 * sin(_time * 0.7 + out), 0.10) + _curls[side]
-		if rests > 0.0:
-			_rest_hand(side, out, rests)
 		if _last_grip[side] and _held_weight[side] > 0.99:
 			reach.weight = 0.0
-		if reach.weight > 0.001:
-			var weight: float = smoothstep(0.0, 1.0, reach.weight)
-			var fingers: Vector3 = (bones.turned[reach.bone] * reach.fingers).normalized()
-			var palm: Vector3 = bones.turned[reach.bone] * reach.palm
-			palm = (palm - fingers * palm.dot(fingers)).normalized()
-			var place: Vector3 = bones.carried(reach.bone, reach.place)
-			# The palm goes there, not the wrist.
-			var wrist: Vector3 = place - fingers * 0.085 - palm * 0.022
-			var pole: Vector3 = reach.elbow if reach.elbow != Vector3.ZERO else Vector3(out * 0.7, -0.75, -0.35)
-			_two_bones(arm[1], arm[2], arm[4], wrist, bones.turned[_trunk[CHEST]] * pole, Vector3(out * 0.35, 0.0, -1.0), weight)
-			hand = hand.slerp(WizardBones.between(_finger_rest(side), _palms[side], fingers, palm), weight)
+		elif rests > 0.0:
+			_rest_hand(side, out, rests)
+			hand = _reach_for(_laps[side], side, out, hand)
+		hand = _reach_for(reach, side, out, hand)
 		var holds: float = smoothstep(0.0, 1.0, _held_weight[side]) if _last_grip[side] else 0.0
 		if holds > 0.0:
 			hand = hand.slerp(_grasp(side, holds, delta), holds)
 		bones.turn_to(arm[3], bones.turned[arm[2]].slerp(hand, 0.5))
 		bones.turn_to(arm[4], hand)
 		_curl_hand(side, curl, holds)
+
+
+## Moves an arm to where its hand is wanted, from wherever it is, and returns how the hand is turned.
+func _reach_for(reach: Reach, side: int, out: float, hand: Quaternion) -> Quaternion:
+	if reach.weight <= 0.001:
+		return hand
+	var arm: PackedInt32Array = _arms[side]
+	var weight: float = smoothstep(0.0, 1.0, reach.weight)
+	var fingers: Vector3 = (bones.turned[reach.bone] * reach.fingers).normalized()
+	var palm: Vector3 = bones.turned[reach.bone] * reach.palm
+	palm = (palm - fingers * palm.dot(fingers)).normalized()
+	var place: Vector3 = bones.carried(reach.bone, reach.place)
+	# The palm goes there, not the wrist.
+	var wrist: Vector3 = place - fingers * 0.085 - palm * 0.022
+	var pole: Vector3 = reach.elbow if reach.elbow != Vector3.ZERO else Vector3(out * 0.7, -0.75, -0.35)
+	_two_bones(arm[1], arm[2], arm[4], wrist, bones.turned[_trunk[CHEST]] * pole, Vector3(out * 0.35, 0.0, -1.0), weight)
+	return hand.slerp(WizardBones.between(_finger_rest(side), _palms[side], fingers, palm), weight)
 
 
 ## Around what things are held: it goes along with the chest, but stays nearly upright.
@@ -786,9 +829,7 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 
 ## In a seat the hands lie on the thighs, lying down on the belly.
 func _rest_hand(side: int, out: float, rests: float) -> void:
-	var reach: Reach = hands[side]
-	if _asked[side]:
-		return
+	var reach: Reach = _laps[side]
 	reach.weight = maxf(rests - 0.25, 0.0) / 0.75
 	reach.elbow = Vector3.ZERO
 	if _lying > 0.3:
@@ -821,6 +862,8 @@ func _curl_hand(side: int, curl: Vector2, holds: float) -> void:
 	for i: int in 12:
 		var thumb: bool = i >= 9
 		var by: float = curl.y if thumb else curl.x * (1.0 + 0.12 * (i / 3))
+		if i < 3:
+			by *= 1.0 - _points[side]
 		var turn: Quaternion = Quaternion(_thumb_axis[side] if thumb else _finger_axis[side], by)
 		if holds > 0.0:
 			var frame: Quaternion = _hand_frames[side]
@@ -842,7 +885,9 @@ func _do_gesture(delta: float) -> void:
 	_brows = 0.0
 	_smile = 0.0
 	_curls.fill(Vector2.ZERO)
+	_points.fill(0.0)
 	_asked.fill(false)
+	_swaps = false
 	var busy: bool = _speed > STEP_ABOVE or not on_floor or crouch > 0.3
 	if gesture == &"":
 		_let_go(delta)
@@ -903,8 +948,9 @@ func _do_gesture(delta: float) -> void:
 				_send(right, _trunk[SPINE], Vector3(0.02, 0.985, 0.225), Vector3(0.85, -0.45, 0.0), Vector3(0.0, 0.0, -1.0), k)
 				_send(left, _trunk[SPINE], Vector3(-0.02, 1.010, 0.255), Vector3(-0.85, -0.45, 0.0), Vector3(0.0, 0.0, -1.0), k)
 			else:
-				_send(right, _trunk[SPINE], Vector3(0.02, 0.905, -0.215), Vector3(0.75, -0.65, 0.0), Vector3(0.0, 0.0, 1.0), k, Vector3(-1.0, -0.2, -0.45))
-				_send(left, _trunk[SPINE], Vector3(-0.02, 0.930, -0.255), Vector3(-0.75, -0.65, 0.0), Vector3(0.0, 0.0, 1.0), k, Vector3(1.0, -0.2, -0.45))
+				# One hand lies in the other, both palms away from the back.
+				_send(right, _trunk[SPINE], Vector3(0.02, 0.905, -0.215), Vector3(0.75, -0.65, 0.0), Vector3(0.0, 0.0, -1.0), k, Vector3(-1.0, -0.2, -0.45))
+				_send(left, _trunk[SPINE], Vector3(-0.02, 0.930, -0.255), Vector3(-0.75, -0.65, 0.0), Vector3(0.0, 0.0, -1.0), k, Vector3(1.0, -0.2, -0.45))
 			_lift = 0.045 * maxf(sin((t - 0.8) * TAU / 1.35), 0.0) * k
 			_head = Vector3(-0.08, 0.0, 0.0) * k
 			_smile = 0.3 * k
@@ -935,6 +981,25 @@ func _do_gesture(delta: float) -> void:
 		&"nod":
 			_head = Vector3(0.20 * sin(t * TAU / 0.62), 0.0, 0.0) * k
 			_smile = 0.4 * k
+		&"no":
+			_head = Vector3(0.05, 0.42 * sin(t * TAU / 0.72), 0.0) * k
+			_brows = 0.3 * k
+		&"point":
+			# At whatever the wizard is looking at.
+			var out: Vector3 = _bent(_look.y * 0.8, _look.x * 0.8) * Vector3.BACK
+			var jab: float = maxf(sin((t - 0.55) * TAU / 0.8), 0.0) * smoothstep(0.55, 0.6, t) * (1.0 - smoothstep(1.3, 1.4, t))
+			_send(right, _trunk[CHEST], Vector3(-0.15, 1.30, 0.04) + out * (0.49 + 0.035 * jab), out, Vector3(0.75, -0.65, 0.0), k, Vector3(-0.8, -0.8, 0.0))
+			_curls[RIGHT] = Vector2(1.15, 0.7) * k
+			_points[RIGHT] = k
+			_brows = 0.5 * k
+		&"applaud":
+			var apart: float = absf(sin(t * CLAPS * PI))
+			_send(right, _trunk[CHEST], Vector3(-0.012 - 0.085 * apart, 1.17, 0.345), Vector3(0.18, 0.72, 0.65), Vector3(1.0, -0.12, -0.12), k, Vector3(-0.9, -0.7, -0.1))
+			_send(left, _trunk[CHEST], Vector3(0.012 + 0.085 * apart, 1.15, 0.345), Vector3(-0.30, 0.55, 0.78), Vector3(-1.0, -0.12, -0.25), k, Vector3(0.9, -0.7, -0.1))
+			_smile = 0.9 * k
+			_brows = 0.4 * k
+			_lift = 0.006 * (1.0 - apart) * k
+			_head = Vector3(0.03 * (1.0 - apart), 0.0, 0.05) * k
 		&"shrug":
 			var up: float = smoothstep(0.1, 0.5, t) * (1.0 - smoothstep(1.1, 1.7, t))
 			_shoulders = up * 1.3
@@ -942,13 +1007,47 @@ func _do_gesture(delta: float) -> void:
 			_send(left, _trunk[CHEST], Vector3(0.34, 1.08, 0.23), Vector3(0.75, 0.15, 0.6), Vector3(-0.1, 1.0, 0.0), up, Vector3(0.3, -1.0, -0.4))
 			_brows = up * 1.2
 			_head = Vector3(0.0, 0.0, 0.14) * up
+	if _swaps:
+		_curls[LEFT] = _curls[RIGHT]
+		_points[LEFT] = _points[RIGHT]
 	_let_go(delta)
-	if t >= length or busy and gesture != &"wave":
+	if t >= length or busy and gesture not in ON_THE_WAY:
 		gesture = &""
 		glance = Vector2.ZERO
 		drape.pull = Vector2.ZERO
 	elif gesture != &"beard" and gesture != &"look":
 		glance = Vector2.ZERO
+
+
+func _do_dance(delta: float) -> void:
+	var goes: bool = dance != &"" and gesture == &"" and _speed < 0.5 and on_floor and posture != Posture.LYING
+	_danced = move_toward(_danced, 1.0 if goes else 0.0, delta * 2.2)
+	if fresh:
+		_danced = 1.0 if goes else 0.0
+	if _danced <= 0.0:
+		spin = lerp_angle(spin, 0.0, _ease(3.0, delta)) if absf(wrapf(spin, -PI, PI)) > 0.002 else 0.0
+		return
+	var what: StringName = dance if dance else _dance.kind
+	var quick: bool = what in WizardDance.QUICK
+	var now: Vector2 = music.call(quick) if music.is_valid() else Vector2(_time, 1.0) * DanceBeat.USUAL / 60.0
+	# Another record begins: into its time, but not with a jerk. No dance is longer than 48 beats.
+	_beats += delta * now.y
+	var off: float = wrapf(now.x - _beats, -24.0, 24.0)
+	_beats += off if fresh or _danced < 0.2 else clampf(off, -delta * now.y * 0.5, delta * now.y * 0.7)
+	_dance.step(what, _beats, 1.0 if fresh else delta)
+	if _dance.turning > 0.0 and goes and _sits() == 0.0:
+		spin = wrapf(spin + _dance.turning * now.y * delta, -PI, PI)
+	else:
+		spin = lerp_angle(spin, 0.0, _ease(3.0, delta))
+	var part: float = smoothstep(0.0, 1.0, _danced)
+	_head += _dance.head * part
+	_smile = maxf(_smile, _dance.smile * part)
+	_squint = maxf(_squint, _dance.squint * part)
+	for side: int in 2:
+		if not _asked[side]:
+			_send(hands[side], _trunk[CHEST], _dance.places[side], _dance.fingers[side], _dance.palms[side], _danced, _dance.elbows[side])
+			_curls[side] = Vector2(_dance.curls[side], _dance.curls[side] * 0.6) * part
+			_points[side] = _dance.points[side] * part
 
 
 func _let_go(delta: float) -> void:
@@ -962,7 +1061,14 @@ func _let_go(delta: float) -> void:
 
 
 func _send(reach: Reach, bone: int, place: Vector3, fingers: Vector3, palm: Vector3, weight: float, elbow: Vector3 = Vector3.ZERO) -> void:
-	_asked[hands.find(reach)] = true
+	var side: int = hands.find(reach)
+	if side == RIGHT and gesture and grip[RIGHT] and not grip[LEFT]:
+		# With a mug in the right hand one waves with the left.
+		_swaps = true
+		var over: Vector3 = Vector3(-1.0, 1.0, 1.0)
+		_send(hands[LEFT], bone, place * over, fingers * over, palm * over, weight, elbow * over)
+		return
+	_asked[side] = true
 	reach.bone = bone
 	reach.place = place
 	reach.fingers = fingers

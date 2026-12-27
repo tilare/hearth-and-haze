@@ -29,6 +29,15 @@
 [ext_resource type="Script" path="res://trips/breakthrough.gd" id="30_through"]
 [ext_resource type="Shader" path="res://trips/breakthrough.gdshader" id="31_through"]
 [ext_resource type="PackedScene" path="res://player/wand.tscn" id="wand_scene"]
+[ext_resource type="Script" path="res://player/emotes.gd" id="emotes_67"]
+[ext_resource type="Script" path="res://player/emote_sound.gd" id="emote_sound_67"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/clap.wav" id="clap_67"]
+
+[sub_resource type="AudioStreamRandomizer" id="claps_67"]
+random_pitch = 1.15
+random_volume_offset_db = 2.5
+streams_count = 1
+stream_0/stream = ExtResource("clap_67")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yw30f"]
 radius = 0.28
@@ -261,6 +270,19 @@ stream = SubResource("AudioStreamRandomizer_s7qer")
 volume_db = -24.0
 max_polyphony = 2
 bus = &"Effects"
+
+[node name="Emotes" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("emotes_67")
+player = NodePath("..")
+
+[node name="EmoteSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+max_polyphony = 3
+bus = &"Effects"
+script = ExtResource("emote_sound_67")
+claps = SubResource("claps_67")
+steps = SubResource("AudioStreamRandomizer_s7qer")
 
 [node name="TripLens" type="CanvasLayer" parent="." unique_id=573165265 node_paths=PackedStringArray("camera")]
 layer = -1

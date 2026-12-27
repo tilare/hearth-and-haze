@@ -71,6 +71,7 @@ var _mouth: float = 0.0
 var _anger: float = 0.0
 var _puff: float = 0.0
 var _was_drawing: bool = false
+var _emote: Vector2i
 var _time: float = 0.0
 var _fresh: bool = true
 
@@ -90,6 +91,7 @@ func _ready() -> void:
 		add_to_group(GROUP)
 	top_level = true
 	_motion.held.way = _on_the_way
+	_motion.music = DanceBeat.now
 	if not is_guest:
 		_motion.held.twin = _held
 		_motion.held.wand_twin = _casting
@@ -106,6 +108,7 @@ func _process(delta: float) -> void:
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
 	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness, state.stars)
 	_copy_player(delta)
+	_follow_emote()
 	_figure.visible = watched
 	_held.display(watched)
 	_casting.display(watched)
@@ -153,6 +156,21 @@ func _item() -> HeldItem:
 
 func _is_reading() -> bool:
 	return book != null and (book.is_visible_in_tree() if not is_guest else state.reading)
+
+
+## Gestures are begun once, a dance goes on for as long as it is said to.
+func _follow_emote() -> void:
+	var what: StringName = Emotes.name_of(state.emote)
+	_motion.dance = what if Emotes.is_dance(what) else &""
+	var now: Vector2i = Vector2i(state.emote, state.emote_turn)
+	if now == _emote:
+		return
+	_emote = now
+	if what:
+		if watched and not Emotes.is_dance(what):
+			_motion.act(what)
+		elif _motion.gesture:
+			_motion.act(&"")
 
 
 ## The real things leave the mirror even while nobody looks, or they would flash up.
@@ -219,12 +237,15 @@ func _place_body(delta: float) -> void:
 	_leaps = state.walking and not state.on_floor and (_leaps or absf(state.velocity.y) > LEAPS_ABOVE)
 	_motion.velocity = velocity
 	_motion.on_floor = not _leaps
+	at.basis = at.basis * Basis(Vector3.UP, _motion.spin)
 	_figure.global_transform = Transform3D(at.basis.orthonormalized().scaled(Vector3.ONE * state.size), at.origin)
 	var low: float = 0.0
 	if state.walking and not state.adrift:
 		low = clampf((EYE_HEIGHT - (_eyes_at.y - state.feet.y) / state.size) / CROUCH_DEPTH, 0.0, 1.0)
 	_motion.crouch = low if low > 0.04 else 0.0
 	var turned: float = angle_difference(_body_yaw, _yaw)
+	# Going around in a dance, one looks where one is going.
+	turned *= 1.0 - minf(absf(_motion.spin), 1.0)
 	_motion.look = Vector2(clampf(turned, -FARTHEST_LOOK.x, FARTHEST_LOOK.x), clampf(-_pitch, -FARTHEST_LOOK.y, FARTHEST_LOOK.y))
 
 
@@ -277,7 +298,7 @@ func _make_faces(delta: float) -> void:
 	_motion.tipsy = clampf(state.buzz + state.sway * 0.4, 0.0, 1.0)
 	_motion.talk = maxf(_mouth, 0.55 * sin(_puff * PI))
 	# Nobody fidgets while speaking or while on the way somewhere.
-	_motion.restless = _mouth <= 0.0 and state.walking and not state.leaning or state.seat != null
+	_motion.restless = state.emote == 0 and (_mouth <= 0.0 and state.walking and not state.leaning or state.seat != null)
 
 
 ## Seen by whoever is on Toad Venom, on everybody, and by everybody on whoever is.

@@ -391,3 +391,39 @@ func t_house() -> void:
 	d._door.rotation.y = 0.0; d._out = 0.0; await secs(.2); ok(not d._wizard.visible, "and shut")
 	# the water of the aquarium has a surface of its own to look down on
 	var a = N("Aquarium"); var top: MeshInstance3D = a.get_node("%Top"); ok(top.visible and top.material_override != null and absf(top.global_position.y - top.get_parent().global_position.y) < .5, "surface of the aquarium")
+# Aboard the train nothing that goes by calls to be used, and sitting does not hurry the day.
+func t_ride() -> void:
+	var X = pl.get_node("Head/Camera/Interactor"); var i = N("Fireplace").find_child("Interactable", true, false); var C = root.get_node("Climate"); X.set_physics_process(false)
+	var look := func(): X.global_position = i.global_position + Vector3(-1.2,.1,0); X.look_at(i.global_position); X.force_raycast_update(); X._physics_process(.016)
+	look.call(); ok(X.focused != null, "the fire can be used on foot"); var seat = N("Railway").find_children("*","",true,false).filter(func(n): return "turns_along" in n and n.turns_along)[0]
+	E.seated_changed.emit(seat); look.call(); ok(X.focused == null, "but not from the train"); E.seated_changed.emit(null); look.call(); ok(X.focused != null, "and again afterwards"); X.set_physics_process(true)
+	E.seated_changed.emit(N("Armchair").find_children("*","",true,false).filter(func(n): return "turns_along" in n)[0]); await process_frame; ok(absf(C._pace() - C.speed) < .001, "no faster in the armchair"); E.seated_changed.emit(null)
+# Gestures and dances: every one moves sanely, begins and ends as it should, and the wheel finds each.
+func t_emotes() -> void:
+	var EM = load("res://player/emotes.gd"); var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); var mo = load("res://player/wizard/wizard_motion.gd").new(); mo.figure = f; f.add_child(mo); mo.restless = false; await secs(.1); var s: Skeleton3D = f.skeleton
+	var at := func(b: String) -> Vector3: return s.get_bone_global_pose(s.find_bone(b)).origin
+	for id in EM.DANCES.keys() + EM.GESTURES.keys():
+		mo.fresh = true; mo.dance = id if EM.is_dance(id) else &""; mo.gesture = &""; mo.advance(.016); if not EM.is_dance(id): mo.act(id)
+		var longest := 0.0; var jump := 0.0; var sane := true; var before: Vector3 = at.call("hand.r"); var went := 0.0; var other: Vector3 = at.call("hand.l"); var head: Vector3 = at.call("head")
+		for k in 900:
+			mo.advance(1.0/60.0); var now: Vector3 = at.call("hand.r"); sane = sane and now.is_finite()
+			if k > 20: jump = maxf(jump, now.distance_to(before))
+			went += now.distance_to(before); before = now; if k > 20: jump = maxf(jump, maxf(other.distance_to(at.call("hand.l")), head.distance_to(at.call("head"))))
+			other = at.call("hand.l"); head = at.call("head")
+			for side in ["l","r"]: longest = maxf(longest, at.call("upperarm."+side).distance_to(at.call("hand."+side)))
+		ok(sane and longest < .6 and jump < .09, "%s: arm %.2f, step %.3f" % [id, longest, jump]); ok(went > .1 or id in [&"nod", &"no"], "%s moves (%.2f)" % [id, went])
+	f.queue_free()
+	for id in EM.DANCES.keys() + EM.GESTURES.keys(): ok(EM.name_of(EM.number_of(id)) == id, "sent as %s" % id)
+	ok(EM.name_of(63) == &"" and EM.name_of(-1) == &"", "nonsense is nothing")
+	var W = main.get_node("Hud/EmoteWheel"); var me = pl.emotes(); var cx = root.get_node("Codex"); var seen := []; cx.moment_passed.connect(func(m): seen.append(m))
+	pl.global_position = V3(0,.02,1); await secs(.3); ok(me.can_perform(), "free"); var press := func(down: bool): var e := InputEventAction.new(); e.action = "emote"; e.pressed = down; W._input(e)
+	press.call(true); ok(W.is_open, "open"); await secs(.4); var found := {}
+	for k in 72: W._point(Vector2.UP.rotated(TAU*(k+.5)/72)*80); found[W.chosen] = 1
+	ok(found.size() == EM.GESTURES.size() + EM.DANCES.size(), "%d to find" % found.size())
+	W._point(Vector2.UP.rotated(.1)*80); var dance: StringName = W.chosen; ok(EM.is_dance(dance), "dances on the right"); press.call(false); ok(not W.is_open and me.current == dance and cx.holds(&"dancing"), "dancing")
+	await secs(4.6); ok(me.current == dance and &"danced" in seen, "it counts after a while"); press.call(true); await secs(.05); press.call(false); ok(me.current == &"" and not cx.holds(&"dancing"), "a tap ends it")
+	me.perform(&"wave"); await secs(.2); ok(me.current == &"wave" and &"emote:wave" in seen, "waving"); await secs(5.0); ok(me.current == &"", "over by itself")
+	me.perform(&"jig"); await secs(.6); Input.action_press("move_forward"); await secs(.2); Input.action_release("move_forward"); ok(me.current == &"", "walking ends a dance"); await secs(.4)
+	press.call(true); E.menu_opened.emit(true); ok(not W.is_open, "a menu closes it"); E.menu_opened.emit(false)
+	for id in EM.DANCES: me.perform(id); me._count()
+	ok(&"every_dance" in seen, "every dance"); me.stop()

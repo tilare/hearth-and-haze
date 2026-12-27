@@ -42,6 +42,7 @@ var _label_material: ShaderMaterial
 
 
 func _ready() -> void:
+	DanceBeat.deck = self
 	_label_material = (%Label as MeshInstance3D).material_override as ShaderMaterial
 	records = RecordLibrary.load_all()
 	var title: String = Progress.recall("record", FIRST_TITLE)
@@ -66,6 +67,16 @@ func _process(delta: float) -> void:
 	_disc.rotation.y = fposmod(_disc.rotation.y - _spin_speed * delta, TAU)
 	var bounce: float = sin(Time.get_ticks_msec() * 0.0075) * 0.018 if _music.playing else 0.0
 	_horn.scale = Vector3.ONE * (1.0 + bounce)
+
+
+## Whether there is music right now.
+func is_heard() -> bool:
+	return playing and _music.playing
+
+
+## How far into the record one is, as heard.
+func heard_seconds() -> float:
+	return _music.get_playback_position() + AudioServer.get_time_since_last_mix()
 
 
 ## Puts a record on, changing the disc if needed.

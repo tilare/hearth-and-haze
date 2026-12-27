@@ -20,6 +20,8 @@ var _reading: bool = false
 var _covered: bool = false
 ## Far from the room, where nothing can be reached.
 var _adrift: bool = false
+## On something that drives: what goes by is not for using, only for looking at.
+var _riding: bool = false
 var _shown_prompt: String = ""
 ## What the key is being held down for, and for how long.
 var _pressed: Interactable
@@ -34,6 +36,7 @@ func _ready() -> void:
 	Events.lean_changed.connect(func(lean: LeanIn) -> void: _leaning = lean != null)
 	Events.reading_changed.connect(func(reading: bool) -> void: _reading = reading)
 	Events.adrift_changed.connect(func(adrift: bool) -> void: _adrift = adrift)
+	Events.seated_changed.connect(func(seat: Seat) -> void: _riding = seat != null and seat.turns_along)
 	Events.view_covered_changed.connect(func(covered: bool) -> void: _covered = covered)
 
 
@@ -46,6 +49,9 @@ func _physics_process(delta: float) -> void:
 		found = null
 	elif not found:
 		found = _nearly_looked_at()
+	if _riding and found and not found.owner is Guest:
+		# Other passengers can still be handed something.
+		found = null
 	var prompt: String = found.shown_prompt() if found else ""
 	# Prompts can change while looked at, e.g. when the fire goes out.
 	if found != focused or prompt != _shown_prompt:

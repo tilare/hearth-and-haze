@@ -5,6 +5,7 @@
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_276te"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/quill_note.wav" id="3_546lt"]
 [ext_resource type="Script" path="res://ui/key_text.gd" id="4_keys"]
+[ext_resource type="PackedScene" path="res://ui/emote_wheel.tscn" id="10_wheel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_276te"]
 content_margin_left = 22.4
@@ -207,3 +208,6 @@ unique_name_in_owner = true
 stream = ExtResource("3_546lt")
 volume_db = -14.0
 bus = &"Effects"
+
+[node name="EmoteWheel" parent="." instance=ExtResource("10_wheel")]
+unique_name_in_owner = true

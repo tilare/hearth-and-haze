@@ -14,6 +14,8 @@ const CALM_GLOW: float = 0.55
 const FILM: StringName = &"picture"
 const FILM_GLOW: float = 0.3
 const WALTZ_HOP: float = 0.14
+## With a wizard who dances they only nod along.
+const NOD_HOP: float = 0.045
 ## Candles keep out of the way of heads, politely.
 const SHY_REACH: float = 0.95
 const SHY_STEP: float = 0.55
@@ -30,6 +32,7 @@ var _waltz: float = 1.0
 var _drowsy: float = 0.0
 var _drowsy_seconds: float = 0.0
 var _calm: float = 0.0
+var _nods: float = 0.0
 var _hushed: float = 0.0
 var _dodge: Vector3 = Vector3.ZERO
 ## Counts down from 1 after a heavy landing below.
@@ -61,11 +64,16 @@ func _process(delta: float) -> void:
 	var dancing: float = smoothstep(0.0, 0.08, _waltz) * smoothstep(1.0, 0.92, _waltz)
 	place.y += sin(_time) * height + sin(_flare * PI) * FLARE_HOP
 	place.y += Waltz.lift(_waltz) * WALTZ_HOP * dancing
+	_nods = move_toward(_nods, 1.0 if Party.anyone_dances() else 0.0, delta * 0.6)
+	var beats: float = DanceBeat.now(false).x if _nods > 0.0 else 0.0
+	# Every other one the other way.
+	var swing: float = sin(PI * beats + PI * (get_index() % 2)) * _nods * (1.0 - dancing)
+	place.y += absf(swing) * NOD_HOP
 	_startled = maxf(_startled - delta / 1.4, 0.0)
 	place.y += sin(_startled * TAU * 1.5) * 0.05 * _startled
 	_step_aside(place, delta)
 	position = place + _dodge
-	rotation.z = sin(_time * 0.7) * 0.06 + sin(Waltz.beats(_waltz) * PI / 3.0) * 0.22 * dancing
+	rotation.z = sin(_time * 0.7) * 0.06 + sin(Waltz.beats(_waltz) * PI / 3.0) * 0.22 * dancing + swing * 0.13
 	var brightness: float = (1.0 + _flare * _flare * FLARE_GLOW) * lerpf(1.0, DROWSY_GLOW, _drowsy) \
 			* lerpf(1.0, CALM_GLOW, _calm) * lerpf(1.0, FILM_GLOW, _hushed)
 	_flame.scale = Vector3.ONE * lerpf(0.55, 1.0, minf(brightness, 1.0)) * (1.0 + _flare * _flare * 0.5)

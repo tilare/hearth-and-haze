@@ -38,8 +38,8 @@ func move57(a) -> void:
 			await film(f, "%s_%s" % [w,robe], 8, 6 if w != "run" else 4, func(d): f.global_position += mo.velocity*d, tall.call(V(-.6,.1,-3.0) if w != "side" else V(-3.0,.1,-.6)))
 			mo.velocity = V(0,0,0); mo.crouch = 0.0
 		elif w in ["dance","talk","tipsy"]:
-			f.global_position = V(0,.02,0); mo.fresh = true; mo.set(w, 1.0); if w == "tipsy": mo.velocity = V(0,0,1.4)
-			await film(f, "%s_%s" % [w,robe], 8, 13, func(d): f.global_position += mo.velocity*d; if w == "talk": mo.talk = absf(sin(Time.get_ticks_msec()*.01)), tall.call(V(-2.6,.35,-.7))); mo.set(w, 0.0); mo.velocity = V(0,0,0)
+			f.global_position = V(0,.02,0); mo.fresh = true; mo.set(w, 1.0 if w != "dance" else &"cauldron"); if w == "tipsy": mo.velocity = V(0,0,1.4)
+			await film(f, "%s_%s" % [w,robe], 8, 13, func(d): f.global_position += mo.velocity*d; if w == "talk": mo.talk = absf(sin(Time.get_ticks_msec()*.01)), tall.call(V(-2.6,.35,-.7))); mo.set(w, 0.0 if w != "dance" else &""); mo.velocity = V(0,0,0)
 		elif w == "jump":
 			f.global_position = V(1.2,.02,0); mo.fresh = true; mo.velocity = V(-2.1,3.3,0); mo.on_floor = false
 			await film(f, "jump_"+robe, 10, 5, func(d): if not mo.on_floor: mo.velocity.y -= 9.8*d; f.global_position += mo.velocity*d; if f.global_position.y < .02: f.global_position.y = .02; mo.on_floor = true; mo.velocity = V(-2.1,0,0), tall.call(V(-.6,.1,-3.0)))

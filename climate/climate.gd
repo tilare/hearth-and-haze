@@ -4,9 +4,8 @@ extends Node
 
 const TIMES_DIR: String = "res://climate/times"
 const WEATHERS_DIR: String = "res://climate/weathers"
-## A full day. Lounging makes it pass faster.
+## A full day.
 const DAY_SECONDS: float = 3000.0
-const LOUNGING_SPEED: float = 4.0
 const SWEEP_SECONDS: float = 5.0
 const WEATHER_SECONDS: float = 6.0
 const SETTLE_SECONDS: float = 80.0
@@ -38,7 +37,6 @@ var speed: float = 1.0
 var times: Array[TimePhase] = []
 var weathers: Array[WeatherData] = []
 
-var _lounging: bool = false
 ## In somebody else's tower time passes as fast as it does for them.
 var _host_pace: float = 1.0
 var _sweep: Tween
@@ -60,7 +58,6 @@ func _ready() -> void:
 	Progress.saving.connect(_remember)
 	_blend(weather, weather, air, _air_fields, 1.0)
 	_update_phase()
-	Events.seated_changed.connect(func(seat: Seat) -> void: _lounging = seat != null)
 	Events.slow_changes_skipped.connect(_settle.bind(INF))
 
 
@@ -81,7 +78,6 @@ func _process(delta: float) -> void:
 func start_over() -> void:
 	if _sweep:
 		_sweep.kill()
-	_lounging = false
 	_recall()
 	_air_mix = 1.0
 	_blend(weather, weather, air, _air_fields, 1.0)
@@ -93,12 +89,8 @@ func days(seconds: float) -> float:
 	return seconds * _pace() / DAY_SECONDS
 
 
-## Everybody seated makes it pass as fast as one who is alone and seated.
 func _pace() -> float:
-	if Party.is_visiting():
-		return _host_pace
-	var seated: float = Party.seated_share(_lounging) if Party.in_company() else 1.0 if _lounging else 0.0
-	return speed * lerpf(1.0, LOUNGING_SPEED, seated)
+	return _host_pace if Party.is_visiting() else speed
 
 
 func perform(_action: StringName, args: Array, _mine: bool) -> void:

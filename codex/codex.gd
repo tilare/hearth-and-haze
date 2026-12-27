@@ -24,11 +24,12 @@ extends Node
 ##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
 ##   drain_startled, mandrake_woken, teeth_answered, tuesday_again, storm_let_go, storm_fed
-##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap).
+##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap),
+##   emote:<id> (a gesture), danced (for a while), every_dance.
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
-##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), found:<progress id>. Props set their own states with set_state().
+##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, found:<progress id>. Props set their own states with set_state().
 
 ## A moment happened, whichever system it came from. Characters react to these.
 signal moment_passed(moment: StringName)

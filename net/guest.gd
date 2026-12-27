@@ -34,6 +34,8 @@ var _walked: float = 0.0
 var _was_at: Vector3
 var _named: float = 0.0
 var _arrival: Arrival
+var _emote: Vector2i
+var _emote_since: float = 0.0
 
 @onready var body: Reflection = $Reflection
 @onready var hands: GuestHands = $Hands
@@ -41,6 +43,7 @@ var _arrival: Arrival
 @onready var _exhale: AudioStreamPlayer3D = $Exhale
 @onready var _name_label: Label3D = $Name
 @onready var _step_sound: AudioStreamPlayer3D = $StepSound
+@onready var _emote_sound: EmoteSound = $EmoteSound
 @onready var _seen: VisibleOnScreenNotifier3D = $Seen
 
 
@@ -88,6 +91,7 @@ func _process(delta: float) -> void:
 	body.watched = _seen.is_on_screen()
 	_offer_reach(state)
 	_walk(state)
+	_hear_emote(state, delta)
 	_show_name(delta)
 
 
@@ -150,6 +154,19 @@ func _walk(state: WizardState) -> void:
 		_walked = 0.0
 		_step_sound.pitch_scale = lerpf(1.5, 1.0, inverse_lerp(Player.TINY_SIZE, 1.0, state.size))
 		_step_sound.play()
+
+
+func _hear_emote(state: WizardState, delta: float) -> void:
+	var now: Vector2i = Vector2i(state.emote, state.emote_turn)
+	_emote_since = _emote_since + delta if now == _emote else 0.0
+	_emote = now
+	_emote_sound.global_position = state.eyes + Vector3.DOWN * 0.5 * state.size
+	_emote_sound.follow(Emotes.name_of(state.emote), _emote_since)
+
+
+## How many milliseconds the clock here is ahead of theirs.
+func clock_ahead() -> float:
+	return _ahead if is_finite(_ahead) else 0.0
 
 
 ## Only for whoever looks at them from nearby.

@@ -12,3 +12,6 @@ extends Resource
 @export var volume_db: float = 0.0
 ## Loops best with the loop mode set in its import settings; otherwise it starts over.
 @export var stream: AudioStream
+## Beats per minute for whoever dances to it, counted from the very beginning; 0 if there is no
+## steady beat. dev/tempo67.py measures it.
+@export var bpm: float = 0.0
