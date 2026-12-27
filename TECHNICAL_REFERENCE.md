@@ -1337,9 +1337,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `player/wizard/`
 
-**`dance_beat.gd`** DanceBeat: To what everybody dances: the record that is playing, if it has a steady beat, or else a beat of its own, which is the same for all wizards in one tower.
-- Methods: `now(quick: bool) -> Vector2`
-- Tuning: `USUAL = 104.0`, `SLOW = 95.0`
+**`dance_beat.gd`** DanceBeat: To what everybody dances: one steady beat, the same for all wizards in one tower. Records have nothing to do with it, by request of the user.
+- Methods: `now() -> Vector2`
+- Tuning: `PACE = 104.0`
 
 **`held_twin.gd`** HeldTwin < Node3D: Shows in the mirror what the player holds. The real thing floats before the camera, far too high for so short a wizard, so it gets a layer only the player sees, and a twin with the same meshes and materials goes into the wizard's hands.
 - Methods: `follow(thing: Node3D) -> void`, `display(shown: bool) -> void`, `place(at: Transform3D, squeeze: float = 1.0) -> void`
@@ -1553,7 +1553,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `DEPTH = 0.4`, `MAX_GAP = 0.035`, `LIFT = 0.17`, `HIDDEN_Y = -0.34`, `SETTLE_RATE = 11.0`
 
 **`record_player.gd`** RecordPlayer < Node3D: Plays records. The deck starts and stops; the crate picks which one. RecordLibrary finds the records.
-- Methods: `is_heard() -> bool`, `heard_seconds() -> float`, `play(record: RecordData) -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`
+- Methods: `play(record: RecordData) -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`
 - State: `records: Array[RecordData]`, `current: RecordData`, `playing: bool`
 - Tuning: `SPIN = TAU * 33.3 / 60.0`, `ARM_REST = 0.0`, `ARM_PLAY = deg_to_rad(-27.0)`, `ARM_LIFT = deg_to_rad(9.0)`
 
@@ -1617,7 +1617,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `records/`
 
 **`record_data.gd`** RecordData < Resource: One record for the record player.
-- Exports: `title: String`, `style: String`, `credit: String`, `remark: String`, `label_color: Color = Color.WHITE`, `volume_db: float = 0.0`, `stream: AudioStream`, `bpm: float = 0.0`
+- Exports: `title: String`, `style: String`, `credit: String`, `remark: String`, `label_color: Color = Color.WHITE`, `volume_db: float = 0.0`, `stream: AudioStream`
 
 **`record_library.gd`** RecordLibrary < RefCounted: Finds every record. There are two ways to add one, neither needing code: - Put an audio file in assets/audio/music. It gets a title from its file name and the style "Unsorted". - Also make a RecordData in records/ for a proper title, style, color and remark.
 - Methods: `load_all() -> Array[RecordData]`

@@ -132,7 +132,7 @@ func _feel(delta: float) -> void:
 	tilt = Vector3.ZERO
 	if _weight > 0.0:
 		var what: StringName = current if dances else _steps.kind
-		_steps.step(what, DanceBeat.now(what in WizardDance.QUICK).x, delta)
+		_steps.step(what, DanceBeat.now().x, delta)
 		var part: float = smoothstep(0.0, 1.0, _weight)
 		# The wizard's left is +X, that of a camera is not.
 		shift = Vector3(-_steps.hips.x, _steps.hips.y, 0.0) * FELT * part

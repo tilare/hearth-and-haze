@@ -11,4 +11,3 @@ remark = "Recorded live, in the sense that the bard was alive."
 label_color = Color(0.7137255, 0.2509804, 0.23529412, 1)
 volume_db = -3.5
 stream = ExtResource("2_mmtm5")
-bpm = 84.0

@@ -3,7 +3,7 @@ extends "shot57.gd"
 # dance67 <dance> <robe> [beats [from]]: eight pictures of a dance, evenly over so many beats
 func dance67(a) -> void:
 	await pre("day"); var f = walker(a[1], V(0,.02,.6), 25); var beats := float(a[2]) if a.size() > 2 else 2.0; var from := float(a[3]) if a.size() > 3 else 4.0
-	var now := [from]; mo.dance = StringName(a[0]); mo.music = func(_q): return Vector2(now[0], 1.7)
+	var now := [from]; mo.dance = StringName(a[0]); mo.music = func(): return Vector2(now[0], 1.7)
 	for i in 8:
 		for k in 60: now[0] += (beats/8.0 if i else 0.0)/60.0; mo.advance(1.0/60.0); f.rotation.y = deg_to_rad(25) + mo.spin
 		await cam33(V(0,1.35,-2.9), V(0,1.12,.6), 36, "d_%s_%s_%d" % [a[0],a[1],i])

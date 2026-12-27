@@ -1055,9 +1055,8 @@ func _do_dance(delta: float) -> void:
 		spin = lerp_angle(spin, 0.0, _ease(3.0, delta)) if absf(wrapf(spin, -PI, PI)) > 0.002 else 0.0
 		return
 	var what: StringName = dance if dance else _dance.kind
-	var quick: bool = what in WizardDance.QUICK
-	var now: Vector2 = music.call(quick) if music.is_valid() else Vector2(_time, 1.0) * DanceBeat.USUAL / 60.0
-	# Another record begins: into its time, but not with a jerk. No dance is longer than 48 beats.
+	var now: Vector2 = music.call() if music.is_valid() else Vector2(_time, 1.0) * DanceBeat.PACE / 60.0
+	# If the shared clock is corrected: into its time, but not with a jerk. No dance is longer than 48 beats.
 	_beats += delta * now.y
 	var off: float = wrapf(now.x - _beats, -24.0, 24.0)
 	_beats += off if fresh or _danced < 0.2 else clampf(off, -delta * now.y * 0.5, delta * now.y * 0.7)

@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 	place.y += sin(_time) * height + sin(_flare * PI) * FLARE_HOP
 	place.y += Waltz.lift(_waltz) * WALTZ_HOP * dancing
 	_nods = move_toward(_nods, 1.0 if Party.anyone_dances() else 0.0, delta * 0.6)
-	var beats: float = DanceBeat.now(false).x if _nods > 0.0 else 0.0
+	var beats: float = DanceBeat.now().x if _nods > 0.0 else 0.0
 	# Every other one the other way.
 	var swing: float = sin(PI * beats + PI * (get_index() % 2)) * _nods * (1.0 - dancing)
 	place.y += absf(swing) * NOD_HOP

@@ -30,7 +30,7 @@ func follow(emote: StringName, seconds: float, held: HeldItem = null) -> void:
 		if beat != _last and held is not Lute and seconds > CLAPPING.x and seconds < WizardMotion.GESTURES[emote] - CLAPPING.y:
 			_play(claps, CLAP_DB + (PAT_DB if held else 0.0), PAT_PITCH if held else 1.0)
 	elif emote in LOUD:
-		beat = floori(DanceBeat.now(true).x)
+		beat = floori(DanceBeat.now().x)
 		if beat != _last and seconds > 0.5:
 			_play(steps, STEP_DB)
 	_last = beat

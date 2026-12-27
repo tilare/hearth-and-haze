@@ -11,4 +11,3 @@ remark = "Beats to do nothing whatsoever to."
 label_color = Color(0.8509804, 0.5803922, 0.24705882, 1)
 volume_db = 2.5
 stream = ExtResource("2_cucgn")
-bpm = 72.0

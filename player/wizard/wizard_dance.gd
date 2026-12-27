@@ -6,8 +6,6 @@ extends RefCounted
 
 enum { LEFT, RIGHT }
 
-## Dances that need a quick beat.
-const QUICK: Array[StringName] = [&"jig", &"raven", &"fever", &"twist"]
 ## Seconds from one dance to the next.
 const CHANGE_SECONDS: float = 0.6
 
