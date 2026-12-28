@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
@@ -22,8 +22,8 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
 | `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
-| `item_requested(home: ItemHome)` | item_home.gd | hands.gd |
-| `put_away_requested` | fishing_rod.gd, joint.gd, player.gd, apothecary_table.gd, club_bar.gd, kitchen.gd, mouse_club.gd | hands.gd |
+| `item_requested(home: ItemHome)` | item_home.gd, bliss_dose.gd | hands.gd |
+| `put_away_requested` | fishing_rod.gd, joint.gd, closeness.gd, player.gd, apothecary_table.gd, club_bar.gd, kitchen.gd, mouse_club.gd, bliss_dose.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
 | `buzz_added(kind: StringName, amount: float)` | debug_menu.gd, joint.gd, long_pipe.gd, tankard.gd | codex.gd, buzz.gd |
 | `sober_requested` | debug_menu.gd, brass_bell.gd | codex.gd, buzz.gd, tea_mood.gd, brass_bell.gd, trips.gd |
@@ -89,7 +89,9 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | interaction/lean_in.gd | `entered`, `left`, `wheel_turned(step: int)`, `side_pressed(step: int)`, `row_pressed(step: int)`, `confirmed`, `looked(motion: Vector2)`, `cleared` |
 | interaction/seat.gd | `occupied_changed(occupied: bool)` |
 | interaction/waterable.gd | `watered(seconds: float)`, `refused` |
+| items/bliss_glass.gd | `emptied` |
 | items/fishing_rod.gd | `line_changed`, `parted(data: CatchData, from: Vector3, kept: bool)` |
+| net/closeness.gd | `changed` |
 | net/link.gd | `opened(peer: MultiplayerPeer)`, `found(peer: MultiplayerPeer)`, `failed(why: String)` |
 | net/party.gd | `changed`, `told(text: String)` |
 | net/trip_circle.gd | `changed` |
@@ -173,6 +175,7 @@ Discoveries are ids in the list `progress/found`:
 | items/fishing_rod.gd | `&"caught_fish" if is_fish else &"caught_odd"`, `caught.moment()` | `&"line_out"`, `&"bite"` |
 | items/lute.gd | `&"jam"`, `melody.moment()`, `&"recital"` | `&"music"` |
 | items/teacup.gd | `tea.state()` |  |
+| net/closeness.gd | `&"hugged"` |  |
 | net/party.gd |  | `&"dancing"` |
 | net/presence.gd |  | `&"in_club"`, `&"line_out"`, `&"picture"`, `&"music"` |
 | net/shown.gd | `&"joint_shared"` |  |
@@ -211,6 +214,7 @@ Discoveries are ids in the list `progress/found`:
 | props/tub_dome.gd | `&"dome_full"`, `&"dome_raised"`, `&"dome_popped"`, `&"cloud_released"` |  |
 | props/wardrobe.gd | `&"swimwear_on" if swims else &"swimwear_off"`, `&"dressed"`, `&"every_robe"` | `&"swimwear"` |
 | room/tower_outside.gd |  | `&"fire_lit"` |
+| trips/bliss_dose.gd | `&"bliss_again" if again else &"bliss_taken"` |  |
 | trips/breakthrough.gd | `CAME_BACK` |  |
 | trips/trips.gd | `&"trip_refused"`, `&"size_kept"` |  |
 
@@ -417,6 +421,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `chessboard` | Consider the position | props/chessboard.tscn | Interactable |
 | `club_barkeep` | Ask for a beer | props/mouse_club.tscn | Interactable |
 | `club_barrel` | Pour yourself a beer | props/mouse_club.tscn | Barrel |
+| `club_bliss` | Drop a Bliss Bomb into the water | props/mouse_club.tscn | Use |
 | `club_booth` | Choose a song | props/mouse_club.tscn | Use |
 | `club_bouncer` | Ask to be let in | props/small_door.tscn | Interactable |
 | `club_dj` | Talk to the DJ | props/mouse_club.tscn | DjUse |
@@ -508,7 +513,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `club_barkeep.tres` | title: The Barkeep; 22 lines; topics: beer, chat, full, idle, joint, pipe |
+| `club_barkeep.tres` | title: The Barkeep; 26 lines; topics: beer, bliss, chat, full, idle, joint, pipe |
 | `club_bouncer.tres` | title: The Bouncer; 22 lines; topics: chat, enter, greeting, idle |
 | `club_dj.tres` | title: DJ Whiskers; 26 lines; topics: asked, broken, chat, club_song, danced, idle |
 | `raven.tres` | title: Raven; 69 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
@@ -545,11 +550,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (100)
+### `codex/entries/` (103)
 
 | File | Contents |
 |---|---|
 | `beer.tres` | title: Beer; chapter: Brews; order: 0; trigger: beer_finished |
+| `bliss_again.tres` | chapter: Brews; note_of: bliss_bombs; order: 13; trigger: bliss_again |
+| `bliss_bombs.tres` | title: Bliss Bombs; chapter: Brews; order: 12; trigger: trip:bliss_bombs |
 | `bottle_ship.tres` | title: The S.S. Unlikely; chapter: Water; order: 9; trigger: ship_blown |
 | `bottle_whale.tres` | chapter: Water; note_of: bottle_ship; order: 10; trigger: bottle_whale |
 | `bouncer_passed.tres` | chapter: Music; note_of: squeakeasy; order: 13; trigger: bouncer_passed |
@@ -560,7 +567,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `cloud_released.tres` | chapter: Water; note_of: tub_dome; order: 4; trigger: cloud_released |
 | `club_danced.tres` | chapter: Music; note_of: squeakeasy; order: 14; trigger: club_danced |
 | `club_song.tres` | chapter: Music; note_of: squeakeasy; order: 15; trigger: club_song |
-| `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 15; trigger: vision:any; needs: fire_out |
+| `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 18; trigger: vision:any; needs: fire_out |
 | `crystals.tres` | title: The Crystals; chapter: Music; order: 5; trigger: crystal_rung |
 | `danced.tres` | title: Dancing; chapter: Music; order: 10; trigger: danced |
 | `dawn_chair.tres` | chapter: Curiosities; note_of: polite_glass; order: 14; trigger: time:morning; needs: seated |
@@ -581,8 +588,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `grudging_eight.tres` | chapter: Creatures; note_of: skull; order: 6; trigger: skull_impressed |
 | `hearthroot.tres` | chapter: Brews; note_of: tea; order: 4; trigger: tea:hearthroot |
 | `hot_tub.tres` | title: The Hot Tub; chapter: Water; order: 0; trigger: tub_soaked |
+| `hugged.tres` | chapter: Brews; note_of: bliss_bombs; order: 14; trigger: hugged |
 | `impossible_fish.tres` | chapter: Creatures; note_of: first_fish; order: 11; trigger: caught:impossible_fish |
-| `in_bloom.tres` | title: The Plant; chapter: Brews; order: 16; trigger: plant_bloomed |
+| `in_bloom.tres` | title: The Plant; chapter: Water; order: 11; trigger: plant_bloomed |
 | `jam.tres` | chapter: Music; note_of: records; order: 7; trigger: jam |
 | `jar_universe.tres` | title: Some Night, Bottled; chapter: Curiosities; order: 0; trigger: star_made |
 | `jellyfish.tres` | title: The Jellyfish; chapter: Smoke; order: 12; needs: found:smoke/jellyfish |
@@ -597,9 +605,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `moon_caps.tres` | title: Moon Caps; chapter: Brews; order: 8; trigger: trip:moon_caps |
 | `mossback.tres` | chapter: Smoke; note_of: pipe; order: 2; trigger: packed:mossback |
 | `moving_pictures.tres` | title: The Restless Bedsheet; chapter: Music; order: 9; trigger: picture |
-| `needless_bell.tres` | chapter: Brews; note_of: sobered; order: 13; trigger: sobered_for_nothing |
+| `needless_bell.tres` | chapter: Brews; note_of: sobered; order: 16; trigger: sobered_for_nothing |
 | `old_tidewater.tres` | chapter: Smoke; note_of: pipe; order: 1; trigger: packed:old_tidewater |
-| `orb.tres` | title: The Orb; chapter: Brews; order: 14; trigger: vision:any |
+| `orb.tres` | title: The Orb; chapter: Brews; order: 17; trigger: vision:any |
 | `own_constellation.tres` | title: One of One's Own; chapter: Sky; order: 5; trigger: constellation:own |
 | `pipe.tres` | title: The Pipe; chapter: Smoke; order: 0; trigger: used:long_pipe |
 | `plain_puff.tres` | title: The Plain Puff; chapter: Smoke; order: 6; trigger: puffed |
@@ -620,7 +628,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `skull.tres` | title: The Skull; chapter: Creatures; order: 5; trigger: used:skull |
 | `sky_tapped.tres` | chapter: Curiosities; note_of: jar_universe; order: 1; trigger: sky_tapped |
 | `small_door.tres` | title: The Neighbor; chapter: Creatures; order: 15; trigger: small_door |
-| `sobered.tres` | title: The Bell; chapter: Brews; order: 12; trigger: sobered |
+| `sobered.tres` | title: The Bell; chapter: Brews; order: 15; trigger: sobered |
 | `squeakeasy.tres` | title: The Squeakeasy; chapter: Music; order: 12; trigger: club_entered |
 | `star_tincture.tres` | title: Star Tincture; chapter: Brews; order: 9; trigger: trip:star_tincture |
 | `starflower.tres` | chapter: Brews; note_of: tea; order: 5; trigger: tea:starflower |
@@ -880,10 +888,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `thimble.tres` | title: A Thimble of Moonlight; order: 4 |
 | `tooth.tres` | title: A Milk Tooth; order: 5 |
 
-### `trips/data/` (4)
+### `trips/data/` (5)
 
 | File | Contents |
 |---|---|
+| `bliss_bombs.tres` | title: Bliss Bombs; effects: { halo: 1.0, softness: 0.42, swell: 1.0, trails: 0.3, warmth: 1.0 }; build_seconds: 45.0; peak_seconds: 255.0; afterglow_seconds: 60.0 |
 | `moon_caps.tres` | title: Moon Caps; effects: { echo: 0.75, fungi: 1.0, shrink: 1.0, softness: 0.3, sway: 0.35 } |
 | `prism_tabs.tres` | title: Prism Tabs; effects: { color_shift: 0.8, flow: 1.0, geometry: 1.0, ripples: 1.0, sway: 0.35, trails: 1.0, warble: 0.5, warp: 0.35 } |
 | `star_tincture.tres` | title: Star Tincture; effects: { cosmos: 1.0, echo: 0.55, softness: 0.35, stardust: 1.0, sway: 0.45, warble: 0.2 } |
@@ -1214,6 +1223,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `items/`
 
+**`bliss_glass.gd`** BlissGlass < HeldItem: A glass of water that somebody dropped a Bliss Bomb into. Hold to drink; the last gulp is the one that counts. BlissDose drops the tablet and begins the trip.
+- Methods: `level() -> float`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `amount() -> float`, `variety() -> String`, `imitate(shown: float, kind: String) -> void`, `splash() -> void`, `refill() -> void`
+- State: `fill: float`, `shape: StringName`, `mixed: float`, `fizz: float`
+- Tuning: `GULPS = 4.0`, `GULP_SECONDS = 0.8`, `EMPTY_Y = 0.0135`, `FULL_Y = 0.098`, `SWING = 15.0`, `SWING_DAMPING = 3.0`, `FIZZ_SECONDS = 7.0`, `FIZZ_LEFT = 0.22`
+
 **`fishing_rod.gd`** FishingRod < HeldItem: Hold to swing back, release to cast, wait, and hold to reel in. The cast opens a portal to a world of water, where everything is that ever fell into some. The line stays out when the rod rests in its holder, and whatever took the hook waits: nothing escapes.
 - Exports: `show_position: Vector3 = Vector3(0.2, -0.38, -0.42)`, `show_degrees: Vector3 = Vector3(-42.0, 0.0, 0.0)`
 - Methods: `set_held(value: bool) -> void`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `bite() -> void`, `make_next_a_fish() -> void`, `follow(now: int, line: float, id: String) -> void`, `amount() -> float`, `variety() -> String`, `imitate(line: float, what: String) -> void`, `placed() -> void`, `throw_back(data: CatchData, from: Vector3) -> void`, `count_catch(data: CatchData) -> void`
@@ -1309,6 +1323,15 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `figure: WizardFigure`
 - Tuning: `SECONDS = 3.4`, `BODY = Vector2(0.55, 1.95)`, `LIGHT_ENERGY = 2.2`, `ABOVE_FLOOR = 0.02`, `LONGEST_STEP = 0.05`
 
+**`closeness.gd`** Closeness < Node: What Bliss Bombs do between two wizards who both took some: light flows from one to the other when they stand close, and they can hug. One asks, the other answers within a few seconds, and nobody is hugged who did not press the key. Everybody sees both.
+- Methods: `line() -> String`, `can_hug(id: int) -> bool`, `ask(id: int) -> void`, `reply(yes: bool) -> void`, `finish() -> void`, `stand(toward: Vector3) -> Vector3`
+- State: `wished_by: int`
+- Tuning: `ENOUGH = 0.03`, `REACH = 1.5`, `FLOWS_FROM = 1.9`, `FLOWS_BY = 1.0`, `ALIKE = 0.8`, `LEVEL = 0.35`, `SECONDS_TO_DECIDE = 10.0`, `GRACE = 1.5`, `REST_SECONDS = 20.0`, `SECONDS = 4.0`, `APART = 0.40`, `ASIDE = 0.085`
+
+**`embrace.gd`** Embrace < Node3D: The light of a hug: it swells between the two, and a ring of it spreads over the floor for everybody to see. Slow, and never a flash.
+- Methods: `begin(room: Node, place: Vector3, size: float) -> Embrace`
+- Tuning: `SECONDS = 5.0`, `RING_FROM = 0.9`, `RING_REACH = 6.0`, `RING_HEIGHT = 0.34`, `LIGHT_ENERGY = 1.5`
+
 **`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
 - Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `breathe(shape: StringName, charge: float, tint: Color) -> void`, `mouth() -> Vector3`, `clock_ahead() -> float`, `push_at(place: Vector3) -> Vector3`
 - State: `id: int`, `wizard_name: String`, `arrives: bool`
@@ -1319,6 +1342,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `item: HeldItem`, `book: Grimoire`, `wand: Wand`
 - Tuning: `ARRIVE_SECONDS = 0.55`, `LEAVE_SECONDS = 0.8`, `ARC = 0.12`, `NEWS_LASTS = 1500`
 
+**`light_ribbon.gd`** LightRibbon < MeshInstance3D: A few bands of warm light that drift between the chests of two wizards.
+- Methods: `follow(one: WizardState, other: WizardState, flow: float, delta: float) -> void`, `fade(delta: float) -> void`, `is_gone() -> bool`
+- Tuning: `BANDS = 4`, `PARTS = 40`, `CHEST = 0.42`, `RATE = 1.4`
+
 **`link.gd`** PartyLink < Node: How the computers reach each other. SteamLink does it over Steam, LocalLink on one computer.
 - Methods: `open(_code: String) -> void`, `search(_code: String) -> void`, `close() -> void`, `own_name() -> String`
 
@@ -1328,8 +1355,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`party.gd`** (no class) < Node: Up to four wizards in one tower. The host's room is the room; visitors bring themselves. This finds the others, checks who comes in, exchanges rooms and carries messages between the computers. Alone, it does nothing at all. A visit is a scene of its own: the room is built anew out of what the host has saved, and the own room is built anew afterwards. See Progress.visit().
 - Methods: `is_connected_up() -> bool`, `in_company() -> bool`, `is_visiting() -> bool`, `guests() -> Array[Guest]`, `guest(id: int) -> Guest`, `own_id() -> int`, `open_tower() -> void`, `visit(wanted: String) -> void`, `tidy_code(typed: String) -> String`, `leave() -> void`, `say_goodbye() -> void`, `show_out(id: int) -> void`, `listen_to_link() -> void`, `version() -> String`, `start_anew() -> void`, `own_player() -> Player`, `heads() -> Array[Vector3]`, `nearest_eyes(place: Vector3) -> Vector3`, `others_see(place: Vector3) -> bool`, `path_of(node: Node) -> String`, `find(path: String) -> Node`, `shared_seconds() -> float`, `anyone_dances() -> bool`, `push_at(place: Vector3) -> Vector3`
-- State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`
-- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 10`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
+- State: `stage: Stage`, `code: String`, `members: Dictionary[int, Dictionary]`, `link: PartyLink`, `version_override: String`, `in_menu: bool`, `is_there: bool`, `room: SharedRoom`, `shown: Shown`, `circle: TripCircle`, `closeness: Closeness`
+- Tuning: `MOST = 4`, `HOST = 1`, `PROTOCOL = 11`, `TRIAL_PORT = 27183`, `CODE_LENGTH = 4`, `LONGEST_NAME = 24`, `TELL_SECONDS = 0.05`, `SILENCE_SECONDS = 15.0`, `ENTER_SECONDS = 20.0`, `LAST_WORD_SECONDS = 0.4`, `SIGHT_ANGLE = 1.15`
 
 **`presence.gd`** (no class) < Node: What friends see on Discord: that somebody is here, where they sit, the hour, the weather and how many wizards there are. Never the code of the tower, and nothing about beer, smoke or trips. Only while the game is played, not in tests, and only if the setting allows it.
 - Methods: `is_wanted() -> bool`, `describe() -> Dictionary`
@@ -1392,13 +1419,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `TINY_ENOUGH = 0.3`, `SMALL_ARM = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`, `TAP_SECONDS = 0.22`
 
 **`player.gd`** Player < CharacterBody3D: First-person movement: a slow, weighty stroll, and even slower sitting. The body moves in physics steps; the head turns every frame, uninterpolated.
-- Methods: `view() -> Transform3D`, `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `shift(way: Vector3) -> void`, `get_viewport_camera() -> Camera3D`, `emotes() -> Emotes`, `is_reading() -> bool`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
+- Methods: `view() -> Transform3D`, `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `embrace(at: Vector3, yaw: float) -> void`, `let_go() -> void`, `is_embraced() -> bool`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `shift(way: Vector3) -> void`, `get_viewport_camera() -> Camera3D`, `emotes() -> Emotes`, `is_reading() -> bool`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`
 - State: `state: State`, `crouching: bool`, `adrift: bool`, `seat: Seat`, `lean_in: LeanIn`, `lean: Vector3`, `haste: float`, `spring: float`, `size: float`, `slim: bool`, `water_level: float`
-- Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.09`, `TINY_SPEED = TINY_SIZE`, `TINY_GRAVITY = 0.15`, `TINY_JUMP = 0.116`, `TINY_STEP_DB = -20.0`, `USUAL_STEP_DB = -6.0`, `TINY_FOV = 13.0`, `TINY_FROM = 0.75`, `SHRINK_RATE = 2.6`, `TINY_RADIUS = 0.05`, `SLIM_RADIUS = 0.028`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `LOUNGE_FOV = 68.0`
+- Tuning: `WALK_SPEED = 2.1`, `HURRY_SPEED = 3.5`, `CROUCH_SPEED = 1.1`, `ACCELERATION = 9.0`, `DECELERATION = 11.0`, `AIR_ACCELERATION = 3.0`, `JUMP_VELOCITY = 3.3`, `STEP_HEIGHT = 0.34`, `POOL_EDGE = 0.85`, `CLIMB_SPEED = 2.0`, `CLIMB_DEPTH = 0.16`, `CLIMB_PATIENCE = 0.3`, `WADE_SPEED = 0.5`, `WADE_JUMP = 3.7`, `SINK_SPEED = 1.6`, `FLOAT_EYES = 0.13`, `MOUSE_SENSITIVITY = 0.0018`, `MAX_PITCH = deg_to_rad(88.0)`, `BUMP_SPEED = 1.0`, `BUMP_GAP = 0.35`, `LANDING_SPEED = 1.6`, `DIP_PUSH = 0.16`, `DIP_PULL = 130.0`, `DIP_DAMPING = 17.0`, `STAND_HEIGHT = 1.7`, `CROUCH_HEIGHT = 1.0`, `EYE_DROP = 0.1`, `TINY_SIZE = 0.09`, `TINY_SPEED = TINY_SIZE`, `TINY_GRAVITY = 0.15`, `TINY_JUMP = 0.116`, `TINY_STEP_DB = -20.0`, `USUAL_STEP_DB = -6.0`, `TINY_FOV = 13.0`, `TINY_FROM = 0.75`, `SHRINK_RATE = 2.6`, `TINY_RADIUS = 0.05`, `SLIM_RADIUS = 0.028`, `CROUCH_RATE = 9.0`, `ADRIFT_HEIGHT = 0.95`, `ADRIFT_RATE = 1.6`, `BOB_HEIGHT = 0.022`, `BOB_WIDTH = 0.014`, `BOB_STRIDE = 4.2`, `SIT_SECONDS = 1.15`, `GET_UP_SECONDS = 0.8`, `LEAN_SECONDS = 0.55`, `STRIDE = 1.45`, `NORMAL_FOV = 75.0`, `EMBRACE_RATE = 5.0`, `EMBRACE_SPEED = 1.6`, `NESTLE_PITCH = -0.12`, `LOUNGE_FOV = 68.0`
 
 **`reflection.gd`** Reflection < Node3D: The wizard as the mirror shows them. It copies the player: head, step, seat and whatever the hands do. It is not always punctual, and trips bring out its own nature. Only the mirror's camera sees it, and only then does it move. All of it faces -Z. The wizards of other players (net/guest.gd) are the same thing, seen by everybody. It only decides what the body does; WizardMotion works out how.
 - Exports: `is_guest: bool = false`, `player: Player`, `buzz: Buzz`, `hands: Hands`, `wand: Node3D`, `others: GuestHands`, `book: Grimoire`
-- Methods: `figure() -> WizardFigure`, `motion() -> WizardMotion`, `dress(clothes: Array[WizardClothing]) -> void`, `speak(mouth: float, rude: bool) -> void`
+- Methods: `figure() -> WizardFigure`, `motion() -> WizardMotion`, `embrace(yaw: float, other: Reflection) -> void`, `let_go() -> void`, `dress(clothes: Array[WizardClothing]) -> void`, `speak(mouth: float, rude: bool) -> void`
 - State: `watched: bool`, `state: WizardState`, `lips_at: Vector3`
 - Tuning: `EYE_HEIGHT = 1.6`, `PROMPT = 45.0`, `TARDY = 3.2`, `GLANCE_GAP = Vector2(14.0, 40.0)`, `GLANCE_SECONDS = Vector2(0.7, 1.6)`, `GLANCE = Vector2(0.42, 0.22)`, `NECK_TURN = 0.7`, `TURN_RATE = 6.0`, `FARTHEST_LOOK = Vector2(1.2, 0.7)`, `WALKS_ABOVE = 0.15`, `LEAPS_ABOVE = 0.8`, `CROUCH_DEPTH = 0.7`, `SETTLE_SECONDS = 0.95`, `LOST_IN_SEAT = 0.5`, `FLOOR_SEAT = 0.02`, `FASTEST_SHUFFLE = 2.0`, `PUFF_SECONDS = 1.4`
 
@@ -1449,7 +1476,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`wizard_figure.gd`** WizardFigure < Node3D: The slim wizard: one skeleton, and a mesh for every robe, pair of boots and trinket, of which only what is worn is shown. Made by dev/wizard56/make.py. It faces -Z.
 - Exports: `robe: StringName = &"Panel":`, `trinket: StringName = &"Moon":`, `boots: StringName = &"point":`, `is_empty: bool = false`, `is_own: bool = false`
-- Methods: `dress() -> void`, `show_state(faces: float, cosmos: float, red: float, stars: float = 0.0) -> void`, `open_third_eye(share: float) -> void`, `arrive(share: float) -> void`, `rest_on(height: float, from: float, to: float, share: float) -> void`, `lay_over(legs: PackedVector4Array, share: float, crossed: float) -> void`, `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `dress_like_own(other: WizardFigure) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `dye(made: ShaderMaterial, dyes: Dictionary[StringName, Color]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
+- Methods: `dress() -> void`, `show_state(faces: float, cosmos: float, red: float, stars: float = 0.0, bliss: float = 0.0) -> void`, `open_third_eye(share: float) -> void`, `arrive(share: float) -> void`, `rest_on(height: float, from: float, to: float, share: float) -> void`, `lay_over(legs: PackedVector4Array, share: float, crossed: float) -> void`, `wear(clothes: Array[WizardClothing]) -> void`, `wear_own(clothes: Array[WizardClothing], tree: SceneTree) -> void`, `dress_like_own(other: WizardFigure) -> void`, `color(made: ShaderMaterial, clothes: Array[WizardClothing]) -> void`, `dye(made: ShaderMaterial, dyes: Dictionary[StringName, Color]) -> void`, `new_cloth() -> ShaderMaterial`, `own_cloth() -> ShaderMaterial`
 - State: `has_robe: bool`, `cloth: ShaderMaterial`, `eyes: ShaderMaterial`, `skeleton: Skeleton3D`, `third_eye: float`
 - Tuning: `EYE_HEIGHT = 1.6`, `CLOTH_SHARE = Vector2(0.12, 1.0)`, `MIRROR_LAYERS = 32`
 
@@ -1461,7 +1488,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`wizard_motion.gd`** WizardMotion < Node: How the slim wizard moves. Nothing is played back: every frame the pose is worked out from what the wizard is doing. The feet stand on the floor where they came down and step after the body, so they never slide, whatever the direction. After the body come face, hands and cloth. Whoever uses it moves the figure and sets the variables below.
 - Exports: `figure: WizardFigure`
 - Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `chest() -> int`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`, `apart(seconds: float) -> float`
-- State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: StringName`, `music: Callable`, `spin: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
+- State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: StringName`, `music: Callable`, `hugs_mantle: bool`, `spin: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
 - Tuning: `CLAPS = 3.8`, `FLAT_HAND = Vector2(-0.39, -0.25)`, `CLAP_HOLDS = 0.12`, `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
 **`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/wizard56/arms.py, the grips worked out by dev/fit59.py and written into the scenes by dev/arms59.py, always for a right hand: a left one is its mirror image. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
@@ -1476,8 +1503,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`wizard_state.gd`** WizardState < RefCounted: Everything one has to know about a wizard to draw them: read from the player for the mirror, or received from another computer for a visitor.
 - Methods: `read(player: Player, levels: Buzz, hands: Hands, book: Grimoire) -> void`, `numbers() -> PackedFloat32Array`, `flags() -> int`, `accept(sent: PackedFloat32Array, sent_flags: int, sent_seat: Seat, sent_held: ItemHome, sent_variety: String) -> bool`, `blend(from: WizardState, to: WizardState, weight: float) -> void`
-- State: `feet: Vector3`, `eyes: Vector3`, `yaw: float`, `pitch: float`, `velocity: Vector3`, `size: float`, `buzz: float`, `beer: float`, `redness: float`, `sway: float`, `toad: float`, `stars: float`, `walking: bool`, `leaning: bool`, `on_floor: bool`, `adrift: bool`, `seat: Seat`, `held: ItemHome`, `raised: bool`, `amount: float`, `variety: String`, `reading: bool`, `emote: int`, `emote_turn: int`, `swing: float`
-- Tuning: `WALKING = 1`, `LEANING = 2`, `ON_FLOOR = 4`, `ADRIFT = 8`, `RAISED = 16`, `READING = 32`, `EMOTE_AT = 8`, `EMOTE_MOST = 63`, `TURN_AT = 14`, `TURNS = 16`, `NUMBERS = 20`, `LONGEST_VARIETY = 40`, `FARTHEST = 40.0`, `FASTEST = 30.0`
+- State: `feet: Vector3`, `eyes: Vector3`, `yaw: float`, `pitch: float`, `velocity: Vector3`, `size: float`, `buzz: float`, `beer: float`, `redness: float`, `sway: float`, `toad: float`, `stars: float`, `bliss: float`, `walking: bool`, `leaning: bool`, `on_floor: bool`, `adrift: bool`, `seat: Seat`, `held: ItemHome`, `raised: bool`, `amount: float`, `variety: String`, `reading: bool`, `emote: int`, `emote_turn: int`, `swing: float`
+- Tuning: `WALKING = 1`, `LEANING = 2`, `ON_FLOOR = 4`, `ADRIFT = 8`, `RAISED = 16`, `READING = 32`, `EMOTE_AT = 8`, `EMOTE_MOST = 63`, `TURN_AT = 14`, `TURNS = 16`, `NUMBERS = 21`, `LONGEST_VARIETY = 40`, `FARTHEST = 40.0`, `FASTEST = 30.0`
 
 ### `props/`
 
@@ -1584,9 +1611,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`club_page.gd`** ClubPage < LanternPicture: YouTube in the club. One page is for choosing: a click on a video does not open it, but hands its name to the DJ. Another one plays what was chosen, and listens to it, so that lights and mice know where the beat is.
 - Exports: `for_choosing: bool = false`
-- Methods: `phase() -> float`, `shut() -> void`, `fit_title(title: String) -> String`
-- State: `bpm: float`, `sure: float`, `bass: float`, `level: float`, `warm: Color`, `cool: Color`
-- Tuning: `LONGEST_TITLE = 70`, `SURE = Vector2(0.055, 0.12)`, `SATURATION = 0.72`, `GREY = 0.10`
+- Methods: `fit_title(title: String) -> String`
+- State: `warm: Color`, `cool: Color`
+- Tuning: `LONGEST_TITLE = 70`, `SATURATION = 0.72`, `GREY = 0.10`
 
 **`club_passage.gd`** ClubPassage < Node3D: The dark way between the landing and the club. There are two of them, alike in everything: one in the wall upstairs, one beside the hall. Whoever passes the middle is moved from one to the other and does not notice, see props/mouse_club.gd.
 - Methods: `is_in(place: Vector3) -> bool`
@@ -1642,9 +1669,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `HEAT_SECONDS = 16.0`, `SING_SECONDS = 28.0`, `HOT_SECONDS = 240.0`, `POUR_SECONDS = 2.0`, `MOVE_SECONDS = 0.7`, `DOOR_SECONDS = 0.8`, `DOOR_ANGLE = deg_to_rad(108.0)`, `EMBERS_LIGHT = 0.32`, `FIRE_LIGHT = 0.8`, `BARS_GLOW = Vector2(0.22, 1.0)`, `LOW_FIRE = 0.45`, `CATCH_SECONDS = 0.35`, `BURN_DOWN_SECONDS = 9.0`, `FLOAT_SECONDS = 0.85`, `FLOAT_ARC = 0.09`, `TIP_SECONDS = 0.4`, `SHAKE_SECONDS = 0.8`, `CAP_LIFT = 0.07`, `TIN_HEIGHT = 0.125`, `POUR_TILT = deg_to_rad(116.0)`, `LID_LEAN = deg_to_rad(-72.0)`, `SILENT_DB = -60.0`, `WHISTLE_DB = -13.0`, `SIMMER_DB = -9.0`, `THEIR_SPARK_SECONDS = 1.1`
 
 **`lantern_picture.gd`** LanternPicture < Node: The page the magic lantern shows: YouTube, in a browser nobody sees (the Godot CEF add-on). It hands out the picture as a texture, takes the mouse and keys, and reports what is going on. Without the add-on, or headless, it stays dark. The browser plays its own sound, past Godot's buses: handed over through the add-on it crackles on fast sound cards. The page itself sets loudness, side and muffling instead.
-- Methods: `is_possible() -> bool`, `open() -> void`, `close() -> void`, `get_picture() -> Texture2D`, `hold() -> void`, `go_back() -> void`, `follow(name_of_film: String, at: float, plays: bool) -> void`, `go_own_way() -> void`, `is_film(called: String) -> bool`, `sound_like(volume: float, pan: float, tone: float) -> void`, `show_film(wanted: bool) -> void`, `focus() -> void`, `take_input(event: InputEvent) -> void`, `pass_on(event: InputEvent, at: Vector2) -> void`, `is_open() -> bool`, `shut() -> void`
-- State: `playing: bool`, `color: Color`, `ready_to_show: bool`, `cursor: Vector2`, `address: String`, `film: String`, `film_at: float`, `in_ad: bool`, `over: bool`, `length: float`
-- Tuning: `APART = 1.5`, `JUMP_PAUSE = 4.0`, `LOAD_PATIENCE = 12.0`, `ZOOM = 1.6`, `CURSOR_SPEED = 1.25`
+- Methods: `is_heard() -> bool`, `is_possible() -> bool`, `open() -> void`, `close() -> void`, `get_picture() -> Texture2D`, `hold() -> void`, `go_back() -> void`, `follow(name_of_film: String, at: float, plays: bool) -> void`, `go_own_way() -> void`, `is_film(called: String) -> bool`, `sound_like(volume: float, pan: float, tone: float) -> void`, `show_film(wanted: bool) -> void`, `focus() -> void`, `take_input(event: InputEvent) -> void`, `pass_on(event: InputEvent, at: Vector2) -> void`, `phase() -> float`, `is_open() -> bool`, `shut() -> void`
+- State: `playing: bool`, `color: Color`, `ready_to_show: bool`, `cursor: Vector2`, `address: String`, `film: String`, `film_at: float`, `in_ad: bool`, `over: bool`, `length: float`, `bpm: float`, `sure: float`, `bass: float`, `level: float`
+- Tuning: `APART = 1.5`, `JUMP_PAUSE = 4.0`, `LOAD_PATIENCE = 12.0`, `ZOOM = 1.6`, `CURSOR_SPEED = 1.25`, `SURE = Vector2(0.055, 0.12)`
 
 **`little_land.gd`** LittleLand < Node3D: A little land under glass, with a day of four minutes, weather of its own and seven inhabitants. They have noticed that somebody very large looks in from time to time, and are building something.
 - Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `daylight() -> float`, `statue_parts() -> int`, `path(place: float) -> Vector3`, `ground(x: float, z: float) -> float`
@@ -1806,7 +1833,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
-- Tuning: `MOON_ENERGY = 0.55`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`
+- Tuning: `MOON_ENERGY = 0.55`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -1892,6 +1919,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `trips/`
 
+**`bliss_dose.gd`** BlissDose < Dose: The bowl of Bliss Bombs on the bar of the club. A tablet hops into the glass beside it, and whoever wants the trip has to drink all of it: it begins with the last gulp.
+- Exports: `glass_home: ItemHome`
+- Methods: `hand_out(_with: Array[Guest], for_player: bool, _plan: Dictionary) -> void`, `reaches(eyes: Vector3) -> bool`, `why_nobody() -> String`, `take(_plan: Dictionary = {}, _together: bool = false) -> void`
+- Tuning: `HOP_SECONDS = 0.62`, `HOP = 0.10`, `MIX_SECONDS = 2.0`, `DISSOLVES = 1.5`, `PAUSE = 0.9`, `FILLS_AFTER = 0.7`
+
 **`breakthrough.gd`** Breakthrough < ColorRect: The far side of Toad Venom. When the effect "breakthrough" is strong enough the room gives way, and the wizard travels through five places without moving a foot: the flower first, the warm light last, and between them three of the others. Those not seen for the longest come first, and nothing that is understood there is understood twice until all of it has been. There is no way out but through; it is short enough to wait for.
 - Exports: `player: Player`
 - Methods: `stop_at(along: float) -> int`, `plan() -> void`, `make_plan() -> Dictionary`, `checked_plan(sent: Dictionary) -> Dictionary`, `follow_plan(made: Dictionary) -> void`, `set_route(middle: Array[TripPlace]) -> void`, `find(id: StringName) -> TripPlace`
@@ -1900,13 +1932,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`dose.gd`** Dose < Node3D: Starts a trip: a morsel floats to the player's mouth and the trip begins. Place it where the morsel rests, with the morsel as its child. How the morsel is come by is up to whoever extends this: see VenomDose and TabDose.
 - Exports: `trip: TripData`, `interactable: Interactable`, `morsel: Node3D`, `shows_at_rest: bool = false`
-- Methods: `hand_out(with: Array[Guest], for_player: bool, plan: Dictionary) -> void`, `take(plan: Dictionary = {}, together: bool = false) -> void`
+- Methods: `hand_out(with: Array[Guest], for_player: bool, plan: Dictionary) -> void`, `take(plan: Dictionary = {}, together: bool = false) -> void`, `reaches(_eyes: Vector3) -> bool`, `why_nobody() -> String`
 - Tuning: `FLIGHT_SECONDS = 1.1`, `ARM = 2.4`, `BEFORE_EYES = 0.9`, `REGROW_SECONDS = 6.0`
 
 **`music_notes.gd`** MusicNotes < Node3D: Music one can see: while a trip has "ripples", colored notes float out of the horn of the record player, a few on every beat and single ones in between. They drift through the room on the air, bob in time, and dissolve.
 - Methods: `count() -> int`, `send() -> void`
 - State: `horn: Node3D`
 - Tuning: `COUNT = 72`, `LIFE = Vector2(8.0, 12.0)`, `GROW = 0.7`, `FADE = 1.8`, `SIZE = Vector2(0.75, 1.55)`, `PUSH = Vector2(0.7, 1.9)`, `FAN = 0.6`, `DRAG = 0.45`, `RISE = 0.055`, `DRIFT = 0.13`, `ROOM = 4.7`, `CEILING = 3.3`, `MIN_GAP = 0.45`, `TRICKLE = 0.55`, `SILENCE = 0.0005`, `LOW = Vector2(40.0, 260.0)`, `HIGH = Vector2(260.0, 4000.0)`
+
+**`music_pulse.gd`** MusicPulse < Node: What the music is doing right now, whoever makes it: the club, a record, the lute or a film. Read by everything that swells with it on Bliss Bombs. Works only while such a trip is on.
+- Tuning: `LOW = Vector2(35.0, 180.0)`, `FULL = Vector2(35.0, 6000.0)`, `SILENCE = 0.0008`, `FORGETS = 0.12`, `RISES = 13.0`, `SINKS = 4.5`, `CALM_SECONDS = 6.5`, `CALM_DEPTH = 0.45`
 
 **`open_sky.gd`** OpenSky < Node: Star Tincture opens the roof. Everything solid shows the night where the night has come down to, but the haze in the room gave away whatever hangs in front of it: beams, chandelier, herbs. So what is in the group `overhead` (or below something in it) is really cut away, along the same edge and a little ahead of it. During the trip it wears a copy of its materials that can do that.
 - State: `lantern: MagicLantern`
@@ -1921,8 +1956,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `LOOSE_SECONDS = 0.55`, `RISE = 0.05`
 
 **`trip_data.gd`** TripData < Resource: One trip: which effects it mixes, how long it lasts and what is said about it.
-- Exports: `id: StringName`, `title: String`, `build_seconds: float = 50.0`, `peak_seconds: float = 180.0`, `afterglow_seconds: float = 70.0`, `outlasts_bell: bool = false`, `effects: Dictionary[StringName, float] = {}`, `tint: Color = Color.WHITE`, `sound: AudioStream`, `sound_db: float = -14.0`, `onset: AudioStream`, `taken_line: String`, `lines: Array[String] = []`, `end_line: String`, `keepsakes: Array[String] = []`, `refusals: Array[String] = []`
+- Exports: `id: StringName`, `title: String`, `build_seconds: float = 50.0`, `peak_seconds: float = 180.0`, `afterglow_seconds: float = 70.0`, `outlasts_bell: bool = false`, `takes_over: Array[StringName] = []`, `again_seconds: float = 0.0`, `wave_rest: float = 0.0`, `wave_every: float = 80.0`, `wave_seconds: Vector2 = Vector2(20.0, 30.0)`, `wave_gap: float = 30.0`, `effects: Dictionary[StringName, float] = {}`, `tint: Color = Color.WHITE`, `sound: AudioStream`, `sound_db: float = -14.0`, `yields_to_music: bool = false`, `onset: AudioStream`, `taken_line: String`, `again_lines: Array[String] = []`, `lines: Array[String] = []`, `end_line: String`, `keepsakes: Array[String] = []`, `refusals: Array[String] = []`
 - Methods: `seconds() -> float`
+
+**`trip_halo.gd`** TripHalo < RefCounted: Lights bloom further than they should. Every Environment one looks through has one of these: the room (room/room_environment.gd) and the club (props/mouse_club.gd).
+- Methods: `update(limit: float = 1.0) -> void`
+- Tuning: `INTENSITY = 0.78`, `BLOOM = 0.035`, `THRESHOLD = -0.22`, `WIDTH = 0.9`, `SWELL = 0.22`
 
 **`trip_hum.gd`** TripHum < AudioStreamPlayer3D: A piece of furniture hums its part in a slow chord during Toad Venom. Put one under a prop's Visual.
 - Exports: `part: int = 0`, `wakes_at: float = 0.2`
@@ -1938,21 +1977,24 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `props: Node3D`, `record_player: Node3D`, `fungus_materials: Array[ShaderMaterial] = []`
 - Tuning: `BREATH = 0.055`, `BREATH_SPEED = 1.25`, `FUNGUS_GLOW = 0.62`
 
-**`trip_sound.gd`** TripSound < Node: The trip's own hum, and what it does to every other sound: echo and warble.
-- Tuning: `FADE_DB = 24.0`, `SILENT_DB = -60.0`, `DUCK_DB = -9.0`, `ONSET_DB = -13.0`
+**`trip_sound.gd`** TripSound < Node: The trip's own hum, and what it does to every other sound: echo and warble, or a deeper, fuller bass and, while it wears off, softer edges.
+- Tuning: `FADE_DB = 24.0`, `SILENT_DB = -60.0`, `DUCK_DB = -9.0`, `ONSET_DB = -13.0`, `DEEPER = Vector2(3.0, 5.0)`, `BASS_BELOW = 130.0`, `SOFTEST = 3800.0`, `CLEAR = 20000.0`
 
 **`trip_trails.gd`** TripTrails < CompositorEffect: Bright lights leave colored trails across the view as the head turns. Runs on the rendering thread, in a small compute shader.
-- State: `strength: float`, `frame_seconds: float`
-- Tuning: `GROUP_SIZE = 8`
+- State: `strength: float`, `turns: bool`, `frame_seconds: float`
+- Tuning: `GROUP_SIZE = 8`, `HUE = 3.4`, `FADE = 2.1`, `FADE_SHORT = 3.6`
 
-**`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
-- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
-- State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`, `shared_plan: Dictionary`, `keep_small: bool`
-- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `MOST_BEHIND = 0.15`
+**`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough, halo, swell, warmth.
+- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `takes_over(trip: TripData) -> bool`, `is_again(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `hurry_wave() -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
+- State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`, `wave: float`, `shared_plan: Dictionary`, `keep_small: bool`
+- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `MOST_BEHIND = 0.15`, `WAVE_RISE = 0.32`, `WAVE_FALL = 0.45`
 
 **`venom_dose.gd`** VenomDose < Dose: The flask comes to the player. Its brass toad wakes up, climbs out with the dipper, draws a thread of venom that snaps, holds out the drop, and goes back to being a stopper.
 - Exports: `flask: Node3D`, `stopper: Node3D`, `eyes: MeshInstance3D`, `thread: MeshInstance3D`
 - Tuning: `COME_SECONDS = 0.75`, `PULL_SECONDS = 0.95`, `HOLD_SECONDS = 0.55`, `GO_SECONDS = 0.8`, `AHEAD = 0.44`, `BELOW = 0.15`, `REACH = 0.60`, `PULL_HEIGHT = 0.115`, `TIP = -0.0585`, `VENOM_TOP = 0.0455`, `THREAD_RADIUS = 0.0042`, `EYE_GLOW = 2.6`
+
+**`warmth.gd`** Warmth < Node: Lights up whatever the player holds, and the hand that holds it, while a trip has "warmth". Only in the player's own eyes. Their materials are shared with the rest of the tower, so nothing about them is changed: the light is one more, transparent layer over every mesh.
+- Tuning: `REACH = 0.13`
 
 ### `ui/`
 
@@ -2039,6 +2081,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `grimoire/plate.gdshader` | A picture in the Grimoire. What is not found is only its outline, in thin ink; while it is being written down, color spreads through it from below. | found, ink, shade, falls |
 | `items/beer.gdshader` | The top of the beer: dark amber with bubbles, and a head of foam that is thick at first and then breaks up. The mesh is a disc that this bends into place. | deep, amber, cream, foam |
 | `items/beer_lace.gdshader` | Lace: what the foam leaves on the wood when the beer goes down. | cream, mark, sticks |
+| `items/bliss.gdshader` | What is in the glass on the bar of the club: water, until a tablet falls in. Then color climbs through it, in three layers that never quite mix. The mesh is a column one meter wide and high; this pours it into the glass, level with the world however that is held. How the glass is shaped repeats wide() in dev/props36/make_bliss.py. | low, middle, high, dyed, fizz, level, slosh, stir |
 | `items/joint_ember.gdshader` | The burning end: gray ash with the fire in its cracks, brighter with every draw. | emission_energy |
 | `items/joint_paper.gdshader` | Rolled paper that burns from the tip. Everything beyond `front` (along -Z) is gone; before it the paper glows, then is black, then brown. | front, heat, lit |
 | `items/tea.gdshader` | Tea in the cup: level with the world however the cup is held, clear at the edge where the glaze shines through and deep in the middle, with a few petals adrift on it. The mesh is a flat disc; this bends it into the cup and keeps its rim on the inside of the wall. | liquid, petal, glitter, fizz, level, slosh, stir |
@@ -2060,9 +2103,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `materials/tinted.gdshader` | The look of nearly everything: smooth and rounded, one color per material, with grain, blotches and worn edges painted over it. See "Art style" in TECHNICAL.md. |  |
 | `materials/wilting.gdshader` | A leaf of the moody plant: like tinted.gdshader, but it can hang over the rim of its pot. |  |
 | `net/arrival.gdshader` | The light somebody arrives in: a circle of moons and stars on the floor (kind 0), and the ribbons that rise from it (kind 1). Drawn with formulas, so nothing is ever on it but light. | kind, open, strength, magic, warm |
+| `net/embrace.gdshader` | A low wall of warm light that spreads in a ring, brightest at the floor. | strength, depth_texture |
+| `net/light_ribbon.gdshader` | Bands of light from one place to another, turned toward whoever looks. See LightRibbon. | from, to, thick, strength |
 | `player/buzz.gdshader` | Soft focus toward the edges, a warm tint and a gentle bloom. | screen, amount, haze |
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
-| `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow, stars |
+| `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow, stars, wide |
 | `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad, folded, lap, tucks |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. |  |
 | `props/aquarium_surface.gdshader` | The water of the aquarium as seen through the opening at the top, where no glass is in front of it. |  |
@@ -2123,7 +2168,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `trips/breakthrough.gdshader` | Where Toad Venom goes. The room tears open in the middle and gives way to places, each a function of its own: a flower made of light first, a warm light last, and between them some of these: a jeweled passage, the court of a very large toad, a net of jewels that hold each other, a deep sea with somebody in it, a procession of toads carrying towers, a garden. Everything moves slowly and nothing flashes. | cover, places, stay, palette, petals, quiet, look, lens, travel, wander, passage_steps |
 | `trips/music_note.gdshader` | A note that floats out of the record player's horn: colored glass with light in it. Its color runs slowly through the jewel tones of the trip; at the end it goes up in sparks. |  |
 | `trips/rug.gdshader` | The rug: woven bands, a star of eight petals in the middle, which can turn into water. | rim_color, color_1, color_2, color_3, color_4 |
-| `trips/trip_lens.gdshader` | The eyes' share of a trip. Everything moves slowly, and nothing flashes. | screen, tint, softness, color_shift, warp, fold, afterglow |
+| `trips/trip_lens.gdshader` | The eyes' share of a trip. Everything moves slowly, and nothing flashes. | screen, tint, softness, color_shift, warp, fold, warmth, swell, sway, pale, afterglow |
+| `trips/warmth.gdshader` | On Bliss Bombs whatever is in the hand is warm: light that comes from where the fingers are and runs along every edge. It lies over the thing itself, which stays as it is. See trips/warmth.gd. | strength, wave, touch, reach |
 | `ui/nap.gdshader` | Two eyelids, meeting a little below the middle. | closed |
 | `ui/opening.gdshader` | Letters that gather out of smoke, and go back to it. | shown, gone |
 | `ui/pause_blur.gdshader` | The room behind the menu, out of focus and a little darker toward the edges. | screen, blur, tint |
@@ -2224,4 +2270,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-233 scripts, 160 scenes, 113 shaders, 94 interactables, 302 data files.
+241 scripts, 162 scenes, 117 shaders, 95 interactables, 306 data files.

@@ -91,6 +91,12 @@ use(s,'MugSpot','club_mug','Take the mug',T(.960,.112,.010),(.036,.036,.036),'Ba
 IH=s.res('Script','res://interaction/item_home.gd')
 def home(name,at,item,scene_,inter=None,**kw): s.node(name,'Node3D','Bar',at,True,paths='"item"'+(', "interactable"' if inter else ''),script=IH,item=f'NodePath("{item}")',**({'interactable':f'NodePath("../{inter}")'} if inter else {})); inst(s,item,scene_,'Bar/'+name,**kw)
 home('MugHome',T(.960,.1008,.010,S,0,-55),'Tankard','res://items/tankard.tscn','MugSpot'); home('JointHome',T(.979,.1055,-.180,S,0,70),'Joint','res://items/joint.tscn'); home('PipeHome',T(.990,.1180,.364,S,8,12),'LongPipe','res://items/long_pipe.tscn','PipeSpot',weed=s.res('Resource','res://pipeweed/widows_plum.tres'))
+# Bliss Bombs: a button full of them, and a glass of water (trips/bliss_dose.gd). dev/props36/make_bliss.py
+home('BlissHome',T(.960,.1003,.200,.135),'BlissGlass','res://items/bliss_glass.tscn')
+s.node('Bliss','Node3D','Bar',T(.966,.1003,.234,.17,0,-90),paths='"glass_home", "interactable", "morsel"',script=s.res('Script','res://trips/bliss_dose.gd'),glass_home='NodePath("../BlissHome")',trip=s.res('Resource','res://trips/data/bliss_bombs.tres'),interactable='NodePath("Use")',morsel='NodePath("Tablet")')
+s.mesh('Bowl','bliss_bowl','Bar/Bliss',**QUIET); s.mesh('Pile','bliss_pile','Bar/Bliss',**QUIET); s.mesh('Tablet','bliss_star','Bar/Bliss',T(-.02,.045,.02,1,-80),**QUIET)
+use(s,'Use','club_bliss','Drop a Bliss Bomb into the water',T(.10,.05,.02),(.40,.24,.30),'Bar/Bliss')
+s.node('Sound','AudioStreamPlayer','Bar/Bliss',stream=s.res('AudioStream',A%'bliss_plop'),volume_db=-9.0,bus='&"Effects"'); s.node('Fizz','AudioStreamPlayer3D','Bar/Bliss',stream=s.res('AudioStream',A%'bliss_fizz'),unit_size=.5,volume_db=-6.0,max_db=-3.0,bus='&"Effects"')
 K=.125; s.node('PourSpot','Node3D','Bar',T(.9525,.1008,.075,S,0,-125),True)
 s.node('Tap','Node3D','Bar',T(.9675,.1315,.075,K,0,-90),True,script=s.res('Script','res://props/beer_tap.gd')); t='Bar/Tap'
 s.mesh('Part','keg_tap',t,**QUIET); s.node('Handle','Node3D',t,T(0,.022,.12),True); s.mesh('Part','keg_handle',t+'/Handle',**QUIET); s.node('Spout','Node3D',t,T(0,-.057,.12),True); s.node('Stream','Node3D',t+'/Spout',None,True)

@@ -103,6 +103,8 @@ func _process(delta: float) -> void:
 			stop()
 		elif is_dance(current) and not _counted and seconds > COUNTS_AFTER:
 			_count()
+		if is_dance(current) and _counted:
+			Trips.hurry_wave()
 	_feel(delta)
 	_sound.follow(current, seconds, hands.home.item if hands.home else null)
 

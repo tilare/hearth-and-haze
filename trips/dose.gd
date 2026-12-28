@@ -65,6 +65,16 @@ func take(plan: Dictionary = {}, together: bool = false) -> void:
 	Trips.begin(trip, plan, together)
 
 
+## Whether a wizard with their eyes there is asked when it is offered around.
+func reaches(_eyes: Vector3) -> bool:
+	return true
+
+
+## Said if that leaves nobody.
+func why_nobody() -> String:
+	return ""
+
+
 ## The table is too far away for some, and there may be a wall in between.
 func _start_for(eyes: Transform3D) -> Vector3:
 	if morsel.global_position.distance_to(eyes.origin) < ARM:

@@ -16,7 +16,7 @@ signal told(text: String)
 const MOST: int = 4
 const HOST: int = 1
 ## Change this whenever the messages between the computers change.
-const PROTOCOL: int = 10
+const PROTOCOL: int = 11
 ## Started with this, two windows on one computer find each other without Steam: dev/two.bat.
 const TRIAL: String = "two-windows"
 const TRIAL_PORT: int = 27183
@@ -62,6 +62,8 @@ var room: SharedRoom = SharedRoom.new()
 var shown: Shown = Shown.new()
 ## Trips that several take at once.
 var circle: TripCircle = TripCircle.new()
+## Light and hugs between those who took Bliss Bombs.
+var closeness: Closeness = Closeness.new()
 
 var _guests: Dictionary[int, Guest] = {}
 var _told_ago: float = 0.0
@@ -88,6 +90,8 @@ func _ready() -> void:
 	add_child(shown)
 	circle.name = "Circle"
 	add_child(circle)
+	closeness.name = "Closeness"
+	add_child(closeness)
 	room.share(Climate, Climate.ACTIONS)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
@@ -282,6 +286,7 @@ func _hang_up() -> void:
 	is_there = false
 	room.finish()
 	circle.finish()
+	closeness.finish()
 	code = ""
 	_set_stage(Stage.ALONE)
 
@@ -488,6 +493,7 @@ func _notice_silence(delta: float) -> void:
 func _go_home(why: String) -> void:
 	is_there = false
 	circle.finish()
+	closeness.finish()
 	_set_stage(Stage.LEAVING)
 	await _veil.close(why)
 	_hang_up()

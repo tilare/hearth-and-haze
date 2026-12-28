@@ -17,11 +17,15 @@ const WINDOW_GLOW: float = 11.0
 const CLOUD_SPEED: float = 0.006
 ## How much a fully overcast sky darkens its clouds and the fog.
 const GLOOM: float = 0.42
+## How much less lights may bloom on Bliss Bombs by broad daylight, in the room and outside.
+const DAY_HOLDS_BACK: Vector2 = Vector2(0.35, 0.85)
+const OUTSIDE: Vector2 = Vector2(4.6, 7.0)
 
 @export var village_windows: ShaderMaterial
 
 var _cloud_drift: float = 0.0
 var _seconds: float = 0.0
+var _halo: TripHalo
 ## In the club of the mice there is neither sun nor moon.
 var _below: bool = false
 
@@ -35,6 +39,7 @@ var _below: bool = false
 
 
 func _ready() -> void:
+	_halo = TripHalo.new(_environment)
 	Settings.quality_changed.connect(_apply_quality)
 	Events.lightning_flashed.connect(_on_lightning)
 	Events.meteor_passed.connect(_on_meteor)
@@ -106,6 +111,10 @@ func _update_air() -> void:
 	_environment.fog_density = air.fog_density
 	_environment.fog_sky_affect = air.fog_on_sky
 	_haze.density = look.haze
+	# Snow by day is one large lamp already.
+	var eyes: Camera3D = get_viewport().get_camera_3d()
+	var out: float = smoothstep(OUTSIDE.x, OUTSIDE.y, Vector2(eyes.global_position.x, eyes.global_position.z).length()) if eyes else 0.0
+	_halo.update(1.0 - lerpf(DAY_HOLDS_BACK.x, DAY_HOLDS_BACK.y, out) * smoothstep(0.7, 2.0, look.daylight))
 
 
 func _tint(parameter: String, color: Color, cloud: Color, gray: float) -> void:

@@ -51,13 +51,12 @@ var _emote_since: float = 0.0
 func _ready() -> void:
 	# Nothing is known yet about where they are.
 	hide()
-	_reach.interacted.connect(func() -> void: Party.shown.pass_joint(id))
+	_reach.interacted.connect(_reach_out)
 
 
 func introduce(called: String, worn: Dictionary) -> void:
 	wizard_name = called
 	_name_label.text = called
-	_reach.prompt = HAND_OVER % called
 	body.dress(WizardClothing.worn_from(worn))
 
 
@@ -139,10 +138,19 @@ func mouth() -> Vector3:
 	return body.state.eyes + Vector3.DOWN * MOUTH_BELOW * body.state.size
 
 
-## Only somebody with a joint in their hand has a reason to reach out.
+## There is a reason to reach out with a joint in the hand, or with both hands in the clouds.
 func _offer_reach(state: WizardState) -> void:
 	_reach.global_position = state.eyes + Vector3.DOWN * 0.45 * state.size
-	_reach.enabled = visible and Party.shown.has_joint() and not state.held and not state.reading and not state.adrift
+	var passes: bool = Party.shown.has_joint()
+	_reach.prompt = (HAND_OVER if passes else Closeness.ASK) % wizard_name
+	_reach.enabled = visible and not state.reading and not state.adrift and (not state.held if passes else Party.closeness.can_hug(id))
+
+
+func _reach_out() -> void:
+	if Party.shown.has_joint():
+		Party.shown.pass_joint(id)
+	else:
+		Party.closeness.ask(id)
 
 
 func _walk(state: WizardState) -> void:

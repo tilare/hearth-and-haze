@@ -14,7 +14,7 @@ def basis(back, thumb): x = unit(back); z = unit(np.cross(x, thumb)); return np.
 def rv(r): a = np.linalg.norm(r); return rot(r, a) if a > 1e-9 else np.eye(3)
 class Shape:
     """distance to the meshes of a thing around a place, on a grid; negative inside"""
-    def __init__(s, name, at, parts=None, flip=1, reach=(.115, .125, .125), cell=.0025, boxes=(), paper=None):
+    def __init__(s, name, at, parts=None, flip=1, reach=(.115, .125, .125), cell=.0025, boxes=(), paper=None, full=None):
         s.lo = np.array(at)-reach; s.cell = cell; s.n = np.ceil(2*np.array(reach)/cell).astype(int)+1; g = np.stack(np.meshgrid(*[np.arange(k)*cell for k in s.n], indexing='ij'), -1).reshape(-1, 3)+s.lo; best = np.full(len(g), .06)
         for p in ALL[name]['parts']:
             if parts and p['name'] not in parts or not p['v']: continue
@@ -33,6 +33,7 @@ class Shape:
             v = np.concatenate([np.array(p['v']).reshape(-1, 3) for p in ALL[name]['parts'] if p['name'] == paper]); u, k = np.unique(np.round(v[:, :2], 4), axis=0, return_inverse=True); k = k.reshape(-1); z = np.bincount(k, v[:, 2])/np.bincount(k); w = 1/(((g[:, None, :2]-u[None])**2).sum(-1)+1e-6)**1.5 if len(g) < 3e4 else None
             if w is None: xy = g.reshape(*s.n, 3)[:, :, 0, :2].reshape(-1, 2); w = 1/(((xy[:, None]-u[None])**2).sum(-1)+1e-6)**1.5; h = np.repeat((w@z)/w.sum(1), s.n[2])
             lo, hi = u.min(0), u.max(0); out = np.maximum(np.maximum(lo-g[:, :2], g[:, :2]-hi), 0); q = np.abs(g[:, 2]-h)-.0040; best = np.minimum(best, np.hypot(np.linalg.norm(out, axis=1), np.maximum(q, 0))+np.minimum(q, 0)*(out.sum(1) == 0)); s.height = lambda x, y: float(h.reshape(s.n)[int((x-s.lo[0])/cell), int((y-s.lo[1])/cell), 0])
+        if full: best = np.minimum(full(g), .06)          # a hollow thing, taken as if it were not
         s.d = best.reshape(s.n)
     def __call__(s, P):
         q = np.clip((P-s.lo)/s.cell, 0, s.n-1.001); i = q.astype(int); f = q-i; o = 0
@@ -94,6 +95,9 @@ def tankard(**k):
 def teacup(**k):
     # as the tankard: three fingers through the handle, the thumb over its shoulder
     at = (.1015, .052, 0); return solve('teacup', Shape('teacup', at, reach=(.115, .125, .125), cell=.002), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .15]+about(.007), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
+def glass(**k):
+    # around a glass of water: all fingers side by side, the thumb across from them
+    at = (0, .058, 0); return solve('glass', Shape('glass', at, ['none'], full=lambda g: (lambda r: np.maximum(np.hypot(g[:, 0], g[:, 2])-r, np.maximum(g[:, 1]-.119, -g[:, 1])))(.0305+.0085*np.clip(g[:, 1]/.118, 0, 1)**1.4)), at, basis([.95, 0, .32], [0, 1, 0]), [.72, .62, .72, .62, .72, .62, .62, .1, .30, .12]+about(.034), spin=([0, 1, 0], .9), **k)
 def can(**k):
     at = (0, .112, .138); return solve('can', Shape('can', at), at, basis([1, 0, .3], [0, 1, -.15]), FIST+about(.011), elbow=(.38, -.60, 0), want=(1, 1, 1, .8, .9), **k)
 def rod(**k):

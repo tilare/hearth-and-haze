@@ -47,6 +47,7 @@ var _visits: int = 0
 var _danced_for: float = 0.0
 var _ears: ClubEars
 var _air: Environment
+var _halo: TripHalo
 var _usual_far: float = 0.0
 ## The last song of the player's own that was celebrated.
 var _cheered: int = 0
@@ -75,7 +76,7 @@ func _ready() -> void:
 	process_physics_priority = -10
 	Party.room.share(self, {&"skip": [TYPE_FLOAT]})
 	_dj_use.interacted.connect(_on_dj)
-	_crowd.dropped.connect((%Confetti as GPUParticles3D).restart)
+	_crowd.dropped.connect(_on_dropped)
 	_ears = ClubEars.new()
 	add_child(_ears)
 	_queue.use_page(_song)
@@ -175,6 +176,7 @@ func _process(delta: float) -> void:
 		return
 	_air.adjustment_enabled = not is_equal_approx(Settings.brightness, 1.0)
 	_air.adjustment_brightness = Settings.brightness
+	_halo.update()
 	_notice_dancing(delta)
 	_floor.set_shader_parameter(&"visitor", (%Floor as Node3D).to_local(player.global_position))
 	_crowd.live(delta)
@@ -235,6 +237,12 @@ func _play_songs(player: Player, delta: float) -> void:
 
 func _is_near(eyes: Vector3) -> bool:
 	return is_below(eyes) or house.holds(eyes, true)
+
+
+func _on_dropped() -> void:
+	(%Confetti as GPUParticles3D).restart()
+	if _inside:
+		Trips.hurry_wave()
 
 
 func _on_picked(film: String, title: String) -> void:
@@ -306,3 +314,4 @@ func _make_air() -> void:
 	_air.ssao_enabled = true
 	_air.ssao_radius = 0.06
 	_air.ssao_intensity = 2.0
+	_halo = TripHalo.new(_air)

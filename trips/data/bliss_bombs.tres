@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="TripData" format=3]
+
+[ext_resource type="Script" path="res://trips/trip_data.gd" id="1_1vgc0"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_heart.wav" id="2_heart"]
+
+[resource]
+script = ExtResource("1_1vgc0")
+id = &"bliss_bombs"
+title = "Bliss Bombs"
+build_seconds = 45.0
+peak_seconds = 255.0
+afterglow_seconds = 60.0
+takes_over = Array[StringName]([&"moon_caps"])
+again_seconds = 15.0
+wave_rest = 0.55
+effects = Dictionary[StringName, float]({
+&"halo": 1.0,
+&"softness": 0.42,
+&"swell": 1.0,
+&"trails": 0.3,
+&"warmth": 1.0
+})
+tint = Color(1.03, 0.985, 0.97, 1)
+sound = ExtResource("2_heart")
+sound_db = -10.0
+yields_to_music = true
+taken_line = "It tastes of berries, chalk and good news."
+again_lines = Array[String](["Down it goes. The evening turns around on the stairs and comes back.", "The bubbles know the way by now.", "Another one. The night has been extended by popular demand."])
+lines = Array[String](["The bass has found a way in that does not use the ears.", "Whatever you are holding is exactly the right thing to be holding.", "Somebody ought to thank whoever invented lamps.", "Every song is the good one tonight."])
+end_line = "It sets you down gently, in one piece and rather fond of everything. Drink some water."
+refusals = Array[String](["There is still plenty of bliss in there. Dance some of it off first.", "One bomb at a time. The bubbles insist."])

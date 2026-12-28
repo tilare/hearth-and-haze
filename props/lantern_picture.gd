@@ -13,6 +13,7 @@ signal failed
 ## Another video, or it was stopped or started again.
 signal film_changed
 
+const GROUP: StringName = &"pictures"
 const HOME: String = "https://www.youtube.com/"
 ## What a video is called on YouTube. Nothing else is ever taken from another computer.
 const FILM_NAME: String = "^[A-Za-z0-9_-]{11}$"
@@ -38,15 +39,16 @@ html.wizfilm #movie_player video{left:0!important;top:0!important;width:100vw!im
 const small = document.createElement('canvas');
 small.width = small.height = 2;
 const pen = small.getContext('2d', {willReadFrequently: true});
-let audio = null, gate = null, wall = null, side = null;
-const heard = {volume: 0, pan: 0, tone: 20000};
+let audio = null, gate = null, wall = null, side = null, floor = null;
+const heard = {volume: 0, pan: 0, tone: 20000, deep: 0};
 const tune = () => {
 	if (!audio) return;
 	gate.gain.setTargetAtTime(heard.volume, audio.currentTime, 0.06);
 	side.pan.setTargetAtTime(heard.pan, audio.currentTime, 0.06);
 	wall.frequency.setTargetAtTime(heard.tone, audio.currentTime, 0.1);
+	floor.gain.setTargetAtTime(heard.deep, audio.currentTime, 0.3);
 };
-window.wizHear = (volume, pan, tone) => { Object.assign(heard, {volume, pan, tone}); tune(); };
+window.wizHear = (volume, pan, tone, deep) => { Object.assign(heard, {volume, pan, tone, deep}); tune(); };
 document.addEventListener('play', event => {
 	const voice = event.target;
 	if (!(voice instanceof HTMLMediaElement) || voice.wizHeard) return;
@@ -58,7 +60,10 @@ document.addEventListener('play', event => {
 		wall = audio.createBiquadFilter();
 		wall.frequency.value = 20000;
 		side = audio.createStereoPanner();
-		gate.connect(wall).connect(side).connect(audio.destination);
+		floor = audio.createBiquadFilter();
+		floor.type = 'lowshelf';
+		floor.frequency.value = 130;
+		gate.connect(floor).connect(wall).connect(side).connect(audio.destination);
 		tune();
 	}
 	audio.resume();
@@ -93,6 +98,90 @@ setInterval(() => {
 }, 200);
 })()"""
 
+## Finds the beat. wizTempo() gets when it was how loud, and answers with beats per minute, how
+## far into a beat second 0 is, and how sure that is.
+const EAR: String = """;(() => {
+if (window.top !== window || window.wizTempo) return;
+const FROM = 72, TO = 178, STEP = 0.5;
+window.wizTempo = (heard, before) => {
+	const n = heard.length;
+	let mean = 0, all = 0;
+	for (const h of heard) mean += h[1] / n;
+	for (const h of heard) all += Math.abs(h[1] - mean);
+	const wave = f => {
+		let re = 0, im = 0;
+		for (const h of heard) { const w = 2 * Math.PI * f * h[0], o = h[1] - mean; re += o * Math.cos(w); im -= o * Math.sin(w); }
+		return [re, im];
+	};
+	let best = null;
+	for (let bpm = FROM; bpm <= TO; bpm += STEP) {
+		const f = bpm / 60, one = wave(f), two = wave(2 * f), four = wave(4 * f);
+		// Rather a tempo one dances to, and rather the one it was a moment ago.
+		let score = Math.hypot(...one) + 0.6 * Math.hypot(...two) + 0.3 * Math.hypot(...four);
+		score *= Math.exp(-0.5 * Math.pow(Math.log2(bpm / 112) / 0.6, 2));
+		if (before && Math.abs(bpm - before) < 2) score *= 1.25;
+		if (!best || score > best.score) best = {score, bpm, wave: one};
+	}
+	// Between two steps of the search.
+	let bpm = best.bpm, top = Math.hypot(...best.wave), at = best.wave;
+	for (let near = best.bpm - STEP; near <= best.bpm + STEP; near += STEP / 10) {
+		const w = wave(near / 60);
+		if (Math.hypot(...w) > top) { top = Math.hypot(...w); bpm = near; at = w; }
+	}
+	return {bpm, phase: Math.atan2(at[1], at[0]) / (2 * Math.PI), sure: all > 0 ? top / all : 0};
+};
+let ear = null, audio = null, bands = null, before = 0, most = 1e-9, loudest = 1e-9, told = 0, counted = 0, steady = 0;
+let heard = [], levels = [], beat = {bpm: 0, phase: 0, sure: 0};
+window.wizListen = (context, source) => {
+	if (!ear) {
+		audio = context;
+		ear = audio.createAnalyser();
+		ear.fftSize = 1024;
+		ear.smoothingTimeConstant = 0;
+		bands = new Float32Array(ear.frequencyBinCount);
+	}
+	source.connect(ear);
+};
+setInterval(() => {
+	const video = window.wizVideo && window.wizVideo();
+	if (!ear || !video || video.paused) { heard = []; levels = []; beat = {bpm: 0, phase: 0, sure: 0}; before = 0; steady = 0; return; }
+	const now = audio.currentTime;
+	if (levels.length && now - levels[levels.length - 1][0] < 0.008) return;
+	ear.getFloatFrequencyData(bands);
+	let low = 0, full = 0;
+	for (let i = 1; i < 340; i++) { const power = isFinite(bands[i]) ? Math.pow(10, bands[i] / 10) : 0; full += power; if (i < 4) low += power; }
+	most = Math.max(most * 0.9993, low, 1e-7);
+	loudest = Math.max(loudest * 0.9996, full, 1e-7);
+	const loud = Math.log(1 + 40 * low / most) + 0.4 * Math.log(1 + 40 * full / loudest);
+	heard.push([now, Math.max(loud - before, 0)]);
+	before = loud;
+	levels.push([now, Math.sqrt(low / most), Math.sqrt(full / loudest)]);
+	while (heard.length && now - heard[0][0] > 12) heard.shift();
+	while (levels.length && now - levels[0][0] > 1) levels.shift();
+	if (now - counted > 1 && heard.length > 150 && now - heard[0][0] > 4) { counted = now; 
+		const was = beat.bpm;
+		beat = window.wizTempo(heard, steady ? was : 0);
+		// Speech has a beat as well, but never the same one for long.
+		steady = Math.abs(beat.bpm - was) < 1.5 ? Math.min(steady + 1, 4) : 0;
+		beat.sure *= Math.min(steady, 3) / 3;
+	}
+	if (now - told < 0.03 || !window.sendIpcMessage) return;
+	told = now;
+	// What is analysed now is heard a little later.
+	const ago = now - Math.min((audio.baseLatency || 0) + (audio.outputLatency || 0), 0.4);
+	let then = levels[0];
+	for (const level of levels) if (level[0] <= ago) then = level;
+	const turns = ago * beat.bpm / 60 + beat.phase;
+	window.sendIpcMessage(JSON.stringify({ear: [beat.bpm, turns - Math.floor(turns), beat.sure, then[1], then[2]]}));
+}, 12);
+})()"""
+
+## How sure the page has to be of a beat before anybody dances to it.
+const SURE: Vector2 = Vector2(0.055, 0.12)
+
+## By how many decibels the bass of every page is lifted. Set by TripSound.
+static var deeper: float = 0.0
+
 var playing: bool = false
 ## Average color of the video.
 var color: Color = Color.BLACK
@@ -109,6 +198,11 @@ var in_ad: bool = false
 ## It has come to its end, and how long all of it is, in seconds.
 var over: bool = false
 var length: float = 0.0
+## Of the song that plays: its tempo, how certain that is, how hard the bass hits and how loud it is.
+var bpm: float = 0.0
+var sure: float = 0.0
+var bass: float = 0.0
+var level: float = 0.0
 
 ## The add-on's CefTexture node, untyped because the add-on may be missing.
 var _page: TextureRect
@@ -125,8 +219,20 @@ var _wants_film: bool = false
 var _resumes: bool = false
 ## Loudness from 0 to 1, side from -1 to 1, and the highest pitch that comes through.
 var _hearing: Vector3 = Vector3(0.0, 0.0, 20000.0)
+var _deeper: float = 0.0
+var _phase: float = 0.0
+var _phase_told: float = 0.0
 
 @onready var _frame: SubViewport = $Frame
+
+
+func _ready() -> void:
+	add_to_group(GROUP)
+
+
+## Whether any of it reaches the player.
+func is_heard() -> bool:
+	return _hearing.x > 0.0
 
 
 static func is_possible() -> bool:
@@ -237,8 +343,10 @@ func _keep_up() -> void:
 ## How the video sounds from where the player is.
 func sound_like(volume: float, pan: float, tone: float) -> void:
 	var hearing: Vector3 = Vector3(snappedf(volume, 0.005), snappedf(pan, 0.02), snappedf(tone, 50.0))
-	if hearing != _hearing:
+	var bottom: float = snappedf(deeper, 0.5)
+	if hearing != _hearing or bottom != _deeper:
 		_hearing = hearing
+		_deeper = bottom
 		_tell_hearing()
 
 
@@ -282,7 +390,12 @@ func pass_on(event: InputEvent, at: Vector2) -> void:
 
 ## What runs inside the page.
 func _script() -> String:
-	return SPY
+	return SPY + EAR
+
+
+## How far into a beat the song is, from 0 to 1.
+func phase() -> float:
+	return fposmod(_phase + (_now() - _phase_told) * bpm / 60.0, 1.0)
 
 
 func is_open() -> bool:
@@ -302,6 +415,10 @@ func shut() -> void:
 	length = 0.0
 	over = false
 	in_ad = false
+	bpm = 0.0
+	sure = 0.0
+	bass = 0.0
+	level = 0.0
 
 
 func _on_loaded(_url: String, _status: int) -> void:
@@ -315,7 +432,25 @@ func _on_load_error(_url: String, code: int, _text: String) -> void:
 		failed.emit()
 
 
+func _take_beat(message: String) -> void:
+	var report: Variant = JSON.parse_string(message)
+	if report is not Dictionary or (report as Dictionary)["ear"] is not Array:
+		return
+	var parts: Array = (report as Dictionary)["ear"]
+	if parts.size() != 5 or not parts.all(func(part: Variant) -> bool: return part is float):
+		return
+	bpm = clampf(parts[0], 0.0, 200.0)
+	_phase = clampf(parts[1], 0.0, 1.0)
+	_phase_told = _now()
+	sure = smoothstep(SURE.x, SURE.y, parts[2])
+	bass = clampf(parts[3], 0.0, 1.0)
+	level = clampf(parts[4], 0.0, 1.0)
+
+
 func _on_report(message: String) -> void:
+	if message.begins_with("{\"ear\""):
+		_take_beat(message)
+		return
 	var json: JSON = JSON.new()
 	if json.parse(message) != OK or json.data is not Dictionary:
 		return
@@ -344,7 +479,7 @@ func _on_report(message: String) -> void:
 
 
 func _tell_hearing() -> void:
-	_run("window.wizHear && window.wizHear(%f, %f, %f)" % [_hearing.x, _hearing.y, _hearing.z])
+	_run("window.wizHear && window.wizHear(%f, %f, %f, %f)" % [_hearing.x, _hearing.y, _hearing.z, _deeper])
 
 
 func _dress(film: bool) -> void:

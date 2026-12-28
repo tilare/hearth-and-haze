@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/bliss_glass.gd" id="1_glass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_glass.res" id="2_glass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_drink.res" id="3_drink"]
+[ext_resource type="Shader" path="res://items/bliss.gdshader" id="4_drink"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_gulp.wav" id="5_gulp"]
+[ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drink"]
+resource_local_to_scene = true
+shader = ExtResource("4_drink")
+
+[node name="BlissGlass" type="Node3D"]
+script = ExtResource("1_glass")
+hint = "[{use_item}]  Hold to drink        [{put_away}]  Put back"
+rest_position = Vector3(0.215, -0.265, -0.46)
+rest_degrees = Vector3(4, 0, 0)
+mouth_position = Vector3(0, -0.155, -0.25)
+mouth_degrees = Vector3(40, 4, 0)
+raise_seconds = 0.45
+
+[node name="Drink" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+custom_aabb = AABB(-0.05, 0, -0.05, 0.1, 0.13, 0.1)
+material_override = SubResource("ShaderMaterial_drink")
+cast_shadow = 0
+mesh = ExtResource("3_drink")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("2_glass")
+
+[node name="GulpSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_gulp")
+volume_db = -4.0
+unit_size = 4.0
+bus = &"Effects"
+
+[node name="Hand" type="Node3D" parent="."]
+
+[node name="Own" type="Node3D" parent="Hand"]
+transform = Transform3D(0.9242, 0.2326, -0.3029, -0.2823, 0.9503, -0.1316, 0.2572, 0.2071, 0.9439, 0, 0.058, 0)
+script = ExtResource("own59")
+side = 1
+index = Vector2(0.3886, 0.2969)
+middle = Vector2(0.4751, 0.4127)
+ring = Vector2(0.4643, 0.3898)
+thumb = Vector3(0.2931, 0.1017, -0.0528)
+hold = Vector3(-0.0668, 0.0033, -0.0563)
+close = 0.1267
+axis = Vector3(-0.2823, 0.9503, -0.1316)
+play = 0.9
+

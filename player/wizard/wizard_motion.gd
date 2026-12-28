@@ -12,7 +12,7 @@ enum { LEFT, RIGHT }
 const GESTURES: Dictionary[StringName, float] = {
 	&"beard": 4.6, &"hat": 2.6, &"look": 5.0, &"yawn": 3.8, &"heels": 4.4,
 	&"wave": 2.8, &"bow": 3.0, &"laugh": 3.4, &"nod": 1.3, &"shrug": 1.8,
-	&"no": 1.7, &"point": 2.6, &"applaud": 3.4,
+	&"no": 1.7, &"point": 2.6, &"applaud": 3.4, &"hug": 4.0,
 }
 ## Those that go on while walking.
 const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point", &"applaud", &"laugh", &"hat"]
@@ -111,6 +111,8 @@ var dance: StringName = &""
 ## Tells how many beats have passed and how many there are in a second, for a quick dance or a slow
 ## one. Without it he counts by himself.
 var music: Callable
+## Whoever is hugged wears a mantle, and the hands go under it.
+var hugs_mantle: bool = false
 ## How far the dance has turned him around. Whoever moves the figure adds it.
 var spin: float = 0.0
 ## What he has in his hands, if anything.
@@ -1022,6 +1024,23 @@ func _do_gesture(delta: float) -> void:
 			_brows = 0.4 * k
 			_lift = 0.006 * (1.0 - open) * k
 			_head = Vector3(0.03 * (1.0 - open), 0.0, 0.05) * k
+		&"hug":
+			# Whoever is held stands ahead and a little to the left (Closeness.stand), so the hands lie on their back.
+			var rocks: float = sin(t * 2.1) * smoothstep(0.8, 1.6, t)
+			var pats: float = maxf(sin((t - 1.3) * 9.0), 0.0) * smoothstep(1.3, 1.4, t) * (1.0 - smoothstep(2.0, 2.1, t))
+			var beneath: float = 0.13 if hugs_mantle else 0.0
+			var opens: float = 1.0 - smoothstep(0.35, 1.05, t)
+			_send(right, _trunk[CHEST], Vector3(0.05 - 0.34 * opens, 1.12, 0.600 - beneath - 0.16 * opens + 0.02 * pats), Vector3(0.75, 0.30, 0.10 + 0.8 * opens), Vector3(0.35 * opens, 0.0, -1.0), k, Vector3(-1.0, -0.45, 0.2))
+			_send(left, _trunk[CHEST], Vector3(0.25 + 0.20 * opens, 1.27, 0.580 - beneath - 0.16 * opens), Vector3(-0.75, 0.25, 0.10 + 0.8 * opens), Vector3(-0.35 * opens, 0.0, -1.0), k, Vector3(1.0, -0.35, 0.2))
+			_curls[RIGHT] = Vector2(0.12, 0.10) * k
+			_curls[LEFT] = _curls[RIGHT]
+			_bow = 0.10 * k
+			# Cheek to cheek, with the hats leaning apart.
+			_head = Vector3(0.05, 0.10, 0.17) * k + Vector3(0.0, 0.0, 0.035 * rocks) * k
+			_hat = Vector3(-0.08, 0.0, 0.14) * k
+			_smile = k
+			_squint = 0.95 * k
+			_lift = 0.008 * rocks * k
 		&"shrug":
 			var up: float = smoothstep(0.1, 0.5, t) * (1.0 - smoothstep(1.1, 1.7, t))
 			_shoulders = up * 1.3

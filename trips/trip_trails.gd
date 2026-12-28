@@ -7,8 +7,14 @@ const SHADER_PATH: String = "res://trips/trip_trails.glsl"
 const CONTEXT: StringName = &"trip_trails"
 const TRAIL: StringName = &"trail"
 const GROUP_SIZE: int = 8
+## Per second: how far the color turns, and how fast it is gone.
+const HUE: float = 3.4
+const FADE: float = 2.1
+const FADE_SHORT: float = 3.6
 
 var strength: float = 0.0
+## Whether the light changes its color on the way.
+var turns: bool = true
 var frame_seconds: float = 0.016
 
 var _device: RenderingDevice
@@ -53,7 +59,7 @@ func _render_callback(_type: int, render_data: RenderData) -> void:
 
 	var set_rid: RID = UniformSetCacheRD.get_cache(_shader, 0, [
 		_image(0, buffers.get_color_layer(0)), _image(1, buffers.get_texture_slice(CONTEXT, TRAIL, 0, 0, 1, 1))])
-	var settings: PackedByteArray = PackedFloat32Array([size.x, size.y, strength, frame_seconds]).to_byte_array()
+	var settings: PackedByteArray = PackedFloat32Array([size.x, size.y, strength, frame_seconds, HUE if turns else 0.0, FADE if turns else FADE_SHORT, 0.0, 0.0]).to_byte_array()
 	var list: int = _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list, _pipeline)
 	_device.compute_list_bind_uniform_set(list, set_rid, 0)

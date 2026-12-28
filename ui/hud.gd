@@ -64,6 +64,7 @@ func _ready() -> void:
 	_lean_rows.hide()
 	_refresh()
 	Party.circle.changed.connect(_show_offer)
+	Party.closeness.changed.connect(_show_offer)
 	Settings.changed.connect(_on_setting_changed)
 	for key: StringName in [&"text_size", Settings.KEYS]:
 		_on_setting_changed(key)
@@ -281,7 +282,7 @@ func _on_hinted(text: String) -> void:
 
 
 func _show_offer() -> void:
-	_offer.text = KeyNames.fill(Party.circle.line())
+	_offer.text = KeyNames.fill(Party.circle.line() if Party.circle.line() else Party.closeness.line())
 
 
 func _on_shape_selected(data: SmokeShapeData, index: int, count: int) -> void:

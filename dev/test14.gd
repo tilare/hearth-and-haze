@@ -403,6 +403,51 @@ func t_club() -> void:
 	if host: P.leave()
 	else: await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0)
 	await secs(1.0)
+# Bliss Bombs with friends: only those in the club are asked; pupils, light, and a hug.
+func t_bliss() -> void:
+	var T = root.get_node("Trips"); var C = P.circle; var X = P.closeness; var host := role == "host"; var third := role == "v2"; var remarks: Array = []; E74().remarked.connect(func(x): remarks.append(x)); var moments: Array = []; K.moment_passed.connect(func(m): moments.append(str(m)))
+	if host: await open_up()
+	elif third: await marked("v1in", 40.0); ok(await go_in(), "came in")
+	else: ok(await go_in(), "came in"); mark("v1in")
+	await all3("all here", func(): return P.guests().size() == 2, 40.0); var c = N("MouseClub"); var B = dose(&"bliss_bombs"); var hud = me().owner.get_node("Hud")
+	if third: me().global_position = Vector3(1.2,.02,3.0)
+	else: c.bring(me()); await secs(1.0); me().global_position = c.to_global(Vector3(-.3 if host else .3,.004,.05))
+	var other = null if third else P.guest(other_id())
+	await all3("two are down", func(): return third or K.holds(&"in_club") and c.is_below(other.body.state.eyes)); await secs(.5)
+	if host: B.interactable.hold(); await secs(.05); ok(C.trip != null and C._answers.size() == 2, "two are asked")
+	if not host: await secs(1.2); ok((C.line() == "") if third else C.trip != null, "asked only down there"); if third: ok(hud._offer.text == "", "nothing to read upstairs")
+	if role == "v1": ok("Hilda offers Bliss Bombs" in hud._offer.text, hud._offer.text); await act("join_in")
+	if not third: ok(await until(func(): return B._glass.held, 14.0), "a glass for each"); var other_glass: bool = await until(func(): return other.body.state.held != null and other.body.state.held.item.get_script().get_global_name() == &"BlissGlass" and other.body.state.variety != "", 6.0); ok(other_glass, "and both see it")
+	if not third: await secs(1.0); ok(await until(func(): B._glass.raised = true; return T.current and str(T.current.id) == "bliss_bombs", 9.0), "drunk"); await secs(1.5); T.skip_stage(); await secs(.3)
+	else: ok(not T.is_active(), "still sober")
+	await all3("wide pupils, for everybody to see", func(): return P.guests().filter(func(g): return g.body.state.bliss > .3).size() == (2 if third else 1), 20.0)
+	ok(third or not X.can_hug(other_id()), "too far away for a hug"); if not third: me().global_position = c.to_global(Vector3(-.055 if host else .055,.004,.05)); await secs(.8)
+	if not third: ok(X._ribbons.size() == 1, "light between the two"); ok(X.can_hug(other_id()) and other._reach.enabled and other._reach.prompt.begins_with("Hug "), "near enough")
+	await all3("ready", func(): return true)
+	# declined
+	if host: other._reach.interact(); ok(X.OPEN_ARMS in remarks, "asks")
+	if role == "v1": ok(await until(func(): return X.wished_by == 1) and "Hilda would like a hug" in hud._offer.text and "[F]" in hud._offer.text, hud._offer.text); await act("not_now"); ok(hud._offer.text == "", "declined")
+	if host: ok(await until(func(): return X.NOT_NOW in remarks), "is told")
+	await all3("nobody was hugged", func(): return X._hugs.is_empty() and "hugged" not in moments)
+	# not answered at all
+	if host: X.ask(other_id())
+	if role == "v1": await until(func(): return X.wished_by == 1); X._wish_left = .3; await secs(.6); ok(X.wished_by == 0, "no answer is a no")
+	await secs(1.0); if host: ok(X._asked_of == 0, "for both")
+	await all3("still nobody", func(): return X._hugs.is_empty())
+	# accepted: the third one, upstairs, is told as well
+	if role == "v1": X.ask(other_id())
+	if host: await until(func(): return X.wished_by != 0); T._wave_to = 0.0; T._elapsed = 40.0; T._wave_due = 999.0; await act("join_in")
+	await all3("a hug, known to all", func(): return X._hugs.size() == 1, 8.0)
+	if not third:
+		await secs(2.0); var gap: float = me().global_position.distance_to(other.body.state.feet) / me().size; ok(gap > .38 and gap < .50, "in each other's arms, %.2f" % gap); ok(me().is_embraced() and "hugged" in moments, "both"); if host: ok(T._wave_from > 39.0, "and a wave")
+	await all3("and apart again", func(): return X._hugs.is_empty() and not me().is_embraced(), 8.0); if not third: ok(not X.can_hug(other_id()), "with a rest between")
+	await all3("rested", func(): return true)
+	# somebody leaves in the middle of it
+	if role == "v1": X._rests = 0.0
+	if host: X._rests = 0.0; await secs(.5); X.ask(other_id())
+	if role == "v1": ok(await until(func(): return X.wished_by == 1), "asked again"); X.reply(true); await secs(1.5); mark("v1_gone"); P.leave(); await alone(); ok(not me().is_embraced() and X._hugs.is_empty() and X._ribbons.is_empty(), "home, and free"); return
+	ok(await until(func(): return P.members.size() == 2, 20.0), "one is gone"); await secs(1.5); ok(not me().is_embraced() and X._hugs.is_empty(), "nobody holds on to nobody"); ok(X._ribbons.is_empty() or not host, "no light left"); mark(role + "end"); await marked(("v2" if host else "host") + "end"); await secs(.5)
+func other_id() -> int: return P.members.keys().filter(func(i): return i != P.own_id() and P.members[i]["name"] in ["Hilda", "Vera"])[0]
 func E74() -> Node: return root.get_node("Events")
 func share_now(name: String, text: String) -> bool:
 	mark(role + name, text); var f: String = board + ("v1" if role == "host" else "host") + name; return FileAccess.file_exists(f) and FileAccess.get_file_as_string(f) == text

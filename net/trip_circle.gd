@@ -81,6 +81,10 @@ func offer(what: TripData) -> void:
 		return
 	if not Party.in_company() or not Trips.offer(what):
 		return
+	var dose: Dose = _dose_of(what.id)
+	if dose and not Party.guests().any(func(guest: Guest) -> bool: return is_instance_valid(guest) and dose.reaches(guest.body.state.eyes)):
+		Events.remarked.emit(dose.why_nobody())
+		return
 	var plan: Dictionary = {}
 	if what.effects.has(Breakthrough.EFFECT):
 		plan = _breakthrough().make_plan()
@@ -145,10 +149,38 @@ func _open(who: int, id: StringName, plan: Dictionary) -> void:
 	_plan = plan
 	_answers.clear()
 	for member: int in Party.members:
+		if member != who and not _is_reached(member, _dose_of(id)):
+			continue
 		_answers[member] = Answer.YES if member == who else Answer.OPEN
 		if member != Party.HOST:
 			_offered.rpc_id(member, who, id)
-	_offered(who, id)
+	if Party.HOST in _answers:
+		_offered(who, id)
+		return
+	# Nothing to ask here, but the host counts all the same.
+	trip = _find(id)
+	answer = Answer.NO
+	_host_of_it = who
+	_left = SECONDS_TO_DECIDE
+	changed.emit()
+
+
+## Some things are only passed around where they are.
+func _is_reached(member: int, dose: Dose) -> bool:
+	if not dose:
+		return true
+	if member == Party.own_id():
+		return dose.reaches(Party.own_player().head_position())
+	var guest: Guest = Party.guest(member)
+	return guest != null and dose.reaches(guest.body.state.eyes)
+
+
+func _dose_of(id: StringName) -> Dose:
+	for node: Node in get_tree().get_nodes_in_group(Dose.GROUP):
+		if (node as Dose).trip.id == id:
+			return node as Dose
+	return null
+
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -200,8 +232,7 @@ func _offered(who: int, id: StringName) -> void:
 	_left = SECONDS_TO_DECIDE
 	if who == Party.own_id():
 		answer = Answer.YES
-	elif Trips.is_active():
-		Trips.offer(what)
+	elif not Trips.offer(what):
 		reply(false)
 	changed.emit()
 
@@ -224,7 +255,6 @@ func _begun(id: StringName, takers: Array, plan: Dictionary) -> void:
 	for taker: Variant in takers:
 		if taker is int and taker != Party.own_id() and Party.guest(taker as int):
 			with.append(Party.guest(taker as int))
-	for node: Node in get_tree().get_nodes_in_group(Dose.GROUP):
-		var dose: Dose = node as Dose
-		if dose.trip.id == id:
-			dose.hand_out(with, wanted, Breakthrough.checked_plan(plan))
+	var dose: Dose = _dose_of(id)
+	if dose:
+		dose.hand_out(with, wanted, Breakthrough.checked_plan(plan))

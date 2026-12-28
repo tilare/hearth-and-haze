@@ -347,7 +347,7 @@ func t_grasp() -> void:
 	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = V3(0,0,1.2)
 	var mo = load("res://player/wizard/wizard_motion.gd").new(); mo.figure = f; f.add_child(mo); mo.restless = false; mo.set_process(false)
 	var gh = load("res://net/guest_hands.gd");
-	for n in ["tankard","teacup","long_pipe","joint","watering_can","fishing_rod","letter","lute"]:
+	for n in ["tankard","teacup","bliss_glass","long_pipe","joint","watering_can","fishing_rod","letter","lute"]:
 		var t = load("res://items/%s.tscn" % n).instantiate(); t.is_puppet = true; main.add_child(t); t.set_process(false); gh._hide_arms(t)
 		mo.held.squeeze = .42 if n == "long_pipe" else 1.0; mo.held.take(t); var worst := 0.0; var gap := 0.0; var sane := true
 		for p in [[0,0.0],[1,.45],[2,.02],[3,.5]]:
@@ -362,10 +362,10 @@ func t_grasp() -> void:
 		mo.held.lift = 0.0; mo.held.take(null); for k in 60: mo.advance(step)
 		ok(mo.grip[1] == null and mo._held_weight[1] == 0.0, "lets go of it"); t.free()
 	f.queue_free(); var arms := 0
-	for path in ["items/tankard","items/teacup","items/long_pipe","items/joint","items/watering_can","items/fishing_rod","items/letter","items/lute","player/wand","grimoire/grimoire","props/petting_hand"]:
+	for path in ["items/tankard","items/teacup","items/bliss_glass","items/long_pipe","items/joint","items/watering_can","items/fishing_rod","items/letter","items/lute","player/wand","grimoire/grimoire","props/petting_hand"]:
 		var t = load("res://%s.tscn" % path).instantiate(); for q in t.find_children("*","Node3D",true,false): if q.get_script() == own and q.name != "Below": arms += 1
 		t.free()
-	ok(arms == 13, "%d hands of one's own" % arms)
+	ok(arms == 14, "%d hands of one's own" % arms)
 # The stool by the hot tub: into the bathing suit and back into exactly what was worn before.
 func t_swim() -> void:
 	var t = N("HotTub"); var w = N("Wardrobe"); var WG = load("res://player/wizard/wizard_clothing.gd"); var WF = load("res://player/wizard/wizard_figure.gd"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m)))

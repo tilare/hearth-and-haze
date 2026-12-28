@@ -742,4 +742,20 @@ jobs.chess = () => {
   out('chess_taken', .45, .36, b => { mix(b, knock(290, 34, .8), 0, 1); mix(b, felt(.9), 0, .8); mix(b, knock(335, 50, .4), .07, .8, .1); });
   out('chess_king_falls', 1.0, .42, b => { mix(b, knock(330, 30, .9), 0, 1); mix(b, felt(.6), 0, .8); [.13, .22, .285, .33, .365].forEach((t, i) => mix(b, knock(300 + i * 14, 46, .55 * .72 ** i), t, .9, .1 - .05 * i)); });
 };
+// Bliss Bombs: a tablet in water, swallows from a small glass, a heart while nothing else plays, and two wizards who mean it.
+jobs.bliss = () => {
+  const { hump, air, out, bubble } = kit27();
+  // four beats of a calm heart, 66 a minute: two soft knocks far below, no click in either. A loop
+  { const L = 4 * 60 / 66, b = buf(L + .5), knock = (f, d, g) => mono(.42, t => (s => s + .30 * s * Math.abs(s) + .16 * Math.sin(TAU * 2 * f * t))(Math.sin(TAU * (f * t + 5 * (1 - Math.exp(-t * 16)) / 16))) * Math.exp(-t * d) * Math.min(1, t / .018) ** 2 * g);
+    for (let i = 0; i < 4; i++) { const t = i * L / 4 + .03; mix(b, lp(knock(47, 11, 1), 190), t, .9); mix(b, lp(knock(58, 15, .62), 210), t + .285, .9); }
+    save('effects/bliss_heart', wrap(b, L), .5, true); }
+  out('bliss_plop', .7, .4, b => { mix(b, bubble(520, .10), .0, .9); mix(b, bubble(300, .12), .06, .7); mix(b, air(.2, t => hump(t, 0, .02, .2), t => 1500, 1.2), 0, .4); });
+  // thousands of bubbles in a hurry, fewer and fewer
+  out('bliss_fizz', 4.2, .22, b => { mix(b, air(3.6, t => hump(t, 0, .35, 3.6) ** 1.5, t => 6200 - 900 * t, .8), .05, .35);
+    for (let i = 0; i < 620; i++) { const t = 3.7 * rnd() ** 1.5; mix(b, bubble(1500 + 3800 * rnd() ** 1.4, .012 + .022 * rnd()), .05 + t, .30 * rnd() * (1 - t / 4.4), rnd() * 1.3 - .65); }
+    for (let i = 0; i < 26; i++) mix(b, bubble(500 + 700 * rnd(), .04 + .05 * rnd()), .1 + 2.6 * rnd(), .22 * rnd(), rnd() - .5); });
+  // a breath out in A, voices without a word; it widens and is gone
+  out('hug_glow', 4.6, .30, b => { [[45, .7], [57, 1], [64, .8], [69, .55], [73, .5], [76, .28]].forEach(([m, g], i) => { for (const s of [-1, 1]) { const f = hz(m) * (1 + s * .0022); mix(b, mono(4.3, t => (Math.sin(TAU * f * t) + .22 * Math.sin(2 * TAU * f * t) + .08 * Math.sin(3 * TAU * f * t)) * hump(t, 0, .9 + .12 * i, 4.3) ** 1.4 * g), .02 * i, .3, s * (.2 + .1 * i)); } });
+    mix(b, air(3.2, t => hump(t, 0, .8, 3.2), t => 700 + 500 * hump(t, 0, 1, 3.2), .8), 0, .10); });
+};
 jobs[job]();

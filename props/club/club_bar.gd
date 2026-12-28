@@ -17,6 +17,8 @@ var _busy: bool = false
 @onready var _mug_home: ItemHome = %MugHome
 @onready var _joint_home: ItemHome = %JointHome
 @onready var _pipe_home: ItemHome = %PipeHome
+@onready var _bliss_home: ItemHome = %BlissHome
+@onready var _bliss: BlissDose = $Bliss
 @onready var _mug: Tankard = _mug_home.item as Tankard
 @onready var _joint: Joint = _joint_home.item as Joint
 @onready var _pour_spot: Node3D = %PourSpot
@@ -29,6 +31,7 @@ func _ready() -> void:
 	_keeper_use.interacted.connect(_ask)
 	_joint_home.returned.connect(_lay_out_joint)
 	_pipe_home.taken.connect(func() -> void: _talker.say_about(&"pipe"))
+	_bliss.interactable.interacted.connect(_talker.say_about.bind(&"bliss"))
 	_lay_out_joint()
 
 
@@ -38,7 +41,7 @@ func live(delta: float) -> void:
 
 ## Whether this belongs here, and stays when its holder leaves.
 func owns(home: ItemHome) -> bool:
-	return home == _mug_home or home == _joint_home or home == _pipe_home
+	return home == _mug_home or home == _joint_home or home == _pipe_home or home == _bliss_home
 
 
 func _ask() -> void:

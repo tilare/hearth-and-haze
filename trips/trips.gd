@@ -3,7 +3,7 @@ extends Node
 ## Everything that shows a trip reads Trips.amount() with the name of an effect.
 ##
 ## Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow,
-##   ripples, color_shift, warp, softness, sway, echo, warble, breakthrough.
+##   ripples, color_shift, warp, softness, sway, echo, warble, breakthrough, halo, swell, warmth.
 
 enum Stage { NONE, BUILD, PEAK, AFTERGLOW, SOBERING }
 
@@ -13,6 +13,9 @@ const SOBER_SECONDS: float = 2.0
 const WAVE_SECONDS: float = 45.0
 const WAVE_DEPTH: float = 0.18
 const MOST_BEHIND: float = 0.15
+## The parts of a wave (TripData.wave_rest) in which it rises and falls.
+const WAVE_RISE: float = 0.32
+const WAVE_FALL: float = 0.45
 const KEPT_LINE: String = "The Moon Caps are done. Your size is being kept for you at the door."
 ## Effects that shaders read as global uniforms called trip_<name>.
 const SHADER_EFFECTS: Array[StringName] = [&"cosmos", &"breathing", &"geometry", &"flow", &"ripples"]
@@ -23,6 +26,8 @@ var stage: Stage = Stage.NONE
 ## How strong the trip is right now, and how much afterglow there is, from 0 to 1.
 var strength: float = 0.0
 var afterglow: float = 0.0
+## How high the present wave stands, from 0 to 1, for trips that rest between them.
+var wave: float = 0.0
 ## Where a trip taken together leads, as Breakthrough.make_plan() has it. Empty when alone.
 var shared_plan: Dictionary = {}
 ## Somebody small is where they have to stay small, whatever happens to the trip: in the small
@@ -38,6 +43,11 @@ var keep_small: bool = false:
 
 ## Seconds into the current stage.
 var _elapsed: float = 0.0
+var _build_seconds: float = 0.0
+## When the last wave began and will end, and when the next is due, in seconds of the peak.
+var _wave_from: float = 0.0
+var _wave_to: float = 0.0
+var _wave_due: float = INF
 var _fade_from: float = 0.0
 var _glow_from: float = 0.0
 var _lines_said: int = 0
@@ -69,23 +79,33 @@ func _process(delta: float) -> void:
 	_keep_together()
 	match stage:
 		Stage.BUILD:
-			strength = smoothstep(0.0, 1.0, _elapsed / current.build_seconds)
-			if _elapsed >= current.build_seconds:
+			var risen: float = smoothstep(0.0, 1.0, _elapsed / _build_seconds)
+			strength = lerpf(_fade_from, 1.0, risen)
+			afterglow = _glow_from * (1.0 - risen)
+			wave = strength if current.wave_rest > 0.0 else 0.0
+			if _elapsed >= _build_seconds:
 				_enter(Stage.PEAK)
+				_begin_waves()
 				Events.trip_peaked.emit(current)
 		Stage.PEAK:
-			strength = 1.0 - WAVE_DEPTH * (0.5 - 0.5 * cos(_elapsed / WAVE_SECONDS * TAU))
+			if current.wave_rest > 0.0:
+				_roll_waves()
+				strength = lerpf(current.wave_rest, 1.0, wave)
+			else:
+				strength = 1.0 - WAVE_DEPTH * (0.5 - 0.5 * cos(_elapsed / WAVE_SECONDS * TAU))
 			if _elapsed >= current.peak_seconds:
 				_enter(Stage.AFTERGLOW)
 		Stage.AFTERGLOW:
 			var along: float = _elapsed / current.afterglow_seconds
 			strength = _fade_from * (1.0 - smoothstep(0.0, 0.7, along))
+			wave = minf(wave, strength)
 			afterglow = smoothstep(0.0, 0.4, along) * (1.0 - smoothstep(0.75, 1.0, along))
 			if along >= 1.0:
 				_finish()
 		Stage.SOBERING:
 			var left: float = 1.0 - smoothstep(0.0, 1.0, _elapsed / SOBER_SECONDS)
 			strength = _fade_from * left
+			wave = minf(wave, strength)
 			afterglow = _glow_from * left
 			if _elapsed >= SOBER_SECONDS:
 				_finish()
@@ -125,15 +145,37 @@ func peak_progress() -> float:
 
 ## Whether there is room for this trip. If not, says why.
 func offer(trip: TripData) -> bool:
-	if not is_active():
+	if not is_active() or takes_over(trip) or is_again(trip):
 		return true
 	Events.remarked.emit(trip.refusals.pick_random())
 	Events.happened.emit(&"trip_refused")
 	return false
 
 
+## Whether this one takes the place of the trip that is going on.
+func takes_over(trip: TripData) -> bool:
+	return is_active() and stage != Stage.SOBERING and current.id in trip.takes_over
+
+
+## Whether it wears off and may be taken again, to climb back up from where one is.
+func is_again(trip: TripData) -> bool:
+	return stage == Stage.AFTERGLOW and current == trip and trip.again_seconds > 0.0
+
+
 func begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void:
+	if is_again(trip):
+		_build_seconds = trip.again_seconds
+		_glow_from = afterglow
+		_together_since = 0
+		_enter(Stage.BUILD)
+		Events.trip_started.emit(trip)
+		return
+	if is_active() and current != trip:
+		_replace()
 	current = trip
+	_build_seconds = trip.build_seconds
+	_glow_from = 0.0
+	wave = 0.0
 	shared_plan = plan
 	_together_since = Time.get_ticks_msec() if together else 0
 	strength = 0.0
@@ -142,6 +184,42 @@ func begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> voi
 	_peak_reached = 0.0
 	_enter(Stage.BUILD)
 	Events.trip_started.emit(trip)
+
+
+## The trip that is going on ends, because another takes its place.
+func _replace() -> void:
+	var ended: TripData = current
+	stage = Stage.NONE
+	strength = 0.0
+	current = null
+	Events.trip_ended.emit(ended)
+	if keep_small and ended.effects.has(&"shrink"):
+		_held_line = ended.end_line
+
+
+## Something nice happened: the next wave comes now, or as soon as the last one is long enough ago.
+func hurry_wave() -> void:
+	if stage == Stage.PEAK and current.wave_rest > 0.0 and _elapsed > _wave_to:
+		_wave_due = minf(_wave_due, maxf(_elapsed, _wave_to + current.wave_gap))
+
+
+## The trip opens at its strongest, so the first wave is already falling.
+func _begin_waves() -> void:
+	if current.wave_rest <= 0.0:
+		return
+	var lasts: float = randf_range(current.wave_seconds.x, current.wave_seconds.y)
+	_wave_from = -lasts * WAVE_RISE
+	_wave_to = _wave_from + lasts
+	_wave_due = current.wave_every
+
+
+func _roll_waves() -> void:
+	if _elapsed >= _wave_due:
+		_wave_from = _elapsed
+		_wave_to = _elapsed + randf_range(current.wave_seconds.x, current.wave_seconds.y)
+		_wave_due = _elapsed + current.wave_every
+	var along: float = clampf(inverse_lerp(_wave_from, _wave_to, _elapsed), 0.0, 1.0)
+	wave = smoothstep(0.0, WAVE_RISE, along) * (1.0 - smoothstep(1.0 - WAVE_FALL, 1.0, along))
 
 
 ## Seconds since it was swallowed.
@@ -167,6 +245,7 @@ func start_over() -> void:
 	stage = Stage.NONE
 	strength = 0.0
 	afterglow = 0.0
+	wave = 0.0
 	current = null
 	_held_line = ""
 	keep_small = false
@@ -178,7 +257,7 @@ func skip_stage() -> void:
 	_together_since = 0
 	match stage:
 		Stage.BUILD:
-			_elapsed = current.build_seconds
+			_elapsed = _build_seconds
 		Stage.PEAK:
 			_elapsed = current.peak_seconds
 		Stage.AFTERGLOW:
@@ -204,6 +283,7 @@ func _finish() -> void:
 	stage = Stage.NONE
 	strength = 0.0
 	afterglow = 0.0
+	wave = 0.0
 	current = null
 	_update_shaders()
 	Events.trip_ended.emit(ended)

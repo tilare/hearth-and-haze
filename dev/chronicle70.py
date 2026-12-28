@@ -72,6 +72,7 @@ LINES = [
  (B, 'bouncer_passed', 'A guard of terrible size looked them up and down. Mostly up. Then he stood aside.', 'squeakeasy'),
  (B, 'club_danced', 'They were the tallest on the floor by a hat. It parted before them, chiefly for safety.', 'squeakeasy'),
  (B, 'club_song', 'The Wizard has been choosing the music somewhere. I hear it through the floor. It is {dreadful|growing on me}.', 'squeakeasy'),
+ (B, 'bliss_taken', 'The Wizard has just told me that I have a wonderful spine. I am {a professional|blushing at page forty}.', 'bliss_bombs'),
  (B, 'danced', 'They danced. It was {graceful|brave}.', 'danced'),
  (B, 'picture', 'The bedsheet told a story with moving pictures. I am not jealous. It has no smell.', 'moving_pictures'),
  (B, 'recital', 'Four songs in one sitting! The audience was a cat, but still.', 'lullaby'),

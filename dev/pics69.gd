@@ -19,6 +19,7 @@ const T := {
 	"train_called": ["props/railway.tscn", "@train", 140, 16, "", ""], "dressed": ["props/wardrobe.tscn", "Visual", 22, 6, "", "wardrobe"], "mirror_frame": ["props/mirror.tscn", "Visual/Frame,Visual/HatAndCloak", 12, 4, "", ""], "polite_glass": ["props/hourglass.tscn", "Visual", 20, 10, "Visual/Foot,Visual/SandGlow,Visual/Sparkle", ""],
 	"lullaby": ["props/fireplace.tscn", "Visual", 18, 8, "", "hearth", 0, 1.62], "raven2": ["props/raven_perch.tscn", "Raven/Model", -50, 4, "", "caw"], "toad2": ["props/toad.tscn", "Visual/Torso,Visual/Head", -25, 12, "", ""], "unfinished_nap": ["props/hammock.tscn", "Visual", 30, 14, "", ""],
 	"crystals": ["props/crystals.tscn", "Visual", 12, 14, "", ""], "records": ["props/record_player.tscn", "Visual", 25, 12, "", "records"], "moving_pictures": ["props/magic_lantern.tscn", "Visual/Model,Visual/Panes,Visual/Lens", 40, 5, "", "", 0, .62],
+	"bliss_bombs": ["items/bliss_glass.tscn", ".", 28, 14, "", "bliss"],
 	"squeakeasy": ["", "@mouse_dj", 24, 6, "", ""],
 	"danced": ["", "@dance", 200, 4, "", ""], "other": ["", "@bust", 192, 4, "", ""], "note_a": ["", "@note_pair", 12, 0, "", ""], "note_b": ["", "@note_eighth", 12, 0, "", ""], "note_c": ["", "@note_clef", 12, 0, "", ""], "lute": ["items/lute.tscn", ".", 25, 5, "Hand", ""],
 }
@@ -56,7 +57,7 @@ func _initialize() -> void:
 		for t in shown: var up: Node = t; while up != vp: up.show(); up = up.get_parent()
 		for n in s.find_children("*TripHum*", "", true, false) + s.find_children("Own", "", true, false): n.hide()
 		var b := AABB(); var first := true
-		for t in shown: for m in meshes(t): if m.is_visible_in_tree() and m.mesh: m.layers = 1; var g: AABB = m.global_transform * m.mesh.get_aabb(); b = g if first else b.merge(g); first = false
+		for t in shown: for m in meshes(t): if m.is_visible_in_tree() and m.mesh and m.name != "Drink": m.layers = 1; var g: AABB = m.global_transform * m.mesh.get_aabb(); b = g if first else b.merge(g); first = false
 		if q.size() > 6: b = AABB(b.position + Vector3(0, q[6], 0), Vector3(b.size.x, q[7], b.size.z))
 		var c := Camera3D.new(); vp.add_child(c); c.make_current(); c.fov = 22; c.near = .01; c.far = 500; var r := b.size.length() * .5
 		c.global_transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(-float(q[3])), deg_to_rad(yaw), 0)), b.get_center()); c.global_position += c.global_basis.z * r / sin(deg_to_rad(11)) * 1.05
@@ -72,6 +73,10 @@ func setup(name: String, s: Node, what: String) -> void:
 				for p in [["form", 1.0], ["dissolve", 0.0], ["age", 3.0], ["thickness", 190.0], ["tint", Color(what.get_slice(":", 1))]]: k.set_shader_parameter(p[0], p[1])
 	if name == "tea": s.fill = .9
 	if name == "leapfrog": for m in meshes(s): if m.material_override: m.material_override.set_shader_parameter("hoop_a", Vector2(-.13, .68)); m.material_override.set_shader_parameter("hoop_b", Vector2(.13, 1.3))
+	if kind == "bliss":
+		s.shape = &"star"; s.mixed = 1.0; s.fizz = .9; s._liquid.set_shader_parameter("dyed", 1.0); s._liquid.set_shader_parameter("fizz", .9)
+		for t in [["heart", Vector3(-.052,.012,.030), Vector3(-72,10,0)], ["star", Vector3(.052,.014,.036), Vector3(-66,-15,0)], ["cat", Vector3(.004,.012,.062), Vector3(-70,20,0)]]:
+			var m := MeshInstance3D.new(); m.mesh = load("res://assets/models/wizard_props/bliss_%s.res" % t[0]); m.position = t[1]; m.rotation_degrees = t[2]; m.scale = Vector3.ONE * 1.0; s.add_child(m)
 	if kind == "beer": s.fill = 1.0; s.set("foam", 1.0)
 	if kind == "bloom": s.process_mode = 0; s.growth = 1.0; s._bloomed = true; s.set("moisture", 1.0); s.set("water", .8); s.set("mood", 1.0)
 	if kind == "caw": s.get_node("Raven/Model/Head/LowerBeak").rotation.x += .45; s.get_node("Raven/Model/Head").rotation.x -= .15

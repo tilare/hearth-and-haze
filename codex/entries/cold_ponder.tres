@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"cold_ponder"
 chapter = 2
-order = 15
+order = 18
 note_of = &"orb"
 text = "Asked with the fire out, it said more. We let it keep most of it."
 trigger = &"vision:any"

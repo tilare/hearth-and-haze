@@ -13,6 +13,8 @@ uniform float toad = 0.0;
 uniform float glow = 0.0;
 /// Whoever took Star Tincture has the sky in their eyes, for everybody to see.
 uniform float stars = 0.0;
+/// Pupils so large that hardly any iris is left.
+uniform float wide = 0.0;
 #include "res://player/wizard/wizard_arriving.gdshaderinc"
 
 void vertex() {
@@ -49,6 +51,7 @@ vec3 night(vec2 p, float far, float turn) {
 }
 
 void fragment() {
+	float pupil = mix(pupil_reach, iris_reach * 0.86, wide);
 	vec2 p = (UV - 0.5) * 2.0;
 	p.y = -p.y;
 	float far = length(p);
@@ -67,14 +70,14 @@ void fragment() {
 	color = mix(color, vec3(0.42, 0.01, 0.02), red * vein * 0.9);
 	// The iris: rays, darker at the rim.
 	float ray = 0.5 + 0.5 * sin(turn * 34.0 + sin(turn * 9.0) * 2.0);
-	vec3 inner = mix(iris * 1.35, iris * 0.62, smoothstep(pupil_reach, iris_reach, far));
+	vec3 inner = mix(iris * 1.35, iris * 0.62, smoothstep(pupil, iris_reach, far));
 	inner *= 0.88 + 0.22 * ray;
 	inner = mix(inner, iris * 0.18, smoothstep(iris_reach - 0.035, iris_reach, far));
 	inner *= mix(vec3(1.0), vec3(1.0, 0.62, 0.55), red);
 	inner *= mix(vec3(1.0), vec3(0.95, 0.35, 0.25), red * smoothstep(0.6, 1.0, far / iris_reach));
 	color = mix(inner, color, smoothstep(iris_reach - edge, iris_reach + edge, far));
 	vec2 lying = p * vec2(mix(1.0, 0.72, toad), mix(1.0, 2.4, toad));
-	float black = 1.0 - smoothstep(pupil_reach - edge, pupil_reach + edge, length(lying));
+	float black = 1.0 - smoothstep(pupil - edge, pupil + edge, length(lying));
 	color = mix(color, vec3(0.012, 0.008, 0.016), black);
 	vec3 shine = vec3(0.0);
 	if (stars > 0.0) {

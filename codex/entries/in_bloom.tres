@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_entry")
 id = &"in_bloom"
-chapter = 2
-order = 16
+chapter = 4
+order = 11
 title = "The Plant"
 riddle = "It drinks, it sulks, it listens to records. Be kind to it for a whole day and do not mention it."
 text = "It bloomed. The Wizard stood in front of it for some time and then apologized for things that they had not done yet."

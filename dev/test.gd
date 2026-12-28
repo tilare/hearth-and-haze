@@ -30,7 +30,7 @@ func run() -> void:
 				if j: Input.action_press("jump")
 				await ticks(150)
 				Input.action_release("jump")
-				worstb = maxf(worstb, minf(Vector2(pl.position.x, pl.position.z+5.9).length(), Vector2(pl.position.x+4.73, pl.position.z+7.123).length()+.95))
+				worstb = maxf(worstb, minf(Vector2(pl.position.x, pl.position.z+5.9).length(), Vector2(pl.position.x+4.73, pl.position.z+7.123).length()+.96))
 				if pl.position.y < -.3: ok(false, "fell off balcony at %d" % d)
 		ok(worstb < 3.05, "balcony limit holds, max radius %.2f" % worstb)
 	if part == "moves":
@@ -94,7 +94,7 @@ func run() -> void:
 				await ticks(1)
 				if a.enabled and (seen.is_empty() or seen[-1] != a.id): ok(false, "E did not trigger %s, seen %s, looking at %s from %s" % [a.id, str(seen[-1]) if seen else "", str(pl.get_node("Head/Camera/Interactor").focused), str(pl.position)])
 			pl.respawn(); await ticks(300 if a.id in [&"record_player", &"keg"] else 60); root.get_node("Events").put_away_requested.emit(); await ticks(70); if root.get_node("Trips").is_active(): root.get_node("Events").sober_requested.emit(); await ticks(150)
-		ok(list.size() == 95, "95 interactables, found %d" % list.size())
+		ok(list.size() == 96, "95 interactables, found %d" % list.size())
 		# pause
 		var ev := InputEventAction.new(); ev.action = "pause"; ev.pressed = true; root.push_input(ev); await process_frame
 		ok(paused and main.get_node("PauseMenu").visible, "Esc pauses")

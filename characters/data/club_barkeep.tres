@@ -66,55 +66,75 @@ text = "Smoke rings go toward the lights, please. They like it."
 
 [sub_resource type="Resource" id="l12"]
 script = ExtResource("1")
+topic = &"bliss"
+text = "Fizzers. One glass, one fizzer. The toad ones are not made of toad. I asked."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "Sip it. Then go and stand near something warm. That will be everything."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "The shape does nothing. The arguments about the shape have been terrible."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "Bring the glass back when you love it less."
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("1")
 topic = &"full"
 text = "You have one. I admire the ambition."
 
-[sub_resource type="Resource" id="l13"]
+[sub_resource type="Resource" id="l17"]
 script = ExtResource("1")
 topic = &"full"
 text = "That one is still full. Drink, then talk."
 
-[sub_resource type="Resource" id="l14"]
+[sub_resource type="Resource" id="l18"]
 script = ExtResource("1")
 topic = &"chat"
 text = "The bottles? Colored water, mostly. One is not. I lost track."
 
-[sub_resource type="Resource" id="l15"]
+[sub_resource type="Resource" id="l19"]
 script = ExtResource("1")
 topic = &"chat"
 text = "Thirty years behind this counter. It is made of dominoes. I am waiting for the obvious."
 
-[sub_resource type="Resource" id="l16"]
+[sub_resource type="Resource" id="l20"]
 script = ExtResource("1")
 topic = &"chat"
 text = "I water the plants with what is left. We have no plants any more."
 
-[sub_resource type="Resource" id="l17"]
+[sub_resource type="Resource" id="l21"]
 script = ExtResource("1")
 topic = &"chat"
 text = "The one with the hat like a lampshade? That is a lampshade."
 
-[sub_resource type="Resource" id="l18"]
+[sub_resource type="Resource" id="l22"]
 script = ExtResource("1")
 topic = &"chat"
 text = "You can take it to the sofa. Do not take it to the beans."
 
-[sub_resource type="Resource" id="l19"]
+[sub_resource type="Resource" id="l23"]
 script = ExtResource("1")
 topic = &"chat"
 text = "Tips are in buttons. The floor is paid off by spring."
 
-[sub_resource type="Resource" id="l20"]
+[sub_resource type="Resource" id="l24"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Last orders! No. I just like saying it."
 
-[sub_resource type="Resource" id="l21"]
+[sub_resource type="Resource" id="l25"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Same again for the frog."
 
-[sub_resource type="Resource" id="l22"]
+[sub_resource type="Resource" id="l26"]
 script = ExtResource("1")
 topic = &"idle"
 text = "If anybody has lost a tail, it is behind the bar."
@@ -138,4 +158,4 @@ pitch = 1.45
 volume_db = -8
 pace = 6.5
 chattiness = 0
-lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22")])
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26")])

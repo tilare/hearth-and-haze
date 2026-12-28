@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"sobered"
 chapter = 2
-order = 12
+order = 15
 title = "The Bell"
 riddle = "When it is all a bit much, ask the small brass one to say its only word."
 text = "One ring, and The Wizard was entirely present. It was described as “loud in here”. There was no sound."

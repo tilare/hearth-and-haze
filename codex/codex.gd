@@ -30,7 +30,8 @@ extends Node
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,
 ##   chess_draw (a match on the chessboard, for whoever did it),
 ##   bouncer_passed, club_entered, club_danced, club_song (one's own, on the DJ's list), size_kept (the Moon Caps ended
-##   in there; all five: the club of the mice).
+##   in there; all five: the club of the mice),
+##   bliss_taken, bliss_again (a Bliss Bomb, down to the last gulp), hugged (somebody who took one as well).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_coming (on its way in), raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,

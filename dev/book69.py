@@ -51,11 +51,13 @@ BOOK = [
  ('star_tincture', 'Star Tincture', 'There is a night kept in glass. It does not mind being let out.', 'The roof resigned. The Wizard lay on the floor and thanked several stars by name. They were the wrong names.', 'trip:star_tincture', {}),
  ('prism_tabs', 'Prism Tabs', 'A tin that hums in a color. Its contents are flat. Nothing else will be.', 'The rug went out with the tide. The Wizard spent an hour apologizing to a corner for not noticing it sooner.', 'trip:prism_tabs', {}),
  ('toad_venom', 'Toad Venom', 'Earn the regard of the fat philosopher. Accept what is offered. Sit down before it is offered twice.', 'The room opened like an eye and I went through it. I was told everything. I wrote it down. The page says: soup.', 'trip:toad_venom', {}),
+ ('bliss_bombs', 'Bliss Bombs', 'A glass of water, waiting for something with a shape to jump into it. You will not find it on the table.', 'It fizzed. The Wizard drank it, went very quiet, and then told a tankard how warm it was. The tankard was warm.', 'trip:bliss_bombs', {}),
+  ('bliss_again', 'Had another, so that the first one would not be lonely.', 'bliss_again', {}),
+  ('hugged', 'Hugged somebody, with both arms and all of the hat.', 'hugged', {}),
  ('sobered', 'The Bell', 'When it is all a bit much, ask the small brass one to say its only word.', 'One ring, and The Wizard was entirely present. It was described as “loud in here”. There was no sound.', 'sobered', dict(tally=('Times it was needed', 'sobered'))),
   ('needless_bell', 'Rung once while perfectly sober. The bell checked twice.', 'sobered_for_nothing', {}),
  ('orb', 'The Orb', 'Something round has been waiting for you to look at it properly.', 'The Wizard pondered the orb. The orb, for its part, had been pondering The Wizard for some time, and has notes.', 'vision:any', {}),
   ('cold_ponder', 'Asked with the fire out, it said more. We let it keep most of it.', 'vision:any', dict(needs=['fire_out'])),
- ('in_bloom', 'The Plant', 'It drinks, it sulks, it listens to records. Be kind to it for a whole day and do not mention it.', 'It bloomed. The Wizard stood in front of it for some time and then apologized for things that they had not done yet.', 'plant_bloomed', {}),
 ], [ # ---------------- The Sky
  ('the_idle_king', 'The Idle King', 'Seven stars have been sitting down since before there were chairs.', 'He has ruled the winter sky for an age without once getting up. The Wizard calls him an influence.', 'constellation:the_idle_king', {}),
  ('the_ascending_toad', 'The Ascending Toad', 'Wide, low, and higher than it has any right to be.', 'I showed this page to the toad. It looked at it for a long time, and then asked who else knew.', 'constellation:the_ascending_toad', {}),
@@ -78,6 +80,7 @@ BOOK = [
   ('keepsakes_all', 'Eight of them now. The water has written. It is underlined twice.', 'keepsakes_all', {}),
  ('bottle_ship', 'The S.S. Unlikely', 'A ship is under way and will never arrive. It could use some breath.', 'The Wizard blew against the bottle, and it gathered speed. Its captain writes everything down. In there, that is most of the job.', 'ship_blown', {}),
   ('bottle_whale', 'Something came up beside it, breathed, and went back down.', 'bottle_whale', {}),
+ ('in_bloom', 'The Plant', 'It drinks, it sulks, it listens to records. Be kind to it for a whole day and do not mention it.', 'It bloomed. The Wizard stood in front of it for some time and then apologized for things that they had not done yet.', 'plant_bloomed', {}),
 ], [ # ---------------- Curiosities
  ('jar_universe', 'Some Night, Bottled', 'Between the bell and the hammock stands a jar. Whatever is in it was not pickled.', 'One universe, lightly used. The Wizard tapped on the glass, and there was a star more than before.', 'star_made', {}),
   ('sky_tapped', "Tapped on a very small sky. Something then tapped on ours.", 'sky_tapped', {}),

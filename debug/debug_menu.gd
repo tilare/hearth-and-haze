@@ -90,6 +90,7 @@ func _build() -> void:
 	for trip: TripData in Trips.all:
 		_add_button(trip.title, Trips.begin.bind(trip))
 	_add_button("Next trip stage", Trips.skip_stage)
+	_add_button("Next wave of the trip", Trips.hurry_wave)
 	_add_button("Bring the venom", func() -> void: Events.venom_given.emit(player.global_position))
 
 	_add_section("Characters")

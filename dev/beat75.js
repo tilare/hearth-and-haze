@@ -1,5 +1,5 @@
 // the ear of the club against made-up songs: node dev/beat75.js
-const fs=require('fs'); const src=fs.readFileSync(__dirname+'/../props/club/club_page.gd','utf8'); const ear=src.split('const EAR: String = """')[1].split('"""')[0];
+const fs=require('fs'); const src=fs.readFileSync(__dirname+'/../props/lantern_picture.gd','utf8'); const ear=src.split('const EAR: String = """')[1].split('"""')[0];
 global.window={}; window.top=window; global.setInterval=()=>{}; eval(ear); let bad=0;
 let seed=1; const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const song=(bpm,shift,make,noise)=>{ const o=[]; let t=100.3; while(t<112.3){ const b=(t-shift)*bpm/60; o.push([t,Math.max(make(b),0)+noise*R()]); t+=.012+.008*R(); } return o; };

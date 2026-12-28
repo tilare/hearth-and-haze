@@ -1,5 +1,5 @@
 # How the slim wizard's own hands hold things, a.jpg (own view) and b.jpg, c.jpg (close up from five sides): own59.sh [names]
-cd "$(dirname "$0")" || exit 1; n=${*:-Tankard Teacup LongPipe Joint WateringCan FishingRod Letter Lute wand book}; rm -f s9_ow_*
+cd "$(dirname "$0")" || exit 1; n=${*:-Tankard Teacup BlissGlass LongPipe Joint WateringCan FishingRod Letter Lute wand book}; rm -f s9_ow_*
 printf 'own59 %s\n' $n | SHOT=shot59 AT_ONCE=5 SIZE=1280x720 bash snap.sh; grep -h "^STRAIN" sh?.txt sh??.txt 2>/dev/null
 python - $n <<'P'
 import sys,os

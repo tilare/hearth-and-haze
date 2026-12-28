@@ -15,12 +15,16 @@ func _ready() -> void:
 	var compositor: Compositor = Compositor.new()
 	compositor.compositor_effects = [_trails]
 	camera.compositor = compositor
+	add_child(MusicPulse.new())
+	add_child(Warmth.new(get_parent() as Player, camera.get_node(^"Hands") as Hands, camera.get_node(^"Wand/Grip") as Node3D))
 
 
 func _process(delta: float) -> void:
 	_trails.enabled = Trips.amount(&"trails") > 0.01
 	_trails.strength = Trips.amount(&"trails")
 	_trails.frame_seconds = delta
+	# Without the wrong colors a trail keeps its own, and is gone sooner.
+	_trails.turns = Trips.current != null and Trips.current.effects.has(&"color_shift")
 	visible = Trips.is_active()
 	if not visible:
 		return
@@ -28,6 +32,10 @@ func _process(delta: float) -> void:
 	_material.set_shader_parameter("tint", Color.WHITE.lerp(Trips.current.tint, level))
 	_material.set_shader_parameter("softness", Trips.amount(&"softness"))
 	_material.set_shader_parameter("color_shift", Trips.amount(&"color_shift"))
+	_material.set_shader_parameter("warmth", pow(Trips.amount(&"warmth"), 0.7))
+	_material.set_shader_parameter("swell", Trips.amount(&"swell") * MusicPulse.swell)
+	_material.set_shader_parameter("sway", Settings.head_sway)
+	_material.set_shader_parameter("pale", 1.0 if Trips.current.wave_rest > 0.0 else 0.0)
 	_material.set_shader_parameter("warp", Trips.amount(&"warp"))
 	# The room folds in on itself just before it opens.
 	_material.set_shader_parameter("fold", smoothstep(0.08, 0.5, Trips.amount(&"breakthrough")))

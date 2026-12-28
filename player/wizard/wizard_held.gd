@@ -13,6 +13,7 @@ const CHEST: Vector3 = Vector3(0.0, 1.30, 0.0)
 const AT: Dictionary[StringName, Array] = {
 	&"Tankard": [Vector3(0.02, -0.34, -0.37), Vector3(4.0, -30.0, 0.0)],
 	&"Teacup": [Vector3(0.05, -0.27, -0.35), Vector3(4.0, -10.0, 0.0)],
+	&"BlissGlass": [Vector3(0.07, -0.29, -0.35), Vector3(4.0, 0.0, 0.0)],
 	&"LongPipe": [Vector3(0.13, -0.18, -0.21), Vector3(-10.0, -10.0, 0.0)],
 	&"Joint": [Vector3(0.13, -0.16, -0.375), Vector3(-4.0, 74.0, 0.0)],
 	&"Letter": [Vector3(-0.02, -0.16, -0.395), Vector3(-46.0, -7.0, -3.0)],
@@ -31,10 +32,12 @@ const USED: Dictionary[StringName, Array] = {
 const SIPPED: Dictionary[StringName, Array] = {
 	&"Tankard": [Vector3(40.0, -22.0, 0.0), Vector3(0.0, 0.155, 0.060)],
 	&"Teacup": [Vector3(38.0, -14.0, 0.0), Vector3(0.0, 0.094, 0.052)],
+	&"BlissGlass": [Vector3(38.0, 0.0, 0.0), Vector3(0.0, 0.118, 0.037)],
 	&"LongPipe": [Vector3(-12.0, -20.0, 0.0), Vector3(0.0, 0.0, 0.0)],
 	&"Joint": [Vector3(-15.0, 27.0, 0.0), Vector3(0.0, 0.0, -0.006)],
 }
 ## How much further a cup tips as it empties.
+const CUPS: Array[StringName] = [&"Tankard", &"Teacup", &"BlissGlass"]
 const TIPS_ON: float = 34.0
 ## The wand's own movements are made for the player's eyes. How much of them is left, and from where.
 const FLICK: float = 0.80
@@ -168,7 +171,7 @@ func _place(motion: WizardMotion) -> Transform3D:
 		if SIPPED.has(kind):
 			var sip: Array = SIPPED[kind]
 			var degrees: Vector3 = sip[0]
-			if kind == &"Tankard" or kind == &"Teacup":
+			if kind in CUPS:
 				degrees.x += TIPS_ON * (1.0 - left)
 			used = motion.lips() * FACING * _turned(Vector3.ZERO, degrees) * Transform3D(Basis.IDENTITY, -(sip[1] as Vector3) * SCALE)
 		elif USED.has(kind):

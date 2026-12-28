@@ -11,10 +11,11 @@ layout(push_constant, std430) uniform Settings {
 	vec2 size;
 	float strength;
 	float seconds;
+	float hue;
+	float fade;
+	vec2 unused;
 } settings;
 
-const float FADE_PER_SECOND = 2.1;
-const float HUE_PER_SECOND = 3.4;
 const float THRESHOLD = 1.3;
 const float BRIGHTEST = 1.1;
 
@@ -30,7 +31,7 @@ void main() {
 	}
 	vec4 color = imageLoad(color_image, at);
 	vec3 memory = imageLoad(trail_image, at).rgb;
-	memory = max(turn_hue(memory, HUE_PER_SECOND * settings.seconds), 0.0) * exp(-FADE_PER_SECOND * settings.seconds);
+	memory = max(turn_hue(memory, settings.hue * settings.seconds), 0.0) * exp(-settings.fade * settings.seconds);
 	float peak = max(color.r, max(color.g, color.b));
 	vec3 light = color.rgb / max(peak, 0.001) * clamp(peak - THRESHOLD, 0.0, BRIGHTEST);
 	memory = max(memory, light);

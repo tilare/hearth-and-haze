@@ -6,6 +6,7 @@ extends Node
 ## at the same time, and whoever comes in late comes in the middle of something. They only
 ## really play while somebody could hear them.
 
+const GROUP: StringName = &"club_beat"
 const TRACKS_DIR: String = "res://props/club/tracks"
 const BUS: StringName = &"Club"
 ## The end of one piece lies over the beginning of the next for this long.
@@ -53,6 +54,7 @@ var _song_bpm: float = USUAL_BPM
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	var files: PackedStringArray = ResourceLoader.list_directory(TRACKS_DIR)
 	files.sort()
 	for file: String in files:

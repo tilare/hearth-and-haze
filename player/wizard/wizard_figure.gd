@@ -133,14 +133,15 @@ func dress() -> void:
 
 
 ## What trips and smoke do to somebody, from 0 to 1. The night on the robe comes by itself. `stars` are those
-## in the eyes of whoever took Star Tincture.
-func show_state(faces: float, cosmos: float, red: float, stars: float = 0.0) -> void:
+## in the eyes of whoever took Star Tincture, `bliss` opens the pupils of whoever took a Bliss Bomb.
+func show_state(faces: float, cosmos: float, red: float, stars: float = 0.0, bliss: float = 0.0) -> void:
 	# The mirror never shows more than about half of it: beyond that, the breakthrough hides everything.
 	cloth.set_shader_parameter("toad", smoothstep(0.05, 0.6, faces))
 	eyes.set_shader_parameter("toad", faces)
 	eyes.set_shader_parameter("glow", cosmos)
 	eyes.set_shader_parameter("red", red)
 	eyes.set_shader_parameter("stars", stars)
+	eyes.set_shader_parameter("wide", smoothstep(0.0, 0.5, bliss))
 
 
 ## On the hat, from 0 (nothing there) to 1.

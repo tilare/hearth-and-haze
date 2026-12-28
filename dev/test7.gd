@@ -12,12 +12,12 @@ func run() -> void:
 	print("FAILS ", fails); quit()
 
 func t_course() -> void:
-	ok(T.all.size() == 4 and not T.is_active(), "four trips, none running")
-	var known := ["shrink","fungi","cosmos","stardust","breathing","faces","humming","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough"]; var bad := []
+	ok(T.all.size() == 5 and not T.is_active(), "five trips, none running")
+	var known := ["shrink","fungi","cosmos","stardust","breathing","faces","humming","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough","halo","swell","warmth"]; var bad := []
 	for t in T.all:
 		for k in t.effects: if not str(k) in known: bad.append(k)
 		if (t.lines.is_empty() and not t.effects.has(&"breakthrough")) or t.refusals.size() < 2 or t.sound == null or t.sound.loop_end <= t.sound.loop_begin: bad.append(t.id)
-		if absf(t.seconds() - (225 if t.id == &"toad_venom" else 300)) > 1: bad.append("length")
+		if absf(t.seconds() - {&"toad_venom": 225, &"bliss_bombs": 360}.get(t.id, 300)) > 1: bad.append("length")
 	ok(bad.is_empty(), "data complete, five minutes each %s" % str(bad))
 	# the whole thing in real time, without skipping
 	use("ApothecaryTable", "StarTincture"); await secs(.5); ok(not T.is_active(), "not before it is swallowed"); await secs(1.0); ok(T.is_active() and str(T.current.id) == "star_tincture", "swallowed"); ok(by("star_tincture").taken_line in said, "taken line")

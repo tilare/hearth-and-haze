@@ -7,6 +7,8 @@ extends Node3D
 ## It only decides what the body does; WizardMotion works out how.
 
 const GROUP: StringName = &"reflection"
+## Robes with cloth hanging down the back.
+const MANTLES: Array[StringName] = [&"Walk", &"Night"]
 const EYE_HEIGHT: float = 1.6
 ## How quickly it copies the player, sober and with everything the cellar offers.
 const PROMPT: float = 45.0
@@ -57,6 +59,9 @@ var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _body_yaw: float = 0.0
 ## From standing to the seat, and the last place in it.
+## In somebody's arms, the body faces them.
+var _embraces: bool = false
+var _embrace_yaw: float = 0.0
 var _settled: float = 0.0
 var _seat_at: Transform3D
 var _seat: Seat
@@ -106,7 +111,7 @@ func _process(delta: float) -> void:
 		book = others.book
 	_choose_things()
 	# The arms the player sees wear the same clothes, so this goes on without the mirror.
-	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness, state.stars)
+	_figure.show_state(_toad(), Trips.amount(&"cosmos"), state.redness, state.stars, state.bliss)
 	_copy_player(delta)
 	_follow_emote()
 	_figure.visible = watched
@@ -135,6 +140,19 @@ func figure() -> WizardFigure:
 ## How it moves.
 func motion() -> WizardMotion:
 	return _motion
+
+
+## Puts the arms around whoever stands in that direction, which is `other`.
+func embrace(yaw: float, other: Reflection) -> void:
+	_motion.hugs_mantle = other.figure().robe in MANTLES
+	_embraces = true
+	_embrace_yaw = yaw
+	if watched:
+		_motion.act(&"hug")
+
+
+func let_go() -> void:
+	_embraces = false
 
 
 ## A visitor's clothes.
@@ -206,6 +224,8 @@ func _copy_player(delta: float) -> void:
 	elif not state.walking or Vector2(state.velocity.x, state.velocity.z).length() < WALKS_ABOVE * state.size:
 		var turned: float = angle_difference(_body_yaw, _yaw)
 		goal = _body_yaw + turned - clampf(turned, -NECK_TURN, NECK_TURN) * 0.6
+	if _embraces:
+		goal = _embrace_yaw
 	_body_yaw = lerp_angle(_body_yaw, goal, 1.0 - exp(-TURN_RATE * delta))
 
 

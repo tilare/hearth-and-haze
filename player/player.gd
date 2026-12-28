@@ -83,6 +83,11 @@ const GET_UP_SECONDS: float = 0.8
 const LEAN_SECONDS: float = 0.55
 const STRIDE: float = 1.45
 const NORMAL_FOV: float = 75.0
+## In somebody's arms the eyes come to rest over their shoulder.
+const EMBRACE_RATE: float = 5.0
+const EMBRACE_SPEED: float = 1.6
+const NESTLE: Vector3 = Vector3(0.09, 0.04, 0.03)
+const NESTLE_PITCH: float = -0.12
 ## Lounging slowly narrows the view, like settling in.
 const LOUNGE_FOV: float = 68.0
 
@@ -106,6 +111,11 @@ var slim: bool = false
 ## Height of the water the feet are in, set by whatever holds the water.
 var water_level: float = -INF
 
+## In somebody's arms: where to stand and which way to face, and how much of it is there.
+var _embraced: bool = false
+var _embrace_at: Vector3
+var _embrace_yaw: float = 0.0
+var _embrace: float = 0.0
 var _bob_phase: float = 0.0
 var _bob_strength: float = 0.0
 var _spawn: Transform3D
@@ -181,7 +191,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# The mouse moves the quill then.
 	if _reading:
 		return
-	if state == State.WALKING or state == State.SEATED:
+	if (state == State.WALKING or state == State.SEATED) and not _embraced:
 		var turn: Vector2 = motion.relative * MOUSE_SENSITIVITY * Settings.mouse_sensitivity
 		_head.rotation.y = wrapf(_head.rotation.y - turn.x, -PI, PI)
 		_head.rotation.x = clampf(_head.rotation.x - turn.y, -MAX_PITCH, MAX_PITCH)
@@ -193,6 +203,9 @@ func _physics_process(delta: float) -> void:
 	_update_size(delta)
 	_update_height()
 
+	if _embraced:
+		_lean_in_arms(delta)
+		return
 	if _climb_over > 0.0:
 		_climb(delta)
 		return
@@ -243,6 +256,10 @@ func _process(delta: float) -> void:
 		_rising = 1.0 if adrift else move_toward(_rising, 0.0, delta * 0.3)
 		var rate: float = lerpf(CROUCH_RATE, ADRIFT_RATE, _rising)
 		_head.position.y = lerpf(_head.position.y, _eye_height(), 1.0 - exp(-rate * delta))
+		if _embraced:
+			var settles: float = 1.0 - exp(-EMBRACE_RATE * delta)
+			_head.rotation.y = lerp_angle(_head.rotation.y, _embrace_yaw - global_rotation.y, settles)
+			_head.rotation.x = lerpf(_head.rotation.x, NESTLE_PITCH, settles)
 	elif lean_in:
 		_update_leaning(delta)
 	else:
@@ -392,6 +409,29 @@ func get_up() -> void:
 	_start_move(State.GETTING_UP)
 	seat.occupied = false
 	Events.seated_changed.emit(null)
+
+
+## Stands there and faces that way until let go of.
+func embrace(at: Vector3, yaw: float) -> void:
+	_embraced = true
+	_embrace_at = at
+	_embrace_yaw = yaw
+	crouching = false
+
+
+func let_go() -> void:
+	_embraced = false
+
+
+func is_embraced() -> bool:
+	return _embraced
+
+
+func _lean_in_arms(delta: float) -> void:
+	var way: Vector3 = (_embrace_at - global_position) * EMBRACE_RATE
+	way = Vector3(way.x, 0.0, way.z).limit_length(EMBRACE_SPEED * size)
+	velocity = Vector3(way.x, 0.0 if is_on_floor() else velocity.y - _gravity * _tiny_scale(TINY_GRAVITY) * delta, way.z)
+	move_and_slide()
 
 
 ## Moves the eyes close to something while the body stays put.
@@ -696,5 +736,7 @@ func _update_bob(delta: float) -> void:
 	var strength: float = smoothstep(0.0, 1.0, _bob_strength) * size
 	_camera.position = Vector3(side * BOB_WIDTH, -side * side * BOB_HEIGHT, 0.0) * strength
 	_camera.position += emotes().shift * size
+	_embrace = move_toward(_embrace, 1.0 if _embraced else 0.0, delta * 1.3)
+	_camera.position += NESTLE * smoothstep(0.0, 1.0, _embrace) * size
 	if Settings.head_bob:
 		_camera.position.y += _dip * size

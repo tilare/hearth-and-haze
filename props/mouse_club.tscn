@@ -47,12 +47,20 @@
 [ext_resource type="PackedScene" path="res://items/joint.tscn" id="45_joint"]
 [ext_resource type="Resource" path="res://pipeweed/widows_plum.tres" id="46_widows_plum"]
 [ext_resource type="PackedScene" path="res://items/long_pipe.tscn" id="47_long_pipe"]
-[ext_resource type="Script" path="res://props/beer_tap.gd" id="48_beer_tap"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="49_keg_tap"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="50_keg_handle"]
-[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="51_beer_stream"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cargo_marble.res" id="52_cargo_marble"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_pour.wav" id="53_beer_pour"]
+[ext_resource type="PackedScene" path="res://items/bliss_glass.tscn" id="48_bliss_glass"]
+[ext_resource type="Script" path="res://trips/bliss_dose.gd" id="49_bliss_dose"]
+[ext_resource type="Resource" path="res://trips/data/bliss_bombs.tres" id="50_bliss_bombs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_bowl.res" id="51_bliss_bowl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_pile.res" id="52_bliss_pile"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_star.res" id="53_bliss_star"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_plop.wav" id="54_bliss_plop"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_fizz.wav" id="55_bliss_fizz"]
+[ext_resource type="Script" path="res://props/beer_tap.gd" id="56_beer_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="57_keg_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="58_keg_handle"]
+[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="59_beer_stream"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cargo_marble.res" id="60_cargo_marble"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_pour.wav" id="61_beer_pour"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 size = Vector3(2.7, 0.82, 2.3)
@@ -228,12 +236,15 @@ size = Vector3(0.036, 0.036, 0.036)
 [sub_resource type="BoxShape3D" id="BoxShape3D_52"]
 size = Vector3(0.07, 0.044, 0.11)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_53"]
-shader = ExtResource("51_beer_stream")
+[sub_resource type="BoxShape3D" id="BoxShape3D_53"]
+size = Vector3(0.4, 0.24, 0.3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_54"]
+shader = ExtResource("59_beer_stream")
 shader_parameter/beer = Color(0.9, 0.56, 0.12, 1)
 shader_parameter/glint = Color(1, 0.86, 0.52, 1)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_54"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_55"]
 top_radius = 0.0078
 bottom_radius = 0.0052
 height = 1.0
@@ -1045,6 +1056,62 @@ interactable = NodePath("../PipeSpot")
 [node name="LongPipe" parent="Bar/PipeHome" instance=ExtResource("47_long_pipe")]
 weed = ExtResource("46_widows_plum")
 
+[node name="BlissHome" type="Node3D" parent="Bar" node_paths=PackedStringArray("item")]
+unique_name_in_owner = true
+transform = Transform3D(0.135, 0, 0, 0, 0.135, -0, -0, 0, 0.135, 0.96, 0.1003, 0.2)
+script = ExtResource("43_item_home")
+item = NodePath("BlissGlass")
+
+[node name="BlissGlass" parent="Bar/BlissHome" instance=ExtResource("48_bliss_glass")]
+
+[node name="Bliss" type="Node3D" parent="Bar" node_paths=PackedStringArray("glass_home", "interactable", "morsel")]
+transform = Transform3D(0, -0, -0.17, 0, 0.17, -0, 0.17, 0, 0, 0.966, 0.1003, 0.234)
+script = ExtResource("49_bliss_dose")
+glass_home = NodePath("../BlissHome")
+trip = ExtResource("50_bliss_bombs")
+interactable = NodePath("Use")
+morsel = NodePath("Tablet")
+
+[node name="Bowl" type="MeshInstance3D" parent="Bar/Bliss"]
+mesh = ExtResource("51_bliss_bowl")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Pile" type="MeshInstance3D" parent="Bar/Bliss"]
+mesh = ExtResource("52_bliss_pile")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Tablet" type="MeshInstance3D" parent="Bar/Bliss"]
+transform = Transform3D(1, -0, 0, 0, 0.173648, 0.984808, -0, -0.984808, 0.173648, -0.02, 0.045, 0.02)
+mesh = ExtResource("53_bliss_star")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Use" type="Area3D" parent="Bar/Bliss"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1, 0.05, 0.02)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("31_interactable")
+id = &"club_bliss"
+prompt = "Drop a Bliss Bomb into the water"
+
+[node name="Shape" type="CollisionShape3D" parent="Bar/Bliss/Use"]
+shape = SubResource("BoxShape3D_53")
+
+[node name="Sound" type="AudioStreamPlayer" parent="Bar/Bliss"]
+stream = ExtResource("54_bliss_plop")
+volume_db = -9.0
+bus = &"Effects"
+
+[node name="Fizz" type="AudioStreamPlayer3D" parent="Bar/Bliss"]
+stream = ExtResource("55_bliss_fizz")
+unit_size = 0.5
+volume_db = -6.0
+max_db = -3.0
+bus = &"Effects"
+
 [node name="PourSpot" type="Node3D" parent="Bar"]
 unique_name_in_owner = true
 transform = Transform3D(-0.051622, -0, -0.073724, 0, 0.09, -0, 0.073724, -0, -0.051622, 0.9525, 0.1008, 0.075)
@@ -1052,10 +1119,10 @@ transform = Transform3D(-0.051622, -0, -0.073724, 0, 0.09, -0, 0.073724, -0, -0.
 [node name="Tap" type="Node3D" parent="Bar"]
 unique_name_in_owner = true
 transform = Transform3D(0, -0, -0.125, 0, 0.125, -0, 0.125, 0, 0, 0.9675, 0.1315, 0.075)
-script = ExtResource("48_beer_tap")
+script = ExtResource("56_beer_tap")
 
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap"]
-mesh = ExtResource("49_keg_tap")
+mesh = ExtResource("57_keg_tap")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1064,7 +1131,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.022, 0.12)
 
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap/Handle"]
-mesh = ExtResource("50_keg_handle")
+mesh = ExtResource("58_keg_handle")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1078,14 +1145,14 @@ unique_name_in_owner = true
 [node name="Mesh" type="MeshInstance3D" parent="Bar/Tap/Spout/Stream"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, -0.5, 0)
 cast_shadow = 0
-material_override = SubResource("ShaderMaterial_53")
-mesh = SubResource("CylinderMesh_54")
+material_override = SubResource("ShaderMaterial_54")
+mesh = SubResource("CylinderMesh_55")
 
 [node name="Drip" type="Node3D" parent="Bar/Tap/Spout"]
 unique_name_in_owner = true
 
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap/Spout/Drip"]
-mesh = ExtResource("52_cargo_marble")
+mesh = ExtResource("60_cargo_marble")
 visible = false
 
 [node name="Splash" type="GPUParticles3D" parent="Bar/Tap/Spout"]
@@ -1097,7 +1164,7 @@ cast_shadow = 0
 
 [node name="PourSound" type="AudioStreamPlayer3D" parent="Bar/Tap"]
 unique_name_in_owner = true
-stream = ExtResource("53_beer_pour")
+stream = ExtResource("61_beer_pour")
 unit_size = 1.0
 volume_db = -4.0
 max_db = 0.0
