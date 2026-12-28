@@ -47,7 +47,7 @@ def run():
     # ---- skin: neck and collarbones, arms as far as the hands of the body, legs with knees, feet with toes
     TAGS.append('suit'); chest = join(.020, ell((0, .000, .800), (.060, .040, .045)), chain([(0, .004, .82), (0, .002, .90)], [.040, .032], 6), *[chain(P, [.012, .010], 4) for P in both((.012, -.030, .838), (.060, -.012, .826))]); solid(chest, (-.08, -.06, .76), (.08, .06, .90), .0034, 'skin'); TAGS.pop()
     TAGS.append('barearm')
-    # one skin from the sleeve into the heel of the hand: it lies over the stump of the arm that belongs to the hand (radius .0145 to .0125) and
+    # one skin from the sleeve into the heel of the hand: it lies over the stump of the arm that belongs to the hand and
     # dives into the palm at a flat angle, so no edge shows
     d = unit(WR_-EL_); f = join(.010, chain([SH_, (SH_+EL_)/2, EL_, (EL_+WR_)/2, WR_-d*.012, WR_+d*.012, WR_+d*.034], [.0175, .0168, .0150, .0162, .0140, .0129, .0100], 24), ell(EL_+A(.001, .0055, -.003), (.0105, .0105, .0120)))
     for s in (1, -1): solid(lambda p, s=s: f(p*A(s, 1, 1)), (min(s*.05, s*.175), -.13, .42), (max(s*.05, s*.175), .06, .82), .0028, 'skin')

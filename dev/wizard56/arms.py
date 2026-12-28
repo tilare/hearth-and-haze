@@ -5,10 +5,10 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make import *; import make as MK
 FOLDER = sys.argv[sys.argv.index('--')+1]; HS = MK.HS; W0 = .045*HS; LONG = .30
 MK.TOL["hand"] = .00010; MK.TOL["sleeve"] = .00045
+MK.twisted = lambda P: np.concatenate([turned(P, A(0, 0, 0), A(0, 0, 1), s*(ss(.16, 0, (P[:, 2]-W0)/LONG)+ss(.055, .020, P[:, 2]/HS))) for s in (1, -1)], 1)
 SLEEVES = dict(Panel=('deep', None), Coat=('robe', 'trim'), Walk=('robe', None), Night=('robe', 'trim'))
 def flesh():
-    with kit.tag('hand'): tube([(0, 0, W0-.01+LONG*k) for k in (.95, .6, .3, .1, 0)], [.0150, .0145, .0140, .0138, .0140], 'skin', 28, 40)
-    hand((0, 0, 0), (0, 0, -1), HS, 1, kit.LONG_, .40, .82, cell=.0019)
+    hand((0, 0, 0), (0, 0, -1), HS, 1, kit.LONG_, .40, .82, cell=.0019, forearm=[((W0+LONG*k)/HS, r/HS/.82) for k, r in ((.95, .0150), (.6, .0145), (.3, .0140), (.1, .0132))])
 def sleeve_of(m, cuff):
     with kit.tag('sleeve'):
         p = [A(0, .004*math.sin(k*3), W0+LONG*(1-k)) for k in (0, .25, .5, .75, 1)]; f0 = sleeve(p, [.042, .039, .037, .038, .034], 5, .14, 1, 0, .008, cap_=False)

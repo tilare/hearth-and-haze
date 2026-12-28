@@ -118,8 +118,6 @@ def boot(x, out=.18, kind='round', s=1.0, h=.13, w=1.0, y=0, m='boot'):
     crease = lambda p: 1-.35*np.exp(-((np.abs(p[:, 1]+.045*q)-.008)/.004)**2)*ss(.05*q, .07*q, p[:, 2])
     solid(f, (-.075*q*w, lo*q-.02, -.01), (.075*q*w, .075*q, h+.05), .0034, m, lambda p: (np.where(p[:, 2] < .020*q, .42, 1)*crease(p)*(.9+.2*noise3(p*50)))[:, None]*A(1, 1, 1), 'boot', (R, A(x, y, 0)))
     if kind != 'slip': tube(np.array([(math.sin(k)*.041*q, .01-math.cos(k)*.041*q, h+.012+.005*math.sin(3*k)) for k in np.linspace(0, TAU, 24, endpoint=False)])@R.T+A(x, y, 0), .0125*q, m, 12, 60, closed=True, tint=lambda T, a: np.full((T.size, 3), .75))
-@tagged('arm')
-def arm(path, r=.019): tube(path, [r*1.25, r*1.05, r, r*.80, r*.66], 'skin', 18, 40, name='arm')
 def belt(fn, v, r=.011, tail=(.20, .16), mat_='gold', bow=True, x=0.0, front=None):
     cord(fn, v, r, mat_, lift=r*.7); cord(fn, v+.016, r*.9, mat_, lift=r*.6); p = fn(A(x), A(v))[0]-A(0, r*2.4, 0); solidball2(p, r*1.9, mat_)
     for s, L in ((1, tail[0]), (-1, tail[1])):
@@ -127,9 +125,9 @@ def belt(fn, v, r=.011, tail=(.20, .16), mat_='gold', bow=True, x=0.0, front=Non
         if bow: tube([p, p+A(s*.030, -.010, .026), p+A(s*.062, -.004, .010), p+A(s*.052, -.002, -.018), p+A(s*.018, -.004, -.006), p], r*.62, mat_, 10, 40)
 def solidball2(c, r, m, k=(1, 1, 1)):
     a = np.linspace(0, math.pi, 17); v = [A(*c)+r*A(math.sin(b)*math.cos(t)*k[0], math.sin(b)*math.sin(t)*k[1], math.cos(b)*k[2]) for b in a for t in np.linspace(0, TAU, 28, endpoint=False)]; f = [(j*28+i, (j+1)*28+i, (j+1)*28+(i+1) % 28, j*28+(i+1) % 28) for j in range(16) for i in range(28)]; mesh('ball', v, f, m)
-def bone_arm(side, shoulder, elbow, wrist, long=1.0, s=1.0, curl=.35, slim=.85, beyond=.0, hd=None, r=.019, front=(0, -1, 0)):
-    """skin of arm and hand; returns the path for a sleeve"""
-    S, E_, W = A(*shoulder), A(*elbow), A(*wrist); d = unit(W-E_); arm([S, (S+E_)/2, E_, (E_+W)/2, W+d*.01], r); hd = d if hd is None else unit(A(*hd)); hand(W+hd*.045*s, hd, s, side, long, curl, slim, front)
+def bone_arm(side, shoulder, elbow, wrist, long=1.0, s=1.0, curl=.35, slim=.85, beyond=.0, hd=None, front=(0, -1, 0)):
+    """hand and forearm; returns the path for a sleeve"""
+    S, E_, W = A(*shoulder), A(*elbow), A(*wrist); d = unit(W-E_); hd = d if hd is None else unit(A(*hd)); hand(W+hd*.045*s, hd, s, side, long, curl, slim, front)
     return [S, S*.45+E_*.55, E_, E_*.45+W*.55, W+d*beyond]
 
 def grip(at, s=1.0, side=1, r=.015):

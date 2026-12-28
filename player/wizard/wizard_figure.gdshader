@@ -52,6 +52,10 @@ const int LINING = 2;
 const int DEEP = 3;
 const int CREAM = 5;
 const int AMBER = 6;
+const int LEATHER = 13;
+const int GOLD = 14;
+/// About how thick a cord is.
+const float CORD = 0.0055;
 
 varying flat vec3 dye;
 varying flat vec4 made_of;
@@ -111,17 +115,22 @@ void vertex() {
 	if (lap > 0.0 && UV2.y < 0.95) {
 		// Not what one sits on.
 		float over = lap * (1.0 - smoothstep(0.6, 0.95, UV2.y)) * smoothstep(-0.12, -0.02, own_place.y - 1.0);
-		float under = legs_below(VERTEX.xz);
-		float layer = NORMAL.y > 0.0 ? 0.009 : 0.0;
-		layer += id == LINING || id == AMBER ? -0.040 : id == CREAM ? -0.010 : (id > AMBER ? 0.030 : (id == DEEP ? 0.0 : 0.016));
+		// A cord is lifted by its middle and stays round. Point by point it became an upright ribbon with dark sides.
+		bool is_cord = id == GOLD;
+		vec3 middle = is_cord ? VERTEX - NORMAL * CORD : VERTEX;
+		float under = legs_below(middle.xz);
+		float layer = NORMAL.y > 0.0 && !is_cord ? 0.009 : 0.0;
+		layer += id == LINING || id == AMBER ? -0.040 : id == CREAM ? -0.010 : id == LEATHER ? 0.022 : (is_cord ? 0.034 : id > AMBER ? 0.030 : (id == DEEP ? 0.0 : 0.016));
 		if (id == LINING || id == AMBER) {
 			// Well above any hem nobody sees the gap, so there the lining sinks away from the cloth, also where nothing lifts it.
 			VERTEX.y -= 0.020 * smoothstep(0.60, 0.63, own_place.z) * over;
 		}
-		float lift = under + ABOVE_LEGS + layer - VERTEX.y;
+		float lift = under + ABOVE_LEGS + layer - middle.y;
 		if (lift > 0.0 && over > 0.0) {
-			vec3 up = normalize(vec3(under - legs_below(VERTEX.xz + vec2(0.01, 0.0)), 0.01, under - legs_below(VERTEX.xz + vec2(0.0, 0.01))));
-			NORMAL = normalize(mix(NORMAL, NORMAL.y < 0.0 ? -up : up, 0.8 * over * smoothstep(0.0, 0.05, lift)));
+			if (!is_cord) {
+				vec3 up = normalize(vec3(under - legs_below(VERTEX.xz + vec2(0.01, 0.0)), 0.01, under - legs_below(VERTEX.xz + vec2(0.0, 0.01))));
+				NORMAL = normalize(mix(NORMAL, NORMAL.y < 0.0 ? -up : up, 0.8 * over * smoothstep(0.0, 0.05, lift)));
+			}
 			// Layers keep their order here too.
 			VERTEX.y += lift * 0.90 * over;
 		}

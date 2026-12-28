@@ -23,7 +23,7 @@ def seat_pose(): return [((s*.076, .0, .790), (s*.142, .030, .640), (s*.090, -.1
 @tagged('sleeve')
 def sleeves(m='robe', cuffm=None, k=1.0, pose=None, hd=None, front=(0, -1, 0)):
     for i, s in enumerate((1, -1)):
-        p = bone_arm(s, *(pose[i] if pose else ((s*.076, .0, .790), (s*.128, .028, .625), (s*.138, -.070, .485))), kit.LONG_, .78, .40, .82, beyond=0, r=.0140, hd=(s*hd[0], hd[1], hd[2]) if hd else None, front=(s*front[0], front[1], front[2])); f0 = sleeve(p, [.042*k, .039*k, .037*k, .038*k, .034*k], 5, .14, s, .004, .008)
+        p = bone_arm(s, *(pose[i] if pose else ((s*.076, .0, .790), (s*.128, .028, .625), (s*.138, -.070, .485))), kit.LONG_, .78, .40, .82, beyond=0, hd=(s*hd[0], hd[1], hd[2]) if hd else None, front=(s*front[0], front[1], front[2])); f0 = sleeve(p, [.042*k, .039*k, .037*k, .038*k, .034*k], 5, .14, s, .004, .008)
         def f(u, v, f0=f0, p=p, s=s): P = f0(u, v); C = curve(p, v); q = ss(.36, .56, v)*(1-ss(.97, 1, v)); return C+(P-C)*(1+q*.17*np.sin(np.asarray(v)*62+1.1*np.sin(u+s)))[:, None]
         surf('sleeve', f, np.linspace(0, 1, 160), m, 150, .005, bands=[(.93, 1.0, cuffm)] if cuffm else ()); cord(f, .985, .0036, n=120)
 @tagged('leg')
@@ -53,8 +53,4 @@ def open_cloth(fn, a, b, vs, m, trimmed=(), cordr=.0040, nu=240, thick=.007, ban
         if cordr: tube(g(np.full(220, float(e)), t), cordr, 'gold', 10, dense=True, up=(0, 1, .01))
     for v, r in trimmed: tube(g(np.linspace(0, 1, 260), np.full(260, float(v))), r, 'gold', 10, dense=True, up=(.01, .01, 1))
     return g
-def strip(g, s0, s1, v0, v1, m, off=.004, n=120):
-    """a band laid on cloth"""
-    def f(s, v): P = g(s, v); N = normal(g, s, v); N = N*np.sign((N*A(0, -1, 0)).sum(1).mean() if abs((N*A(0, -1, 0)).sum(1).mean()) > .1 else 1); return P+N*off
-    surf('strip', f, np.linspace(v0, v1, 260), m, 26, .003, None, u0=s0, u1=s1)
 VS = lambda n=170: np.linspace(0, 1, n)

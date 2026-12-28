@@ -13,7 +13,8 @@ OUT = sys.argv[sys.argv.index('--')+1]; SCALE = 1.6/1.008
 IDS = ['robe', 'trim', 'lining', 'deep', 'mid', 'cream', 'amber', 'night', 'pants', 'sock', 'sock2', 'boot', 'sole', 'leather', 'gold', 'starlight', 'hat', 'hat_trim', 'hat_lining', 'skin', 'hair', 'dark', 'wood', 'teal', 'red', 'tongue', 'bone', 'glass', 'lip']
 # how far a surface may move, in design units
 TOL = dict(head=.00030, hand=.00020, hat=.00050, brow=.00050, side=.0008, hair=.0011, beard=.00085, stache=.00055, boot=.00050, leg=.0006, pants=.0008, sleeve=.00080, mantle=.0008, trinket=.00020, mouth=.0002, tongue=.0002, hung=.00018, bareleg=.0004, barearm=.0005, suit=.0006)
-COMMON = .00080
+COMMON = .00080; CORD = .0036; CORDS = dict(Robe_Coat=.00025, Robe_Night=.00060, Robe_Panel=.00050)          # long cords, finer where a lap bends them; nobody may have more than 111,000 triangles
+TWIST = 30          # a fault while twisted counts by the size of the whole mesh, and a hand is small
 EYE = A(.054, -.092, 1.008); ER = .058
 THIRD = A(0, -.083, 1.217); TR = .027      # the eye that opens on the hat during a trip: the bone hat_eye shrinks to hide it
 # ---- skeleton
@@ -96,7 +97,7 @@ def arm_w(P):
 def hand_w(P):
     W = {}
     for n, s in (('l', 1), ('r', -1)):
-        me = P[:, 0]*s > 0; R, at = hand_frame(s); q = (P-at)@R/HS; w0 = ss(.055, .020, q[:, 2]); F = {f: along(q, FING[f]) for f in FING}; dd = np.stack([F[f][0]-(.003 if f == 'thumb' else 0) for f in FING], 1); g = np.exp(-(dd-dd.min(1, keepdims=True))/.0022); g /= g.sum(1, keepdims=True); put(W, 'wrist.'+n, me*(1-w0))
+        me = P[:, 0]*s > 0; m = A(s, 1, 1); k = ss(1.35, 1.85, along(P, [SH*m, EL*m, WR*m])[1]); R, at = hand_frame(s); q = (P-at)@R/HS; w0 = ss(.055, .020, q[:, 2]); F = {f: along(q, FING[f]) for f in FING}; dd = np.stack([F[f][0]-(.003 if f == 'thumb' else 0) for f in FING], 1); g = np.exp(-(dd-dd.min(1, keepdims=True))/.0022); g /= g.sum(1, keepdims=True); put(W, 'lowerarm.'+n, me*(1-w0)*(1-k)); put(W, 'wrist.'+n, me*(1-w0)*k)
         for i, f in enumerate(FING):
             t = F[f][1]; root = ss(-.060, -.080, q[:, 2]) if f != 'thumb' else ss(.0, .95, t)*ss(.034, .012, F[f][0]); w = me*w0*g[:, i]; put(W, 'hand.'+n, w*(1-root)); b, c = ss(.78, 1.22, t), ss(1.80, 2.20, t); put(W, f'{f}_0.{n}', w*root*(1-b)); put(W, f'{f}_1.{n}', w*root*b*(1-c)); put(W, f'{f}_2.{n}', w*root*b*c)
     return W
@@ -161,7 +162,7 @@ def bareleg_w(P):
     for n, w in leg_w(P).items(): put(W, n.replace('foot.', 'lowerleg.'), w*(1-low))
     for n, w in boot_w(P).items(): put(W, n, w*low)
     return W
-WAYS = dict(suit=suit_w, barearm=barearm_w, bareleg=bareleg_w, cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, arm=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
+WAYS = dict(suit=suit_w, barearm=barearm_w, bareleg=bareleg_w, cloth=trunk_w, mantle=mantle_w, collar=lambda P: mantle_w(P, 0), cape=cape_w, sleeve=arm_w, hand=hand_w, head=head_w, beard=beard_w, leg=leg_w, pants=leg_w, boot=boot_w, hat=hat_w, hair=lambda P: chain_w(P, [1.02, .95, .84], ['head', 'hair_0', 'hair_1']), side=lambda P: side_w(P, 'side'), stache=lambda P: side_w(P, 'stache'), brow=lambda P: side_w(P, 'brow'), trinket=lambda P: {'trinket': np.ones(len(P))}, mouth=more.mouth_w, tongue=lambda P: {'jaw': np.full(len(P), .8), 'head': np.full(len(P), .2)}, hung=trunk_w)
 RIGID = ('pouch', 'ball')               # whatever is small and hard moves as one
 # ---- from Blender's meshes to painted, light ones
 def surface(entry):
@@ -181,10 +182,11 @@ def surface(entry):
 def bare(S, group=''):
     """without what can never be seen"""
     P, N, T, C, I, t, name = S
-    if t == 'arm': r, x = along(P, [SH, EL, WR]); r2, x2 = along(P, [q*A(-1, 1, 1) for q in (SH, EL, WR)]); T = T[(np.where(P[:, 0] > 0, x, x2)[T] > 1.72).any(1)]
+    if t == 'hand' and group == 'Body': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[(x[T] > 1.53).any(1)]          # the end of the forearm, deep in the sleeve
     if t == 'barearm': r, x = along(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), [SH, EL, WR]); T = T[(x[T] > .30).all(1)]
     if t == 'bareleg': T = T[(P[T][:, :, 2] < .412).any(1)]          # what is inside the suit cannot come through it
     if t == 'head': T = T[(P[T][:, :, 2] < 1.115).any(1)]
+    if group == 'Robe_Coat' and name == 'tunic': T = T[((np.arctan2(np.abs(P[:, 0]), -P[:, 1]) < .75) | (P[:, 2] > .80))[T].any(1)]          # under the closed coat; it came through in shreds at the hips of whoever sat
     if group == 'Robe_Panel' and name == 'robe': q = P[T]; T = T[~((np.abs(q[:, :, 0]) < .046) & (q[:, :, 1] < 0) & (q[:, :, 2] > .200) & (q[:, :, 2] < .84)).all(1)]          # or it would show through the panel at every step
     return P, N, T, C, I, t, name
 def bent(P):
@@ -199,10 +201,15 @@ def bent(P):
                 x = np.cross(D, o); K = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]]); R = np.eye(3)+s*K+(1-c)*(K@K); w = W[n]; Q += w[:, None]*((P-h)@R.T+at); left -= w; at = at+R@(t-h)
         out.append(Q+left[:, None]*P)
     return np.concatenate(out, 1)-np.tile(P.mean(0), 2)
+def twisted(P):
+    """where arm and hand would be with the wrist turned to either side: half of it along the forearm, half in the last two centimeters.
+    With long triangles the skin folded over itself there, a dark slit"""
+    Q = P*A(0, 1, 1)+np.abs(P)*A(1, 0, 0); d = unit(WR-EL); R, at = hand_frame(1); k = ss(1.35, 1.85, along(Q, [SH, EL, WR])[1])+ss(.055, .020, ((Q-at)@R/HS)[:, 2]); return np.concatenate([turned(Q, EL, d, k*s) for s in (1, -1)], 1)
+def turned(P, at, d, a): q = P-at; c, s = np.cos(a)[:, None], np.sin(a)[:, None]; return q*c+np.cross(d, q)*s+(q@d)[:, None]*d*(1-c)
 def lighter(groups):
     """groups: name to surfaces; all at once, by the other Python"""
     flat = [(k, bare(s, k)) for k, v in groups.items() for s in v]; f = [os.path.join(D, '..', 'isolated', x) for x in ('fig_in.npz', 'fig_out.npz')]; q = {'n': len(flat)}; out = {k: [] for k in groups}
-    for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat): q.update({f'P{i}': P, f'N{i}': N, f'T{i}': T, f'C{i}': C, f'tol{i}': TOL.get(t.split('_')[0], COMMON)}); q.update({f'B{i}': bent(P)} if t == 'cloth' and len(P) else {})
+    for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat): q.update({f'P{i}': P, f'N{i}': N, f'T{i}': T, f'C{i}': C, f'tol{i}': CORDS[k] if k in CORDS and t == 'cloth' and name in ('tube', 'cord') and np.ptp(P, axis=0).max() > .06 else TOL.get(t.split('_')[0], COMMON)}); q.update({f'B{i}': bent(P)} if t == 'cloth' and len(P) else {f'B{i}': twisted(P)*TWIST} if t in ('hand', 'barearm') else {})
     np.savez(f[0], **q); env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}; subprocess.run(['python', os.path.join(D, 'lighter.py'), *f], check=True, env=env); r = np.load(f[1])
     for i, (k, (P, N, T, C, I, t, name)) in enumerate(flat):
         d = r[f'd{i}']
@@ -211,7 +218,7 @@ def lighter(groups):
 rays = unit(np.array([(math.sqrt(1-z*z)*math.cos(i*2.39996), math.sqrt(1-z*z)*math.sin(i*2.39996), z) for i in range(22) for z in [1-(i+.5)/22*.95]]))
 def shade(parts, others):
     """darker where little light gets in. Arms and legs move, so they only shade themselves."""
-    own = lambda t: 'arm' if t in ('arm', 'hand', 'sleeve', 'barearm') else 'leg' if t in ('leg', 'boot', 'pants', 'bareleg') else 'all'; trees = {}
+    own = lambda t: 'arm' if t in ('hand', 'sleeve', 'barearm') else 'leg' if t in ('leg', 'boot', 'pants', 'bareleg') else 'all'; trees = {}
     for g in ('arm', 'leg', 'all'):
         Q = [q for q in parts+others if own(q[5]) == g]; 
         if not Q: continue
@@ -228,6 +235,9 @@ def shade(parts, others):
             C[i] *= deep+(1-deep)*(1-hit/len(rays))**1.4*1.12
 V3 = lambda P: P*SCALE
 def build(name, parts, rig, mats):
+    # tube() and cord() make their faces look inward. Nobody sees it, since both sides are drawn, but the lap in the shader needs to know where
+    # the middle of a cord is. Turned only here, after painting: the paint of beard and gold was mixed for it
+    parts = [(q[0], -q[1], q[2][:, ::-1], *q[3:]) if q[5] == 'cloth' and q[6] in ('tube', 'cord') else q for q in parts]
     o = np.cumsum([0]+[len(q[0]) for q in parts[:-1]]); P = np.concatenate([q[0] for q in parts]); N = np.concatenate([q[1] for q in parts]); T = np.concatenate([q[2]+k for q, k in zip(parts, o)]); C = np.concatenate([q[3] for q in parts]); I = np.concatenate([q[4] for q in parts])
     T = T[np.sort(np.unique(np.sort(T, 1), axis=0, return_index=True)[1])]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]
     W = {}
@@ -236,6 +246,7 @@ def build(name, parts, rig, mats):
         if t == 'hung': Q = np.repeat(more.HUNG[q[6]][None], len(Q), 0)
         if t == 'cloth' and (q[6] in RIGID or (q[6] == 'tube' and np.ptp(Q, axis=0).max() < .06)): Q = np.repeat(Q.mean(0)[None], len(Q), 0)
         if t == 'cloth' and (q[6] in ('ring', 'ball') and abs(Q[:, 2].mean()-.594) < .03 or q[6] == 'ring' or .57 < Q[:, 2].mean() < .625 and np.ptp(Q[:, 2]) < .09): Q = np.stack([Q[:, 0], Q[:, 1], np.maximum(Q[:, 2], .604)], 1)          # the belt stays around the waist when the lap bends
+        if t == 'cloth' and q[6] in ('tube', 'cord') and np.ptp(Q, axis=0).max() >= .06: Q = np.where((q[4] == IDS.index('gold'))[:, None], Q-q[1]*CORD, Q)          # all points around a cord follow the bones of its middle, or it turns inside out in a seat
         for n, w in WAYS[t](Q).items(): W.setdefault(n, np.zeros(len(P)))[k:k+len(Q)] += w
     ob = as_mesh(name, V3(P), T, N, rig, mats['Cloth']); me = ob.data; c = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([np.clip(C*.5, 0, 1), (I*8/255)[:, None]], 1).ravel()); me.color_attributes.active_color = c
     skirt = np.clip(sum([w for n, w in W.items() if n.startswith('skirt_')], np.zeros(len(P))), 0, 1)          # which cloth may settle on a seat
@@ -272,7 +283,7 @@ def main():
             t = e[1]
             if t.startswith('trinket_'): 
                 if name == 'Panel': trink.setdefault(t[8:].capitalize(), []).append(e)
-            elif t in ('head', 'mouth', 'tongue', 'brow', 'side', 'hat', 'arm', 'hand'):
+            elif t in ('head', 'mouth', 'tongue', 'brow', 'side', 'hat', 'hand'):
                 if name == 'Panel': body.append(e)
             elif t == 'bareleg': legs.setdefault('Legs_bare', []).append(e)
             elif t not in ('leg', 'boot', 'pants'): robes_.setdefault(name, []).append(e)
@@ -284,7 +295,7 @@ def main():
     for q in body+every['Robe_Panel']: by[q[5]] = by.get(q[5], 0)+len(q[2])
     print('BY PART', by); shade(body, [q for q in every['Robe_Panel'] if q[5] in ('beard', 'stache')])
     for k, v in every.items():
-        if k != 'Body': shade(v, [q for q in body if k != 'Robe_Swim' or q[5] not in ('arm', 'hand')] if k[:4] == 'Robe' else [])          # the bare arm lies on theirs and would be all dark
+        if k != 'Body': shade(v, [q for q in body if k != 'Robe_Swim' or q[5] != 'hand'] if k[:4] == 'Robe' else [])          # the bare arm lies on theirs and would be all dark
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     ad = bpy.data.armatures.new('Rig'); rig = bpy.data.objects.new('Rig', ad); bpy.context.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for n, (p, h, t) in B.items():
