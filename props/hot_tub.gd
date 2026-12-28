@@ -439,7 +439,7 @@ func _show(delta: float) -> void:
 	_smoke.emitting = _flare > 0.3
 	# Under the dome the outdoors is hushed, but not what is in there.
 	var bus: StringName = &"Effects" if _dome.has_eyes_inside() else SoapFilm.OUTSIDE_BUS
-	if _bubbles.bus != bus:
+	if _bubbles.bus != bus and _bubbles.bus != ClubEars.ELSEWHERE:
 		_bubbles.bus = bus
 	var loud: float = lerpf(SILENT_DB, BUBBLES_DB, sqrt(heat))
 	_bubbles.volume_db = move_toward(_bubbles.volume_db, loud, delta * 30.0)

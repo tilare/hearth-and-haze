@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"size_kept"
 chapter = 6
-order = 15
+order = 16
 note_of = &"squeakeasy"
 text = "The mushrooms wore off. The Wizard did not, out of politeness to the ceiling."
 trigger = &"size_kept"

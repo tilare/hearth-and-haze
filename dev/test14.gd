@@ -390,6 +390,12 @@ func t_club() -> void:
 	mark(role + "at74", "%f" % c._beat._now().y); var mine: float = c._beat._now().y; await marked(("v1" if host else "host") + "at74"); ok(absf(float(FileAccess.get_file_as_string(board + ("v1" if host else "host") + "at74")) - mine) < 1.5, "at the same place in it"); var was: String = c._beat.track.title
 	if not host: c.ask_for_next()
 	await both("the next one for both", func(): return c._beat.track.title != was); if host: c._bar._barrel.interact()
+	var q = c._queue; if not host: q.add("aaaaaaaaaa1", "From the visitor")
+	await both("one list for both", func(): return q.songs.size() == 1 and q.current().title == "From the visitor"); if host: q.add("bbbbbbbbbb2", "From the host")
+	await both("and the second", func(): return q.songs.size() == 2 and q.songs[1].by == 1); if not host: q.remove(q.songs[1])
+	await secs(1.0); ok(q.songs.size() == 2, "a visitor cannot take back what the host chose"); if not host: c._song.film = "aaaaaaaaaa1"; c._song.film_at = 40.0; c._song.length = 200.0; c._song.playing = true
+	await both("one clock for the song", func(): return q.begun and absf(q.elapsed() - 40.0) < 14.0 and q.length == 200.0); await step("clock"); if host: q.skip()
+	await both("skipped for both", func(): return q.current().title == "From the host" and not q.begun); await step("skipped"); if host: q.skip()
 	await both("a beer in the hand of one", func(): return c._bar._mug.held if host else g.body.state.held != null and g.body.state.held.item.get_script().get_global_name() == &"Tankard", 14.0); ok(host or not c._bar._mug.held, "everybody has their own")
 	if not host: me().respawn(); await secs(3.0)
 	await both("one is home, one stays", func(): return K.holds(&"in_club") == host); if host: ok(c._hall.visible and d._is_open, "the door waits"); me().respawn(); E74().put_away_requested.emit()

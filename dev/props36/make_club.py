@@ -125,6 +125,16 @@ def booth():
     S.put('brass',shell([(.030,-.050),(.033,-.049),(.042,-.010),(.052,.030),(.060,.052),(.063,.055),(.061,.058),(.055,.054),(.047,.030),(.037,-.008),(.029,-.044)],0,56,lambda q,g:q*np.stack([1-.012*(np.sin(g*30)*np.sin(q[:,1]*300)>.4)]*3,1)),(0,.318,-.02),(90,0,0)); S.put('brass',lathe([(0,-.050),(.032,-.050),(.030,-.046),(0,-.046)],0,40),(0,.318,-.02),(90,0,0)); S.put('iron',rope([(-.052,.256,-.03),(-.066,.290,-.025),(-.066,.318,-.02)],.004,14),tint=1.6); S.put('iron',rope([(.052,.256,-.03),(.066,.290,-.025),(.066,.318,-.02)],.004,14),tint=1.6)
     G=Hero('club_cone',seen=False); G.put(CONE,lathe([(.0830,.000),(.0770,.0065),(.0700,.0020),(.0560,-.014),(.0300,-.026),(.0290,-.023),(.018,-.013),(0,-.0095)],0,56),(0,.098,.078),(90,0,0),tint=lambda p:np.outer(.8+.4*noise3(p*160,3),col('2b2430'))); G.put(CONE,lathe([(.0480,.000),(.0440,.0040),(.0390,.0),(.0180,-.014),(.0100,-.007),(0,-.005)],0,48),(0,.318,.005),(90,0,0),tint=lambda p:np.outer(.8+.4*noise3(p*160,3),col('6e2238')))
 
+def screen():
+    # the small screen beside the DJ: what was the lid of a tin of mints, on a cotton reel. Its picture (.156 x .068) is a node of its own
+    # origin on the stage, front +Z, leaning back by 14 degrees about (0,.1150,0)
+    T=Hero('club_screen',group='booth'); q=At(T,(0,.1150,0),0,-14); w,h=.0850,.0410
+    q.put(P,block((2*w,2*h,.0080),2.4),(0,0,0),tint=grain('24505a',60,.34,3)); q.put(P,block((.1600,.0720,.0020),.8),(0,0,.0050),tint=flat('0c0a12'))
+    for s in(-1,1): q.put('brass',rope([(s*w,-h+.004,.0045),(s*w,h-.004,.0045)],.0024,12)); q.put('brass',rope([(-w+.004,s*h,.0045),(w-.004,s*h,.0045)],.0024,24)); [q.put('brass',ball(.0040,(1,1,.8),16,10),(s*w,k*h,.0045)) for k in(-1,1)]
+    q.put(P,plate([(a*.024,b*.024) for a,b in crescent(1)],.0016,.0004),(.010,0,-.0046),(0,180,0),tint=flat('f0dcae')); [q.put(P,plate(star(.0065-.0012*i,5,.45),.0016,.0004),(-.030-.014*i,.008-.012*(i%2),-.0046),(0,180,0),tint=flat('f0dcae')) for i in range(3)]
+    T.put(P,lathe([(0,0),(.030,0),(.0310,.004),(.0290,.009),(.0150,.014),(.0140,.046),(.0290,.051),(.0310,.056),(.0300,.060),(0,.060)],0,44),(0,0,0),tint=grain('caa06a',60,.3)); T.put(P,lathe([(.014,.0130),(.0215,.0150),(.0235,.030),(.0215,.0455),(.014,.0470)],0,40,lambda q,g:q*np.stack([1+.010*np.sin(q[:,1]*2400),1+0*g,1+.010*np.sin(q[:,1]*2400)],1)),(0,0,0),tint=flat('8e2f44'))
+    T.put('brass',rope([(0,.058,0),(0,.072,-.004),(0,.090,-.0075)],lambda t:.0060-.0020*t,20))
+
 def bar():
     T=Hero('club_bar',group='bar'); x0=.985
     # the counter: dominoes on a palisade of matches
@@ -217,6 +227,6 @@ def lights():
         for j in range(8):
             o=V((i-5)*.118,-.0075,(j-3.5)*.118-.05); D_.put(FLOOR,lathe([(0,.0060),(.024,.0060),(.029,.0085),(.050,.0095),(.0560,.0070),(.0570,0),(0,0)],0,40),o,tint=1); [D_.put('ink',lathe([(0,.0064),(.0044,.0064),(.0050,.0058)],0,14),o+V(math.sin(a)*.0125,0,math.cos(a)*.0125)) for a in(np.arange(4)*TAU/4+.785)]
     D_.put(P,block((1.35,.002,.98),1),(0,-.0090,-.05),tint=flat('0c0a12'))
-for f in(passage,rope_,hall,booth,bar,lounge,lights):
+for f in(passage,rope_,hall,booth,screen,bar,lounge,lights):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('club')

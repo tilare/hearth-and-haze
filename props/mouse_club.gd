@@ -27,6 +27,8 @@ const HEARING_RATE: float = 6.0
 const HUSH_HOUSE: float = 1.0
 const HUSH_CLUB: float = 6.0
 
+## Something somebody chose is playing, and heard.
+const SONG_STATE: StringName = &"club_song"
 const DANCED_AFTER: float = 4.0
 
 const LINES_IN: Array[String] = [
@@ -43,8 +45,11 @@ var _inside: bool = false
 var _visits: int = 0
 ## Seconds danced since coming in.
 var _danced_for: float = 0.0
+var _ears: ClubEars
 var _air: Environment
 var _usual_far: float = 0.0
+## The last song of the player's own that was celebrated.
+var _cheered: int = 0
 
 @onready var _hall: Node3D = %Hall
 @onready var _passage: ClubPassage = $Passage
@@ -57,6 +62,10 @@ var _usual_far: float = 0.0
 @onready var _dj_talker: Talker = $DjTalker
 @onready var _decks: Array[Node3D] = [%DeckLeft, %DeckRight]
 @onready var _floor: ShaderMaterial = (%Floor as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+@onready var _tiles: ShaderMaterial = (%Tiles as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+@onready var _queue: ClubQueue = $Queue
+@onready var _song: ClubPage = $Song
+@onready var _booth: ClubBooth = $Booth
 @onready var _way: Vector3 = _passage.global_position - house.passage().global_position
 
 
@@ -67,6 +76,12 @@ func _ready() -> void:
 	Party.room.share(self, {&"skip": [TYPE_FLOAT]})
 	_dj_use.interacted.connect(_on_dj)
 	_crowd.dropped.connect((%Confetti as GPUParticles3D).restart)
+	_ears = ClubEars.new()
+	add_child(_ears)
+	_queue.use_page(_song)
+	_beat.song = _song
+	_booth.picked.connect(_on_picked)
+	_queue.gave_up.connect(func(_title: String) -> void: _dj_talker.say_about(&"broken"))
 	_make_air()
 	_hall.hide()
 
@@ -74,6 +89,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	SoapFilm.shut_out(get_instance_id(), 0.0)
 	Trips.keep_small = false
+	Codex.set_state(SONG_STATE, false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -153,6 +169,7 @@ func _process(delta: float) -> void:
 	if below != _inside:
 		_set_inside(below)
 	_listen(player.get_viewport_camera().global_position, delta)
+	_play_songs(player, delta)
 	_hall.visible = below or Party.heads().any(is_below) and is_below(get_viewport().get_camera_3d().global_position)
 	if not _hall.visible:
 		return
@@ -163,6 +180,10 @@ func _process(delta: float) -> void:
 	_crowd.live(delta)
 	_lights.live(delta)
 	_bar.live(delta)
+	_booth.live(delta)
+	_tiles.set_shader_parameter(&"film_share", _queue.share)
+	if _queue.share > 0.0 and _song.get_picture():
+		_tiles.set_shader_parameter(&"film", _song.get_picture())
 	_dj.live(Party.nearest_eyes(_dj.global_position), delta, _dj_talker.mouth)
 	for deck: Node3D in _decks:
 		deck.rotate_y(-TAU * 0.55 * delta)
@@ -193,6 +214,35 @@ func _listen(ears: Vector3, delta: float) -> void:
 	_beat.nearness = _heard.x if _heard.x > 0.002 else 0.0
 	_beat.cutoff = _heard.y
 	SoapFilm.shut_out(get_instance_id(), hush)
+	_ears.inside = is_below(ears)
+
+
+## Songs play for whoever is in house or club, and nobody has to be there for the list to go on.
+func _play_songs(player: Player, delta: float) -> void:
+	var near: bool = _is_near(player.head_position())
+	var alone: bool = not Party.guests().any(func(guest: Guest) -> bool:
+		return is_instance_valid(guest) and _is_near(guest.body.state.eyes))
+	_queue.live(near, alone, delta)
+	if not near:
+		_booth.rest()
+	_beat.song_share = _queue.share
+	Codex.set_state(SONG_STATE, _queue.sounding and _inside)
+	var song: ClubQueue.Song = _queue.current()
+	if song and _queue.sounding and _inside and song.by == Party.own_id() and song.key != _cheered:
+		_cheered = song.key
+		Events.happened.emit(&"club_song")
+
+
+func _is_near(eyes: Vector3) -> bool:
+	return is_below(eyes) or house.holds(eyes, true)
+
+
+func _on_picked(film: String, title: String) -> void:
+	if _queue.is_full():
+		_booth.say("Twelve is as far as he can count.")
+		return
+	_queue.add(film, title)
+	_dj_talker.say_about(&"asked")
 
 
 func _on_dj() -> void:
@@ -201,6 +251,9 @@ func _on_dj() -> void:
 
 ## The DJ goes on to the next piece.
 func ask_for_next() -> void:
+	if _queue.current():
+		_queue.skip()
+		return
 	Party.room.ask(self, &"skip", [_beat.to_next()])
 
 

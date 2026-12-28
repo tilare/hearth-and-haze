@@ -203,7 +203,7 @@ func _copy_player(delta: float) -> void:
 	var goal: float = _yaw
 	if state.seat:
 		goal = state.seat.facing_yaw()
-	elif not state.walking or Vector2(state.velocity.x, state.velocity.z).length() < WALKS_ABOVE:
+	elif not state.walking or Vector2(state.velocity.x, state.velocity.z).length() < WALKS_ABOVE * state.size:
 		var turned: float = angle_difference(_body_yaw, _yaw)
 		goal = _body_yaw + turned - clampf(turned, -NECK_TURN, NECK_TURN) * 0.6
 	_body_yaw = lerp_angle(_body_yaw, goal, 1.0 - exp(-TURN_RATE * delta))
@@ -234,7 +234,7 @@ func _place_body(delta: float) -> void:
 	if not state.walking or state.adrift:
 		velocity = ((at.origin - _was_at) / maxf(delta, 0.001)).limit_length(FASTEST_SHUFFLE) * Vector3(1.0, 0.0, 1.0)
 	_was_at = at.origin
-	_leaps = state.walking and not state.on_floor and (_leaps or absf(state.velocity.y) > LEAPS_ABOVE)
+	_leaps = state.walking and not state.on_floor and (_leaps or absf(state.velocity.y) > LEAPS_ABOVE * state.size)
 	_motion.velocity = velocity
 	_motion.on_floor = not _leaps
 	at.basis = at.basis * Basis(Vector3.UP, _motion.spin)

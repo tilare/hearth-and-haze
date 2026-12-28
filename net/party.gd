@@ -16,7 +16,7 @@ signal told(text: String)
 const MOST: int = 4
 const HOST: int = 1
 ## Change this whenever the messages between the computers change.
-const PROTOCOL: int = 9
+const PROTOCOL: int = 10
 ## Started with this, two windows on one computer find each other without Steam: dev/two.bat.
 const TRIAL: String = "two-windows"
 const TRIAL_PORT: int = 27183

@@ -21,4 +21,16 @@ func run() -> void:
 		quality(q); for i in 90: await process_frame
 		for v in [["door", Vector3(-1.16,.14,.60), Vector3(.2,.2,-.4)], ["dance floor", Vector3(0,.144,.35), Vector3(0,.25,-1.0)], ["bar", Vector3(.55,.144,.35), Vector3(1.15,.16,0)], ["corner", Vector3(1.1,.144,.95), Vector3(-.2,.1,-.3)]]:
 			pl.global_position = c.to_global(v[1]) - Vector3(0,.144,0); look(c.to_global(v[1]), c.to_global(v[2])); var r: Array = await one(""); print("%s, club, %s: %.2f ms, slowest %.2f, gpu %.2f" % [["High","Max Beauty"][q], v[0], r[0], r[2], r[1]])
+	# perf74 <name of a video>: the same with a song on, and leaning in at the DJ's screen (needs the internet)
+	if OS.get_cmdline_user_args().is_empty(): quit(); return
+	pl.set_physics_process(true); pl.set_process(true); c._queue.add(OS.get_cmdline_user_args()[0], "Song"); var until := Time.get_ticks_msec() + 60000
+	while not c._queue.sounding and Time.get_ticks_msec() < until: await process_frame
+	for i in 300: await process_frame
+	print("a song is on: ", c._queue.sounding, ", still ", not c._song.over)
+	for q in [1, 0]:
+		quality(q); pl.set_physics_process(false); pl.set_process(false); pl.global_position = c.to_global(Vector3(0,0,.35)); look(c.to_global(Vector3(0,.144,.35)), c.to_global(Vector3(0,.25,-1.0))); for i in 90: await process_frame
+		var r: Array = await one(""); print("%s, song, dance floor: %.2f ms, slowest %.2f, gpu %.2f" % [["High","Max Beauty"][q], r[0], r[2], r[1]])
+		pl.set_physics_process(true); pl.set_process(true); c._booth.get_node("Use").interact(); until = Time.get_ticks_msec() + 12000
+		while Time.get_ticks_msec() < until: await process_frame
+		r = await one(""); print("%s, song, at the screen: %.2f ms, slowest %.2f, gpu %.2f, page %s" % [["High","Max Beauty"][q], r[0], r[2], r[1], c._booth._page.ready_to_show]); c._booth._lean.leave(); for i in 200: await process_frame
 	quit()

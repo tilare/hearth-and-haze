@@ -49,8 +49,14 @@ const EYE_DROP: float = 0.1
 ## How small Moon Caps make the player, and how lightly the small fall.
 ## As small as whoever lives behind the small door.
 const TINY_SIZE: float = 0.09
-const TINY_SPEED: float = 0.3
-const TINY_GRAVITY: float = 0.45
+## Everything they do is as small as they are: steps, speed and jumps. Things fall a little faster
+## than that, or a jump would take forever.
+const TINY_SPEED: float = TINY_SIZE
+const TINY_GRAVITY: float = 0.15
+const TINY_JUMP: float = 0.116
+## Ears so close to the floor hear their own feet far too well.
+const TINY_STEP_DB: float = -20.0
+const USUAL_STEP_DB: float = -6.0
 const TINY_FOV: float = 13.0
 ## This much of the caps is enough to be as small as possible, so that their slow waves do not
 ## make anybody grow and shrink.
@@ -197,7 +203,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * _tiny_scale(TINY_GRAVITY) * delta
 	var jumps: bool = Input.is_action_just_pressed("jump") and not crouching and not _reading and not adrift and not Party.in_menu
 	if steady and jumps:
-		velocity.y = (WADE_JUMP if is_wading() else JUMP_VELOCITY) * spring
+		velocity.y = (WADE_JUMP if is_wading() else JUMP_VELOCITY) * spring * _tiny_scale(TINY_JUMP)
 
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if _reading or adrift or Party.in_menu:
@@ -208,7 +214,7 @@ func _physics_process(delta: float) -> void:
 	var rate: float = AIR_ACCELERATION
 	if steady:
 		rate = DECELERATION if target.is_zero_approx() else ACCELERATION
-	var flat: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(target, rate * delta)
+	var flat: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(target, rate * _tiny_scale(TINY_SPEED) * delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
 	if _finds_step(target, delta, jumps):
@@ -222,9 +228,12 @@ func _physics_process(delta: float) -> void:
 	var soft: bool = is_wading() or (_on_steps and before.y > -JUMP_VELOCITY)
 	if is_on_floor():
 		_on_steps = _stands_on_steps()
-	if in_air and is_on_floor() and before.y < -LANDING_SPEED and not soft:
-		_dip_speed += before.y * DIP_PUSH
-		Events.landed.emit(global_position, -before.y)
+	var fall: float = -before.y / _tiny_scale(TINY_JUMP)
+	if in_air and is_on_floor() and fall > LANDING_SPEED and not soft:
+		_dip_speed -= minf(fall, 8.0) * DIP_PUSH
+		# Nothing in the room shakes when somebody that small comes down.
+		if -before.y > LANDING_SPEED:
+			Events.landed.emit(global_position, -before.y)
 	_update_steps(delta)
 
 
@@ -570,6 +579,7 @@ func _update_steps(delta: float) -> void:
 		if is_wading():
 			return
 		_step_sound.pitch_scale = lerpf(1.0, 1.5, inverse_lerp(1.0, TINY_SIZE, size))
+		_step_sound.max_db = lerpf(USUAL_STEP_DB, TINY_STEP_DB, inverse_lerp(1.0, TINY_SIZE, size))
 		_step_sound.play()
 		Events.stepped.emit(global_position)
 
@@ -674,7 +684,7 @@ func _has_room(height: float) -> bool:
 func _update_bob(delta: float) -> void:
 	var speed: float = 0.0
 	if state == State.WALKING and is_on_floor():
-		speed = Vector2(get_real_velocity().x, get_real_velocity().z).length()
+		speed = Vector2(get_real_velocity().x, get_real_velocity().z).length() / _tiny_scale(TINY_SPEED)
 	var bobbing: bool = Settings.head_bob and speed > 0.2
 	_bob_strength = move_toward(_bob_strength, 1.0 if bobbing else 0.0, delta * 4.0)
 	_bob_phase = fposmod(_bob_phase + speed * BOB_STRIDE * delta, TAU * 2.0)

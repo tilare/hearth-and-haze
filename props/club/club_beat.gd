@@ -20,6 +20,11 @@ const BARS_PER_COLOR: float = 8.0
 const PULL: float = 5.0
 ## How dim the light show is without a sound.
 const RESTING: float = 0.12
+## Songs from the internet: as loud as the DJ's own, and how wild their quiet and loud parts are.
+const SONG_LOUDNESS: float = 0.5
+const SONG_ENERGY: Vector2 = Vector2(0.35, 1.0)
+## The mice keep to this until the beat of a song is certain.
+const USUAL_BPM: float = 112.0
 
 ## From 0, out of earshot, to 1, in the middle of it. Set by the club.
 var nearness: float = 0.0
@@ -33,12 +38,16 @@ var beats: float = 0.0
 var bass: float = 0.0
 var energy: float = 0.0
 var track: ClubTrack
+## A song somebody chose, and how much of it is heard in place of the DJ's own pieces.
+var song: ClubPage
+var song_share: float = 0.0
 
 var _tracks: Array[ClubTrack] = []
 var _playing: Array[int] = [-1, -1]
 var _look_in: float = 0.0
 var _warm: Color = Color("ff4d8c")
 var _cool: Color = Color("33bfff")
+var _song_bpm: float = USUAL_BPM
 
 @onready var _decks: Array[AudioStreamPlayer] = [$DeckA, $DeckB]
 
@@ -61,7 +70,15 @@ func _process(delta: float) -> void:
 	track = _tracks[index]
 	_set_bus()
 	_play(index, at.y)
-	_follow(at.y, delta)
+	if song_share > 0.5:
+		_follow_song(delta)
+	else:
+		_song_bpm = USUAL_BPM
+		_follow(at.y, delta)
+	_shine()
+	if song:
+		var volume: float = Settings.get_loudness(&"Master") * Settings.get_loudness(&"Music")
+		song.sound_like(volume * SONG_LOUDNESS * nearness * song_share, 0.0, cutoff)
 
 
 ## Which piece is on, and how many seconds into it.
@@ -89,7 +106,7 @@ func to_next() -> float:
 
 
 func _play(index: int, seconds: float) -> void:
-	var heard: bool = nearness > 0.001
+	var heard: bool = nearness > 0.001 and song_share < 0.999
 	var before: int = posmod(index - 1, _tracks.size())
 	var mixing: bool = seconds < MIX_SECONDS
 	var share: float = clampf(seconds / MIX_SECONDS, 0.0, 1.0)
@@ -115,7 +132,7 @@ func _spin(number: int, seconds: float, loudness: float) -> void:
 		_decks[deck].play(seconds)
 	elif _look_in <= 0.0 and _decks[deck].playing and absf(_decks[deck].get_playback_position() - seconds) > OFF_BY:
 		_decks[deck].seek(seconds)
-	_decks[deck].volume_db = maxf(linear_to_db(loudness), SILENT_DB)
+	_decks[deck].volume_db = maxf(linear_to_db(loudness * sqrt(1.0 - song_share)), SILENT_DB)
 
 
 func _stop(number: int) -> void:
@@ -141,6 +158,22 @@ func _follow(seconds: float, delta: float) -> void:
 	var pair: int = int(bar / BARS_PER_COLOR) * 2 % track.colors.size()
 	_warm = _warm.lerp(track.colors[pair], 1.0 - exp(-1.5 * delta))
 	_cool = _cool.lerp(track.colors[pair + 1], 1.0 - exp(-1.5 * delta))
+
+
+## The page listens to the song. If it is not sure of the beat, everybody keeps dancing at the last
+## one, and only bass and loudness move the lights.
+func _follow_song(delta: float) -> void:
+	if song.sure > 0.3 and song.bpm > 0.0:
+		_song_bpm = lerpf(_song_bpm, song.bpm, 1.0 - exp(-4.0 * delta))
+	beats += _song_bpm / 60.0 * delta
+	beats += wrapf(song.phase() - fposmod(beats, 1.0), -0.5, 0.5) * song.sure * minf(delta * PULL, 1.0)
+	energy = lerpf(energy, lerpf(SONG_ENERGY.x, SONG_ENERGY.y, smoothstep(0.1, 0.75, song.level)), 1.0 - exp(-1.2 * delta))
+	bass = maxf(song.bass * song.bass, bass * exp(-12.0 * delta))
+	_warm = _warm.lerp(song.warm, 1.0 - exp(-2.0 * delta))
+	_cool = _cool.lerp(song.cool, 1.0 - exp(-2.0 * delta))
+
+
+func _shine() -> void:
 	RenderingServer.global_shader_parameter_set(&"club_beat", Vector4(fposmod(beats, 4096.0), bass, energy, Settings.flashing))
 	RenderingServer.global_shader_parameter_set(&"club_warm", _warm)
 	RenderingServer.global_shader_parameter_set(&"club_cool", _cool)

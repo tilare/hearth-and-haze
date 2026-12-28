@@ -75,7 +75,7 @@ func t_ways() -> void:
 			var n: Vector2i = c + d; if n in free or absi(n.x) > 90 or absi(n.y) > 120: continue
 			if open.call(n): free[n] = true; todo.append(n)
 	print("PLACES ", free.size()); var count := 0
-	for seat in main.find_children("*","",true,false).filter(func(x): return x is Node3D and x.has_method("rest") or "yaw_limit" in x and "exit" in x):
+	for seat in main.find_children("*","",true,false).filter(func(x): return x is Node3D and (x.has_method("rest") and "exit" in x) or "yaw_limit" in x and "exit" in x):
 		var at: Vector3 = seat.exit.global_position; if at.y > .15: print("HIGH ", seat.get_path()); continue
 		var near := 99.0; for c in free: near = minf(near, Vector2(at.x, at.z).distance_to(Vector2(c)*G))
 		count += 1; ok(near < .15, "%s lets one walk away (%.2f)" % [seat.get_parent().name, near])
@@ -195,7 +195,7 @@ func by(id: String): return T.all.filter(func(x): return str(x.id) == id)[0]
 func RailCarAt(t, k: int, a: float) -> Vector3: return t.stretches[k][int(a*100)]
 # Nobody slips through a gap when tiny: walks from the middle of balcony, terrace and room in every direction.
 func t_slip() -> void:
-	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); Input.action_press("move_forward"); Input.action_press("hurry"); Engine.time_scale = 1.0
+	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); main.find_child("TeaMood", true, false).set_process(false); pl.haste = 3.3; Input.action_press("move_forward"); Input.action_press("hurry"); Engine.time_scale = 1.0
 	for s in [["balcony", V3(0,.05,-7.4)], ["east", V3(1.9,.05,-7.6)], ["terrace", V3(-4.7,.05,-5.7)], ["steps", V3(-3.2,.05,-7.4)], ["room", V3(0,.05,0)], ["south", V3(-.5,.05,3.0)], ["west", V3(-3.6,.05,-.6)]]:
 		var bad := []
 		for d in range(0, 360, 20):

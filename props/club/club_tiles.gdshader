@@ -7,6 +7,10 @@ render_mode unshaded, shadows_disabled;
 const vec2 COUNT = vec2(26.0, 10.0);
 const float PITCH = 0.05;
 
+/// The film of a song somebody chose, and how much of it is on the wall.
+uniform sampler2D film : source_color, filter_linear, repeat_disable;
+uniform float film_share = 0.0;
+
 varying vec3 own_place;
 
 void vertex() {
@@ -60,12 +64,28 @@ vec3 picture(vec2 cell, float beat) {
 	return mix(club_cool.rgb * (0.05 + 0.10 * club_hash(cell + floor(beat))), club_warm.rgb, inside) * (0.45 + 0.65 * thump);
 }
 
+/// Each sequin shows its own piece of the film, a little larger than it is, like a small lens.
+vec3 film_at(vec2 cell, vec2 within) {
+	vec2 at = (cell + 0.5 + within * 0.8) / COUNT;
+	// The wall is wider than any film: top and bottom are cut off.
+	vec2 share = vec2(at.x, 0.5 + (0.5 - at.y) * (COUNT.y / COUNT.x) * 16.0 / 9.0);
+	vec2 near = vec2(0.006, 0.010);
+	vec3 seen = (texture(film, share).rgb * 2.0 + texture(film, share + near).rgb + texture(film, share - near).rgb
+			+ texture(film, share + vec2(near.x, -near.y)).rgb + texture(film, share + vec2(-near.x, near.y)).rgb) / 6.0;
+	float light = dot(seen, vec3(0.3, 0.55, 0.15));
+	vec3 tinted = club_color(light * 1.2) * light * 1.4;
+	// White is no light for a club: it takes the colors of the moment, and does not blind anybody.
+	float white = light * (1.0 - smoothstep(0.1, 0.6, max(seen.r, max(seen.g, seen.b)) - min(seen.r, min(seen.g, seen.b))));
+	return mix(seen, tinted, 0.28 + 0.5 * white) / (1.0 + 0.9 * light) * (0.95 + 0.8 * club_beat.y) + club_color(at.x + at.y) * 0.035;
+}
+
 void fragment() {
 	vec2 cell = floor(own_place.xy / PITCH + COUNT * 0.5);
 	vec3 color = picture(cell, club_beat.x);
 	// Each sequin is a small dome that catches its own light.
 	vec2 within = fract(own_place.xy / PITCH + COUNT * 0.5) - 0.5;
+	color = mix(color, film_at(cell, within), film_share);
 	float dome = 1.0 - dot(within, within) * 2.4;
 	float side = max(dot(NORMAL, VIEW), 0.0);
-	ALBEDO = color * dome * (0.55 + 0.6 * side) * (0.40 + 0.38 * club_beat.z);
+	ALBEDO = color * dome * (0.55 + 0.6 * side) * mix(0.40 + 0.38 * club_beat.z, 1.30, film_share);
 }

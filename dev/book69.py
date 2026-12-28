@@ -110,6 +110,7 @@ BOOK = [
  ('squeakeasy', 'The Squeakeasy', 'The smallest householder in the tower complains about the noise from above. There is nothing above. Go and agree with them.', 'The Wizard came home at an unreasonable hour with a button in one ear, and said that nobody had been there. I have not asked who nobody was.', 'club_entered', {}),
   ('bouncer_passed', 'The large one at the door let The Wizard in. It lets everybody in. This is a secret.', 'bouncer_passed', {}),
   ('club_danced', 'Danced on a floor made of missing buttons. Recognized several.', 'club_danced', {}),
+  ('club_song', 'Chose the music, for once. The mice were very good about it.', 'club_song', {}),
   ('size_kept', 'The mushrooms wore off. The Wizard did not, out of politeness to the ceiling.', 'size_kept', {}),
 ]]
 for f in glob.glob('*.tres'): os.remove(f)

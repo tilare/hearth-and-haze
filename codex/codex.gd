@@ -29,11 +29,12 @@ extends Node
 ##   emote:<id> (a gesture), danced (for a while), every_dance, foretold (read in the self-turning book before it happened),
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,
 ##   chess_draw (a match on the chessboard, for whoever did it),
-##   bouncer_passed, club_entered, club_danced, size_kept (the Moon Caps ended in there; all four: the club of the mice).
+##   bouncer_passed, club_entered, club_danced, club_song (one's own, on the DJ's list), size_kept (the Moon Caps ended
+##   in there; all five: the club of the mice).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_coming (on its way in), raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
-##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, found:<progress id>. Props set their own states with set_state().
+##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, club_song (somebody's, heard in there), found:<progress id>. Props set their own states with set_state().
 
 ## A moment happened, whichever system it came from. Characters react to these.
 signal moment_passed(moment: StringName)

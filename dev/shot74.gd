@@ -58,3 +58,36 @@ func jump74(a) -> void:
 	pl.global_position = p.to_global(V(0,.004,-.03)); await secs(.8); await snap("ju_after"); print("JUMP after ", pl.global_position.y)
 	var q = main.get_node("TowerRoom/Props/MouseClub")._passage
 	await eyes52(q.to_global(V(0,.004,.0)), q.to_global(V(0,.12,.6)), "ju_back"); print("JUMP back ", pl.global_position.y); pl.global_position = q.to_global(V(0,.004,.03)); await secs(.8); await snap("ju_up"); print("JUMP up ", pl.global_position.y)
+# the booth with real YouTube (needs the internet): song74 [film]
+func C75() -> Node: return main.get_node("TowerRoom/Props/MouseClub")
+func aim75(to: Vector2) -> void:
+	var b = C75()._booth; var e := InputEventMouseMotion.new(); e.relative = (to - b._pointer) / 1.25 / root.get_node("Settings").mouse_sensitivity; Input.parse_input_event(e); await secs(.3)
+func click75() -> void:
+	for down in [true, false]:
+		var e := InputEventMouseButton.new(); e.button_index = 1; e.pressed = down; Input.parse_input_event(e); await secs(.08)
+func song74(a) -> void:
+	await in74("night"); await skip74(0, 20); var c = C75(); var q = c._queue; var b = c._booth; var f = c
+	c._song.film_changed.connect(func(): print("PAGE film=", c._song.film, " playing=", c._song.playing, " ad=", c._song.in_ad, " at=", snappedf(c._song.film_at,.1)))
+	await eyes52(f.to_global(V(.352,.09,-.95)), f.to_global(V(.352,.19,-.79)), "so_eyes"); await c74(V(.30,.30,-.35), V(.33,.17,-.79), 50, "so_back"); await c74(V(.06,.30,-1.0), V(.36,.17,-.76), 60, "so_side")
+	b.get_node("Use").interact(); await secs(1.2); await snap("so_wait"); var t := 0.0
+	while not b._page.ready_to_show and t < 25: await secs(.5); t += .5
+	await secs(5); print("CHOOSER ready ", b._page.ready_to_show, " after ", t, " state ", pl.state, " ", b._page.film)
+	b._page._run("location.href='https://www.youtube.com/results?search_query=%s'" % (a[2] if a.size() > 2 else "open+source+music+house")); await secs(9); await aim75(Vector2(517, 862)); await snap("so_choose"); await click75(); await secs(1.0)
+	for i in 10:
+		var w := InputEventMouseButton.new(); w.button_index = 5; w.pressed = true; w.factor = 1; Input.parse_input_event(w); await secs(.05)
+	await secs(1.5); await aim75(Vector2(560, 560))
+	if a.size() and a[0] == "first": b._page._run("document.querySelectorAll('ytd-video-renderer a#video-title')[%s].click()" % a[1]); a = []
+	else: await click75()
+	await secs(1.0)
+	print("PICKED ", q.songs.map(func(s): return [s.film, s.title])); await snap("so_picked")
+	if a.size(): q.add(a[0], "A film named by the test"); q.add(a[0], "Another title that is far too long for the narrow list beside the page")
+	await aim75(Vector2(2380, 330)); await snap("so_list"); b._lean.leave(); await secs(1.5); t = 0
+	while not q.sounding and t < 45: await secs(.5); t += .5
+	print("SOUNDING ", q.sounding, " after ", t, " film ", c._song.film, " long ", q.length); var B = c._beat
+	for i in 8: await secs(2.5); print("BEAT bpm ", snappedf(c._song.bpm,.1), " sure ", snappedf(c._song.sure,.01), " bass ", snappedf(c._song.bass,.01), " level ", snappedf(c._song.level,.01), " energy ", snappedf(B.energy,.01), " dance ", snappedf(B._song_bpm,.1), " apart ", snappedf(wrapf(c._song.phase()-fposmod(B.beats,1.0),-.5,.5),.01), " off by ", snappedf(c._song.film_at-q.elapsed(),.01), " colors ", c._song.warm.to_html(false), c._song.cool.to_html(false))
+	await c74(V(0,.13,.55), V(0,.25,-1.0), 70, "so_wall"); await c74(V(0,.36,-.35), V(0,.36,-1.0), 80, "so_near"); await secs(4); await c74(V(-.6,.16,.45), V(.1,.25,-.8), 70, "so_floor")
+	if q.songs.size() > 1:
+		q.skip(); t = 0; await secs(2)
+		while not q.sounding and t < 45: await secs(.5); t += .5
+		print("SECOND ", q.sounding, " after ", t, " ", c._song.film)
+	pl.respawn(); await secs(3); print("GONE open ", c._song.is_open(), " share ", q.share, " songs ", q.songs.size()); await secs(1)

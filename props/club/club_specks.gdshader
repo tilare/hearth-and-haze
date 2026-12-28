@@ -10,6 +10,8 @@ uniform vec3 ball = vec3(0.0, 0.17, -0.05);
 uniform float turned = 0.0;
 uniform float energy = 0.42;
 const float ROWS = 15.0;
+/// Where the DJ's screen is, in the measures of the box.
+const vec3 SCREEN = vec3(0.352, -0.18, -0.79);
 
 varying mat4 to_box;
 
@@ -37,5 +39,7 @@ void fragment() {
 	vec3 color = which < 0.4 ? vec3(0.9, 0.85, 0.8) : club_color(which * 2.0);
 	// The passage lies right behind the wall and stays dark, or the jump would show.
 	spot *= step(abs(place.x), 1.312);
+	// Nor on the DJ's small screen, which somebody may be reading.
+	spot *= smoothstep(0.09, 0.12, length(place - SCREEN));
 	ALBEDO = color * spot * energy * smoothstep(0.10, 0.22, far) * (0.35 + 0.65 * club_beat.z) * (0.6 + 0.4 * which);
 }

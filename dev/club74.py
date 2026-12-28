@@ -28,8 +28,10 @@ s=scene('mouse_club','MouseClub','res://props/mouse_club.gd')
 inst(s,'Passage','res://props/club/club_passage.tscn','.',T(-1.37,0,.775))
 s.node('Beat','Node','.',script=s.res('Script','res://props/club/club_beat.gd'))
 for d in 'AB': s.node('Deck'+d,'AudioStreamPlayer','Beat',bus='&"Club"')
+FRAME=dict(disable_3d='true',size='Vector2i(2, 2)',render_target_update_mode=0); PAGE_=s.res('Script','res://props/club/club_page.gd')
+s.node('Queue','Node','.',script=s.res('Script','res://props/club/club_queue.gd')); s.node('Song','Node','.',script=PAGE_); s.node('Frame','SubViewport','Song',**FRAME)
 s.node('Hall','Node3D','.',None,True,visible='false'); h='Hall'
-for n in('hall','booth','tiles_frame','tiles','bar','bar_glass','lounge','cheese','rigs','strings','bulbs','neon'): s.mesh(n.title().replace('_',''),'club_'+n,h,T(0,.360,-1.045) if 'tiles' in n else None,**QUIET)
+for n in('hall','booth','tiles_frame','tiles','bar','bar_glass','lounge','cheese','rigs','strings','bulbs','neon'): s.mesh(n.title().replace('_',''),'club_'+n,h,T(0,.360,-1.045) if 'tiles' in n else None,n=='tiles',**QUIET)
 s.mesh('Floor','club_floor',h,None,True,**QUIET)
 for sg,n in((-1,'Left'),(1,'Right')):
     s.mesh('Deck'+n,'club_deck',h,T(sg*.140,.185,-.772),True,**QUIET); s.node('Speaker'+n,'Node3D',h,T(sg*.930,0,-.880,1,0,-sg*24)); s.mesh('Case','club_speaker',f'{h}/Speaker{n}',**QUIET); s.mesh('Cone','club_cone',f'{h}/Speaker{n}',**QUIET)
@@ -54,7 +56,7 @@ s.node('Body','StaticBody3D','.',collision_mask=0); b='Body'
 for n,*q in(('Ground',-X-.02,X+.1,-.05,0,-Z-.1,Z+.1),('Top',-X-.1,X+.1,H-.01,H+.05,-Z-.1,Z+.1),('North',-X-.1,X+.1,0,H,-Z-.1,-Z),('South',-X-.1,X+.1,0,H,Z,Z+.1),('East',X,X+.1,0,H,-Z,Z),
     ('West1',-X-.1,-X,0,H,-Z,DOOR-.0475),('West2',-X-.1,-X,0,H,1.0,Z),('West3',-X-.02,-X,.178,H,DOOR-.05,1.0),('West4',-X-.02,-X,0,.18,DOOR+.0475,1.0),
     ('Stage',-.56,.56,0,.085,-Z,-.690),('Booth',-.222,.222,.08,.180,-.826,-.714),('Tiles',-.70,.70,0,.65,-Z,-1.020),
-    ('Counter',.932,1.040,0,.107,-.458,.466),('Shelves',1.205,1.30,0,.42,-.46,.46),('Barrel',.965,1.075,.10,.198,.030,.120),
+    ('Screen',.270,.434,.085,.245,-.806,-.774),('Counter',.932,1.040,0,.107,-.458,.466),('Shelves',1.205,1.30,0,.42,-.46,.46),('Barrel',.965,1.075,.10,.198,.030,.120),
     ('Sofa1',-.650,-.290,0,.060,.905,1.03),('Sofa1Back',-.650,-.290,.06,.145,1.005,1.05),('Sofa2',0,.360,0,.060,.905,1.03),('Sofa2Back',0,.360,.06,.145,1.005,1.05),
     ('Bean1',-1.215,-1.085,0,.045,.105,.235),('Bean2',-1.215,-1.085,0,.045,.305,.435),('Cheese',-1.21,-1.03,0,.116,-.72,-.53)): solid(s,b,n,*q)
 ramp(s,b,'Ruler',[(x,y,z) for z in(-.950,-.842) for x,y in((.772,0),(.515,.088),(.515,0))])
@@ -63,6 +65,13 @@ for i,z in enumerate((-.300,-.095,.300)): round_(s,b,f'Stool{i+1}',.850,0,z,.030
 for i,x in enumerate((-.470,.180)): round_(s,b,f'Table{i+1}',x,0,.765,.033,.062)
 round_(s,b,'DjBody',0,.085,-.905,.030,.13); round_(s,b,'KeeperBody',1.125,0,.030,.030,.13)
 use(s,'DjUse','club_dj','Talk to the DJ',T(0,.165,-.895),(.10,.17,.08)); talker(s,'DjTalker','club_dj','.',T(0,.245,-.88),1.3)
+# the screen beside the DJ, facing whoever stands behind it
+s.node('Booth','Node3D','.',T(.352,.085,-.790,1,0,180),paths='"queue"',script=s.res('Script','res://props/club/club_booth.gd'),queue='NodePath("../Queue")')
+s.mesh('Stand','club_screen','Booth',**QUIET); s.node('Screen','MeshInstance3D','Booth',T(0,.1150,.0075,1,-14),True,mesh=s.subr('QuadMesh',size='Vector2(0.1561, 0.068)'),**QUIET)
+use(s,'Use','club_booth','Choose a song',T(0,.085,.004),(.185,.150,.050),'Booth')
+s.node('LeanIn','Node3D','Booth',T(0,.1450,.1290,1,-14),paths='"interactable"',script=s.res('Script','res://interaction/lean_in.gd'),interactable='NodePath("../Use")',fov=40.0,hint='"[Mouse]  Point, click and scroll        [Keys]  Type        [Alt] [Left]  Back one page        [Esc]  Step back"')
+s.node('Page','Node','Booth',script=PAGE_,for_choosing='true'); s.node('Frame','SubViewport','Booth/Page',**FRAME)
+s.node('Desk','SubViewport','Booth',disable_3d='true',size='Vector2i(2480, 1080)',render_target_update_mode=0); s.node('View','Control','Booth/Desk',script=s.res('Script','res://props/club/club_desk.gd'),offset_right=2480.0,offset_bottom=1080.0)
 # where to sit
 SEAT=s.res('Script','res://interaction/seat.gd'); PS=s.res('Script','res://props/plain_seat.gd')
 def seat(i,x,z,yaw,top,lines,prompt):

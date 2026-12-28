@@ -14,6 +14,7 @@ const PUSH: float = 2.2
 const NAME_REACH: float = 4.5
 const NAME_ANGLE: float = 0.22
 const NAME_ABOVE: float = 0.62
+const STEP_DB: float = -8.0
 const STRIDE: float = 1.45
 ## Lower than the eyes, if nobody has looked at the mouth yet.
 const MOUTH_BELOW: float = 0.14
@@ -153,6 +154,7 @@ func _walk(state: WizardState) -> void:
 	if _walked > STRIDE * state.size:
 		_walked = 0.0
 		_step_sound.pitch_scale = lerpf(1.5, 1.0, inverse_lerp(Player.TINY_SIZE, 1.0, state.size))
+		_step_sound.max_db = lerpf(Player.TINY_STEP_DB, STEP_DB, inverse_lerp(Player.TINY_SIZE, 1.0, state.size))
 		_step_sound.play()
 
 

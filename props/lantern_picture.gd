@@ -62,7 +62,9 @@ document.addEventListener('play', event => {
 		tune();
 	}
 	audio.resume();
-	audio.createMediaElementSource(voice).connect(gate);
+	const source = audio.createMediaElementSource(voice);
+	source.connect(gate);
+	if (window.wizListen) window.wizListen(audio, source);
 }, true);
 window.wizVideo = () => /^\\/(watch|shorts)/.test(location.pathname) ? document.querySelector('#movie_player video, #shorts-player video') : null;
 setInterval(() => {
@@ -76,18 +78,18 @@ setInterval(() => {
 	}
 	const video = window.wizVideo();
 	const playing = !!video && !video.paused && !video.ended && video.readyState > 2;
-	const color = [0, 0, 0];
+	const color = [0, 0, 0], four = [];
 	if (playing) try {
 		pen.drawImage(video, 0, 0, 2, 2);
 		const dots = pen.getImageData(0, 0, 2, 2).data;
-		for (let i = 0; i < 16; i++) if (i % 4 < 3) color[i % 4] += dots[i] / 1020;
+		for (let i = 0; i < 16; i++) if (i % 4 < 3) { color[i % 4] += dots[i] / 1020; four.push(dots[i] / 255); }
 	} catch (e) {}
 	const here = new URL(location.href);
 	const film = here.pathname === '/watch' ? here.searchParams.get('v') : here.pathname.startsWith('/shorts/') ? here.pathname.split('/')[2] : '';
 	if (window.sendIpcMessage) window.sendIpcMessage(JSON.stringify({
 		name: film || '', at: video && isFinite(video.currentTime) ? video.currentTime : 0, over: !!video && video.ended,
 		ad: !!document.querySelector('#movie_player.ad-showing'),
-		playing, color, volume: heard.volume, watching: !!video && location.pathname.startsWith('/watch'), film: root.classList.contains('wizfilm')}));
+		long: video && isFinite(video.duration) ? video.duration : 0, playing, color, four, volume: heard.volume, watching: !!video && location.pathname.startsWith('/watch'), film: root.classList.contains('wizfilm')}));
 }, 200);
 })()"""
 
@@ -104,6 +106,9 @@ var address: String = HOME
 var film: String = ""
 var film_at: float = 0.0
 var in_ad: bool = false
+## It has come to its end, and how long all of it is, in seconds.
+var over: bool = false
+var length: float = 0.0
 
 ## The add-on's CefTexture node, untyped because the add-on may be missing.
 var _page: TextureRect
@@ -113,7 +118,6 @@ var _goal: String = ""
 var _goal_at: float = 0.0
 var _goal_plays: bool = false
 var _told: float = 0.0
-var _over: bool = false
 ## When it last jumped, or was sent to another page.
 var _jumped: float = -INF
 var _sent: float = -INF
@@ -148,7 +152,7 @@ func open() -> void:
 		_page.set(&"browser_hidden", false)
 		return
 	_page = ClassDB.instantiate(&"CefTexture") as TextureRect
-	_page.set(&"preload_script", SPY)
+	_page.set(&"preload_script", _script())
 	_sent = _now()
 	_page.set(&"url", WATCH % [_goal, int(_goal_now())] if _follows and _goal else address)
 	_page.size = Vector2(PAGE_SIZE)
@@ -185,7 +189,7 @@ func go_back() -> void:
 
 ## Shows what somebody else's lantern shows. An empty name means that they are still choosing.
 func follow(name_of_film: String, at: float, plays: bool) -> void:
-	if name_of_film and not _is_film(name_of_film):
+	if name_of_film and not is_film(name_of_film):
 		return
 	_follows = true
 	_goal = name_of_film
@@ -198,7 +202,7 @@ func go_own_way() -> void:
 	_follows = false
 
 
-static func _is_film(called: String) -> bool:
+static func is_film(called: String) -> bool:
 	return RegEx.create_from_string(FILM_NAME).search(called) != null
 
 
@@ -220,7 +224,7 @@ func _keep_up() -> void:
 		if now - _sent > LOAD_PATIENCE or film and now - _sent > JUMP_PAUSE:
 			_sent = now
 			_run("location.href = '%s'" % (WATCH % [_goal, int(_goal_now())]))
-	elif in_ad or _over or now - _jumped < JUMP_PAUSE:
+	elif in_ad or over or now - _jumped < JUMP_PAUSE:
 		return
 	elif playing != _goal_plays:
 		_jumped = now - JUMP_PAUSE + 1.0
@@ -265,6 +269,41 @@ func take_input(event: InputEvent) -> void:
 	_frame.push_input(copy, true)
 
 
+## The same for whoever has a pointer of their own, at this place on the page.
+func pass_on(event: InputEvent, at: Vector2) -> void:
+	if not _page:
+		return
+	var copy: InputEvent = event.duplicate() as InputEvent
+	if copy is InputEventMouse:
+		(copy as InputEventMouse).position = at
+		(copy as InputEventMouse).global_position = at
+	_frame.push_input(copy, true)
+
+
+## What runs inside the page.
+func _script() -> String:
+	return SPY
+
+
+func is_open() -> bool:
+	return _page != null
+
+
+## Lets go of the page altogether. The next open() begins with a new one.
+func shut() -> void:
+	if not _page:
+		return
+	_set_playing(false)
+	_page.queue_free()
+	_page = null
+	ready_to_show = false
+	film = ""
+	film_at = 0.0
+	length = 0.0
+	over = false
+	in_ad = false
+
+
 func _on_loaded(_url: String, _status: int) -> void:
 	_page.call(&"set_zoom_level", ZOOM)
 	ready_to_show = true
@@ -284,12 +323,13 @@ func _on_report(message: String) -> void:
 	var parts: Array = report["color"]
 	color = Color(float(parts[0]), float(parts[1]), float(parts[2]))
 	var called: String = str(report.get("name", ""))
-	called = called if _is_film(called) else ""
+	called = called if is_film(called) else ""
 	var changed: bool = called != film or playing != bool(report["playing"])
 	film = called
 	film_at = float(report.get("at", 0.0))
 	in_ad = bool(report.get("ad", false))
-	_over = bool(report.get("over", false))
+	over = bool(report.get("over", false))
+	length = 0.0 if in_ad else float(report.get("long", 0.0))
 	_set_playing(bool(report["playing"]))
 	if changed:
 		film_changed.emit()

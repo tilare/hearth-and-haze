@@ -51,35 +51,90 @@ text = "Keep dancing. If you stop I have to look at you."
 
 [sub_resource type="Resource" id="l9"]
 script = ExtResource("1")
+topic = &"asked"
+text = "On the list. I will pretend it was my idea."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"asked"
+text = "Bold. I would have said something else. On it goes."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("1")
+topic = &"asked"
+text = "Never heard of it. I will nod until it starts."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("1")
+topic = &"asked"
+text = "That one! My cousin was conceived to that one."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"asked"
+text = "You have taste. I will not say which."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"asked"
+text = "Requests go in the hat. There is no hat. Fine, give it here."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"broken"
+text = "That one is stuck. I blew on it. Next!"
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("1")
+topic = &"broken"
+text = "It will not play. It is not me, it is the outside world."
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("1")
+topic = &"club_song"
+text = "This one goes out to the tall one!"
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("1")
+topic = &"club_song"
+text = "Everybody be nice. Somebody chose this."
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("1")
+topic = &"club_song"
+text = "I give you what was asked for. Remember that you asked."
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("1")
 topic = &"danced"
 text = "Yes! The tall one! Look at the tall one!"
 
-[sub_resource type="Resource" id="l10"]
+[sub_resource type="Resource" id="l21"]
 script = ExtResource("1")
 topic = &"danced"
 text = "That is not a dance, but it is certainly something. More."
 
-[sub_resource type="Resource" id="l11"]
+[sub_resource type="Resource" id="l22"]
 script = ExtResource("1")
 topic = &"danced"
 text = "Somebody give that wizard some room."
 
-[sub_resource type="Resource" id="l12"]
+[sub_resource type="Resource" id="l23"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Make some noise! Quieter than that. There is a cat."
 
-[sub_resource type="Resource" id="l13"]
+[sub_resource type="Resource" id="l24"]
 script = ExtResource("1")
 topic = &"idle"
 text = "This next one goes out to whoever owns the broom."
 
-[sub_resource type="Resource" id="l14"]
+[sub_resource type="Resource" id="l25"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Is everybody here? Nobody count."
 
-[sub_resource type="Resource" id="l15"]
+[sub_resource type="Resource" id="l26"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Hands up! Both kinds!"
@@ -100,7 +155,7 @@ title = "DJ Whiskers"
 color = Color(1, 0.82, 0.55, 1)
 mumbles = SubResource("mumbles")
 pitch = 1.75
-volume_db = -4
+volume_db = -12
 pace = 8.0
 chattiness = 0.3
-lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15")])
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26")])

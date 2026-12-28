@@ -1,10 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_outside.res" id="made_house_outside"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_panes.res" id="made_house_panes"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_door.res" id="made_house_door"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_inside.res" id="made_house_inside"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_upstairs.res" id="made_house_upstairs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_upstairs.res" id="c74_2_house_upstai"]
 [ext_resource type="PackedScene" path="res://props/club/club_passage.tscn" id="c74_3_club_passage"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="c74_4_interactable"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="c74_5_IMFellEnglis"]
@@ -15,6 +11,11 @@
 [ext_resource type="PackedScene" path="res://characters/talker.tscn" id="c74_10_talker"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_rope.res" id="c74_11_club_rope"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_tin.wav" id="c74_12_tea_tin"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_outside.res" id="made_house_outside"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_panes.res" id="made_house_panes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_door.res" id="made_house_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_inside.res" id="made_house_inside"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_upstairs.res" id="made_house_upstairs"]
 [ext_resource type="Script" path="res://props/small_door.gd" id="1_oje52"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="10_lj248"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
@@ -259,9 +260,9 @@ moment = &"bumped:small_door"
 
 [node name="Upstairs" type="MeshInstance3D" parent="Visual"]
 unique_name_in_owner = true
+mesh = ExtResource("c74_2_house_upstai")
 visible = false
 gi_mode = 0
-mesh = ExtResource("made_house_upstairs")
 
 [node name="Passage" parent="." instance=ExtResource("c74_3_club_passage")]
 unique_name_in_owner = true
