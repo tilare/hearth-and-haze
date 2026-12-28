@@ -79,10 +79,10 @@ func t_clubwalls() -> void:
 	ok(out.is_empty(), "nor the house %s" % str(out.slice(0,4)))
 # Every piece plays, they follow one another, and nothing of them is heard far away.
 func t_clubmusic() -> void:
-	var c = Club(); var b = c._beat; ok(b._tracks.size() == 4, "four pieces"); for t in b._tracks: ok(t.seconds() > 88 and t.seconds() < 125 and t.energy.size() > 30 and t.colors.size() % 2 == 0, "%s, %.0f s" % [t.title, t.seconds()])
+	var c = Club(); var b = c._beat; ok(b._tracks.size() == 10, "ten pieces"); for t in b._tracks: ok(t.seconds() > 88 and t.seconds() < 125 and t.energy.size() > 30 and t.colors.size() % 2 == 0, "%s, %.0f s" % [t.title, t.seconds()])
 	await secs(.5); ok(b.nearness == 0.0 and not b._decks[0].playing and not b._decks[1].playing, "silent up here"); pl.global_position = H().to_global(V3(0,.02,.5)); await secs(1.5); ok(b.nearness < .01, "nor for whoever stands before it"); pl.set_physics_process(false); pl.global_position.y = -1.35; await secs(1.5); ok(b.nearness > .02 and b.nearness < .17 and b.cutoff < 130, "a thump at the wall (%.2f)" % b.nearness)
 	pl.global_position.y = .02; pl.set_physics_process(true); await below74(); pl.global_position = c.to_global(V3(-.9,.004,.5)); await secs(1.5); ok(b.nearness > .95 and b.cutoff > 15000, "all of it in there"); var last: String = b.track.title
-	for i in 4: c.ask_for_next(); await secs(.6); ok(b.track.title != last, "next: " + b.track.title); last = b.track.title
+	for i in 10: c.ask_for_next(); await secs(.6); ok(b.track.title != last, "next: " + b.track.title); last = b.track.title
 	await secs(3.0); var before: float = b.beats; await secs(2.0); ok(b.beats > before, "the beat goes on (%.2f)" % (b.beats - before)); ok(b._decks.any(func(d): return d.playing), "and something plays"); var bus = AudioServer.get_bus_index("Outside"); ok(AudioServer.get_bus_volume_db(bus) < -40, "no weather down here")
 	pl.respawn(); await secs(4.0); ok(not K.holds("in_club") and pl.size < .1 and AudioServer.get_bus_volume_db(bus) > -1 and b.nearness < .001, "nothing of it is left behind")
 # Everything in house and club can be looked at and used by somebody of that size.

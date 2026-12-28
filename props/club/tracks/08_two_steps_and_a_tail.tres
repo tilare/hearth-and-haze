@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClubTrack" format=3]
+
+[ext_resource type="Script" path="res://props/club/club_track.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/club/08_two_steps_and_a_tail.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Two Steps and a Tail"
+stream = ExtResource("2")
+bpm = 132.0
+energy = PackedFloat32Array(0.3, 0.329, 0.357, 0.386, 0.414, 0.443, 0.471, 0.5, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.25, 0.307, 0.364, 0.421, 0.479, 0.536, 0.593, 0.65, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.98, 0.98, 0.98, 0.98, 0.98, 0.98, 0.98, 0.98, 0.6, 0.5, 0.4, 0.3)
+kick = PackedFloat32Array(0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.9, 0.9)
+colors = PackedColorArray(1.000, 0.353, 0.690, 1, 0.227, 0.690, 1.000, 1, 0.753, 1.000, 0.353, 1, 0.541, 0.290, 1.000, 1, 1.000, 0.627, 0.290, 1, 0.227, 1.000, 0.784, 1)

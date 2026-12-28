@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClubTrack" format=3]
+
+[ext_resource type="Script" path="res://props/club/club_track.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/club/05_smoke_in_the_walls.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Smoke in the Walls"
+stream = ExtResource("2")
+bpm = 118.0
+energy = PackedFloat32Array(0.15, 0.186, 0.221, 0.257, 0.293, 0.329, 0.364, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.5, 0.4, 0.3, 0.2)
+kick = PackedFloat32Array(0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.9, 0.9)
+colors = PackedColorArray(0.227, 0.753, 0.627, 1, 0.353, 0.290, 0.847, 1, 1.000, 0.690, 0.290, 1, 0.165, 0.478, 0.722, 1, 0.541, 0.816, 0.290, 1, 0.627, 0.290, 0.816, 1)

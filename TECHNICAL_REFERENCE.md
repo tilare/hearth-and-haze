@@ -795,7 +795,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `wine_hat.tres` | title: The wine hat; order: 24 |
 | `wool.tres` | title: Undyed wool; order: 39 |
 
-### `props/club/tracks/` (4)
+### `props/club/tracks/` (10)
 
 | File | Contents |
 |---|---|
@@ -803,6 +803,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `02_acid.tres` | title: The Pipe Behind the Pipe |
 | `03_grandmother.tres` | title: Everybody's Grandmother |
 | `04_small_feet.tres` | title: Small Feet, Fast Floor |
+| `05_smoke_in_the_walls.tres` | title: Smoke in the Walls |
+| `06_the_cheese_stands_alone.tres` | title: The Cheese Stands Alone |
+| `07_swing_low_sweet_cheddar.tres` | title: Swing Low, Sweet Cheddar |
+| `08_two_steps_and_a_tail.tres` | title: Two Steps and a Tail |
+| `09_moonlight_in_the_drainpipe.tres` | title: Moonlight in the Drainpipe |
+| `10_behind_the_skirting_board.tres` | title: Behind the Skirting Board |
 
 ### `records/` (8)
 
@@ -2270,4 +2276,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-241 scripts, 162 scenes, 117 shaders, 95 interactables, 306 data files.
+241 scripts, 162 scenes, 117 shaders, 95 interactables, 312 data files.
