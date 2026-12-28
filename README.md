@@ -61,7 +61,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   <tr>
     <td width="50%">
       <h3>Bring friends</h3>
-      Up to four wizards share one tower over Steam. Pass a joint, dance, play chess, watch YouTube on a bedsheet or take a trip together.
+      Up to four wizards share one tower over Steam. Pass a joint, dance, play chess, watch YouTube on a projector or take a trip together.
     </td>
     <td width="50%"><img src="docs/friends.jpg" alt="Two wizards playing chess while a third looks on"></td>
   </tr>
@@ -95,7 +95,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   </tr>
 </table>
 
-**And also:** a lute whose melodies do things · a telescope for joining stars into figures · fireworks over the village · a book that writes a novel about you · a picture book of everything you discover · a ship in a bottle · bottled lightning · a universe in a jar · an egg nobody will explain · tea, beer and records · weather from blizzards to meteor showers.
+**And also:** a lute whose melodies do things · a telescope for joining stars into constellations · fireworks over the village · a book that writes a novel about you · a picture book of everything you discover · a ship in a bottle · bottled lightning · a universe in a jar · an egg nobody will explain · tea, beer and records · weather from blizzards to meteor showers.
 
 <table>
   <tr>
@@ -158,8 +158,6 @@ Made with [Godot 4.8](https://godotengine.org) in GDScript, with models built by
 | [`TECHNICAL_REFERENCE.md`](TECHNICAL_REFERENCE.md) | Every signal, id and file, generated |
 | [`CLAUDE.md`](CLAUDE.md) | The rules Claude Code works by here |
 | [`ASSETS.md`](ASSETS.md) | Where sounds, fonts and libraries come from, with licenses |
-
-What you write in a commit is the patch note the other one reads in the launcher.
 
 ## Thanks
 
