@@ -121,20 +121,80 @@ text = "Somebody give that wizard some room."
 
 [sub_resource type="Resource" id="l23"]
 script = ExtResource("1")
+topic = &"fog"
+text = "The label said not to. Beautiful."
+
+[sub_resource type="Resource" id="l24"]
+script = ExtResource("1")
+topic = &"fog"
+text = "Where did everybody go? There you are. Where did everybody go?"
+
+[sub_resource type="Resource" id="l25"]
+script = ExtResource("1")
+topic = &"fog"
+text = "It is steam. It is mostly steam. Nobody drink the tea."
+
+[sub_resource type="Resource" id="l26"]
+script = ExtResource("1")
+topic = &"fog"
+text = "Now it looks like a real place!"
+
+[sub_resource type="Resource" id="l27"]
+script = ExtResource("1")
+topic = &"podium"
+text = "Look up! Look slightly up!"
+
+[sub_resource type="Resource" id="l28"]
+script = ExtResource("1")
+topic = &"podium"
+text = "The wheel is yours! It was going round anyway."
+
+[sub_resource type="Resource" id="l29"]
+script = ExtResource("1")
+topic = &"podium"
+text = "That is what the lamp is for!"
+
+[sub_resource type="Resource" id="l30"]
+script = ExtResource("1")
+topic = &"podium"
+text = "Somebody has practised. Or nobody has. Marvellous."
+
+[sub_resource type="Resource" id="l31"]
+script = ExtResource("1")
+topic = &"confetti"
+text = "Who let the tall one near the string?"
+
+[sub_resource type="Resource" id="l32"]
+script = ExtResource("1")
+topic = &"confetti"
+text = "That was the raffle! Nobody won!"
+
+[sub_resource type="Resource" id="l33"]
+script = ExtResource("1")
+topic = &"confetti"
+text = "Paper! We are rich!"
+
+[sub_resource type="Resource" id="l34"]
+script = ExtResource("1")
+topic = &"confetti"
+text = "Somebody will have to sweep that. Not today. Not ever."
+
+[sub_resource type="Resource" id="l35"]
+script = ExtResource("1")
 topic = &"idle"
 text = "Make some noise! Quieter than that. There is a cat."
 
-[sub_resource type="Resource" id="l24"]
+[sub_resource type="Resource" id="l36"]
 script = ExtResource("1")
 topic = &"idle"
 text = "This next one goes out to whoever owns the broom."
 
-[sub_resource type="Resource" id="l25"]
+[sub_resource type="Resource" id="l37"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Is everybody here? Nobody count."
 
-[sub_resource type="Resource" id="l26"]
+[sub_resource type="Resource" id="l38"]
 script = ExtResource("1")
 topic = &"idle"
 text = "Hands up! Both kinds!"
@@ -158,4 +218,4 @@ pitch = 1.75
 volume_db = -12
 pace = 8.0
 chattiness = 0.3
-lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26")])
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38")])

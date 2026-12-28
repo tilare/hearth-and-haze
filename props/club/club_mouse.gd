@@ -28,6 +28,10 @@ const TURN_RATE: float = 7.0
 const ARRIVED: float = 0.004
 ## Climbing, as onto a seat: this much higher at the middle of the hop.
 const HOP: float = 0.03
+## The podium: middle and radius. Everybody walks around it, except whoever has it. See dev/props36/club_plan.py.
+const PODIUM: Vector2 = Vector2(0.46, 0.02)
+const PODIUM_ROOM: float = 0.205
+const PODIUM_EDGE: float = 0.192
 
 @export var dance: Dance = Dance.REST
 @export_range(0.0, 1.5) var zeal: float = 1.0
@@ -42,6 +46,8 @@ var yaw: float
 var size: float
 ## Changes from one dance to the next in no time.
 var is_quick: bool = false
+## Climbs face first, as onto the podium.
+var climbs_ahead: bool = false
 
 var _next: Dance
 var _changing: float = 0.0
@@ -111,6 +117,13 @@ func home() -> Vector3:
 	return _home
 
 
+## Turned by what it stands on, without any delay.
+func face(turned: float) -> void:
+	yaw = turned
+	_facing = lerp_angle(_facing, turned, 0.2)
+	_turn()
+
+
 ## A drink for the right hand, or null.
 func hold(drink: Mesh) -> void:
 	if not drink:
@@ -161,6 +174,33 @@ func live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3A
 		wanted *= 0.0
 	_aside = _aside.lerp(wanted, 1.0 - exp(-STEP_RATE * delta))
 	position = _home + _aside
+	if absf(_home.y) < 0.004:
+		position = around_podium(position, PODIUM_EDGE)
+
+
+## The nearest place that is not on the podium.
+static func around_podium(place: Vector3, room: float) -> Vector3:
+	var off: Vector2 = Vector2(place.x, place.z) - PODIUM
+	if off.length() >= room:
+		return place
+	off = (off.normalized() if off.length() > 0.001 else Vector2.RIGHT) * room
+	return Vector3(PODIUM.x + off.x, place.y, PODIUM.y + off.y)
+
+
+## A step toward somewhere that goes round the podium instead of over it.
+func _step_around(way: Vector3, step: float, there: Vector3) -> Vector3:
+	var next: Vector3 = _home + way * step
+	if absf(_home.y) > 0.004 or absf(there.y) > 0.004:
+		return next
+	var off: Vector2 = Vector2(next.x, next.z) - PODIUM
+	if off.length() >= PODIUM_ROOM:
+		return next
+	var out: Vector2 = off.normalized()
+	var along: Vector2 = Vector2(-out.y, out.x)
+	if along.dot(Vector2(way.x, way.z)) < 0.0:
+		along = -along
+	var place: Vector2 = Vector2(_home.x, _home.z) + along * step
+	return around_podium(Vector3(place.x, _home.y, place.y), PODIUM_ROOM)
 
 
 ## Tips the whole mouse over, on its back, with the head to -Z of `turned`.
@@ -195,8 +235,9 @@ func _walk(delta: float) -> void:
 			_hop_from = there
 			_way.remove_at(0)
 		else:
-			goal = atan2(left.x, left.z)
-			_home += left.normalized() * step
+			var next: Vector3 = _step_around(left.normalized(), step, there)
+			goal = atan2(next.x - _home.x, next.z - _home.z)
+			_home = next
 			_walked = fposmod(_walked + step * STEPS / size, TAU)
 			_tell(&"walked", _walked)
 			var whole: float = Vector2(there.x - _hop_from.x, there.z - _hop_from.z).length()
@@ -206,7 +247,7 @@ func _walk(delta: float) -> void:
 			# Backs onto a seat instead of diving into it.
 			if absf(climbs) > 0.012 and whole < 0.12:
 				_home.y += sin(share * PI) * HOP
-				goal = yaw
+				goal = goal if climbs_ahead else yaw
 	if absf(angle_difference(_facing, goal)) > 0.001:
 		_facing = lerp_angle(_facing, goal, 1.0 - exp(-TURN_RATE * delta))
 		_turn()

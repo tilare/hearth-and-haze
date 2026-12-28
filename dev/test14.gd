@@ -391,6 +391,8 @@ func t_club() -> void:
 	if host: c._crowd.call_up(0)
 	else: c._crowd.call_up(3)
 	await both("and only the host calls for one", func(): return c._crowd._called == 0, 6.0)
+	if not host: c._fog._use.interact(); c._popper._use.interact()
+	await both("fog and paper for both", func(): return c._fog.amount > .1 and c._popper._clouds[0].visible and c._popper._clouds[0].material_override.get_shader_parameter("number") > 0.0, 8.0)
 	ok(g.body.state.size < .1 and c.to_local(g.body.state.feet).distance_to(Vector3(.2 if host else -.2,0,.05)) < .05, "one sees the other on the floor %s" % c.to_local(g.body.state.feet)); await both("the same music", func(): return share_now("song", c._beat.track.title))
 	mark(role + "at74", "%f" % c._beat._now().y); var mine: float = c._beat._now().y; await marked(("v1" if host else "host") + "at74"); ok(absf(float(FileAccess.get_file_as_string(board + ("v1" if host else "host") + "at74")) - mine) < 1.5, "at the same place in it"); var was: String = c._beat.track.title
 	if not host: c.ask_for_next()

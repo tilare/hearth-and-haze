@@ -107,6 +107,8 @@ func _build() -> void:
 	_add_button("Conga line", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.CONGA))
 	_add_button("Wave through the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.WAVE))
 	_add_button("Crowd-surfing", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.SURF))
+	_add_button("Fog in the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "play_with", &"fog"))
+	_add_button("Confetti in the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "play_with", &"paper"))
 	_add_button("Circle around you", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.CIRCLE))
 	_add_button("Fill the dome over the tub", func() -> void: get_tree().call_group(TubDome.DOME_GROUP, "fill"))
 	_add_button("Stir the egg", func() -> void: get_tree().call_group(MysteriousEgg.GROUP, "stir"))

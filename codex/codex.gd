@@ -30,7 +30,8 @@ extends Node
 ##   emote:<id> (a gesture), danced (for a while), every_dance, foretold (read in the self-turning book before it happened),
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,
 ##   chess_draw (a match on the chessboard, for whoever did it),
-##   bouncer_passed, club_entered, club_danced, club_song (one's own, on the DJ's list), size_kept (the Moon Caps ended
+##   bouncer_passed, club_entered, club_danced, club_song (one's own, on the DJ's list), club_fog, club_podium,
+##   club_confetti, size_kept (the Moon Caps ended
 ##   in there; all five: the club of the mice),
 ##   bliss_taken, bliss_again (a Bliss Bomb, down to the last gulp), hugged (somebody who took one as well).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,

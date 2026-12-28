@@ -103,7 +103,7 @@ func t_clubmusic() -> void:
 # Everything in house and club can be looked at and used by somebody of that size.
 func t_clubreach() -> void:
 	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.10,.154,-1.20)], "club_booth": [c,V3(.352,.154,-1.13)], "club_barkeep": [c,V3(1.19,.004,-.02)], "club_barrel": [c,V3(1.19,.004,.12)], "club_mug": [c,V3(1.19,.004,.0)], "club_joints": [c,V3(1.19,.004,-.215)], "club_pipe": [c,V3(1.19,.004,.37)], "small_neighbor": [H(),V3(.0,.012,-.1)], "smaller_door": [H(),V3(.045,.012,-.36)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
-	from["club_cloak"] = [c,V3(-1.14,.004,.99)]; from["club_stall"] = [c,V3(-1.92,.004,.31)]
+	from["club_cloak"] = [c,V3(-1.14,.004,.99)]; from["club_stall"] = [c,V3(-1.92,.004,.31)]; from["club_fog"] = [c,V3(-.98,.004,-.60)]; from["club_popper"] = [c,V3(.93,.004,-.60)]
 	for i in 13: from["club_seat_%d" % (i+1)] = [c, c.to_local(c.get_node("Seat%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	for i in 5: from["club_stool_%d" % (i+1)] = [c, c.to_local(c.get_node("Stool%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	H().perform(&"open", [], false)
@@ -256,3 +256,27 @@ func t_clubcircle() -> void:
 	ok(ring.size() == k.CIRCLE_COUNT and off < .03, "a circle (%d, off by %.3f)" % [ring.size(), off]); K.set_state("dancing", false)
 	for i in 80: k.time_ahead += .05; k.live(.05)
 	ok(k.going_on() != 4, "it ends with the dancing")
+# What there is to play with: a wheel one can climb and be turned by, fog that comes and goes, paper that comes down.
+func t_clubtoys() -> void:
+	brisk(); var c = await below74(); T.current.peak_seconds = 9999.0; var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var pod = c._podium; var k = c._crowd
+	pl.haste = 1.0; pl.global_position = c.to_global(V3(.10,.004,-.10)); await secs(.3); ok(await walk74(c, V3(.40,.048,.0), 8), "up on the wheel without a jump"); await secs(1.0); ok(absf(c.to_local(pl.global_position).y - .048) < .008 and pl.is_on_floor(), "standing on it (%.3f)" % c.to_local(pl.global_position).y); ok(pod.carries(pl.head_position()) and not pod.is_free(), "it knows")
+	var h = pl.get_node("Head"); var a0: float = h.rotation.y; var p0: Vector3 = pod.to_local(pl.global_position); await secs(3.0); var p1: Vector3 = pod.to_local(pl.global_position); ok(absf(angle_difference(a0, h.rotation.y) - 3.0*pod.TURNING) < .08, "the view turns along (%.2f)" % angle_difference(a0, h.rotation.y)); ok(absf(p1.length() - p0.length()) < .01 and p0.distance_to(p1) > p0.length()*.3, "and so do the feet (%.3f)" % p0.distance_to(p1))
+	var S = root.get_node("Settings"); S.head_bob = false; a0 = h.rotation.y; await secs(1.0); ok(absf(angle_difference(a0, h.rotation.y)) < .001, "or stays steady, if wanted"); S.head_bob = true
+	pl.emotes().perform(&"sway"); await secs(4.5); ok(K.holds("dancing") and pod.has_dancer and "club_podium" in seen, "dancing up there counts"); ok(pod.bright > .9, "in the light (%.2f)" % pod.bright); ok(not k.has_room(c.to_local(pl.global_position)) and not k.has_room(V3(.2,0,.05)) and k.has_room(V3(-.1,.004,.05)), "and nobody forms a circle there"); var look = k.FLOOR.keys().filter(func(w): var m = k.mouse_called(w); var d: Vector3 = pod.position - m.home(); return Vector2(d.x,d.z).length() < k.ADMIRES_WITHIN and not m.is_walking() and absf(angle_difference(m.yaw, atan2(d.x,d.z))) < .1).size(); ok(look >= 4, "some look up (%d)" % look)
+	pl.emotes().stop(); ok(await walk74(c, V3(.10,0,-.10), 8), "and down again")
+	# a mouse takes its place, and leaves it to whoever comes
+	pl.global_position = c.to_global(V3(-1.25,.004,.95)); await secs(.3); c.set_process(false); var up := [false]; var clip := {}; var go := func(n: int):
+		for i in n:
+			pod.live(.05, c._beat, 0.0); k.time_ahead += .05; k.live(.05); up[0] = up[0] or pod.has_mouse
+			for w in k._by_name: var m = k._by_name[w]; if w != "sleeper" and absf(m.home().y) < .003 and Vector2(m.position.x-.46, m.position.z-.02).length() < .185: clip[w] = m.position
+	k.call_up(0); await go.call(3600); ok(up[0], "the mice take turns on it"); ok(clip.is_empty(), "and everybody else walks around it %s" % clip)
+	var t := 0
+	while not pod.has_mouse or pod.bright < .4: go.call(1); t += 1; if t > 4000: break
+	pl.global_position = c.to_global(V3(.245,.004,.02)); await secs(.1); go.call(300); ok(not pod.has_mouse and k._by_name.values().all(func(m): return Vector2(m.position.x-.46, m.position.z-.02).length() > .18 or m.name == "sleeper"), "they come down for a wizard"); c.set_process(true)
+	# fog
+	var f = c._fog; f._use.interact(); await secs(.2); ok("club_fog" in seen and not f._use.enabled, "the button is pressed"); await secs(9.0); ok(f.amount > .95 and f._fog.visible and c._air.fog_enabled and c._lights.fog > .9, "fog (%.2f)" % f.amount); f._pressed_at -= f.RESTS; await secs(.1); ok(f._use.enabled, "and may be pressed again")
+	f._pressed_at -= f.LIES; await secs(2.0); ok(f.amount < .97 and f.amount > .7, "it sinks slowly"); f.amount = .02; await secs(1.0); ok(f.amount == 0.0 and not f._fog.visible and not c._air.fog_enabled, "and is gone")
+	f.take_state({"since": 20.0}); await secs(.1); ok(f.amount == 1.0, "whoever comes late finds it there"); f.take_state({"since": NAN}); f._pressed_at = -INF; f.amount = 0.0; ok(f.shared_state().since == -1.0, "or not")
+	# paper
+	var g = c._popper; g._use.interact(); await secs(.1); g._fired_at -= .4; g._born[0] -= .4; await secs(.1); ok("club_confetti" in seen and not g._use.enabled and g._clouds[0].visible and g._ribbons[0].visible and not g._paper.visible, "bang"); var at: float = g._fired_at; g.perform(&"fire", [3], false); ok(g._fired_at == at, "once at a time"); ok(k._cheer_for > 1.5, "they like it")
+	var w: Vector3 = c._hall.global_basis.inverse() * g._muzzle.global_basis.z; ok(w.x < -.3 and w.y > .5 and w.z > .3, "over the crowd %s" % w); g._fired_at -= 8.0; await secs(.1); ok(g._use.enabled and g._paper.visible and g._paper.scale.x > .99, "loaded again"); g._born[0] -= 70.0; await secs(.1); ok(not g._clouds[0].visible, "swept away in the end")

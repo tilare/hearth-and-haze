@@ -27,3 +27,5 @@ CLOAK=(-1.14,1.135)
 COLUMNS=((GW,GN+.03),(GW,-.17),(GW,.32),(GW,GS),(-.52,GS),(.13,GS),(GE-.03,GS))
 RIGS=(-.55,.45); RIGY=.92                  # needles with lamps
 BALL=(0,.80,0)
+POD=(.46,.02); PR,PT,PH=.168,.118,.048     # podium: middle, radius at the floor and of what turns, height (also in club_mouse.gd, club_podium.gd, club_fog.gdshader)
+TEA=(-1.045,-.735,49); POP=(1.02,-.715,-50); AIM=42  # fog machine and cannon: x, z, where they point; how steeply the cannon does

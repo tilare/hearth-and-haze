@@ -26,6 +26,9 @@ const LASERS: int = 6
 const LASER_LENGTH: float = 3.1
 const LASER_STRENGTH: float = 0.85
 const SPOT_ENERGY: float = 1.5
+## How much more of the beams one sees in fog, and that the lasers then come out earlier.
+const FOG_IN_BEAMS: float = 1.1
+const FOG_LASERS: float = 0.75
 const BALL_SPEED: float = 0.35
 
 @export var beat: ClubBeat
@@ -38,6 +41,8 @@ var _spots: Array[SpotLight3D] = []
 var _washes: Array[OmniLight3D] = []
 var _lasers: Array[MeshInstance3D] = []
 var _laser_share: float = 0.0
+## How much fog there is to be seen in, from 0 to 1.
+var fog: float = 0.0
 
 @onready var _ball: Node3D = %Ball
 @onready var _specks: ShaderMaterial = (%Specks as MeshInstance3D).material_override as ShaderMaterial
@@ -137,7 +142,7 @@ func live(delta: float) -> void:
 		_spots[index].light_color = tint
 		_spots[index].light_energy = SPOT_ENERGY * share
 		_beams[index].set_instance_shader_parameter(&"tint", tint)
-		_beams[index].set_instance_shader_parameter(&"strength", share)
+		_beams[index].set_instance_shader_parameter(&"strength", share * (1.0 + FOG_IN_BEAMS * fog))
 		_lenses[index].set_instance_shader_parameter(&"instead", tint * (0.35 + 0.9 * share))
 	for index: int in _washes.size():
 		_washes[index].light_color = beat.warm() if index % 2 else beat.cool()
@@ -151,7 +156,7 @@ func live(delta: float) -> void:
 
 ## Every fan opens and closes over eight beats while it swings over the heads.
 func _turn_lasers(b: float, delta: float) -> void:
-	_laser_share = move_toward(_laser_share, smoothstep(0.78, 0.92, beat.energy), delta * 0.6)
+	_laser_share = move_toward(_laser_share, maxf(smoothstep(0.78, 0.92, beat.energy), fog * FOG_LASERS * smoothstep(0.25, 0.6, beat.energy)), delta * 0.6)
 	for index: int in _lasers.size():
 		var line: MeshInstance3D = _lasers[index]
 		line.visible = _laser_share > 0.01

@@ -45,6 +45,9 @@ const LISTENS_BEFORE: float = 12.0
 const HANDS_UP_BEFORE: float = 4.5
 const DJ_CELEBRATES: float = 3.5
 const DANCED_AFTER: float = 4.0
+## How thick the air is when the fog machine has done its work, and how long everybody is glad about confetti.
+const FOG_IN_AIR: float = 0.13
+const GLAD_ABOUT_PAPER: float = 3.0
 
 const LINES_IN: Array[String] = [
 	"Down here, nobody has ever asked what you do for a living.",
@@ -86,6 +89,9 @@ var _celebrates: float = 0.0
 @onready var _jar: ClubJar = %Jar
 @onready var _speakers: Array[ClubSpeaker] = [$Hall/SpeakerLeft, $Hall/SpeakerRight]
 @onready var _doors: Array[ClubDoor] = [$Hall/WashDoor1, $Hall/WashDoor2]
+@onready var _fog: ClubFog = $FogMachine
+@onready var _podium: ClubPodium = %Podium
+@onready var _popper: ClubPopper = $Popper
 @onready var _chatters: Array[ClubChatter] = [$Cloakroom, $Stall]
 @onready var _way: Vector3 = _passage.global_position - house.passage().global_position
 
@@ -97,6 +103,9 @@ func _ready() -> void:
 	Party.room.share(self, {&"skip": [TYPE_FLOAT]})
 	_dj_use.interacted.connect(_on_dj)
 	_crowd.dropped.connect(_on_dropped)
+	_fog.pressed.connect(_on_fog)
+	_popper.fired.connect(_on_paper)
+	_podium.conquered.connect(_on_podium)
 	_ears = ClubEars.new()
 	add_child(_ears)
 	_queue.use_page(_song)
@@ -201,8 +210,13 @@ func _process(delta: float) -> void:
 	_notice_dancing(delta)
 	_celebrates = maxf(_celebrates - delta, 0.0)
 	_floor.set_shader_parameter(&"visitor", (%Floor as Node3D).to_local(player.global_position))
+	_podium.live(delta, _beat, _fog.amount)
 	_crowd.live(delta)
+	_fog.live(delta, _podium.bright)
+	_popper.live(delta)
+	_lights.fog = _fog.amount
 	_lights.live(delta)
+	_thicken_air()
 	_bar.live(delta)
 	_booth.live(delta)
 	_jar.live(delta)
@@ -296,6 +310,27 @@ func _on_dropped() -> void:
 		Trips.hurry_wave()
 
 
+func _on_fog(mine: bool) -> void:
+	if mine:
+		Events.happened.emit(&"club_fog")
+		_dj_talker.say_about(&"fog")
+
+
+func _on_paper(mine: bool) -> void:
+	_crowd.applaud(GLAD_ABOUT_PAPER)
+	_celebrates = DJ_CELEBRATES
+	if _inside:
+		Trips.hurry_wave()
+	if mine:
+		Events.happened.emit(&"club_confetti")
+		_dj_talker.say_about(&"confetti")
+
+
+func _on_podium() -> void:
+	Events.happened.emit(&"club_podium")
+	_dj_talker.say_about(&"podium")
+
+
 func _on_picked(film: String, title: String) -> void:
 	if _queue.is_full():
 		_booth.say("Twelve is as far as he can count.")
@@ -335,6 +370,14 @@ func call_up(event: ClubCrowd.Event) -> void:
 	_crowd.call_up(event)
 
 
+## Fog and paper out of turn, for F1.
+func play_with(what: StringName) -> void:
+	if what == &"fog":
+		Party.room.ask(_fog, &"press")
+	else:
+		Party.room.ask(_popper, &"fire", [randi_range(1, 9999)])
+
+
 ## Straight there, for F1. Whoever is too large is made small first.
 func bring(player: Player) -> void:
 	if is_below(player.global_position):
@@ -347,6 +390,14 @@ func bring(player: Player) -> void:
 		while player.size > Player.TINY_SIZE * 1.02 and Trips.is_active():
 			await get_tree().physics_frame
 	player.shift(_passage.to_global(Vector3(0.0, 0.004, -0.155)) - player.global_position)
+
+
+func _thicken_air() -> void:
+	var fog: float = _fog.amount
+	_air.fog_enabled = fog > 0.003
+	_air.fog_density = FOG_IN_AIR * fog
+	_air.fog_light_color = _beat.warm().lerp(_beat.cool(), 0.5).lerp(Color("5a4a78"), 0.6)
+	_air.fog_light_energy = 0.10 + 0.14 * _beat.energy
 
 
 ## The air down here has no sky, no far light bouncing about, and nothing to pay for either.

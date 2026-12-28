@@ -733,6 +733,27 @@ jobs.emotes = () => {
   // a bead on a string, for going around the wheel
   out('wheel_tick', .12, .3, b => { mix(b, mono(.1, t => (Math.sin(TAU * 1050 * t) + .4 * Math.sin(TAU * 1720 * t)) * Math.exp(-t * 85) * Math.min(1, t * 3000)), 0, .6); mix(b, noiseHit(.006, 500, 900, 5000), 0, .25); });
 };
+// What there is to play with in the club: the teapot of fog, the party popper, the podium.
+jobs.clubtoys = () => {
+  const { hump, air, out } = kit27();
+  const click = (f, d, g) => mono(d, t => (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 1.71 * t) * Math.exp(-t * 60)) * Math.exp(-t * 70) * Math.min(1, t * 3000) * g);
+  // a fat button, down and up; the lid rattles; then steam that begins as a cough
+  out('fog_button', .5, .34, b => { mix(b, click(310, .12, 1), .01, .8); mix(b, noiseHit(.02, 260, 500, 3600), .01, .6); mix(b, click(470, .1, .6), .15, .6); mix(b, noiseHit(.012, 320, 900, 4800), .15, .35); }, .10, .5);
+  out('fog_steam', 7.6, .30, b => {
+    mix(b, air(.35, t => hump(t, 0, .04, .35), () => 900, 1), .02, .7); mix(b, air(.25, t => hump(t, 0, .03, .25), () => 760, 1), .42, .6);
+    for (const [side, f] of [[-.4, 1], [.4, 1.22]]) mix(b, lp(air(6.7, t => Math.min(1, t / .5) * Math.pow(Math.max(0, 1 - t / 6.7), .7) * (.82 + .18 * Math.sin(TAU * 1.7 * t + side * 5)), t => f * (2300 - 170 * t), .8), 5200), .7, .75, side);
+    for (let i = 0; i < 34; i++) { const t = .8 + rnd() * 4.8; mix(b, mono(.07, u => (Math.sin(TAU * 2650 * u) + .6 * Math.sin(TAU * 4130 * u)) * Math.exp(-u * 85)), t, .035 + .05 * rnd(), rnd() - .5); }
+  }, .14, .6);
+  // a string, a soft pop, and a great deal of paper
+  out('popper_bang', 2.6, .46, b => {
+    mix(b, noiseHit(.02, 220, 1400, 5200), .005, .28);
+    { let p = 0; mix(b, mono(.35, t => { p += (62 + 150 * Math.exp(-t * 34)) / SR; return Math.sin(TAU * p) * Math.exp(-t * 15) * Math.min(1, t * 700); }), .11, 1); }
+    mix(b, noiseHit(.12, 42, 180, 2100), .11, .75);
+    mix(b, air(.9, t => hump(t, 0, .05, .9) ** 1.4, t => 2600 - 1500 * t, .7), .13, .5);
+    for (let i = 0; i < 120; i++) mix(b, noiseHit(.014, 330, 1600 + 1800 * rnd(), 7500), .2 + 2.1 * rnd() ** 1.5, .10 * (.3 + rnd()), 1.6 * rnd() - .8);
+  }, .15, .6);
+  out('popper_load', 1.1, .26, b => { mix(b, air(.45, t => hump(t, 0, .2, .45), t => 1500 + 1400 * t, 1.6), .02, .6); for (let i = 0; i < 16; i++) mix(b, noiseHit(.012, 330, 1500, 7000), .05 + .5 * rnd(), .16 * rnd()); mix(b, click(560, .1, 1), .62, .7); mix(b, click(880, .1, .5), .70, .5); }, .08, .5);
+};
 // The chessboard: a piece with felt under it set down, one brought to its tray, a king lying down.
 jobs.chess = () => {
   const { out } = kit27();

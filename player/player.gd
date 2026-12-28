@@ -287,6 +287,11 @@ func _things_before_eyes() -> Dictionary[Node3D, Transform3D]:
 	return things
 
 
+## Whatever one stands on turns, and the view with it.
+func turn_along(angle: float) -> void:
+	_head.rotation.y = wrapf(_head.rotation.y + angle, -PI, PI)
+
+
 ## The eyes in the measures of what hangs before them.
 func view() -> Transform3D:
 	return _camera.global_transform.scaled_local(Vector3.ONE * size)

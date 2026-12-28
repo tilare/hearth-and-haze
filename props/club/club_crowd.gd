@@ -15,11 +15,11 @@ const CUP: String = "res://assets/models/wizard_props/mousecup_%s.res"
 const SLEEPER: String = "sleeper"
 ## Places on the floor, in meters of the hall: across, along, and the size of the mouse.
 const FLOOR: Dictionary[String, Vector3] = {
-	"disco": Vector3(-0.63, -0.41, 0.135), "bee": Vector3(-0.34, -0.46, 0.124), "fan": Vector3(-0.08, -0.40, 0.134), "punk": Vector3(0.21, -0.45, 0.128), "robot": Vector3(0.52, -0.41, 0.133),
-	"painter": Vector3(-0.71, -0.19, 0.126), "cowboy": Vector3(-0.45, -0.24, 0.137), "raver": Vector3(-0.19, -0.20, 0.121), "ghost": Vector3(0.10, -0.23, 0.136), "ballerina": Vector3(0.38, -0.18, 0.125),
-	"knight": Vector3(0.68, -0.21, 0.139), "hippie": Vector3(-0.59, 0.03, 0.138), "strawberry": Vector3(-0.30, -0.00, 0.127), "sailor": Vector3(0.26, 0.02, 0.132), "aerobics": Vector3(0.57, 0.05, 0.122),
-	"rocker": Vector3(-0.68, 0.27, 0.129), "unicorn": Vector3(-0.42, 0.23, 0.133), "pirate": Vector3(-0.11, 0.28, 0.129), "shark": Vector3(0.16, 0.25, 0.140), "frog": Vector3(0.45, 0.28, 0.126),
-	"cool": Vector3(0.69, 0.22, 0.135), "bucket": Vector3(-0.50, 0.47, 0.132), "sunflower": Vector3(0.30, 0.48, 0.125),
+	"disco": Vector3(-0.63, -0.41, 0.135), "bee": Vector3(-0.34, -0.46, 0.124), "fan": Vector3(-0.08, -0.40, 0.134), "punk": Vector3(0.21, -0.45, 0.128), "robot": Vector3(0.53, -0.42, 0.133),
+	"painter": Vector3(-0.71, -0.19, 0.126), "cowboy": Vector3(-0.45, -0.24, 0.137), "raver": Vector3(-0.19, -0.20, 0.121), "ghost": Vector3(0.10, -0.23, 0.136), "ballerina": Vector3(0.33, -0.21, 0.125),
+	"knight": Vector3(0.69, -0.20, 0.139), "hippie": Vector3(-0.59, 0.03, 0.138), "strawberry": Vector3(-0.30, -0.00, 0.127), "sailor": Vector3(0.21, 0.03, 0.132), "aerobics": Vector3(0.71, 0.02, 0.122),
+	"rocker": Vector3(-0.68, 0.27, 0.129), "unicorn": Vector3(-0.42, 0.23, 0.133), "pirate": Vector3(-0.11, 0.28, 0.129), "shark": Vector3(0.16, 0.25, 0.140), "frog": Vector3(0.43, 0.29, 0.126),
+	"cool": Vector3(0.68, 0.24, 0.135), "bucket": Vector3(-0.50, 0.47, 0.132), "sunflower": Vector3(0.30, 0.48, 0.125),
 }
 ## At the bar, along the walls and in the queue of the washroom: across, along, size; and which way they look, in degrees.
 const ASIDE: Dictionary[String, Vector4] = {
@@ -68,6 +68,16 @@ const SOFA_Z: float = 1.196
 const SOFA_TOP: float = 0.043
 ## How far below the hips a mouse meets the seat, in its own height.
 const BOTTOM: float = 0.120
+
+## They take turns on the podium, if no wizard wants it: up there for so long in every so many seconds.
+const SHOW_OFFS: Array[String] = ["aerobics", "knight", "strawberry", "punk"]
+const SHOW_SECONDS: float = 44.0
+const SHOW_LASTS: float = 33.0
+const ON_TOP: Vector3 = Vector3(0.0, 0.048, 0.0)
+const HALFWAY: Vector3 = Vector3(0.145, 0.021, 0.0)
+const BESIDE: float = 0.215
+## Whoever dances this close to a wizard on the podium turns to look.
+const ADMIRES_WITHIN: float = 0.46
 
 ## Something for everybody: how often there is a chance for it, and what it may be.
 const EVENT_SECONDS: float = 150.0
@@ -118,6 +128,7 @@ const CIRCLE_OUTSIDE: float = 0.38
 const CIRCLE_COUNT: int = 11
 const CIRCLE_ROOM: Vector2 = Vector2(0.58, 0.36)
 const CIRCLE_LEFT_AFTER: float = 2.5
+const CIRCLE_FROM_PODIUM: float = 0.45
 
 ## The music has just opened up.
 signal dropped
@@ -127,6 +138,7 @@ signal dropped
 @export var sofas: Array[Seat]
 ## What the sleeper sits on.
 @export var bed: Node3D
+@export var podium: ClubPodium
 
 ## Seconds added to the shared clock, for tests.
 var time_ahead: float = 0.0
@@ -190,6 +202,7 @@ func live(delta: float) -> void:
 	var at_once: bool = absf(now - _seen_at) > FORGOTTEN
 	_seen_at = now
 	_notice_drop(delta)
+	podium.has_mouse = false
 	_foresee(now)
 	if not Party.is_visiting():
 		_consider_circle(now, delta)
@@ -336,6 +349,8 @@ func _direct(index: int, event: Event, since: float, now: float, at_once: bool, 
 		return
 	if TALKERS.has(who) and _sit_down(mouse, TALKERS.find(who), now, at_once):
 		return
+	if (event == Event.NONE or event == Event.WAVE) and SHOW_OFFS.has(who) and _show_off(mouse, SHOW_OFFS.find(who), now, at_once):
+		return
 	var place: Vector3 = Vector3(FLOOR[who].x, 0.0, FLOOR[who].y)
 	var turn: float = PI + 1.05 * (_luck(index, 3) - 0.5)
 	var does: ClubMouse.Dance = _dance_of(index)
@@ -360,6 +375,12 @@ func _direct(index: int, event: Event, since: float, now: float, at_once: bool, 
 			var away: Vector3 = place - _circle_at
 			if away.length() < CIRCLE_OUTSIDE:
 				place = _circle_at + (away.normalized() if away.length() > 0.01 else Vector3.BACK) * CIRCLE_OUTSIDE
+			place = ClubMouse.around_podium(place, ClubMouse.PODIUM_ROOM + 0.005)
+	elif podium.has_dancer:
+		var there: Vector3 = podium.position - place
+		if Vector2(there.x, there.z).length() < ADMIRES_WITHIN:
+			turn = atan2(there.x, there.z)
+			does = [does, ClubMouse.Dance.CLAP, ClubMouse.Dance.CHEER, does, ClubMouse.Dance.HANDS_UP][(int(beat.beats / 16.0) + index * 3) % 5]
 	if _cheer_for > 0.0 and index % 2 == 0 and event != Event.SURF or _is_delighted(index, mouse):
 		does = ClubMouse.Dance.CHEER
 	_send(mouse, [place], turn, does, at_once)
@@ -368,6 +389,25 @@ func _direct(index: int, event: Event, since: float, now: float, at_once: bool, 
 func _is_delighted(index: int, mouse: ClubMouse) -> bool:
 	var own: Player = Party.own_player()
 	return index % 3 != 1 and Codex.holds(&"dancing") and own and own.global_position.distance_to(mouse.global_position) < DELIGHTED_WITHIN
+
+
+## One at a time on the turning wheel. It comes down as soon as a wizard takes an interest.
+func _show_off(mouse: ClubMouse, number: int, now: float, at_once: bool) -> bool:
+	var turn: int = int(now / SHOW_SECONDS)
+	if posmod(turn, SHOW_OFFS.size()) != number or now - turn * SHOW_SECONDS > SHOW_LASTS or not podium.is_free():
+		return false
+	var out: Vector3 = mouse.home() - podium.position
+	out = Vector3(out.x, 0.0, out.z).normalized() if out.length() > 0.02 else Vector3.LEFT
+	var step: Vector3 = podium.position + out * HALFWAY.x + Vector3.UP * HALFWAY.y
+	mouse.climbs_ahead = true
+	var phrase: int = int(beat.beats / BEATS_PER_DANCE)
+	var does: ClubMouse.Dance = WILD[int(_luck(number, phrase + 71) * 0.999 * WILD.size())] as ClubMouse.Dance
+	_send(mouse, [podium.position + out * BESIDE, step, podium.position + ON_TOP], podium.angle(), does, at_once)
+	if not mouse.is_walking():
+		# It turns with what it stands on.
+		mouse.face(podium.angle())
+	podium.has_mouse = not mouse.is_walking() or mouse.home().y > 0.03
+	return true
 
 
 ## Walks somewhere if it is not there yet, and does something once it is.
@@ -389,6 +429,9 @@ func _out_of_the_lounge(from: Vector3) -> PackedVector3Array:
 	if from.z > 1.0:
 		var sofa: int = _nearest_sofa(from.x)
 		return [Vector3(SOFA_WAY[sofa], 0.0, 1.115), Vector3(SOFA_WAY[sofa], 0.0, 0.70)]
+	if from.y > 0.01 and from.y < 0.06 and Vector2(from.x - podium.position.x, from.z - podium.position.z).length() < 0.17:
+		var out: Vector3 = Vector3(-0.6, 0.0, 0.8) if from.y > 0.03 else Vector3(from.x - podium.position.x, 0.0, from.z - podium.position.z).normalized()
+		return [podium.position + out * HALFWAY.x + Vector3.UP * HALFWAY.y, podium.position + out * BESIDE]
 	if from.z > 0.78 and absf(from.x) < 0.8:
 		return [Vector3(SOFA_WAY[_nearest_sofa(from.x)], 0.0, 0.70)]
 	if from.y > 0.05 and from.z < -0.70:
@@ -554,7 +597,7 @@ func _foresee(now: float) -> void:
 		_surf_at = at
 
 
-func _is_club_dancer(state: WizardState) -> bool:
+static func is_dancing(state: WizardState) -> bool:
 	return state.emote > 0 and Emotes.DANCES.has(Emotes.name_of(state.emote)) and MouseClub.is_below(state.eyes)
 
 
@@ -571,7 +614,7 @@ func _consider_circle(now: float, delta: float) -> void:
 	for guest: Guest in Party.guests():
 		if is_instance_valid(guest) and MouseClub.is_below(guest.body.state.eyes):
 			here += 1
-			if _is_club_dancer(guest.body.state):
+			if is_dancing(guest.body.state):
 				dancing.append(guest.id)
 	if _called == Event.CIRCLE and now < _called_at + CIRCLE_LASTS:
 		_watch_circle(dancing, delta)
@@ -599,7 +642,8 @@ func _watch_circle(dancing: Array[int], delta: float) -> void:
 
 ## Whether a circle around this place stays on the dance floor.
 func has_room(place: Vector3) -> bool:
-	return absf(place.x) < CIRCLE_ROOM.x and absf(place.z) < CIRCLE_ROOM.y and absf(place.y) < 0.05
+	return absf(place.x) < CIRCLE_ROOM.x and absf(place.z) < CIRCLE_ROOM.y and absf(place.y) < 0.02 \
+			and Vector2(place.x - podium.position.x, place.z - podium.position.z).length() > CIRCLE_FROM_PODIUM
 
 
 ## Where somebody stands, in the measures of the hall. 0 is the host, whoever looks.
@@ -655,6 +699,12 @@ func _snore(now: float) -> void:
 		var seen: float = sin(share * PI)
 		snore.modulate.a = seen
 		snore.outline_modulate.a = seen * 0.5
+
+
+## Everybody is delighted for a moment.
+func applaud(seconds: float) -> void:
+	_cheer_for = maxf(_cheer_for, seconds)
+	_cheer_sound.play()
 
 
 ## Everybody changes at their own moment, and all computers agree on it well enough.
