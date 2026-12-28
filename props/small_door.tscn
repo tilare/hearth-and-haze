@@ -37,7 +37,7 @@ shader_parameter/emission = Color(1, 0.72156864, 0.3019608, 1)
 shader_parameter/emission_energy = 4.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_53liw"]
-size = Vector3(0.46, 0.52, 0.34)
+size = Vector3(0.46, 0.52, 0.236)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_1"]
 size = Vector3(0.5, 0.037, 0.725)
@@ -224,7 +224,7 @@ id = &"small_door"
 prompt = "Knock on the small door"
 
 [node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=640687507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.068)
 shape = SubResource("BoxShape3D_53liw")
 
 [node name="Knock" type="AudioStreamPlayer3D" parent="." unique_id=603996930]

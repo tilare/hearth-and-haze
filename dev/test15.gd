@@ -391,6 +391,19 @@ func t_house() -> void:
 	pl.global_position = V3(1,.02,2); await secs(6.5); ok(not d._is_open and not d._wizard.visible, "and shut")
 	# the water of the aquarium has a surface of its own to look down on
 	var a = N("Aquarium"); var top: MeshInstance3D = a.get_node("%Top"); ok(top.visible and top.material_override != null and absf(top.global_position.y - top.get_parent().global_position.y) < .5, "surface of the aquarium")
+# Tiny and close: the small door, large furniture one stands inside the shape of, and other tiny wizards.
+func t_closeby() -> void:
+	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); ok(pl.size < .1, "small"); var X = pl.get_node("Head/Camera/Interactor"); var h = pl.get_node("Head"); pl.set_physics_process(false)
+	var face := func(at: Vector3, to: Vector3) -> void: pl.global_position = at; pl.reset_physics_interpolation(); h.look_at(Vector3(to.x, h.global_position.y, to.z)); await secs(.2)
+	var name_of := func() -> String: return str(X.focused.id) if X.focused else "nothing"
+	var d = N("SmallDoor")
+	for z in [.197, .22, .26, .35, .6]: await face.call(d.to_global(V3(-.04,.01,z)), d.to_global(V3(-.04,.01,0))); ok(X.focused == d._interactable, "the door from %.3f (%s)" % [z, name_of.call()])
+	var a = N("Armchair").find_children("*","Area3D",true,false).filter(func(q): return "prompt" in q and str(q.id) == "armchair")[0]; var m: Vector3 = a.find_children("*","CollisionShape3D",true,false)[0].global_position; var by: Vector3 = Vector3(m.x-.5,.01,m.z)
+	await face.call(by, m); ok(X.focused == a, "the armchair from within its shape (%s)" % name_of.call()); await face.call(by, by+V3(-1,0,0)); ok(X.focused != a, "not with one's back to it")
+	var g = load("res://net/guest.tscn").instantiate(); main.add_child(g); g.introduce("Vera", {}); g._reach.collision_layer = 2; var at := V3(-.6,0,1.6); var s = load("res://player/wizard/wizard_state.gd").new(); s.size = pl.TINY_SIZE; s.feet = at; s.eyes = at+V3(0,.144,0); s.walking = true; g.receive(Time.get_ticks_msec(), s); await secs(.2)
+	ok(absf(g._reach.scale.x - pl.TINY_SIZE) < .001, "a visitor's reach is as small as they are"); g.set_process(false); g._reach.enabled = true
+	for z in [.05, .1, .2, .5]: await face.call(at+V3(0,0,z), at); ok(X.focused == g._reach, "a tiny friend from %.2f (%s)" % [z, name_of.call()])
+	var joint = N("ApothecaryTable"); joint.receive_joint(.7, joint.global_transform); await secs(1.5); g.set_process(true); E.sober_requested.emit(); await secs(4.0); pl.set_physics_process(true); await secs(1.5); pl.set_physics_process(false); ok(pl.size > .98, "large again"); pl.global_position = at+V3(0,.02,.9); pl.reset_physics_interpolation(); h.look_at(g._reach.global_position + V3(.06,0,0)); await secs(.3); ok(g._reach.enabled and X.focused == g._reach, "found from above (%s)" % name_of.call()); g.free()
 # Aboard the train nothing that goes by calls to be used, and sitting does not hurry the day.
 func t_ride() -> void:
 	var X = pl.get_node("Head/Camera/Interactor"); var i = N("Fireplace").find_child("Interactable", true, false); var C = root.get_node("Climate"); X.set_physics_process(false)

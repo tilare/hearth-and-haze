@@ -18,6 +18,8 @@ const STEP_DB: float = -8.0
 const STRIDE: float = 1.45
 ## Lower than the eyes, if nobody has looked at the mouth yet.
 const MOUTH_BELOW: float = 0.14
+## Somebody tiny can be aimed at from above as if they were at least this share of whoever looks.
+const EASY_TO_FIND: float = 0.4
 const HAND_OVER: String = "Pass the joint to %s"
 
 var id: int = 0
@@ -144,6 +146,9 @@ func _offer_reach(state: WizardState) -> void:
 	var passes: bool = Party.shown.has_joint()
 	_reach.prompt = (HAND_OVER if passes else Closeness.ASK) % wizard_name
 	_reach.enabled = visible and not state.reading and not state.adrift and (not state.held if passes else Party.closeness.can_hug(id))
+	# As large as they are, or somebody tiny would stand inside it and never find it.
+	var player: Player = Party.own_player()
+	_reach.scale = Vector3.ONE * (maxf(state.size, player.size * EASY_TO_FIND) if player and _reach.enabled else state.size)
 
 
 func _reach_out() -> void:

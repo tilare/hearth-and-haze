@@ -1341,7 +1341,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`guest.gd`** Guest < Node3D: Another player's wizard. What arrives over the network comes in jerks, so it is shown a moment late and drawn as what lies between two messages.
 - Methods: `introduce(called: String, worn: Dictionary) -> void`, `receive(at: int, state: WizardState) -> void`, `breathe(shape: StringName, charge: float, tint: Color) -> void`, `mouth() -> Vector3`, `clock_ahead() -> float`, `push_at(place: Vector3) -> Vector3`
 - State: `id: int`, `wizard_name: String`, `arrives: bool`
-- Tuning: `DELAY = 120.0`, `KEPT = 32`, `JUMP = 2.0`, `ELBOW_ROOM = 0.55`, `PUSH = 2.2`, `NAME_REACH = 4.5`, `NAME_ANGLE = 0.22`, `NAME_ABOVE = 0.62`, `STEP_DB = -8.0`, `STRIDE = 1.45`, `MOUTH_BELOW = 0.14`
+- Tuning: `DELAY = 120.0`, `KEPT = 32`, `JUMP = 2.0`, `ELBOW_ROOM = 0.55`, `PUSH = 2.2`, `NAME_REACH = 4.5`, `NAME_ANGLE = 0.22`, `NAME_ABOVE = 0.62`, `STEP_DB = -8.0`, `STRIDE = 1.45`, `MOUTH_BELOW = 0.14`, `EASY_TO_FIND = 0.4`
 
 **`guest_hands.gd`** GuestHands < Node3D: What another wizard holds. This node is where their eyes are; the thing is a second one of the same scene, which the body (Reflection) puts into its hands. It shows whatever its owner's does and nothing more: it gives no buzz, makes no remark and waters no plant.
 - Methods: `update(state: WizardState, delta: float) -> void`, `place_of_item() -> Transform3D`, `expect(from: Transform3D) -> void`, `give() -> void`, `on_the_way(at: Transform3D) -> Transform3D`, `cast(spell: StringName, target: Vector3) -> void`
@@ -1422,7 +1422,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`interactor.gd`** Interactor < RayCast3D: Finds the interactable the player is looking at. World geometry blocks the ray.
 - State: `focused: Interactable`
-- Tuning: `TINY_ENOUGH = 0.3`, `SMALL_ARM = 0.3`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`, `TAP_SECONDS = 0.22`
+- Tuning: `TINY_ENOUGH = 0.3`, `SMALL_ARM = 0.3`, `FITS_INSIDE = 0.5`, `TOWARD_IT = deg_to_rad(55.0)`, `FARTHEST = 7.0`, `HOLD_SECONDS = 0.9`, `TAP_SECONDS = 0.22`
 
 **`player.gd`** Player < CharacterBody3D: First-person movement: a slow, weighty stroll, and even slower sitting. The body moves in physics steps; the head turns every frame, uninterpolated.
 - Methods: `view() -> Transform3D`, `is_wading() -> bool`, `can_read() -> bool`, `set_adrift(value: bool) -> void`, `sit(new_seat: Seat) -> void`, `get_up() -> void`, `embrace(at: Vector3, yaw: float) -> void`, `let_go() -> void`, `is_embraced() -> bool`, `lean_to(target: LeanIn) -> void`, `stop_leaning() -> void`, `respawn() -> void`, `shift(way: Vector3) -> void`, `get_viewport_camera() -> Camera3D`, `emotes() -> Emotes`, `is_reading() -> bool`, `tricks() -> SmokeTricks`, `head_position() -> Vector3`, `stride() -> Vector2`, `dip() -> float`

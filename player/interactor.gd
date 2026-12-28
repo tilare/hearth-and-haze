@@ -6,6 +6,10 @@ extends RayCast3D
 const TINY_ENOUGH: float = 0.3
 ## In the small house and the club an arm is as long as it looks, and walls are walls.
 const SMALL_ARM: float = 0.3
+## Whoever is smaller than this can stand inside the shape of a thing, where the ray misses it.
+const FITS_INSIDE: float = 0.5
+## How far to the side of its middle they may look then.
+const TOWARD_IT: float = deg_to_rad(55.0)
 ## The ray itself goes this far, for the few things that can be used from a chair.
 const FARTHEST: float = 7.0
 ## Holding the key this long counts. Long enough to see the ring around it fill, and to change
@@ -49,8 +53,10 @@ func _physics_process(delta: float) -> void:
 		found = null
 	if _leaning or _reading or _covered or _adrift:
 		found = null
-	elif not found:
-		found = _nearly_looked_at()
+	else:
+		found = _stood_in(found)
+		if not found:
+			found = _nearly_looked_at()
 	if _riding and found and not found.owner is Guest:
 		# Other passengers can still be handed something.
 		found = null
@@ -85,6 +91,34 @@ func _wait_for_hold(delta: float) -> void:
 			focused.interact()
 	else:
 		Events.hold_changed.emit(maxf(inverse_lerp(TAP_SECONDS, HOLD_SECONDS, _pressed_for), 0.0))
+
+
+## The ray does not see a shape it begins in. So whoever is tiny and close to a large thing
+## finds it by looking toward its middle, unless the ray has `found` something nearer.
+func _stood_in(found: Interactable) -> Interactable:
+	var player: Player = Party.own_player()
+	if not player or player.size > FITS_INSIDE or found and found.owner is Guest:
+		return found
+	var query: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
+	query.position = global_position
+	query.collision_mask = Interactable.LAYER
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var best: Interactable = found
+	var nearest: float = global_position.distance_to(get_collision_point()) if found else INF
+	var ahead: Vector3 = -global_basis.z
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_point(query):
+		var thing: Interactable = hit["collider"] as Interactable
+		if not thing or not thing.enabled:
+			continue
+		var shape: Node3D = thing.shape_owner_get_owner(thing.shape_find_owner(int(hit["shape"]))) as Node3D
+		var toward: Vector3 = shape.global_position - global_position
+		# Its middle may be far above somebody who looks straight ahead.
+		var aside: float = Vector2(ahead.x, ahead.z).angle_to(Vector2(toward.x, toward.z))
+		if absf(aside) < TOWARD_IT and toward.length() < nearest:
+			best = thing
+			nearest = toward.length()
+	return best
 
 
 ## Something close by that does not need to be aimed at exactly, or null.
