@@ -16,7 +16,7 @@
 size = Vector3(0.42, 1.15, 0.66)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xijgl"]
-render_priority = 0
+render_priority = -2
 shader = ExtResource("7_bhxd4")
 shader_parameter/open = 1.0
 shader_parameter/touches = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)

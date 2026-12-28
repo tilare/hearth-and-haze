@@ -65,10 +65,9 @@ const LINES_BLOCKED: Array[String] = [
 	"Somebody is standing on the line. It is you.",
 ]
 const TOO_LARGE: String = "This would end badly for the coach. Perhaps somebody the size of a mouse."
-const NOT_HERE: String = "In the dark, between two walls, is no place to get off."
+const NOT_NOW: String = "The driver shakes a very small head. Nobody gets off before the station."
 const NOT_WHILE_GROWN: String = "The caps are wearing off. On the train this has to wait: there are rules. You will grow at the station."
 const END_OF_LINE: String = "End of the line for passengers of that size."
-const HOP_LINE: String = "You step off into the air. Small wizards fall slowly. It is a long way."
 
 ## One row of points for every stretch, a centimeter apart.
 @export var stretches: Array[PackedVector3Array] = []
@@ -298,14 +297,9 @@ func _why_not_aboard() -> String:
 	return "" if Trips.amount(&"shrink") >= SMALL_ENOUGH * 0.9 else TOO_LARGE
 
 
-## Anywhere in the room one may hop off, but not inside the walls.
+## Once it moves, whoever is aboard rides all the way around.
 func _why_stay() -> String:
-	var here: float = along - cars[1].behind
-	if stretch % 2 == 1 or here < _hole(stretch).x + 0.15 or here > _hole(stretch).y - 0.15:
-		return NOT_HERE
-	if stretch != STATION:
-		Events.remarked.emit(HOP_LINE)
-	return ""
+	return NOT_NOW if stage == Stage.ROLLING else ""
 
 
 ## They are only there for whoever fits in, while the train stands.
@@ -404,12 +398,10 @@ func _stand(moved: float) -> void:
 		_place_exit(seat, car.position)
 
 
-## At the station one steps onto the platform, elsewhere off the edge of the board.
+## One gets off only at the station, onto the platform.
 func _place_exit(seat: Seat, at: Vector3) -> void:
 	var inward: Vector3 = -Vector3(at.x, 0.0, at.z).normalized()
-	if stretch != STATION:
-		seat.exit.position = at + inward * 0.17
-	elif _is_small():
+	if _is_small():
 		seat.exit.position = at - inward * 0.145 + Vector3.UP * (0.012 - at.y)
 	else:
 		# Whoever is about to grow needs to be out from under the shelf with the trinkets.

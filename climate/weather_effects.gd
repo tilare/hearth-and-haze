@@ -71,6 +71,7 @@ func _process(delta: float) -> void:
 	_show_amount(_leaves_inside, air.leaves * (1.0 - Wind.sealed))
 	_show_amount(_fireflies, look.fireflies * air.wildlife)
 	_show_settled()
+	_sort_fall()
 	_flock.visible = look.birds * air.wildlife > 0.3
 	_flock.rotation.y -= delta * 0.09
 	_update_sound(delta, air, look)
@@ -85,6 +86,15 @@ func _process(delta: float) -> void:
 	if _meteor_in <= 0.0 and air.meteors > 0.5:
 		_meteor_in = randf_range(METEOR_GAP.x, METEOR_GAP.y)
 		send_meteor()
+
+
+## Under the dome over the tub, all that falls is on the other side of the haze, which is drawn
+## at -1. Seen from anywhere else it may be in front of it.
+func _sort_fall() -> void:
+	var eyes: Vector3 = get_viewport().get_camera_3d().global_position
+	var is_under: bool = Wind.calm.w > 0.0 and eyes.distance_to(Vector3(Wind.calm.x, Wind.calm.y, Wind.calm.z)) < Wind.calm.w
+	for falling: GPUParticles3D in [_rain, _drips, _snow, _snow_far]:
+		(falling.draw_pass_1 as PrimitiveMesh).material.render_priority = -2 if is_under else 0
 
 
 ## One large meteor, low over the valley, which lights the balcony as it goes.

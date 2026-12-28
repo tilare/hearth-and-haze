@@ -58,6 +58,8 @@ func _ready() -> void:
 	chart.load_links(Progress.recall(LINKS_KEY, PackedStringArray()))
 	Progress.saving.connect(func() -> void: Progress.remember(LINKS_KEY, chart.save_links()))
 	_materials.assign([_stars.material_override, _lines.material_override])
+	for material: ShaderMaterial in _materials:
+		material.render_priority = -2
 	_field.instance_count = chart.stars.size()
 	for index: int in chart.stars.size():
 		_field.set_instance_transform(index, Transform3D(Basis.IDENTITY, _local(chart.stars[index].place) * RADIUS))

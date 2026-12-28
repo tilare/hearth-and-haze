@@ -215,7 +215,7 @@ Discoveries are ids in the list `progress/found`:
 | props/smaller_door.gd | `&"smaller_door"` |  |
 | props/specimens.gd | `MOMENTS[jar]` |  |
 | props/telescope.gd | `data.moment()`, `&"constellation:own"`, `StringName("sight:%s" % _sight.id)` |  |
-| props/trinket_shelf.gd | `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
+| props/trinket_shelf.gd | `moment`, `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
 | props/tub_dome.gd | `&"dome_full"`, `&"dome_raised"`, `&"dome_popped"`, `&"cloud_released"` |  |
 | props/wardrobe.gd | `&"swimwear_on" if swims else &"swimwear_off"`, `&"dressed"`, `&"every_robe"` | `&"swimwear"` |
 | room/tower_outside.gd |  | `&"fire_lit"` |
@@ -979,7 +979,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting. In somebody else's tower everything about the room comes from them and is forgotten on leaving. What belongs to the wizard is still read from and written to the own file.
-- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `latest(beginning: String) -> Array[String]`, `forget(id: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `save() -> void`, `forget_everything() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
+- Methods: `has(id: String) -> bool`, `discover(id: String) -> bool`, `latest(beginning: String) -> Array[String]`, `forget(id: String) -> void`, `forget_all(beginning: String) -> void`, `recall(key: String, fallback: Variant) -> Variant`, `remember(key: String, value: Variant) -> void`, `count(key: String) -> int`, `add_to_count(key: String) -> void`, `clear_count(key: String) -> void`, `save() -> void`, `forget_everything() -> void`, `room_to_share() -> Dictionary`, `visit(shared: Dictionary) -> void`, `go_home() -> void`, `is_visiting() -> bool`
 - Tuning: `AUTOSAVE_SECONDS = 20.0`
 
 **`setting.gd`** Setting < RefCounted: One line of the settings page: what it is called, which values it may have, and where it is saved. The list of all of them is in Settings; the page, saving and resetting follow from it.
@@ -1091,7 +1091,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `codex/`
 
 **`codex.gd`** (no class) < Node: Watches what the player does and decides which Grimoire entries are found. Moments happen once and are counted. States hold for a while. Both are names that entries refer to. New systems can send any moment with Events.happened.
-- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `pictures_of(chapter: CodexEntry.Chapter) -> Array[CodexEntry]`, `pictures() -> Array[CodexEntry]`, `notes_of(picture: CodexEntry) -> Array[CodexEntry]`, `entry_by_id(id: StringName) -> CodexEntry`, `is_seen(entry: CodexEntry) -> bool`, `is_new(entry: CodexEntry) -> bool`, `mark_seen(entry: CodexEntry) -> void`, `latest(most: int) -> Array[CodexEntry]`, `reveal_all() -> void`, `holds(state: StringName) -> bool`, `holds_any(beginning: String) -> bool`, `set_state(state: StringName, holds: bool) -> void`
+- Methods: `start_over() -> void`, `is_found(entry: CodexEntry) -> bool`, `pictures_of(chapter: CodexEntry.Chapter) -> Array[CodexEntry]`, `pictures() -> Array[CodexEntry]`, `notes_of(picture: CodexEntry) -> Array[CodexEntry]`, `entry_by_id(id: StringName) -> CodexEntry`, `is_seen(entry: CodexEntry) -> bool`, `is_new(entry: CodexEntry) -> bool`, `mark_seen(entry: CodexEntry) -> void`, `latest(most: int) -> Array[CodexEntry]`, `reveal_all() -> void`, `forget_all() -> void`, `holds(state: StringName) -> bool`, `holds_any(beginning: String) -> bool`, `set_state(state: StringName, holds: bool) -> void`
 - State: `entries: Array[CodexEntry]`, `seated_seconds: float`
 - Tuning: `BALCONY_Z = -6.0`, `FULL_DRAW = 0.97`
 
@@ -1104,7 +1104,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`debug_menu.gd`** DebugMenu < CanvasLayer: Testing tools in one menu, opened with F1. The game keeps running behind it. Removes itself outside debug builds.
 - Exports: `player: Player`, `tricks: SmokeTricks`, `weather_effects: WeatherEffects`
 - Methods: `set_open(open: bool) -> void`, `press(text: String) -> void`
-- Tuning: `COLUMN_WIDTH = 240.0`, `MARGIN = 24.0`, `SURE_SECONDS = 4.0`
+- Tuning: `COLUMN_WIDTH = 200.0`, `SECTION_GAP = 14`, `BUTTON_SIZE = 18`, `HEADING_SIZE = 25`, `MARGIN = 24.0`, `SURE_SECONDS = 4.0`
 
 ### `fishing/`
 
@@ -1544,7 +1544,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `POUR_SECONDS = 1.9`, `MOVE_SECONDS = 0.45`, `ASH_PER_JOINT = 0.18`, `VENOM_SECONDS = 2.2`
 
 **`aquarium.gd`** Aquarium < Node3D: A globe of water for whatever fish the valley gives up. Lean in to get to know them, and click to tap the glass, which they do not care for.
-- Methods: `fill() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`
+- Methods: `fill() -> void`, `empty() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`
 - State: `fish: Array[Fish]`
 - Tuning: `FLIGHT_SECONDS = 3.6`, `GATHER_SECONDS = 3.5`, `SLOSH_SECONDS = 4.0`, `MOST_SLOSH = 0.22`
 
@@ -1874,6 +1874,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GIFT_VISIT = 3`, `CROAK_GAP = Vector2(14.0, 40.0)`, `CROAK_SECONDS = 0.8`, `FLY_GAP = Vector2(35.0, 90.0)`, `FLY_SECONDS = 6.0`, `TONGUE_SECONDS = 0.24`, `WATER_SECONDS = 0.7`, `BLINK_SECONDS = 0.5`, `WALTZ_LEAN = 0.13`, `UNWATCHED = 0.88`
 
 **`trinket_shelf.gd`** TrinketShelf < Node3D: Shows off what the raven brought, and keeps its letters in a rack.
+- Methods: `fill() -> void`, `empty() -> void`, `perform(action: StringName, _args: Array, mine: bool) -> void`
 - Tuning: `FLIGHT_SECONDS = 3.6`, `TURN_SPEED = 0.9`, `CHOSEN_LIFT = 0.03`
 
 **`tub_dome.gd`** TubDome < SoapFilm: A soap bubble over the hot tub, blown through the brass ring on the rim. The weather stays outside, and every breath of smoke stays inside: a haze that glows in the color of whatever was smoked, and thickens. Popped, all of it rolls over the railing and down into the valley.

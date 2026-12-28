@@ -9,6 +9,7 @@ const DAY_SECONDS: float = 240.0
 const WHEEL_STEP: float = 0.035
 const SKY_GAP: Vector2 = Vector2(45.0, 110.0)
 const VISITS_KEY: String = "land_visits"
+const FOUND: StringName = &"found:codex/little_land"
 ## How many visits it takes for each part of the statue.
 const PARTS_AT: Array[int] = [0, 2, 4, 7]
 ## Looking away for a moment does not count as another visit.
@@ -126,7 +127,8 @@ func perform(action: StringName, args: Array, mine: bool) -> void:
 		&"look":
 			visits += 1
 			_show_statue()
-			if mine and visits == PARTS_AT[-1]:
+			# In company somebody else may have finished it, so it counts for everybody who sees it.
+			if mine and visits >= PARTS_AT[-1] and not Codex.holds(FOUND):
 				Events.happened.emit(&"land_statue")
 		_:
 			sky = clampi(args[0] as int, 0, Weather.size() - 1) as Weather

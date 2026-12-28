@@ -35,7 +35,7 @@ var _slosh: float = 0.0
 func _ready() -> void:
 	_bubble.hide()
 	add_to_group(GROUP)
-	Party.room.share(self, {&"tap": [TYPE_VECTOR3], &"fill": []}, [&"fill"])
+	Party.room.share(self, {&"tap": [TYPE_VECTOR3], &"fill": [], &"empty": []}, [&"fill", &"empty"])
 	for data: CatchData in CatchLibrary.of_kind(CatchData.Kind.FISH):
 		for index: int in Progress.count(data.count_key()):
 			_add(data, Vector3(0.1 * index, 0.0, 0.18))
@@ -112,9 +112,17 @@ func fill() -> void:
 	Party.room.ask(self, &"fill")
 
 
+## For the debug menu: nobody lives here any more.
+func empty() -> void:
+	Party.room.ask(self, &"empty")
+
+
 func perform(action: StringName, args: Array, mine: bool) -> void:
 	if action == &"fill":
 		_fill(mine)
+		return
+	if action == &"empty":
+		_empty()
 		return
 	_tap.play()
 	for one: Fish in fish:
@@ -138,6 +146,20 @@ func _fill(mine: bool) -> void:
 	if mine:
 		Events.happened.emit(&"fish_kept")
 		Events.happened.emit(&"globe_full")
+
+
+func _empty() -> void:
+	for data: CatchData in CatchLibrary.of_kind(CatchData.Kind.FISH):
+		Progress.clear_count(data.count_key())
+	for one: Fish in fish:
+		one.queue_free()
+	fish.clear()
+	_kinds.clear()
+	_index = 0
+	Codex.set_state(&"fish", false)
+	_splash.play()
+	_stir(MOST_SLOSH * 0.7, Vector3.RIGHT)
+	_describe()
 
 
 func _on_bumped(push: Vector3, strength: float) -> void:
@@ -190,6 +212,9 @@ func _carry(data: CatchData, from: Vector3) -> void:
 		drop.rotation.y = along * 5.0, 0.0, 1.0, FLIGHT_SECONDS)
 	flight.tween_callback(func() -> void:
 		drop.queue_free()
+		# Unless the globe was emptied while it was in the air.
+		if Progress.count(data.count_key()) == 0:
+			return
 		_splash.play()
 		_stir(MOST_SLOSH * 0.7, Vector3.RIGHT)
 		_add(data, Vector3(0.0, 0.2, 0.0)))

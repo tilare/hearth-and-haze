@@ -2,6 +2,7 @@ class_name TrinketShelf
 extends Node3D
 ## Shows off what the raven brought, and keeps its letters in a rack.
 
+const GROUP: StringName = &"trinket_shelf"
 const BUTTONS_KEY: String = "raven_buttons"
 const FLIGHT_SECONDS: float = 3.6
 ## Trinkets drift in through the arch rather than through the wall.
@@ -27,6 +28,8 @@ var _buttons: int = 0
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
+	Party.room.share(self, {&"fill": [], &"empty": []}, [&"fill", &"empty"])
 	_buttons = int(Progress.recall(BUTTONS_KEY, 0))
 	Progress.saving.connect(func() -> void: Progress.remember(BUTTONS_KEY, _buttons))
 	for trinket: TrinketData in RavenPost.trinkets():
@@ -44,6 +47,49 @@ func _ready() -> void:
 	_lean.side_pressed.connect(_step)
 	Events.letter_taken.connect(_on_letter_taken)
 	Events.trinket_taken.connect(_on_trinket_taken)
+
+
+## For the debug menu: everything the raven could ever bring.
+func fill() -> void:
+	Party.room.ask(self, &"fill")
+
+
+## For the debug menu: the raven begins again.
+func empty() -> void:
+	Party.room.ask(self, &"empty")
+
+
+func perform(action: StringName, _args: Array, mine: bool) -> void:
+	if action == &"fill":
+		_fill(mine)
+	else:
+		_empty()
+	if _lean.active:
+		_describe()
+	if not _letter_home.is_away():
+		_refresh_letters()
+
+
+func _fill(mine: bool) -> void:
+	for letter: LetterData in RavenPost.letters():
+		Progress.discover(letter.progress_id())
+	for trinket: TrinketData in RavenPost.trinkets():
+		Progress.discover(trinket.progress_id())
+		if not _models.has(trinket.id):
+			_place(trinket)
+	if mine:
+		for moment: StringName in [&"letter", &"trinket", &"shelf_full"]:
+			Events.happened.emit(moment)
+
+
+func _empty() -> void:
+	Progress.forget_all("letter/")
+	Progress.forget_all("trinket/")
+	for model: Node3D in _models.values():
+		model.queue_free()
+	_models.clear()
+	_shown.clear()
+	_index = 0
 
 
 ## Lifts and turns the trinket being looked at.
@@ -98,6 +144,9 @@ func _on_trinket_taken(trinket: TrinketData, from: Vector3) -> void:
 		_show_buttons()
 		return
 	Progress.discover(trinket.progress_id())
+	if _models.has(trinket.id):
+		# It was still on the raven's tray when the menu behind F1 filled the shelf.
+		return
 	_place(trinket)
 	_index = _shown.find(trinket)
 	_drift_in(_models[trinket.id], from)

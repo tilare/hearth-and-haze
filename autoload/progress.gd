@@ -83,6 +83,13 @@ func forget(id: String) -> void:
 		_write()
 
 
+## Everything with an id that begins like this.
+func forget_all(beginning: String) -> void:
+	for id: String in latest(beginning):
+		_finds(id).erase(id)
+	_write()
+
+
 ## Something remembered about the room, or the fallback if there is nothing usable.
 func recall(key: String, fallback: Variant) -> Variant:
 	var value: Variant = _file.get_value(ROOM, key, fallback)
@@ -109,6 +116,13 @@ func add_to_count(key: String) -> void:
 		_host_counts[key] = count(key) + 1
 		return
 	_file.set_value(COUNTS, key, count(key) + 1)
+
+
+func clear_count(key: String) -> void:
+	if _visiting and key.begins_with(ROOM_COUNTS):
+		_host_counts.erase(key)
+	elif _file.has_section_key(COUNTS, key):
+		_file.erase_section_key(COUNTS, key)
 
 
 func save() -> void:

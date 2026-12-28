@@ -25,6 +25,8 @@ var _seconds: float = 100.0
 
 func _ready() -> void:
 	_air.shader = preload("res://climate/chimney_smoke.gdshader")
+	# Before the haze under the dome (-1), which lies in front of it.
+	_air.render_priority = -2
 	_air.set_shader_parameter("mouth", mouth)
 	_air.set_shader_parameter("widest", widest)
 	material_override = _air

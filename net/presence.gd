@@ -5,6 +5,10 @@ extends Node
 
 ## Belongs to the project, not to a person, and is no secret.
 const APP_ID: String = "1586595409407647908"
+## Discord shows no picture unless it is told which one. This is the application's icon, where
+## Discord keeps it: a new icon there gets a new address, so change it here as well.
+const ICON: String = "https://cdn.discordapp.com/app-icons/%s/aa2faf51f7412e9285b2b7ad85188ea0.png?size=512" % APP_ID
+const NAME: String = "Hearth & Haze"
 ## Discord takes five changes in twenty seconds.
 const LOOK_SECONDS: float = 5.0
 const IDLE: String = "Pottering about the tower"
@@ -50,6 +54,7 @@ func describe() -> Dictionary:
 		"details": _doing(),
 		"state": "%s, %s" % [Climate.phase.title, Climate.weather.title.to_lower()],
 		"timestamps": {"start": _since},
+		"assets": {"large_image": ICON, "large_text": NAME},
 	}
 	if Party.in_company():
 		about["party"] = {"id": _party, "size": [Party.members.size(), Party.MOST]}

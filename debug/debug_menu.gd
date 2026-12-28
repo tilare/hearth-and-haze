@@ -4,7 +4,10 @@ extends CanvasLayer
 ## Removes itself outside debug builds.
 
 ## The sections spread over as many columns as fit, and whatever is still too long scrolls.
-const COLUMN_WIDTH: float = 240.0
+const COLUMN_WIDTH: float = 200.0
+const SECTION_GAP: int = 14
+const BUTTON_SIZE: int = 18
+const HEADING_SIZE: int = 25
 const MARGIN: float = 24.0
 const TIME_SPEEDS: Array[float] = [1.0, 20.0, 100.0]
 
@@ -12,11 +15,9 @@ const TIME_SPEEDS: Array[float] = [1.0, 20.0, 100.0]
 @export var tricks: SmokeTricks
 @export var weather_effects: WeatherEffects
 
-const FORGET: String = "Forget everything"
-const FORGET_SURE: String = "Really? Click once more"
+const SURE: String = "Really? Click once more"
 const SURE_SECONDS: float = 4.0
 
-var _forget: Button
 var _time_speed: int = 0
 var _sections: Array[VBoxContainer] = []
 
@@ -67,24 +68,43 @@ func press(text: String) -> void:
 
 
 func _build() -> void:
-	_add_section("General")
+	_add_section("Game")
 	_add_button("Show fps", func() -> void: Settings.show_fps = not Settings.show_fps)
 	_add_button("Switch quality", _switch_quality)
 	_add_button("Reset position", func() -> void: player.respawn())
 	_add_button("Finish slow changes", func() -> void: Events.slow_changes_skipped.emit())
 	_add_button("Take screenshot", _screenshot)
-	_forget = _add_button(FORGET, _forget_everything)
-	_add_section("Smoke")
-	_add_button("Unlock all shapes", func() -> void: tricks.unlock_all())
-	_add_button("Forget all shapes", func() -> void: tricks.forget_all())
+	_add_button("Save now", Progress.save)
+
+	_add_section("Time of day")
+	for time: TimePhase in Climate.times:
+		_add_button(time.title, Climate.sweep_to.bind(time))
+	_add_button("Time speed: 1x", _switch_time_speed)
+
+	_add_section("Weather")
+	for weather: WeatherData in Climate.weathers:
+		_add_button(weather.title, _set_weather.bind(weather))
+	_add_button("Strike lightning", func() -> void: weather_effects.strike())
+
+	_add_section("Over the valley")
+	_add_button("Send the dragon", _call.bind(PassersBy.GROUP, &"send", [PassersBy.DRAGON]))
+	_add_button("Send the witch", _call.bind(PassersBy.GROUP, &"send", [PassersBy.WITCH]))
+	_add_button("Fireworks over the village", _call.bind(Fireworks.GROUP, &"start"))
+
+	_add_section("In the tower")
+	_add_button("Call the raven", _call.bind(RavenPerch.GROUP, &"call_raven"))
+	_add_button("Send the train", _call.bind(Railway.GROUP, &"send"))
+	_add_button("Stir the egg", _call.bind(MysteriousEgg.GROUP, &"stir"))
+	_add_button("Fill the dome over the tub", _call.bind(TubDome.DOME_GROUP, &"fill"))
+
+	_add_section("Fishing")
+	_add_button("Something bites", _call.bind(FishingRod.GROUP, &"bite"))
+	_add_button("Next catch is a fish", _call.bind(FishingRod.GROUP, &"make_next_a_fish"))
+
 	_add_section("Buzz")
 	_add_button("Add beer buzz", func() -> void: Events.buzz_added.emit(&"beer", 0.4))
 	_add_button("Add joint buzz", func() -> void: Events.buzz_added.emit(&"joint", 0.4))
 	_add_button("Sober up", func() -> void: Events.sober_requested.emit())
-
-	_add_section("Grimoire")
-	_add_button("Find everything", Codex.reveal_all)
-	_add_button("Save now", Progress.save)
 
 	_add_section("Trips")
 	for trip: TripData in Trips.all:
@@ -93,83 +113,103 @@ func _build() -> void:
 	_add_button("Next wave of the trip", Trips.hurry_wave)
 	_add_button("Bring the venom", func() -> void: Events.venom_given.emit(player.global_position))
 
-	_add_section("Characters")
-	_add_button("Call the raven", func() -> void: get_tree().call_group(RavenPerch.GROUP, "call_raven"))
-	_add_button("Forget letters and trinkets", _forget_post)
-
-	_add_section("Passers-by")
-	_add_button("Send the dragon", func() -> void: get_tree().call_group(PassersBy.GROUP, "send", PassersBy.DRAGON))
-	_add_button("Send the witch", func() -> void: get_tree().call_group(PassersBy.GROUP, "send", PassersBy.WITCH))
-	_add_button("Fireworks over the village", func() -> void: get_tree().call_group(Fireworks.GROUP, "start"))
-	_add_button("Send the train", func() -> void: get_tree().call_group(Railway.GROUP, "send"))
-	_add_button("Go to the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "bring", player))
-	_add_button("Next song in the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "ask_for_next"))
-	_add_button("Conga line", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.CONGA))
-	_add_button("Wave through the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.WAVE))
-	_add_button("Crowd-surfing", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.SURF))
-	_add_button("Fog in the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "play_with", &"fog"))
-	_add_button("Confetti in the club", func() -> void: get_tree().call_group(MouseClub.GROUP, "play_with", &"paper"))
-	_add_button("Circle around you", func() -> void: get_tree().call_group(MouseClub.GROUP, "call_up", ClubCrowd.Event.CIRCLE))
-	_add_button("Fill the dome over the tub", func() -> void: get_tree().call_group(TubDome.DOME_GROUP, "fill"))
-	_add_button("Stir the egg", func() -> void: get_tree().call_group(MysteriousEgg.GROUP, "stir"))
-
-	_add_section("Fishing")
-	_add_button("Something bites", func() -> void: get_tree().call_group(FishingRod.GROUP, "bite"))
-	_add_button("Next catch is a fish", func() -> void: get_tree().call_group(FishingRod.GROUP, "make_next_a_fish"))
-	_add_button("Add all fish", func() -> void: get_tree().call_group(Aquarium.GROUP, "fill"))
-
-	_add_section("Melodies and stars")
+	_add_section("Melodies")
 	for file: String in ResourceLoader.list_directory(Lute.MELODIES_DIR):
 		var melody: MelodyData = load(Lute.MELODIES_DIR.path_join(file)) as MelodyData
 		_add_button(melody.title, func() -> void: Events.melody_played.emit(melody))
-	_add_button("Reveal the constellations", func() -> void: get_tree().call_group(StarDome.GROUP, "reveal_all"))
-	_add_button("Forget the constellations", func() -> void: get_tree().call_group(StarDome.GROUP, "forget_all"))
 
-	_add_section("Time of day")
-	for time: TimePhase in Climate.times:
-		_add_button(time.title, Climate.sweep_to.bind(time))
-	_add_button("Time speed: 1x", _switch_time_speed)
-	_add_section("Weather")
-	for weather: WeatherData in Climate.weathers:
-		_add_button(weather.title, _set_weather.bind(weather))
-	_add_button("Strike lightning", func() -> void: weather_effects.strike())
+	_add_section("Club")
+	_add_button("Go to the club", _call.bind(MouseClub.GROUP, &"bring", [player]))
+	_add_button("Next song in the club", _call.bind(MouseClub.GROUP, &"ask_for_next"))
+	_add_button("Conga line", _call.bind(MouseClub.GROUP, &"call_up", [ClubCrowd.Event.CONGA]))
+	_add_button("Wave through the club", _call.bind(MouseClub.GROUP, &"call_up", [ClubCrowd.Event.WAVE]))
+	_add_button("Crowd-surfing", _call.bind(MouseClub.GROUP, &"call_up", [ClubCrowd.Event.SURF]))
+	_add_button("Circle around you", _call.bind(MouseClub.GROUP, &"call_up", [ClubCrowd.Event.CIRCLE]))
+	_add_button("Fog in the club", _call.bind(MouseClub.GROUP, &"play_with", [&"fog"]))
+	_add_button("Confetti in the club", _call.bind(MouseClub.GROUP, &"play_with", [&"paper"]))
+
+	_add_section("Unlock")
+	_add_button("Fill the Grimoire", Codex.reveal_all)
+	_add_button("Unlock all shapes", func() -> void: tricks.unlock_all())
+	_add_button("Reveal the constellations", _call.bind(StarDome.GROUP, &"reveal_all"))
+	_add_button("Add all letters and trinkets", _call.bind(TrinketShelf.GROUP, &"fill"))
+	_add_button("Add all fish", _call.bind(Aquarium.GROUP, &"fill"))
+
+	_add_section("Start over")
+	_add_careful_button("Reset the Grimoire", _reset_grimoire)
+	_add_careful_button("Forget all shapes", func() -> void: tricks.forget_all())
+	_add_careful_button("Forget the constellations", _call.bind(StarDome.GROUP, &"forget_all"))
+	_add_careful_button("Forget letters and trinkets", _call.bind(TrinketShelf.GROUP, &"empty"))
+	_add_careful_button("Remove all fish", _call.bind(Aquarium.GROUP, &"empty"))
+	_add_careful_button("Forget everything", _forget_everything, _why_not_forget)
 
 
-## Puts the sections into columns, each into the shortest one so far, and keeps the panel
-## inside the window.
+## Puts the sections into columns, from top to bottom and in their order, so that what belongs
+## together stays together. As few columns as it takes without scrolling, or as many as fit.
 func _arrange() -> void:
 	var space: Vector2 = get_viewport().get_visible_rect().size - Vector2.ONE * MARGIN * 2.0
 	var frame: Vector2 = _panel.get_theme_stylebox(&"panel").get_minimum_size()
 	var gap: float = _columns.get_theme_constant(&"separation")
 	var bar: float = _scroll.get_v_scroll_bar().get_combined_minimum_size().x
+	var room: float = space.y - (_panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y)
 	var width: float = COLUMN_WIDTH
+	var heights: PackedFloat32Array = []
 	for section: VBoxContainer in _sections:
-		width = maxf(width, section.get_combined_minimum_size().x)
-	var count: int = clampi(int((space.x - frame.x - bar + gap) / (width + gap)), 1, _sections.size())
+		var least: Vector2 = section.get_combined_minimum_size()
+		width = maxf(width, least.x)
+		heights.append(least.y)
+	var most: int = clampi(int((space.x - frame.x - bar + gap) / (width + gap)), 1, _sections.size())
+	var places: PackedInt32Array = _share_out(heights, most)
+	for count: int in range(1, most):
+		var fewer: PackedInt32Array = _share_out(heights, count)
+		if _tallest(heights, fewer) <= room:
+			places = fewer
+			break
 	for section: VBoxContainer in _sections:
 		if section.get_parent():
 			section.get_parent().remove_child(section)
 	for column: Node in _columns.get_children():
 		_columns.remove_child(column)
 		column.queue_free()
-	var heights: PackedFloat32Array = []
-	for i: int in count:
-		var column: VBoxContainer = VBoxContainer.new()
-		column.custom_minimum_size.x = width
-		column.add_theme_constant_override(&"separation", 12)
-		_columns.add_child(column)
-		heights.append(0.0)
-	for section: VBoxContainer in _sections:
-		var shortest: int = 0
-		for i: int in count:
-			if heights[i] < heights[shortest]:
-				shortest = i
-		_columns.get_child(shortest).add_child(section)
-		heights[shortest] += section.get_combined_minimum_size().y + 12.0
+	for index: int in _sections.size():
+		while _columns.get_child_count() <= places[index]:
+			var column: VBoxContainer = VBoxContainer.new()
+			column.custom_minimum_size.x = width
+			column.add_theme_constant_override(&"separation", SECTION_GAP)
+			_columns.add_child(column)
+		_columns.get_child(places[index]).add_child(_sections[index])
 	var wanted: Vector2 = _columns.get_combined_minimum_size()
-	var room: float = space.y - (_panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y)
 	_scroll.custom_minimum_size = Vector2(wanted.x + (bar if wanted.y > room else 0.0), minf(wanted.y, room))
 	_panel.reset_size()
+
+
+## The column of each section, so that the tallest of `count` columns is as short as possible.
+func _share_out(heights: PackedFloat32Array, count: int) -> PackedInt32Array:
+	var limit: float = 0.0
+	for height: float in heights:
+		limit = maxf(limit, height)
+	while true:
+		var places: PackedInt32Array = []
+		var column: int = 0
+		var filled: float = 0.0
+		for height: float in heights:
+			if filled > 0.0 and filled + SECTION_GAP + height > limit:
+				column += 1
+				filled = 0.0
+			filled += height + (SECTION_GAP if filled > 0.0 else 0)
+			places.append(column)
+		if column < count:
+			return places
+		limit += 10.0
+	return []
+
+
+func _tallest(heights: PackedFloat32Array, places: PackedInt32Array) -> float:
+	var sums: Dictionary[int, float] = {}
+	for index: int in heights.size():
+		var column: int = places[index]
+		sums[column] = sums[column] + SECTION_GAP + heights[index] if sums.has(column) else heights[index]
+	return sums.values().max()
 
 
 func _add_section(title: String) -> void:
@@ -177,6 +217,7 @@ func _add_section(title: String) -> void:
 	var label: Label = Label.new()
 	label.text = title
 	label.theme_type_variation = &"SectionLabel"
+	label.add_theme_font_size_override(&"font_size", HEADING_SIZE)
 	_sections.back().add_child(label)
 
 
@@ -184,30 +225,47 @@ func _add_button(text: String, action: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = text
 	button.focus_mode = Control.FOCUS_NONE
-	button.pressed.connect(action)
+	button.add_theme_font_size_override(&"font_size", BUTTON_SIZE)
+	if action.is_valid():
+		button.pressed.connect(action)
 	_sections.back().add_child(button)
 	return button
 
 
+## For what cannot be taken back: only the second click does it. `refusal` may say why not now.
+func _add_careful_button(text: String, action: Callable, refusal: Callable = Callable()) -> void:
+	var button: Button = _add_button(text, Callable())
+	button.pressed.connect(func() -> void:
+		var why: String = refusal.call() if refusal.is_valid() else ""
+		if why:
+			Events.remarked.emit(why)
+		elif button.text == text:
+			button.text = SURE
+			get_tree().create_timer(SURE_SECONDS).timeout.connect(button.set_text.bind(text))
+		else:
+			button.text = text
+			action.call())
+
+
+func _call(group: StringName, method: StringName, args: Array = []) -> void:
+	for node: Node in get_tree().get_nodes_in_group(group):
+		node.callv(method, args)
+
+
+## The shapes go too: four pictures only ask whether they are known, and would be back at once.
+func _reset_grimoire() -> void:
+	tricks.forget_all()
+	Codex.forget_all()
+
+
 ## Tower, save and Grimoire, all of it. Settings stay.
 func _forget_everything() -> void:
-	if Party.stage != Party.Stage.ALONE:
-		Events.remarked.emit("Not while the tower is open to others. Close it first.")
-	elif _forget.text == FORGET:
-		_forget.text = FORGET_SURE
-		get_tree().create_timer(SURE_SECONDS).timeout.connect(_forget.set_text.bind(FORGET))
-	else:
-		set_open(false)
-		Party.start_anew()
+	set_open(false)
+	Party.start_anew()
 
 
-## The shelf shows it after a restart.
-func _forget_post() -> void:
-	for letter: LetterData in RavenPost.letters():
-		Progress.forget(letter.progress_id())
-	for trinket: TrinketData in RavenPost.trinkets():
-		Progress.forget(trinket.progress_id())
-	Events.remarked.emit("The raven will deliver everything again. Restart to clear the shelf.")
+func _why_not_forget() -> String:
+	return "" if Party.stage == Party.Stage.ALONE else "Not while the tower is open to others. Close it first."
 
 
 func _switch_quality() -> void:

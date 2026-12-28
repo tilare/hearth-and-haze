@@ -120,6 +120,7 @@ func t_curios() -> void:
 	var l = N("LittleLand"); l._next_sky_in = 99.0; l.sky = 0; l.hour = .5; l._settle(); await secs(.2); ok(l.daylight() > .95 and l._sun.visible and not l._moon.visible, "noon"); l._lean.active = true; ok(l.visits == 1 and l.statue_parts() == 1, "a visit"); await secs(2.0); ok(&"land_waved" in seen, "they wave"); l._lean.wheel_turned.emit(1); ok(absf(l.hour - .5) > .03, "hurried")
 	l._lean.active = false; l._lean.active = true; ok(l.visits == 1, "blinking is not a visit"); for i in 6: l._lean.active = false; l._since_visit = 99.0; l._lean.active = true
 	ok(l.statue_parts() == 4 and &"land_statue" in seen and l._statue.all(func(x): return x.visible), "the statue is finished")
+	var Pg = root.get_node("Progress"); ok(Pg.has("codex/little_land"), "in the Grimoire"); Pg.forget("codex/little_land"); l._lean.active = false; l._since_visit = 99.0; l._lean.active = true; ok(l.visits == 8 and Pg.has("codex/little_land"), "whoever sees the finished one gets it as well"); var told: int = seen.count(&"land_statue"); l._lean.active = false; l._since_visit = 99.0; l._lean.active = true; ok(seen.count(&"land_statue") == told, "once")
 	l._lean.confirmed.emit(); l._lean.confirmed.emit(); ok(l.sky == 2 and &"land_weather" in seen, "rain"); l._settle(); await secs(.3); ok(l._drops.emitting and not l._flakes.emitting, "drops"); l.sky = 3; l._settle(); await secs(.3); ok(l._flakes.emitting and l._snow == 1.0, "snow")
 	l.hour = 0.0; ok(l.daylight() < .05, "midnight"); for i in l._folk.size(): l._places[i] = l.HOMES[i]; l._spots[i] = l.path(l.HOMES[i])
 	await secs(5.0); ok(l._folk.all(func(x): return not x.visible), "everybody is home"); l._lean.active = false; l.hour = .4; await secs(2.5); ok(l._folk.all(func(x): return x.visible), "and up again")
@@ -135,7 +136,7 @@ func t_curios() -> void:
 	ok(z.chosen == 4, "the last one"); await secs(9.0); ok(z._asleep.visible and z._busy.values().all(func(b): return b == 0.0), "all quiet"); var eye: Vector3 = z._eye.global_basis.z.normalized(); var to: Vector3 = (root.get_node("Party").nearest_eyes(z._eye.global_position) - z._eye.global_position).normalized(); ok(eye.dot(to) > .97, "it looks at you (%.3f)" % eye.dot(to)); z._lean.active = false
 	var b = N("BottledStorm"); b.charge = .5; b._lean.active = true; b._point(Vector2(9000,0)); ok(absf(b._finger.x - b.REACH.x) < .001, "the finger stays on the glass"); b._lean.confirmed.emit(); ok(b.charge < .25 and &"storm_let_go" in seen and b._burst > .4, "let go"); b._lean.confirmed.emit(); b._lean.confirmed.emit(); ok(b.charge == b.LEAST and said[-1] == b.TOO_LITTLE, "empty"); for i in 9: E.lightning_flashed.emit(Vector3.FORWARD, 1.0)
 	ok(b.charge == 1.0 and &"storm_fed" in seen, "a thunderstorm fills it"); b._lean.active = false
-	root.get_node("Progress").saving.emit(); var pr = root.get_node("Progress"); ok(pr.recall("land_visits", 0) == 7 and pr.recall("crystals_grown", 0.0) > 0.0 and pr.recall("ship_miles", 0.0) > 70.0 and pr.recall("storm_charge", 0.0) == 1.0, "remembered")
+	root.get_node("Progress").saving.emit(); var pr = root.get_node("Progress"); ok(pr.recall("land_visits", 0) == 9 and pr.recall("crystals_grown", 0.0) > 0.0 and pr.recall("ship_miles", 0.0) > 70.0 and pr.recall("storm_charge", 0.0) == 1.0, "remembered")
 # The train of the high shelf: its way, its rooms, whoever rides it.
 func t_train() -> void:
 	var t = N("Railway"); var cx = root.get_node("Codex"); var seen := []; cx.moment_passed.connect(func(m): seen.append(m)); var said := []; E.remarked.connect(func(x): said.append(x)); t._process(.01)
@@ -180,12 +181,12 @@ func t_train() -> void:
 	while t.stage == 1 and off < 200.0:
 		await process_frame; off += 1.0/60; var y1: float = pl._head.global_rotation.y; if t.speed > 0 and absf(angle_difference(y0, y1)) < .8: jump = maxf(jump, absf(angle_difference(y0, y1)))
 		y0 = y1; if t.stretch % 2 == 1 and t._halls[t.stretch/2].visible: cellars |= 1 << (t.stretch/2)
-		if t.stretch == 1 and off > 3.0 and off < 30.0 and not NOT_YET.has(1): NOT_YET[1] = 1; await act("jump"); ok(pl.state == 2 and said[-1] == t.NOT_HERE, "nobody gets off in the dark")
+		if t.stretch == 1 and off > 3.0 and off < 30.0 and not NOT_YET.has(1): NOT_YET[1] = 1; await act("jump"); ok(pl.state == 2 and said[-1] == t.NOT_NOW, "nobody gets off in the dark")
 		ok(pl.size < .1, "still tiny") if pl.size >= .1 else null
 	ok(cellars == 7, "all three halls"); ok(jump < .06, "the view turns gently (%.3f)" % jump); ok(&"train_ridden" in seen, "a whole ride in %.0f s" % off); await secs(.5)
 	await act("jump"); await secs(1.5); ok(pl.state == 0 and pl.is_on_floor() and pl.global_position.distance_to(t.cars[0].global_position) < .6, "off at the station %s" % pl.global_position)
-	# off the shelf, and what happens when the caps wear off on the way
-	t.stage = 0; t.along = t._stop_at(); t._pause = 90; t.seats[0].interactable.interact(); await secs(2); t.stage = 1; t.stretch = 2; t.along = 5.0; await secs(.6); await act("jump"); await secs(.4); ok(pl.state != 2 and said.has(t.HOP_LINE), "hops off"); await secs(6); ok(pl.state == 0 and pl.is_on_floor() and Vector2(pl.position.x, pl.position.z).length() < 5.3, "and lands somewhere %s" % pl.position)
+	# not off the shelf either, and what happens when the caps wear off on the way
+	t.stage = 0; t.along = t._stop_at(); t._pause = 90; t.seats[0].interactable.interact(); await secs(2); t.stage = 1; t.stretch = 2; t.along = 5.0; await secs(.6); said.clear(); await act("jump"); await secs(.4); ok(pl.state == 2 and said.has(t.NOT_NOW), "nor on the shelf"); t.stretch = 0; t.along = t._stop_at() - .1; await act("jump"); await secs(.3); ok(pl.state == 2, "nor just before the stop"); t._arrive(false); await act("jump"); await secs(1.5); ok(pl.state == 0 and pl.is_on_floor(), "but once it stands")
 	t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t._pause = 90; await secs(.2); t.seats[2].interactable.interact(); await secs(2); t.stage = 1; t.stretch = 5; t.along = 3.0; E.sober_requested.emit(); await secs(7); ok(pl.size < .1 and pl.state == 2 and said.has(t.NOT_WHILE_GROWN), "stays tiny aboard")
 	var wait := 0.0; while pl.state == 2 and wait < 40.0: await process_frame; wait += 1.0/60
 	await secs(4); ok(pl.state == 0 and pl.size > .95 and pl.global_position.y < .3 and Vector2(pl.position.x, pl.position.z).length() < 5.3, "grows at the station %.2f %s" % [pl.size, pl.position]); ok(t.seats.all(func(s): return not s.interactable.enabled), "no seats left")

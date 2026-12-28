@@ -146,6 +146,16 @@ func reveal_all() -> void:
 		Progress.discover(entry.progress_id())
 
 
+## Debug: an empty book. What was counted goes as well, or it would all be back at the next start.
+func forget_all() -> void:
+	for entry: CodexEntry in entries:
+		for moment: StringName in [entry.trigger, entry.tally_of]:
+			if moment:
+				Progress.clear_count(moment)
+	Progress.forget_all("seen/")
+	Progress.forget_all("codex/")
+
+
 ## Quietly finds what was done before its entry existed, or before notes had pictures.
 func _catch_up() -> void:
 	for entry: CodexEntry in entries:

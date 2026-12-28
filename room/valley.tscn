@@ -194,7 +194,7 @@ noise = SubResource("FastNoiseLite_d55kh")
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4ly78"]
-render_priority = 0
+render_priority = -2
 shader = ExtResource("3_jocng")
 shader_parameter/amount = 0.0
 shader_parameter/color = Color(0.8, 0.8, 0.8, 1)

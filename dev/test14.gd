@@ -372,8 +372,9 @@ func t_train() -> void:
 	var g = P._guests.values()[0]; var s = t.seats[1 if host else 0]; ok(g.body.state.seat == s, "the other one sits there"); ok(g.body.state.eyes.distance_to(s.eye.global_position) < .01, "right in the seat"); ok(g.body.state.size < .1, "as small")
 	if host: t.stretch = 1; t.along = 6.3
 	await both("on the shelf", func(): return t.stretch == 2 and t.along > 2.2, 25.0); if not host: await act("jump")
-	await both("one got off", func(): return t.seats.filter(func(x): return x.is_busy()).size() == 1, 8.0); if host: t.stretch = 5; t.along = 5.9
-	await both("home again", func(): return t.stage == 0, 40.0); ok(me().size < .1, "and still small"); await step("done")
+	await secs(1.5); await both("nobody gets off on the way", func(): return t.seats.filter(func(x): return x.is_busy()).size() == 2 and t.is_aboard(), 8.0); if host: t.stretch = 5; t.along = 5.9
+	await both("home again", func(): return t.stage == 0, 40.0); if not host: await act("jump")
+	await both("one got off at the station", func(): return t.seats.filter(func(x): return x.is_busy()).size() == 1, 8.0); ok(me().size < .1, "and still small"); await step("done")
 	if host: P.leave()
 	else: await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0); ok(N("Railway").buttons == 0, "their own station has no buttons yet")
 	await secs(1.0)

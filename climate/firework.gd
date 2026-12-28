@@ -36,6 +36,7 @@ var _light: OmniLight3D = OmniLight3D.new()
 
 func _init() -> void:
 	_look.shader = preload("res://climate/firework.gdshader")
+	_look.render_priority = -2
 	material_override = _look
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
