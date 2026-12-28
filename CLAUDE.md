@@ -69,6 +69,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request: the Grimoire as a picture book (16 in `TECHNICAL.md`): 58 pictures in seven chapters and "Lately", colored tabs, a quill as pointer, 36 former entries as notes in the margin, 5 cut: **"excellent, I love it"**
    - By request: the self-turning book writes a novel about The Wizard in place of riddles (50 in `TECHNICAL.md`), on a new lectern the user chose from three (tree, lectern, **a mix of both**): **built, waiting for feedback**
    - By request: the chessboard can be played in company (25 in `TECHNICAL.md`): both seated, a break by getting up, never saved, the Immortal Game returns once the host is alone; not wanted: playing alone, draws by agreement: **built, waiting for feedback**
+   - By request: no lining through the robe of whoever sits with folded legs (32 in `TECHNICAL.md`): **built, waiting for feedback**. Left as it was: the ragged edge of the sewn-on strip at the front of the Coat's lap
    - Addons were looked into on 2026-12-27: none are needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat). Offered, undecided: a soft stone echo for the tower with Godot's own reverb
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 

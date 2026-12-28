@@ -299,7 +299,7 @@ func _behind() -> float:
 
 
 func _rest_cloth() -> void:
-	figure.lay_over(drape.folded_legs(), smoothstep(0.35, 0.9, maxf(_crossed, _along)))
+	figure.lay_over(drape.folded_legs(), smoothstep(0.35, 0.9, maxf(_crossed, _along)), smoothstep(0.35, 0.9, _crossed))
 	var sits: float = maxf(_chair, maxf(_crossed, _along)) * (1.0 - _lying)
 	if sits < 0.5:
 		figure.rest_on(0.0, 0.0, 0.0, 0.0)

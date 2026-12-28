@@ -25,6 +25,8 @@ instance uniform vec4 rests = vec4(0.0);
 /// The robe is laid over them, `lap` says how far.
 uniform vec4 folded[12];
 uniform float lap = 0.0;
+/// Sitting with folded legs, the robe doubles back below itself behind the knees. How far that part is let into the floor.
+uniform float tucks = 0.0;
 #include "res://trips/reality.gdshaderinc"
 #include "res://player/wizard/wizard_arriving.gdshaderinc"
 
@@ -39,6 +41,10 @@ const vec2 SETTLES = vec2(0.09, 0.20);
 const float PRESSED = 0.13;
 const float SEAT_WIDTH = 0.30;
 
+/// What is doubled back lies this low, begins this far behind the middle at rest, and is no higher than this then.
+const float TUCKED = -0.10;
+const vec2 TUCKED_BEHIND = vec2(-0.035, 0.01);
+const vec2 TUCKED_BELOW = vec2(0.45, 0.62);
 /// How far above the legs the robe lies.
 const float ABOVE_LEGS = 0.018;
 /// Layer over layer: the lining and what is worn below it (their numbers among the colors), the robe, what lies on it.
@@ -108,6 +114,10 @@ void vertex() {
 		float under = legs_below(VERTEX.xz);
 		float layer = NORMAL.y > 0.0 ? 0.009 : 0.0;
 		layer += id == LINING || id == AMBER ? -0.040 : id == CREAM ? -0.010 : (id > AMBER ? 0.030 : (id == DEEP ? 0.0 : 0.016));
+		if (id == LINING || id == AMBER) {
+			// Well above any hem nobody sees the gap, so there the lining sinks away from the cloth, also where nothing lifts it.
+			VERTEX.y -= 0.020 * smoothstep(0.60, 0.63, own_place.z) * over;
+		}
 		float lift = under + ABOVE_LEGS + layer - VERTEX.y;
 		if (lift > 0.0 && over > 0.0) {
 			vec3 up = normalize(vec3(under - legs_below(VERTEX.xz + vec2(0.01, 0.0)), 0.01, under - legs_below(VERTEX.xz + vec2(0.0, 0.01))));
@@ -115,6 +125,14 @@ void vertex() {
 			// Layers keep their order here too.
 			VERTEX.y += lift * 0.90 * over;
 		}
+	}
+	if (tucks > 0.0 && UV2.y < 0.95) {
+		// Both sheets would lie on the floor at one height, and their folds come through each other.
+		// The lining goes down a little ahead of the cloth, so it stays inside the fold.
+		float behind = own_place.y - 1.0 - (id == LINING || id == AMBER ? 0.025 : 0.0);
+		float under = 1.0 - smoothstep(TUCKED_BEHIND.x, TUCKED_BEHIND.y, behind);
+		under *= (1.0 - smoothstep(TUCKED_BELOW.x, TUCKED_BELOW.y, own_place.z)) * (1.0 - smoothstep(0.6, 0.95, UV2.y));
+		VERTEX.y = min(VERTEX.y, mix(VERTEX.y, TUCKED, under * tucks));
 	}
 	VERTEX += NORMAL * swell * trip_breathing * 0.012 * sin(TIME * 0.9 + own_place.y * 3.0);
 	arriving = 0.0;

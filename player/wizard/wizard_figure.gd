@@ -167,12 +167,13 @@ func rest_on(height: float, from: float, to: float, share: float) -> void:
 			_parts[part].set_instance_shader_parameter("rests", rests)
 
 
-## Lays the robe over folded legs. See WizardDrape.folded_legs().
-func lay_over(legs: PackedVector4Array, share: float) -> void:
+## Lays the robe over folded legs, `crossed` if they are crossed on the floor. See WizardDrape.folded_legs().
+func lay_over(legs: PackedVector4Array, share: float, crossed: float) -> void:
 	if share <= 0.0 and _lap <= 0.0:
 		return
 	_lap = share
 	cloth.set_shader_parameter("lap", share)
+	cloth.set_shader_parameter("tucks", crossed)
 	cloth.set_shader_parameter("folded", legs)
 
 
