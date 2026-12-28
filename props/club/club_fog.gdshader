@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
-// Fog from the teapot, as deep as a mouse's knees and here and there deeper. A flat box over the hall; every
+// Fog from the tin, as deep as a mouse's knees and here and there deeper. A flat box over the hall; every
 // pixel walks through it and adds up what is there, as in club_jar_haze.gdshader. It is lit from
 // below, by the buttons, so it has the colors of the floor.
 #include "res://props/club/club_light.gdshaderinc"

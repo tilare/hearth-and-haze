@@ -1640,10 +1640,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `inside: bool`
 - Tuning: `LOOK_AFTER = 0.15`
 
-**`club_fog.gd`** ClubFog < Node3D: The fog machine of the Squeakeasy: a teapot with a large red button on its lid and a label that asks for the obvious. A press, and it breathes fog over the floor, which stays for a while and in which every beam of light can be seen. Shared by everybody.
+**`club_fog.gd`** ClubFog < Node3D: The fog machine of the Squeakeasy: a tin of pea soup on cotton reels, with candles below, a funnel for a mouth and one large red button. A press, and it breathes fog over the floor, which stays for a while and in which every beam of light can be seen. Shared by everybody.
 - Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `live(delta: float, podium: float) -> void`
 - State: `amount: float`
-- Tuning: `BLOWS = 7.0`, `RESTS = 14.0`, `LIES = 62.0`, `COMES_IN = 8.0`, `GOES_IN = 26.0`, `CREEPS = 0.34`, `FROM_THE_START = 0.45`, `PRESS_SECONDS = 0.35`, `PRESSED = 0.0065`, `RATTLE = 5.0`, `WADERS = 4`
+- Tuning: `BLOWS = 7.0`, `RESTS = 14.0`, `LIES = 62.0`, `COMES_IN = 8.0`, `GOES_IN = 26.0`, `CREEPS = 0.34`, `FROM_THE_START = 0.45`, `PRESS_SECONDS = 0.35`, `PRESSED = 0.0065`, `RATTLE = 9.0`, `HOP = 0.0045`, `SHAKE = 0.0007`, `FLARE = 0.55`, `NEEDLE_EMPTY = 112.0`, `NEEDLE_READY = -14.0`, `NEEDLE_FULL = -108.0`, `SIGN_ENERGY = 2.0`, `SIGN_RESTING = 0.55`, `ARROW_ENERGY = 1.7`, `ARROW_RESTING = 0.1`, `ARROW_PACE = 3.2`, `BUTTON_ENERGY = 1.35`, `WADERS = 4`
 
 **`club_jar.gd`** ClubJar < SoapFilm: A jar on its side in the earth beside the hall, where the music is only a heartbeat. A thin film across its mouth lets everybody through but keeps the smoke, as the dome over the hot tub does. Nobody pops this one: the haze seeps away by itself, over some minutes.
 - Methods: `live(delta: float) -> void`, `depth_of(place: Vector3) -> float`, `keeps(place: Vector3) -> bool`, `holds_back(from: Vector3, to: Vector3, depth: float) -> bool`, `touching_point(place: Vector3) -> Vector3`, `catch_smoke(point: Vector3, _radius: float, _is_own: bool = true) -> void`, `take_in(_place: Vector3, amount: float, tint: Color) -> void`
@@ -2199,7 +2199,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/club/club_curtain.gdshader` | Strips of velvet across both ends of the passage. They give way to whoever comes through, and swing back. Lit by themselves, like the passage. |  |
 | `props/club/club_firefly.gdshader` | Fireflies in the earth around the jar. Each glows up and goes out in its own time. |  |
 | `props/club/club_floor.gdshader` | Coat buttons with light under them. Which ones shine is decided anew on every beat, in one of four ways that take turns. 13 by 9, as in dev/props36/make_club.py. | visitor |
-| `props/club/club_fog.gdshader` | Fog from the teapot, as deep as a mouse's knees and here and there deeper. A flat box over the hall; every pixel walks through it and adds up what is there, as in club_jar_haze.gdshader. It is lit from below, by the buttons, so it has the colors of the floor. | **volume_detail**, depth_texture, amount, reach, blowing, spout, falls, waders, podium |
+| `props/club/club_fog.gdshader` | Fog from the tin, as deep as a mouse's knees and here and there deeper. A flat box over the hall; every pixel walks through it and adds up what is there, as in club_jar_haze.gdshader. It is lit from below, by the buttons, so it has the colors of the floor. | **volume_detail**, depth_texture, amount, reach, blowing, spout, falls, waders, podium |
 | `props/club/club_glow.gdshader` | Bulbs, neon and lenses: they shine in the color they are painted with. | energy, follows |
 | `props/club/club_jar_film.gdshader` | The film across the mouth of the jar: hardly there, but for a rim of color and rings where somebody has just gone through. | touches |
 | `props/club/club_jar_haze.gdshader` | What was smoked in the jar: soft folds that hang under the glass. The box around it lies along X; every pixel walks through it and adds up what is there, as in props/tub_haze.gdshader. | **volume_detail**, depth_texture, amount, tint |

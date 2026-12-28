@@ -122,7 +122,7 @@ text = "Somebody give that wizard some room."
 [sub_resource type="Resource" id="l23"]
 script = ExtResource("1")
 topic = &"fog"
-text = "The label said not to. Beautiful."
+text = "The button! Somebody always finds the button. Beautiful."
 
 [sub_resource type="Resource" id="l24"]
 script = ExtResource("1")
@@ -132,7 +132,7 @@ text = "Where did everybody go? There you are. Where did everybody go?"
 [sub_resource type="Resource" id="l25"]
 script = ExtResource("1")
 topic = &"fog"
-text = "It is steam. It is mostly steam. Nobody drink the tea."
+text = "It is steam. It is mostly steam. A little of it is pea soup."
 
 [sub_resource type="Resource" id="l26"]
 script = ExtResource("1")

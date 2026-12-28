@@ -28,6 +28,8 @@ COLUMNS=((GW,GN+.03),(GW,-.17),(GW,.32),(GW,GS),(-.52,GS),(.13,GS),(GE-.03,GS))
 RIGS=(-.55,.45); RIGY=.92                  # needles with lamps
 BALL=(0,.80,0)
 POD=(.46,.02); PR,PT,PH=.168,.118,.048     # podium: middle, radius at the floor and of what turns, height (also in club_mouse.gd, club_podium.gd, club_fog.gdshader)
-TEA=(-1.045,-.735,49); POP=(1.02,-.715,-50); AIM=42  # fog machine and cannon: x, z, where they point; how steeply the cannon does
+FOG=(-1.045,-.735,70); POP=(1.02,-.715,-50); AIM=42  # fog machine and cannon: x, z, where they point; how steeply the cannon does
 # birthday candles, burnt down to stubs: foot (x, y, z), radius, height. One on each table, three in the jar
 CANDLES=[(x,y+.0572,z,.0040,h) for (x,y,z),h in zip(((-1.265,GY,-.34),(-1.265,GY,.28),(-.34,GY,1.02),(SOFAS[0]+.02,0,1.040),(SOFAS[1]+.02,0,1.040)),(.0200,.0155,.0185,.0170,.0215))]+[(-2.108,JF+.0318,JZ-.005,.0042,.0225),(-2.092,JF+.0318,JZ+.004,.0040,.0150),(-2.105,JF+.0318,JZ+.0125,.0038,.0105)]
+# three more under the tin of the fog machine, in its own measures
+FOG_CANDLES=[(0,.0290,-.0190,.0034,.0090),(.002,.0290,.0010,.0034,.0105),(-.001,.0290,.0205,.0034,.0080)]

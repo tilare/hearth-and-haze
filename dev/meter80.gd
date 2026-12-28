@@ -1,5 +1,5 @@
 extends "meter74.gd"
-# How loud teapot and cannon are, for whoever uses them and from across the hall, against music, a beer and the crowd's cheer.
+# How loud fog machine and cannon are, for whoever uses them and from across the hall, against music, a beer and the crowd's cheer.
 func run() -> void:
 	var main: Node = load("res://main.tscn").instantiate(); root.add_child(main); Input.mouse_mode = 0; AudioServer.set_bus_mute(0, true); await create_timer(.5).timeout
 	var pl = main.get_node("Player"); var c = main.get_node("TowerRoom/Props/MouseClub"); c.bring(pl); await create_timer(4.5).timeout; print("music: peak %.1f" % await peak("Music", 4.0))

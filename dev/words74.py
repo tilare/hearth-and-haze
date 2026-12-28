@@ -20,7 +20,7 @@ write('club_dj','DJ Whiskers','1, 0.82, 0.55','reflection',1.75,-12,8.0,.3,{
  'broken':['That one is stuck. I blew on it. Next!','It will not play. It is not me, it is the outside world.'],
  'club_song':['This one goes out to the tall one!','Everybody be nice. Somebody chose this.','I give you what was asked for. Remember that you asked.'],
  'danced':['Yes! The tall one! Look at the tall one!','That is not a dance, but it is certainly something. More.','Somebody give that wizard some room.'],
- 'fog':['The label said not to. Beautiful.','Where did everybody go? There you are. Where did everybody go?','It is steam. It is mostly steam. Nobody drink the tea.','Now it looks like a real place!'],
+ 'fog':['The button! Somebody always finds the button. Beautiful.','Where did everybody go? There you are. Where did everybody go?','It is steam. It is mostly steam. A little of it is pea soup.','Now it looks like a real place!'],
  'podium':['Look up! Look slightly up!','The wheel is yours! It was going round anyway.','That is what the lamp is for!','Somebody has practised. Or nobody has. Marvellous.'],
  'confetti':['Who let the tall one near the string?','That was the raffle! Nobody won!','Paper! We are rich!','Somebody will have to sweep that. Not today. Not ever.'],
  'idle':['Make some noise! Quieter than that. There is a cat.','This next one goes out to whoever owns the broom.','Is everybody here? Nobody count.','Hands up! Both kinds!']})

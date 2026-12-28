@@ -733,7 +733,7 @@ jobs.emotes = () => {
   // a bead on a string, for going around the wheel
   out('wheel_tick', .12, .3, b => { mix(b, mono(.1, t => (Math.sin(TAU * 1050 * t) + .4 * Math.sin(TAU * 1720 * t)) * Math.exp(-t * 85) * Math.min(1, t * 3000)), 0, .6); mix(b, noiseHit(.006, 500, 900, 5000), 0, .25); });
 };
-// What there is to play with in the club: the teapot of fog, the party popper, the podium.
+// What there is to play with in the club: the fog machine, the party popper, the podium.
 jobs.clubtoys = () => {
   const { hump, air, out } = kit27();
   const click = (f, d, g) => mono(d, t => (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 1.71 * t) * Math.exp(-t * 60)) * Math.exp(-t * 70) * Math.min(1, t * 3000) * g);

@@ -85,7 +85,7 @@ s.node('Jar','Node3D',h,T((JX1+JX2)/2,JA,JZ),True,script=s.res('Script','res://p
 s.node('Haze','MeshInstance3D',h+'/Jar',visible='false',cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(%s)'%g(JX1-JX2+.02,2*JR,2*JR)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_haze.gdshader')))
 s.node('Film','MeshInstance3D',h+'/Jar',T(JX0-.030-(JX1+JX2)/2,0,0,1,0,90),cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',size='Vector2(%s)'%g(2*JN,2*JN)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_film.gdshader')))
 s.node('Fireflies','GPUParticles3D',h+'/Jar',amount=34,lifetime=9.0,preprocess=9.0,cast_shadow=0,gi_mode=0,visibility_aabb='AABB(-0.5, -0.45, -0.45, 1.0, 0.9, 0.9)',process_material=s.subr('ParticleProcessMaterial',emission_shape=6,emission_ring_axis='Vector3(1, 0, 0)',emission_ring_height=.50,emission_ring_radius=.365,emission_ring_inner_radius=.325,direction='Vector3(1, 0, 0)',spread=180.0,initial_velocity_min=.002,initial_velocity_max=.008,gravity='Vector3(0, 0, 0)'),draw_pass_1=s.subr('SphereMesh',radius=.0032,height=.0064,radial_segments=10,rings=5,material=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_firefly.gdshader'))))
-lamp('PotLight',TEA[0]+.10,.27,TEA[1]+.16,'1, 0.80, 0.60',.16,.46); lamp('PopperLight',POP[0]-.10,.28,POP[1]+.17,'1, 0.80, 0.60',.16,.48)
+lamp('FogLight',FOG[0]-.03,.27,FOG[1]+.18,'1, 0.80, 0.60',.16,.46); lamp('PopperLight',POP[0]-.10,.28,POP[1]+.17,'1, 0.80, 0.60',.16,.48)
 # to play with: a turning podium with a lamp, the fog machine, the cannon (make_clubtoys.py)
 SND=lambda name,parent,at,file,db,**kw: s.node(name,'AudioStreamPlayer3D',parent,at,stream=s.res('AudioStream',A%file),volume_db=db,**{**dict(unit_size=.5,max_db=db,bus='&"Effects"'),**kw})
 s.node('Podium','Node3D',h,T(POD[0],0,POD[1]),True,script=s.res('Script','res://props/club/club_podium.gd')); q=h+'/Podium'
@@ -94,12 +94,17 @@ s.node('Body','StaticBody3D',q,collision_mask=0); s.node('Slope','CollisionShape
 lx,ly,lz=-.130,RIGY-.045,RIGS[1]-POD[1]; aim=(-lx,PH+.05-ly,-lz); L_=math.sqrt(sum(c*c for c in aim)); yv=[-c/L_ for c in aim]; xv=[yv[1],-yv[0],0]; m_=math.hypot(*xv[:2]); xv=[c/m_ for c in xv]; zv=[xv[1]*yv[2]-xv[2]*yv[1],xv[2]*yv[0]-xv[0]*yv[2],xv[0]*yv[1]-xv[1]*yv[0]]
 s.mesh('Yoke','club_yoke',q,T(lx,ly+.040,lz),**QUIET); s.mesh('Lamp','club_head',q,'Transform3D(%s)'%g(*[v[i] for i in range(3) for v in(xv,yv,zv)],lx,ly,lz),**QUIET)
 s.mesh('Beam','club_beam',q+'/Lamp',T(0,-.019,0),**QUIET); s.node('Spot','SpotLight3D',q+'/Lamp','Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.02, 0)',light_color='Color(1, 0.9, 0.74, 1)',light_energy=0.0,spot_range=1.35,spot_angle=11.0,spot_attenuation=.5,light_specular=.6,light_volumetric_fog_energy=0.0)
-s.node('FogMachine','Node3D','.',T(TEA[0],0,TEA[1],1,0,TEA[2]),script=s.res('Script','res://props/club/club_fog.gd')); q='FogMachine'
-s.mesh('Pot','club_teapot',q,**QUIET); s.mesh('Lid','club_teapot_lid',q,T(0,.0945,0),**QUIET); s.mesh('Button','club_teapot_button',q+'/Lid',T(0,.0130,0),**QUIET); a=math.radians(8-TEA[2])
-for i,(t,y,k) in enumerate((('PLEASE DO NOT',.0560,15),('PRESS',.0465,30))): s.words(f'Label{i+1}',t,q,T(math.sin(a)*.0716,y,math.cos(a)*.0716,1,-3,8-TEA[2]),k,.00034,INK)
-use(s,'Use','club_fog','Press the button',T(0,.070,0),(.150,.150,.150),q); SND('Click',q,T(0,.12,0),'fog_button',-8.0); SND('Steam',q,T(0,.09,.10),'fog_steam',-8.0)
-a=math.radians(TEA[2]); sp=lambda f,y:'Vector3(%s)'%g(TEA[0]+math.sin(a)*f,y,TEA[1]+math.cos(a)*f)
-s.node('FloorFog','MeshInstance3D',h,T(0,.11,0),True,visible='false',cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(3.19, 0.22, 2.69)'),material_override=s.subr('ShaderMaterial',render_priority=-1,shader=s.res('Shader','res://props/club/club_fog.gdshader'),**{'shader_parameter/spout':sp(.112,.094),'shader_parameter/falls':sp(.42,.018)}))
+s.node('FogMachine','Node3D','.',T(FOG[0],0,FOG[1],1,0,FOG[2]),script=s.res('Script','res://props/club/club_fog.gd')); q='FogMachine'
+s.mesh('Cart','club_fogger',q,**QUIET); s.mesh('Tin','club_fogger_tin',q,T(0,.0925,0),**QUIET); s.mesh('Lid','club_fogger_lid',q+'/Tin',T(-.006,.0388,-.022),**QUIET); s.mesh('Needle','club_fogger_needle',q+'/Tin',T(-.0439,.0109,.0290,1,-12,-90),**QUIET)
+s.words('Label','PEA\nSOUP',q+'/Tin',T(-.0365,.0186,-.0140,1,-27,-90),24,.00040,'Color(0.16, 0.26, 0.10, 1)')
+s.node('Panel','Node3D',q,T(-.0830,.0585,-.0370,1,55,-90)); s.mesh('Button','club_fogger_button',q+'/Panel',T(0,.0060,0),**QUIET)
+s.mesh('Sign','club_fogger_sign',q,T(-.0775,.1772,-.0370,1,-4,-90),**QUIET); s.mesh('Arrow','club_fogger_arrow',q,T(-.0850,.1430,-.0370,1,4,-90),**QUIET)
+s.node('Flames','Node3D',q)
+for i,(x,y,z,r,ch) in enumerate(FOG_CANDLES): s.mesh(f'Flame{i+1}','candle_flame',q+'/Flames',T(x,y+ch*.95+.030*.17,z,.17),**QUIET)
+s.node('Burner','OmniLight3D',q,T(0,.045,0),script=s.res('Script','res://room/flicker_light.gd'),sway=.001,light_color='Color(1, 0.62, 0.28, 1)',light_energy=.022,omni_range=.12,omni_attenuation=1.4,light_specular=.2,light_volumetric_fog_energy=0.0)
+use(s,'Use','club_fog','Press the button',T(-.020,.105,0),(.180,.215,.230),q); SND('Click',q,T(-.08,.07,-.04),'fog_button',-8.0); SND('Steam',q,T(0,.09,.10),'fog_steam',-8.0)
+a=math.radians(FOG[2]); sp=lambda f,y:'Vector3(%s)'%g(FOG[0]+math.sin(a)*f,y,FOG[1]+math.cos(a)*f)
+s.node('FloorFog','MeshInstance3D',h,T(0,.11,0),True,visible='false',cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(3.19, 0.22, 2.69)'),material_override=s.subr('ShaderMaterial',render_priority=-1,shader=s.res('Shader','res://props/club/club_fog.gdshader'),**{'shader_parameter/spout':sp(.112,.083),'shader_parameter/falls':sp(.42,.018)}))
 s.body.append(f'[node name="Popper" type="Node3D" parent="." node_paths=PackedStringArray("hall")]\ntransform = {T(POP[0],0,POP[1],1,0,POP[2])}\nscript = {s.res("Script","res://props/club/club_popper.gd")}\nhall = NodePath("../Hall")\n'); q='Popper'
 s.mesh('Carriage','club_popper',q,**QUIET); s.mesh('Tube','club_popper_tube',q,T(0,.0560,0,1,-AIM),**QUIET); s.mesh('Paper','club_popper_paper',q+'/Tube',**QUIET); s.mesh('String','club_popper_string',q+'/Tube',T(0,0,-.0440,1,AIM),**QUIET); s.node('Muzzle','Node3D',q+'/Tube',T(0,0,.100))
 s.node('Light','OmniLight3D',q+'/Tube/Muzzle',T(0,0,.03),light_color='Color(1, 0.8, 0.55, 1)',light_energy=0.0,omni_range=.6,light_volumetric_fog_energy=0.0)
@@ -129,7 +134,7 @@ for sg,n in((-1,'Left'),(1,'Right')):
 ramp(s,b,'JarSteps',[(x,y,z) for z in(JZ-.105,JZ+.105) for x,y in((-1.400,0),(-X+.030,JF),(-X+.030,0))])
 ramp(s,b,'Stairs',[(x,y,z) for z in(SZ0,SZ1) for x,y in((SX1+.012,0),(SX1-.056,.043),(SX0+.006,GY+.0004),(SX0-.030,GY+.0004),(SX0-.002,0))])
 for n,z in(('Banister1',SZ0+.004),('Banister2',SZ1-.012)): ramp(s,b,n,[(x,y,z+d) for d in(0,.008) for x,y in((SX1-.02,0),(SX1-.02,.100),(SX0,GY+.080),(SX0,GY-.05))])
-round_(s,b,'Teapot',TEA[0],0,TEA[1],.066,.125)
+s.node('FogMachine','CollisionShape3D',b,T(FOG[0]-.018*math.cos(math.radians(FOG[2])),.07,FOG[1]+.018*math.sin(math.radians(FOG[2])),1,0,FOG[2]),shape=s.subr('BoxShape3D',size='Vector3(0.158, 0.14, 0.17)'))
 for i,z in enumerate(STOOLS): round_(s,b,f'Stool{i+1}',STX,0,z,.026,.066)
 round_(s,b,'DjBody',0,RISER,DJ[2],.030,.19); round_(s,b,'KeeperBody',1.125+BAR,0,.030,.030,.13); round_(s,b,'CloakBody',CLOAK[0],0,1.235,.030,.13)
 use(s,'DjUse','club_dj','Talk to the DJ',T(0,DJ[1]+.085,DJ[2]),(.10,.17,.08)); talker(s,'DjTalker','club_dj','.',T(0,DJ[1]+.185,DJ[2]+.02),1.5)

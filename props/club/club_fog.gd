@@ -1,7 +1,7 @@
 class_name ClubFog
 extends Node3D
-## The fog machine of the Squeakeasy: a teapot with a large red button on its lid and a label that asks
-## for the obvious. A press, and it breathes fog over the floor, which stays for a while and in which every
+## The fog machine of the Squeakeasy: a tin of pea soup on cotton reels, with candles below, a funnel for
+## a mouth and one large red button. A press, and it breathes fog over the floor, which stays for a while and in which every
 ## beam of light can be seen. Shared by everybody.
 
 const BLOWS: float = 7.0
@@ -15,7 +15,21 @@ const CREEPS: float = 0.34
 const FROM_THE_START: float = 0.45
 const PRESS_SECONDS: float = 0.35
 const PRESSED: float = 0.0065
-const RATTLE: float = 5.0
+const RATTLE: float = 9.0
+const HOP: float = 0.0045
+const SHAKE: float = 0.0007
+const FLARE: float = 0.55
+## What the gauge says, in degrees: nothing, ready, and rather too much.
+const NEEDLE_EMPTY: float = 112.0
+const NEEDLE_READY: float = -14.0
+const NEEDLE_FULL: float = -108.0
+## The sign glows less while it has to rest, and the arrow only shines while there is something to press.
+const SIGN_ENERGY: float = 2.0
+const SIGN_RESTING: float = 0.55
+const ARROW_ENERGY: float = 1.7
+const ARROW_RESTING: float = 0.1
+const ARROW_PACE: float = 3.2
+const BUTTON_ENERGY: float = 1.35
 const WADERS: int = 4
 
 ## From 0 to 1, for all lamps.
@@ -27,10 +41,19 @@ var _seen_at: float = -INF
 var _reach: float = 0.0
 var _button_rest: Vector3
 var _lid_rest: Vector3
+var _tin_rest: Transform3D
+var _needle_rest: Basis
+var _ready_share: float = 1.0
 
 @onready var _use: Interactable = $Use
-@onready var _lid: Node3D = $Lid
-@onready var _button: Node3D = $Lid/Button
+@onready var _tin: Node3D = $Tin
+@onready var _lid: Node3D = $Tin/Lid
+@onready var _needle: Node3D = $Tin/Needle
+@onready var _button: MeshInstance3D = $Panel/Button
+@onready var _flames: Node3D = $Flames
+@onready var _button_look: ShaderMaterial = _own_look(_button)
+@onready var _sign_look: ShaderMaterial = _own_look($Sign as MeshInstance3D)
+@onready var _arrow_look: ShaderMaterial = _own_look($Arrow as MeshInstance3D)
 @onready var _fog: MeshInstance3D = %FloorFog
 @onready var _look: ShaderMaterial = _fog.material_override as ShaderMaterial
 @onready var _click: AudioStreamPlayer3D = $Click
@@ -44,7 +67,15 @@ func _ready() -> void:
 	_use.interacted.connect(func() -> void: Party.room.ask(self, &"press"))
 	_button_rest = _button.position
 	_lid_rest = _lid.position
+	_tin_rest = _tin.transform
+	_needle_rest = _needle.basis
 	_fog.hide()
+
+
+func _own_look(part: MeshInstance3D) -> ShaderMaterial:
+	var look: ShaderMaterial = part.mesh.surface_get_material(0).duplicate() as ShaderMaterial
+	part.material_override = look
+	return look
 
 
 func perform(_action: StringName, _args: Array, mine: bool) -> void:
@@ -78,7 +109,8 @@ func live(delta: float, podium: float) -> void:
 	_use.enabled = since > RESTS
 	amount = move_toward(amount, 1.0 if since < LIES else 0.0, step / (COMES_IN if since < LIES else GOES_IN))
 	_reach += CREEPS * step
-	_move_lid(since)
+	_move_parts(since)
+	_glow(since, delta)
 	_fog.visible = amount > 0.003
 	if not _fog.visible:
 		return
@@ -93,13 +125,35 @@ func _blows(since: float) -> float:
 	return smoothstep(0.5, 1.1, since) * (1.0 - smoothstep(BLOWS - 1.8, BLOWS, since))
 
 
-func _move_lid(since: float) -> void:
+func _move_parts(since: float) -> void:
 	var down: float = sin(clampf(since / PRESS_SECONDS, 0.0, 1.0) * PI)
 	_button.position = _button_rest + Vector3.DOWN * PRESSED * down
 	var blows: float = _blows(since)
 	var beat: float = maxf(sin(since * 31.0), 0.0) * maxf(sin(since * 12.7), 0.0) * blows
-	_lid.position = _lid_rest + Vector3.UP * 0.0035 * beat
+	_lid.position = _lid_rest + Vector3.UP * HOP * beat
 	_lid.rotation_degrees = Vector3(RATTLE * beat * sin(since * 7.0), 0.0, RATTLE * beat * cos(since * 9.0))
+	_tin.transform = _tin_rest.translated(Vector3(sin(since * 83.0), absf(sin(since * 61.0)), 0.0) * SHAKE * blows)
+	_needle.basis = _needle_rest * Basis(Vector3.BACK, deg_to_rad(_pressure(since) + sin(since * 47.0) * 3.0 * blows))
+	for flame: Node in _flames.get_children():
+		var low: Node3D = flame as Node3D
+		low.scale.y = low.scale.x * (1.0 + FLARE * blows)
+
+
+## Up when the button is pressed, down while it blows, and back to where it may be pressed again.
+func _pressure(since: float) -> float:
+	if since < 0.5:
+		return lerpf(NEEDLE_READY, NEEDLE_FULL, smoothstep(0.0, 0.5, since))
+	if since < BLOWS:
+		return lerpf(NEEDLE_FULL, NEEDLE_EMPTY, smoothstep(1.0, BLOWS, since))
+	return lerpf(NEEDLE_EMPTY, NEEDLE_READY, smoothstep(BLOWS, RESTS, since))
+
+
+func _glow(since: float, delta: float) -> void:
+	_ready_share = move_toward(_ready_share, 1.0 if since > RESTS else 0.0, delta * 2.0)
+	var swell: float = 1.0 - (0.5 + 0.5 * cos(Party.shared_seconds() * ARROW_PACE)) * 0.7 * Settings.flashing
+	_arrow_look.set_shader_parameter(&"energy", ARROW_ENERGY * lerpf(ARROW_RESTING, swell, _ready_share))
+	_button_look.set_shader_parameter(&"energy", BUTTON_ENERGY * lerpf(0.35, 1.0, _ready_share) * lerpf(1.0, swell, 0.4))
+	_sign_look.set_shader_parameter(&"energy", SIGN_ENERGY * lerpf(SIGN_RESTING, 1.0, maxf(_ready_share, _blows(since))))
 
 
 func _find_waders() -> PackedVector4Array:

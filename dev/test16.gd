@@ -274,7 +274,7 @@ func t_clubtoys() -> void:
 	while not pod.has_mouse or pod.bright < .4: go.call(1); t += 1; if t > 4000: break
 	pl.global_position = c.to_global(V3(.245,.004,.02)); await secs(.1); go.call(300); ok(not pod.has_mouse and k._by_name.values().all(func(m): return Vector2(m.position.x-.46, m.position.z-.02).length() > .18 or m.name == "sleeper"), "they come down for a wizard"); c.set_process(true)
 	# fog
-	var f = c._fog; f._use.interact(); await secs(.2); ok("club_fog" in seen and not f._use.enabled, "the button is pressed"); await secs(9.0); ok(f.amount > .95 and f._fog.visible and c._air.fog_enabled and c._lights.fog > .9, "fog (%.2f)" % f.amount); f._pressed_at -= f.RESTS; await secs(.1); ok(f._use.enabled, "and may be pressed again")
+	var f = c._fog; f._use.interact(); await secs(.2); ok("club_fog" in seen and not f._use.enabled, "the button is pressed"); await secs(9.0); ok(f.amount > .95 and f._fog.visible and c._air.fog_enabled and c._lights.fog > .9, "fog (%.2f)" % f.amount); ok(f._ready_share == 0.0 and f._pressure(9.0) > f.NEEDLE_READY and is_equal_approx(f._pressure(20.0), f.NEEDLE_READY), "sign and gauge say it has to rest"); f._pressed_at -= f.RESTS; await secs(.1); ok(f._use.enabled, "and may be pressed again")
 	f._pressed_at -= f.LIES; await secs(2.0); ok(f.amount < .97 and f.amount > .7, "it sinks slowly"); f.amount = .02; await secs(1.0); ok(f.amount == 0.0 and not f._fog.visible and not c._air.fog_enabled, "and is gone")
 	f.take_state({"since": 20.0}); await secs(.1); ok(f.amount == 1.0, "whoever comes late finds it there"); f.take_state({"since": NAN}); f._pressed_at = -INF; f.amount = 0.0; ok(f.shared_state().since == -1.0, "or not")
 	# paper
