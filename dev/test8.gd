@@ -72,6 +72,7 @@ func t_skull() -> void:
 
 func t_raven() -> void:
 	C = root.get_node("Climate"); C.speed = 0; var r = N("RavenPerch"); var sh = N("TrinketShelf"); var tl = r._talker; await look(Vector3(-1.0,0,-6.4), r.global_position + Vector3.UP); ok(r.state == 0 and not r._tray.enabled, "nobody there yet"); ok(r._visit_in > 120.0, "not in a hurry"); r._visit_in = 3.0; ok(await wait_for(func(): return r.state != 0, 10.0), "first visit comes by itself"); ok(await wait_for(func(): return r.state == 2, 15.0), "lands"); use("RavenPerch"); await secs(.3); ok(r.crumbs == 1.0 and tl.talking, "fed"); ok(await wait_for(func(): return r._tray.enabled, 25.0), "eats and pays"); ok(r._parcel is LetterData, "a letter first"); use("RavenPerch","Tray"); await secs(1.2)
+	r._update_prompt(); ok(r.state == 2 and r._has_paid and r._perch.prompt == "Address the raven", "it has paid"); use("RavenPerch"); await secs(.2); ok(r.crumbs == 0.0, "and takes no more crumbs")
 	ok(sh._letter.held and sh._letter.raised and "ravens_post" in notes, "letter in hand"); ok(pl.get_node("Head/Camera/Interactor").focused == null, "no prompts behind it"); await act("put_away"); await secs(1.4); ok(not sh._letter.held and sh._rack.enabled and sh._letter.count() == 1, "goes to the rack")
 	C.set_weather(C.find_weather(&"thunderstorm")); ok(await wait_for(func(): return r.state == 0, 35.0), "leaves for a storm"); r._visit_in = 0.0; await secs(3); ok(r.state == 0, "stays away in one"); C.set_weather(C.weathers[0]); await secs(7)
 	for i in 20:

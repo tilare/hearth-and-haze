@@ -1809,7 +1809,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `props/`
 
 **`raven_perch.gd`** RavenPerch < Node3D: Leave crumbs and the raven pays for them, with post or with something shiny. It also drops by unasked, to look at the empty bowl.
-- Methods: `is_fair_weather() -> bool`, `call_raven() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
+- Methods: `is_fair_weather() -> bool`, `call_raven() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `may(action: StringName, _args: Array, _who: int) -> bool`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `state: State`, `crumbs: float`
 - Tuning: `FIRST_VISIT = 140.0`, `VISIT_GAP = Vector2(420.0, 660.0)`, `HURRY = 2.5`, `PATIENCE = 50.0`, `LOOK_SECONDS = 2.0`, `EAT_SECONDS = 5.5`, `PAY_SECONDS = 1.4`, `STAY_SECONDS = 30.0`, `STORM_WIND = 2.4`
 

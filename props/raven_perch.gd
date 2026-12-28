@@ -44,6 +44,8 @@ var _parcel: Resource
 
 ## Called by the lute, so it will want to complain first.
 var _was_called: bool = false
+## It pays once a visit, and takes no more crumbs after that.
+var _has_paid: bool = false
 
 @onready var _raven: Raven = $Raven
 @onready var _talker: Talker = $Raven/Talker
@@ -113,6 +115,7 @@ func call_raven() -> void:
 ## The host's raven makes the decisions, all others follow it.
 func _become(next: State) -> void:
 	state = next
+	_note_payment()
 	Codex.set_state(&"raven_coming", state == State.ARRIVING)
 	Party.room.tell(self, &"become", [next, crumbs])
 
@@ -143,12 +146,30 @@ func _follow(next: State, left: float) -> void:
 		State.LEAVING:
 			_go()
 	state = next
+	_note_payment()
 	Codex.set_state(&"raven_coming", state == State.ARRIVING)
+
+
+func _note_payment() -> void:
+	if state == State.PAYING:
+		_has_paid = true
+	elif state == State.ARRIVING:
+		_has_paid = false
+
+
+## Two may offer crumbs at the same moment.
+func may(action: StringName, _args: Array, _who: int) -> bool:
+	return action != &"feed" or _takes_crumbs()
+
+
+## Into an empty bowl, before it comes or while it still waits for them.
+func _takes_crumbs() -> bool:
+	return crumbs <= 0.0 and (not _is_here() or state == State.WAITING and not _has_paid)
 
 
 ## For somebody who comes in while it is here.
 func shared_state() -> Dictionary:
-	return {"here": _is_here(), "state": state, "crumbs": crumbs, "parcel": RavenPost.key_of(_parcel)}
+	return {"here": _is_here(), "state": state, "crumbs": crumbs, "paid": _has_paid, "parcel": RavenPost.key_of(_parcel)}
 
 
 func take_state(now: Dictionary) -> void:
@@ -156,6 +177,7 @@ func take_state(now: Dictionary) -> void:
 	_show_crumbs()
 	_parcel = RavenPost.find(now["parcel"])
 	_show_parcel()
+	_has_paid = now["paid"]
 	if now["here"]:
 		state = now["state"]
 		_raven.sit_down()
@@ -225,13 +247,10 @@ func _on_melody_played(melody: MelodyData) -> void:
 
 
 func _on_perch_used() -> void:
-	if not _is_here():
-		if crumbs <= 0.0:
-			Party.room.ask(self, &"feed")
-		else:
-			Events.remarked.emit(WAIT_LINES.pick_random() if is_fair_weather() else STORM_LINE)
-	elif state == State.WAITING and crumbs <= 0.0:
+	if _takes_crumbs():
 		Party.room.ask(self, &"feed")
+	elif not _is_here():
+		Events.remarked.emit(WAIT_LINES.pick_random() if is_fair_weather() else STORM_LINE)
 	else:
 		_talker.say_about(&"chat")
 
@@ -335,6 +354,6 @@ func _show_crumbs() -> void:
 
 func _update_prompt() -> void:
 	if _is_here():
-		_perch.prompt = "Offer the raven crumbs" if state == State.WAITING and crumbs <= 0.0 else "Address the raven"
+		_perch.prompt = "Offer the raven crumbs" if _takes_crumbs() else "Address the raven"
 	else:
 		_perch.prompt = "Leave crumbs for the raven" if crumbs <= 0.0 else "Wait for the raven"
