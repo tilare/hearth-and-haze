@@ -20,7 +20,6 @@ const RISES: float = 0.25
 const GRAVITY: float = 0.75
 const HOP: Vector2 = Vector2(0.055, 0.13)
 const SPIN: float = 9.0
-const DUST_FROM: float = 0.55
 
 var _parts: Array[Node3D] = []
 var _rest: Array[Vector3] = []
@@ -34,8 +33,6 @@ var _height: Array[float] = []
 var _rise: Array[float] = []
 var _bass: float = 0.0
 var _out: float = 0.0
-
-@onready var _dust: GPUParticles3D = $Dust
 
 
 func _ready() -> void:
@@ -83,9 +80,6 @@ func _hit(strength: float) -> void:
 	for index: int in _things.size():
 		if _height[index] <= 0.001:
 			_rise[index] = randf_range(HOP.x, HOP.y) * strength
-	if strength > DUST_FROM:
-		_dust.amount_ratio = remap(strength, DUST_FROM, 1.0, 0.4, 1.0)
-		_dust.restart()
 
 
 func _let_hop(step: float) -> void:

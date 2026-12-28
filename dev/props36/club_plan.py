@@ -22,7 +22,7 @@ WD=(.10,.43)                               # its two doors
 SOFAS=(-.42,.26); SZ=1.212
 BEANS=((-.66,.985),(-.02,.985)); CUPS=((-1.43,-.34),(-1.43,.28))
 CUSHIONS=((-2.27,JZ,90),(-2.07,JZ-.170,0),(-2.07,JZ+.170,180))
-CHEESE=(-1.43,-.27)
+CHEESE=(-1.392,-.228)                      # clear of the lid that leans on the wall
 CLOAK=(-1.14,1.135)
 COLUMNS=((GW,GN+.03),(GW,-.17),(GW,.32),(GW,GS),(-.52,GS),(.13,GS),(GE-.03,GS))
 RIGS=(-.55,.45); RIGY=.92                  # needles with lamps

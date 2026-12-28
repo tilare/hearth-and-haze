@@ -18,6 +18,8 @@ const NECK: Vector2 = Vector2(1.1, 0.5)
 const LOOK_RATE: float = 5.0
 ## Where the head is, in heights of a mouse.
 const HEAD: float = 0.75
+## About which it is tipped over.
+const MIDDLE: float = 0.45
 ## Nobody makes room further than this to the east, and behind the pencils not at all, for want of any.
 const BAR: float = 1.165
 const LOUNGE: float = 1.0
@@ -32,6 +34,7 @@ const HOP: float = 0.03
 const PODIUM: Vector2 = Vector2(0.46, 0.02)
 const PODIUM_ROOM: float = 0.205
 const PODIUM_EDGE: float = 0.192
+const STAGE: float = -0.785
 
 @export var dance: Dance = Dance.REST
 @export_range(0.0, 1.5) var zeal: float = 1.0
@@ -60,6 +63,7 @@ var _hop_from: Vector3
 var _walked: float = 0.0
 var _cup: MeshInstance3D
 var _holding: float = 0.0
+var _grasp: Vector3
 
 
 func _ready() -> void:
@@ -168,8 +172,10 @@ func live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3A
 		if absf(other.y - _home.y) < 0.05 and not other.is_equal_approx(_home):
 			wanted += _away_from(other)
 	wanted = wanted.limit_length(ELBOW_ROOM)
-	# Not into the bar, nor into the sardine tins.
+	# Not into the bar, nor the stage, nor the sardine tins.
 	wanted.x = minf(wanted.x, maxf(BAR - _home.x, 0.0))
+	if _home.y < 0.01 and _home.z > STAGE and _home.z < 0.0:
+		wanted.z = maxf(wanted.z, STAGE - _home.z)
 	if _home.z > LOUNGE:
 		wanted *= 0.0
 	_aside = _aside.lerp(wanted, 1.0 - exp(-STEP_RATE * delta))
@@ -203,11 +209,23 @@ func _step_around(way: Vector3, step: float, there: Vector3) -> Vector3:
 	return around_podium(Vector3(place.x, _home.y, place.y), PODIUM_ROOM)
 
 
-## Tips the whole mouse over, on its back, with the head to -Z of `turned`.
-func lie(place: Vector3, turned: float, share: float) -> void:
-	basis = (Basis(Vector3.UP, turned) * Basis(Vector3.RIGHT, -PI * 0.5 * share)).scaled(Vector3.ONE * size)
-	_home = place
-	position = place
+## Tips the whole mouse over by `share`, on its back, with the head to -Z of `turned`, about its middle,
+## which comes to lie at `middle`. `rolled` is how far it is tipped to one side.
+func lie(middle: Vector3, turned: float, share: float, rolled: float = 0.0) -> void:
+	basis = (Basis(Vector3.UP, turned) * Basis(Vector3.RIGHT, -PI * 0.5 * share) * Basis(Vector3.UP, rolled)).scaled(Vector3.ONE * size)
+	position = middle - basis.y * MIDDLE
+	_home = position
+
+
+## Holds up what is at `there`, in the frame of its parent, with both hands: as much as `share` says.
+func lift(there: Vector3, share: float) -> void:
+	var grasp: Vector3 = Vector3.ZERO
+	if share > 0.001:
+		var off: Vector3 = basis.inverse() * (there - position)
+		grasp = Vector3(clampf(off.z, 0.0, 0.42), off.y, share)
+	if grasp != _grasp:
+		_grasp = grasp
+		_tell(&"grasp", grasp)
 
 
 func stand_up(turned: float) -> void:

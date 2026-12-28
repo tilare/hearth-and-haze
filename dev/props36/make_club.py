@@ -66,33 +66,41 @@ def root(T,pts,r,seed=0,kids=3):
     for i in range(kids): a=C[int(g.integers(5,16))]; d=g.uniform(-1,1,3)*V(.09,.06,.09)-V(0,.05,0); T.put(P,rope([a,a+d*.5+g.uniform(-1,1,3)*.012,a+d],lambda t:r*.45*(1-.8*t),16),tint=grain('7a5a40',120,.4,seed+i))
 
 def hall():
-    T=Hero('club_hall',group='hall'); T.reach=.10; k=0
+    T=Hero('club_hall',group='hall'); T.reach=.10; k=0; g_=np.random.default_rng(83)
     # foundation stones all around, bedded in mortar. gaps: s0,s1,y0,y1 along the wall; bare: the same, but only without stones
     def wall(a,b,out,gaps=(),bare=(),thin=None):
         nonlocal k
         a,b=V(a[0],0,a[1]),V(b[0],0,b[1]); L=np.linalg.norm(b-a); u=(b-a)/L; n=V(out[0],0,out[1]); flip=np.cross(u,V(0,1,0))@n<0; R=np.stack([-u if flip else u,V(0,1,0),n],1)
-        S=sorted({0,L,*[q for g in gaps for q in g[:2]]}); Y=sorted({0,H+.02,*[q for g in gaps for q in g[2:]]})
+        # the mortar goes on behind the next wall, below the floor and above the ceiling, or light comes in along the corners
+        S=sorted({-.02,L+.02,*[q for g in gaps for q in g[:2]]}); Y=sorted({-.03,H+.02,*[q for g in gaps for q in g[2:]]})
         for s0,s1 in zip(S,S[1:]):
             for y0,y1 in zip(Y,Y[1:]):
                 if any(g[0]-1e-6<=s0 and s1<=g[1]+1e-6 and g[2]-1e-6<=y0 and y1<=g[3]+1e-6 for g in gaps): continue
-                m,q=max(int((s1-s0)/.03),1),max(int((y1-y0)/.03),1); T.put(P,sheet(m,q,lambda i,j:a+u*(s0+(s1-s0)*i)+V(0,y0+(y1-y0)*j,0)-n*(.0085+.0035*math.sin(i*41+j*17+s0*9)*math.sin(j*33+s0)),out and (out[0],0,out[1]),True),tint=lambda p:np.outer(.55+.5*noise3(p*70,3),col('4a3f4c')))
+                m,q=max(int((s1-s0)/.03),1),max(int((y1-y0)/.03),1); T.put(P,sheet(m,q,lambda i,j:a+u*(s0+(s1-s0)*i)+V(0,y0+(y1-y0)*j,0)-n*(.0085+.0035*math.sin(i*41+j*17+s0*9)*math.sin(j*33+s0)),(out[0],0,out[1])),tint=lambda p:np.outer(.55+.5*noise3(p*70,3),col('4a3f4c')))
+                e=.0015; T.put(P,sheet(1,1,lambda i,j:a+u*(s0-e+(s1-s0+2*e)*i)+V(0,y0-e+(y1-y0+2*e)*j,0)-n*.0135,(out[0],0,out[1])),tint=flat('241b26'))   # a flat one behind it, for thinning leaves slits where pieces of mortar meet
+        # Every row is cut at the edges of whatever is in its way, and what is left of it, also above and below, is divided
+        # into stones without a remainder: so no hole is ever left between them
         y=-.01
         for r,h in enumerate((.165,.140,.155,.135,.150,.145,.175)):
-            x=-(r%2)*.09
-            while x<L:
-                w=rng.uniform(.13,.25); m=min(x+w,L+.02); x0=max(x,-.02); x+=w
-                if m-x0<.04: continue
-                spans=[(x0,m)]
-                for g in(*gaps,*bare):
-                    if y+h-.02>g[2] and y+.02<g[3]: spans=[(p,q) for a0,b0 in spans for p,q in((a0,min(b0,g[0]-.004)),(max(a0,g[1]+.004),b0)) if q-p>.014]
-                for p,q in spans:
-                    k+=1; t=thin and y<.21 and q>thin[0] and p<thin[1]; deep,back=(.018,.005) if t else (.075,.036-.009*rng.random()); hh=h-.007
-                    if q-p>.16 and rng.random()<.22 and not t:   # two flat ones in place of a tall one
-                        for o in(0,1): T.put(P,stone((q-p-.007,hh/2-.004,deep),k+900+o,7,.42,.7),a+u*(p+q)/2+V(0,y+h*(.25+.5*o),0)-n*back,R,tint=grain(BRICK[(k+o)%5],34,.46,k))
-                    else: T.put(P,stone((q-p-.007,hh,deep),k+900,8,.42,.35 if t else .8),a+u*(p+q)/2+V(0,y+h/2,0)-n*back,R,tint=grain(BRICK[k%5],34,.46,k))
+            holes=(*gaps,*bare); E=sorted({-.02,L+.02,*[min(max(q,-.02),L+.02) for g in holes for q in g[:2] if g[2]<y+h-.012 and g[3]>y+.012]}); segs=[]
+            for p,q in zip(E,E[1:]):
+                if q-p<1e-6: continue
+                free=[(y,y+h)]
+                for g in holes:
+                    if g[0]<(p+q)/2<g[1]: free=[f for a0,b0 in free for f in((a0,min(b0,g[2])),(max(a0,g[3]),b0)) if f[1]-f[0]>.014]
+                if segs and segs[-1][2]==free: segs[-1][1]=q
+                else: segs.append([p,q,free])
+            for p0,q0,free in segs:
+                for lo,hi in free:
+                    w=g_.uniform(.7,1.3,max(round((q0-p0)/.185),1)); w[0]*=.6+.5*(r%2); c=p0+np.concatenate([[0],np.cumsum(w)])/w.sum()*(q0-p0)
+                    for p,q in zip(c,c[1:]):
+                        k+=1; t=thin and lo<.21 and q>thin[0] and p<thin[1]; deep,back=(.018,.005) if t else (.075,.036-.009*g_.random()); hh=hi-lo-.007
+                        if q-p>.16 and hh>.10 and g_.random()<.22 and not t:   # two flat ones in place of a tall one
+                            for o in(0,1): T.put(P,stone((q-p-.007,hh/2-.004,deep),k+900+o,7,.42,.7),a+u*(p+q)/2+V(0,lo+(hi-lo)*(.25+.5*o),0)-n*back,R,tint=grain(BRICK[(k+o)%5],34,.46,k))
+                        else: T.put(P,stone((q-p-.006,hh,deep),k+900,8,.42,.35 if t or hh<.05 else .8),a+u*(p+q)/2+V(0,(lo+hi)/2,0)-n*back,R,tint=grain(BRICK[k%5],34,.46,k))
             y+=h
-    low=GY-GT; wall((-X,-Z),(X,-Z),(0,1),bare=((X-.96,X+.96,0,.95),)); wall((X,-Z),(X,Z),(-1,0),bare=((Z-BL-.03,Z+BL+.03,0,.60),)); wall((X,Z),(-X,Z),(0,-1),bare=((X-GE,2*X,0,low),))
-    wall((-X,Z),(-X,-Z),(1,0),gaps=((Z-DOOR-.046,Z-DOOR+.046,0,.180),(Z-JZ-.150,Z-JZ+.150,.0,.405),*[(Z-d-.048,Z-d+.048,0,.190) for d in WD]),bare=((Z-DOOR+.06,Z+.03-CHEESE[1]-.10,0,low),(Z-DOOR-.060,Z-DOOR+.060,0,.215)),thin=(Z-PASS-.24,Z-PASS+.24))
+    low=GY-GT; wall((-X,-Z),(X,-Z),(0,1),bare=((X-.96,X+.96,0,.95),)); wall((X,-Z),(X,Z),(-1,0),bare=((Z-BL+.010,Z+BL-.010,0,.475),)); wall((X,Z),(-X,Z),(0,-1),bare=((X-GE,2*X,0,low),))
+    wall((-X,Z),(-X,-Z),(1,0),gaps=((Z-DOOR-.046,Z-DOOR+.046,0,.180),(Z-JZ-.150,Z-JZ+.150,.0,.405),*[(Z-d-.048,Z-d+.048,0,.190) for d in WD]),bare=((Z-DOOR+.06,Z+.153,0,low),(Z-DOOR-.060,Z-DOOR+.060,0,.215)),thin=(Z-PASS-.24,Z-PASS+.24))
     # the way out: thin, for the passage lies right behind
     T.put(P,stone((.018,.040,.122),71,7,.5,.4),(-X+.005,.198,DOOR),tint=long('5a3520',2)); [T.put(P,stone((.018,.186,.017),72+s,7,.5,.4),(-X+.005,.090,DOOR+s*.053),tint=long('5a3520',1)) for s in(-1,1)]; T.put(P,sheet(4,6,lambda u,v:V(-X-.012+.032*u,.0014,DOOR-.045+.09*v),(0,1,0),True),tint=flat('6e2238'))
     # boards of old wainscot between the doors in the west, wallpaper in the south, both under the gallery
@@ -112,6 +120,8 @@ def hall():
         x=-X+i*.050
         if x+.049<GE+.02: slab(T,x,x+.0485,0,.150,Z-.012,Z+.004,('5b3426','633a2a','522e22')[i%3],660+i,1,7,.30,.3)
     slab(T,-X,GE,.146,.160,Z-.018,Z+.002,OAK,700,0,14); slab(T,-X,GE,.0,.022,Z-.020,Z,OAK,701,0,14)
+    # below the boards: dust and darkness, not the great nothing
+    T.put(P,sheet(8,8,lambda u,v:V(-X-.018+(2*X+.060)*u,-.0165,-Z-.030+(2*Z+.060)*v),(0,1,0),True),tint=grain('1d1319',60,.4))
     # floor: old boards, waxed by many small feet, with nails at their ends
     for i in range(17):
         z=-Z+.080+i*.1600; x=-X-.002-rng.uniform(0,.3)
@@ -133,6 +143,7 @@ def hall():
     run(-X+.03,-.86,DOOR-.055,DOOR+.055,'6e2238','d9a23c',1)
     for x,c in zip(SOFAS,('2c5a5e','6a2f56')): run(x-.23,x+.23,.930,1.150,c,'d9b27a',x*9)
     # overhead: the undersides of the floorboards of the tower, joists, and nails that came through
+    T.put(P,sheet(2,2,lambda u,v:V(-X-.030+(2*X+.060)*u,H+.012,-Z-.030+(2*Z+.060)*v),(0,-1,0),True),tint=flat('241812'))   # darkness between them
     for i in range(11): T.put(P,stone((2*X+.1,.03,.250),i+500,12,.25,.3),(0,H+.013,-Z+.09+i*.2520),tint=long(('5b3d2c','4f3426','654636')[i%3],0,.45,i))
     JO=(-1.25,-.75,-.25,.25,.75,1.25)
     for i,x in enumerate(JO): beam(T,(x,H-.027,-Z-.03),(x,H-.027,Z+.03),.075,.062,'4a2f22',seed=540+i,bow=.004,n=14)
@@ -157,7 +168,7 @@ def hall():
         if what=='cheese': q.put(P,plate([(-w*.34,-h*.25),(w*.34,-h*.25),(w*.34,h*.02),(-w*.34,h*.22)],.0016,.0004),(0,0,.0032),tint=flat('f0b43c')); [q.put(P,plate(disc(h*r,18),.0008,.0002),(w*a,h*b,.0049),tint=flat('b87a22')) for a,b,r in((-.18,-.05,.06),(.05,-.12,.045),(.22,-.10,.03))]
         if what=='moon': q.put('brass',plate(crescent(h*.27),.0014,.0003),(0,0,.0032)); [q.put('brass',plate(star(h*.05,5,.45),.0010,.0002),(w*a,h*b,.0032)) for a,b in((.28,.22),(-.30,.10),(.24,-.24))]
         if what=='tail': q.put(P,rope([(-w*.36,-h*.2,.004),(-w*.1,h*.15,.004),(w*.12,-h*.15,.004),(w*.36,h*.22,.004)],lambda t:h*.05*(1-.75*t),30),tint=flat('c88a84'))
-    for s,q in enumerate(((-X+.010,.66,-.52,90,.12,.15,'d8c8a8','mouse'),(-X+.010,.68,.02,90,.17,.12,'24505a','cheese'),(-X+.010,.64,.55,90,.11,.14,'c8b48a','mouse'),(-X+.010,.72,.80,90,.09,.09,'2a2444','moon'),(-1.25,.68,Z-.010,180,.18,.13,'2a2444','moon'),(-.55,.67,Z-.010,180,.12,.15,'b8a88a','mouse'),(-.20,.70,Z-.010,180,.19,.10,'d8c8a8','tail'),(.30,.66,Z-.010,180,.13,.16,'a8b49a','mouse'),(1.15,.62,Z-.010,180,.14,.11,'8e3247','cheese'),(-.92,.29,Z-.010,180,.075,.095,'d8c8a8','mouse'),(-.08,.30,Z-.010,180,.10,.075,'24505a','cheese'),(.60,.29,Z-.010,180,.075,.095,'b8a88a','mouse'))): hang(*q,s)
+    for s,q in enumerate(((-X+.010,.66,-.52,90,.12,.15,'d8c8a8','mouse'),(-X+.010,.68,.02,90,.17,.12,'24505a','cheese'),(-X+.010,.64,.55,90,.11,.14,'c8b48a','mouse'),(-X+.010,.72,.80,90,.09,.09,'2a2444','moon'),(-1.25,.68,Z-.010,180,.18,.13,'2a2444','moon'),(-.55,.67,Z-.010,180,.12,.15,'b8a88a','mouse'),(-.20,.70,Z-.010,180,.19,.10,'d8c8a8','tail'),(.07,.66,Z-.010,180,.13,.16,'a8b49a','mouse'),(1.15,.62,Z-.010,180,.14,.11,'8e3247','cheese'),(-.785,.29,Z-.010,180,.075,.095,'d8c8a8','mouse'),(-.08,.30,Z-.010,180,.10,.075,'24505a','cheese'),(.60,.29,Z-.010,180,.075,.095,'b8a88a','mouse'))): hang(*q,s)
     # posters, whose words are in the scene: beside the way in, by the washroom, and in the east
     for j,(x,y,z,yaw,w,h,c) in enumerate(((-X+.012,.300,.72,90,.115,.155,'e2c27a'),(-X+.012,.300,.265,90,.110,.150,'c8746a'),(X-.016,.47,-.80,-90,.13,.17,'7ab0a8'),(X-.016,.35,.76,-90,.13,.17,'d8a0b8'))): q=At(T,(x,y,z),yaw,0,(-3,2,2,-2)[j]); q.put(P,sheet(10,12,lambda u,v:V((u-.5)*w,(v-.5)*h,.0016+.006*max(0,.18-v)*max(0,u-.6)*9),(0,0,1),True),tint=grain(c,120,.2,j)); [q.put('red_cap' if j%2 else 'brass',ball(.0036,(1,1,.6),12,8),(a*(w/2-.007),h/2-.007,.004)) for a in(-1,1)]
     # crates and acorns wherever nobody dances
@@ -181,6 +192,7 @@ def gallery():
     for i in range(n): x=-X+i*(GE+X)/n; slab(T,x+.0008,x+(GE+X)/n-.0008,top-.011,top,GS-.012,Z,('6a4a34','745239','5e412e')[i%3],i+80,2,9,.3,.25)
     for i in range(7): z=GN+.05+i*.262; slab(T,-X,GW-.01,u,top-.010,z-.010,z+.010,'4a2f22',i+140,0)
     for i in range(9): x=-X+.12+i*.275; slab(T,x-.010,x+.010,u,top-.010,GS+.01,Z,'4a2f22',i+150,2)
+    for x0,x1,z0,z1 in((-X,GW,GN,Z),(GW,GE,GS,Z)): T.put(P,sheet(4,4,lambda u,v:V(x0+(x1-x0)*u,top-.0065,z0+.002+(z1-z0-.002)*v),(0,1,0),True),tint=grain('1d1319',60,.4))   # nor does one see through this floor
     # its edge: a carved board with tacks, and the border of a very old tablecloth
     def edge(a,b,out,s):
         a,b=V(a[0],0,a[1]),V(b[0],0,b[1]); L=np.linalg.norm(b-a); w=unit(b-a); o=V(out[0],0,out[1]); yaw=math.degrees(math.atan2(o[0],o[2])); q=At(T,(a+b)/2+V(0,u+.012,0)+o*.004,yaw); q.put(P,stone((L+.012,.038,.014),s+170,16,.4,.25),tint=long('5a3520',0,.4,s)); q.put(P,rope([(-L/2,.017,.007),(L/2,.017,.007)],.0034),tint=flat(GILT)); q.put(P,rope([(-L/2,-.016,.007),(L/2,-.016,.007)],.0026),tint=flat(GILT))
@@ -405,6 +417,45 @@ def bottle(q,at,w,h,c,kind,s=0):
     q.put(LIQUOR,lathe(prof,0,28),at,tint=lambda p:np.outer(np.where(p[:,1]<h*.57,1.0,.42),col(c))); q.put('wood_light',lathe([(0,0),(w*.27,0),(w*.33,h*.10),(0,h*.11)],0,16),V(*at)+V(0,h*.94,0))
     q.put(P,shell([(w*1.012,h*.16),(w*1.012,h*.42),(w*1.004,h*.42),(w*1.004,h*.16)],0,30),at,tint=lambda p:mix(np.tile(col('efe0bc'),(len(p),1)),col(('8e2f44','24505a','5a3520')[s%3]),(np.abs(p[:,1]-h*.29)<h*.035)*.9)) if kind in(0,3) else None
 
+raw=lambda h,k=1.0:(lambda p:np.tile(lin(h)*2*k,(len(p),1)))     # for materials whose whole color is the paint
+def keg(T,x,z):
+    # an acorn that takes its job seriously: upright on three twigs, its cap for a lid. The tap (props/mouse_club.tscn) sits at y .1315 on the side of the guests
+    q=At(T,(x,.1003,z)); nut=[(0,.0105),(.0045,.0112),(.0090,.0150),(.0205,.0190),(.0330,.0265),(.0395,.0370),(.0425,.0500),(.0425,.0620),(.0395,.0720),(0,.0720)]
+    def wood(p): a=np.arctan2(p[:,0],p[:,2]); t=np.clip((p[:,1]-.010)/.06,0,1); return mix(np.outer((.70+.42*noise3(np.stack([a*7,p[:,1]*16,a*0],1),4))*(1-.16*(np.sin(a*26+noise3(p*40,2)*3)>.72)),col('b9782f')),col('6e3f1c'),(sm(.25,0,t)*.7+sm(.85,1,t)*.5))
+    q.put(P,lathe(nut,40,72),tint=wood)
+    for y,r in((.0330,.0384),(.0640,.0424)): q.put('brass',lathe([(r-.002,y-.0024),(r+.0010,y-.0022),(r+.0014,y),(r+.0010,y+.0022),(r-.002,y+.0024)],0,72)); [q.put('brass',ball(.0012,(1,1,1),8,6),(math.sin(a)*(r+.0014),y,math.cos(a)*(r+.0014))) for a in np.arange(18)*TAU/18]
+    # the cap: scales in rows, each lying on the one below, and a stalk with a leaf
+    dome=[(.0405,.0690),(.0478,.0700),(.0490,.0745),(.0455,.0835),(.0350,.0925),(.0190,.0980),(0,.0995)]; q.put(P,lathe([(0,.0690)]+dome,0,64),tint=grain('5a371c',90,.4)); D_=spline(dome[1:],60); L=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(D_,axis=0),axis=1))])
+    for i in range(9):
+        l=.0035+i*.0061; r,y=np.interp(l,L,D_[:,0]),np.interp(l,L,D_[:,1]); r2,y2=np.interp(l+.002,L,D_[:,0]),np.interp(l+.002,L,D_[:,1]); m=max(int(r*TAU/.0092),5); tilt=math.degrees(math.atan2(r-r2,y2-y))
+        for j in range(m): a=(j+.5*(i%2))/m*TAU; q.put(P,ball(.0060,(.80,1.0,.30),10,6),(math.sin(a)*(r+.0002),y,math.cos(a)*(r+.0002)),rot(0,math.degrees(a),0)@rot(-tilt-9,0,0),tint=lambda p,k=.78+.4*((i*7+j*5)%6)/5:np.outer(k*(1.12-.45*sm(-.002,.006,p[:,1])),col('8a5a2c')))
+    q.put(P,rope([(0,.0970,0),(.0006,.1040,0),(.0030,.1105,.0010),(.0075,.1150,.0015)],lambda t:.0040-.0012*t+.0012*sm(.8,1,t),16),tint=long('6b4425',1,.4))
+    leaf=lambda u,v:V(.0050+.0290*u,.1120+.0085*math.sin(u*2.6)-.0050*u,.0010+(v-.5)*.0170*math.sin(min(u*1.06,1)*math.pi)**.6*(1+.34*math.sin(u*20))+.006*u)+V(0,-.0020*abs(v-.5)*2,0); q.put(P,sheet(44,8,leaf,(0,1,0),True),tint=lambda p:np.outer(.8+.4*noise3(p*260,3),col('7d8f3e')))
+    # what it stands in: a ring on three bent twigs with brass feet
+    q.put(P,hoop(.0352,.0028,60,1,12),(0,.0245,0),tint=long('6b4425',1,.4,3))
+    for k in range(3): a=k*TAU/3+math.pi/2; c=lambda r,y:(math.sin(a)*r,y,math.cos(a)*r); q.put(P,rope([c(.0345,.0290),c(.0385,.0225),c(.0365,.0110),c(.0420,.0030)],lambda t:.0036-.0006*t,18),tint=long('7a4e2a',1,.4,k)); q.put('brass',ball(.0040,(1,.75,1),16,10),c(.0420,.0028)); q.put(P,rope([c(.0365,.0125),c(.018,.0085),(0,.0075,0)],.0020,10),tint=long('7a4e2a',0,.4,k))
+    # a plate with what is in it, above the tap, and a button to catch the drops
+    n=At(T,(x-.0424,.1003+.0540,z),-90); n.put('brass',plate(disc(.0088,30,.62),.0016,.0005)); n.put(P,plate(disc(.0074,30,.58),.0010,.0003),(0,0,.0012),tint=flat('3a2430')); n.put('brass',plate(crescent(.0036),.0008,.0002),(0,0,.0021))
+def weed(T,N,x,z):
+    # a jar of pipeweed: buds with little leaves and orange threads behind glass, a cork, a string and a label
+    q=At(T,(x,.1000,z),-90); g=np.random.default_rng(12); C_=('6c4f86','5f8a4a','7f5a94','6f9a4c','4f7a42')
+    N.put('bottle_glass',shell([(.0150,.0004),(.0182,.0020),(.0190,.0050),(.0190,.0240),(.0172,.0290),(.0136,.0315),(.0134,.0345),(.0150,.0352),(.0150,.0368),(.0126,.0368),(.0120,.0350),(.0120,.0318),(.0158,.0284),(.0174,.0238),(.0174,.0055),(.0166,.0034),(.0140,.0022)],0,56),(x,.1000,z))
+    for i in range(46):
+        t=i/46; a=i*2.39996; r=(.0112 if i%4 else .0040)*(1-.25*sm(.8,1,t)); s=g.uniform(.0040,.0054); p=V(math.sin(a)*r,.0062+t*.0190,math.cos(a)*r); c=C_[i%5]
+        q.put(P,ball(s,(1,1.15,1),11,8,lambda w,i=i:w*(1+.20*np.sin(w[:,0]*900+i)*np.sin(w[:,1]*900)*np.sin(w[:,2]*900+i))[:,None]),p,rot(*g.uniform(-60,60,3)),tint=lambda w,c=c,i=i:mix(np.outer(.60+.75*noise3(w*620,i),col(c)),col('d98a3a'),(noise3(w*900,i+9)>.80)*.8))
+        if i%2: o=unit(p*V(1,.1,1)+1e-6); R=to((0,0,0),unit(o+V(0,.8,0))); q.put(P,plate([(0,0),(.0014,.0022),(.0008,.0050),(0,.0064),(-.0008,.0050),(-.0014,.0022)],.0004,.0001),p+o*s*.55,R,tint=flat(c,1.25))
+    q.put(P,lathe([(0,.0320),(.0116,.0320),(.0122,.0370),(.0142,.0385),(.0146,.0440),(.0130,.0462),(0,.0466)],0,40),tint=lambda p:np.outer(.82+.35*noise3(p*400,s_)-.30*(noise3(p*700,3)>.70),col('c39a62')))
+    q.put(P,hoop(.0144,.0011,48,1.2,8),(0,.0330,0),tint=lambda p:np.outer(.7+.5*(np.sin(np.arctan2(p[:,0],p[:,2])*60)>0),col('d8c49a'))); [q.put(P,rope([(0,.0330,.0150),(s*.0050,.0355,.0172),(s*.0068,.0325,.0180),(s*.0012,.0318,.0170)],.0007,14),tint=flat('d8c49a')) for s in(-1,1)]
+    lab=lambda u,v:V(math.sin((u-.5)*1.15)*.0195,.0085+.0130*v,math.cos((u-.5)*1.15)*.0195); q.put(P,sheet(18,6,lab,(0,0,1),True),tint=lambda p:mix(np.outer(.92+.14*noise3(p*400,2),col('efe0bc')),col('6a2f56'),((np.abs(p[:,1]-.0150)>.0052)&(np.abs(p[:,1]-.0150)<.0060))*1.))
+    for k in range(5): b=(k-2)*38; q.put(P,plate([(0,0),(.0009,.0022),(0,.0044-.0005*abs(k-2)),(-.0009,.0022)],.0003,.0001),(0,.0130,.0196),(0,0,b),tint=flat('4d6b45'))
+s_=5
+def piperest(T):
+    # made for the pipe that lies on it (PipeHome in ../club74.py): a dish lined with felt for the bowl, a fork of brass for the stem
+    A,B=V(1.2800,.1003,.3170),V(1.2872,.1003,.3500); yaw=math.degrees(math.atan2(*(B-A)[[0,2]])); q=At(T,(A+B)/2,yaw); h=.0169
+    q.put(P,lathe([(0,0),(.0118,0),(.0126,.0008),(.0122,.0022),(.0108,.0028),(.0104,.0040),(0,.0042)],0,56,lambda p,g:p*V(1,1,2.35)),tint=long('5a2f22',2,.45)); q.put('brass',lathe([(.0121,.0021),(.0113,.0033),(.0106,.0030)],0,56,lambda p,g:p*V(1,1,2.35)))
+    q.put(P,lathe([(0,.0038),(.0046,.0038),(.0034,.0052),(.0026,.0070),(.0040,.0086),(.0030,.0100),(.0044,.0112),(0,.0114)],0,36),(0,0,-h),tint=long('6a3a28',1,.4)); q.put('brass',shell([(0,.0108),(.0044,.0110),(.0066,.0130),(.0072,.0158),(.0064,.0159),(.0056,.0136),(.0036,.0124),(0,.0121)],0,44),(0,0,-h)); q.put(P,shell([(0,.0122),(.0036,.0125),(.0055,.0137),(.0063,.0157),(.0050,.0152),(.0030,.0139),(0,.0135)],0,40),(0,0,-h),tint=grain('6a2f56',600,.35))
+    q.put('brass',lathe([(0,.0038),(.0034,.0038),(.0026,.0050),(.0013,.0062),(.0013,.0136),(.0021,.0146),(.0013,.0156),(0,.0158)],0,28),(0,0,h)); [q.put('brass',rope([(0,.0152,h),(s*.0024,.0160,h),(s*.0034,.0182,h),(s*.0030,.0212,h),(s*.0040,.0226,h)],lambda t:.0010-.0002*t,16)) for s in(-1,1)]; [q.put('brass',ball(.0011,(1,1,1),10,7),(s*.0041,.0229,h)) for s in(-1,1)]
+    q.put('brass',plate(crescent(.0040),.0010,.0003),(0,.0040,.002),(-90,0,0))
 def bar():
     T=Hero('club_bar',group='bar'); T.reach=.06; x0=.985+BAR; G=Hero('club_bar_glow',group='bar',seen=False)
     # the counter: eight dominoes, on a front of matches with boiled sweets between them, lit from behind
@@ -456,16 +507,12 @@ def bar():
         z=-.480+i*.060; f=lambda q,g:q*np.stack([1-.03*(np.sin(g*20)*np.sin(q[:,1]*1100)>.3)]*3,1); T.put('brass' if i%3 else 'iron',shell([(.0105,-.002),(.0130,-.004),(.0165,-.034),(.0172,-.0365),(.0158,-.036),(.0120,-.006),(.0100,-.0035)],0,40,f),(x0+.012,.3110,z),tint=1 if i%3 else 2.6); T.put('brass' if i%3 else 'iron',lathe([(0,.001),(.0085,0),(.0122,-.004),(.0110,-.006),(0,-.004)],0,30),(x0+.012,.3110,z),tint=1 if i%3 else 2.6)
     n=160; aw=lambda u,v:V(X-.006-.235*v,.640-.090*v-.012*math.sin(v*math.pi),-.630+1.26*u)+V(0,-.0035*abs(math.sin(u*21*math.pi)),0); st=lambda p:mix(np.outer(.85+.3*noise3(p*50,3),col('efe0bc')),np.outer(.85+.3*noise3(p*50,4),col('9c2f4a')),(np.sin((p[:,2]+.63)/1.26*21*math.pi)>0)*1.); T.put(P,sheet(n,10,aw,(0,1,0),True),tint=st)
     T.put(P,sheet(n*2,5,lambda u,v:aw(u,1.0)+V(-.002,-(.022+.018*abs(math.sin(u*21*math.pi))**.7)*v,0),(-1,0,0),True),tint=st); T.put(P,rope([aw(i/80,1.0) for i in range(81)],.0030),tint=flat('d9a23c')); [T.put('iron',rope([(X-.01,.52,s*.61),(X-.12,.545,s*.61),aw(.5+s*.484,1.0)],.0028,14),tint=2) for s in(-1,1)]
-    # the keg: an acorn that takes its job seriously, in a cradle of matches
-    q=At(T,(x0+.030,.1003,.075)); q.put(P,lathe([(0,-.050),(.012,-.049),(.030,-.036),(.040,-.012),(.042,.012),(.038,.030),(0,.030)],0,56),(0,.049,0),(0,0,-90),tint=lambda p:np.outer(.75+.45*noise3(p*V(70,14,70),4),col('b07a3c'))); q.put(P,lathe([(0,.058),(.006,.057),(.008,.047),(.030,.043),(.046,.030),(.0475,.018),(.044,.014),(0,.016)],0,72,lambda q,g:q*np.stack([1+.045*np.sin(g*16+q[:,1]*300)*np.sin(q[:,1]*420)]*3,1)*V(1,0,1)+q*V(0,1,0)),(0,.049,0),(0,0,-90),tint=grain('6b4425',90,.45,2))
-    for y,r in((-.022,.0372),(.004,.0425)): q.put('brass',lathe([(r-.001,y-.0035),(r+.0014,y-.003),(r+.0016,y+.003),(r-.001,y+.0035)],0,60),(0,.049,0),(0,0,-90))
-    for s in(-1,1): q.put(P,rope([(s*.022,.004,-.034),(s*.022,.006,.034)],.0052),tint=long('c79a62',2)); [q.put('red_cap',ball(.0068,(1,1,1.1),16,10),(s*.022,.006,z)) for z in(.036,)]; q.put(P,stone((.008,.022,.012),490+s,5,.4,.2),(s*.022,.014,-.026),tint=long('c79a62',1)); q.put(P,stone((.008,.022,.012),492+s,5,.4,.2),(s*.022,.014,.026),tint=long('c79a62',1))
+    keg(T,x0+.0235,.075)
     # stools: caps on cotton reels, a ring of brass for the feet
     for i,z in enumerate(STOOLS): stool(At(T,(STX,0,z),i*31),i)
-    # an upturned cork for the pipe, a cap with what has been rolled already, a bead of pipeweed
-    T.put(P,lathe([(0,0),(.021,0),(.023,.004),(.0225,.012),(.0200,.0145),(0,.0125)],0,36),(x0-.004,.1000,.330),tint=grain('b98a58',120,.5,3)); T.put('orb_sea',lathe([(0,.0018),(.0245,.0020),(.0270,.0085),(.0295,.0080),(.0265,.0),(0,0)],0,84,lambda q,g:q*np.stack([1+.040*np.sin(g*21)*sm(.024,.029,np.hypot(q[:,0],q[:,2]))]*3,1)*V(1,0,1)+q*V(0,1,0)),(x0-.006,.1000,-.180))
+    N=Hero('club_bar_glass',group='bar'); weed(T,N,x0-.002,.398); piperest(T)
+    T.put('orb_sea',lathe([(0,.0018),(.0245,.0020),(.0270,.0085),(.0295,.0080),(.0265,.0),(0,0)],0,84,lambda q,g:q*np.stack([1+.040*np.sin(g*21)*sm(.024,.029,np.hypot(q[:,0],q[:,2]))]*3,1)*V(1,0,1)+q*V(0,1,0)),(x0-.006,.1000,-.180))
     for i,(x,z,a) in enumerate(((-.010,.002,64),(-.004,-.004,78),(.004,.001,71),(.0095,.004,88))): q=At(T,(x0-.006+x,.1036+.0012*(i%2),-.180+z),a); q.put(P,lathe([(0,-.0085),(.00062,-.0085),(.00085,0),(.00115,.0080),(.0007,.0092),(0,.0096)],0,14),(0,0,0),(90,0,0),tint=lambda p:mix(np.tile(col('efe6d2'),(len(p),1)),col('b8a06a'),(p[:,1]<-.0055)*.8))
-    J=At(T,(x0-.004,.1000,.395)); J.put(P,lathe([(0,.001),(.0125,.002),(.0150,.008),(.0135,.0165),(0,.0185)],22,30),tint=lambda p:np.outer(.7+.7*noise3(p*600,3),col('5f8a4a'))); J.put('wood_light',lathe([(0,.0230),(.0085,.0230),(.0098,.0200),(.0092,.0265),(0,.0285)],0,24)); N=Hero('club_bar_glass',group='bar'); N.put('bottle_glass',shell([(.0150,0),(.0175,.004),(.0180,.012),(.0140,.0195),(.0105,.0225),(.0098,.0222),(.0130,.0185),(.0168,.012),(.0165,.005),(.0145,.0014)],0,36),(x0-.004,.1000,.395))
     # for buttons only; olives on pins; napkins under a pebble; a small slate for whatever is on
     N.put('bottle_glass',shell([(.0165,0),(.0190,.003),(.0195,.030),(.0170,.036),(.0175,.040),(.0165,.0402),(.0160,.036),(.0182,.029),(.0178,.004),(.0160,.0016)],0,36),(x0+.010,.1000,-.340)); 
     for i in range(15): T.put(('red_cap','brass','orb_sea','lilac','star_white')[i%5],lathe([(0,.0010),(.0040,.0010),(.0058,.0020),(.0064,.0010),(.0060,-.0004),(0,-.0004)],0,24),(x0+.010+math.sin(i*2.4)*.0085,.1030+(i//3)*.0042,-.340+math.cos(i*2.4)*.0085),(rng.uniform(-24,24),0,rng.uniform(-24,24)))
@@ -507,6 +554,22 @@ def sofa(q,c,trim,j):
     # fringe below the tin
     q.put(P,sheet(140,2,lambda u,v:V((u-.5)*(L-.05),.0088-.0076*v*(.75+.25*math.sin(u*400)),W/2-.0005),(0,0,1),True),tint=lambda p:np.outer(.6+.6*(np.sin(p[:,0]*1900)>0),col(trim)))
 
+def cheese(T):
+    # a wedge of cheese that is also a lamp, on a slice of a branch; somebody could not wait. Its point looks along -Z of its own
+    Q=((CHEESE[0],0,CHEESE[1]),-28); q=At(T,*Q); c0=.0155; h=.082; R0=.158; a=math.radians(21.5); z0=-.083; sx=lambda k,*d:k*np.log(sum(np.exp(np.clip(x/k,-60,60)) for x in d))
+    bark=lambda p,g:p*np.stack([1+.018*np.sin(g*5+1)+.010*np.sin(g*17)+.006*np.sin(g*41)]*3,1)*V(1,0,1)+p*V(0,1,0)
+    q.put(P,lathe([(0,0),(.094,0),(.1000,.0030),(.1005,.0090),(.0965,.0130),(0,.0135)],0,130,bark),tint=lambda p:np.outer(.60+.6*noise3(p*V(160,30,160),3),col('5a3a28'))); q.put(P,lathe([(0,.0128),(.0925,.0128),(.0935,.0142),(.0915,.0154),(0,.0154)],0,130,bark),tint=lambda p:np.outer((.86+.22*noise3(p*60,2))*(1-.20*(np.sin(np.hypot(p[:,0]-.006,p[:,2]+.004)*620+3*noise3(p*30,5))>.55)),col('d0a468')))
+    side=lambda p:np.abs(p[:,0])*math.cos(a)-(p[:,2]-z0)*math.sin(a); far=lambda p:np.hypot(p[:,0],p[:,2]-z0); flat_=lambda p,e=0:np.abs(p[:,1]-c0-h/2)-h/2-e
+    body=lambda p:sx(.0022,side(p),far(p)-R0,flat_(p)); f=body; on=lambda s,r,y:(s*math.sin(a)*r,c0+y,z0+math.cos(a)*r)
+    H_=[(on(1,.128,.050),.0150),(on(1,.092,.028),.0105),(on(1,.076,.062),.0085),(on(1,.112,.012),.0070),(on(1,.148,.022),.0080),(on(1,.052,.030),.0060),(on(-1,.120,.034),.0160),(on(-1,.084,.056),.0100),(on(-1,.070,.020),.0075),(on(-1,.146,.064),.0085),(on(-1,.100,.010),.0060),((.012,c0+h,.030),.0130),((-.020,c0+h,.048),.0085),((.004,c0+h,-.012),.0070),((.030,c0+h,.058),.0065)]
+    for c,r in H_: f=cut(.0022,f,ell(c,r))
+    for c,r in(((.006,c0+h+.002,z0+.012),.0150),((-.007,c0+h-.012,z0+.004),.0115),((.004,c0+h-.028,z0-.003),.0105)): f=cut(.0012,f,ell(c,r))     # small teeth
+    K=Hero('club_cheese',group='lounge',seen=False); At(K,*Q).put(C%'club_cheese',skin(f,(-.068,.010,-.092),(.068,.106,.082),.0024),tint=lambda p:np.outer(.90+.18*noise3(p*50,3)-.40*sm(.0030,.0120,-body(p)),lin('eda32c')*2))
+    # the rind, waxed red, with a stamp that means nothing
+    q.put(P,skin(lambda p:sx(.0016,side(p)-.0006,R0-.0005-far(p),far(p)-R0-.0062,flat_(p,.0010)),(-.072,.010,.040),(.072,.104,.088),.0022),tint=grain('a83a2c',90,.30)); [q.put('brass',plate(star(r_,5,.45),.0012,.0004),(math.sin(b)*(R0+.0056),c0+h*.5,z0+math.cos(b)*(R0+.0056)),(0,math.degrees(b),0)) for b,r_ in((-.20,.0085),(0,.0125),(.20,.0085))]
+    # a flag, so that it belongs to somebody, and what fell off
+    q.put(P,rope([(-.008,c0+h-.012,.014),(-.010,c0+h+.056,.012)],.0014),tint=long('d9b27a',1)); q.put(P,sheet(16,6,lambda u,v:V(-.010+.034*u,c0+h+.054-.022*v+(v-.5)*-.006*u,.012+.0030*math.sin(u*6)),(0,0,1),True),tint=lambda p:mix(np.outer(.85+.3*noise3(p*200,1),col('2f6f78')),col('efe0bc'),(np.abs(p[:,1]-c0-h-.043)<.0030)*1.)); q.put('brass',ball(.0024,(1,1,1),12,8),(-.010,c0+h+.057,.012))
+    for i,(x,z,s) in enumerate(((.030,-.068,.0050),(-.024,-.076,.0036),(.042,-.052,.0030),(.018,-.086,.0026),(-.046,-.050,.0034))): q.put(P,stone((s*1.5,s,s*1.2),i+40,5,.5,.8),(x,.0152+s*.45,z),(0,i*50,0),tint=grain('e8a83a',300,.3,i))
 def lounge():
     T=Hero('club_lounge',group='lounge'); T.reach=.05
     for j,(x,c,t) in enumerate(zip(SOFAS,('8a2f56','2f6f78'),('d9a23c','e0b060'))): sofa(At(T,(x,0,SZ),180),c,t,j)
@@ -516,10 +579,7 @@ def lounge():
     G=Hero('club_lamp_glow',group='lounge',seen=False)
     for x,z,y,c in((SOFAS[0]+.02,1.090,.285,'8a2f56'),(SOFAS[1]+.02,1.090,.285,'2f6f78'),(CLOAK[0],1.120,.300,'b8763a'),(-1.36,.60,.300,'6a3a72')):
         T.put('ink',rope([(x,GY-GT,z),(x,y+.036,z)],.0011)); T.put('brass',lathe([(0,.040),(.0050,.039),(.0070,.032),(.0110,.029),(0,.029)],0,24),(x,y,z)); T.put(P,shell([(.0110,.031),(.0230,.024),(.0370,.004),(.0385,.0),(.0372,.0),(.0350,.005),(.0218,.0225),(.0105,.0290)],0,48,lambda w,g:w*np.stack([1+.022*np.cos(g*12)]*3,1)*V(1,0,1)+w*V(0,1,0)),(x,y,z),tint=grain(c,80,.4)); T.put(P,sheet(150,2,lambda u,v,x=x,y=y,z=z:V(x+math.sin(u*TAU)*.0378,y-.011*v*(.7+.3*math.sin(u*330)),z+math.cos(u*TAU)*.0378),(0,0,1),True),tint=lambda p:np.outer(.6+.6*(np.sin(np.arctan2(p[:,0]-x,p[:,2]-z)*70)>0),col('e0b060'))); G.put(LIT,ball(.0098,(1,1.15,1),18,11),(x,y+.010,z),tint=flat('ffc88a',.62))
-    # a wedge of cheese that is also a lamp
-    K=Hero('club_cheese',group='lounge',seen=False); q=At(K,(CHEESE[0],0,CHEESE[1]),64); f=f0=lambda p:np.maximum.reduce([np.abs(p[:,1]-.060)-.056,(p[:,2]-.085),(np.abs(p[:,0])*.913-(p[:,2]+.115)*.408)])-.004
-    for x,y,z,r in((.030,.115,-.020,.018),(-.020,.118,.035,.024),(.015,.118,.065,.012),(-.004,.116,-.062,.010),(.052,.070,.020,.020),(.024,.040,-.040,.014),(-.050,.075,.000,.017),(-.060,.035,.060,.015),(.020,.070,.088,.022),(-.035,.045,.088,.015),(.045,.030,.088,.012)): f=cut(.004,f,ell((x,y,z),r))
-    q.put(C%'club_cheese',skin(f,(-.11,-.005,-.13),(.11,.13,.10),.0046),tint=lambda p:np.outer(.85+.3*noise3(p*50,3)-.35*sm(.006,.020,-f0(p)),col('f0b43c')))
+    cheese(T)
     # the cloakroom: a counter made of a pencil case, coats on pins, numbers on threads, a bell nobody dares to ring
     cx,cz=CLOAK; q=At(T,(cx,0,cz)); q.put(P,stone((.330,.078,.050),700,12,.35,.12),(0,.042,0),tint=long('4a2a3a',0,.42)); q.put(P,block((.350,.010,.072),2.4),(0,.086,-.004),tint=long('8a5a34',0,.42)); 
     for i in range(5): q.put(P,stone((.054,.056,.007),702+i,7,.5,.2),(-.124+i*.062,.043,-.0255),tint=long('6a3a4e',1,.4,i)); q.put('brass',plate(crescent(.0105) if i%2 else star(.0110,5,.45),.0018,.0005),(-.124+i*.062,.043,-.0300),(0,180,0))
@@ -549,11 +609,14 @@ def jar():
     # mortar between the ring and the stones
     edge=lambda a:max(JN,min(.156/max(abs(math.sin(a)),1e-3),(.162 if math.cos(a)>0 else JA)/max(abs(math.cos(a)),1e-3)))
     T.put(P,sheet(5,96,lambda u,v:V(-X-.004,JA+math.cos(v*TAU)*(JN-.004+(edge(v*TAU)+.012-JN)*u),JZ+math.sin(v*TAU)*(JN-.004+(edge(v*TAU)+.012-JN)*u)),(1,0,0),True),tint=lambda p:np.outer(.55+.5*noise3(p*70,3),col('4a3f4c')))
+    # and behind that a bell around jar and earth, or one looks past the glass into nothing
+    bell=np.array([(-X-.006,JN+.004),(-1.650,.250),(-1.700,.470),(-2.300,.480),(-2.640,.001)]); at=lambda u,v:(lambda x,r:V(x,JA+math.cos(v*TAU)*r,JZ+math.sin(v*TAU)*r))(np.interp(u*4,range(5),bell[:,0]),np.interp(u*4,range(5),bell[:,1]))
+    T.put(P,sheet(20,72,at,(-1,0,0),True),tint=lambda p:np.outer(.7+.7*noise3(p*40,3),col('4a3830')))
     # the lid leans on the wall beside it
     q=At(T,(-X+.052,.150,JZ+.305),90,-9); q.put('red_cap',lathe([(0,.010),(.120,.010),(.132,.012),(.138,.008),(.139,-.012),(.134,-.014),(.131,.0),(0,.002)],0,110,lambda w,g:w*np.stack([1+.010*np.sin(g*55)*sm(.130,.137,np.hypot(w[:,0],w[:,2]))]*3,1)*V(1,0,1)+w*V(0,1,0)),(0,0,0),(90,0,0)); q.put(P,plate(disc(.092,48),.0012,.0004),(0,0,.0100),tint=flat('efe0bc')); q.put(P,plate(crescent(.040),.0012,.0004),(0,.012,.0112),tint=flat('a87a34')); [q.put('brass',plate(star(.0085,5,.45),.0012,.0003),(math.cos(a)*.076,math.sin(a)*.076,.0112)) for a in np.arange(12)*TAU/12]
     # earth around it, with everything one finds in earth
-    m,k=40,34; E=lambda u,v:V(JX0-.090-(JX0-JX2+.090-.09)*u-.16*math.sin(u*math.pi*.5)**8,JA,JZ)+V(0,math.cos(v*TAU),math.sin(v*TAU))*((.190+.200*math.sin(min(u*2.6,1)*math.pi/2)-.24*max(u-.80,0)**1.0*5*.30)*(1+.07*math.sin(v*TAU*3+u*9)+.05*math.sin(v*TAU*7-u*14)))
-    R_=[[E(i/m,j/k) for j in range(k)] for i in range(m+1)]; R_.append([V(JX2-.115,JA,JZ)+V(0,math.cos(j/k*TAU),math.sin(j/k*TAU))*.02 for j in range(k)]); e=grid([np.array(r) for r in R_],False,None,V(1,0,0)); d=((e.v-V(0,JA,JZ))[:,1:]*e.n[:,1:]).sum()
+    m,k=40,34; E=lambda u,v:V(JX0-.090-(JX0-JX2+.090-.09)*u-.16*math.sin(u*math.pi*.5)**8,JA,JZ)+V(0,math.cos(v*TAU),math.sin(v*TAU))*((.190+.200*math.sin(min(u*4.5,1)*math.pi/2)-.24*max(u-.80,0)**1.0*5*.30)*(1+.07*math.sin(v*TAU*3+u*9)+.05*math.sin(v*TAU*7-u*14)))
+    R_=[[E(i/m,j/k) for j in range(k)] for i in range(m+1)]; R_.append([V(JX2-.115,JA,JZ)+V(0,math.cos(j/k*TAU),math.sin(j/k*TAU))*1e-4 for j in range(k)]); e=grid([np.array(r) for r in R_],False,None,V(1,0,0)); d=((e.v-V(0,JA,JZ))[:,1:]*e.n[:,1:]).sum()
     if d>0: e.n=-e.n; e.f=e.f[:,::-1]
     D=Hero('club_jar_earth',group='jar'); D.reach=.08; D.put(P,e,tint=lambda p:np.outer(.55+.8*noise3(p*26,3)*noise3(p*90,5)+.2*noise3(p*200,1),col('5a4234')))
     g=np.random.default_rng(5)
@@ -589,32 +652,59 @@ def jar():
 def rug(p,rr):
     r=np.hypot(p[:,0],p[:,2])/rr; a=np.arctan2(p[:,0],p[:,2]); o=np.tile(col('3a2050'),(len(p),1)); o[r>.90]=col('d9a23c'); o[(r>.62)&(r<.70)]=col('c8942e'); o[(r>.72)&(r<.88)&(np.cos(a*18)>.35)]=col('8a2f56'); s=.44+.13*np.abs(np.mod(a*8/TAU,1)-.5)*2; o[r<s]=col('2f6f78'); o[r<.24]=col('d9a23c'); m=(np.hypot(p[:,0]-.012,p[:,2])/rr<.20); o[m]=col('3a2050'); return o*(.80+.4*noise3(p*V(170,1,170),3))[:,None]
 
+def basins(T,zn):
+    # a washstand: two shells for basins, one of them full, taps bent from hairpins, chocolate foil for a mirror, and a towel on its rail
+    q=At(T,(-1.880,0,zn+.034)); G=Hero('club_washroom_glow',group='washroom',seen=False); GL='painted_glaze'; zc,zb=.0135,-.0235
+    q.put(P,block((.304,.0100,.0790),2.6),(0,.0690,.0085),tint=lambda p:np.outer(.90+.16*noise3(p*24,2)-.16*(np.abs(noise3(p*V(30,30,46),7)-.5)<.030),col('e4dccb'))); q.put(P,stone((.284,.0150,.0660),815,16,.35,.08),(0,.0570,.0070),tint=long('6a3f28',0,.42)); q.put('brass',rope([(-.140,.0510,.0410),(.140,.0510,.0410)],.0012))
+    for sx in(-1,1):
+        for z in(-.0190,.0330): q.put(P,lathe([(0,0),(.0042,0),(.0056,.0040),(.0036,.0080),(.0050,.0180),(.0066,.0290),(.0046,.0380),(.0068,.0430),(.0068,.0520),(0,.0520)],36,28),(sx*.1330,0,z),tint=long('6a3f28',1,.4,2)); q.put('brass',lathe([(0,0),(.0052,0),(.0056,.0020),(.0044,.0044),(0,.0044)],0,26),(sx*.1330,0,z))
+    for j,x in enumerate((-.075,.075)):
+        # a scallop: ribs that grow toward the rim
+        rib=lambda p,g:p*np.stack([1+.055*np.cos(g*14)*sm(.010,.031,np.hypot(p[:,0],p[:,2])),1+0*g,1+.055*np.cos(g*14)*sm(.010,.031,np.hypot(p[:,0],p[:,2]))],1)+np.outer(.0011*np.cos(g*14)*sm(.020,.031,np.hypot(p[:,0],p[:,2])),V(0,1,0))
+        def shell_(p): r=np.hypot(p[:,0],p[:,2]); return mix(mix(np.tile(lin('f3e2d4')*2,(len(p),1)),lin('d98f86')*2,(.5+.5*np.sin(r*620))*sm(.012,.026,r)*.55),lin('fff4ea')*2,sm(.0285,.0315,r)*.8)*(.93+.12*noise3(p*90,j))[:,None]
+        q.put(GL,shell([(.0060,.0735),(.0120,.0740),(.0205,.0790),(.0275,.0880),(.0305,.0950),(.0300,.0962),(.0285,.0954),(.0255,.0890),(.0190,.0815),(.0110,.0768),(.0001,.0762)],0,140,rib),(x,0,zc),tint=shell_)
+        q.put('brass',lathe([(0,.0774),(.0030,.0774),(.0040,.0780),(.0046,.0772),(.0046,.0755)],0,26),(x,0,zc)); [q.put('ink',lathe([(0,.0783),(.0007,.0783),(.0008,.0776)],0,10),(x+math.sin(b)*.0018,0,zc+math.cos(b)*.0018)) for b in np.arange(5)*TAU/5]
+        if j: q.put(GL,lathe([(0,.0884),(.0120,.0884),(.0236,.0884),(.0262,.0884),(.0240,.0862),(0,.0800)],0,90,lambda p,g:p*np.stack([1+.045*np.cos(g*14)*sm(.010,.024,np.hypot(p[:,0],p[:,2]))]*3,1)*V(1,0,1)+p*V(0,1,0)),(x,0,zc),tint=raw('8cc4c8'))
+        # the tap: everything ends well below the frame of the mirror
+        q.put('brass',lathe([(0,.0738),(.0066,.0738),(.0070,.0750),(.0048,.0768),(.0034,.0800),(0,.0800)],0,30),(x,0,zb)); q.put('brass',rope([(x,.0780,zb),(x,.0960,zb),(x,.1040,zb+.0040),(x,.1072,zb+.0110),(x,.1040,zb+.0180),(x,.0992,zb+.0200)],lambda t:.0027-.0005*t+.0009*sm(.9,1,t),34)); q.put('brass',hoop(.0030,.0010,22,1,8),(x,.0900,zb))
+        for k in(-1,1):
+            h=At(T,q.o+V(x+k*.0165,0,zb)); h.put('brass',lathe([(0,.0738),(.0046,.0738),(.0048,.0748),(.0026,.0764),(.0020,.0840),(.0030,.0852),(.0030,.0872),(0,.0876)],0,24)); [h.put('brass',rope([(-math.cos(b)*.0066,.0862,-math.sin(b)*.0066),(math.cos(b)*.0066,.0862,math.sin(b)*.0066)],.0011)) for b in(.5,.5+math.pi/2)]; [h.put('brass',ball(.0017,(1,1,1),10,7),(math.cos(b)*.0068,.0862,math.sin(b)*.0068)) for b in(.5+np.arange(4)*TAU/4)]; h.put(GL,ball(.0023,(1,.6,1),14,8),(0,.0878,0),tint=raw('b83a34' if k<0 else '3a68b0'))
+        q.put('copper',rope([(x,.0600,zc),(x,.0360,zc),(x,.0240,zc-.0040),(x,.0215,zc-.0110),(x,.0260,zc-.0180),(x,.0350,zc-.0210),(x,.0390,zc-.0290),(x,.0390,-.0330)],.0036,40)); q.put('brass',hoop(.0040,.0014,24,1,8),(x,.0400,zc)); q.put('brass',hoop(.0052,.0014,24,1,8),(x,.0390,-.0290),(90,0,0))
+    # soap in the lid of a tube
+    q.put(GL,shell([(0,.0742),(.0085,.0742),(.0112,.0772),(.0104,.0774),(.0080,.0752),(0,.0750)],0,40,lambda p,g:p*V(1.3,1,.9)),(0,0,.0150),tint=raw('8fb8b4')); q.put(P,block((.0170,.0072,.0110),2.8),(.0004,.0790,.0150),(0,12,0),tint=flat('e8a8b8'))
+    # the mirror, high enough for the taps
+    my=.2030; q.put(P,stone((.292,.124,.0040),825,26,.2,.9),(0,my,-.026),tint=lambda p:mix(np.tile(col('7f97a4'),(len(p),1)),col('e6eef0'),np.clip(.35+.55*np.sin(p[:,0]*26+p[:,1]*34)**6+.25*noise3(p*V(14,40,1),2)-.4*noise3(p*V(70,70,1),3)**2,0,1)))
+    for s in(-1,1): q.put(P,stone((.316,.013,.013),826+s,12,.6,.3),(0,my+s*.064,-.022),tint=grain(GILT,70,.35,s)); q.put(P,stone((.013,.138,.013),830+s,9,.6,.3),(s*.151,my,-.022),tint=grain(GILT,70,.35,s)); q.put('brass',ball(.0078,(1,1,.7),16,10),(s*.151,my+.064,-.0155)); q.put('brass',ball(.0078,(1,1,.7),16,10),(s*.151,my-.064,-.0155))
+    for i in range(6): At(G,q.o).put(BULB,ball(.0062,(1,1,1),16,10),(-.125+i*.050,my+.079,-.018),tint=flat('ffd8a0',.62)); q.put('brass',lathe([(0,0),(.0055,0),(.0050,.006),(0,.006)],0,18),(-.125+i*.050,my+.079,-.028),(90,0,0))
+    # the towel hangs over a rail in front, from nothing but the rail
+    ry,rz=.0470,.0560; q.put('brass',rope([(-.0360,ry,rz),(.0360,ry,rz)],.0014)); [(q.put('brass',rope([(s*.0340,ry,rz),(s*.0340,ry+.0040,.0470),(s*.0340,ry+.0060,.0390)],.0014,10)),q.put('brass',ball(.0024,(1,1,1),12,8),(s*.0370,ry,rz))) for s in(-1,1)]
+    def cloth(u,v):
+        t=v*.0620-.0230; w=(.0022*math.sin(u*13+.6)+.0009*math.sin(u*29))*min(abs(t)/.02,1)
+        if abs(t)<.0033: b=t/.0021; return V((u-.5)*.0440,ry+.0021*math.cos(b),rz+.0021*math.sin(b))
+        return V((u-.5)*.0440*(1+.06*abs(t)/.03),ry-(abs(t)-.0033),rz+math.copysign(.0022,t)+(w+.0014 if t>0 else .2*w))
+    stripe=lambda p:mix(np.outer(.90+.14*noise3(p*300,2),col('efe6d8')),col('8e2f44'),((np.abs(p[:,1]-.0190)<.0016)|(np.abs(p[:,1]-.0238)<.0007))*1.); q.put(P,sheet(40,48,cloth,(0,0,1),True),tint=stripe); [q.put(P,rope([cloth(u,1.),cloth(u,1.)-V(.0004*math.sin(u*90),.0036,0)],.00055),tint=flat('efe6d8')) for u in np.linspace(.03,.97,16)]
+    return G
 def washroom():
     T=Hero('club_washroom',group='washroom'); T.reach=.05; xw,xe,zn,zs=W0,W1,WN,WS; TL=('dfe6e2','cfdcd8','e8e4d8','bcd2d2')
+    T.put(P,sheet(4,4,lambda u,v:V(xw-.008+(xe-xw+.040)*u,-.0082,zn-.008+(zs-zn+.016)*v),(0,1,0),True),tint=flat('4a4050')); [T.put(P,stone((.0090,.0300,.1280),int(d*90)+13,7,.4,.2),(xe-.0010,.2090,d),tint=long('7a4a2c',2)) for d in WD]
     # sugar cubes on the floor, broken china on the walls
     for i in range(13):
         for j in range(16): x,z=xw+.0215+i*.0432,zn+.0212+j*.0426; T.put(P,block((.0418,.010,.0412),2.2),(x,-.0050,z),tint=grain('b8c4c4' if (i+j)%2 else '5a4a66',70,.26,i+j*13))
+    for d in WD: T.put(P,sheet(1,1,lambda u,v,d=d:V(-X-.125+.150*u,-.0092,d-.068+.136*v),(0,1,0),True),tint=flat('2a1d18'))
     for d in WD: T.put(P,stone((.112,.008,.094),int(d*90),7,.3,.2),(-X-.052,-.0036,d),tint=long(OAK,2)); [T.put(P,stone((.110,.196,.010),int(d*90)+s,7,.3,.2),(-X-.052,.098,d+s*.0525),tint=long('5a3520',1)) for s in(-1,1)]; T.put(P,stone((.110,.010,.112),int(d*90)+7,7,.3,.2),(-X-.052,.194,d),tint=long('5a3520',2)); [T.put(P,stone((.012,.206,.014),int(d*90)+s*3,7,.4,.2),(-X+.012,.100,d+s*.0560),tint=long('7a4a2c',1)) for s in(-1,1)]; T.put(P,stone((.012,.016,.128),int(d*90)+9,7,.4,.2),(-X+.012,.206,d),tint=long('7a4a2c',2))
     def tiles(a,b,out,gaps=()):
         a,b=V(a[0],0,a[1]),V(b[0],0,b[1]); L=np.linalg.norm(b-a); u=(b-a)/L; o=V(out[0],0,out[1]); n=round(L/.0435); w=L/n; yaw=math.degrees(math.atan2(o[0],o[2]))
-        T.put(P,sheet(4,4,lambda i,j:a+u*L*i+V(0,WH*j,0)-o*.004,(out[0],0,out[1]),True),tint=flat('6a6070')) if not gaps else [T.put(P,sheet(2,2,lambda i,j,q=q:a+u*(q[0]+(q[1]-q[0])*i)+V(0,q[2]+(q[3]-q[2])*j,0)-o*.004,(out[0],0,out[1]),True),tint=flat('6a6070')) for q in gaps[1]]
+        T.put(P,sheet(4,4,lambda i,j:a+u*(-.006+(L+.012)*i)+V(0,-.012+(WH+.020)*j,0)-o*.004,(out[0],0,out[1]),True),tint=flat('6a6070')) if not gaps else [T.put(P,sheet(2,2,lambda i,j,q=q:a+u*(q[0]+(q[1]-q[0])*i)+V(0,q[2]+(q[3]-q[2])*j,0)-o*.004,(out[0],0,out[1]),True),tint=flat('6a6070')) for q in gaps[1]]
         for r in range(5):
             for i in range(n):
                 s=(i+.5)*w
                 if gaps and any(g[0]-.018<s<g[1]+.018 and (r+.5)*.0435<g[2]+.012 for g in gaps[0]): continue
-                if rng.random()<.03: continue
                 c=TL[int(rng.integers(4))]; T.put(P,block((w-.0022,.0412,.0070),2.0),a+u*s+V(0,.0215+r*.0435,0),(rng.uniform(-1.4,1.4),yaw,rng.uniform(-1,1)),tint=lambda p,c=c,k=r*31+i:np.outer(.90+.16*noise3(p*50,k),col(c)) if k%7 else mix(np.outer(.90+.16*noise3(p*50,k),col(c)),col('4a78a0'),(noise3(p*120,k)>.60)*.8))
-        T.put(P,sheet(30,6,lambda i,j:a+u*L*i+V(0,.2175+(WH-.2175)*j,0)-o*(.003+.001*math.sin(i*30)),(out[0],0,out[1]),True),tint=lambda p:np.outer(.8+.4*noise3(p*30,2),col('4f6a6e'))); T.put(P,rope([a+u*.004+V(0,.2195,0),b-u*.004+V(0,.2195,0)],.0048),tint=flat('24505a'))
-    tiles((xw,zn),(xe,zn),(0,1)); tiles((xe,zs),(xw,zs),(0,-1)); tiles((xw,zs),(xw,zn),(1,0)); G2=[(d-WN-.056,d-WN+.056,.200) for d in WD]; S=sorted([0,WS-WN]+[v for g in G2 for v in g[:2]]); tiles((xe,zn),(xe,zs),(-1,0),(G2,[(a,b,0,.22) for a,b in zip(S[::2],S[1::2])]))
-    T.put(P,sheet(10,12,lambda u,v:V(xw+(xe-xw)*u,WH,zn+(zs-zn)*v),(0,-1,0),True),tint=grain('4a3a44',20,.3)); [beam(T,(x,WH-.012,zn),(x,WH-.012,zs),.030,.024,'4a2f22',seed=800+i,n=10) for i,x in enumerate((-2.12,-1.98,-1.84))]
-    T.put('copper',rope([(xw+.02,WH-.045,zn),(xw+.02,WH-.045,zs-.10),(xw+.03,WH-.050,zs-.02),(xw+.10,WH-.045,zs-.015),(xe,WH-.045,zs-.015)],.0085,50)); T.put('copper',rope([(xe-.05,WH,zn+.014),(xe-.05,.150,zn+.014),(xe-.06,.128,zn+.014),(xw+.21,.128,zn+.014)],.0050,40))
-    # basins: two halves of a walnut on a shelf, pen nibs for taps, chocolate foil for a mirror
-    G=Hero('club_washroom_glow',group='washroom',seen=False); q=At(T,(-1.880,0,zn+.034)); q.put(P,block((.300,.012,.068),2.4),(0,.068,0),tint=long('c8b8a0',0,.3)); [q.put(P,stone((.018,.062,.040),820+s,7,.4,.3),(s*.125,.031,-.004),tint=long(OAK,1)) for s in(-1,1)]
-    for s in(-1,1):
-        w=lambda p,g:p*np.stack([1+.05*np.sin(g*9)*np.sin(p[:,1]*400),1+0*g,1+.05*np.sin(g*9)],1); q.put(P,shell([(.006,.070),(.020,.073),(.031,.083),(.034,.092),(.0325,.093),(.029,.085),(.018,.0765),(0,.0750)],0,48,w),(s*.075,0,.002),tint=lambda p:np.outer(.8+.4*noise3(p*150,2),col('9a6a3c'))); q.put('orb_sea',lathe([(0,.0845),(.0275,.0845),(.028,.0835)],0,36),(s*.075,0,.002)); q.put('brass',rope([(s*.075,.074,-.026),(s*.075,.108,-.026),(s*.075,.116,-.014),(s*.075,.108,-.002)],lambda t:.0038-.0014*t,20)); [q.put('red_cap' if k<0 else 'orb_sea',ball(.0040,(1,.8,1),14,9),(s*.075+k*.011,.088,-.024)) for k in(-1,1)]
-    q.put(P,stone((.292,.124,.0040),825,26,.2,.9),(0,.180,-.026),tint=lambda p:mix(np.tile(col('7f97a4'),(len(p),1)),col('e6eef0'),np.clip(.35+.55*np.sin(p[:,0]*26+p[:,1]*34)**6+.25*noise3(p*V(14,40,1),2)-.4*noise3(p*V(70,70,1),3)**2,0,1))); picture_=[(q.put(P,stone((.316,.013,.013),826+s,12,.6,.3),(0,.180+s*.064,-.022),tint=grain(GILT,70,.35,s)),q.put(P,stone((.013,.138,.013),830+s,9,.6,.3),(s*.151,.180,-.022),tint=grain(GILT,70,.35,s))) for s in(-1,1)]
-    for i in range(6): At(G,(-1.880,0,zn+.034)).put(BULB,ball(.0062,(1,1,1),16,10),(-.125+i*.050,.258,-.018),tint=flat('ffd8a0',.62)); q.put('brass',lathe([(0,0),(.0055,0),(.0050,.006),(0,.006)],0,18),(-.125+i*.050,.258,-.028),(90,0,0))
-    q.put(P,block((.018,.0085,.012),2.8),(0,.0785,.010),tint=flat('e8a8b8')); q.put(P,sheet(16,12,lambda u,v:V(.166+.050*(u-.5),.150-.070*v,-.018+.004*math.sin(u*12)),(0,0,1),True),tint=lambda p:mix(np.tile(col('efe6d8'),(len(p),1)),col('8e2f44'),(np.abs(p[:,1]-.095)<.004)*1.)); q.put('brass',hoop(.012,.0018,24,1),(.166,.155,-.018),(90,0,0))
+        T.put(P,sheet(30,6,lambda i,j:a+u*(-.005+(L+.010)*i)+V(0,.2175+(WH+.008-.2175)*j,0)-o*(.003+.001*math.sin(i*30)),(out[0],0,out[1]),True),tint=lambda p:np.outer(.8+.4*noise3(p*30,2),col('4f6a6e'))); T.put(P,rope([a+u*.004+V(0,.2195,0),b-u*.004+V(0,.2195,0)],.0048),tint=flat('24505a'))
+    tiles((xw,zn),(xe,zn),(0,1)); tiles((xe,zs),(xw,zs),(0,-1)); tiles((xw,zs),(xw,zn),(1,0)); G2=[(d-WN-.056,d-WN+.056,.200) for d in WD]; S=sorted([0,WS-WN]+[v for g in G2 for v in g[:2]]); tiles((xe,zn),(xe,zs),(-1,0),(G2,[(a-.006*(a==0),b+.006*(b==WS-WN),-.012,.22) for a,b in zip(S[::2],S[1::2])]+[(d-WN-.060,d-WN+.060,.196,.222) for d in WD]))
+    T.put(P,sheet(10,12,lambda u,v:V(xw-.008+(xe-xw+.016)*u,WH,zn-.008+(zs-zn+.016)*v),(0,-1,0),True),tint=grain('4a3a44',20,.3)); [beam(T,(x,WH-.012,zn),(x,WH-.012,zs),.030,.024,'4a2f22',seed=800+i,n=10) for i,x in enumerate((-2.12,-1.98,-1.84))]
+    T.put('copper',rope([(xw+.02,WH-.045,zn),(xw+.02,WH-.045,zs-.10),(xw+.03,WH-.050,zs-.02),(xw+.10,WH-.045,zs-.015),(xe,WH-.045,zs-.015)],.0085,50))
+    G=basins(T,zn)
     # three stalls: playing cards for walls and doors
     sx0,sx1=xw+.004,-2.055; suit={'h':[(math.sin(t)**3*1.0,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/16) for t in np.arange(30)/30*TAU],'d':[(0,1.15),(.75,0),(0,-1.15),(-.75,0)]}
     def card(q,w,h,s,num,seed): q.put(P,block((w,h,.0042),1.6),(0,h/2,0),tint=grain('ece2cc',60,.16,seed)); [q.put('red_cap',plate([(a*.0095*k,b*.0095*k) for a,b in suit[s]],.0010,.0002),(x*w,h*y,.0021),(0,0,0)) for x,y,k in(((0,.5,1.9),(-.37,.90,.62),(.37,.10,.62)) if num==1 else ((-.20,.72,1),(.20,.72,1),(0,.50,1),(-.20,.28,1),(.20,.28,1),(-.37,.90,.62),(.37,.10,.62)))]
@@ -627,7 +717,10 @@ def washroom():
         yaw=90 if k==1 else 90-38 if k==0 else 90-16; q=At(T,(sx1+.004,.030,zc+.080),yaw); card(At(q.T,q.o+q.R@V(.080,0,0),yaw),.158,.196,'h',1,k+9); q.put('brass',ball(.0055,(1,1,1),16,10),(.146,.085,.006)); q.put('brass',block((.010,.016,.003),1),(.146,.085,.003))
         # what one sits on in there: a bottle top with a porcelain lid, a cistern from a matchbox, a chain with a bead
         q=At(T,(sx0+.052,0,zc),90); q.put(P,lathe([(0,0),(.020,0),(.022,.004),(.015,.014),(.018,.026),(.029,.036),(.030,.040),(0,.040)],0,40),tint=flat('e8e6dc')); q.put(P,hoop(.0215,.0060,40,.7),(0,.0425,.002),tint=long('7a4a2c',0)); q.put('ink',lathe([(0,.041),(.018,.041)],0,30)); q.put(P,lathe([(0,.003),(.026,.0025),(.028,0),(0,-.001)],0,40),(0,.071,-.026),(-80,0,0),tint=long('8a5a34',0)); q.put(P,stone((.062,.036,.026),850+k,8,.4,.15),(0,.196,-.034),tint=grain('24505a',60,.3)); q.put('copper',rope([(0,.178,-.036),(0,.040,-.036)],.0036)); q.put('brass',rope([(.022,.190,-.022),(.024,.150,-.016),(.022,.128,-.018)],.0009,12)); q.put('red_cap',ball(.0048,(1,1.3,1),14,9),(.022,.124,-.018))
-        q.put(P,rope([(-.052,.076,-.010),(-.052,.076,.012)],.0088),tint=flat('f0ece0'))
+        # paper, on a rod of brass that is screwed to the card
+        q.put('brass',plate(disc(.0062,24),.0020,.0006),(-.0962,.082,-.0135),(0,90,0)); q.put('brass',plate(disc(.0062,24),.0020,.0006),(-.0962,.082,.0155),(0,90,0)); q.put('brass',rope([(-.0950,.082,-.0135),(-.0830,.082,-.0135),(-.0800,.0800,-.0135),(-.0800,.0770,-.0130),(-.0800,.0760,-.0100),(-.0800,.0760,.0120),(-.0800,.0770,.0150),(-.0800,.0800,.0155),(-.0830,.082,.0155),(-.0950,.082,.0155)],.0013,44))
+        q.put(P,shell([(.0034,-.0100),(.0110,-.0100),(.0114,-.0094),(.0114,.0114),(.0110,.0120),(.0034,.0120)],0,44,inward=False),(-.0800,.0724,0),(90,0,0),tint=lambda p:mix(np.outer(1-.10*(np.sin(np.hypot(p[:,0],p[:,2])*5200)>.2),col('f0ece0')),col('b98a58'),(np.hypot(p[:,0],p[:,2])<.0040)*1.))
+        q.put(P,sheet(8,14,lambda u,v:V(-.0686+.0016*math.sin(v*3.0),.0724-(.030+.0016*math.sin(u*31))*v,-.0098+.0216*u),(1,0,0),True),tint=flat('f0ece0'))
     # somebody's feet and tail, below the locked door
     for s in(-1,1): T.put(P,ball(.0082,(1.9,.55,1),18,10),(sx1-.052,.0052,Z3[1]+s*.014),tint=flat('d99a94')); T.put(P,rope([(sx1-.066,.006,Z3[1]+s*.013),(sx1-.070,.040,Z3[1]+s*.013)],.0066),tint=grain('8a7260',120,.4))
     T.put(P,rope([(sx1-.10,.030,Z3[1]-.02),(sx1-.055,.008,Z3[1]-.045),(sx1-.015,.0045,Z3[1]-.030),(sx1+.018,.0045,Z3[1]-.050),(sx1+.030,.0050,Z3[1]-.030)],lambda t:.0052*(1-.7*t),30),tint=flat('d99a94'))

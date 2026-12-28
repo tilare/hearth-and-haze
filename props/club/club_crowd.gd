@@ -103,15 +103,28 @@ const SURF_REST: float = 200.0
 const SURF_STARS: Array[String] = ["frog", "strawberry", "bee", "raver"]
 const SURF_CLIMB: float = 14.0
 const SURF_LASTS: float = 17.0
-const SURF_HEIGHT: float = 0.122
 const SURF_UP: Array[Vector3] = [Vector3(0.60, 0.0, -0.655), Vector3(0.60, 0.09, -0.87), Vector3(0.06, 0.09, -0.845)]
-const SURF_FROM: Vector3 = Vector3(0.05, 0.09, -0.82)
-const SURF_TO: Vector3 = Vector3(-0.05, 0.0, 0.62)
-## Pairs below the way of whoever is carried: how many, from where to where, and how far apart the two are.
+## Heels at the edge of the stage; the middle of whoever is carried, right after the fall and at the end.
+const SURF_EDGE: Vector3 = Vector3(0.05, 0.09, -0.806)
+const SURF_FROM: Vector3 = Vector3(0.05, 0.142, -0.735)
+const SURF_TO: Vector3 = Vector3(-0.06, 0.142, -0.155)
+const SURF_FALLS: float = 0.85
+const SURF_LANDS: float = 1.7
+## Half as thick as a mouse in a costume is: that far below its middle are the hands.
+const SURF_BACK: float = 0.021
+const SURF_FLANK: float = 0.013
+## Passed on from hands to hands in so many pushes, one on every other beat.
+const SURF_SWING: float = 0.007
+## Pairs face each other on both sides of the way, close enough that whoever is carried always lies
+## on several of them: how many, from where to where, and how far each stands from the middle.
 const LANE_PAIRS: int = 7
-const LANE_FROM: float = -0.63
-const LANE_TO: float = 0.47
+const LANE_FROM: float = -0.742
+const LANE_TO: float = -0.178
 const LANE_WIDE: float = 0.047
+## So far beyond head and feet hands still reach.
+const LANE_REACH: float = 0.050
+## Everybody else leaves the way free, and looks.
+const LANE_ROOM: float = 0.135
 
 ## A circle around somebody who dances. By request of the user it has to stay a surprise: mostly one
 ## is simply one of the crowd, and always so when more than one wizard dances.
@@ -220,6 +233,7 @@ func live(delta: float) -> void:
 		var mouse: ClubMouse = _dancers[index]
 		if mouse.dance != ClubMouse.Dance.SURF:
 			mouse.live(Party.nearest_eyes(mouse.global_position), delta, 0.0, movers)
+	_lend_hands(event, since)
 	for index: int in _others.size():
 		var mouse: ClubMouse = _others[index]
 		var waves: bool = event == Event.WAVE and _is_in_wave(mouse.position.x, since)
@@ -347,7 +361,7 @@ func _direct(index: int, event: Event, since: float, now: float, at_once: bool, 
 	if event == Event.CONGA and CONGA_LINE.has(who):
 		_join_line(mouse, CONGA_LINE.find(who), since, at_once, delta)
 		return
-	if TALKERS.has(who) and _sit_down(mouse, TALKERS.find(who), now, at_once):
+	if event != Event.SURF and TALKERS.has(who) and _sit_down(mouse, TALKERS.find(who), now, at_once):
 		return
 	if (event == Event.NONE or event == Event.WAVE) and SHOW_OFFS.has(who) and _show_off(mouse, SHOW_OFFS.find(who), now, at_once):
 		return
@@ -360,9 +374,19 @@ func _direct(index: int, event: Event, since: float, now: float, at_once: bool, 
 		var lane: int = _lane.find(who)
 		if lane >= 0:
 			place = _place_in_lane(lane)
-			turn = PI
-			var far: float = _surfer_at(since - SURF_CLIMB).z - place.z
-			does = ClubMouse.Dance.CARRY if since > SURF_CLIMB - 1.5 and far > -0.34 and far < 0.17 else ClubMouse.Dance.HANDS_UP
+			var star: Vector3 = _by_name[_star()].position
+			var inward: float = -PI * 0.5 if lane % 2 else PI * 0.5
+			# Turned to the other side of the way, and a little to whoever is coming.
+			turn = inward + clampf(angle_difference(inward, atan2(star.x - place.x, star.z - place.z)), -0.55, 0.55)
+			does = ClubMouse.Dance.CARRY if since > SURF_CLIMB - 2.0 and star.z < place.z + 0.12 else ClubMouse.Dance.CHEER
+		else:
+			var off: float = place.x - _way_at(place.z)
+			if absf(off) < LANE_ROOM and place.z < LANE_TO + LANE_ROOM:
+				place.x += (LANE_ROOM if off >= 0.0 else -LANE_ROOM) - off
+			var star: Vector3 = _by_name[_star()].position
+			if since > SURF_CLIMB - 3.0:
+				turn = atan2(star.x - place.x, star.z - place.z)
+				does = ClubMouse.Dance.CLAP if since < SURF_CLIMB else [ClubMouse.Dance.CHEER, ClubMouse.Dance.HANDS_UP, ClubMouse.Dance.CLAP][index % 3] as ClubMouse.Dance
 	elif event == Event.CIRCLE:
 		var number: int = _ring.find(who)
 		if number >= 0:
@@ -537,43 +561,94 @@ func _angle_to(who: String) -> float:
 	return fposmod(atan2(FLOOR[who].x - _circle_at.x, FLOOR[who].y - _circle_at.z), TAU)
 
 
-## Up the steps of the stage, and then on many hands across the floor.
+## Up the steps of the stage, backs to the edge, falls, and is passed on from hands to hands.
 func _surf(mouse: ClubMouse, since: float, at_once: bool, delta: float) -> void:
 	var up: float = since - SURF_CLIMB
 	if up < 0.0:
 		if mouse.dance == ClubMouse.Dance.SURF:
 			mouse.stand_up(mouse.yaw)
-		_send(mouse, SURF_UP, 0.0, ClubMouse.Dance.HANDS_UP, at_once)
+		# Has a good look at the crowd first, and turns around at the last moment.
+		var turned: bool = up > -1.6
+		_send(mouse, SURF_UP + [SURF_EDGE] as Array[Vector3], PI if turned else 0.0, ClubMouse.Dance.BUILD if turned else ClubMouse.Dance.HANDS_UP, at_once)
 		mouse.live(Party.nearest_eyes(mouse.global_position), delta)
 		return
 	mouse.is_quick = true
 	mouse.dance = ClubMouse.Dance.SURF
 	mouse.turn_to(ClubMouse.Dance.SURF)
 	mouse.live(Party.nearest_eyes(mouse.global_position), delta)
-	# Falls back into the crowd, goes round once on the way, and is set on its feet at the end.
-	var lying: float = smoothstep(0.0, 0.7, up) * (1.0 - smoothstep(SURF_LASTS - 1.3, SURF_LASTS - 0.1, up))
-	mouse.lie(_surfer_at(up), PI + TAU * smoothstep(2.0, SURF_LASTS - 2.5, up), lying)
+	var pushes: float = _pushes(up)
+	var afloat: float = smoothstep(SURF_FALLS, SURF_FALLS + 1.5, up) * (1.0 - smoothstep(SURF_LASTS - SURF_LANDS - 0.8, SURF_LASTS - SURF_LANDS, up))
+	# Many hands do not all push the same way.
+	var turn: float = PI + afloat * 0.20 * sin(pushes * 1.9)
+	mouse.lie(_surfer_at(up), turn, _lying(up) + afloat * 0.05 * sin(pushes * PI), afloat * 0.24 * sin(pushes * 2.4 + 1.0))
 	mouse.yaw = PI
 
 
+## 0 upright, 1 flat on the back. Slowly at first, as one falls.
+func _lying(up: float) -> float:
+	var falls: float = clampf(up / SURF_FALLS, 0.0, 1.0)
+	return pow(falls, 2.2) * (1.0 - smoothstep(SURF_LASTS - SURF_LANDS, SURF_LASTS - 0.3, up))
+
+
+## How often somebody has pushed until now: each push is quick, and then there is a rest.
+func _pushes(up: float) -> float:
+	var count: float = maxf(up - SURF_FALLS, 0.0) * beat.tempo() / 120.0
+	return floorf(count) + smoothstep(0.0, 0.65, fposmod(count, 1.0))
+
+
+## Where the middle of whoever is carried is.
 func _surfer_at(up: float) -> Vector3:
-	var along: float = clampf(up / (SURF_LASTS - 1.0), 0.0, 1.0)
+	var size: float = _by_name[_star()].size
+	var whole: float = _pushes(SURF_LASTS - SURF_LANDS)
+	var along: float = clampf(_pushes(up) / whole, 0.0, 1.0)
 	var place: Vector3 = SURF_FROM.lerp(SURF_TO, along)
-	place.x += _sways(place.z)
-	var high: float = SURF_HEIGHT + 0.006 * sin(beat.beats * PI)
-	place.y = lerpf(SURF_FROM.y, high, smoothstep(0.0, 0.7, up)) * (1.0 - smoothstep(SURF_LASTS - 1.3, SURF_LASTS - 0.1, up))
+	place.x = _way_at(place.z)
+	# They give way under the fall, and every push lifts a little.
+	var after: float = maxf(up - SURF_FALLS, 0.0)
+	place.y += -0.020 * sin(after * 9.0) * exp(-after * 3.2) + SURF_SWING * absf(sin(_pushes(up) * PI)) * minf(after, 1.0)
+	if up < SURF_FALLS:
+		# About the heels, with a little hop.
+		var share: float = up / SURF_FALLS
+		var tipped: float = _lying(up) * PI * 0.5
+		var heels: Vector3 = SURF_EDGE + Vector3.UP * 0.022 * sin(share * PI)
+		var tall: float = ClubMouse.MIDDLE * size
+		place = (heels + Vector3(0.0, cos(tipped), sin(tipped)) * tall).lerp(place, smoothstep(0.45, 1.0, share))
+	else:
+		# Set down feet first.
+		place.y = lerpf(place.y, ClubMouse.MIDDLE * size, smoothstep(SURF_LASTS - SURF_LANDS + 0.1, SURF_LASTS - 0.1, up))
 	return place
 
 
+## Whoever is near enough has both hands under whoever is carried.
+func _lend_hands(event: Event, since: float) -> void:
+	var up: float = since - SURF_CLIMB
+	var star: ClubMouse = _by_name[_star()]
+	var carried: float = 0.0
+	if event == Event.SURF and up > 0.0:
+		carried = smoothstep(SURF_FALLS * 0.55, SURF_FALLS, up) * (1.0 - smoothstep(SURF_LASTS - SURF_LANDS + 0.2, SURF_LASTS - 0.7, up))
+	for index: int in _dancers.size():
+		var mouse: ClubMouse = _dancers[index]
+		if carried <= 0.0 or not _lane.has(_names[index]) or mouse.is_walking():
+			mouse.lift(Vector3.ZERO, 0.0)
+			continue
+		# The nearest place on its back, a little to this side.
+		var spine: Vector3 = star.basis.y
+		var along: float = (mouse.position - star.position).dot(spine) / spine.length_squared()
+		var beyond: float = maxf(maxf(-along, along - 0.9), 0.0) * star.size
+		var there: Vector3 = star.position + spine * clampf(along, 0.08, 0.80)
+		there += Vector3(signf(mouse.position.x - there.x) * SURF_FLANK, -SURF_BACK, 0.0)
+		mouse.lift(there, carried * (1.0 - smoothstep(LANE_REACH * 0.3, LANE_REACH, beyond)))
+
+
 ## Their way is not quite straight.
-func _sways(z: float) -> float:
-	return sin(z * 5.0) * 0.05
+func _way_at(z: float) -> float:
+	var along: float = inverse_lerp(SURF_FROM.z, SURF_TO.z, z)
+	return lerpf(SURF_FROM.x, SURF_TO.x, along) + 0.022 * sin(along * PI * 2.0)
 
 
 func _place_in_lane(number: int) -> Vector3:
 	var z: float = lerpf(LANE_FROM, LANE_TO, float(number / 2) / (LANE_PAIRS - 1))
-	var along: float = inverse_lerp(SURF_FROM.z, SURF_TO.z, z)
-	return Vector3(lerpf(SURF_FROM.x, SURF_TO.x, along) + _sways(z) + (LANE_WIDE if number % 2 else -LANE_WIDE), 0.0, z)
+	return Vector3(_way_at(z) + (LANE_WIDE if number % 2 else -LANE_WIDE), 0.0, z)
 
 
 ## With the DJ's own pieces one knows beforehand when it all comes back.

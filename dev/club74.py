@@ -41,7 +41,6 @@ for sg,n in((-1,'Left'),(1,'Right')):
     for part,name,x,y,z,r in(('Low','Cone',0,.140,.060,.1040),('Mid','ConeA',-.051,.068,.0735,.0440),('Mid','ConeB',.051,.068,.0735,.0440)): s.mesh(name,'club_cone',v+'/'+part,T(x,y,z,r),**QUIET)
     s.node('Loose','Node3D',v,T(0,.3925,0))
     for i,(k,x,z) in enumerate(((0,-.088,.036),(1,.085,.030),(2,-.070,-.030),(0,.080,-.036))): s.mesh(f'Thing{i}',f'club_jumper_{k}',v+'/Loose',T(x*sg,0,z,1,0,i*67),**QUIET)
-    s.node('Dust','GPUParticles3D',v,T(0,.394,0),emitting='false',amount=26,lifetime=.55,one_shot='true',explosiveness=.95,cast_shadow=0,gi_mode=0,process_material=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.1, 0.002, 0.06)',direction='Vector3(0, 1, 0)',spread=22.0,initial_velocity_min=.05,initial_velocity_max=.17,gravity='Vector3(0, -0.55, 0)'),draw_pass_1=s.subr('SphereMesh',radius=.0014,height=.0028,radial_segments=8,rings=4,material=s.subr('StandardMaterial3D',albedo_color='Color(0.72, 0.62, 0.7, 1)',roughness=1.0)))
 CM='res://props/club/club_mouse.gd'
 def mouse(name,look,parent,at,dance,unique=False,**kw): s.node(name,'MeshInstance3D',parent,at,unique,mesh=s.res('ArrayMesh',M%('mouse_'+look)),script=s.res('Script',CM),dance=dance,stands_firm='true',**kw)
 mouse('Dj','dj',h,T(*DJ),6,True,notices=.7)
@@ -121,8 +120,9 @@ for n,*q in(('Ground',W0-.1,X+.1,-.05,0,-Z-.1,Z+.1),('Top',-WY,X+.1,H-.01,H+.05,
     ('GalleryWest',-X,GW,low,GY,GN,Z),('GallerySouth',GW,GE,low,GY,GS,Z),('Rail1',GW-.022,GW-.010,GY,GY+.086,GN,GS+.022),('Rail2',GW-.010,GE,GY,GY+.086,GS+.010,GS+.022),('Rail3',-X,GW-.01,GY,GY+.086,GN+.010,GN+.022),('Rail4',GE-.022,GE-.010,GY,GY+.086,GS+.01,SZ0-.004),('Rail5',GE-.022,GE-.010,GY,GY+.086,SZ1+.004,Z),
     ('Cloak',CLOAK[0]-.175,CLOAK[0]+.175,0,.091,CLOAK[1]-.042,CLOAK[1]+.034),('Prize',.27,.57,GY,GY+.185,Z-.08,Z),
     ('JarFloor',JX2,-X+.03,JF-.02,JF,JZ-.26,JZ+.26),('JarNeckL',-1.765,-X+.02,0,.45,JZ-.30,JZ-.100),('JarNeckR',-1.765,-X+.02,0,.45,JZ+.100,JZ+.30),('JarL',JX2,-1.765,0,.6,JZ-.36,JZ-.252),('JarR',JX2,-1.765,0,.6,JZ+.252,JZ+.36),('JarEnd',JX2-.05,JX2+.035,0,.6,JZ-.3,JZ+.3),('JarTop',JX2,-X,JA+.235,.6,JZ-.3,JZ+.3),('JarTable',-2.135,-2.065,JF,JF+.034,JZ-.034,JZ+.034),('JarBooks',-1.925,-1.875,JF,JF+.034,JZ-.225,JZ-.175),
-    ('WashWest',W0-.1,W0,0,WH,WN-.1,WS+.1),('WashNorth',W0,-WY,0,WH,WN-.1,WN),('WashSouth',W0,-WY,0,WH,WS,WS+.1),('WashTop',W0,-WY,WH,WH+.05,WN,WS),('Basins',-2.035,-1.725,0,.096,WN,WN+.072),('Stalls',W0,-2.046,0,.27,WS-.018-.196*3-.008,WS),
-    ('Popper',POP[0]-.052,POP[0]+.052,0,.13,POP[1]-.050,POP[1]+.050),('Crate1',X-.19,X-.03,0,.15,-.84,-.68),('Crate2',X-.155,X-.025,0,.125,.675,.805),('Lid',-X,-X+.075,0,.29,JZ+.166,JZ+.444),('Cheese',CHEESE[0]-.095,CHEESE[0]+.095,0,.116,CHEESE[1]-.09,CHEESE[1]+.09)): solid(s,b,n,*q)
+    ('WashWest',W0-.1,W0,0,WH,WN-.1,WS+.1),('WashNorth',W0,-WY,0,WH,WN-.1,WN),('WashSouth',W0,-WY,0,WH,WS,WS+.1),('WashTop',W0,-WY,WH,WH+.05,WN,WS),('Basins',-2.035,-1.725,0,.096,WN,WN+.086),('Stalls',W0,-2.046,0,.27,WS-.018-.196*3-.008,WS),
+    ('Popper',POP[0]-.052,POP[0]+.052,0,.13,POP[1]-.050,POP[1]+.050),('Crate1',X-.19,X-.03,0,.15,-.84,-.68),('Crate2',X-.155,X-.025,0,.125,.675,.805),('Lid',-X,-X+.075,0,.29,JZ+.166,JZ+.444)): solid(s,b,n,*q)
+round_(s,b,'Cheese',CHEESE[0],0,CHEESE[1],.098,.100)
 for i,x in enumerate(SOFAS): solid(s,b,f'Sofa{i+1}',x-.176,x+.176,0,.042,SZ-.056,SZ+.056); solid(s,b,f'Sofa{i+1}Back',x-.176,x+.176,.04,.120,SZ+.040,SZ+.075); round_(s,b,f'SofaTable{i+1}',x+.02,0,1.040,.031,.056)
 for i,(x,z) in enumerate(CUPS): solid(s,b,f'Cup{i+1}',x-.125,x+.058,GY,GY+.050,z-.115,z+.115); solid(s,b,f'Cup{i+1}Back',x-.135,x-.105,GY,GY+.115,z-.115,z+.115); round_(s,b,f'CupTable{i+1}',-1.265,GY,z,.031,.056)
 for i,(x,z) in enumerate(BEANS): round_(s,b,f'Bean{i+1}',x,GY,z,.066,.054)
@@ -167,7 +167,7 @@ for i,z in enumerate(STOOLS): seat(f'Stool{i+1}',f'club_stool_{i+1}',STX,0,z,90,
 s.node('Bar','Node3D','.',T(BAR,0,0),True,script=s.res('Script','res://props/club/club_bar.gd'))
 s.node('Keeper','Node3D','Bar'); mouse('Mouse','barkeep','Bar/Keeper',T(1.120,0,.030,.138,0,-90),5,notices=.7); talker(s,'Talker','club_barkeep','Bar/Keeper',T(1.112,.160,.030),.8)
 use(s,'Interactable','club_barkeep','Ask for a beer',T(1.112,.150,.030),(.070,.100,.090),'Bar/Keeper')
-use(s,'Barrel','club_barrel','Pour yourself a beer',T(1.000,.150,.100),(.130,.095,.075),'Bar'); use(s,'Cap','club_joints','Take a joint',T(.979,.110,-.180),(.070,.034,.070),'Bar')
+use(s,'Barrel','club_barrel','Pour yourself a beer',T(1.0085,.155,.075),(.105,.120,.105),'Bar'); use(s,'Cap','club_joints','Take a joint',T(.979,.110,-.180),(.070,.034,.070),'Bar')
 use(s,'MugSpot','club_mug','Take the mug',T(.960,.112,.010),(.036,.036,.036),'Bar'); use(s,'PipeSpot','club_pipe','Take the pipe',T(.975,.118,.345),(.070,.044,.110),'Bar')
 IH=s.res('Script','res://interaction/item_home.gd')
 def home(name,at,item,scene_,inter=None,**kw): s.node(name,'Node3D','Bar',at,True,paths='"item"'+(', "interactable"' if inter else ''),script=IH,item=f'NodePath("{item}")',**({'interactable':f'NodePath("../{inter}")'} if inter else {})); inst(s,item,scene_,'Bar/'+name,**kw)

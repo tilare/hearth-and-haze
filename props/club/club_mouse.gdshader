@@ -25,6 +25,9 @@ instance uniform float walked = 0.0;
 /// A drink in the right hand, which goes to the mouth now and then.
 instance uniform float holding = 0.0;
 
+/// Where both hands go: forward of the middle, up, in heights of a mouse; and how much they do.
+instance uniform vec3 grasp = vec3(0.0);
+
 const vec3 NECK = vec3(0.0, 0.60, 0.0);
 const vec2 SHOULDER = vec2(0.150, 0.545);
 const float HIP = 0.20;
@@ -32,6 +35,9 @@ const float ELBOW = 0.125;
 /// The right hand, with the arm hanging. What it holds is modeled around the origin.
 const vec3 HAND = vec3(-0.162, 0.265, 0.050);
 const float SITS = 1.42;
+/// From the elbow to the palm, and how much longer an arm gets for somebody who is carried.
+const float FOREARM = 0.185;
+const float STRETCH = 1.30;
 
 varying vec3 own_place;
 varying float shine;
@@ -149,9 +155,10 @@ Pose strike(float which, float b, float zest) {
 	} else if (which < 12.5) {
 		p.lean = vec3(0.10 * slow, 0.05 * sway, 0.10 * slow);
 		p.head = vec3(0.12 * sway, 0.30, 0.0);
-		p.left = vec3(1.75 + 0.35 * sway, 0.10, 0.25 + 0.2 * down);
-		p.right = vec3(1.75 - 0.35 * sway, 0.10, 0.25 + 0.2 * down);
-		p.stride = vec2(0.30 + 0.30 * sway, 0.30 - 0.30 * sway);
+		// On the back: forward is up. Arms wide and high, legs kicking.
+		p.left = vec3(2.05 + 0.40 * sway, 0.85 + 0.15 * slow, 0.20 + 0.3 * down);
+		p.right = vec3(2.05 - 0.40 * sway, 0.85 - 0.15 * slow, 0.20 + 0.3 * down);
+		p.stride = vec2(0.45 + 0.40 * sway, 0.45 - 0.40 * sway);
 	} else if (which < 14.5) {
 		// Whose turn it is changes every few beats.
 		float turn = smoothstep(-0.2, 0.2, sin(b * 0.42 + late * 9.0));
@@ -219,6 +226,18 @@ mat3 turn_z(float a) {
 	return mat3(vec3(cos(a), sin(a), 0.0), vec3(-sin(a), cos(a), 0.0), vec3(0.0, 0.0, 1.0));
 }
 
+/// Bends an arm so that its palm lies at `goal`: forward and up from the shoulder.
+vec3 reach_for(vec2 goal, out float longer) {
+	float far = length(goal);
+	longer = clamp(far / ((ELBOW + FOREARM) * 0.97), 1.0, STRETCH);
+	float upper = ELBOW * longer;
+	float lower = FOREARM * longer;
+	far = clamp(far, 0.08, (upper + lower) * 0.985);
+	float inner = acos(clamp((upper * upper + lower * lower - far * far) / (2.0 * upper * lower), -1.0, 1.0));
+	float bend = PI - inner;
+	return vec3(0.02, atan(goal.x, -goal.y) - atan(lower * sin(bend), upper + lower * cos(bend)), bend);
+}
+
 /// Where a point of an arm goes, with the arm out, forward and bent. `all` is the turn of it.
 vec3 move_arm(vec3 v, float side, vec3 arm, out mat3 all) {
 	vec3 joint = vec3(SHOULDER.x * side, SHOULDER.y, 0.0);
@@ -255,6 +274,17 @@ void vertex() {
 		p.head.y = mix(p.head.y, -0.16, sip);
 		p.head.xz *= 1.0 - sip;
 	}
+	float longer = 1.0;
+	if (grasp.z > 0.0) {
+		// On tiptoe, looking up, and both hands under whoever comes by.
+		p.hips = mix(p.hips, vec2(p.hips.x * 0.3, 0.022), grasp.z);
+		p.lean = mix(p.lean, vec3(0.0), grasp.z);
+		p.head.y = mix(p.head.y, -0.44, grasp.z);
+		vec3 under = reach_for(grasp.xy - vec2(0.0, SHOULDER.y + 0.022), longer);
+		longer = mix(1.0, longer, grasp.z);
+		p.left = mix(p.left, under, grasp.z);
+		p.right = mix(p.right, under, grasp.z);
+	}
 	vec3 v = VERTEX;
 	mat3 all = mat3(1.0);
 	if (part == 4 || part == 5) {
@@ -275,6 +305,7 @@ void vertex() {
 		} else if (part == 2 || part == 3) {
 			float side = part == 2 ? 1.0 : -1.0;
 			vec3 arm = part == 2 ? p.left : p.right;
+			v.y = SHOULDER.y + (v.y - SHOULDER.y) * mix(1.0, longer, smoothstep(0.02, 0.06, SHOULDER.y - v.y));
 			v = move_arm(v, side, arm, all);
 		} else if (part == 7) {
 			// A drink stays upright, whatever the arm does, but for the last bit of the way to the mouth.
