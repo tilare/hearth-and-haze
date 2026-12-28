@@ -32,7 +32,7 @@ for d in 'AB': s.node('Deck'+d,'AudioStreamPlayer','Beat',bus='&"Club"')
 FRAME=dict(disable_3d='true',size='Vector2i(2, 2)',render_target_update_mode=0); PAGE_=s.res('Script','res://props/club/club_page.gd')
 s.node('Queue','Node','.',script=s.res('Script','res://props/club/club_queue.gd')); s.node('Song','Node','.',script=PAGE_); s.node('Frame','SubViewport','Song',**FRAME)
 s.node('Hall','Node3D','.',None,True,visible='false'); h='Hall'
-for n in('hall','gallery','stage','footlights','marquee','drapes','booth','booth_glow','tiles_frame','tiles','bar','bar_glow','bar_glass','lounge','lamp_glow','cheese','jar','jar_earth','jar_glow','jar_glass','washroom','washroom_glow','rigs','strings','bulbs','neon'): s.mesh({'jar':'JarThings'}.get(n,n.title().replace('_','')),'club_'+n,h,T(*WALL) if 'tiles' in n else None,n=='tiles',**QUIET)
+for n in('hall','gallery','stage','footlights','marquee','drapes','booth','booth_glow','tiles_frame','tiles','bar','bar_glow','bar_glass','lounge','candles','lamp_glow','cheese','jar','jar_earth','jar_glow','jar_glass','washroom','washroom_glow','rigs','strings','bulbs','neon'): s.mesh({'jar':'JarThings'}.get(n,n.title().replace('_','')),'club_'+n,h,T(*WALL) if 'tiles' in n else None,n=='tiles',**QUIET)
 s.mesh('Floor','club_floor',h,None,True,**QUIET)
 for sg,n in((-1,'Left'),(1,'Right')):
     s.mesh('Deck'+n,'club_deck',h,T(sg*.143,RISER+.1030,BZ-.002),True,**QUIET)
@@ -77,6 +77,10 @@ s.words('Occupied','OCCUPIED\\nsince Tuesday',h,T(-2.0425,.178,WS-.018-.196*1.5,
 # washroom doors, which open for whoever comes
 for i,d in enumerate(WD): s.node(f'WashDoor{i+1}','Node3D',h,T(-X-.012,0,d-.0475),script=s.res('Script','res://props/club/club_door.gd')); s.mesh('Leaf','club_door',f'{h}/WashDoor{i+1}',**QUIET); s.node('Sound','AudioStreamPlayer3D',f'{h}/WashDoor{i+1}',T(0,.09,.045),stream=s.res('AudioStream',A%'small_door'),volume_db=-16.0,pitch_scale=1.5,unit_size=.35,max_db=-12.0,bus='&"Effects"')
 # the jar keeps what is smoked in it
+# a living flame on every candle, and a little light of its own on the table under it. .24 of a flame upstairs
+for i,(x,y,z,r,ch) in enumerate(CANDLES):
+    s.mesh(f'Flame{i+1}','candle_flame',h,T(x,y+ch*.95+.030*.24,z,.24),**QUIET)
+    if i<6: s.node(f'CandleLight{i+1}','OmniLight3D',h+'/Lights',T(x,y+ch+.016,z),script=s.res('Script','res://room/flicker_light.gd'),sway=.0015,light_color='Color(1, 0.66, 0.32, 1)',light_energy=.026,omni_range=.20,omni_attenuation=1.4,light_specular=.2,light_volumetric_fog_energy=0.0)
 s.node('Jar','Node3D',h,T((JX1+JX2)/2,JA,JZ),True,script=s.res('Script','res://props/club/club_jar.gd'))
 s.node('Haze','MeshInstance3D',h+'/Jar',visible='false',cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(%s)'%g(JX1-JX2+.02,2*JR,2*JR)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_haze.gdshader')))
 s.node('Film','MeshInstance3D',h+'/Jar',T(JX0-.030-(JX1+JX2)/2,0,0,1,0,90),cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',size='Vector2(%s)'%g(2*JN,2*JN)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_film.gdshader')))

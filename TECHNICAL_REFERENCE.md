@@ -2212,6 +2212,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/club/club_specks.gdshader` | What the ball of mirrors throws around the hall. Drawn on a box around everything: for each pixel it looks up what is really there, and in which direction from the ball that lies. | depth_texture, ball, turned, energy |
 | `props/club/club_streamer.gdshader` | Paper streamers: each follows its own head out of the cannon, curls up as it slows, and sinks as a spiral. |  |
 | `props/club/club_tiles.gdshader` | The wall behind the DJ: 32 by 13 sequins, each a single point of a picture. The pictures are made up here, one after another, and are only as bright as the music is loud. | film, film_share |
+| `props/club/club_wax.gdshader` | Wax of the little candles: the flame above shines down through it, so it glows from within. | glows, flame |
 | `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
 | `props/curiosities/crystal.gdshader` | A crystal one can almost look into: cloudy at the foot, clear at the tip, with a light of its own that swells when it rings. Each has its color per instance. |  |
 | `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. |  |
@@ -2354,4 +2355,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-250 scripts, 163 scenes, 124 shaders, 112 interactables, 315 data files.
+250 scripts, 163 scenes, 125 shaders, 112 interactables, 315 data files.

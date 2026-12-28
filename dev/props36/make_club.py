@@ -3,7 +3,7 @@
 # Where everything is and how large: club_plan.py.
 import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(HERE,'make_house.py'),encoding='utf8').read().split('STONES=')[0].replace('__file__','os.path.join(HERE,"x")'))
 rng=np.random.default_rng(74); C='res://props/club/%s.tres'
-DARK=C%'club_passage'; CURTAIN=C%'club_curtain'; LIT=C%'club_glow'; FLOOR=C%'club_floor'; TILES=C%'club_tiles'; CONE=C%'club_cone'; BEAM=C%'club_beam'
+DARK=C%'club_passage'; CURTAIN=C%'club_curtain'; LIT=C%'club_glow'; FLOOR=C%'club_floor'; TILES=C%'club_tiles'; CONE=C%'club_cone'; BEAM=C%'club_beam'; WAX=C%'club_wax'
 BRICK=('6d5f6e','5d5262','7a6a74','534a5c','675a63')
 from club_plan import *
 class At:
@@ -230,7 +230,6 @@ def gallery():
         q.put(P,lathe([(0,.012),(R*.92,.012),(R*.95,.022),(R*.90,.0300),(0,.0300)],0,48),tint=grain(OAK,60,.3)); 
         for s in(-1,1): cushion(q,(s*.046,.0405,-.004),(.082,.020,.118),2,3,('7a3a5a','2f5f66')[j],j*4+s+2)
         q.put(P,tubeback(R-.015,.063,.017),tint=grain(('7a3a5a','2f5f66')[j],60,.32,j)); [q.put('brass',ball(.0021,(1,1,1),8,5),(math.sin(a)*(R-.0315),.066,-math.cos(a)*(R-.0315))) for a in np.linspace(-1.15,1.15,8)]
-    for x,z in((-1.265,-.34),(-1.265,.28),(-.34,1.02)): table(At(T,(x,top,z)),int(x*10)+20)
     for j,(x,z) in enumerate(BEANS): bean(At(T,(x,top,z),180),j)
     # against the wall up there: a shelf of thimbles somebody won, plants in caps, a globe that is a marble
     q=At(T,(.42,top,Z-.045),180); slab(q,-.15,.15,.0,.012,-.03,.03,OAK,300,0); slab(q,-.15,.15,.078,.088,-.028,.028,OAK,301,0); slab(q,-.15,.15,.160,.170,-.028,.028,OAK,302,0); [slab(q,s*.15-.006,s*.15+.006,0,.185,-.030,.030,'4a2f22',303+s,1) for s in(-1,1)]; slab(q,-.15,.15,.0,.17,-.032,-.024,'4a2f22',306,0)
@@ -243,8 +242,29 @@ def tubeback(r,y,t):
     a=np.linspace(-1.42,1.42,40); return rope([(math.sin(b)*r,y+.004*math.sin(b*14)*0,-math.cos(b)*r) for b in a],lambda s:t*(.55+.45*min(1,6*min(s,1-s))**.5))
 def table(q,s):
     # a cork, and on it a cap with a flame in a bead
-    q.put(P,lathe([(0,0),(.027,0),(.030,.004),(.0255,.012),(.0240,.034),(.0275,.044),(.0310,.050),(.0300,.055),(0,.055)],0,44),tint=lambda p:np.outer(.80+.4*noise3(p*160,s)-.35*(noise3(p*300,s+2)>.66),col('b98a58'))); q.put('brass',lathe([(0,0),(.0105,0),(.0120,.0022),(.0112,.0030),(.0095,.0014),(0,.0014)],0,30),(0,.055,0))
-    q.put(LIT,lathe([(0,.0022),(.0030,.0030),(.0036,.0060),(.0016,.0110),(0,.0135)],0,16),(0,.055,0),tint=flat('ffb24a',.9)); q.put('bottle_glass',shell([(.0060,.0016),(.0078,.004),(.0082,.010),(.0068,.0165),(.0062,.0164),(.0074,.010),(.0070,.0045),(.0055,.0022)],0,24),(0,.055,0)); q.put('iron',shell([(.0066,0),(.0074,.001),(.0064,.0125),(.0060,.0130),(.0056,.0125),(.0064,.0015)],0,24),(.017,.055,-.010),tint=2.4)
+    q.put(P,lathe([(0,0),(.027,0),(.030,.004),(.0255,.012),(.0240,.034),(.0275,.044),(.0310,.050),(.0300,.055),(0,.055)],0,44),tint=lambda p:np.outer(.80+.4*noise3(p*160,s)-.35*(noise3(p*300,s+2)>.66),col('b98a58')))
+    # a shirt stud as a dish, for the candle
+    q.put('brass',shell([(0,0),(.0118,0),(.0140,.0012),(.0152,.0034),(.0145,.0036),(.0130,.0020),(.0110,.0012),(0,.0012)],0,40),(0,.055,0))
+def candle(T,i):
+    # a stub of a birthday candle: a stripe wound around it, wax that ran down and set in a puddle, a black wick
+    x,y,z,r,h=CANDLES[i]; q=At(T,(x,y,z),i*70); a,b=(('ecd9b8','c02f4c'),('ecd9b8','1f7f98'),('ecd9b8','d07a14'),('ecd9b8','7a3fb0'),('ecd9b8','2f8a4a'),('ecd9b8','c02f4c'),('ecd9b8','1f7f98'),('ecd9b8','d07a14'))[i]
+    g=np.random.default_rng(i+700); runs=[(g.uniform(.25,.95),c+g.uniform(-.4,.4)) for c in np.arange(5)*TAU/5]
+    def run(p,w):
+        t=np.clip(p[:,1]/h,0,1); k=np.zeros(len(p))
+        for L,c in runs: e=np.abs((w-c+math.pi)%TAU-math.pi); k+=np.exp(-(e/.24)**2)*sm(1-L-.06,1-L+.02,t)*(.10+.16*np.exp(-((t-(1-L))/.09)**2))
+        # turned with its height, so that its edges run along the stripe and keep it clean
+        o=p*np.stack([1+k,np.ones(len(p)),1+k],1); t=-p[:,1]/r*1.3; return np.stack([o[:,0]*np.cos(t)+o[:,2]*np.sin(t),o[:,1],o[:,2]*np.cos(t)-o[:,0]*np.sin(t)],1)
+    def paint(p):
+        w=np.arctan2(p[:,0],p[:,2]); s=np.sin(w*2+p[:,1]/r*2.6); o=mix(np.tile(col(a),(len(p),1)),col(b),sm(.05,.35,s)); hot=sm(h*.55,h,p[:,1])[:,None]; return o*(.80+.30*hot)*(1+hot*V(.06,-.02,-.12))
+    q.put(WAX,lathe([(0,0),(r,0)]+[(r*(1+.02*math.sin(j*.45+i)),h*j/22) for j in range(1,22)]+[(r*.97,h*.985),(r*.84,h),(r*.62,h*.975),(r*.30,h*.945),(0,h*.94)],0,44,run),tint=paint)
+    q.put(WAX,lathe([(0,.0011),(r*1.25,.0011),(r*1.85,.0008),(r*2.05,.0003),(r*2.0,-.0002),(0,-.0002)],0,44,lambda p,w:p*np.stack([1+.14*np.sin(w*3+i)+.07*np.sin(w*5+i*2)]*3,1)*V(1,0,1)+p*V(0,1,0)),tint=flat(a,.50))
+    q.put('ink',rope([(0,h*.92,0),(.0002,h+.0008,0),(-.0002,h+.0022,0)],.00032,8))
+def candles():
+    # finer than what stands around them, since one sits right before them
+    T=Hero('club_candles',group='candles'); T.reach=.03
+    for i,(x,y,z,r,h) in enumerate(CANDLES):
+        if i<5: table(At(T,(x,y-.0572,z)),i+20)
+        candle(T,i)
 def bean(q,j):
     # a kidney bean, hollowed out and lined
     c=('8e3247','3f5a34')[j%2]; out=join(.030,ell((0,.040,.004),(.070,.040,.066)),ell((0,.078,-.043),(.064,.052,.030))); f=cut(.010,out,join(.02,ell((0,.108,.020),(.050,.062,.058)),ell((0,.095,.070),(.044,.050,.05)))); q.put(P,skin(f,(-.09,-.01,-.09),(.09,.15,.09),.0042),tint=lambda p:np.outer((.78+.4*noise3(p*V(30,30,30),j))*(1-.35*(np.abs(p[:,1]-.040+.1*p[:,2])<.0016)),col(c)))
@@ -489,7 +509,7 @@ def sofa(q,c,trim,j):
 
 def lounge():
     T=Hero('club_lounge',group='lounge'); T.reach=.05
-    for j,(x,c,t) in enumerate(zip(SOFAS,('8a2f56','2f6f78'),('d9a23c','e0b060'))): sofa(At(T,(x,0,SZ),180),c,t,j); table(At(T,(x+.02,0,1.040)),j+3)
+    for j,(x,c,t) in enumerate(zip(SOFAS,('8a2f56','2f6f78'),('d9a23c','e0b060'))): sofa(At(T,(x,0,SZ),180),c,t,j)
     # a chessboard nobody finishes on a third table, a drink forgotten on each
     for j,x in enumerate(SOFAS): T.put('iron' if j else 'brass',shell([(.0060,0),(.0070,.001),(.0084,.0125),(.0078,.0128),(.0062,.0020),(.0052,.0015)],0,24),(x+.002,.055,1.030),tint=2.4 if j else 1)
     # lamps under the gallery: thimbles with fringes, on cords
@@ -561,7 +581,6 @@ def jar():
     for j,(x,z,yaw) in enumerate(CUSHIONS):
         q=At(T,(x,JF+.002,z),yaw); c=('8a2f56','2f6f78','b8763a')[j]; cushion(q,(0,.0125,0),(.108,.0200,.108),2,2,c,j+50,None,.30); q.put(P,rope([(math.copysign(.044,math.cos(a))+math.cos(a)*.010,.0120,math.copysign(.044,math.sin(a))+math.sin(a)*.010) for a in np.arange(41)/40*TAU+.01],.0016),tint=flat('e0b060')); [q.put(P,lathe([(0,.004),(.0028,.003),(.0020,-.001),(.0040,-.010),(0,-.010)],0,14),(sx*.056,.010,sz*.056),tint=flat('e0b060')) for sx in(-1,1) for sz in(-1,1)]
     q=At(T,(-2.10,JF,JZ)); cap_(q,(0,.0200,0),.036,'orb_sea',1,1); q.put(P,lathe([(0,0),(.018,0),(.019,.003),(.012,.010),(.013,.022),(0,.022)],0,30),tint=grain(OAK)); 
-    q.put('brass',shell([(.0070,0),(.0085,.001),(.0088,.006),(.0080,.006),(.0076,.002),(.0060,.0015)],0,26),(0,.0308,0)); F.put(LIT,lathe([(0,.0022),(.0034,.0030),(.0040,.0070),(.0018,.0130),(0,.0160)],0,16),(-2.10,JF+.0308,JZ),tint=flat('ffb24a',.9))
     for i,(a,b,c) in enumerate(((0,.009,'8e2f44'),(14,.008,'c8942e'),(-9,.010,'24505a'),(6,.007,'4d6b45'))): h=sum((.009,.008,.010,.007)[:i]); T.put(P,stone((.044,b-.001,.032),780+i,7,.35,.1),(-1.900,JF+h+b/2,JZ-.200),(0,a+20,0),tint=grain(c,60,.36,i))
     plant(At(T,(-2.325,JF,JZ-.125)),4); plant(At(T,(-1.930,JF,JZ+.205)),7)
     for k in range(3):
@@ -666,6 +685,6 @@ def lights():
         for j in range(FZ):
             o=V((i-(FX-1)/2)*PITCH,-.0075,(j-(FZ-1)/2)*PITCH); D_.put(FLOOR,lathe([(0,.0060),(.024,.0060),(.029,.0085),(.050,.0095),(.0560,.0070),(.0570,0),(0,0)],0,40),o,tint=1); [D_.put('ink',lathe([(0,.0064),(.0044,.0064),(.0050,.0058)],0,14),o+V(math.sin(a)*.0125,0,math.cos(a)*.0125)) for a in(np.arange(4)*TAU/4+.785)]
     D_.put(P,block((FX*PITCH+.05,.002,FZ*PITCH+.05),1),(0,-.0090,0),tint=flat('0c0a12'))
-for f in(passage,hall,gallery,stage,booth,screen,speakers,bar,lounge,jar,washroom,lights):
+for f in(passage,hall,gallery,stage,booth,screen,speakers,bar,lounge,candles,jar,washroom,lights):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('club')
