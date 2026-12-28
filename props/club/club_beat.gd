@@ -18,6 +18,8 @@ const SILENT_DB: float = -60.0
 ## The pieces are made as loud as such music is, which is far louder than anything in the tower.
 const LOUDNESS_DB: float = -10.0
 const BARS_PER_COLOR: float = 8.0
+## From one bar to the next by this much: that is what everybody has waited for.
+const DROP: float = 0.24
 const PULL: float = 5.0
 ## How dim the light show is without a sound.
 const RESTING: float = 0.12
@@ -118,6 +120,32 @@ func coming() -> ClubTrack:
 func to_next() -> float:
 	var at: Vector2 = _now()
 	return fposmod(skipped + _tracks[int(at.x)].seconds() - MIX_SECONDS - at.y, _length())
+
+
+## Beats a minute, right now.
+func tempo() -> float:
+	return _song_bpm if song_share > 0.5 or not track else track.bpm
+
+
+## Seconds until the next time it all comes back at once, or -1 if nobody can know.
+func until_drop() -> float:
+	if song_share > 0.5:
+		return -1.0
+	var at: Vector2 = _now()
+	var on: ClubTrack = _tracks[int(at.x)]
+	var bar: float = 4.0 * 60.0 / on.bpm
+	for number: int in range(int(at.y / bar) + 1, on.energy.size()):
+		if on.energy[number] - on.energy[number - 1] > DROP:
+			return number * bar - at.y
+	return -1.0
+
+
+## Seconds until the next piece begins to come in, or -1 while a song is on.
+func until_mix() -> float:
+	if song_share > 0.5:
+		return -1.0
+	var at: Vector2 = _now()
+	return _tracks[int(at.x)].seconds() - MIX_SECONDS - at.y
 
 
 func _play(index: int, seconds: float) -> void:

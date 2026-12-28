@@ -1601,9 +1601,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `POUR_SECONDS = 1.7`, `MOVE_SECONDS = 0.4`
 
 **`club_beat.gd`** ClubBeat < Node: The music of the Squeakeasy, and the beat that lights, floor and mice follow. The pieces run one after another by the clock all players share, so everybody hears the same at the same time, and whoever comes in late comes in the middle of something. They only really play while somebody could hear them.
-- Methods: `playing() -> ClubTrack`, `seconds_in() -> float`, `coming() -> ClubTrack`, `to_next() -> float`, `warm() -> Color`, `cool() -> Color`, `pulse(sharpness: float) -> float`
+- Methods: `playing() -> ClubTrack`, `seconds_in() -> float`, `coming() -> ClubTrack`, `to_next() -> float`, `tempo() -> float`, `until_drop() -> float`, `until_mix() -> float`, `warm() -> Color`, `cool() -> Color`, `pulse(sharpness: float) -> float`
 - State: `nearness: float`, `cutoff: float`, `skipped: float`, `beats: float`, `bass: float`, `energy: float`, `track: ClubTrack`, `song: ClubPage`, `song_share: float`
-- Tuning: `MIX_SECONDS = 6.0`, `OFF_BY = 0.12`, `LOOK_AFTER = 1.0`, `SILENT_DB = -60.0`, `LOUDNESS_DB = -10.0`, `BARS_PER_COLOR = 8.0`, `PULL = 5.0`, `RESTING = 0.12`, `SONG_LOUDNESS = 0.5`, `SONG_ENERGY = Vector2(0.35, 1.0)`, `USUAL_BPM = 112.0`
+- Tuning: `MIX_SECONDS = 6.0`, `OFF_BY = 0.12`, `LOOK_AFTER = 1.0`, `SILENT_DB = -60.0`, `LOUDNESS_DB = -10.0`, `BARS_PER_COLOR = 8.0`, `DROP = 0.24`, `PULL = 5.0`, `RESTING = 0.12`, `SONG_LOUDNESS = 0.5`, `SONG_ENERGY = Vector2(0.35, 1.0)`, `USUAL_BPM = 112.0`
 
 **`club_booth.gd`** ClubBooth < Node3D: The small screen beside the DJ. Lean in, and there is YouTube on the left and the DJ's list on the right. A click on a video puts it on the list; the song that plays is never interrupted.
 - Exports: `queue: ClubQueue`
@@ -1615,10 +1615,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `live(delta: float) -> void`
 - Tuning: `ANSWERS_AFTER = 0.7`
 
-**`club_crowd.gd`** ClubCrowd < Node3D: Everybody on the dance floor of the Squeakeasy, and who sits at the bar. They change what they dance every few bars, make room, and are beside themselves when a wizard dances too.
-- Exports: `beat: ClubBeat`
-- Methods: `live(delta: float) -> void`
-- Tuning: `GALLERY = 0.44`, `BEATS_PER_DANCE = 32.0`, `WILD_FROM = 0.7`, `DELIGHTED_WITHIN = 0.42`, `DROP = 0.3`
+**`club_crowd.gd`** ClubCrowd < Node3D: Everybody who came to the Squeakeasy, no two of them alike. They dance, fetch drinks, sit down for a chat, and now and then do something together: a conga line, a wave through the hall, somebody carried over everybody's heads, and, very rarely, a circle around a wizard who dances. All of it but the circle follows from the clock that all players share, so nothing is sent and everybody sees the same. Only the host starts a circle, or something out of turn.
+- Exports: `beat: ClubBeat`, `sofas: Array[Seat]`, `bed: Node3D`
+- Methods: `live(delta: float) -> void`, `call_up(event: Event, around: int = 0) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `going_on() -> Event`, `mouse_called(who: String) -> ClubMouse`, `has_room(place: Vector3) -> bool`
+- State: `time_ahead: float`
+- Tuning: `GALLERY = 0.44`, `BEATS_PER_DANCE = 32.0`, `WILD_FROM = 0.7`, `DELIGHTED_WITHIN = 0.42`, `DROP = 0.3`, `FORGOTTEN = 1.0`, `NEAR_ENOUGH = 0.015`, `ROUND_SECONDS = 26.0`, `BAR_X = 1.150`, `BAR_WAY = 0.98`, `SERVED_AFTER = 16.0`, `BACK_AFTER = 19.0`, `CHAT_SECONDS = 110.0`, `CHAT_LASTS = 84.0`, `SOFA_Z = 1.196`, `SOFA_TOP = 0.043`, `BOTTOM = 0.120`, `EVENT_SECONDS = 150.0`, `CONGA_SHARE = 0.38`, `WAVE_SHARE = 0.72`, `SURF_SHARE = 0.86`, `CONGA_LASTS = 52.0`, `CONGA_GATHERS = 9.0`, `CONGA_GAP = 0.105`, `CONGA_WAY = Vector2(0.87, 0.60)`, `CONGA_CORNER = 0.34`, `METERS_PER_BEAT = 0.052`, `WAVE_LASTS = 14.0`, `WAVE_SWEEP = 3.2`, `WAVE_FROM = 1.35`, `WAVE_WIDTH = 0.17`, `SURF_AT_DROP = 0.45`, `SURF_REST = 200.0`, `SURF_CLIMB = 14.0`, `SURF_LASTS = 17.0`, `SURF_HEIGHT = 0.122`, `LANE_PAIRS = 7`, `LANE_FROM = -0.63`, `LANE_TO = 0.47`, `LANE_WIDE = 0.047`, `CIRCLE_AFTER = 22.0`, `CIRCLE_AGAIN = 75.0`, `CIRCLE_CHANCE = 0.12`, `CIRCLE_CHANCE_WATCHED = 0.05`, `CIRCLE_FIRST = 240.0`, `CIRCLE_REST = 1200.0`, `CIRCLE_LASTS = 32.0`, `CIRCLE_RADIUS = 0.255`, `CIRCLE_OUTSIDE = 0.38`, `CIRCLE_COUNT = 11`, `CIRCLE_ROOM = Vector2(0.58, 0.36)`, `CIRCLE_LEFT_AFTER = 2.5`
 
 **`club_desk.gd`** ClubDesk < Control: What is on the DJ's small screen: the page, and beside it the list of songs. Drawn by itself, since the pointer on it is not that of the computer.
 - Methods: `start(possible: bool) -> void`, `refresh() -> void`, `show_time() -> void`, `show_page(texture: Texture2D) -> void`, `note(text: String) -> void`, `point_at(place: Vector2) -> void`, `click(place: Vector2) -> void`
@@ -1643,10 +1644,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `live(delta: float) -> void`
 - Tuning: `WASH_ENERGY = 0.55`, `LASERS = 6`, `LASER_LENGTH = 3.1`, `LASER_STRENGTH = 0.85`, `SPOT_ENERGY = 1.5`, `BALL_SPEED = 0.35`
 
-**`club_mouse.gd`** ClubMouse < MeshInstance3D: One mouse of the Squeakeasy. The shader does the dancing, this decides which dance, where the head turns, and that nobody gets walked through.
+**`club_mouse.gd`** ClubMouse < MeshInstance3D: One mouse of the Squeakeasy. The shader does the dancing, this decides which dance, where the head turns, that nobody gets walked through, and how it gets from one place to another.
 - Exports: `dance: Dance = Dance.REST`, `zeal: float = 1.0`, `late: float = 0.0`, `notices: float = 0.4`, `stands_firm: bool = false`
-- Methods: `turn_to(new_dance: Dance) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0) -> void`
-- Tuning: `CHANGE_SECONDS = 0.7`, `ELBOW_ROOM = 0.085`, `STEP_RATE = 6.0`, `NECK = Vector2(1.1, 0.5)`, `LOOK_RATE = 5.0`, `HEAD = 0.75`
+- Methods: `turn_to(new_dance: Dance) -> void`, `go(way: PackedVector3Array, then: float) -> void`, `put(place: Vector3, then: float) -> void`, `carry(place: Vector3, turned: float, delta: float) -> void`, `is_walking() -> bool`, `home() -> Vector3`, `hold(drink: Mesh) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3Array = []) -> void`, `lie(place: Vector3, turned: float, share: float) -> void`, `stand_up(turned: float) -> void`
+- State: `yaw: float`, `size: float`, `is_quick: bool`
+- Tuning: `CHANGE_SECONDS = 0.7`, `CHANGE_FAST = 0.22`, `ELBOW_ROOM = 0.085`, `STEP_RATE = 6.0`, `NECK = Vector2(1.1, 0.5)`, `LOOK_RATE = 5.0`, `HEAD = 0.75`, `BAR = 1.165`, `LOUNGE = 1.0`, `PACE = 0.150`, `STEPS = 9.0`, `TURN_RATE = 7.0`, `ARRIVED = 0.004`, `HOP = 0.03`
 
 **`club_page.gd`** ClubPage < LanternPicture: YouTube in the club. One page is for choosing: a click on a video does not open it, but hands its name to the DJ. Another one plays what was chosen, and listens to it, so that lights and mice know where the beat is.
 - Exports: `for_choosing: bool = false`
@@ -1741,8 +1743,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`mouse_club.gd`** MouseClub < Node3D: The Squeakeasy, a nightclub of mice. One gets there through the small house and up its stairs, but it would never fit into the wall: it lies far below the tower, and whoever walks through the dark passage is moved to a passage just like it, down here. Nobody grows back while they are in the house or the club, whatever the Moon Caps do.
 - Exports: `house: SmallDoor`
-- Methods: `is_below(place: Vector3) -> bool`, `ask_for_next() -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `bring(player: Player) -> void`
-- Tuning: `DEPTH = -6.0`, `PAST = 0.02`, `FARTHEST = 8.0`, `OUTDOORS = Vector2(0.16, 105.0)`, `GROUND_FLOOR = Vector2(0.32, 140.0)`, `LANDING = Vector2(0.60, 230.0)`, `CURTAIN = Vector2(0.72, 520.0)`, `CLUB = Vector2(1.0, 20000.0)`, `JAR = Vector2(0.40, 240.0)`, `WASHROOM = Vector2(0.62, 620.0)`, `BEHIND_WALL = -1.62`, `WASHROOM_FROM = -0.08`, `EARSHOT = 0.9`, `HEARING_RATE = 6.0`, `HUSH_HOUSE = 1.0`, `HUSH_CLUB = 6.0`, `DANCED_AFTER = 4.0`
+- Methods: `is_below(place: Vector3) -> bool`, `ask_for_next() -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `call_up(event: ClubCrowd.Event) -> void`, `bring(player: Player) -> void`
+- Tuning: `DEPTH = -6.0`, `PAST = 0.02`, `FARTHEST = 8.0`, `OUTDOORS = Vector2(0.16, 105.0)`, `GROUND_FLOOR = Vector2(0.32, 140.0)`, `LANDING = Vector2(0.60, 230.0)`, `CURTAIN = Vector2(0.72, 520.0)`, `CLUB = Vector2(1.0, 20000.0)`, `JAR = Vector2(0.40, 240.0)`, `WASHROOM = Vector2(0.62, 620.0)`, `BEHIND_WALL = -1.62`, `WASHROOM_FROM = -0.08`, `EARSHOT = 0.9`, `HEARING_RATE = 6.0`, `HUSH_HOUSE = 1.0`, `HUSH_CLUB = 6.0`, `DJ_BEATS = 16.0`, `LISTENS_BEFORE = 12.0`, `HANDS_UP_BEFORE = 4.5`, `DJ_CELEBRATES = 3.5`, `DANCED_AFTER = 4.0`
 
 **`mysterious_egg.gd`** MysteriousEgg < Node3D: An egg on the hearthstone. Nobody has said whose. It keeps still most of the time, and warm if somebody sees to the fire. It answers when knocked on.
 - Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `wiggle(strength: float = 1.0) -> void`, `glow() -> void`, `stir() -> void`, `knock() -> void`

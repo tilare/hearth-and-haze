@@ -35,6 +35,15 @@ const HUSH_CLUB: float = 6.0
 
 ## Something somebody chose is playing, and heard.
 const SONG_STATE: StringName = &"club_song"
+## The DJ: how many beats he does one thing, what he does in turn, and how long before the next
+## piece he listens to it and before a drop his hands go up.
+const DJ_BEATS: float = 16.0
+const DJ_WORK: Array[ClubMouse.Dance] = [
+	ClubMouse.Dance.DECKS, ClubMouse.Dance.SCRATCH, ClubMouse.Dance.DECKS, ClubMouse.Dance.HEADPHONE, ClubMouse.Dance.HANDS_UP, ClubMouse.Dance.SCRATCH,
+]
+const LISTENS_BEFORE: float = 12.0
+const HANDS_UP_BEFORE: float = 4.5
+const DJ_CELEBRATES: float = 3.5
 const DANCED_AFTER: float = 4.0
 
 const LINES_IN: Array[String] = [
@@ -57,6 +66,7 @@ var _halo: TripHalo
 var _usual_far: float = 0.0
 ## The last song of the player's own that was celebrated.
 var _cheered: int = 0
+var _celebrates: float = 0.0
 
 @onready var _hall: Node3D = %Hall
 @onready var _passage: ClubPassage = $Passage
@@ -189,6 +199,7 @@ func _process(delta: float) -> void:
 	_air.adjustment_brightness = Settings.brightness
 	_halo.update()
 	_notice_dancing(delta)
+	_celebrates = maxf(_celebrates - delta, 0.0)
 	_floor.set_shader_parameter(&"visitor", (%Floor as Node3D).to_local(player.global_position))
 	_crowd.live(delta)
 	_lights.live(delta)
@@ -204,9 +215,24 @@ func _process(delta: float) -> void:
 	_tiles.set_shader_parameter(&"film_share", _queue.share)
 	if _queue.share > 0.0 and _song.get_picture():
 		_tiles.set_shader_parameter(&"film", _song.get_picture())
+	_dj.turn_to(_busy_with())
 	_dj.live(Party.nearest_eyes(_dj.global_position), delta, _dj_talker.mouth)
 	for deck: Node3D in _decks:
 		deck.rotate_y(-TAU * 0.55 * delta)
+
+
+## What the DJ does. He knows his own pieces, so he knows what comes; with other people's he makes do.
+func _busy_with() -> ClubMouse.Dance:
+	var drop: float = _beat.until_drop()
+	_dj.is_quick = drop >= 0.0 and drop < HANDS_UP_BEFORE or _celebrates > 0.0
+	if _celebrates > 0.0:
+		return ClubMouse.Dance.CHEER
+	if drop >= 0.0 and drop < HANDS_UP_BEFORE:
+		return ClubMouse.Dance.BUILD
+	var mix: float = _beat.until_mix()
+	if mix >= 0.0 and mix < LISTENS_BEFORE:
+		return ClubMouse.Dance.HEADPHONE
+	return DJ_WORK[int(_beat.beats / DJ_BEATS) % DJ_WORK.size()]
 
 
 static func is_below(place: Vector3) -> bool:
@@ -265,6 +291,7 @@ func _is_near(eyes: Vector3) -> bool:
 
 func _on_dropped() -> void:
 	(%Confetti as GPUParticles3D).restart()
+	_celebrates = DJ_CELEBRATES
 	if _inside:
 		Trips.hurry_wave()
 
@@ -301,6 +328,11 @@ func shared_state() -> Dictionary:
 
 func take_state(state: Dictionary) -> void:
 	perform(&"skip", [float(state.get("skipped", 0.0))], false)
+
+
+## Something for the whole crowd, for F1.
+func call_up(event: ClubCrowd.Event) -> void:
+	_crowd.call_up(event)
 
 
 ## Straight there, for F1. Whoever is too large is made small first.

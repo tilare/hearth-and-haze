@@ -203,3 +203,56 @@ func t_clubrooms() -> void:
 	ok(far[1]-far[0] > .012, "the cones move %.0f mm" % ((far[1]-far[0])*1000)); ok(hop > .002 and hop < .03, "things hop %.0f mm" % (hop*1000))
 	var m = c._bar._mug; m._play(m._gulp_sound, m.GULP_DB, m.GULP_DB_BELOW); ok(m._gulp_sound.max_db < -10, "a small gulp"); var b = c._beat; ok(b.playing().style != "" and b.seconds_in() > 0 and b.coming() != b.playing(), "the screen knows %s, %s" % [b.playing().title, b.playing().style])
 	c._chatters[0]._use.interact(); await secs(.4); ok(c._chatters[0]._talker.talking, "coats")
+# Nobody looks like anybody else, everybody has something to do, and nobody goes through the furniture on the way there.
+func t_clubcrowd() -> void:
+	brisk(); var c = await below74(); T.current.peak_seconds = 9999.0; var k = c._crowd; pl.global_position = c.to_global(V3(-1.45,.004,.97)); await secs(.3); c.set_process(false)
+	var looks := {}; var twice := []
+	for m in c.find_children("*", "MeshInstance3D", true, false) + [H()._bouncer.find_children("*", "MeshInstance3D", true, false).filter(func(x): return x is ClubMouse)[0]]:
+		if m is ClubMouse: if looks.has(m.mesh): twice.append(m.mesh.resource_path) 
+		if m is ClubMouse: looks[m.mesh] = true
+	ok(twice.is_empty() and looks.size() == 40, "forty mice, no two alike (%d) %s" % [looks.size(), twice])
+	var space: PhysicsDirectSpaceState3D = c.get_world_3d().direct_space_state; var ball := SphereShape3D.new(); ball.radius = .008; var q := PhysicsShapeQueryParameters3D.new(); q.shape = ball; q.collision_mask = 1
+	var bad := {}; var served := {}; var sat := {}; var seen := {}; var jumps := 0.0; var last := {}; var idle := 0
+	var go := func(seconds: float):
+		var t := 0.0
+		while t < seconds:
+			k.time_ahead += .05; k.live(.05); t += .05; idle += 1
+			for w in k._by_name:
+				var m = k._by_name[w]; if w == "sleeper": continue
+				var p: Vector3 = m.position; if last.has(w): jumps = maxf(jumps, p.distance_to(last[w])); 
+				last[w] = p; seen[m.dance] = true
+				if m._cup and m._cup.visible: served[w] = true
+				if m.dance == ClubMouse.Dance.SIT and not m.is_walking(): sat[w] = true
+				if idle % 4 == 0 and m._next != ClubMouse.Dance.SURF and m._next != ClubMouse.Dance.SIT and p.y < .3 and absf(p.y) < .001:
+					q.transform = Transform3D(Basis(), k.to_global(p + Vector3(0,.030,0))); if not space.intersect_shape(q, 1).is_empty(): bad[w + str((p*20).round()/20.0)] = str(space.intersect_shape(q,1)[0].collider.name)
+			if idle % 200 == 0: await physics_frame
+	await go.call(400.0); ok(bad.is_empty(), "nobody walks through anything %s" % bad); ok(served.size() == 7, "the thirsty have drinks (%d)" % served.size()); ok(sat.size() >= 4, "some sit down (%s)" % [sat.keys()]); ok(jumps < .03, "nobody jumps (%.3f)" % jumps)
+	jumps = 0; bad.clear(); k.call_up(1); await go.call(30.0); var line = k.CONGA_LINE.map(func(w): return k._by_name[w]); ok(line.all(func(m): return m.dance == ClubMouse.Dance.CONGA) and range(9).all(func(i): return line[i].position.distance_to(line[i+1].position) < .16), "a conga line"); await go.call(30.0); ok(line.all(func(m): return m.dance != ClubMouse.Dance.CONGA) , "which ends")
+	k.call_up(2); await go.call(5.0); var up = k._by_name.values().filter(func(m): return m._next == ClubMouse.Dance.CHEER).size(); ok(up > 0 and up < 20, "a wave (%d)" % up); await go.call(20.0)
+	k.call_up(3); await go.call(22.0); var star = k.mouse_called(k._star()); var hands = k._lane.filter(func(w): return k._by_name[w].dance == ClubMouse.Dance.CARRY and k._by_name[w].position.distance_to(star.position) < .25).size(); ok(star.dance == ClubMouse.Dance.SURF and star.position.y > .10 and hands >= 2, "somebody on many hands (%.2f, %d)" % [star.position.y, hands]); await go.call(25.0); ok(star.position.y < .01 and star.dance != ClubMouse.Dance.SURF and star.basis.y.normalized().y > .99, "and on their feet again")
+	ok(bad.is_empty(), "all without walking through anything %s" % bad); ok(jumps < .03, "and without jumping (%.3f)" % jumps)
+	for d in [9,10,11,12,13,14]: ok(seen.has(d), "seen: %d" % d)
+	# the sofa: whoever wants to sit there does
+	k.time_ahead += k.CHAT_SECONDS - fposmod(k._time(), k.CHAT_SECONDS) + 30; await go.call(3.0); var there = k._by_name.values().filter(func(m): return m._next == ClubMouse.Dance.SIT); await go.call(25.0); there = k._by_name.values().filter(func(m): return m.dance == ClubMouse.Dance.SIT); ok(there.size() == 2, "two in a tin (%d)" % there.size())
+	for i in 4: k.sofas[i].interactable.taken = true
+	await go.call(8.0); ok(not k._by_name.values().any(func(m): return m.dance == ClubMouse.Dance.SIT), "they make room")
+	for i in 4: k.sofas[i].interactable.taken = false
+# The circle is rare: never at once, never for two, not without room, and it breaks up when one stops.
+func t_clubcircle() -> void:
+	brisk(); var c = await below74(); T.current.peak_seconds = 9999.0; var k = c._crowd; c.set_process(false); pl.global_position = c.to_global(V3(0,.004,.05)); await secs(.3); K.set_state("dancing", true)
+	var run := func(seconds: float) -> int:
+		var n := 0; var t := 0.0
+		while t < seconds: k._consider_circle(k._time() , .5); k.time_ahead += .5; t += .5; n += 1 if k._called == 4 else 0; if k._called == 4: return n
+		return n
+	ok(await run.call(230.0) == 0, "nothing in the first minutes"); var got := 0
+	seed(5)
+	for i in 60: k._called = 0; k._called_at = -INF; k._circle_rest = 0.0; k._danced_for = 0.0; got += 1 if await run.call(60.0) > 0 else 0
+	ok(got >= 1 and got <= 20, "seldom afterwards (%d of 60)" % got); k._called = 0; k._circle_rest = 0.0; got = 0; pl.global_position = c.to_global(V3(-1.0,.004,.75)); await secs(.2)
+	for i in 40: k._called = 0; k._circle_rest = 0; k._danced_for = 0.0; got += await run.call(30.0)
+	ok(got == 0, "never where there is no room"); pl.global_position = c.to_global(V3(0,.004,.05)); await secs(.2); k.call_up(4)
+	for i in 160: k.time_ahead += .05; k.live(.05)
+	var ring = k._ring.map(func(w): return k._by_name[w]); var me: Vector3 = k.to_local(pl.global_position); var off := 0.0
+	for m in ring: off = maxf(off, absf(Vector2(m.position.x-me.x, m.position.z-me.z).length() - k.CIRCLE_RADIUS))
+	ok(ring.size() == k.CIRCLE_COUNT and off < .03, "a circle (%d, off by %.3f)" % [ring.size(), off]); K.set_state("dancing", false)
+	for i in 80: k.time_ahead += .05; k.live(.05)
+	ok(k.going_on() != 4, "it ends with the dancing")

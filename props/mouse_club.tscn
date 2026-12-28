@@ -992,10 +992,12 @@ dance = 6
 stands_firm = true
 notices = 0.7
 
-[node name="Crowd" type="Node3D" parent="Hall" node_paths=PackedStringArray("beat")]
+[node name="Crowd" type="Node3D" parent="Hall" node_paths=PackedStringArray("beat", "sofas", "bed")]
 unique_name_in_owner = true
 script = ExtResource("44_club_crowd")
 beat = NodePath("../../Beat")
+sofas = [NodePath("../../Seat1/Seat"), NodePath("../../Seat2/Seat"), NodePath("../../Seat3/Seat"), NodePath("../../Seat4/Seat")]
+bed = NodePath("../SpeakerRight/Mid")
 
 [node name="Cheer" type="AudioStreamPlayer3D" parent="Hall/Crowd"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.12, 0)

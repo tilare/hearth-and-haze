@@ -6,7 +6,9 @@ render_mode cull_disabled, shadows_disabled;
 #include "res://props/club/club_light.gdshaderinc"
 
 /// Which dance: 0 bounce, 1 two-step, 2 hands up, 3 twist, 4 slow nod, 5 at rest, 6 at the decks,
-/// 7 a cheer, 8 hands folded, waiting for trouble. Between two numbers it is on its way from one to the other.
+/// 7 a cheer, 8 hands folded, waiting for trouble, 9 walking, 10 in a conga line, 11 holding somebody up,
+/// 12 being held up, 13 talking, 14 sitting and talking, 15 sitting asleep, 16 clapping, 17 scratching a record,
+/// 18 an ear on the headphones, 19 hands up before it all comes back. ClubMouse.Dance has the same list.
 instance uniform float dance = 0.0;
 instance uniform float next_dance = 0.0;
 instance uniform float changing = 0.0;
@@ -18,11 +20,18 @@ instance uniform vec2 look = vec2(0.0);
 instance uniform float zeal = 1.0;
 /// For whoever talks.
 instance uniform float talk = 0.0;
+/// Steps taken so far, in radians.
+instance uniform float walked = 0.0;
+/// A drink in the right hand, which goes to the mouth now and then.
+instance uniform float holding = 0.0;
 
 const vec3 NECK = vec3(0.0, 0.60, 0.0);
 const vec2 SHOULDER = vec2(0.150, 0.545);
 const float HIP = 0.20;
 const float ELBOW = 0.125;
+/// The right hand, with the arm hanging. What it holds is modeled around the origin.
+const vec3 HAND = vec3(-0.162, 0.265, 0.050);
+const float SITS = 1.42;
 
 varying vec3 own_place;
 varying float shine;
@@ -38,17 +47,19 @@ struct Pose {
 	vec3 right;
 	/// Feet lifted, left and right.
 	vec2 feet;
+	/// Legs swung forward, left and right.
+	vec2 stride;
 };
 
 Pose blend_pose(Pose a, Pose b, float t) {
-	return Pose(mix(a.hips, b.hips, t), mix(a.lean, b.lean, t), mix(a.head, b.head, t), mix(a.left, b.left, t), mix(a.right, b.right, t), mix(a.feet, b.feet, t));
+	return Pose(mix(a.hips, b.hips, t), mix(a.lean, b.lean, t), mix(a.head, b.head, t), mix(a.left, b.left, t), mix(a.right, b.right, t), mix(a.feet, b.feet, t), mix(a.stride, b.stride, t));
 }
 
 Pose strike(float which, float b, float zest) {
 	float down = 0.5 + 0.5 * cos(b * TAU);
 	float sway = sin(b * PI);
 	float slow = sin(b * PI * 0.5);
-	Pose p = Pose(vec2(0.0, -0.030 * down), vec3(0.0), vec3(0.0), vec3(0.15, 0.1, 0.3), vec3(0.15, 0.1, 0.3), vec2(0.0));
+	Pose p = Pose(vec2(0.0, -0.030 * down), vec3(0.0), vec3(0.0), vec3(0.15, 0.1, 0.3), vec3(0.15, 0.1, 0.3), vec2(0.0), vec2(0.0));
 	if (which < 0.5) {
 		p.hips = vec2(0.012 * sway, -0.050 * down) * zest;
 		p.lean = vec3(0.05 * sway, 0.06 + 0.06 * down, 0.0) * zest;
@@ -103,11 +114,95 @@ Pose strike(float which, float b, float zest) {
 		p.left = vec3(2.45 + 0.35 * sin(b * TAU), 0.2, 0.2);
 		p.right = vec3(2.45 - 0.35 * sin(b * TAU), 0.2, 0.2);
 		p.feet = vec2(max(hop - 0.4, 0.0)) * 0.12;
-	} else {
+	} else if (which < 8.5) {
 		p.hips = vec2(0.0, -0.006 * down);
 		p.head = vec3(0.0, 0.05 * down, 0.0);
 		p.left = vec3(-0.42, 0.22, 0.95);
 		p.right = vec3(-0.42, 0.16, 0.95);
+	} else if (which < 9.5) {
+		float step_ = sin(walked);
+		p.hips = vec2(0.018 * step_, 0.014 * abs(cos(walked)));
+		p.lean = vec3(-0.05 * step_, 0.09, 0.12 * step_);
+		p.head = vec3(0.04 * step_, 0.02, -0.10 * step_);
+		p.left = vec3(0.16, 0.10 - 0.55 * step_, 0.55);
+		p.right = vec3(0.16, 0.10 + 0.55 * step_, 0.55);
+		p.stride = vec2(step_, -step_) * 0.62;
+		p.feet = max(vec2(cos(walked), -cos(walked)), vec2(0.0)) * 0.035;
+	} else if (which < 10.5) {
+		// Step, step, step, kick; the other side next time.
+		float bar = fract(b * 0.25) * 4.0;
+		float kick = smoothstep(2.75, 3.1, bar) * (1.0 - smoothstep(3.45, 3.95, bar));
+		float side = mod(floor(b * 0.25), 2.0) * 2.0 - 1.0;
+		p.hips = vec2(0.045 * sway, 0.018 * abs(sway) - 0.02);
+		p.lean = vec3(-0.12 * sway + 0.10 * kick * side, 0.10, 0.10 * sway);
+		p.head = vec3(0.12 * sway, -0.06, 0.12 * side * kick);
+		p.left = vec3(0.02, 1.42 + 0.08 * sway, 0.12);
+		p.right = vec3(0.02, 1.42 - 0.08 * sway, 0.12);
+		p.stride = vec2(sway, -sway) * 0.42 * (1.0 - kick) + vec2(max(side, 0.0), max(-side, 0.0)) * kick * 1.0;
+		p.feet = max(vec2(sway, -sway), vec2(0.0)) * 0.04 * (1.0 - kick);
+	} else if (which < 11.5) {
+		p.hips = vec2(0.02 * slow, -0.022 * down);
+		p.lean = vec3(0.05 * slow, -0.10, 0.0);
+		p.head = vec3(0.0, -0.42, 0.0);
+		p.left = vec3(2.92, 0.10, 0.12 + 0.16 * down);
+		p.right = vec3(2.92, 0.10, 0.28 - 0.16 * down);
+	} else if (which < 12.5) {
+		p.lean = vec3(0.10 * slow, 0.05 * sway, 0.10 * slow);
+		p.head = vec3(0.12 * sway, 0.30, 0.0);
+		p.left = vec3(1.75 + 0.35 * sway, 0.10, 0.25 + 0.2 * down);
+		p.right = vec3(1.75 - 0.35 * sway, 0.10, 0.25 + 0.2 * down);
+		p.stride = vec2(0.30 + 0.30 * sway, 0.30 - 0.30 * sway);
+	} else if (which < 14.5) {
+		// Whose turn it is changes every few beats.
+		float turn = smoothstep(-0.2, 0.2, sin(b * 0.42 + late * 9.0));
+		float word = sin(b * 2.3 + late * 5.0) * turn;
+		p.hips = vec2(0.012 * slow, -0.006 * down);
+		p.lean = vec3(0.04 * sin(b * 0.42), 0.05 * turn, 0.05 * word);
+		p.head = vec3(0.10 * word, mix(0.10 * down, 0.12 * word, turn), 0.08 * sin(b * 0.7));
+		p.left = vec3(0.25 + 0.25 * turn, 0.35 + 0.65 * turn + 0.25 * word, 0.7 + 0.5 * turn - 0.3 * word);
+		p.right = vec3(0.20 + 0.15 * turn, 0.25 + 0.45 * turn * max(word, 0.0), 0.7 + 0.4 * turn);
+		if (which > 13.5) {
+			p.hips = vec2(0.0);
+			p.stride = vec2(SITS + 0.10 * sway, SITS - 0.10 * sway);
+			p.right.y = max(p.right.y, 0.55);
+			p.left.y = max(p.left.y, 0.55);
+		}
+	} else if (which < 15.5) {
+		// So deep that not even the bass gets through.
+		float breath = sin(b * 0.45);
+		p.lean = vec3(0.13, -0.04 + 0.03 * breath, 0.0);
+		p.head = vec3(0.34, 0.34 + 0.05 * breath, 0.12);
+		p.left = vec3(0.10, 0.42, 0.55);
+		p.right = vec3(0.10, 0.36, 0.55);
+		p.stride = vec2(SITS - 0.10, SITS - 0.22);
+	} else if (which < 16.5) {
+		float open = 0.5 - 0.5 * cos(b * TAU);
+		p.hips = vec2(0.025 * sway, -0.022 * down);
+		p.lean = vec3(-0.05 * sway, 0.05, 0.0);
+		p.head = vec3(0.06 * sway, 0.08 * down, 0.0);
+		p.left = vec3(-0.72 + 0.62 * open, 1.05, 0.70);
+		p.right = vec3(-0.72 + 0.62 * open, 1.05, 0.70);
+	} else if (which < 17.5) {
+		// Back and forth twice as fast as the beat, and the other hand on the slider.
+		float rub = sin(b * TAU) * step(0.25, fract(b * 0.25));
+		p.hips = vec2(0.03 * sway, -0.035 * down);
+		p.lean = vec3(0.07 * sway, 0.20, 0.16 + 0.10 * rub);
+		p.head = vec3(0.10 * sway, 0.22 + 0.16 * down, -0.12);
+		p.left = vec3(0.40, 0.98 + 0.26 * rub, 0.55 - 0.15 * rub);
+		p.right = vec3(0.18, 0.80, 0.90 + 0.18 * step(0.5, fract(b * 0.5)));
+	} else if (which < 18.5) {
+		p.hips = vec2(0.02 * slow, -0.028 * down);
+		p.lean = vec3(-0.10, 0.10, 0.10 * slow);
+		p.head = vec3(-0.30, 0.16 + 0.14 * down, 0.10);
+		p.left = vec3(0.10, 2.30, 1.25);
+		p.right = vec3(0.35, 0.85 + 0.08 * sway, 0.70);
+	} else {
+		float shake = sin(b * TAU * 2.0);
+		p.hips = vec2(0.0, -0.045 + 0.012 * down);
+		p.lean = vec3(0.02 * shake, -0.10, 0.0);
+		p.head = vec3(0.0, -0.22, 0.0);
+		p.left = vec3(2.70 + 0.05 * shake, 0.12, 0.10);
+		p.right = vec3(2.70 - 0.05 * shake, 0.12, 0.10);
 	}
 	return p;
 }
@@ -124,6 +219,21 @@ mat3 turn_z(float a) {
 	return mat3(vec3(cos(a), sin(a), 0.0), vec3(-sin(a), cos(a), 0.0), vec3(0.0, 0.0, 1.0));
 }
 
+/// Where a point of an arm goes, with the arm out, forward and bent. `all` is the turn of it.
+vec3 move_arm(vec3 v, float side, vec3 arm, out mat3 all) {
+	vec3 joint = vec3(SHOULDER.x * side, SHOULDER.y, 0.0);
+	vec3 q = v - joint;
+	float below = smoothstep(ELBOW - 0.045, ELBOW + 0.045, -q.y);
+	mat3 fore = turn_x(-arm.z * below);
+	vec3 elbow = vec3(0.012 * side, -ELBOW, 0.004);
+	q = mix(q, elbow + fore * (q - elbow), below);
+	// Inward means around the back of the chest for a hanging arm, and across the front for a raised one.
+	float across = arm.x < 0.0 ? smoothstep(0.6, 0.95, arm.y) : 0.0;
+	mat3 upper = turn_y(arm.x * side * across) * turn_z(arm.x * side * (1.0 - across)) * turn_x(-arm.y);
+	all = upper * fore;
+	return joint + upper * q;
+}
+
 void vertex() {
 	own_place = VERTEX;
 	int code = int(COLOR.a / 0.88 * 24.0);
@@ -136,6 +246,15 @@ void vertex() {
 	if (changing > 0.0) {
 		p = blend_pose(p, strike(floor(next_dance + 0.5), b, zest), smoothstep(0.0, 1.0, changing));
 	}
+	float sip = 0.0;
+	if (holding > 0.0) {
+		float round_ = fract(b / 24.0 + late * 0.37);
+		sip = smoothstep(0.0, 0.05, round_) * (1.0 - smoothstep(0.16, 0.22, round_)) * step(1.0, holding);
+		vec3 hold = mix(vec3(0.10, 0.62 + 0.05 * cos(b * TAU), 1.05), vec3(-0.22, 1.02, 1.62), sip);
+		p.right = mix(p.right, hold, holding);
+		p.head.y = mix(p.head.y, -0.16, sip);
+		p.head.xz *= 1.0 - sip;
+	}
 	vec3 v = VERTEX;
 	mat3 all = mat3(1.0);
 	if (part == 4 || part == 5) {
@@ -144,7 +263,11 @@ void vertex() {
 		float lifted = part == 4 ? p.feet.x : p.feet.y;
 		v.xy += p.hips * smoothstep(0.1, 1.0, share);
 		v.y += lifted * (1.0 - share * 0.6);
-	} else if (part != 7) {
+		mat3 swing = turn_x(-(part == 4 ? p.stride.x : p.stride.y));
+		vec3 hip = vec3(0.0, HIP + p.hips.y, 0.0);
+		v = hip + swing * (v - hip);
+		all = swing;
+	} else {
 		if (part == 1) {
 			mat3 head = turn_y(look.x + p.head.z) * turn_x(p.head.y - look.y + talk * 0.05) * turn_z(p.head.x);
 			v = NECK + head * (v - NECK);
@@ -152,15 +275,12 @@ void vertex() {
 		} else if (part == 2 || part == 3) {
 			float side = part == 2 ? 1.0 : -1.0;
 			vec3 arm = part == 2 ? p.left : p.right;
-			vec3 joint = vec3(SHOULDER.x * side, SHOULDER.y, 0.0);
-			vec3 q = v - joint;
-			float below = smoothstep(ELBOW - 0.045, ELBOW + 0.045, -q.y);
-			mat3 fore = turn_x(-arm.z * below);
-			vec3 elbow = vec3(0.012 * side, -ELBOW, 0.004);
-			q = mix(q, elbow + fore * (q - elbow), below);
-			mat3 upper = turn_z(arm.x * side) * turn_x(-arm.y);
-			v = joint + upper * q;
-			all = upper * fore;
+			v = move_arm(v, side, arm, all);
+		} else if (part == 7) {
+			// A drink stays upright, whatever the arm does, but for the last bit of the way to the mouth.
+			vec3 hand = move_arm(HAND, -1.0, p.right, all);
+			all = turn_x(-0.75 * sip);
+			v = hand + all * v;
 		} else if (part == 6) {
 			float along = clamp((-v.z - 0.11) / 0.24, 0.0, 1.0);
 			v.x += sin(b * PI - along * 2.0) * 0.07 * along * zest;

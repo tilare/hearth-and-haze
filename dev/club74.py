@@ -44,7 +44,7 @@ for sg,n in((-1,'Left'),(1,'Right')):
 CM='res://props/club/club_mouse.gd'
 def mouse(name,look,parent,at,dance,unique=False,**kw): s.node(name,'MeshInstance3D',parent,at,unique,mesh=s.res('ArrayMesh',M%('mouse_'+look)),script=s.res('Script',CM),dance=dance,stands_firm='true',**kw)
 mouse('Dj','dj',h,T(*DJ),6,True,notices=.7)
-s.node('Crowd','Node3D',h,None,True,paths='"beat"',script=s.res('Script','res://props/club/club_crowd.gd'),beat='NodePath("../../Beat")')
+s.node('Crowd','Node3D',h,None,True,paths='"beat", "sofas", "bed"',script=s.res('Script','res://props/club/club_crowd.gd'),beat='NodePath("../../Beat")',sofas='[%s]'%', '.join(f'NodePath("../../Seat{i}/Seat")' for i in range(1,5)),bed='NodePath("../SpeakerRight/Mid")')
 s.node('Cheer','AudioStreamPlayer3D',h+'/Crowd',T(0,.12,0),stream=s.res('AudioStream',A%'fireworks_cheer'),volume_db=-3.0,pitch_scale=1.7,unit_size=1.0,max_db=0.0,bus='&"Effects"')
 s.node('Lights','Node3D',h,None,True,paths='"beat"',script=s.res('Script','res://props/club/club_lights.gd'),beat='NodePath("../../Beat")')
 s.mesh('Ball','club_ball',h+'/Lights',T(*BALL),True,**QUIET)
