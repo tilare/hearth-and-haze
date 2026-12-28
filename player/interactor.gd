@@ -4,6 +4,8 @@ extends RayCast3D
 
 ## Tiny wizards can reach over the edge of a table they cannot see past.
 const TINY_ENOUGH: float = 0.3
+## In the small house and the club an arm is as long as it looks, and walls are walls.
+const SMALL_ARM: float = 0.3
 ## The ray itself goes this far, for the few things that can be used from a chair.
 const FARTHEST: float = 7.0
 ## Holding the key this long counts. Long enough to see the ring around it fill, and to change
@@ -41,9 +43,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	collision_mask = Interactable.LAYER if Trips.amount(&"shrink") > TINY_ENOUGH else _usual_mask
+	collision_mask = Interactable.LAYER if Trips.amount(&"shrink") > TINY_ENOUGH and not Trips.keep_small else _usual_mask
 	var found: Interactable = get_collider() as Interactable if is_colliding() else null
-	if found and (not found.enabled or global_position.distance_to(get_collision_point()) > maxf(found.reach, _arm)):
+	if found and (not found.enabled or global_position.distance_to(get_collision_point()) > _reach_to(found)):
 		found = null
 	if _leaning or _reading or _covered or _adrift:
 		found = null
@@ -59,6 +61,10 @@ func _physics_process(delta: float) -> void:
 		_shown_prompt = prompt
 		Events.focus_changed.emit(focused)
 	_wait_for_hold(delta)
+
+
+func _reach_to(thing: Interactable) -> float:
+	return SMALL_ARM if Trips.keep_small else maxf(thing.reach, _arm)
 
 
 func _wait_for_hold(delta: float) -> void:
@@ -89,7 +95,7 @@ func _nearly_looked_at() -> Interactable:
 		var near: Interactable = node as Interactable
 		var toward: Vector3 = near.global_position - global_position
 		var angle: float = toward.angle_to(-global_basis.z)
-		if near.enabled and angle < minf(near.leeway, best_angle) and toward.length() < maxf(near.reach, _arm):
+		if near.enabled and angle < minf(near.leeway, best_angle) and toward.length() < _reach_to(near):
 			best = near
 			best_angle = angle
 	return best

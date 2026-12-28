@@ -19,6 +19,7 @@ const T := {
 	"train_called": ["props/railway.tscn", "@train", 140, 16, "", ""], "dressed": ["props/wardrobe.tscn", "Visual", 22, 6, "", "wardrobe"], "mirror_frame": ["props/mirror.tscn", "Visual/Frame,Visual/HatAndCloak", 12, 4, "", ""], "polite_glass": ["props/hourglass.tscn", "Visual", 20, 10, "Visual/Foot,Visual/SandGlow,Visual/Sparkle", ""],
 	"lullaby": ["props/fireplace.tscn", "Visual", 18, 8, "", "hearth", 0, 1.62], "raven2": ["props/raven_perch.tscn", "Raven/Model", -50, 4, "", "caw"], "toad2": ["props/toad.tscn", "Visual/Torso,Visual/Head", -25, 12, "", ""], "unfinished_nap": ["props/hammock.tscn", "Visual", 30, 14, "", ""],
 	"crystals": ["props/crystals.tscn", "Visual", 12, 14, "", ""], "records": ["props/record_player.tscn", "Visual", 25, 12, "", "records"], "moving_pictures": ["props/magic_lantern.tscn", "Visual/Model,Visual/Panes,Visual/Lens", 40, 5, "", "", 0, .62],
+	"squeakeasy": ["", "@mouse_dj", 24, 6, "", ""],
 	"danced": ["", "@dance", 200, 4, "", ""], "other": ["", "@bust", 192, 4, "", ""], "note_a": ["", "@note_pair", 12, 0, "", ""], "note_b": ["", "@note_eighth", 12, 0, "", ""], "note_c": ["", "@note_clef", 12, 0, "", ""], "lute": ["items/lute.tscn", ".", 25, 5, "Hand", ""],
 }
 func meshes(t: Node) -> Array: return t.find_children("*", "MeshInstance3D", true, false) + ([t] if t is MeshInstance3D else [])
@@ -33,6 +34,7 @@ func _initialize() -> void:
 			var d := DirectionalLight3D.new(); d.rotation_degrees = l[0]; d.light_color = l[1]; d.light_energy = l[2]; d.shadow_enabled = l[2] > 1; d.directional_shadow_max_distance = 30 if name == "watcher" else 14; vp.add_child(d)
 		var s: Node3D; var shown: Array = []
 		if q[1].begins_with("@note"): s = MeshInstance3D.new(); s.mesh = load("res://assets/models/wizard_props/%s.res" % q[1].substr(1)); var m := StandardMaterial3D.new(); m.albedo_color = Color("7b3a6e"); m.roughness = .5; s.material_override = m; vp.add_child(s); shown = [s]
+		elif q[1].begins_with("@mouse"): s = MeshInstance3D.new(); s.mesh = load("res://assets/models/wizard_props/%s.res" % q[1].substr(1)); s.set_instance_shader_parameter("dance", 6.0); RenderingServer.global_shader_parameter_set(&"club_beat", Vector4(3.2,.7,.8,1)); vp.add_child(s); shown = [s]
 		elif q[1] in ["@dance", "@bust"]:
 			s = load("res://player/wizard/wizard_figure.tscn").instantiate(); vp.add_child(s); var mo = load("res://player/wizard/wizard_motion.gd").new(); mo.figure = s; vp.add_child(mo); mo.restless = false; mo.set_process(false); var now := [4.0]; mo.music = func(): return Vector2(now[0], 1.7)
 			if q[1] == "@dance": mo.dance = StringName(OS.get_environment("DANCE") if OS.get_environment("DANCE") else "fever")

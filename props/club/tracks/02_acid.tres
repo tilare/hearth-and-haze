@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClubTrack" format=3]
+
+[ext_resource type="Script" path="res://props/club/club_track.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/club/02_acid.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "The Pipe Behind the Pipe"
+stream = ExtResource("2")
+bpm = 130.0
+energy = PackedFloat32Array(0.3, 0.336, 0.371, 0.407, 0.443, 0.479, 0.514, 0.55, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.82, 0.82, 0.82, 0.82, 0.82, 0.82, 0.82, 0.82, 0.82, 0.82, 0.25, 0.321, 0.393, 0.464, 0.536, 0.607, 0.679, 0.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.6, 0.5, 0.4, 0.3)
+kick = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+colors = PackedColorArray(0.490, 1.000, 0.290, 1, 0.165, 0.424, 1.000, 1, 1.000, 0.886, 0.227, 1, 0.165, 0.816, 0.753, 1, 0.643, 1.000, 0.227, 1, 0.541, 0.227, 1.000, 1)

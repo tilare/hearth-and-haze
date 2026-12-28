@@ -288,6 +288,8 @@ func _update_sound(delta: float) -> void:
 	var way: Vector3 = _sheet_use.global_position - camera.global_position
 	var volume: float = Settings.get_loudness(&"Master") * Settings.get_loudness(&"Music")
 	volume *= minf(LOUD_REACH / maxf(way.length(), 0.1), 1.0)
+	if Codex.holds(MouseClub.STATE):
+		volume = 0.0
 	_outside = move_toward(_outside, 1.0 if camera.global_position.z < WALL_Z else 0.0, delta * 2.0)
 	var pan: float = way.normalized().dot(camera.global_basis.x) * PAN
 	_picture.sound_like(volume * lerpf(1.0, 0.6, _outside), pan, lerpf(CLEAR, MUFFLED, sqrt(_outside)))

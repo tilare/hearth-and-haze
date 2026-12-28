@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"beer"
+text = "One acorn stout. It has been in there since October."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"beer"
+text = "Here. The foam is mostly foam."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"beer"
+text = "On the house. The house is downstairs and does not know."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"beer"
+text = "Pint of the brown. There is only the brown."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"beer"
+text = "That is a small beer. Relatively speaking, it is enormous."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"joint"
+text = "Take one. They grow back."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"joint"
+text = "Hand rolled. I have very small hands."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"joint"
+text = "Those are the mild ones. I have been told. By people who then sat down."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"pipe"
+text = "Careful, that one is older than the barrel."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"pipe"
+text = "Bring it back. It lives on the cork."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("1")
+topic = &"pipe"
+text = "Smoke rings go toward the lights, please. They like it."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("1")
+topic = &"full"
+text = "You have one. I admire the ambition."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"full"
+text = "That one is still full. Drink, then talk."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The bottles? Colored water, mostly. One is not. I lost track."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Thirty years behind this counter. It is made of dominoes. I am waiting for the obvious."
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I water the plants with what is left. We have no plants any more."
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The one with the hat like a lampshade? That is a lampshade."
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("1")
+topic = &"chat"
+text = "You can take it to the sofa. Do not take it to the beans."
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Tips are in buttons. The floor is paid off by spring."
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Last orders! No. I just like saying it."
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Same again for the frog."
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("1")
+topic = &"idle"
+text = "If anybody has lost a tail, it is behind the bar."
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "The Barkeep"
+color = Color(0.95, 0.86, 0.68, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.45
+volume_db = -8
+pace = 6.5
+chattiness = 0
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22")])

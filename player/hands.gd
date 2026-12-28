@@ -13,6 +13,8 @@ const SWAY_TURN: float = 1.7
 ## How far walking, and a landing, move what is in the hand.
 const STRIDE_SWING: Vector2 = Vector2(0.007, 0.005)
 const LANDING_WEIGHT: float = 0.55
+## Its place is this far above or below: it is there again without crossing the floor.
+const ELSEWHERE: float = 6.0
 
 @export var tricks: SmokeTricks
 
@@ -81,7 +83,7 @@ func _process(delta: float) -> void:
 					item.stop_using()
 			item.global_transform = _held_transform(item)
 		State.RETURNING:
-			_blend = minf(_blend + delta / RETURN_SECONDS, 1.0)
+			_blend = 1.0 if _is_elsewhere() else minf(_blend + delta / RETURN_SECONDS, 1.0)
 			item.global_transform = _arc(_from, home.global_transform, 0.25)
 			if _blend >= 1.0:
 				_arrive_home()
@@ -173,8 +175,12 @@ func _is_using() -> bool:
 func _arc(from: Transform3D, to: Transform3D, height: float) -> Transform3D:
 	var weight: float = smoothstep(0.0, 1.0, _blend)
 	var between: Transform3D = from.interpolate_with(to, weight)
-	between.origin.y += sin(weight * PI) * height
+	between.origin.y += sin(weight * PI) * height * tricks.player.size
 	return between
+
+
+func _is_elsewhere() -> bool:
+	return absf(home.global_position.y - global_position.y) > ELSEWHERE
 
 
 ## Items trail slightly behind when looking around.

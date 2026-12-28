@@ -39,8 +39,8 @@ func _ready() -> void:
 	_show_venom(Progress.has(VENOM_KEY))
 	_joint_home.returned.connect(_on_joint_returned)
 	Party.room.share(self, {&"beer": [], &"joint": []})
-	Events.beer_finished.connect(func() -> void: Party.room.ask(self, &"beer"))
-	Events.joint_finished.connect(func() -> void: Party.room.ask(self, &"joint"))
+	Events.beer_finished.connect(_leave_trace.bind(&"beer"))
+	Events.joint_finished.connect(_leave_trace.bind(&"joint"))
 
 
 ## Rings, ash, and whatever was left in the mug and on the tray.
@@ -124,6 +124,12 @@ func _on_joint_returned() -> void:
 	# A finished one goes into the ash.
 	_joint.visible = not _joint.is_finished()
 	_tray.prompt = "Roll a joint" if _joint.is_finished() else "Take the joint"
+
+
+## What was had in the club leaves none up here.
+func _leave_trace(kind: StringName) -> void:
+	if not Codex.holds(MouseClub.STATE):
+		Party.room.ask(self, kind)
 
 
 ## The traces of everybody's evening end up on the same table.

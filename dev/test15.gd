@@ -382,13 +382,13 @@ func t_swim() -> void:
 	t._bathers[0].at = Vector2.ZERO; await secs(.1); ok(t._bathers[0].swims, "seen in the water")
 # Behind the small door: a room, and somebody in it who looks up at whoever knocks.
 func t_house() -> void:
-	var d = N("SmallDoor"); await secs(.3); ok(not d._home.visible and not d._wizard.visible and not d._light.visible, "nothing drawn behind a shut door")
-	d._door.rotation.y = -1.9; d._out = 1.0; pl.global_position = d.to_global(V3(.5,.02,1.2)); await secs(1.2); ok(d._home.visible and d._figure.visible, "open"); ok(d._figure.robe == &"Coat" and d._figure._parts["Robe_Coat"].visible, "dressed for visitors")
-	ok(d._motion.look.x > .1 and d._motion.look.y < -.2, "looks up at them %s" % d._motion.look); var S: Skeleton3D = d._figure.skeleton; var hat := 0.0; var low := 9.0
+	var d = N("SmallDoor"); await secs(.3); ok(not d._home.visible and not d._wizard.visible and not d._light.visible and not d._upstairs.visible and not d._passage.visible and not d._leaf_shape.disabled, "nothing drawn behind a shut door")
+	d.perform(&"open", [], false); pl.global_position = d.to_global(V3(.1,.02,.45)); await secs(1.6); ok(d._home.visible and d._figure.visible and not d._upstairs.visible, "open"); ok(d._figure.robe == &"Coat" and d._figure._parts["Robe_Coat"].visible, "dressed for visitors")
+	ok(d._motion.look.y < -.2, "looks up at them %s" % d._motion.look); var S: Skeleton3D = d._figure.skeleton; var hat := 0.0; var low := 9.0
 	for b in S.get_bone_count(): var y: float = d.to_local(S.global_transform*S.get_bone_global_pose(b).origin).y; hat = maxf(hat, y); low = minf(low, y)
-	ok(hat < .222 and low > .004, "fits through the door, stands on the floor (%.3f to %.3f)" % [low, hat])
-	d._greet(); await secs(.3); ok(d._motion.gesture != &"" , "waves"); d._speaks = 0.0
-	d._door.rotation.y = 0.0; d._out = 0.0; await secs(.2); ok(not d._wizard.visible, "and shut")
+	ok(hat < .245 and low > .004, "stands on the floor, below the ceiling (%.3f to %.3f)" % [low, hat])
+	ok(d._speaks > 0.0 and d._motion.gesture != &"", "talks with both hands"); ok(not d._leaf_shape.disabled, "still shut for anybody large")
+	pl.global_position = V3(1,.02,2); await secs(6.5); ok(not d._is_open and not d._wizard.visible, "and shut")
 	# the water of the aquarium has a surface of its own to look down on
 	var a = N("Aquarium"); var top: MeshInstance3D = a.get_node("%Top"); ok(top.visible and top.material_override != null and absf(top.global_position.y - top.get_parent().global_position.y) < .5, "surface of the aquarium")
 # Aboard the train nothing that goes by calls to be used, and sitting does not hurry the day.

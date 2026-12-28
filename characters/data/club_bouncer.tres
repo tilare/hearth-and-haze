@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/toad_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"greeting"
+text = "Evening."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"greeting"
+text = "Hold it."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"greeting"
+text = "Name. Never mind."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"greeting"
+text = "Nobody gets past me. Usually they ask first."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"enter"
+text = "Are you on the list? There is no list. Go in."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"enter"
+text = "Any cats on you? Fine. In."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"enter"
+text = "You are taller than the last wizard. In you go."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"enter"
+text = "Hat stays on. House rule. The rule is that hats are good."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"enter"
+text = "Do you have the password? Me neither. In."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"enter"
+text = "I have never turned anybody away. Keep that to yourself."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("1")
+topic = &"enter"
+text = "Age? Several hundred? That will do."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("1")
+topic = &"enter"
+text = "One at a time. There is one of you. Go ahead."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"chat"
+text = "It is open. It was always open. The rope is for atmosphere."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I do not dance. This is me not dancing."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"chat"
+text = "My mother is in there. Do not mention the earpiece."
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The earpiece? It is a hazelnut on a string."
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I bench a walnut."
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("1")
+topic = &"chat"
+text = "If the large tabby asks, this is a cupboard."
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("1")
+topic = &"chat"
+text = "You could just walk past, you know. Everybody does."
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Quiet up here tonight."
+
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Somebody downstairs is using the broom again."
+
+[sub_resource type="Resource" id="l22"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Copy that. Nobody copied. It is a hazelnut."
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "The Bouncer"
+color = Color(0.86, 0.82, 0.92, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.15
+volume_db = -8
+pace = 5.0
+chattiness = 0
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22")])

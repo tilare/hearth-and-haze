@@ -439,6 +439,18 @@ wetness={
 "type": "float",
 "value": 0.0
 }
+club_beat={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+club_warm={
+"type": "color",
+"value": Color(1, 0.3, 0.55, 1)
+}
+club_cool={
+"type": "color",
+"value": Color(0.2, 0.75, 1, 1)
+}
 tub_dome={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)

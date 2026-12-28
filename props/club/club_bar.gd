@@ -1,0 +1,91 @@
+class_name ClubBar
+extends Node3D
+## The bar of the Squeakeasy: beer from an acorn, joints that never run out, and a pipe. All of
+## it is here for whoever comes with empty hands, and stays here when they leave. Everybody has
+## their own, as upstairs.
+
+const POUR_SECONDS: float = 1.7
+const MOVE_SECONDS: float = 0.4
+
+var _busy: bool = false
+
+@onready var _barrel: Interactable = $Barrel
+@onready var _cap: Interactable = $Cap
+@onready var _keeper_use: Interactable = $Keeper/Interactable
+@onready var _keeper: ClubMouse = $Keeper/Mouse
+@onready var _talker: Talker = $Keeper/Talker
+@onready var _mug_home: ItemHome = %MugHome
+@onready var _joint_home: ItemHome = %JointHome
+@onready var _pipe_home: ItemHome = %PipeHome
+@onready var _mug: Tankard = _mug_home.item as Tankard
+@onready var _joint: Joint = _joint_home.item as Joint
+@onready var _pour_spot: Node3D = %PourSpot
+@onready var _tap: BeerTap = %Tap
+
+
+func _ready() -> void:
+	_barrel.interacted.connect(_pour)
+	_cap.interacted.connect(_take_joint)
+	_keeper_use.interacted.connect(_ask)
+	_joint_home.returned.connect(_lay_out_joint)
+	_pipe_home.taken.connect(func() -> void: _talker.say_about(&"pipe"))
+	_lay_out_joint()
+
+
+func live(delta: float) -> void:
+	_keeper.live(Party.nearest_eyes(_keeper.global_position), delta, _talker.mouth)
+
+
+## Whether this belongs here, and stays when its holder leaves.
+func owns(home: ItemHome) -> bool:
+	return home == _mug_home or home == _joint_home or home == _pipe_home
+
+
+func _ask() -> void:
+	if _busy:
+		return
+	if _mug.fill > 0.5:
+		_talker.say_about(&"chat")
+	else:
+		_pour()
+
+
+func _pour() -> void:
+	if _busy:
+		return
+	if _mug.fill > 0.99:
+		_talker.say_about(&"full")
+		return
+	_set_busy(true)
+	_talker.say_about(&"beer")
+	var away: bool = _mug_home.is_away()
+	Events.put_away_requested.emit()
+	if away:
+		await _mug_home.returned
+	_mug_home.interactable.enabled = false
+	var under_tap: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	under_tap.tween_property(_mug, "global_transform", _pour_spot.global_transform, MOVE_SECONDS)
+	await under_tap.finished
+	await _tap.pour(_mug, POUR_SECONDS)
+	_mug_home.request()
+	_set_busy(false)
+
+
+func _take_joint() -> void:
+	if _busy or _joint_home.is_away():
+		return
+	_talker.say_about(&"joint")
+	_joint_home.request()
+
+
+## The next one is always rolled already.
+func _lay_out_joint() -> void:
+	_joint.left = 1.0
+	_joint.visible = true
+
+
+func _set_busy(value: bool) -> void:
+	_busy = value
+	_barrel.enabled = not value
+	_cap.enabled = not value
+	_keeper_use.enabled = not value

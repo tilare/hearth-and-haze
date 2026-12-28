@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://props/mouse_club.tscn" id="club_74"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
@@ -286,6 +287,12 @@ material = ExtResource("unseen_52")
 transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, -5.54218, 0.127, -0.72964)
 operation = 2
 size = Vector3(0.33, 0.258, 0.33)
+material = ExtResource("unseen_52")
+
+[node name="HouseCut2" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, -5.69831, 0.2545, -0.7502)
+operation = 2
+size = Vector3(0.47, 0.515, 0.545)
 material = ExtResource("unseen_52")
 
 [node name="WindowCut" type="CSGBox3D" parent="Shell" unique_id=1712089694]
@@ -909,6 +916,10 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 
 [node name="SmallDoor" type="Node3D" parent="Props" unique_id=198044275 instance=ExtResource("39_qnil1")]
 transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, -5.3984175, 0, -0.7107151)
+
+[node name="MouseClub" parent="Props" node_paths=PackedStringArray("house") instance=ExtResource("club_74")]
+transform = Transform3D(0.13052595, 0, 0.9914449, 0, 1, 0, -0.9914449, 0, 0.13052595, 0, -12, 0)
+house = NodePath("../SmallDoor")
 
 [node name="FloatingCandles" type="Node3D" parent="." unique_id=23155946 groups=["overhead"]]
 

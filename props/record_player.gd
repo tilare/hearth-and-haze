@@ -42,6 +42,8 @@ var _label_material: ShaderMaterial
 
 
 func _ready() -> void:
+	# Nothing of it reaches the club of the mice.
+	Events.club_changed.connect(func(inside: bool) -> void: _music.max_distance = 6.0 if inside else 0.0)
 	_label_material = (%Label as MeshInstance3D).material_override as ShaderMaterial
 	records = RecordLibrary.load_all()
 	var title: String = Progress.recall("record", FIRST_TITLE)

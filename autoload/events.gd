@@ -125,3 +125,6 @@ signal catch_landed(data: CatchData, from: Vector3)
 
 ## Somebody crossing the valley is at their closest: &"dragon" or &"witch".
 signal passer_near(kind: StringName)
+
+## The player went into the club of the mice, or came out of it.
+signal club_changed(inside: bool)

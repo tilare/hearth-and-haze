@@ -8,9 +8,9 @@ func run() -> void:
 	E.remarked.connect(func(x): said.append(x)); E.codex_entry_found.connect(func(e): notes.append(str(e.id)))
 	await secs(.5)
 	if part == "codex":
-		ok(K.entries.size() == 95 and K.pictures().size() == 58 and notes.is_empty(), "58 pictures and 37 notes, nothing found on a fresh start: " + str(notes))
+		ok(K.entries.size() == 99 and K.pictures().size() == 59 and notes.is_empty(), "59 pictures and 40 notes, nothing found on a fresh start: " + str(notes))
 		var ids := {}; for e in K.entries: ids[e.id] = 1
-		ok(ids.size() == 95, "ids unique")
+		ok(ids.size() == 99, "ids unique")
 		var odd := []; for e in K.entries:
 			if e.is_note():
 				var o = K.entry_by_id(e.note_of); if o == null or o.is_note(): odd.append(e.id)
@@ -27,7 +27,7 @@ func run() -> void:
 		for i in main.find_children("*","Interactable",true,false): known.append("used:%s"%i.id)
 		for f in ResourceLoader.list_directory("res://pipeweed"): known.append("packed:"+f.get_basename())
 		for f in ResourceLoader.list_directory("res://records"): known.append("record:"+f.get_basename())
-		var later := 0; var bad := []; known = Array(known); known.append_array(["foretold", "small_door", "danced", "every_dance", "swimwear_on", "train_called", "train_ridden", "portal_opened", "tub_soaked", "tub_splash", "recital", "jam", "constellation:own", "kettle_sang", "every_leaf", "picture", "ward_raised", "fish_kept", "keepsake", "keepsakes_all", "globe_full", "mirror_insult", "dressed", "every_robe", "star_made", "sky_tapped", "egg_answered", "saw:dragon", "saw:witch", "saw:fireworks", "crystal_rung", "ship_blown", "bottle_whale", "land_statue", "land_waved", "land_weather", "eye_rolled", "drain_startled", "mandrake_woken", "teeth_answered", "tuesday_again", "storm_let_go", "storm_fed", "dome_raised", "dome_popped", "dome_full", "cloud_released"])
+		var later := 0; var bad := []; known = Array(known); known.append_array(["club_entered", "bouncer_passed", "club_danced", "size_kept", "foretold", "small_door", "danced", "every_dance", "swimwear_on", "train_called", "train_ridden", "portal_opened", "tub_soaked", "tub_splash", "recital", "jam", "constellation:own", "kettle_sang", "every_leaf", "picture", "ward_raised", "fish_kept", "keepsake", "keepsakes_all", "globe_full", "mirror_insult", "dressed", "every_robe", "star_made", "sky_tapped", "egg_answered", "saw:dragon", "saw:witch", "saw:fireworks", "crystal_rung", "ship_blown", "bottle_whale", "land_statue", "land_waved", "land_weather", "eye_rolled", "drain_startled", "mandrake_woken", "teeth_answered", "tuesday_again", "storm_let_go", "storm_fed", "dome_raised", "dome_popped", "dome_full", "cloud_released"])
 		for d in [["constellation","res://stars/constellations"],["melody","res://lute/melodies"],["sight","res://stars/sights"],["tea","res://tea/leaves"],["caught","res://fishing/catches"]]:
 			for f in ResourceLoader.list_directory(d[1]): known.append(d[0] + ":" + f.get_basename())
 		for e in K.entries:

@@ -13,6 +13,7 @@ const SOBER_SECONDS: float = 2.0
 const WAVE_SECONDS: float = 45.0
 const WAVE_DEPTH: float = 0.18
 const MOST_BEHIND: float = 0.15
+const KEPT_LINE: String = "The Moon Caps are done. Your size is being kept for you at the door."
 ## Effects that shaders read as global uniforms called trip_<name>.
 const SHADER_EFFECTS: Array[StringName] = [&"cosmos", &"breathing", &"geometry", &"flow", &"ripples"]
 
@@ -24,6 +25,16 @@ var strength: float = 0.0
 var afterglow: float = 0.0
 ## Where a trip taken together leads, as Breakthrough.make_plan() has it. Empty when alone.
 var shared_plan: Dictionary = {}
+## Somebody small is where they have to stay small, whatever happens to the trip: in the small
+## house and the club. Set by props/mouse_club.gd.
+var keep_small: bool = false:
+	set(value):
+		if keep_small == value:
+			return
+		keep_small = value
+		if not value and _held_line:
+			Events.remarked.emit(_held_line)
+			_held_line = ""
 
 ## Seconds into the current stage.
 var _elapsed: float = 0.0
@@ -34,6 +45,8 @@ var _peak_reached: float = 0.0
 ## When a trip that several share began, in milliseconds, or 0. A computer that hangs for a
 ## moment catches up with the others.
 var _together_since: int = 0
+## What there is to say about growing back, until one does.
+var _held_line: String = ""
 
 
 func _ready() -> void:
@@ -87,6 +100,8 @@ func is_active() -> bool:
 
 ## Strength of one effect right now, from 0 to 1, including the player's setting.
 func amount(effect: StringName) -> float:
+	if keep_small and effect == &"shrink":
+		return 1.0
 	if not current:
 		return 0.0
 	var peak: float = current.effects.get(effect, 0.0)
@@ -153,6 +168,8 @@ func start_over() -> void:
 	strength = 0.0
 	afterglow = 0.0
 	current = null
+	_held_line = ""
+	keep_small = false
 	_update_shaders()
 
 
@@ -190,7 +207,11 @@ func _finish() -> void:
 	current = null
 	_update_shaders()
 	Events.trip_ended.emit(ended)
-	if not sobered:
+	if keep_small and ended.effects.has(&"shrink"):
+		_held_line = ended.end_line
+		Events.remarked.emit(KEPT_LINE)
+		Events.happened.emit(&"size_kept")
+	elif not sobered:
 		Events.remarked.emit(ended.end_line)
 
 

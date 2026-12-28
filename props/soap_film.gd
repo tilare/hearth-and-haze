@@ -59,12 +59,23 @@ func _hear(hush: float) -> void:
 	_set_buses()
 
 
+## For whoever goes where the outdoors cannot be heard at all: hushed this many times over.
+static func shut_out(who: int, times: float) -> void:
+	if times == _hushes.get(who, 0.0):
+		return
+	if times > 0.0:
+		_hushes[who] = times
+	else:
+		_hushes.erase(who)
+	_set_buses()
+
+
 static func _set_buses() -> void:
 	var hush: float = 0.0
 	for one: float in _hushes.values():
 		hush = maxf(hush, one)
-	_muffle(OUTSIDE_BUS, HUSHED_DB * hush, OPEN_HZ * pow(HUSHED_HZ / OPEN_HZ, hush), hush > 0.001)
-	_muffle(THUNDER_BUS, RUMBLE_DB * hush, OPEN_HZ * pow(RUMBLE_HZ / OPEN_HZ, hush), hush > 0.001)
+	_muffle(OUTSIDE_BUS, HUSHED_DB * hush, OPEN_HZ * pow(HUSHED_HZ / OPEN_HZ, minf(hush, 1.0)), hush > 0.001)
+	_muffle(THUNDER_BUS, RUMBLE_DB * hush, OPEN_HZ * pow(RUMBLE_HZ / OPEN_HZ, minf(hush, 1.0)), hush > 0.001)
 
 
 ## The low-pass filter is the first effect of both buses, in default_bus_layout.tres.

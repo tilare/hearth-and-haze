@@ -1,0 +1,209 @@
+shader_type spatial;
+render_mode cull_disabled, shadows_disabled;
+// A mouse of the club, dancing. There are no bones: the fourth number of the paint tells which part
+// a point belongs to and what it is made of, and every part turns about its joint, as the beat has
+// it. Parts and joints repeat dev/props36/make_clubmice.py.
+#include "res://props/club/club_light.gdshaderinc"
+
+/// Which dance: 0 bounce, 1 two-step, 2 hands up, 3 twist, 4 slow nod, 5 at rest, 6 at the decks,
+/// 7 a cheer, 8 hands folded, waiting for trouble. Between two numbers it is on its way from one to the other.
+instance uniform float dance = 0.0;
+instance uniform float next_dance = 0.0;
+instance uniform float changing = 0.0;
+/// Nobody is exactly on time.
+instance uniform float late = 0.0;
+/// Where the head turns, sideways and up.
+instance uniform vec2 look = vec2(0.0);
+/// How much they mean it.
+instance uniform float zeal = 1.0;
+/// For whoever talks.
+instance uniform float talk = 0.0;
+
+const vec3 NECK = vec3(0.0, 0.60, 0.0);
+const vec2 SHOULDER = vec2(0.150, 0.545);
+const float HIP = 0.20;
+const float ELBOW = 0.125;
+
+varying vec3 own_place;
+varying float shine;
+
+struct Pose {
+	/// Sideways and up, in heights of a mouse.
+	vec2 hips;
+	/// Lean sideways, forward, and turn.
+	vec3 lean;
+	vec3 head;
+	/// Out to the side, forward, bend of the elbow; left and right.
+	vec3 left;
+	vec3 right;
+	/// Feet lifted, left and right.
+	vec2 feet;
+};
+
+Pose blend_pose(Pose a, Pose b, float t) {
+	return Pose(mix(a.hips, b.hips, t), mix(a.lean, b.lean, t), mix(a.head, b.head, t), mix(a.left, b.left, t), mix(a.right, b.right, t), mix(a.feet, b.feet, t));
+}
+
+Pose strike(float which, float b, float zest) {
+	float down = 0.5 + 0.5 * cos(b * TAU);
+	float sway = sin(b * PI);
+	float slow = sin(b * PI * 0.5);
+	Pose p = Pose(vec2(0.0, -0.030 * down), vec3(0.0), vec3(0.0), vec3(0.15, 0.1, 0.3), vec3(0.15, 0.1, 0.3), vec2(0.0));
+	if (which < 0.5) {
+		p.hips = vec2(0.012 * sway, -0.050 * down) * zest;
+		p.lean = vec3(0.05 * sway, 0.06 + 0.06 * down, 0.0) * zest;
+		p.head = vec3(0.06 * sway, 0.22 * down, 0.0) * zest;
+		p.left = vec3(0.25, 0.55 + 0.35 * down * zest, 1.5 - 0.3 * down);
+		p.right = vec3(0.25, 0.55 + 0.35 * (1.0 - down) * zest, 1.5 - 0.3 * down);
+	} else if (which < 1.5) {
+		p.hips = vec2(0.070 * sway, -0.022 * abs(cos(b * PI))) * zest;
+		p.lean = vec3(-0.10 * sway, 0.05, 0.22 * sway) * zest;
+		p.head = vec3(0.10 * sway, 0.08 * down, -0.2 * sway) * zest;
+		p.left = vec3(0.30, 0.25 + 0.75 * sway * zest, 1.0);
+		p.right = vec3(0.30, 0.25 - 0.75 * sway * zest, 1.0);
+		p.feet = max(vec2(-sway, sway), vec2(0.0)) * 0.05 * zest;
+	} else if (which < 2.5) {
+		float hop = abs(sin(b * PI));
+		p.hips = vec2(0.02 * slow, 0.060 * hop - 0.030) * zest;
+		p.lean = vec3(0.07 * slow, -0.05, 0.0);
+		p.head = vec3(0.08 * slow, -0.18, 0.0);
+		p.left = vec3(2.55 + 0.22 * sway, 0.15, 0.25 + 0.3 * down);
+		p.right = vec3(2.55 - 0.22 * sway, 0.15, 0.25 + 0.3 * down);
+		p.feet = vec2(max(hop - 0.5, 0.0)) * 0.10 * zest;
+	} else if (which < 3.5) {
+		p.hips = vec2(0.02 * sway, -0.045 - 0.025 * slow) * zest;
+		p.lean = vec3(0.0, 0.04, 0.62 * sway) * zest;
+		p.head = vec3(0.0, 0.0, -0.62 * sway) * zest;
+		p.left = vec3(0.85, 0.35 + 0.5 * sway, 1.1);
+		p.right = vec3(0.85, 0.35 - 0.5 * sway, 1.1);
+	} else if (which < 4.5) {
+		p.hips = vec2(0.02 * slow, -0.018 * down);
+		p.lean = vec3(0.04 * slow, 0.10, 0.0);
+		p.head = vec3(0.05 * slow, 0.36 * down * zest, 0.0);
+		p.left = vec3(0.20, 0.15, 0.55);
+		p.right = vec3(0.35, 1.15 + 0.25 * down, 1.4);
+	} else if (which < 5.5) {
+		p.hips = vec2(0.012 * slow, -0.008 * down);
+		p.lean = vec3(0.03 * slow, 0.0, 0.0);
+		p.head = vec3(0.04 * slow, 0.07 * down, 0.0);
+		p.left = vec3(0.12, 0.10, 0.35);
+		p.right = vec3(0.12, 0.10, 0.35);
+	} else if (which < 6.5) {
+		float work = sin(b * PI * 0.25);
+		p.hips = vec2(0.02 * slow, -0.030 * down) * zest;
+		p.lean = vec3(0.06 * slow, 0.12, 0.12 * work);
+		p.head = vec3(0.10 * slow, 0.26 * down, -0.1 * work) * zest;
+		p.left = mix(vec3(0.35, 0.80 + 0.10 * sway, 0.75), vec3(1.55, 0.95, 2.15), smoothstep(0.35, 0.7, work));
+		p.right = mix(vec3(0.35, 0.80 - 0.10 * sway, 0.75), vec3(2.7, 0.2, 0.3 + 0.25 * down), smoothstep(-0.55, -0.8, work));
+	} else if (which < 7.5) {
+		float hop = abs(sin(b * PI));
+		p.hips = vec2(0.0, 0.070 * hop - 0.02);
+		p.lean = vec3(0.0, -0.06, 0.0);
+		p.head = vec3(0.10 * sway, -0.15, 0.0);
+		p.left = vec3(2.45 + 0.35 * sin(b * TAU), 0.2, 0.2);
+		p.right = vec3(2.45 - 0.35 * sin(b * TAU), 0.2, 0.2);
+		p.feet = vec2(max(hop - 0.4, 0.0)) * 0.12;
+	} else {
+		p.hips = vec2(0.0, -0.006 * down);
+		p.head = vec3(0.0, 0.05 * down, 0.0);
+		p.left = vec3(-0.42, 0.22, 0.95);
+		p.right = vec3(-0.42, 0.16, 0.95);
+	}
+	return p;
+}
+
+mat3 turn_x(float a) {
+	return mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, cos(a), sin(a)), vec3(0.0, -sin(a), cos(a)));
+}
+
+mat3 turn_y(float a) {
+	return mat3(vec3(cos(a), 0.0, -sin(a)), vec3(0.0, 1.0, 0.0), vec3(sin(a), 0.0, cos(a)));
+}
+
+mat3 turn_z(float a) {
+	return mat3(vec3(cos(a), sin(a), 0.0), vec3(-sin(a), cos(a), 0.0), vec3(0.0, 0.0, 1.0));
+}
+
+void vertex() {
+	own_place = VERTEX;
+	int code = int(COLOR.a / 0.88 * 24.0);
+	int part = code / 3;
+	shine = float(code - part * 3);
+	float b = club_beat.x - late * 0.12;
+	// Without music everybody waits politely.
+	float zest = zeal * (0.45 + 0.65 * club_beat.z);
+	Pose p = strike(floor(dance + 0.5), b, zest);
+	if (changing > 0.0) {
+		p = blend_pose(p, strike(floor(next_dance + 0.5), b, zest), smoothstep(0.0, 1.0, changing));
+	}
+	vec3 v = VERTEX;
+	mat3 all = mat3(1.0);
+	if (part == 4 || part == 5) {
+		// Legs give way below the hips.
+		float share = clamp(v.y / HIP, 0.0, 1.2);
+		float lifted = part == 4 ? p.feet.x : p.feet.y;
+		v.xy += p.hips * smoothstep(0.1, 1.0, share);
+		v.y += lifted * (1.0 - share * 0.6);
+	} else if (part != 7) {
+		if (part == 1) {
+			mat3 head = turn_y(look.x + p.head.z) * turn_x(p.head.y - look.y + talk * 0.05) * turn_z(p.head.x);
+			v = NECK + head * (v - NECK);
+			all = head;
+		} else if (part == 2 || part == 3) {
+			float side = part == 2 ? 1.0 : -1.0;
+			vec3 arm = part == 2 ? p.left : p.right;
+			vec3 joint = vec3(SHOULDER.x * side, SHOULDER.y, 0.0);
+			vec3 q = v - joint;
+			float below = smoothstep(ELBOW - 0.045, ELBOW + 0.045, -q.y);
+			mat3 fore = turn_x(-arm.z * below);
+			vec3 elbow = vec3(0.012 * side, -ELBOW, 0.004);
+			q = mix(q, elbow + fore * (q - elbow), below);
+			mat3 upper = turn_z(arm.x * side) * turn_x(-arm.y);
+			v = joint + upper * q;
+			all = upper * fore;
+		} else if (part == 6) {
+			float along = clamp((-v.z - 0.11) / 0.24, 0.0, 1.0);
+			v.x += sin(b * PI - along * 2.0) * 0.07 * along * zest;
+			v.y += (0.5 + 0.5 * sin(b * PI * 0.5 - along)) * 0.05 * along;
+		}
+		// The upper body leans and turns about the hips.
+		float upper_share = smoothstep(0.12, 0.45, own_place.y);
+		if (part != 0) {
+			upper_share = part == 6 ? 0.0 : 1.0;
+		}
+		mat3 torso = turn_y(p.lean.z * upper_share) * turn_x(p.lean.y * upper_share) * turn_z(p.lean.x * upper_share);
+		vec3 hip = vec3(0.0, HIP, 0.0);
+		v = hip + torso * (v - hip);
+		all = torso * all;
+		v.xy += p.hips;
+	}
+	VERTEX = v;
+	NORMAL = normalize(all * NORMAL);
+}
+
+float soft_noise(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(club_hash(i.xy + i.z * 17.0), club_hash(i.xy + vec2(1.0, 0.0) + i.z * 17.0), f.x);
+	float c = mix(club_hash(i.xy + vec2(0.0, 1.0) + i.z * 17.0), club_hash(i.xy + vec2(1.0) + i.z * 17.0), f.x);
+	float e = mix(club_hash(i.xy + i.z * 17.0 + 17.0), club_hash(i.xy + vec2(1.0, 0.0) + i.z * 17.0 + 17.0), f.x);
+	float g = mix(club_hash(i.xy + vec2(0.0, 1.0) + i.z * 17.0 + 17.0), club_hash(i.xy + vec2(1.0) + i.z * 17.0 + 17.0), f.x);
+	return mix(mix(a, c, f.y), mix(e, g, f.y), f.z);
+}
+
+void fragment() {
+	vec3 paint = max(COLOR.rgb, vec3(0.0));
+	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	if (shine < 0.5) {
+		paint *= 0.82 + 0.36 * soft_noise(own_place * vec3(130.0, 34.0, 130.0));
+		ROUGHNESS = 0.92;
+		SPECULAR = 0.2;
+	} else {
+		ROUGHNESS = 0.16;
+	}
+	ALBEDO = paint;
+	// The lights of the hall catch in the tips of the fur.
+	vec3 rim = club_color(NORMAL.x * 0.5 + 0.5 + club_beat.x * 0.03) * edge * (0.10 + 0.22 * club_beat.z);
+	EMISSION = shine > 1.5 ? paint * 1.5 : rim * (paint + 0.15);
+}

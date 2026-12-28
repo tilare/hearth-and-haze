@@ -57,6 +57,9 @@ func describe() -> Dictionary:
 
 
 func _doing() -> String:
+	# The club is a secret, so this is all anybody hears about it.
+	if Codex.holds(&"in_club"):
+		return "Out. Would not say where"
 	if Codex.holds(&"line_out"):
 		return "Fishing off the balcony"
 	if Codex.holds(&"picture"):

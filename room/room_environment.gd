@@ -22,6 +22,8 @@ const GLOOM: float = 0.42
 
 var _cloud_drift: float = 0.0
 var _seconds: float = 0.0
+## In the club of the mice there is neither sun nor moon.
+var _below: bool = false
 
 @onready var _world: WorldEnvironment = $WorldEnvironment
 @onready var _environment: Environment = _world.environment
@@ -36,6 +38,7 @@ func _ready() -> void:
 	Settings.quality_changed.connect(_apply_quality)
 	Events.lightning_flashed.connect(_on_lightning)
 	Events.meteor_passed.connect(_on_meteor)
+	Events.club_changed.connect(func(inside: bool) -> void: _below = inside)
 	_apply_quality()
 	Settings.changed.connect(func(key: StringName) -> void:
 		if key == &"brightness":
@@ -64,7 +67,7 @@ func _update_lights() -> void:
 
 
 func _aim(light: DirectionalLight3D, at: Vector2) -> void:
-	light.visible = light.light_energy > 0.01
+	light.visible = light.light_energy > 0.01 and not _below
 	light.global_basis = Basis.looking_at(-_direction(at))
 
 

@@ -17,6 +17,8 @@ const float TOWER_RADIUS = 5.75;
 const vec2 BALCONY = vec2(0.0, -5.9);
 const vec2 SHELTER = vec2(2.5, 3.45);
 const float SHELTER_HEIGHT = 2.7;
+/// The club of the mice, far below: how far it reaches, and its height.
+const vec2 CLUB = vec2(2.5, -12.0);
 const vec3 SNOW = vec3(0.80, 0.84, 0.94);
 
 #ifdef TINTED
@@ -212,7 +214,7 @@ void fragment() {
 		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		float facing_up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
 		// Held items stay clean and dry.
-		float outside = step(TOWER_RADIUS, max(length(place.xz), -place.y * 2.0)) * step(0.8, length(VERTEX));
+		float outside = step(TOWER_RADIUS, max(length(place.xz), -place.y * 2.0)) * (1.0 - step(length(place.xz), CLUB.x) * step(abs(place.y - CLUB.y), CLUB.x)) * step(0.8, length(VERTEX));
 		outside *= 1.0 - step(-0.5, place.y) * step(place.y, SHELTER_HEIGHT) * (1.0 - smoothstep(SHELTER.x, SHELTER.y, length(place.xz - BALCONY)));
 		float wet = wetness * outside * (1.0 - snow_cover);
 		ALBEDO *= 1.0 - 0.35 * wet;

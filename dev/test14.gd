@@ -377,6 +377,27 @@ func t_train() -> void:
 	if host: P.leave()
 	else: await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0); ok(N("Railway").buttons == 0, "their own station has no buttons yet")
 	await secs(1.0)
+# In the club of the mice together: one door, one rope, one piece of music, and everybody sees everybody.
+func t_club() -> void:
+	var T = root.get_node("Trips"); var host := role == "host"; if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
+	else: ok(await go_in(), "came in")
+	var d = N("SmallDoor"); var c = N("MouseClub"); var g = P._guests.values()[0]; await step("there"); T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); me().global_position = d.to_global(Vector3(-.09 if host else .01,.012,.24)); await step("small")
+	if host: d._interactable.interact()
+	await both("the door is open for both", func(): return d._is_open and d._door.rotation.y < -1.5, 14.0); me().global_position = d.to_global(Vector3(.02 if host else .10,.266,-.25)); await both("both upstairs", func(): return d.is_upstairs(me().global_position) and d.is_upstairs(g.body.state.eyes) and d._upstairs.visible); ok(T.keep_small, "kept small")
+	if not host: d._bouncer._interactable.interact()
+	await both("the rope opens for both", func(): return d._bouncer.is_open, 14.0); c.bring(me()); await both("down there", func(): return K.holds(&"in_club") and c.is_below(g.body.state.eyes), 14.0); me().global_position = c.to_global(Vector3(-.2 if host else .2,.004,.05)); await secs(1.0)
+	ok(g.body.state.size < .1 and c.to_local(g.body.state.feet).distance_to(Vector3(.2 if host else -.2,0,.05)) < .05, "one sees the other on the floor %s" % c.to_local(g.body.state.feet)); await both("the same music", func(): return share_now("song", c._beat.track.title))
+	mark(role + "at74", "%f" % c._beat._now().y); var mine: float = c._beat._now().y; await marked(("v1" if host else "host") + "at74"); ok(absf(float(FileAccess.get_file_as_string(board + ("v1" if host else "host") + "at74")) - mine) < 1.5, "at the same place in it"); var was: String = c._beat.track.title
+	if not host: c.ask_for_next()
+	await both("the next one for both", func(): return c._beat.track.title != was); if host: c._bar._barrel.interact()
+	await both("a beer in the hand of one", func(): return c._bar._mug.held if host else g.body.state.held != null and g.body.state.held.item.get_script().get_global_name() == &"Tankard", 14.0); ok(host or not c._bar._mug.held, "everybody has their own")
+	if not host: me().respawn(); await secs(3.0)
+	await both("one is home, one stays", func(): return K.holds(&"in_club") == host); if host: ok(c._hall.visible and d._is_open, "the door waits"); me().respawn(); E74().put_away_requested.emit()
+	await secs(1.0); await both("the door closes behind the last", func(): return not d._is_open, 20.0); await step("done")
+	if host: P.leave()
+	else: await until(func(): return P.stage == P.Stage.ALONE and not P._veil.visible, 25.0)
+	await secs(1.0)
+func E74() -> Node: return root.get_node("Events")
 func share_now(name: String, text: String) -> bool:
 	mark(role + name, text); var f: String = board + ("v1" if role == "host" else "host") + name; return FileAccess.file_exists(f) and FileAccess.get_file_as_string(f) == text
 func all3(name: String, test: Callable, patience := 12.0) -> void:

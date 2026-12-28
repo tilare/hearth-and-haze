@@ -59,6 +59,8 @@ const TINY_FROM: float = 0.75
 const SHRINK_RATE: float = 2.6
 ## How slim the body gets. Slimmer than that, and it would slip through gaps nobody has checked.
 const TINY_RADIUS: float = 0.05
+## In the small house and the club, where all is known, somebody tiny is as slim as they look.
+const SLIM_RADIUS: float = 0.028
 ## How far growing may push somebody aside, in one frame.
 const SHOVES: Array[float] = [0.015, 0.04]
 const CROUCH_RATE: float = 9.0
@@ -93,6 +95,8 @@ var spring: float = 1.0
 
 ## Size compared to a sober wizard.
 var size: float = 1.0
+## Set where the ways are narrow, see SLIM_RADIUS.
+var slim: bool = false
 ## Height of the water the feet are in, set by whatever holds the water.
 var water_level: float = -INF
 
@@ -420,6 +424,12 @@ func respawn() -> void:
 	reset_physics_interpolation()
 
 
+## Somewhere else at once, unnoticed: speed, look and what is in the hand stay as they are.
+func shift(way: Vector3) -> void:
+	global_position += way
+	reset_physics_interpolation()
+
+
 func _start_move(new_state: State) -> void:
 	state = new_state
 	_blend = 0.0
@@ -605,7 +615,11 @@ func _update_size(delta: float) -> void:
 
 
 func _radius_for(some_size: float) -> float:
-	return remap(some_size, TINY_SIZE, 1.0, TINY_RADIUS, _usual_radius)
+	return remap(some_size, TINY_SIZE, 1.0, _least_radius(), _usual_radius)
+
+
+func _least_radius() -> float:
+	return SLIM_RADIUS if slim else TINY_RADIUS
 
 
 func _update_height() -> void:
@@ -639,7 +653,7 @@ func _is_shoved_aside(height: float) -> bool:
 
 ## The size that fits the body as it is.
 func _size_of_body(stature: float) -> float:
-	var by_radius: float = remap(_capsule.radius, TINY_RADIUS, _usual_radius, TINY_SIZE, 1.0)
+	var by_radius: float = remap(_capsule.radius, _least_radius(), _usual_radius, TINY_SIZE, 1.0)
 	return maxf(minf(by_radius, _capsule.height / stature), TINY_SIZE)
 
 

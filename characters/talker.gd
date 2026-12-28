@@ -37,6 +37,8 @@ const TEXT_DISTANCE: Vector2 = Vector2(0.7, 5.0)
 
 ## Speaks to the player alone, even in company.
 @export var is_private: bool = false
+## How far away they can be heard, in meters. Mice have small voices.
+@export var earshot: float = EARSHOT
 
 ## Off while the character is not there.
 var present: bool = true
@@ -72,6 +74,10 @@ func _ready() -> void:
 	_label.modulate = character.color
 	_voice.stream = character.mumbles
 	_voice.volume_db = character.volume_db
+	# A small voice is a small voice from close by as well.
+	if earshot < EARSHOT:
+		_voice.unit_size *= earshot / EARSHOT
+		_voice.max_db = minf(_voice.max_db, character.volume_db + 3.0)
 	_idle_in = randf_range(idle_gap.x, idle_gap.y) * 0.6
 	Codex.moment_passed.connect(_on_moment_passed)
 	Events.reading_changed.connect(func(reading: bool) -> void: _busy_player = reading)
@@ -149,13 +155,13 @@ func is_room_quiet(seconds: float) -> bool:
 
 func can_be_heard() -> bool:
 	return present and not _busy_player and not _player_adrift \
-			and global_position.distance_to(_camera().global_position) < EARSHOT
+			and global_position.distance_to(_camera().global_position) < earshot
 
 
 ## Whether any wizard at all is near enough.
 func has_listeners() -> bool:
 	return can_be_heard() or present and Party.guests().any(func(guest: Guest) -> bool:
-		return is_instance_valid(guest) and guest.body.state.eyes.distance_to(global_position) < EARSHOT)
+		return is_instance_valid(guest) and guest.body.state.eyes.distance_to(global_position) < earshot)
 
 
 func _speak(delta: float) -> void:
@@ -281,9 +287,15 @@ func _lay_out(text: String) -> void:
 func _place_label() -> void:
 	var camera: Camera3D = _camera()
 	var distance: float = global_position.distance_to(camera.global_position)
-	var size: float = TEXT_SCALE * clampf(distance, TEXT_DISTANCE.x, TEXT_DISTANCE.y) / _label.pixel_size * Settings.text_size
+	var size: float = TEXT_SCALE * clampf(distance, TEXT_DISTANCE.x * _nearness(), TEXT_DISTANCE.y) / _label.pixel_size * Settings.text_size
 	_label.outline_size = BACKED_OUTLINE if Settings.text_backing else OUTLINE
 	_label.global_transform = Transform3D(camera.global_basis.orthonormalized().scaled(Vector3.ONE * size), global_position)
+
+
+## Whoever is tiny reads from as near as they talk.
+func _nearness() -> float:
+	var player: Player = Party.own_player()
+	return player.size if player else 1.0
 
 
 func _set_alpha(alpha: float) -> void:

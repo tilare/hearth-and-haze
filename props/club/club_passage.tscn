@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/club/club_passage.gd" id="1_club_passage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_passage.res" id="2_club_passage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_passage_lights.res" id="3_club_passage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_curtain.res" id="4_club_curtain"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.158, 0.02, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.03, 0.2, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.158, 0.2, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.158, 0.2, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(0.028, 0.2, 0.225)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.028, 0.025, 0.09)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(0.028, 0.025, 0.09)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(0.158, 0.03, 0.46)
+
+[node name="ClubPassage" type="Node3D"]
+script = ExtResource("1_club_passage")
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_club_passage")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Lights" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_club_passage")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Curtain" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_club_curtain")
+extra_cull_margin = 0.05
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Ground" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.001, -0.01, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Back" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.065, 0.1, 0)
+shape = SubResource("BoxShape3D_2")
+
+[node name="EndIn" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.001, 0.1, 0.215)
+shape = SubResource("BoxShape3D_3")
+
+[node name="EndOut" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.001, 0.1, -0.215)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Middle" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.064, 0.1, 0)
+shape = SubResource("BoxShape3D_5")
+
+[node name="LintelIn" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.064, 0.1875, 0.155)
+shape = SubResource("BoxShape3D_6")
+
+[node name="LintelOut" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.064, 0.1875, -0.155)
+shape = SubResource("BoxShape3D_7")
+
+[node name="Top" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.001, 0.215, 0)
+shape = SubResource("BoxShape3D_8")

@@ -6,6 +6,9 @@ cutoff_hz = 20000.0
 [sub_resource type="AudioEffectLowPassFilter" id="thunder_filter"]
 cutoff_hz = 20000.0
 
+[sub_resource type="AudioEffectLowPassFilter" id="club_filter"]
+cutoff_hz = 120.0
+
 [resource]
 bus/1/name = &"Music"
 bus/1/solo = false
@@ -47,3 +50,11 @@ bus/6/volume_db = 0.0
 bus/6/send = &"Ambience"
 bus/6/effect/0/effect = SubResource("thunder_filter")
 bus/6/effect/0/enabled = false
+bus/7/name = &"Club"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = -60.0
+bus/7/send = &"Music"
+bus/7/effect/0/effect = SubResource("club_filter")
+bus/7/effect/0/enabled = true

@@ -107,6 +107,10 @@ BOOK = [
  ('moving_pictures', 'The Restless Bedsheet', 'A lamp hangs from a beam that would rather be a window. Pull the cord.', 'Small people in a bright rectangle did things all evening. The Wizard did none of them, and felt very well informed.', 'picture', {}),
  ('danced', 'Dancing', 'The floor has been walked on for years. It wonders whether that is all.', 'Nobody had asked. The candles kept time, the rug kept quiet, and the robe arrived everywhere half a beat late.', 'danced', {}),
   ('every_dance', 'Has danced every dance there is. The knees have asked for a meeting.', 'every_dance', {}),
+ ('squeakeasy', 'The Squeakeasy', 'The smallest householder in the tower complains about the noise from above. There is nothing above. Go and agree with them.', 'The Wizard came home at an unreasonable hour with a button in one ear, and said that nobody had been there. I have not asked who nobody was.', 'club_entered', {}),
+  ('bouncer_passed', 'The large one at the door let The Wizard in. It lets everybody in. This is a secret.', 'bouncer_passed', {}),
+  ('club_danced', 'Danced on a floor made of missing buttons. Recognized several.', 'club_danced', {}),
+  ('size_kept', 'The mushrooms wore off. The Wizard did not, out of politeness to the ceiling.', 'size_kept', {}),
 ]]
 for f in glob.glob('*.tres'): os.remove(f)
 q = lambda s: json.dumps(s, ensure_ascii=False); pictures = notes = 0

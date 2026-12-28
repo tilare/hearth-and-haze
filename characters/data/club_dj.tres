@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reflection_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"chat"
+text = "This one is called Untitled Nine. So was the last one."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I do not take requests. I take suggestions, and then I am hurt."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Left button is bass. Right button is a button."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I was classically trained. On a wheel."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Do you feel that? That is the floor. It is made of coats."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"chat"
+text = "You are the one with the lute! We sample you. All the time."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I have two records and I have never known which is which."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Keep dancing. If you stop I have to look at you."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"danced"
+text = "Yes! The tall one! Look at the tall one!"
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"danced"
+text = "That is not a dance, but it is certainly something. More."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("1")
+topic = &"danced"
+text = "Somebody give that wizard some room."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Make some noise! Quieter than that. There is a cat."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"idle"
+text = "This next one goes out to whoever owns the broom."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Is everybody here? Nobody count."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Hands up! Both kinds!"
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "DJ Whiskers"
+color = Color(1, 0.82, 0.55, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.75
+volume_db = -4
+pace = 8.0
+chattiness = 0.3
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15")])

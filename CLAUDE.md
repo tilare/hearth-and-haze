@@ -70,6 +70,7 @@ The original brief was deleted by the user; the decisions below replace it.
    - By request: the self-turning book writes a novel about The Wizard in place of riddles (50 in `TECHNICAL.md`), on a new lectern the user chose from three (tree, lectern, **a mix of both**): **built, waiting for feedback**
    - By request: the chessboard can be played in company (25 in `TECHNICAL.md`): both seated, a break by getting up, never saved, the Immortal Game returns once the host is alone; not wanted: playing alone, draws by agreement: **built, waiting for feedback**
    - By request: no lining through the robe of whoever sits with folded legs (32 in `TECHNICAL.md`): **built, waiting for feedback**; then the ragged strip on the Coat, black slits at the wrists of whoever sits, and the crease between arm and hand in all clothes, also on the own hands: **built, waiting for feedback**
+   - By request: a secret nightclub of mice above the small house (51 in `TECHNICAL.md`; keep it a secret in patch notes, too), in three stages, each waiting for feedback. Decided: Moon Caps are kept until one is back in the room; Q dances stay at 104; the YouTube video becomes part of the light show; beer and weed are to be had in there; the thing taken there takes over from the caps and carries on at full size upstairs, its name and look are open (show pictures of candidates; declined: Velvet Hearts, Glow Crumbs, Mollywort, Disco Biscuits, Unicorn Salt, Pixie Presses, Cupid's Chalk). Stage 1, the place: **built, waiting for feedback**; stage 2 booth with YouTube, stage 3 the thing
    - Addons were looked into on 2026-12-27: none are needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat). Offered, undecided: a soft stone echo for the tower with Godot's own reverb
    - Declined by the user, do not build: room sounds, replacing weak sounds, more records, turning the telescope's face around
 
@@ -108,6 +109,7 @@ Run from Git Bash. They use a temporary save in `dev/isolated/`, never the real 
 - `bash dev/dn.sh <robe> <dances>` strips of dances into `dev/a.jpg`, with `ACT=back` or `front` gestures (49 in `TECHNICAL.md`)
 - The Grimoire (16 in `TECHNICAL.md`): `python dev/book69.py` writes all its words, `bash dev/pics69.sh [names]` photographs its pictures, `bash dev/made36.sh book` tabs and quill; pictures with `SHOT=shot69`: `book69 <time> <chapter>`, `fresh69 <time>`, `odd69 <sit|tiny|mirror>`
 - The self-turning book (50 in `TECHNICAL.md`): `python dev/chronicle70.py` writes all its words, `bash dev/made36.sh lectern` and `python dev/lectern70.py` model and scenes; pictures with `SHOT=shot70`
+- The club (51 in `TECHNICAL.md`): `bash dev/made36.sh club clubmice house`, `python dev/club74.py` the scenes, `python dev/words74.py` its words, `dev/club_music74.py` its music; pictures with `SHOT=shot74`
 - Chess (25 in `TECHNICAL.md`): `bash dev/pair.sh chess`, `bash dev/some.sh test15 chessrules`, model `bash dev/made36.sh chess`, pictures with `SHOT=shot71`
 - `python dev/doc.py`: rewrites `TECHNICAL_REFERENCE.md` and checks both documents (`--check` only checks; last step of `tests.sh`).
 - `node dev/smoke.js` bakes the smoke volumes, `bash dev/smoke.sh [time]` photographs every shape. `python crop.py out.jpg <columns> <name:x:y:w>` cuts details out of screenshots.
@@ -166,6 +168,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Fishing | The cast opens a portal to a world of water off the balcony, where everything is pulled out. Rod in hand or left in its holder; nothing escapes; rarely fish. Fish go to the aquarium, eight keepsakes stay in the room, the rest goes back |
 | Hot tub | On an open round terrace west of the balcony, wood-fired, warm from the start; one walks around in it and sits only in marked places; no feet shown; stove by wand; pipe, beer and rod work in it |
 | Aquarium | Glass globe on a brass stand where the trapdoor was; fish pretty and natural with a hint of personality, never funny characters with expressive faces |
+| Club | A secret of the mice, reached only while small; the bouncer refuses nobody; beer, joints and pipe at its bar; no strobe |
 | Mirror | Standing by the orb with hat and cloak; always as large as the player, also on Moon Caps; E gives a line, no menus; dry insults, one line in four |
 | Wizard's body | Slim, long face, huge amber eyes, full white beard, thin limbs; four robes (never checkered); smooth, not faceted; touches whatever he sits on |
 | Mirror's cost | Only subtle losses; nothing drawn while it cannot be seen |
