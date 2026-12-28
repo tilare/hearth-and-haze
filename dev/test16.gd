@@ -16,7 +16,7 @@ func walk74(frame: Node3D, to: Vector3, most := 6.0, near := .022) -> bool:
 		if Vector2(pl.global_position.x-goal.x, pl.global_position.z-goal.z).length() < near and absf(pl.global_position.y-goal.y) < .06: Input.action_release("move_forward"); return true
 		if absf(pl.global_position.y-goal.y) > 5: Input.action_release("move_forward"); return true
 	Input.action_release("move_forward"); print("STUCK at ", frame.to_local(pl.global_position), " on the way to ", to); return false
-const UP74 := [Vector3(-.04,.01,.05), Vector3(-.04,.01,-.10), Vector3(.02,.01,-.38), Vector3(-.13,.01,-.40), Vector3(-.205,.01,-.45), Vector3(-.205,.01,-.51), Vector3(.17,.262,-.51), Vector3(.185,.262,-.40), Vector3(.08,.262,-.30), Vector3(-.03,.262,-.17)]
+const UP74 := [Vector3(-.04,.01,.05), Vector3(-.04,.01,-.10), Vector3(-.05,.01,-.28), Vector3(-.177,.01,-.355), Vector3(-.177,.062,-.51), Vector3(.17,.262,-.51), Vector3(.185,.262,-.40), Vector3(.08,.262,-.30), Vector3(-.03,.262,-.17)]
 func in74() -> bool:
 	pl.global_position = H().to_global(Vector3(-.04,.02,.26)); pl.reset_physics_interpolation(); await secs(.2); H()._interactable.interact(); await secs(2.6)
 	for p in UP74: if not await walk74(H(), p): return false
@@ -71,7 +71,7 @@ func t_clubwalls() -> void:
 			var p: Vector3 = c.to_local(pl.global_position); if h.holds(pl.global_position): continue
 			if absf(p.x) > 1.45 or absf(p.z) > 1.1 or p.y < -.02 or p.y > .7: out.append([place, d, p])
 	ok(out.is_empty(), "nobody leaves the club through a wall %s" % str(out.slice(0,4))); out.clear()
-	for place in [V3(-.04,.012,-.1), V3(.05,.012,-.42), V3(-.2,.012,-.4), V3(.185,.266,-.35), V3(-.02,.266,-.2), V3(0,.266,-.42)]:
+	for place in [V3(-.04,.012,-.1), V3(.05,.012,-.42), V3(-.18,.012,-.355), V3(-.18,.066,-.51), V3(.13,.012,-.40), V3(.185,.266,-.35), V3(-.02,.266,-.2), V3(0,.266,-.42)]:
 		for d in 12:
 			pl.global_position = h.to_global(place); pl.velocity = V3(0,0,0); pl.reset_physics_interpolation(); pl.get_node("Head").rotation.y = d*TAU/12 + .1; Input.action_press("move_forward"); if d % 2: Input.action_press("jump")
 			await secs(2.4); for k in ["move_forward","jump"]: Input.action_release(k)
@@ -87,7 +87,7 @@ func t_clubmusic() -> void:
 	pl.respawn(); await secs(4.0); ok(not K.holds("in_club") and pl.size < .1 and AudioServer.get_bus_volume_db(bus) > -1 and b.nearness < .001, "nothing of it is left behind")
 # Everything in house and club can be looked at and used by somebody of that size.
 func t_clubreach() -> void:
-	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.09,.09,-.95)], "club_booth": [c,V3(.352,.09,-.95)], "club_barkeep": [c,V3(.89,.004,-.02)], "club_barrel": [c,V3(.89,.004,.12)], "club_mug": [c,V3(.89,.004,.0)], "club_joints": [c,V3(.89,.004,-.20)], "club_pipe": [c,V3(.89,.004,.37)], "small_neighbor": [H(),V3(.0,.012,-.1)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
+	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.09,.09,-.95)], "club_booth": [c,V3(.352,.09,-.95)], "club_barkeep": [c,V3(.89,.004,-.02)], "club_barrel": [c,V3(.89,.004,.12)], "club_mug": [c,V3(.89,.004,.0)], "club_joints": [c,V3(.89,.004,-.20)], "club_pipe": [c,V3(.89,.004,.37)], "small_neighbor": [H(),V3(.0,.012,-.1)], "smaller_door": [H(),V3(.045,.012,-.36)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
 	for i in 6: from["club_seat_%d" % (i+1)] = [c, c.to_local(c.get_node("Seat%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	H().perform(&"open", [], false)
 	for id in from:

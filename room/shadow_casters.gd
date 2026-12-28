@@ -8,6 +8,8 @@ extends Node
 ## Layers that only lamps look at. Every camera that sees layer 1 also sees these.
 const LARGE_LAYER: int = 1 << 10
 const STILL_LAYER: int = 1 << 11
+## What stands in the small house. Only its own lamp looks at it, and everything there is small.
+const HOUSE_LAYER: int = 1 << 12
 const ROOM_LAYER: int = 1
 const ROOF_LAYER: int = 1 << 2
 ## Longest side in meters. Smaller things throw no shadow at all.
@@ -36,7 +38,7 @@ func _ready() -> void:
 
 
 func _sort(thing: GeometryInstance3D) -> void:
-	if thing.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+	if thing.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or thing.layers & HOUSE_LAYER:
 		return
 	var sides: Vector3 = thing.get_aabb().size * thing.global_basis.get_scale()
 	var size: float = maxf(maxf(sides.x, sides.y), sides.z)

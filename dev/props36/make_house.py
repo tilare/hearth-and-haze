@@ -111,91 +111,9 @@ class At:
     def __init__(s,T,o,yaw=0): s.T=T; s.o=V(*o); s.R=rot(0,yaw,0)
     def put(s,m,p,pos=(0,0,0),r=None,k=1.0,tint=None):
         R=np.eye(3) if r is None else (rot(*r) if not isinstance(r,np.ndarray) else r); return s.T.put(m,p,s.R@V(*pos)+s.o,s.R@R,k,tint)
-# the measures of the house, repeated in dev/house74.py: half widths, where it widens behind the plaster, its back,
-# the upper floor and its ceiling, the stairs from foot to top
-SLIM,WIDE,PLASTER,BACK,UP,TOP=.158,.225,-.030,-.565,.262,.500; FOOT,HEAD=-.190,.155; STAIR_Z=-.510; LOW=.007; HOLE=-.105
-def inside():
-    # The ground floor, only drawn while the door is open. In front of the plaster it is x +-.158 and up to z .115,
-    # behind it x +-.225 and back to z -.565
-    T=Hero('house_inside',group='inside'); wall=lambda s:grain('d9a866',34,.24,s); mid=lambda x0,x1,y0,y1,z0,z1,s,t,b=.2,n=9:T.put(P,*soft_(x0,x1,y0,y1,z0,z1,s,b,n,.15),tint=t)
-    mid(-.236,.236,0,.262,-.581,BACK,1,wall(1))
-    for s in(-1,1):
-        x=sorted((s*SLIM,s*.172)); mid(*x,0,.262,PLASTER,.115,s+3,wall(3+s)); x=sorted((s*WIDE,s*.239)); mid(*x,0,.262,-.575,PLASTER,s+5,wall(5+s)); x=sorted((s*(SLIM+.002),s*.236)); mid(*x,0,.262,PLASTER,PLASTER+.012,s+7,wall(7+s),.2,6)
-    mid(-.170,.170,.250,.262,PLASTER-.004,.125,6,grain('8a5a36',40,.3))
-    for i in range(16): x=-.2100+i*.028; front=abs(x)<.150; z0,z1=(-.565,.128) if front else (-.565,PLASTER); T.put(P,stone((.0274,.007,z1-z0),i+300,6,.45,.3),(x,.0035,(z0+z1)/2),tint=long(('7a4c2e','8a5836','6e4429')[i%3],2,.4,i))
-    for i,z in enumerate((-.425,-.330,-.235,-.140)): beam(T,(-.229,.243,z),(.229,.243,z),.016,.018,seed=310+i,bow=0)
-    for i,z in enumerate((-.035,.050)): beam(T,(-.162,.243,z),(.162,.243,z),.016,.018,seed=316+i,bow=0)
-    # wainscot, with a rail
-    def panel(a,b,nx,s,skip=lambda t:False):
-        a,b=V(*a),V(*b); L=np.linalg.norm(b-a); n=int(L/.0212); u=(b-a)/L; R=np.stack([u,V(0,1,0),np.cross(u,V(0,1,0))],1)
-        for i in range(n):
-            c=a+u*(i+.5)*L/n
-            if not skip(c): T.put(P,stone((L/n*.96,.074,.006),i+s,5,.5,.3),c+V(0,.042,0),R,tint=long('6b3a5e',1,.3,i))
-        T.put(P,block((L,.006,.009),1.3),(a+b)/2+V(0,.081,0),R,tint=long('4d2f1e',0))
-    for s in(-1,1): panel((s*(SLIM-.002),0,PLASTER+.002),(s*(SLIM-.002),0,.112),0,320+s); panel((s*(WIDE-.002),0,-.460 if s<0 else -.462),(s*(WIDE-.002),0,PLASTER),0,340+s,lambda c,s=s:s>0 and -.31<c[2]<-.17); panel((s*(SLIM+.004),0,PLASTER-.003),(s*(WIDE-.004),0,PLASTER-.003),0,360+s)
-    # hearth in the right wall, warming the whole back room
-    H_=At(T,(WIDE+.001,0,-.240),-90); hx=0
-    for r in range(5):
-        for s in(-1,1): H_.put(P,stone((.026,.0215,.040),r*2+s+360,5,.7,.8),(s*.040,.018+r*.0205,.020),tint=grain(STONES[(r+s)%5],90,.4,r))
-    for i in range(7): a=math.radians(-66+i*22); H_.put(P,stone((.0185,.024,.040),i+380,5,.6,.7),(math.sin(a)*.040,.098+math.cos(a)*.022,.022),(0,0,-math.degrees(a)*.8),tint=grain(STONES[i%5],90,.4,i))
-    q,c=soft_(-.030,.030,.004,.100,.000,.008,395,.2,5,.2); H_.put(P,q,c,tint=flat('1c1412')); H_.put(P,stone((.118,.010,.062),396,7,.6,.5),(0,.009,.040),tint=grain('8a7f86',80,.3))
-    for i,(a,y) in enumerate(((14,.0195),(-18,.0195),(4,.0275))): H_.put(P,lathe([(0,-.020),(.0045,-.020),(.0050,0),(.0045,.020),(0,.020)],0,12),((i-1)*.004,y,.024),(0,a,90),tint=grain('5a3826',120,.5,i))
-    H_.put('ember',ball(.018,(1,.28,.6),18,8),(0,.0165,.024)); H_.put(P,stone((.136,.010,.052),397,7,.5,.4),(0,.130,.024),tint=long('5a3520',0)); q,c=soft_(-.045,.045,.134,.252,.000,.030,398,.25,7,.4); H_.put(P,q,c,tint=grain('c79a62',36,.3))
-    # on the mantel: a clock, a candle, a thimble; above it the portrait of the upstairs neighbor, as they know them
-    H_.put(P,stone((.022,.024,.012),399,6,.8,.2),(-.044,.147,.030),tint=long('7a4a2c',1)); H_.put(P,lathe([(0,.002),(.0075,.002),(.008,0),(0,0)],0,20),(-.044,.148,.0360),(90,0,0),tint=flat('f0e4c6')); H_.put('ink',rope([(-.044,.148,.0388),(-.044,.1535,.0388)],.0006)); H_.put('ink',rope([(-.044,.148,.0388),(-.040,.148,.0388)],.0006))
-    H_.put('wax',lathe([(0,0),(.0032,0),(.0030,.014),(0,.014)],0,12),(.050,.136,.034)); H_.put(GLOW,ball(.0020,(1,1.9,1),10,8),(.050,.154,.034)); H_.put('brass',lathe([(0,0),(.0080,0),(.0082,.002),(0,.002)],0,18),(.050,.135,.034))
-    H_.put('iron',shell([(.0060,0),(.0066,.001),(.0056,.012),(.0050,.0135),(.0050,.012),(.0058,.001)],0,18),(.026,.135,.036),tint=2.2)
-    fr=[(-.033,-.026),(.033,-.026),(.033,.026),(-.033,.026)]; o=V(0,.190,.0330)
-    for a,b in zip(fr,fr[1:]+fr[:1]): H_.put('brass',rope([o+V(a[0],a[1],.001),o+V(b[0],b[1],.001)],.0032))
-    H_.put(P,plate(fr,.0016,.0003),o,tint=lambda p:mix(np.tile(col('5a6f78'),(len(p),1)),col('7a4c2e'),(p[:,1]<-.010)*1.))
-    for s in(-1,1): H_.put(P,ball(.5,(.013,.034,.004),16,10),o+V(s*.011,.006,.0018),tint=flat('6b3d22')); H_.put(P,ball(.5,(.020,.012,.005),16,8),o+V(s*.014,-.012,.0022),tint=flat('7d4a2b')); H_.put(P,ball(.5,(.015,.005,.005),12,6),o+V(s*.011,.022,.0020),tint=flat('6a3a96'))
-    # stairs all along the back wall, worn in the middle by an unreasonable number of feet
-    N=13; run=(HEAD-FOOT)/N; rise=(UP-LOW)/N
-    for i in range(N):
-        x=FOOT+(i+.5)*run; y=LOW+(i+1)*rise-.003; q=stone((run*1.16,.006,.094),i+400,6,.6,.35); q.v[:,1]-=.0011*np.exp(-(q.v[:,2]/.022)**2)*(q.v[:,1]>0); T.put(P,q,(x,y-.0012*(i<N-1),STAIR_Z-.003),tint=long('8a5836',2,.4,i)); T.put(P,stone((.004,rise,.092),i+600,4,.4,.3),(x-run/2+.003,y-rise/2,STAIR_Z-.003),tint=long('6e4429',2,.3,i))
-        q,c=soft_(x-run/2,x+run/2,.004,y-.002,-.4630,-.4570,i+410,.3,6,.2); T.put(P,q,c,tint=long('6b3a5e',1,.3,i))
-    for i in range(0,N+1,2): x=FOOT+i*run; y=LOW+i*rise; T.put(P,rope([(x,y,-.4600),(x,y+.058,-.4600)],lambda t:.0024+.0010*math.sin(t*math.pi*3)**2,14),tint=flat('4d2f1e')) if y+.058<.25 or x>HOLE else None
-    T.put(P,rope([(FOOT-.004,LOW+.058,-.460),(0,LOW+.058+(0-FOOT)*rise/run,-.460),(HEAD-.02,UP+.040,-.460)],.0038,20),tint=flat('5a3520')); T.put('brass',ball(.0056,(1,1,1),14,10),(FOOT-.004,LOW+.063,-.460))
-    # under them the door of somebody even smaller
-    dx=.055; dz=-.4565; ol=[(-.0125,0),(.0125,0)]+[(math.cos(t)*.0125,.030+math.sin(t)*.0125) for t in np.linspace(0,math.pi,14)]
-    T.put(P,plate(ol,.003,.0008),(dx,.008,dz),tint=long('b6403c',1,.3)); T.put(P,rope([(dx-.0145,.007,dz+.001),(dx-.0145,.038,dz+.001),(dx-.0100,.0490,dz+.001),(dx,.0528,dz+.001),(dx+.0100,.0490,dz+.001),(dx+.0145,.038,dz+.001),(dx+.0145,.007,dz+.001)],.0022,30),tint=flat('4d2f1e')); T.put('brass',ball(.0015),(dx+.008,.026,dz+.004)); T.put(GLOW,lathe([(0,.0012),(.0034,.0012),(.0034,0),(0,0)],0,16),(dx,.040,dz+.0028),(90,0,0)); T.put(P,block((.024,.0016,.010),1.2),(dx,.0082,dz+.010),tint=flat('c9a55c'))
-    # rug, armchair by the fire, a table that was a spool of thread
-    T.put(P,lathe([(0,.0018),(.060,.0018),(.0630,.0006),(.0625,0),(0,0)],0,48),(-.030,.0070,-.260),tint=flat('6a3a72'))
-    for i,h in enumerate(('9a3a4c','e0c07a','3f6f78','e0c07a')):
-        a,b=i*.0126+(.0 if i else 0),(i+1)*.0126-.0003; T.put(P,lathe([(a,.0021),(a+.0006,.0025),(b-.0006,.0025),(b,.0021)],0,48),(-.030,.0070,-.260),tint=grain(h,300,.35,i))
-    A=V(.105,.007,-.350); R=rot(0,38,0); st=lambda m,q,p,r=(0,0,0),tint=None:T.put(m,q,A+R@V(*p),R@rot(*r),tint=tint); vel=grain('8e3247',60,.3)
-    st(P,stone((.058,.020,.050),430,7,.95,.4),(0,.024,0),tint=vel); st(P,stone((.060,.070,.018),431,8,.95,.4),(0,.052,-.022),(-9,0,0),tint=vel); [st(P,stone((.014,.034,.052),432+s,7,.95,.4),(s*.031,.034,.002),tint=vel) for s in(-1,1)]; st(P,stone((.044,.012,.040),434,7,.95,.4),(0,.038,.004),tint=grain('d59a4a',60,.3))
-    for sx in(-1,1):
-        for sz in(-1,1): st(P,lathe([(0,0),(.0030,0),(.0042,.012),(0,.014)],0,12),(sx*.024,.001,sz*.018),tint=flat('4d2f1e'))
-    B=V(.118,.007,.050); T.put(P,lathe([(0,0),(.021,0),(.0215,.004),(.012,.008),(.011,.012),(.011,.032),(.012,.036),(.0215,.040),(.021,.044),(0,.044)],0,32),B,tint=grain('caa06a',80,.3)); T.put('red_cap',lathe([(0,.011),(.0145,.012),(.0155,.022),(.0145,.032),(0,.033)],22,30,lambda q,g:q*np.stack([1+.012*np.sin(q[:,1]*3200),1+0*g,1+.012*np.sin(q[:,1]*3200)],1)),B)
-    T.put('ivory',shell([(.0045,0),(.0062,.004),(.0068,.0095),(.0062,.0095),(.0055,.004),(.0040,.0012)],0,20),B+V(-.008,.044,.006)); T.put(P,lathe([(0,.0072),(.0058,.0072)],0,16),B+V(-.008,.044,.006),tint=flat('8a4a1e')); T.put('ivory',hoop(.0030,.0008,14),B+V(-.0155,.049,.006),(90,0,0)); T.put('ivory',lathe([(0,.0008),(.010,.0012),(.0125,.0024),(.0120,.0012),(.009,0),(0,0)],0,26),B+V(.009,.044,-.004)); T.put(P,stone((.012,.008,.010),440,6,.9,.9),B+V(.009,.0495,-.004),tint=grain('b9783c',200,.5))
-    # a bed made of a matchbox, along the left wall, with a pillow for each ear against the noise
-    M=V(-.184,.007,-.115); T.put(P,stone((.070,.024,.128),450,8,.35,.2),M+V(0,.018,0),tint=lambda p:mix(np.tile(col('c9a55c'),(len(p),1)),col('3f5f8a'),(np.abs(p[:,0])>.030)*.9)); T.put(P,stone((.060,.018,.116),451,8,.95,.3),M+V(0,.034,0),tint=flat('f0e4c6'))
-    q=stone((.066,.020,.086),452,12,.95,.6); q.v[:,1]+=.0012*np.sin(q.v[:,0]*210)*np.sin(q.v[:,2]*190); T.put(P,q,M+V(0,.039,.014),tint=lambda p:np.stack([col(('b6403c','e0c07a','4a7f86','8f6fb0','d59a4a')[(int((a+1)*62)*3+int((b+1)*62)*2)%5]) for a,b in p[:,[0,2]]])*(.85+.3*noise3(p*160))[:,None])
-    for s in(-1,1): T.put(P,stone((.027,.013,.026),453+s,8,.98,.5),M+V(s*.0155,.048,-.042),(0,s*9,s*7),tint=flat('f6ecd6'))
-    T.put(P,plate([(-.036,0),(.036,0),(.036,.036),(.020,.046),(0,.050),(-.020,.046),(-.036,.036)],.005,.0012),M+V(0,.008,-.070),tint=long('6b3a22',1)); patch(T,'brass',crescent(1),M+V(0,.044,-.0650),(0,0,1),.0080)
-    # the broom that is used on the ceiling, and where it has been used
-    T.put(P,rope([(-.212,.010,-.215),(-.214,.150,-.221)],.0024),tint=flat('8a5a36')); T.put('wood_light',lathe([(0,.026),(.0055,.026),(.0068,.018),(.0110,0),(0,.002)],0,18,lambda q,g:q*np.stack([1+.08*np.sin(g*9),1+0*g,.45+.03*np.sin(g*9)],1)),(-.2145,.148,-.221),(0,0,2),tint=.9)
-    for i,(x,z) in enumerate(((-.150,-.270),(-.128,-.290),(-.142,-.296),(-.110,-.268))): T.put(P,lathe([(0,0),(.0040+.001*(i%2),.0004),(.0030,.0016),(0,.0010)],0,14),(x,.2505,z),(180,0,0),tint=flat('5a3a24'))
-    # shelf of books on the left wall by the door, a stamp as a picture, what hangs from the beams
-    for k,y in enumerate((.112,.152)):
-        T.put(P,block((.020,.004,.090),1.2),(-.149,y,.030),tint=long('5a3520',2)); z=-.010
-        while z<.068:
-            w=rng.uniform(.0052,.0088); h=rng.uniform(.021,.029); T.put(P,stone((.015,h,w*.96),int(rng.integers(900)),4,.35,.2),(-.149,y+.002+h/2,z+w/2),tint=lambda p,c=('8e3247','3f5f8a','c9973f','4d6b45','6a3a72')[int(rng.integers(5))],h=h:np.outer(np.where(np.abs(np.abs(p[:,1])-h*.33)<.0011,1.7,1.),col(c))); z+=w
-    S_=At(T,(WIDE-.0005,.168,-.110),-90); sx,sy=0,0; w,h=.020,.025; ed=[]
-    for a,b in(((-w,-h),(w,-h)),((w,-h),(w,h)),((w,h),(-w,h)),((-w,h),(-w,-h))):
-        n=12 if a[1]==b[1] else 15
-        for i in range(n): t=(i+.0)/n; k=1-.045*(i%2); ed.append(((a[0]+(b[0]-a[0])*t)*k,(a[1]+(b[1]-a[1])*t)*k))
-    S_.put(P,plate(ed,.0012,.0003),(0,0,.0004),(0,0,-3),tint=flat('f4ead2')); S_.put(P,plate([(-.0155,-.0205),(.0155,-.0205),(.0155,.0205),(-.0155,.0205)],.0010,.0002),(0,0,.0011),(0,0,-3),tint=lambda p:mix(np.tile(col('a8485a'),(len(p),1)),col('d9808a'),sm(-.02,.02,p[:,1]))); S_.put(P,plate([(a*.0125,b*.0125) for a,b in((-.35,-1),(.35,-1),(.35,.45),(.55,.45),(.0,1.15),(-.55,.45),(-.35,.45))],.0012,.0004),(0,-.002,.0021),(0,0,-3),tint=flat('f4dfc0'))
-    lx,lz=-.030,-.235; T.put('iron',rope([(lx,.242,lz),(lx,.214,lz)],.0009)); T.put('brass',lathe([(0,.012),(.004,.011),(.012,.003),(.0125,0),(.010,.001),(0,.006)],0,22),(lx,.203,lz)); T.put(GLOW,ball(.0068,(1,1.1,1),16,12),(lx,.200,lz))
-    for i,(x,z,c) in enumerate([(-.120,-.140,'e8d8b0'),(-.112,-.140,'e8d8b0'),(.110,-.140,'b6403c'),(.118,-.140,'b6403c'),(.126,-.140,'c65a2a'),(.170,-.425,'5e8c57'),(.180,-.425,'8f78b5')]):
-        T.put('rope',rope([(x,.238,z),(x,.222,z)],.0006)); T.put(P,ball(.0055,(1,1.25,1),12,8),(x,.216,z),tint=flat(c)) if i<5 else [T.put('leaf' if i==5 else 'lavender',rope([(x,.224,z),(x+rng.uniform(-.008,.008),.204,z+rng.uniform(-.006,.006))],lambda t:.0010+.0016*t,5)) for _ in range(9)]
-    # an umbrella in a thimble by the door
-    T.put('iron',shell([(.0110,0),(.0122,.002),(.0105,.024),(.0098,.0265),(.0090,.025),(.0100,.002)],0,24,lambda q,g:q*np.stack([1+.02*np.sin(g*24)*(q[:,1]>.006),1+0*g,1+.02*np.sin(g*24)*(q[:,1]>.006)],1)),(-.140,.007,.090),tint=2.3); T.put(P,rope([(-.140,.012,.090),(-.137,.060,.091),(-.136,.082,.092)],lambda t:.0030+.0035*math.sin(t*math.pi)**.6*(t<.8),24),tint=flat('6a3a96')); T.put(P,rope([(-.136,.082,.092),(-.1355,.096,.0925),(-.131,.099,.093),(-.128,.094,.093)],.0014,12),tint=flat('5a3520'))
-    # a sign at the foot of the stairs, painted by somebody who has given up
-    T.put(P,stone((.052,.030,.004),470,7,.5,.5),(-.180,.128,BACK+.0015),(0,0,3),tint=long('c9a06a',0)); T.put(P,plate([(-.6,-.22),(.2,-.22),(.2,-.55),(1.0,0),(.2,.55),(.2,.22),(-.6,.22)][::1],.12,.03),(-.176,.119,BACK+.0036),(0,0,3+38),.0125,tint=flat('b6403c'))
-    place('props/small_door','Visual/Inside','house_inside')
-
+# the measures of the house, as in make_home.py (the ground floor) and dev/club74.py: half widths, where it widens behind
+# the plaster, its back, the upper floor and its ceiling, where the stairs end and where the hole above them begins
+SLIM,WIDE,PLASTER,BACK,UP,TOP=.158,.225,-.030,-.565,.262,.500; HEAD=.118; HOLE=-.145
 def upstairs():
     # The landing and the way to it: x +-.225, z -.565 to -.030, y .262 to .500; the stairs come up along the back
     T=Hero('house_upstairs',group='upstairs'); mid=lambda x0,x1,y0,y1,z0,z1,s,t,b=.2,n=9:T.put(P,*soft_(x0,x1,y0,y1,z0,z1,s,b,n,.15),tint=t); pl=lambda s:grain('4b3f63',30,.34,s)
@@ -206,15 +124,15 @@ def upstairs():
     # boards, which are the ceiling of the room below as well, with a hole for the stairs
     for i in range(17):
         z=-.0420-i*.0312; z0=z-.0152
-        for x0,x1,low in(((-.232,-.119,.004),(-.119,.232,0)) if z0>-.462 else ((-.232,-.119,.004),(-.119,HOLE,0),(HEAD,.232,0))): T.put(P,stone((x1-x0,.012-low,.0305),i+500,8,.35,.25),((x0+x1)/2,UP-.006-low/2,z), # lower under the passage, whose carpet is thin
+        for x0,x1,low in(((-.232,-.119,.004),(-.119,.232,0)) if z0>-.462 else ((-.232,HOLE,.004),(HEAD,.232,0))): T.put(P,stone((x1-x0,.012-low,.0305),i+500,8,.35,.25),((x0+x1)/2,UP-.006-low/2,z), # lower under the passage, whose carpet is thin
 tint=long(('5d3a26','6b442b','54331f')[i%3],0,.45,i))
     for x in(HOLE-.004,HEAD+.004): beam(T,(x,UP-.008,-.462),(x,UP-.008,-.565),.010,.018,seed=int(x*900)+300)
     beam(T,(HOLE-.006,UP-.008,-.4580),(HEAD+.006,UP-.008,-.4580),.012,.018,seed=77)
-    for i in range(8): x=-.044+i*.0262; T.put(P,rope([(x,UP,-.458),(x,UP+.066,-.458)],lambda t:.0024+.0011*math.sin(t*math.pi*3)**2,14),tint=flat('3a2418')) if x<HEAD-.005 else None
-    T.put(P,rope([(-.050,UP+.068,-.458),(HEAD-.008,UP+.068,-.458)],.0040),tint=flat('4d2f1e')); T.put('brass',ball(.0060),(HEAD-.006,UP+.071,-.458))
+    for i in range(8): x=-.044+i*.0262; T.put(P,rope([(x,UP,-.458),(x,UP+.066,-.458)],lambda t:.0024+.0011*math.sin(t*math.pi*3)**2,14),tint=flat('3a2418')) if x<HEAD+.002 else None
+    T.put(P,rope([(-.050,UP+.068,-.458),(HEAD-.002,UP+.068,-.458)],.0040),tint=flat('4d2f1e')); T.put('brass',ball(.0060),(HEAD-.002,UP+.071,-.458))
     for i,z in enumerate((-.400,-.290,-.180,-.070)): beam(T,(-.110,TOP-.007,z),(.229,TOP-.007,z),.015,.016,'33201a',seed=520+i,bow=0)
     # a carpet that has seen more shoes than the rest of the tower, from the stairs to the door
-    way=spline([(.190,-.500),(.170,-.380),(.110,-.230),(.020,-.110),(-.108,-.095)],50); d=np.gradient(way,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; w=.034
+    way=spline([(.176,-.512),(.170,-.380),(.110,-.230),(.020,-.110),(-.108,-.095)],50); d=np.gradient(way,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; w=.034
     q=sheet(50,14,lambda u,v:(lambda p,e:V(p[0]-e[1]*(v-.5)*2*w,UP+.0012+.0006*math.sin(u*60),p[1]+e[0]*(v-.5)*2*w))(way[int(round(u*50))],d[int(round(u*50))]),(0,1,0),True); T.put(P,q,tint=lambda p:np.outer(.75+.4*noise3(p*190,2),col('8e2f44')))
     for s in(-1,1): T.put(P,rope([V(p[0]-e[1]*s*w,UP+.0016,p[1]+e[0]*s*w) for p,e in zip(way,d)],.0017),tint=flat('c9973f'))
     # the door frame: padded velvet with brass studs, and light creeping out below
@@ -293,6 +211,6 @@ def hang():
     hood=join(.022,ell((.505,1.905,-.004),(.036,.032,.082)),ell((.512,1.868,-.030),(.040,.040,.070)),ell((.508,1.868,.046),(.034,.030,.040))); f=push(hood,lambda p:.0050*np.sin(p[:,1]*115+np.sin(p[:,2]*30)*1.5+p[:,0]*40)+.0035*np.sin(p[:,2]*70+p[:,1]*60)); f=cut(.008,f,ell((.500,1.925,.030),(.018,.030,.040))); h=skin(f,(.455,1.81,-.13),(.57,1.96,.12),.0045); T.put('lilac',h,tint=lambda p:mix(np.tile(base*1.08,(len(p),1)),lin_,sm(.004,-.002,ell((.500,1.925,.030),(.018,.030,.040))(p)))*(.84+.3*noise3(p*40,3))[:,None])
     p=pull(6,g0,.030); patch(T,'brass',crescent(1),p,(math.sin(g0)*.6,0,1),.0200); [T.put('brass',ball(.0075),pull(5,g0+s*.45,.006)) for s in(-1,1)]; T.put('brass',rope([pull(5,g0-.45,.008),p-V(0,.012,0),pull(5,g0+.45,.008)],.0016,16))
     place('props/mirror','Visual/HatAndCloak','hat_and_cloak')
-for f in(outside,inside,upstairs,hang):
+for f in(outside,upstairs,hang):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('house')

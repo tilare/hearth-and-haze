@@ -14,7 +14,9 @@ const VISIT_SECONDS: float = 7.0
 const PEEK_ANGLE: float = -0.22
 const OPEN_ANGLE: float = -1.9
 const WINDOW_GLOW: float = 2.2
-const LAMP: float = 0.075
+const LAMP: float = 0.105
+## What comes in through the window of the ground floor, by day.
+const DAY_GLOW: float = 0.55
 const LANDING_LAMP: float = 0.05
 ## What they wear, by the names in WizardFigure.DYES. A walking coat of red wool, and a beard that is still
 ## the color it came in.
@@ -25,9 +27,9 @@ const CLOTHES: Dictionary[StringName, Color] = {
 	&"boot": Color("5b3a22"),
 }
 ## Where they wait, greet, and stand once somebody comes in. In meters of the house.
-const WAITS: Vector3 = Vector3(-0.04, 0.0105, 0.03)
-const GREETS: Vector3 = Vector3(-0.04, 0.0105, 0.075)
-const ASIDE: Vector3 = Vector3(0.082, 0.0085, -0.080)
+const WAITS: Vector3 = Vector3(-0.04, 0.0085, 0.03)
+const GREETS: Vector3 = Vector3(-0.04, 0.0085, 0.075)
+const ASIDE: Vector3 = Vector3(0.092, 0.0085, -0.068)
 const STROLL: float = 0.11
 const TURN_RATE: float = 5.0
 ## The house, from the doorstep to the back wall, and how much further out one still counts as
@@ -97,6 +99,7 @@ var _mine_is_in: bool = false
 @onready var _landing_light: OmniLight3D = %LandingLight
 @onready var _neon: OmniLight3D = %Neon
 @onready var _window: ShaderMaterial = (%SmallWindow as MeshInstance3D).material_override
+@onready var _pane: ShaderMaterial = (_home.get_node("Pane") as MeshInstance3D).material_override
 @onready var _knock_sound: AudioStreamPlayer3D = %Knock
 @onready var _door_sound: AudioStreamPlayer3D = %DoorSound
 @onready var _applause: AudioStreamPlayer3D = %Applause
@@ -109,6 +112,7 @@ func _ready() -> void:
 	_interactable.interacted.connect(_on_knocked)
 	_talk_to.interacted.connect(_on_spoken_to)
 	Events.happened.connect(_on_happened)
+	(_home.get_node("SmallerDoor") as SmallerDoor).house = self
 	_wizard.position = WAITS
 	_show_rooms()
 	_dress()
@@ -118,6 +122,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	# Home in the evenings, like sensible people.
 	_window.set_shader_parameter("emission_energy", WINDOW_GLOW * maxf(Climate.look.village_lights, 0.12))
+	_pane.set_shader_parameter("emission_energy", DAY_GLOW * (1.0 - 0.9 * Climate.look.village_lights))
 	_mine_is_in = _is_in(Party.own_player().global_position) if Party.own_player() else false
 	_show_rooms()
 	if _is_open:
@@ -196,6 +201,8 @@ func _dress() -> void:
 	_figure.trinket = &"Mushroom"
 	_figure.boots = &"round"
 	WizardFigure.dye(_figure.cloth, CLOTHES)
+	for part: Node in _figure.find_children("*", "MeshInstance3D", true, false):
+		(part as MeshInstance3D).layers |= ShadowCasters.HOUSE_LAYER
 	_motion.restless = false
 
 
@@ -208,7 +215,7 @@ func _live(delta: float) -> void:
 		goal = ASIDE if _speaks <= 0.0 or _mine_is_in else GREETS
 	# Around the doorpost, not through the furniture.
 	if goal == ASIDE and _wizard.position.z > -0.02:
-		goal = Vector3(-0.01, ASIDE.y, -0.05)
+		goal = Vector3(-0.005, ASIDE.y, -0.045)
 	_wizard.position = _wizard.position.move_toward(goal, STROLL * delta)
 	var step: Vector3 = _wizard.position - before
 	_motion.velocity = global_basis * step / maxf(delta, 0.001)

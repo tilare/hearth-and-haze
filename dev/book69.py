@@ -38,6 +38,7 @@ BOOK = [
  ('saw_dragon', 'The Dragon', 'In fair weather, by day, keep an eye on the far side of the valley.', 'Crossed the valley without looking down. The Wizard waved. It is not certain what they would have done if it had waved back.', 'saw:dragon', {}),
  ('saw_witch', 'The Witch', 'At night, somebody has a longer way home than you.', 'Went by on a broom, with a lantern in front and a cat behind. The Wizard has a tower instead, which is slower.', 'saw:witch', {}),
  ('small_door', 'The Neighbor', 'Under the shelf there is a door for somebody. Become somebody.', 'Very small, very polite, and has been keeping a list. The Wizard has promised to stomp less.', 'small_door', {}),
+  ('smaller_door', 'The Neighbor has a neighbor, and the same complaint about them. We did not ask how far this goes.', 'smaller_door', {}),
 ], [ # ---------------- Brews & Trips
  ('beer', 'Beer', 'It sleeps in oak and wakes up in your hand. See it through to the bottom.', 'Notes of bread, honey and Tuesday. The Wizard finished it in five gulps and pronounced it “a drink”.', 'beer_finished', dict(tally=('Tankards emptied', 'beer_finished'))),
   ('fifth_beer', 'By the fifth, everything was solved. The solution is on a coaster. We own no coasters.', 'beer_finished', dict(times=5)),

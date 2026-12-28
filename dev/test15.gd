@@ -391,6 +391,15 @@ func t_house() -> void:
 	pl.global_position = V3(1,.02,2); await secs(6.5); ok(not d._is_open and not d._wizard.visible, "and shut")
 	# the water of the aquarium has a surface of its own to look down on
 	var a = N("Aquarium"); var top: MeshInstance3D = a.get_node("%Top"); ok(top.visible and top.material_override != null and absf(top.global_position.y - top.get_parent().global_position.y) < .5, "surface of the aquarium")
+# Somebody even smaller lives under the stairs in there: knock, talk, and they go in again.
+func t_smaller() -> void:
+	var seen := []; root.get_node("Codex").moment_passed.connect(func(m): seen.append(str(m))); var words := []; E.remarked.connect(func(w): words.append(w))
+	var d = N("SmallDoor"); var s = d._home.get_node("SmallerDoor"); await secs(.3); ok(not s._interactable.enabled, "not from the tower")
+	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); d.perform(&"open", [], false); await secs(1.2); pl.global_position = d.to_global(V3(.045,.012,-.36)); await secs(.6)
+	ok(d.is_mine_inside() and s._interactable.enabled and not s._wizard.visible, "in front of an even smaller door"); s._interactable.interact(); await secs(.3); ok(not s._interactable.enabled, "one knock at a time"); await secs(2.6)
+	ok(s._is_open and s._wizard.visible and words[-1] in s.KNOCKS and "smaller_door" in seen, "somebody answers"); ok(s._wizard.position.distance_to(s.OUTSIDE) < .01, "out on the step %s" % s._wizard.position); ok(s._motion.look.y < -.2, "looks up %s" % s._motion.look)
+	s._interactable.interact(); await secs(.2); ok(words[-1] in s.TALKS, "and has opinions"); await secs(s.PATIENCE + 3.0); ok(not s._is_open and not s._wizard.visible and absf(s._door.rotation.y) < .01, "in again, door shut")
+	s.take_state({"open": true}); await secs(.2); ok(s._wizard.visible and s._interactable.prompt == s.PROMPT_OPEN, "open for whoever comes late")
 # Tiny and close: the small door, large furniture one stands inside the shape of, and other tiny wizards.
 func t_closeby() -> void:
 	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); ok(pl.size < .1, "small"); var X = pl.get_node("Head/Camera/Interactor"); var h = pl.get_node("Head"); pl.set_physics_process(false)

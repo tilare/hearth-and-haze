@@ -115,14 +115,19 @@ b='Body'
 for n,*q in(('Floor',-.25,.25,-.03,.007,-.60,.125),('FrontLeft',-.180,-.112,0,.27,.104,.146),('FrontRight',.033,.180,0,.27,.104,.146),('FrontTop',-.12,.04,.228,.27,.104,.146),
     ('SideLeft',-.19,-.158,0,.27,-.02,.13),('SideRight',.158,.19,0,.27,-.02,.13),('ReturnLeft',-.25,-.158,0,.27,-.030,0),('ReturnRight',.158,.25,0,.27,-.030,0),
     ('Left',-.25,-.225,0,.51,-.60,-.0),('Right',.225,.25,0,.51,-.60,0),('Back',-.25,.25,0,.51,-.60,-.565),('UpFront',-.25,.25,.256,.51,-.030,0),
-    ('Storey',-.25,.25,.247,.262,-.458,.13),('StoreyLeft',-.25,-.105,.247,.262,-.60,-.458),('StoreyRight',.155,.25,.247,.262,-.60,-.458),('Banister',-.100,.138,0,.336,-.4615,-.4555),
+    ('Storey',-.25,.25,.247,.262,-.458,.13),('StoreyLeft',-.25,-.145,.247,.262,-.60,-.458),('StoreyRight',.118,.25,.247,.262,-.60,-.458),('Banister',-.128,.108,0,.336,-.4615,-.4555),
     ('Roof',-.20,.20,.268,.43,-.0,.18),('UpTop',-.25,.25,.50,.53,-.60,0),('Wall1',-.130,-.112,.262,.50,-.358,-.1405),('Wall2',-.130,-.112,.262,.50,-.0495,-.03),('Wall3',-.130,-.112,.438,.50,-.145,-.045),('Wall4',-.112,-.050,.262,.50,-.372,-.358),('Wall5',-.064,-.050,.262,.50,-.462,-.360),('Wall6',-.236,-.050,.262,.50,-.462,-.452),
-    ('Hearth',.182,.225,0,.14,-.305,-.175),('Bed',-.222,-.148,0,.052,-.182,-.050),('Crates',.137,.225,.262,.345,-.085,-.030),('Bench',.187,.225,.262,.312,-.278,-.122)): solid(s,b,n,*q)
-ramp(s,b,'Stairs',[(x,y,z) for z in(-.60,-.4580) for x,y in((-.200,-.001),(.155,.262),(.155,0))])
-round_(s,b,'Armchair',.105,.007,-.350,.036,.075); round_(s,b,'Table',.118,.007,.050,.022,.046); round_(s,b,'Post1',-.078,.262,-.0430,.007,.07); round_(s,b,'Post2',-.078,.262,-.1540,.007,.07)
+    ('Crates',.137,.225,.262,.345,-.085,-.030),('Bench',.187,.225,.262,.312,-.278,-.122)): solid(s,b,n,*q)
+# the ground floor, in meters of somebody small, as in dev/props36/make_home.py and dev/home78.gd
+def big(n,*q): solid(s,b,n,*[v*.09+(.007 if i in(2,3) else 0) for i,v in enumerate(q)])
+def pillar(n,x,z,r,h): round_(s,b,n,x*.09,.007,z*.09,r*.09,h*.09)
+for n,*q in(('Landing',-2.6,-1.39,0,.607,-6.4,-5.06),('Railing',-1.44,-1.34,0,1.70,-5.10,-4.42),('Store',1.31,2.5,0,2.6,-6.3,-4.98),('Kitchen',1.72,2.5,0,2.55,-4.98,-2.50),('Hearth',1.66,2.5,0,2.62,-2.28,-.62),('Bed',-2.5,-1.36,0,.60,-2.54,-.36),('FenceLeft',.14,.36,0,.10,-5.0,-4.83),('FenceRight',.76,.92,0,.10,-5.0,-4.83)): big(n,*q)
+m=lambda x,y,z:(x*.09,.007+y*.09,z*.09)
+ramp(s,b,'Steps',[m(x,y,z) for x in(-2.6,-1.39) for y,z in((-.03,-4.22),(.607,-5.06),(-.03,-5.06))]); ramp(s,b,'Stairs',[m(x,y,z) for z in(-6.4,-5.06) for x,y in((-1.50,.607),(1.31,2.833),(1.31,0),(-1.50,0))])
+pillar('Armchair',.66,-1.74,.50,1.14); pillar('LanternTable',.52,-2.58,.30,.85); pillar('Table',1.17,.42,.46,.79); pillar('Stool',.70,.02,.20,.42); pillar('Spool',-2.16,-2.86,.26,.60); round_(s,b,'Post1',-.078,.262,-.0430,.007,.07); round_(s,b,'Post2',-.078,.262,-.1540,.007,.07)
 s.node('Leaf','StaticBody3D','.',collision_mask=0); solid(s,'Leaf','LeafShape',-.115,.036,0,.23,.118,.140,True)
 use(s,'TalkTo','small_neighbor','Talk to the very small wizard',T(0,.85,0),(.75,1.75,.75),'Visual/SmallWizard',True,enabled='false')
-s.node('FireLight','OmniLight3D','Visual',T(.175,.050,-.240),True,light_color='Color(1, 0.6, 0.28, 1)',light_energy=0.0,omni_range=.42)
+s.node('FireLight','OmniLight3D','Visual',T(.143,.040,-.1305),True,light_color='Color(1, 0.6, 0.28, 1)',light_energy=0.0,omni_range=.42)
 s.node('LandingLight','OmniLight3D','Visual',T(.100,.405,-.250),True,light_color='Color(1, 0.74, 0.46, 1)',light_energy=.05,omni_range=.42); s.node('Neon','OmniLight3D','Visual',T(-.060,.475,-.100),True,light_color='Color(1, 0.36, 0.62, 1)',light_energy=.05,omni_range=.30)
 s.words('Sign','The Squeakeasy','Visual/Upstairs',T(-.1100,.4600,-.095,1,0,90),60,.00020,'Color(1, 0.62, 0.8, 1)'); s.body[-1]=s.body[-1].replace('shaded = true','shaded = false')
 s.node('Bouncer','Node3D','.',T(-.082,.262,-.196),True,paths='"house"',script=s.res('Script','res://props/club/bouncer.gd'),house='NodePath("..")',visible='false'); mouse('Mouse','bouncer','Bouncer',T(0,0,0,.172,0,72),8,notices=.45)
@@ -135,7 +140,7 @@ parts=re.split(r'(?m)^(?=\[node )',old); old=parts[0]+''.join(q for q in parts[1
 new='\n'.join(s.body); ext=''.join(f'[ext_resource type="{k}" path="{p}" id="{i}"]\n' for p,(k,i) in s.ext.items() if f'ExtResource("{i}")' in new+''.join(s.sub)); sub='\n'.join(s.sub)+'\n'
 for i in sorted(re.findall(r' id="([^"]+)"\]',ext+sub),key=len,reverse=True): new,ext,sub=[re.sub(r'(?<=")%s(?=")'%re.escape(i),'c74_'+i,q) for q in(new,ext,sub)]
 i=old.index('[ext_resource'); old=old[:i]+ext+old[i:]; i=old.index('[node'); old=old[:i]+sub+old[i:]
-old=old.replace('0, 0, 0, 1.05, -0.060, 0.022, -0.262','0, 0, 0, 1.05, 0.203, 0.021, -0.240'); old=re.sub(r'(name="Fire"[^\n]*\ntransform = Transform3D\()[^\n]*',r'\g<1>1.05, 0, 0, 0, 1, 0, 0, 0, 1.05, 0.203, 0.021, -0.24)',old)
+
 # parts of Visual have to come before whatever follows it, which does not matter to Godot: parents are there already
 open(F,'w',encoding='utf8',newline='\n').write(old.rstrip('\n')+'\n\n'+new); print('WROTE small_door')
 

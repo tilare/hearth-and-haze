@@ -14,11 +14,10 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_outside.res" id="made_house_outside"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_panes.res" id="made_house_panes"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_door.res" id="made_house_door"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_inside.res" id="made_house_inside"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_upstairs.res" id="made_house_upstairs"]
+[ext_resource type="PackedScene" path="res://props/small_home.tscn" id="home_78"]
 [ext_resource type="Script" path="res://props/small_door.gd" id="1_oje52"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="10_lj248"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="20_0uj36"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/small_knock.wav" id="21_s0jsu"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/small_door.wav" id="22_qapip"]
@@ -79,13 +78,13 @@ size = Vector3(0.5, 0.254, 0.03)
 size = Vector3(0.5, 0.015, 0.588)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_14"]
-size = Vector3(0.145, 0.015, 0.142)
+size = Vector3(0.105, 0.015, 0.142)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_15"]
-size = Vector3(0.095, 0.015, 0.142)
+size = Vector3(0.132, 0.015, 0.142)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_16"]
-size = Vector3(0.238, 0.336, 0.006)
+size = Vector3(0.236, 0.336, 0.006)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_17"]
 size = Vector3(0.4, 0.162, 0.18)
@@ -112,49 +111,82 @@ size = Vector3(0.014, 0.238, 0.102)
 size = Vector3(0.186, 0.238, 0.01)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_25"]
-size = Vector3(0.043, 0.14, 0.13)
-
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_26"]
-size = Vector3(0.074, 0.052, 0.132)
-
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_27"]
 size = Vector3(0.088, 0.083, 0.055)
 
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_28"]
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_26"]
 size = Vector3(0.038, 0.05, 0.156)
 
-[sub_resource type="ConvexPolygonShape3D" id="c74_ConvexPolygonShape3D_29"]
-points = PackedVector3Array(-0.2, -0.001, -0.6, 0.155, 0.262, -0.6, 0.155, 0, -0.6, -0.2, -0.001, -0.458, 0.155, 0.262, -0.458, 0.155, 0, -0.458)
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_27"]
+size = Vector3(0.1089, 0.05463, 0.1206)
 
-[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_30"]
-radius = 0.036
-height = 0.075
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_28"]
+size = Vector3(0.009, 0.153, 0.0612)
 
-[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_31"]
-radius = 0.022
-height = 0.046
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_29"]
+size = Vector3(0.1071, 0.234, 0.1188)
 
-[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_32"]
-radius = 0.007
-height = 0.07
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_30"]
+size = Vector3(0.0702, 0.2295, 0.2232)
 
-[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_33"]
-radius = 0.007
-height = 0.07
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_31"]
+size = Vector3(0.0756, 0.2358, 0.1494)
+
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_32"]
+size = Vector3(0.1026, 0.054, 0.1962)
+
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_33"]
+size = Vector3(0.0198, 0.009, 0.0153)
 
 [sub_resource type="BoxShape3D" id="c74_BoxShape3D_34"]
+size = Vector3(0.0144, 0.009, 0.0153)
+
+[sub_resource type="ConvexPolygonShape3D" id="c74_ConvexPolygonShape3D_35"]
+points = PackedVector3Array(-0.234, 0.0043, -0.3798, -0.234, 0.06163, -0.4554, -0.234, 0.0043, -0.4554, -0.1251, 0.0043, -0.3798, -0.1251, 0.06163, -0.4554, -0.1251, 0.0043, -0.4554)
+
+[sub_resource type="ConvexPolygonShape3D" id="c74_ConvexPolygonShape3D_36"]
+points = PackedVector3Array(-0.135, 0.06163, -0.576, 0.1179, 0.26197, -0.576, 0.1179, 0.007, -0.576, -0.135, 0.007, -0.576, -0.135, 0.06163, -0.4554, 0.1179, 0.26197, -0.4554, 0.1179, 0.007, -0.4554, -0.135, 0.007, -0.4554)
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_37"]
+radius = 0.045
+height = 0.10259999999999998
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_38"]
+radius = 0.027
+height = 0.0765
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_39"]
+radius = 0.0414
+height = 0.0711
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_40"]
+radius = 0.018
+height = 0.0378
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_41"]
+radius = 0.0234
+height = 0.054
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_42"]
+radius = 0.007
+height = 0.07
+
+[sub_resource type="CylinderShape3D" id="c74_CylinderShape3D_43"]
+radius = 0.007
+height = 0.07
+
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_44"]
 size = Vector3(0.151, 0.23, 0.022)
 
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_35"]
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_45"]
 size = Vector3(0.75, 1.75, 0.75)
 
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_36"]
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_46"]
 size = Vector3(0.085, 0.176, 0.078)
 
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_37"]
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_47"]
 size = Vector3(0.018, 0.16, 0.14)
 
-[sub_resource type="BoxShape3D" id="c74_BoxShape3D_38"]
+[sub_resource type="BoxShape3D" id="c74_BoxShape3D_48"]
 size = Vector3(0.07, 0.16, 0.078)
 
 [node name="SmallDoor" type="Node3D" unique_id=198044275]
@@ -166,23 +198,16 @@ script = ExtResource("1_oje52")
 gi_mode = 0
 mesh = ExtResource("made_house_outside")
 
-[node name="Inside" type="MeshInstance3D" parent="Visual"]
+[node name="Inside" parent="Visual" instance=ExtResource("home_78")]
 unique_name_in_owner = true
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0.007, 0)
 visible = false
-gi_mode = 0
-mesh = ExtResource("made_house_inside")
 
 [node name="SmallWindow" type="MeshInstance3D" parent="Visual" unique_id=1352253216]
 unique_name_in_owner = true
 material_override = SubResource("ShaderMaterial_532ou")
 gi_mode = 0
 mesh = ExtResource("made_house_panes")
-
-[node name="Fire" type="MeshInstance3D" parent="Visual/Inside" unique_id=642500336]
-transform = Transform3D(1.05, 0, 0, 0, 1, 0, 0, 0, 1.05, 0.203, 0.021, -0.24)
-gi_mode = 0
-cast_shadow = 0
-mesh = ExtResource("candle_flame")
 
 [node name="SmallWizard" type="Node3D" parent="Visual" unique_id=1208205752]
 unique_name_in_owner = true
@@ -207,7 +232,12 @@ mesh = ExtResource("made_house_door")
 
 [node name="HallLight" type="OmniLight3D" parent="Visual" unique_id=811513463]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.19, -0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0405, 0.1805, -0.218)
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_normal_bias = 0.4
+shadow_caster_mask = 4096
+shadow_blur = 1.5
 light_color = Color(1, 0.72156864, 0.40784314, 1)
 light_energy = 0.0
 omni_range = 0.9
@@ -322,15 +352,15 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.2545, -0.164)
 shape = SubResource("c74_BoxShape3D_13")
 
 [node name="StoreyLeft" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1775, 0.2545, -0.529)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1975, 0.2545, -0.529)
 shape = SubResource("c74_BoxShape3D_14")
 
 [node name="StoreyRight" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.2025, 0.2545, -0.529)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.184, 0.2545, -0.529)
 shape = SubResource("c74_BoxShape3D_15")
 
 [node name="Banister" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.019, 0.168, -0.4585)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.01, 0.168, -0.4585)
 shape = SubResource("c74_BoxShape3D_16")
 
 [node name="Roof" type="CollisionShape3D" parent="Body"]
@@ -365,40 +395,79 @@ shape = SubResource("c74_BoxShape3D_23")
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.143, 0.381, -0.457)
 shape = SubResource("c74_BoxShape3D_24")
 
-[node name="Hearth" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.2035, 0.07, -0.24)
-shape = SubResource("c74_BoxShape3D_25")
-
-[node name="Bed" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.185, 0.026, -0.116)
-shape = SubResource("c74_BoxShape3D_26")
-
 [node name="Crates" type="CollisionShape3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.181, 0.3035, -0.0575)
-shape = SubResource("c74_BoxShape3D_27")
+shape = SubResource("c74_BoxShape3D_25")
 
 [node name="Bench" type="CollisionShape3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.206, 0.287, -0.2)
+shape = SubResource("c74_BoxShape3D_26")
+
+[node name="Landing" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.17955, 0.034315, -0.5157)
+shape = SubResource("c74_BoxShape3D_27")
+
+[node name="Railing" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1251, 0.0835, -0.4284)
 shape = SubResource("c74_BoxShape3D_28")
 
+[node name="Store" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.17145, 0.124, -0.5076)
+shape = SubResource("c74_BoxShape3D_29")
+
+[node name="Kitchen" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1899, 0.12175, -0.3366)
+shape = SubResource("c74_BoxShape3D_30")
+
+[node name="Hearth" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1872, 0.1249, -0.1305)
+shape = SubResource("c74_BoxShape3D_31")
+
+[node name="Bed" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1737, 0.034, -0.1305)
+shape = SubResource("c74_BoxShape3D_32")
+
+[node name="FenceLeft" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.0225, 0.0115, -0.44235)
+shape = SubResource("c74_BoxShape3D_33")
+
+[node name="FenceRight" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.0756, 0.0115, -0.44235)
+shape = SubResource("c74_BoxShape3D_34")
+
+[node name="Steps" type="CollisionShape3D" parent="Body"]
+shape = SubResource("c74_ConvexPolygonShape3D_35")
+
 [node name="Stairs" type="CollisionShape3D" parent="Body"]
-shape = SubResource("c74_ConvexPolygonShape3D_29")
+shape = SubResource("c74_ConvexPolygonShape3D_36")
 
 [node name="Armchair" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.105, 0.0445, -0.35)
-shape = SubResource("c74_CylinderShape3D_30")
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.0594, 0.0583, -0.1566)
+shape = SubResource("c74_CylinderShape3D_37")
+
+[node name="LanternTable" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.0468, 0.04525, -0.2322)
+shape = SubResource("c74_CylinderShape3D_38")
 
 [node name="Table" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.118, 0.03, 0.05)
-shape = SubResource("c74_CylinderShape3D_31")
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1053, 0.04255, 0.0378)
+shape = SubResource("c74_CylinderShape3D_39")
+
+[node name="Stool" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.063, 0.0259, 0.0018)
+shape = SubResource("c74_CylinderShape3D_40")
+
+[node name="Spool" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1944, 0.034, -0.2574)
+shape = SubResource("c74_CylinderShape3D_41")
 
 [node name="Post1" type="CollisionShape3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.078, 0.297, -0.043)
-shape = SubResource("c74_CylinderShape3D_32")
+shape = SubResource("c74_CylinderShape3D_42")
 
 [node name="Post2" type="CollisionShape3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.078, 0.297, -0.154)
-shape = SubResource("c74_CylinderShape3D_33")
+shape = SubResource("c74_CylinderShape3D_43")
 
 [node name="Leaf" type="StaticBody3D" parent="."]
 collision_mask = 0
@@ -406,7 +475,7 @@ collision_mask = 0
 [node name="LeafShape" type="CollisionShape3D" parent="Leaf"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0395, 0.115, 0.129)
-shape = SubResource("c74_BoxShape3D_34")
+shape = SubResource("c74_BoxShape3D_44")
 
 [node name="TalkTo" type="Area3D" parent="Visual/SmallWizard"]
 unique_name_in_owner = true
@@ -420,11 +489,11 @@ prompt = "Talk to the very small wizard"
 enabled = false
 
 [node name="Shape" type="CollisionShape3D" parent="Visual/SmallWizard/TalkTo"]
-shape = SubResource("c74_BoxShape3D_35")
+shape = SubResource("c74_BoxShape3D_45")
 
 [node name="FireLight" type="OmniLight3D" parent="Visual"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.175, 0.05, -0.24)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.143, 0.04, -0.1305)
 light_color = Color(1, 0.6, 0.28, 1)
 light_energy = 0.0
 omni_range = 0.42
@@ -485,7 +554,7 @@ id = &"club_bouncer"
 prompt = "Ask to be let in"
 
 [node name="Shape" type="CollisionShape3D" parent="Bouncer/Interactable"]
-shape = SubResource("c74_BoxShape3D_36")
+shape = SubResource("c74_BoxShape3D_46")
 
 [node name="Rope" type="Node3D" parent="Bouncer"]
 unique_name_in_owner = true
@@ -502,14 +571,14 @@ collision_mask = 0
 [node name="RopeShape" type="CollisionShape3D" parent="Bouncer/RopeBody"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.003, 0.08, 0.1)
-shape = SubResource("c74_BoxShape3D_37")
+shape = SubResource("c74_BoxShape3D_47")
 
 [node name="Self" type="StaticBody3D" parent="Bouncer"]
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="Bouncer/Self"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.001, 0.08, -0.001)
-shape = SubResource("c74_BoxShape3D_38")
+shape = SubResource("c74_BoxShape3D_48")
 
 [node name="RopeSound" type="AudioStreamPlayer3D" parent="Bouncer"]
 unique_name_in_owner = true

@@ -9,10 +9,10 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
 | `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
@@ -208,6 +208,7 @@ Discoveries are ids in the list `progress/found`:
 | props/self_turning_book.gd | `&"foretold"` |  |
 | props/skull.gd | `&"skull_impressed"` |  |
 | props/small_door.gd | `&"small_door"` |  |
+| props/smaller_door.gd | `&"smaller_door"` |  |
 | props/specimens.gd | `MOMENTS[jar]` |  |
 | props/telescope.gd | `data.moment()`, `&"constellation:own"`, `StringName("sight:%s" % _sight.id)` |  |
 | props/trinket_shelf.gd | `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
@@ -472,6 +473,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `skull` | Address the skull | props/skull.tscn | Interactable |
 | `small_door` | Knock on the small door | props/small_door.tscn | Interactable |
 | `small_neighbor` | Talk to the very small wizard | props/small_door.tscn | TalkTo |
+| `smaller_door` | Knock on the even smaller door | props/small_home.tscn | SmallerKnocker |
 | `sober_bell` | Ring the brass bell | props/brass_bell.tscn | Interactable |
 | `specimens` | Look at the jars | props/specimens.tscn | Interactable |
 | `star_tincture` | Take three drops of Star Tincture | props/apothecary_table.tscn | StarTincture |
@@ -550,7 +552,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (103)
+### `codex/entries/` (104)
 
 | File | Contents |
 |---|---|
@@ -628,6 +630,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `skull.tres` | title: The Skull; chapter: Creatures; order: 5; trigger: used:skull |
 | `sky_tapped.tres` | chapter: Curiosities; note_of: jar_universe; order: 1; trigger: sky_tapped |
 | `small_door.tres` | title: The Neighbor; chapter: Creatures; order: 15; trigger: small_door |
+| `smaller_door.tres` | chapter: Creatures; note_of: small_door; order: 16; trigger: smaller_door |
 | `sobered.tres` | title: The Bell; chapter: Brews; order: 15; trigger: sobered |
 | `squeakeasy.tres` | title: The Squeakeasy; chapter: Music; order: 12; trigger: club_entered |
 | `star_tincture.tres` | title: Star Tincture; chapter: Brews; order: 9; trigger: trip:star_tincture |
@@ -1778,7 +1781,12 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`small_door.gd`** SmallDoor < Node3D: Somebody lives behind the wall. They only receive visitors of a reasonable size, who may come in and go upstairs, where the noise is. For everybody else the door opens a crack. Inside is the ground floor and the landing, both real and behind the wall of the tower. What lies behind the curtain upstairs is another matter, see props/mouse_club.gd.
 - Methods: `holds(place: Vector3, still: bool = false) -> bool`, `is_upstairs(place: Vector3) -> bool`, `passage() -> ClubPassage`, `is_mine_inside() -> bool`, `anybody_upstairs() -> bool`, `perform(_action: StringName, _args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`
-- Tuning: `SMALL_ENOUGH = 0.45`, `ANSWER_SECONDS = 1.1`, `VISIT_SECONDS = 7.0`, `PEEK_ANGLE = -0.22`, `OPEN_ANGLE = -1.9`, `WINDOW_GLOW = 2.2`, `LAMP = 0.075`, `LANDING_LAMP = 0.05`, `STROLL = 0.11`, `TURN_RATE = 5.0`, `DOORSTEP = 0.075`, `UPSTAIRS = 0.19`, `CALLERS_WITHIN = 0.5`, `CLOSES_AFTER = 4.0`, `SMALL = 0.3`, `NECK = Vector2(0.9, 0.6)`, `LOOK_RATE = 5.0`, `TALK_GAP = 2.4`
+- Tuning: `SMALL_ENOUGH = 0.45`, `ANSWER_SECONDS = 1.1`, `VISIT_SECONDS = 7.0`, `PEEK_ANGLE = -0.22`, `OPEN_ANGLE = -1.9`, `WINDOW_GLOW = 2.2`, `LAMP = 0.105`, `DAY_GLOW = 0.55`, `LANDING_LAMP = 0.05`, `STROLL = 0.11`, `TURN_RATE = 5.0`, `DOORSTEP = 0.075`, `UPSTAIRS = 0.19`, `CALLERS_WITHIN = 0.5`, `CLOSES_AFTER = 4.0`, `SMALL = 0.3`, `NECK = Vector2(0.9, 0.6)`, `LOOK_RATE = 5.0`, `TALK_GAP = 2.4`
+
+**`smaller_door.gd`** SmallerDoor < Node3D: Under the stairs of the small house lives somebody even smaller, who has the same complaint as everybody else in this tower: whoever lives next door is far too large. Everything here is in meters of the small house (props/small_home.tscn), which hangs in the tower at .09.
+- Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`
+- State: `house: SmallDoor`
+- Tuning: `SIZE = 0.19`, `STROLL = 0.42`, `TURN_RATE = 6.0`, `LOOK_RATE = 6.0`, `NECK = Vector2(0.8, 0.75)`, `OPEN_ANGLE = -1.95`, `ANSWER_SECONDS = 0.8`, `TALK_SECONDS = 4.5`, `TALK_GAP = 1.9`, `PATIENCE = 9.0`, `LAMP = 0.012`
 
 **`soap_film.gd`** SoapFilm < Node3D: 
 - Methods: `keeps(_place: Vector3) -> bool`, `take_in(_place: Vector3, _amount: float, _tint: Color) -> void`, `shut_out(who: int, times: float) -> void`
@@ -1843,7 +1851,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
-- Tuning: `LARGE_LAYER = 1 << 10`, `STILL_LAYER = 1 << 11`, `ROOM_LAYER = 1`, `ROOF_LAYER = 1 << 2`, `SMALL = 0.20`, `FLAT = 0.075`, `SHEET = 0.25`, `LARGE = 0.55`
+- Tuning: `LARGE_LAYER = 1 << 10`, `STILL_LAYER = 1 << 11`, `HOUSE_LAYER = 1 << 12`, `ROOM_LAYER = 1`, `ROOF_LAYER = 1 << 2`, `SMALL = 0.20`, `FLAT = 0.075`, `SHEET = 0.25`, `LARGE = 0.55`
 
 **`shelf_folk.gd`** (no class) < Node3D: Who lives on the high shelf: mice in books, in a hat box, in a teacup and in a drawer. They go about their business, look at the train and at whoever comes close, and hop when it passes. What each of them does is in the meta `mood`. Only for the eyes, so every computer does it alone.
 - Methods: `joy_of(index: int) -> float`
@@ -2276,4 +2284,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-241 scripts, 162 scenes, 117 shaders, 95 interactables, 312 data files.
+242 scripts, 163 scenes, 117 shaders, 96 interactables, 313 data files.

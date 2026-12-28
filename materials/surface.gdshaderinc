@@ -31,8 +31,11 @@ uniform float marks : hint_range(0.0, 2.0) = 1.0;
 const float MARKS_END = 14.0;
 /// Paint around this value leaves the color as it is.
 const float MIDDLE = 0.5;
+/// Below this scale a thing is a small copy of a large one (small house, club), and keeps its grain.
+const float COPY = 0.2;
 varying vec3 own_place;
 varying vec3 grain;
+varying flat float copied;
 
 /// Long lines along the grain, with a knot here and there.
 float wood_marks(vec3 p, vec3 along) {
@@ -114,7 +117,8 @@ void vertex() {
 #endif
 #ifdef TINTED
 	vec3 sized = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
-	own_place = VERTEX * sized;
+	copied = sized.y < COPY ? sized.y : 1.0;
+	own_place = VERTEX * sized / copied;
 	// Painted meshes say which way their grain runs; bare ones have it along X.
 	grain = COLOR.a < 0.9 ? TANGENT : vec3(1.0, 0.0, 0.0);
 #endif
@@ -139,7 +143,7 @@ void fragment() {
 	// Bare meshes are white and opaque; painted ones are half transparent, and gray leaves the color as it is.
 	vec3 tint = COLOR.a < 0.9 ? max(COLOR.rgb, vec3(0.0)) / MIDDLE : vec3(1.0);
 	float shine = 0.0;
-	float near = 1.0 - smoothstep(MARKS_END * 0.5, MARKS_END, length(VERTEX));
+	float near = 1.0 - smoothstep(MARKS_END * 0.5, MARKS_END, length(VERTEX) / copied);
 	if (stuff > 0 && (near > 0.0 || stuff == 6 || stuff == 8)) {
 		float mark = 0.0;
 		if (stuff == 1) {
@@ -158,7 +162,7 @@ void fragment() {
 			mark = blotches(own_place, 0.06) * 0.40;
 		} else {
 			vec3 lay = normalize(grain);
-			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX));
+			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX) / copied);
 			float fine = stuff == 9 ? 210.0 : (stuff == 8 ? 420.0 : 300.0);
 			float height = stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine);
 			mark = (height - 0.5) * (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22)) * close;
@@ -169,7 +173,7 @@ void fragment() {
 				vec3 r1 = cross(dy, NORMAL);
 				vec3 r2 = cross(NORMAL, dx);
 				float det = dot(dx, r1);
-				float deep = (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009)) * marks * close;
+				float deep = (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009)) * marks * close * copied;
 				vec3 slope = (r1 * dFdx(height) + r2 * dFdy(height)) * sign(det) * deep;
 				NORMAL = normalize(max(abs(det), 1e-12) * NORMAL - slope);
 			}

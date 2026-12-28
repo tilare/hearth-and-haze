@@ -1,0 +1,610 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_shell.res" id="1_aop0a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_stairs.res" id="2_1blck"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_pane.res" id="3_hvpc0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_things.res" id="3_qyrrk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_bed.res" id="4_hvpc0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hearth.res" id="5_lpub2"]
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="6_qqleg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__fireplace/017.res" id="7_4fn4o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mantel_books.res" id="8_qdf2a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_short.res" id="9_cn2xi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_tall.res" id="10_i3mlx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="11_iimco"]
+[ext_resource type="Shader" path="res://materials/flame.gdshader" id="12_8w62s"]
+[ext_resource type="CompressedTexture3D" path="res://smoke/volumes/noise.png" id="13_qi46m"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/001.res" id="14_foqj1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/002.res" id="15_fic4j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/003.res" id="16_8g2oi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/004.res" id="17_ova2p"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_1.res" id="18_lrcmw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_1.res" id="19_pcqlu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_2.res" id="20_apy5y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_2.res" id="21_8gdoh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_3.res" id="22_s7mtv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_3.res" id="23_m6t78"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_4.res" id="24_noo1h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_4.res" id="25_8hlc4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/000.res" id="26_3us2b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle.res" id="27_7ddcf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle_lid.res" id="28_435fx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/000.res" id="29_d2hva"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/001.res" id="30_k3811"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/002.res" id="31_ap0sx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__table_lantern/000.res" id="32_gd0n5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/stool.res" id="33_slto6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/boots.res" id="34_lf78i"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="35_hif3r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/009.res" id="36_ggrxa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/031.res" id="37_4qlbs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/023.res" id="38_xdr6q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/030.res" id="39_4oxsu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/books_long.res" id="40_gmmye"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_stack.res" id="41_2ralq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/teacup.res" id="42_sxish"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__teapot/000.res" id="43_t05ou"]
+[ext_resource type="Script" path="res://props/smaller_door.gd" id="44_lr63e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_tiny.res" id="45_ojnls"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_tiny_door.res" id="46_okcse"]
+[ext_resource type="PackedScene" path="res://player/wizard/wizard_figure.tscn" id="47_iywj5"]
+[ext_resource type="Script" path="res://player/wizard/wizard_figure.gd" id="48_gvj53"]
+[ext_resource type="Script" path="res://player/wizard/wizard_motion.gd" id="49_ad221"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="50_2okih"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/small_knock.wav" id="51_1blck"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/small_door.wav" id="51_lxgw6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qyrrk"]
+size = Vector3(0.5, 6.6, 5.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hvpc0"]
+size = Vector3(0.5, 6.6, 5.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lpub2"]
+size = Vector3(6.4, 6.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qqleg"]
+size = Vector3(6.4, 0.4, 6.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4fn4o"]
+render_priority = 0
+shader = ExtResource("6_qqleg")
+shader_parameter/albedo = Color(0.8117647, 0.84705883, 1, 1)
+shader_parameter/roughness = 0.4
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0.68235296, 0.7372549, 1, 1)
+shader_parameter/emission_energy = 0.3
+shader_parameter/stuff = null
+shader_parameter/marks = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4gem"]
+render_priority = 0
+shader = ExtResource("6_qqleg")
+shader_parameter/albedo = Color(0.3529412, 0.14117648, 0.09411765, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(1, 0.2901961, 0.078431375, 1)
+shader_parameter/emission_energy = 1.5
+shader_parameter/stuff = null
+shader_parameter/marks = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_usykc"]
+render_priority = 0
+shader = ExtResource("12_8w62s")
+shader_parameter/noise = ExtResource("13_qi46m")
+shader_parameter/box_low = Vector3(-0.66, 0, -0.32)
+shader_parameter/box_size = Vector3(1.32, 1.24, 0.62)
+shader_parameter/intensity = 1.0
+shader_parameter/gust = 0.0
+shader_parameter/half_width = 0.47
+shader_parameter/half_depth = 0.19
+shader_parameter/flame_height = 0.92
+shader_parameter/speed = 1.0
+shader_parameter/thickness = 26.0
+shader_parameter/brightness = 1.25
+shader_parameter/edge = Color(0.86, 0.08, 0.01, 1)
+shader_parameter/body = Color(1, 0.33, 0.03, 1)
+shader_parameter/core = Color(1, 0.76, 0.24, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_envi1"]
+_surfaces = [{
+"aabb": AABB(-0.66, 0, -0.32, 1.32, 1.24, 0.62),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAACAAQAAgAGAAQAAQADAAUAAwAHAAUACAAKAAwACgAOAAwACQALAA0ACwAPAA0AEAASABQAEgAWABQAEQATABUAEwAXABUA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("w/Uov1K4nj+amZk+w/UoP1K4nj8K16O+w/UoP1K4nj+amZk+w/Uov1K4nj8K16O+w/UovwAAAACamZk+w/UoPwAAAAAK16O+w/UoPwAAAACamZk+w/UovwAAAAAK16O+w/UoP1K4nj+amZk+w/Uov1K4nj8K16O+w/UoP1K4nj8K16O+w/Uov1K4nj+amZk+w/UoPwAAAACamZk+w/UovwAAAAAK16O+w/UoPwAAAAAK16O+w/UovwAAAACamZk+w/UoP1K4nj+amZk+w/UovwAAAACamZk+w/Uov1K4nj+amZk+w/UoPwAAAACamZk+w/UoP1K4nj8K16O+w/UovwAAAAAK16O+w/Uov1K4nj8K16O+w/UoPwAAAAAK16O+/3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qdf2a"]
+size = Vector3(0.62, 0.84, 0.34)
+
+[node name="SmallHome" type="Node3D" unique_id=1183877760]
+
+[node name="Shell" type="MeshInstance3D" parent="." unique_id=1198168228]
+layers = 7169
+gi_mode = 0
+mesh = ExtResource("1_aop0a")
+
+[node name="DarkLeft" type="MeshInstance3D" parent="." unique_id=948432315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.8, -3.35)
+layers = 7169
+cast_shadow = 3
+gi_mode = 0
+mesh = SubResource("BoxMesh_qyrrk")
+
+[node name="DarkRight" type="MeshInstance3D" parent="." unique_id=957045084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 2.8, -3.35)
+layers = 7169
+cast_shadow = 3
+gi_mode = 0
+mesh = SubResource("BoxMesh_hvpc0")
+
+[node name="DarkBack" type="MeshInstance3D" parent="." unique_id=1879375661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -6.8)
+layers = 7169
+cast_shadow = 3
+gi_mode = 0
+mesh = SubResource("BoxMesh_lpub2")
+
+[node name="DarkTop" type="MeshInstance3D" parent="." unique_id=369149943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.92, -3.7)
+layers = 7169
+cast_shadow = 3
+gi_mode = 0
+mesh = SubResource("BoxMesh_qqleg")
+
+[node name="Pane" type="MeshInstance3D" parent="." unique_id=1402852996]
+unique_name_in_owner = true
+layers = 4097
+material_override = SubResource("ShaderMaterial_4fn4o")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("3_hvpc0")
+
+[node name="Stairs" type="MeshInstance3D" parent="." unique_id=75551387]
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("2_1blck")
+
+[node name="Things" type="MeshInstance3D" parent="." unique_id=787223386]
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("3_qyrrk")
+
+[node name="Bed" type="MeshInstance3D" parent="." unique_id=1454196157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.93, 0, -1.47)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("4_hvpc0")
+
+[node name="Hearth" type="Node3D" parent="." unique_id=1606868353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.93, 0, -1.45)
+
+[node name="VisualPart" type="MeshInstance3D" parent="Hearth" unique_id=614830889]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("5_lpub2")
+
+[node name="VisualEmbers" type="MeshInstance3D" parent="Hearth" unique_id=1656264727]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, 0.25800002, 0.060000002, 1.1277539e-08)
+layers = 4097
+material_override = SubResource("ShaderMaterial_m4gem")
+gi_mode = 0
+mesh = ExtResource("7_4fn4o")
+
+[node name="VisualBooks" type="MeshInstance3D" parent="Hearth" unique_id=256910063]
+transform = Transform3D(-2.0981467e-08, 0, -0.48000002, 0, 0.48000002, 0, 0.48000002, 0, -2.0981467e-08, 0.01200002, 0.9480001, -0.45000002)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("8_qdf2a")
+
+[node name="VisualCandle1" type="MeshInstance3D" parent="Hearth" unique_id=1304298922]
+transform = Transform3D(0.5638156, 0, -0.20521213, 0, 0.6, 0, 0.20521213, 0, 0.5638156, -2.045693e-08, 0.9480001, 0.468)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("9_cn2xi")
+
+[node name="VisualCandle2" type="MeshInstance3D" parent="Hearth" unique_id=1948494585]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, 0.017999977, 0.9480001, 0.57)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("10_i3mlx")
+
+[node name="VisualMantelFlame" type="MeshInstance3D" parent="Hearth" unique_id=787095240]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, 0.017999977, 1.116, 0.57)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("11_iimco")
+
+[node name="VisualMantelFlame2" type="MeshInstance3D" parent="Hearth" unique_id=1375236318]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, -2.045693e-08, 1.041, 0.468)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("11_iimco")
+
+[node name="VisualFlames" type="MeshInstance3D" parent="Hearth" unique_id=1215214572]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, 0.25800002, 0.072000004, 1.1277539e-08)
+layers = 4097
+material_override = SubResource("ShaderMaterial_usykc")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ArrayMesh_envi1")
+
+[node name="Counter" type="Node3D" parent="." unique_id=1328521569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9078772, 0, -3.7804203)
+
+[node name="VisualCounter" type="MeshInstance3D" parent="Counter" unique_id=246864478]
+transform = Transform3D(0.120084144, 0, -0.9121293, 0, 0.92, 0, 0.9121293, 0, 0.120084144, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("14_foqj1")
+
+[node name="VisualCabinet" type="MeshInstance3D" parent="Counter" unique_id=1805566577]
+transform = Transform3D(0.120084144, 0, -0.9121293, 0, 0.92, 0, 0.9121293, 0, 0.120084144, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("15_fic4j")
+
+[node name="LeftDoorPanel" type="MeshInstance3D" parent="Counter" unique_id=1572890200]
+transform = Transform3D(2.9802322e-08, 0, -0.92000014, 0, 0.92, 0, 0.92000014, 0, 2.9802322e-08, 0.13595372, 1.7296001, 0.07142064)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("16_8g2oi")
+
+[node name="RightDoorPanel" type="MeshInstance3D" parent="Counter" unique_id=976855171]
+transform = Transform3D(2.9802322e-08, 0, -0.92000014, 0, 0.92, 0, 0.92000014, 0, 2.9802322e-08, 0.13595374, 1.7296001, 1.1294208)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("17_ova2p")
+
+[node name="Tin1Model" type="MeshInstance3D" parent="Counter" unique_id=2015455422]
+transform = Transform3D(-0.09616618, 0, -0.9149603, 0, 0.92, 0, 0.9149603, 0, -0.09616618, 0.28315377, 0.8694, 0.44402072)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("18_lrcmw")
+
+[node name="CapModel" type="MeshInstance3D" parent="Counter" unique_id=697399110]
+transform = Transform3D(-0.09616618, 0, -0.9149603, 0, 0.92, 0, 0.9149603, 0, -0.09616618, 0.28315377, 0.99268, 0.44402072)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("19_pcqlu")
+
+[node name="Tin2Model" type="MeshInstance3D" parent="Counter" unique_id=422320261]
+transform = Transform3D(0.06417599, 0, -0.91775906, 0, 0.92, 0, 0.91775906, 0, 0.06417599, 0.28315377, 0.8694, 0.6188207)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("20_apy5y")
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Counter" unique_id=569126455]
+transform = Transform3D(0.06417599, 0, -0.91775906, 0, 0.92, 0, 0.91775906, 0, 0.06417599, 0.28315377, 0.99268, 0.6188207)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("21_8gdoh")
+
+[node name="Tin3Model" type="MeshInstance3D" parent="Counter" unique_id=1405695264]
+transform = Transform3D(-0.048149057, 0, -0.9187393, 0, 0.92, 0, 0.9187393, 0, -0.048149057, 0.28315377, 0.8694, 0.7936207)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("22_s7mtv")
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Counter" unique_id=1701110632]
+transform = Transform3D(-0.048149057, 0, -0.9187393, 0, 0.92, 0, 0.9187393, 0, -0.048149057, 0.28315377, 0.99268, 0.7936207)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("23_m6t78")
+
+[node name="Tin4Model" type="MeshInstance3D" parent="Counter" unique_id=45629441]
+transform = Transform3D(0.12803932, 0, -0.9110468, 0, 0.92, 0, 0.9110468, 0, 0.12803932, 0.28315377, 0.8694, 0.96842074)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("24_noo1h")
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Counter" unique_id=1564672921]
+transform = Transform3D(0.12803932, 0, -0.9110468, 0, 0.92, 0, 0.9110468, 0, 0.12803932, 0.28315377, 0.99268, 0.96842074)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("25_8hlc4")
+
+[node name="Stove" type="Node3D" parent="." unique_id=2059304461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9092366, 0.005309854, -3.8002455)
+
+[node name="VisualStove" type="MeshInstance3D" parent="Stove" unique_id=1667071333]
+transform = Transform3D(-0.12008412, 0, -0.9121293, 0, 0.92, 0, 0.9121293, 0, -0.12008412, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("26_3us2b")
+
+[node name="KettleModel" type="MeshInstance3D" parent="Stove" unique_id=168968875]
+transform = Transform3D(0.12803923, 0, -0.91104674, 0, 0.92, 0, 0.91104674, 0, 0.12803923, 0.06695391, 0.75808, -0.41642046)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("27_7ddcf")
+
+[node name="KettleLidModel" type="MeshInstance3D" parent="Stove" unique_id=19210223]
+transform = Transform3D(0.12803923, 0, -0.91104674, 0, 0.92, 0, 0.91104674, 0, 0.12803923, 0.06695391, 0.92552006, -0.41642046)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("28_435fx")
+
+[node name="Armchair" type="Node3D" parent="." unique_id=547743713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6828655, 0.011016628, -1.7134433)
+
+[node name="CushionModel" type="MeshInstance3D" parent="Armchair" unique_id=1656429036]
+transform = Transform3D(0.2425609, 0, 0.8459103, 0, 0.88, 0, -0.8459103, 0, 0.2425609, 0.042295516, 0.2992, 0.012128045)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("29_d2hva")
+
+[node name="VisualFrame" type="MeshInstance3D" parent="Armchair" unique_id=1444151902]
+transform = Transform3D(0.2425609, 0, 0.8459103, 0, 0.88, 0, -0.8459103, 0, 0.2425609, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("30_k3811")
+
+[node name="VisualComforts" type="MeshInstance3D" parent="Armchair" unique_id=1617990439]
+transform = Transform3D(0.2425609, 0, 0.8459103, 0, 0.88, 0, -0.8459103, 0, 0.2425609, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("31_ap0sx")
+
+[node name="Lantern" type="Node3D" parent="." unique_id=1036249192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.005471106, -2.58)
+
+[node name="VisualModel" type="MeshInstance3D" parent="Lantern" unique_id=104944797]
+transform = Transform3D(0.6128356, 0, 0.5142301, 0, 0.8, 0, -0.5142301, 0, 0.6128356, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("32_gd0n5")
+
+[node name="LanternFlameModel" type="MeshInstance3D" parent="Lantern" unique_id=1030489916]
+transform = Transform3D(0.7047609, 0, 0.59136456, 0, 0.92, 0, -0.59136456, 0, 0.7047609, -0.03796822, 0.6088, -0.020357179)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("11_iimco")
+
+[node name="Stool" type="Node3D" parent="." unique_id=1858427580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6966082, 0.0045494186, 0.007801045)
+
+[node name="VisualStool" type="MeshInstance3D" parent="Stool" unique_id=1128712834]
+transform = Transform3D(0.8609924, 0, 0.40148735, 0, 0.95, 0, -0.40148735, 0, 0.8609924, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("33_slto6")
+
+[node name="Boots" type="Node3D" parent="." unique_id=166052465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0743353, 0.00045000002, 0.86536235)
+
+[node name="FurnishingsBoots" type="MeshInstance3D" parent="Boots" unique_id=1256063699]
+transform = Transform3D(0.33714595, 0, 0.83446544, 0, 0.9, 0, -0.83446544, 0, 0.33714595, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("34_lf78i")
+
+[node name="Doormat" type="Node3D" parent="." unique_id=1819075165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.00105, 5.421)
+
+[node name="FurnishingsDoormat" type="MeshInstance3D" parent="Doormat" unique_id=1433217159]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("35_hif3r")
+
+[node name="Clock" type="Node3D" parent="." unique_id=82433515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2301176, -0.22249998, -2.721417)
+
+[node name="FurnishingsClock" type="MeshInstance3D" parent="Clock" unique_id=1124145263]
+transform = Transform3D(-0.32528105, 0, -0.7852976, 0, 0.85, 0, 0.7852976, 0, -0.32528105, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("36_ggrxa")
+
+[node name="Garlic" type="Node3D" parent="." unique_id=1876629501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4602755, -0.89199996, -4.539451)
+
+[node name="GarlicModel" type="MeshInstance3D" parent="Garlic" unique_id=2108898374]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2.8799999, 3.392, 1.36)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("37_4qlbs")
+
+[node name="Herbs1" type="Node3D" parent="." unique_id=1318119997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.122734, -0.90479994, -3.3805795)
+
+[node name="Herbs2Model" type="MeshInstance3D" parent="Herbs1" unique_id=1717031389]
+transform = Transform3D(0.6928203, 0, 0.4, 0, 0.8, 0, -0.4, 0, 0.6928203, -3.0702302, 3.392, 0.20220542)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("38_xdr6q")
+
+[node name="Herbs2" type="Node3D" parent="." unique_id=1872012528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6389673, -0.90479994, -4.537973)
+
+[node name="Herbs9Model" type="MeshInstance3D" parent="Herbs2" unique_id=7442392]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 3.36, 3.392, 1.36)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("39_4oxsu")
+
+[node name="Books" type="MeshInstance3D" parent="." unique_id=1491632387]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.543, -1.16)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("40_gmmye")
+
+[node name="ShelfCandle" type="MeshInstance3D" parent="." unique_id=2111539787]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -2.37, 1.543, -0.56)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("9_cn2xi")
+
+[node name="BookStack" type="MeshInstance3D" parent="." unique_id=1197317468]
+transform = Transform3D(0.27361614, 0, 0.7517541, 0, 0.8, 0, -0.7517541, 0, 0.27361614, -2.24, 0.56, -2.92)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("41_2ralq")
+
+[node name="BedCandle" type="MeshInstance3D" parent="." unique_id=1499279880]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -2.06, 0.565, -2.74)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("10_i3mlx")
+
+[node name="Cup" type="MeshInstance3D" parent="." unique_id=504328083]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 0.98, 0.762, 0.3)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("42_sxish")
+
+[node name="Teapot" type="Node3D" parent="." unique_id=932851100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3963757, 1.033, 0.583681)
+
+[node name="TeapotModel" type="MeshInstance3D" parent="Teapot" unique_id=940032434]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 0, 0, 0)
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("43_t05ou")
+
+[node name="ShelfFlame" type="MeshInstance3D" parent="." unique_id=308892158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.37, 1.698, -0.56)
+layers = 4097
+cast_shadow = 0
+extra_cull_margin = 0.1
+gi_mode = 0
+mesh = ExtResource("11_iimco")
+
+[node name="BedFlame" type="MeshInstance3D" parent="." unique_id=540079373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.06, 0.817, -2.74)
+layers = 4097
+cast_shadow = 0
+extra_cull_margin = 0.1
+gi_mode = 0
+mesh = ExtResource("11_iimco")
+
+[node name="SmallerDoor" type="Node3D" parent="." unique_id=1452791374]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0, -5.03)
+script = ExtResource("44_lr63e")
+
+[node name="Front" type="MeshInstance3D" parent="SmallerDoor" unique_id=2068016969]
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("45_ojnls")
+
+[node name="Leaf" type="Node3D" parent="SmallerDoor" unique_id=439159915]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.126, 0.008, 0)
+
+[node name="Boards" type="MeshInstance3D" parent="SmallerDoor/Leaf" unique_id=2088431649]
+layers = 4097
+gi_mode = 0
+mesh = ExtResource("46_okcse")
+
+[node name="ChairFrame" type="MeshInstance3D" parent="SmallerDoor" unique_id=1123886989]
+transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.13925585, 0.22, 0.012, -0.4)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("30_k3811")
+
+[node name="ChairCushion" type="MeshInstance3D" parent="SmallerDoor" unique_id=1783528141]
+transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.13925585, 0.21512459, 0.069800004, -0.3930372)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("29_d2hva")
+
+[node name="ChairComforts" type="MeshInstance3D" parent="SmallerDoor" unique_id=1226839519]
+transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.13925585, 0.22, 0.012, -0.4)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("31_ap0sx")
+
+[node name="TinyBooks" type="MeshInstance3D" parent="SmallerDoor" unique_id=50314672]
+transform = Transform3D(0.18793853, 0, 0.06840403, 0, 0.2, 0, -0.06840403, 0, 0.18793853, -0.23, 0.012, -0.56)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("40_gmmye")
+
+[node name="TinyCup" type="MeshInstance3D" parent="SmallerDoor" unique_id=1183587429]
+transform = Transform3D(0.22, 0, 0, 0, 0.22, 0, 0, 0, 0.22, -0.25, 0.075, -0.545)
+layers = 4097
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("42_sxish")
+
+[node name="Smaller" type="Node3D" parent="SmallerDoor" unique_id=474809987]
+unique_name_in_owner = true
+transform = Transform3D(0.19, 0, 0, 0, 0.19, 0, 0, 0, 0.19, -0.02, 0.012, -0.32)
+
+[node name="SmallerFigure" type="Node3D" parent="SmallerDoor/Smaller" unique_id=1850494516 instance=ExtResource("47_iywj5")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("48_gvj53")
+
+[node name="SmallerMotion" type="Node" parent="SmallerDoor/Smaller" unique_id=1642422364 node_paths=PackedStringArray("figure")]
+unique_name_in_owner = true
+script = ExtResource("49_ad221")
+figure = NodePath("../SmallerFigure")
+
+[node name="SmallerLight" type="OmniLight3D" parent="SmallerDoor" unique_id=1923386514]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.22)
+visible = false
+light_color = Color(1, 0.76, 0.48, 1)
+light_energy = 0.0
+omni_range = 0.085
+
+[node name="SmallerKnocker" type="Area3D" parent="SmallerDoor" unique_id=225058743]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("50_2okih")
+id = &"smaller_door"
+prompt = "Knock on the even smaller door"
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="SmallerDoor/SmallerKnocker" unique_id=1770982067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.42, 0.13)
+shape = SubResource("BoxShape3D_qdf2a")
+
+[node name="SmallerKnock" type="AudioStreamPlayer3D" parent="SmallerDoor" unique_id=1979305648]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.05)
+stream = ExtResource("51_1blck")
+volume_db = -10.0
+unit_size = 0.5
+max_db = -6.0
+pitch_scale = 1.7
+bus = &"Effects"
+
+[node name="SmallerHinge" type="AudioStreamPlayer3D" parent="SmallerDoor" unique_id=2031283526]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.05)
+stream = ExtResource("51_lxgw6")
+volume_db = -14.0
+unit_size = 0.5
+max_db = -6.0
+pitch_scale = 1.8
+bus = &"Effects"

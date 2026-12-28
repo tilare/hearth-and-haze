@@ -1,0 +1,3 @@
+# Pictures of the small house into a.jpg (rooms), b.jpg (close up), c.jpg (the even smaller door): sn78.sh [time] [home78 near78 tiny78]
+cd "$(dirname "$0")"; t=${1:-day}; shift; for f in ${*:-home78 near78 tiny78}; do echo "$f $t"; done | SHOT=shot78 SIZE=${SIZE:-1280x720} bash snap.sh | grep -v "signed by"; grep -h "TINY" sh?.txt
+python sheet36.py a.jpg 3 640 hm_door hm_right hm_back hm_stairs hm_foot hm_kitchen hm_bed hm_table hm_hearth; python sheet36.py b.jpg 3 640 hm_nfire hm_nkitchen hm_nbed hm_ntable hm_nhooks hm_nspool hm_nclimb hm_ndown hm_nlamp; python sheet36.py c.jpg 3 640 hm_t_shut hm_t_open hm_t_low hm_t_face hm_t_room hm_t_side hm_t_own

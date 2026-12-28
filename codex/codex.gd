@@ -13,6 +13,7 @@ extends Node
 ##   plant_watered, plant_bloomed, raven_fed, raven_landed, letter, trinket, shelf_full,
 ##   joint_shared, melody:<id>, jam (played along with a record), recital (all melodies in one sitting),
 ##   constellation:<id>, constellation:own, sight:<id> (seen through the telescope), small_door,
+##   smaller_door (the one under the stairs in there answered),
 ##   tea:<leaf> (cup finished), every_leaf, kettle_sang,
 ##   bumped:toad, bumped:hearth, bumped:perch, bumped:small_door (walked into),
 ##   picture (a video started on the magic lantern),
