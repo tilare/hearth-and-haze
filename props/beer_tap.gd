@@ -47,7 +47,7 @@ func pour(mug: Tankard, seconds: float) -> void:
 	_tail = 0.0
 	_stream.show()
 	var falling: Tween = create_tween()
-	var depth: float = _spout.global_position.y - mug.beer_surface().y
+	var depth: float = _drop_to(mug)
 	falling.tween_property(self, "_head", depth, FALL_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await falling.finished
 
@@ -68,7 +68,12 @@ func pour(mug: Tankard, seconds: float) -> void:
 
 
 func _depth_to_beer() -> float:
-	return _spout.global_position.y - _mug.beer_surface().y
+	return _drop_to(_mug)
+
+
+## Down to the beer in the measures of the spout, which is smaller in smaller places.
+func _drop_to(mug: Tankard) -> float:
+	return (_spout.global_position.y - mug.beer_surface().y) / _spout.global_basis.get_scale().y
 
 
 ## One last drop.

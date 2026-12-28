@@ -1,16 +1,18 @@
 shader_type spatial;
 render_mode shadows_disabled;
-// The paper of the speakers, which moves with the bass. They look along +Z.
+// The paper of the speakers, which props/club/club_speaker.gd pushes out with the bass.
+
 #include "res://props/club/club_light.gdshaderinc"
+varying float from_middle;
 
 void vertex() {
-	vec2 middle = VERTEX.y > 0.21 ? vec2(0.0, 0.318) : vec2(0.0, 0.098);
-	float reach = VERTEX.y > 0.21 ? 0.048 : 0.083;
-	float out_there = length(VERTEX.xy - middle) / reach;
-	VERTEX.z += (1.0 - smoothstep(0.55, 0.98, out_there)) * 0.010 * club_beat.y * sin(club_beat.x * 60.0 + 1.0);
+	from_middle = length(VERTEX.xy);
 }
 
 void fragment() {
 	ALBEDO = max(COLOR.rgb, vec3(0.0));
 	ROUGHNESS = 0.8;
+	// A ring of light around the edge and a little on the cap, as strong as the bass.
+	float ring = smoothstep(0.74, 0.82, from_middle) * smoothstep(0.99, 0.92, from_middle) + 0.5 * smoothstep(0.34, 0.20, from_middle);
+	EMISSION = club_color(0.25) * ring * (0.08 + 0.55 * club_beat.y * mix(0.3, 1.0, club_beat.w));
 }

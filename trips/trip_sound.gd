@@ -66,6 +66,9 @@ func _process(delta: float) -> void:
 		goal = Trips.current.sound_db + linear_to_db(maxf(Trips.strength * Settings.trip_intensity, 0.001))
 		if Trips.current.yields_to_music:
 			goal += linear_to_db(maxf(1.0 - MusicPulse.loud, 0.001))
+		elif Codex.holds(MouseClub.STATE):
+			# The mice bring their own music.
+			goal = SILENT_DB
 		elif _music:
 			goal += DUCK_DB
 	# Sobering up must not take longer than the bell.

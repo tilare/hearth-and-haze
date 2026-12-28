@@ -1,10 +1,10 @@
 shader_type spatial;
 render_mode unshaded, shadows_disabled;
-// The wall behind the DJ: 26 by 10 sequins, each a single point of a picture. The pictures are made
+// The wall behind the DJ: 32 by 13 sequins, each a single point of a picture. The pictures are made
 // up here, one after another, and are only as bright as the music is loud.
 #include "res://props/club/club_light.gdshaderinc"
 
-const vec2 COUNT = vec2(26.0, 10.0);
+const vec2 COUNT = vec2(32.0, 13.0);
 const float PITCH = 0.05;
 
 /// The film of a song somebody chose, and how much of it is on the wall.
@@ -56,8 +56,8 @@ vec3 picture(vec2 cell, float beat) {
 		return club_color(wave * 0.4) * (0.25 + 0.55 * thump);
 	}
 	if (way < 4.5) {
-		float falling = club_hash(vec2(cell.x, 1.0)) * 10.0 - beat * (1.0 + club_hash(vec2(cell.x, 2.0)));
-		float drop = mod(cell.y - falling, 10.0);
+		float falling = club_hash(vec2(cell.x, 1.0)) * COUNT.y - beat * (1.0 + club_hash(vec2(cell.x, 2.0)));
+		float drop = mod(cell.y - falling, COUNT.y);
 		return club_color(club_hash(vec2(cell.x, 5.0))) * (0.04 + pow(max(1.0 - drop / 6.0, 0.0), 2.0));
 	}
 	float inside = 1.0 - smoothstep(0.42, 0.60, heart(at * vec2(1.0, 1.0)) / (0.72 + 0.22 * thump));

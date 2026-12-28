@@ -425,16 +425,30 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `club_bliss` | Drop a Bliss Bomb into the water | props/mouse_club.tscn | Use |
 | `club_booth` | Choose a song | props/mouse_club.tscn | Use |
 | `club_bouncer` | Ask to be let in | props/small_door.tscn | Interactable |
+| `club_cloak` | Hand in your coat | props/mouse_club.tscn | Interactable |
 | `club_dj` | Talk to the DJ | props/mouse_club.tscn | DjUse |
 | `club_joints` | Take a joint | props/mouse_club.tscn | Cap |
 | `club_mug` | Take the mug | props/mouse_club.tscn | MugSpot |
 | `club_pipe` | Take the pipe | props/mouse_club.tscn | PipeSpot |
+| `club_seat_10` | Sit in the teacup | props/mouse_club.tscn | Use |
+| `club_seat_11` | Sit on the cushion | props/mouse_club.tscn | Use |
+| `club_seat_12` | Sit on the cushion | props/mouse_club.tscn | Use |
+| `club_seat_13` | Sit on the cushion | props/mouse_club.tscn | Use |
 | `club_seat_1` | Sit in the sardine tin | props/mouse_club.tscn | Use |
 | `club_seat_2` | Sit in the sardine tin | props/mouse_club.tscn | Use |
 | `club_seat_3` | Sit in the sardine tin | props/mouse_club.tscn | Use |
 | `club_seat_4` | Sit in the sardine tin | props/mouse_club.tscn | Use |
 | `club_seat_5` | Sink into the bean | props/mouse_club.tscn | Use |
 | `club_seat_6` | Sink into the bean | props/mouse_club.tscn | Use |
+| `club_seat_7` | Sit in the teacup | props/mouse_club.tscn | Use |
+| `club_seat_8` | Sit in the teacup | props/mouse_club.tscn | Use |
+| `club_seat_9` | Sit in the teacup | props/mouse_club.tscn | Use |
+| `club_stall` | Knock | props/mouse_club.tscn | Interactable |
+| `club_stool_1` | Sit at the bar | props/mouse_club.tscn | Use |
+| `club_stool_2` | Sit at the bar | props/mouse_club.tscn | Use |
+| `club_stool_3` | Sit at the bar | props/mouse_club.tscn | Use |
+| `club_stool_4` | Sit at the bar | props/mouse_club.tscn | Use |
+| `club_stool_5` | Sit at the bar | props/mouse_club.tscn | Use |
 | `crystals` | Look at the crystals | props/crystals.tscn | Interactable |
 | `fireplace` | Snuff the fire | props/fireplace.tscn | Interactable |
 | `fishing_rod` | Take the fishing rod | props/fishing_spot.tscn | Interactable |
@@ -511,13 +525,15 @@ What the player can use, with the id the codex sees as `used:<id>`.
 
 Adding one of these needs no code unless `TECHNICAL.md` says so.
 
-### `characters/data/` (7)
+### `characters/data/` (9)
 
 | File | Contents |
 |---|---|
 | `club_barkeep.tres` | title: The Barkeep; 26 lines; topics: beer, bliss, chat, full, idle, joint, pipe |
 | `club_bouncer.tres` | title: The Bouncer; 22 lines; topics: chat, enter, greeting, idle |
+| `club_cloak.tres` | title: The Cloakroom; 9 lines; topics: chat, idle |
 | `club_dj.tres` | title: DJ Whiskers; 26 lines; topics: asked, broken, chat, club_song, danced, idle |
+| `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
 | `raven.tres` | title: Raven; 69 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
 | `skull.tres` | title: Skull; 146 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
@@ -802,16 +818,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `01_cellar_door.tres` | title: Cellar Door, Slightly Ajar |
-| `02_acid.tres` | title: The Pipe Behind the Pipe |
-| `03_grandmother.tres` | title: Everybody's Grandmother |
-| `04_small_feet.tres` | title: Small Feet, Fast Floor |
-| `05_smoke_in_the_walls.tres` | title: Smoke in the Walls |
-| `06_the_cheese_stands_alone.tres` | title: The Cheese Stands Alone |
-| `07_swing_low_sweet_cheddar.tres` | title: Swing Low, Sweet Cheddar |
-| `08_two_steps_and_a_tail.tres` | title: Two Steps and a Tail |
-| `09_moonlight_in_the_drainpipe.tres` | title: Moonlight in the Drainpipe |
-| `10_behind_the_skirting_board.tres` | title: Behind the Skirting Board |
+| `01_cellar_door.tres` | title: Cellar Door, Slightly Ajar; style: Warehouse, but small |
+| `02_acid.tres` | title: The Pipe Behind the Pipe; style: Acid. Lemon, mostly |
+| `03_grandmother.tres` | title: Everybody's Grandmother; style: Slow and heavy, like cheese |
+| `04_small_feet.tres` | title: Small Feet, Fast Floor; style: Fast and silly |
+| `05_smoke_in_the_walls.tres` | title: Smoke in the Walls; style: Dub |
+| `06_the_cheese_stands_alone.tres` | title: The Cheese Stands Alone; style: Disco |
+| `07_swing_low_sweet_cheddar.tres` | title: Swing Low, Sweet Cheddar; style: Electro swing |
+| `08_two_steps_and_a_tail.tres` | title: Two Steps and a Tail; style: Garage. No cars |
+| `09_moonlight_in_the_drainpipe.tres` | title: Moonlight in the Drainpipe; style: Trance |
+| `10_behind_the_skirting_board.tres` | title: Behind the Skirting Board; style: Drum and bass |
 
 ### `records/` (8)
 
@@ -1280,7 +1296,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`tankard.gd`** Tankard < HeldItem: Hold to drink. Empties over a few gulps; the keg refills it. The beer stays level while the mug does not, and swings after every movement. A shader bends it into place, from numbers that are worked out here and in Slosh.
 - Methods: `beer_surface() -> Vector3`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `amount() -> float`, `imitate(shown: float, _variety: String) -> void`
 - State: `fill: float`, `foam: float`
-- Tuning: `GULPS = 5.0`, `GULP_SECONDS = 0.85`, `BUZZ_PER_GULP = 0.07`, `EMPTY_Y = 0.051`, `FULL_Y = 0.131`, `FOAM_LEFT = 0.24`, `SETTLE_SECONDS = 45.0`, `LACE_SECONDS = 240.0`, `SWING = 13.0`, `SWING_DAMPING = 2.6`
+- Tuning: `GULPS = 5.0`, `GULP_SECONDS = 0.85`, `BUZZ_PER_GULP = 0.07`, `EMPTY_Y = 0.051`, `FULL_Y = 0.131`, `FOAM_LEFT = 0.24`, `SETTLE_SECONDS = 45.0`, `LACE_SECONDS = 240.0`, `SWING = 13.0`, `SWING_DAMPING = 2.6`, `GULP_DB = Vector2(0.0, 3.0)`, `GULP_DB_BELOW = Vector2(-16.0, -14.0)`, `SIGH_DB = Vector2(-6.0, 3.0)`, `SIGH_DB_BELOW = Vector2(-20.0, -18.0)`
 
 **`teacup.gd`** Teacup < HeldItem: Hold to sip. Each sip deepens the mood of the leaf that is in it. The tea stays level while the cup does not, like the beer in the tankard. Each leaf leaves its own petals on it, and its own light in it.
 - Methods: `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `amount() -> float`, `variety() -> String`, `imitate(shown: float, leaf: String) -> void`, `splash(strength: float) -> void`
@@ -1578,40 +1594,54 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `house: SmallDoor`
 - Methods: `live(delta: float) -> void`, `perform(_action: StringName, _args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`
 - State: `is_open: bool`
-- Tuning: `ROPE_OPEN = -1.75`, `ROPE_SECONDS = 0.9`, `OPENS_AFTER = 1.1`, `CLOSES_AFTER = 6.0`, `GREETS_WITHIN = 0.24`, `GREETS_AGAIN = 90.0`
+- Tuning: `ROPE_SECONDS = 0.9`, `OPENS_AFTER = 1.1`, `CLOSES_AFTER = 6.0`, `GREETS_WITHIN = 0.24`, `GREETS_AGAIN = 90.0`
 
 **`club_bar.gd`** ClubBar < Node3D: The bar of the Squeakeasy: beer from an acorn, joints that never run out, and a pipe. All of it is here for whoever comes with empty hands, and stays here when they leave. Everybody has their own, as upstairs.
 - Methods: `live(delta: float) -> void`, `owns(home: ItemHome) -> bool`
 - Tuning: `POUR_SECONDS = 1.7`, `MOVE_SECONDS = 0.4`
 
 **`club_beat.gd`** ClubBeat < Node: The music of the Squeakeasy, and the beat that lights, floor and mice follow. The pieces run one after another by the clock all players share, so everybody hears the same at the same time, and whoever comes in late comes in the middle of something. They only really play while somebody could hear them.
-- Methods: `to_next() -> float`, `warm() -> Color`, `cool() -> Color`, `pulse(sharpness: float) -> float`
+- Methods: `playing() -> ClubTrack`, `seconds_in() -> float`, `coming() -> ClubTrack`, `to_next() -> float`, `warm() -> Color`, `cool() -> Color`, `pulse(sharpness: float) -> float`
 - State: `nearness: float`, `cutoff: float`, `skipped: float`, `beats: float`, `bass: float`, `energy: float`, `track: ClubTrack`, `song: ClubPage`, `song_share: float`
 - Tuning: `MIX_SECONDS = 6.0`, `OFF_BY = 0.12`, `LOOK_AFTER = 1.0`, `SILENT_DB = -60.0`, `LOUDNESS_DB = -10.0`, `BARS_PER_COLOR = 8.0`, `PULL = 5.0`, `RESTING = 0.12`, `SONG_LOUDNESS = 0.5`, `SONG_ENERGY = Vector2(0.35, 1.0)`, `USUAL_BPM = 112.0`
 
 **`club_booth.gd`** ClubBooth < Node3D: The small screen beside the DJ. Lean in, and there is YouTube on the left and the DJ's list on the right. A click on a video puts it on the list; the song that plays is never interrupted.
 - Exports: `queue: ClubQueue`
-- Methods: `live(delta: float) -> void`, `rest() -> void`, `say(text: String) -> void`
+- Methods: `use_beat(beat: ClubBeat) -> void`, `live(delta: float) -> void`, `rest() -> void`, `say(text: String) -> void`
 - Tuning: `PAGE_WIDTH = 1920.0`, `POINTER_SPEED = 1.25`, `RATE = 1.0`
+
+**`club_chatter.gd`** ClubChatter < Node3D: Somebody in the club who only talks: the one who keeps the coats, and the one in the washroom who has not been seen since Tuesday.
+- Exports: `topics: Array[StringName] = [&"chat"]`, `knocks: bool = false`
+- Methods: `live(delta: float) -> void`
+- Tuning: `ANSWERS_AFTER = 0.7`
 
 **`club_crowd.gd`** ClubCrowd < Node3D: Everybody on the dance floor of the Squeakeasy, and who sits at the bar. They change what they dance every few bars, make room, and are beside themselves when a wizard dances too.
 - Exports: `beat: ClubBeat`
 - Methods: `live(delta: float) -> void`
-- Tuning: `BEATS_PER_DANCE = 32.0`, `WILD_FROM = 0.7`, `DELIGHTED_WITHIN = 0.42`, `DROP = 0.3`
+- Tuning: `GALLERY = 0.44`, `BEATS_PER_DANCE = 32.0`, `WILD_FROM = 0.7`, `DELIGHTED_WITHIN = 0.42`, `DROP = 0.3`
 
 **`club_desk.gd`** ClubDesk < Control: What is on the DJ's small screen: the page, and beside it the list of songs. Drawn by itself, since the pointer on it is not that of the computer.
 - Methods: `start(possible: bool) -> void`, `refresh() -> void`, `show_time() -> void`, `show_page(texture: Texture2D) -> void`, `note(text: String) -> void`, `point_at(place: Vector2) -> void`, `click(place: Vector2) -> void`
-- State: `queue: ClubQueue`
+- State: `queue: ClubQueue`, `beat: ClubBeat`
 - Tuning: `LIST_X = 1952.0`, `LIST_WIDTH = 496.0`, `FIRST_ROW = 306.0`, `ROW = 57.0`, `NOTE_SECONDS = 6.0`
+
+**`club_door.gd`** ClubDoor < Node3D: A door of the washroom. It opens for whoever comes, away from the hall, and falls shut behind them. Origin at the hinge, the leaf along +Z.
+- Methods: `live(delta: float) -> void`
+- Tuning: `OPEN = deg_to_rad(-100.0)`, `NEAR = 0.17`, `RATE = 7.0`
 
 **`club_ears.gd`** ClubEars < Node: Whoever is in the club hears nothing of the tower, and nobody in the tower hears the club but for its bass. Every sound with a place belongs to one of the two by where that place is; those on the other side go to a bus that is silent, until one can hear them again.
 - State: `inside: bool`
 - Tuning: `LOOK_AFTER = 0.15`
 
+**`club_jar.gd`** ClubJar < SoapFilm: A jar on its side in the earth beside the hall, where the music is only a heartbeat. A thin film across its mouth lets everybody through but keeps the smoke, as the dome over the hot tub does. Nobody pops this one: the haze seeps away by itself, over some minutes.
+- Methods: `live(delta: float) -> void`, `depth_of(place: Vector3) -> float`, `keeps(place: Vector3) -> bool`, `holds_back(from: Vector3, to: Vector3, depth: float) -> bool`, `touching_point(place: Vector3) -> Vector3`, `catch_smoke(point: Vector3, _radius: float, _is_own: bool = true) -> void`, `take_in(_place: Vector3, amount: float, tint: Color) -> void`
+- State: `haze: float`, `haze_color: Color`
+- Tuning: `MOUTH = 0.495`, `NECK_ENDS = 0.31`, `NECK = 0.165`, `END = -0.31`, `RADIUS = 0.30`, `SMALL_LUNGS = 3.3`, `SEEPS_AWAY = 260.0`, `THICKENING = 0.12`, `RIPPLE_SPEED = 0.16`, `RIPPLES = 6`
+
 **`club_lights.gd`** ClubLights < Node3D: The light show of the Squeakeasy: six thimbles that nod to the music, each with a beam in the haze, a ball of mirrors, two fans of lasers, and the lamps that let one see anything at all. Nothing flashes harder than the player allows.
 - Exports: `beat: ClubBeat`
 - Methods: `live(delta: float) -> void`
-- Tuning: `WASH_ENERGY = 0.34`, `LASERS = 6`, `LASER_LENGTH = 2.6`, `LASER_STRENGTH = 0.85`, `SPOT_ENERGY = 1.5`, `BALL_SPEED = 0.35`
+- Tuning: `WASH_ENERGY = 0.55`, `LASERS = 6`, `LASER_LENGTH = 3.1`, `LASER_STRENGTH = 0.85`, `SPOT_ENERGY = 1.5`, `BALL_SPEED = 0.35`
 
 **`club_mouse.gd`** ClubMouse < MeshInstance3D: One mouse of the Squeakeasy. The shader does the dancing, this decides which dance, where the head turns, and that nobody gets walked through.
 - Exports: `dance: Dance = Dance.REST`, `zeal: float = 1.0`, `late: float = 0.0`, `notices: float = 0.4`, `stands_firm: bool = false`
@@ -1633,8 +1663,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `songs: Array[Song]`, `begun: bool`, `started: float`, `length: float`, `sounding: bool`, `share: float`
 - Tuning: `MOST_SONGS = 12`, `APART = 1.5`, `PATIENCE = 30.0`, `ASK_AFTER = 1.0`, `LONGEST_SONG = 6.0 * 3600.0`, `OVERTIME = 3.0`, `FADE_SECONDS = 1.8`
 
+**`club_rope.gd`** ClubRope < MeshInstance3D: The rope before the door of the club. It stays tied to the post beside the bouncer, at the origin, and reaches along +Z to the other one. Unhooked, it hangs down from its post, with its end on the floor well clear of the doorway.
+- State: `let_down: float`
+- Tuning: `LENGTH = 0.104`, `HIGH = 0.0545`, `SAG = 0.020`, `RADIUS = 0.0036`, `RINGS = 28`, `SIDES = 10`
+
+**`club_speaker.gd`** ClubSpeaker < Node3D: One of the two stacks beside the stage: a tin, a cigar box and a thimble. Every beat pushes the paper of the cones out, the parts jolt one after another, and whatever somebody left on top hops.
+- Methods: `live(bass: float, delta: float) -> void`
+- Tuning: `PUNCH = 0.17`, `TREMBLE = 0.035`, `TREMBLE_RATE = 150.0`, `SWELL = 0.022`, `RISES = 0.25`, `GRAVITY = 0.75`, `HOP = Vector2(0.055, 0.13)`, `SPIN = 9.0`, `DUST_FROM = 0.55`
+
 **`club_track.gd`** ClubTrack < Resource: A piece the DJ of the Squeakeasy has made, and what the lights need to know about it. Files in props/club/tracks/, written by dev/club_music74.py together with the music.
-- Exports: `title: String`, `stream: AudioStream`, `bpm: float = 124.0`, `energy: PackedFloat32Array`, `kick: PackedFloat32Array`, `colors: PackedColorArray`
+- Exports: `title: String`, `style: String`, `stream: AudioStream`, `bpm: float = 124.0`, `energy: PackedFloat32Array`, `kick: PackedFloat32Array`, `colors: PackedColorArray`
 - Methods: `seconds() -> float`, `at_bar(row: PackedFloat32Array, bar: float) -> float`
 
 ### `props/`
@@ -1704,7 +1742,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`mouse_club.gd`** MouseClub < Node3D: The Squeakeasy, a nightclub of mice. One gets there through the small house and up its stairs, but it would never fit into the wall: it lies far below the tower, and whoever walks through the dark passage is moved to a passage just like it, down here. Nobody grows back while they are in the house or the club, whatever the Moon Caps do.
 - Exports: `house: SmallDoor`
 - Methods: `is_below(place: Vector3) -> bool`, `ask_for_next() -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `bring(player: Player) -> void`
-- Tuning: `DEPTH = -6.0`, `PAST = 0.02`, `FARTHEST = 8.0`, `OUTDOORS = Vector2(0.16, 105.0)`, `GROUND_FLOOR = Vector2(0.32, 140.0)`, `LANDING = Vector2(0.60, 230.0)`, `CURTAIN = Vector2(0.72, 520.0)`, `CLUB = Vector2(1.0, 20000.0)`, `EARSHOT = 0.9`, `HEARING_RATE = 6.0`, `HUSH_HOUSE = 1.0`, `HUSH_CLUB = 6.0`, `DANCED_AFTER = 4.0`
+- Tuning: `DEPTH = -6.0`, `PAST = 0.02`, `FARTHEST = 8.0`, `OUTDOORS = Vector2(0.16, 105.0)`, `GROUND_FLOOR = Vector2(0.32, 140.0)`, `LANDING = Vector2(0.60, 230.0)`, `CURTAIN = Vector2(0.72, 520.0)`, `CLUB = Vector2(1.0, 20000.0)`, `JAR = Vector2(0.40, 240.0)`, `WASHROOM = Vector2(0.62, 620.0)`, `BEHIND_WALL = -1.62`, `WASHROOM_FROM = -0.08`, `EARSHOT = 0.9`, `HEARING_RATE = 6.0`, `HUSH_HOUSE = 1.0`, `HUSH_CLUB = 6.0`, `DANCED_AFTER = 4.0`
 
 **`mysterious_egg.gd`** MysteriousEgg < Node3D: An egg on the hearthstone. Nobody has said whose. It keeps still most of the time, and warm if somebody sees to the fire. It answers when knocked on.
 - Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `wiggle(strength: float = 1.0) -> void`, `glow() -> void`, `stir() -> void`, `knock() -> void`
@@ -2129,19 +2167,23 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
 | `props/bubble_ring.gdshader` | The film in the brass ring on the rim of the tub, always ready for one more bubble. |  |
 | `props/chess/board_light.gdshader` | Light on the squares of the chessboard: where one points, where a piece may go, the last move, a king in check. One quad over the board; props/chessboard.gd says what glows. | marks, brightness |
-| `props/club/club_beam.gdshader` | The light of one lamp in the haze. Runs along -Y from the lamp, 0.72 long. | density |
+| `props/club/club_beam.gdshader` | The light of one lamp in the haze. Runs along -Y from the lamp, 0.96 long. | density |
 | `props/club/club_cheese.gdshader` | A lamp that is also dinner. Lit from within, so it glows most where it is thinnest and in its holes. |  |
-| `props/club/club_cone.gdshader` | The paper of the speakers, which moves with the bass. They look along +Z. |  |
+| `props/club/club_cone.gdshader` | The paper of the speakers, which props/club/club_speaker.gd pushes out with the bass. |  |
 | `props/club/club_confetti.gdshader` | Punched out of tickets. Every piece tumbles in its own way. |  |
 | `props/club/club_curtain.gdshader` | Strips of velvet across both ends of the passage. They give way to whoever comes through, and swing back. Lit by themselves, like the passage. |  |
-| `props/club/club_floor.gdshader` | Coat buttons with light under them. Which ones shine is decided anew on every beat, in one of four ways that take turns. 11 by 8, as in dev/props36/make_club.py. | visitor |
+| `props/club/club_firefly.gdshader` | Fireflies in the earth around the jar. Each glows up and goes out in its own time. |  |
+| `props/club/club_floor.gdshader` | Coat buttons with light under them. Which ones shine is decided anew on every beat, in one of four ways that take turns. 13 by 9, as in dev/props36/make_club.py. | visitor |
 | `props/club/club_glow.gdshader` | Bulbs, neon and lenses: they shine in the color they are painted with. | energy, follows |
+| `props/club/club_jar_film.gdshader` | The film across the mouth of the jar: hardly there, but for a rim of color and rings where somebody has just gone through. | touches |
+| `props/club/club_jar_haze.gdshader` | What was smoked in the jar: soft folds that hang under the glass. The box around it lies along X; every pixel walks through it and adds up what is there, as in props/tub_haze.gdshader. | **volume_detail**, depth_texture, amount, tint |
 | `props/club/club_laser.gdshader` | One thread of light, along -Y. |  |
+| `props/club/club_liquor.gdshader` | Bottles of the bar: colored glass with a light behind and below, without paying for real glass. |  |
 | `props/club/club_mirror.gdshader` | The little mirrors of the ball. Each shows one point of the hall, and the hall is mostly lights. |  |
 | `props/club/club_mouse.gdshader` | A mouse of the club, dancing. There are no bones: the fourth number of the paint tells which part a point belongs to and what it is made of, and every part turns about its joint, as the beat has it. Parts and joints repeat dev/props36/make_clubmice.py. |  |
 | `props/club/club_passage.gdshader` | The passage exists twice, in the small house and at the club, and in its middle one is moved from the one to the other. So nothing around it may light it: the two would not look the same. Instead it lights itself, by three lamps that are not there. |  |
 | `props/club/club_specks.gdshader` | What the ball of mirrors throws around the hall. Drawn on a box around everything: for each pixel it looks up what is really there, and in which direction from the ball that lies. | depth_texture, ball, turned, energy |
-| `props/club/club_tiles.gdshader` | The wall behind the DJ: 26 by 10 sequins, each a single point of a picture. The pictures are made up here, one after another, and are only as bright as the music is loud. | film, film_share |
+| `props/club/club_tiles.gdshader` | The wall behind the DJ: 32 by 13 sequins, each a single point of a picture. The pictures are made up here, one after another, and are only as bright as the music is loud. | film, film_share |
 | `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
 | `props/curiosities/crystal.gdshader` | A crystal one can almost look into: cloudy at the foot, clear at the tip, with a light of its own that swells when it rings. Each has its color per instance. |  |
 | `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. |  |
@@ -2284,4 +2326,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-242 scripts, 163 scenes, 117 shaders, 96 interactables, 313 data files.
+247 scripts, 163 scenes, 121 shaders, 110 interactables, 315 data files.

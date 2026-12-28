@@ -38,6 +38,11 @@ func _ready() -> void:
 	screen.albedo_color = Color(1.30, 1.27, 1.33)
 	screen.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	(%Screen as MeshInstance3D).material_override = screen
+
+
+## The DJ's own music, which the screen names while nobody has asked for anything.
+func use_beat(beat: ClubBeat) -> void:
+	_view.beat = beat
 	_view.refresh()
 
 

@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Coat? No. You need that. It is most of you."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I look after the coats. The coats look after me."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Number seven. You are always number seven. There is only one ticket."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I am not asleep. I am checking my eyelids for moths."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Somebody handed in a hat last winter. There was somebody in it."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Take your time. I have been taking mine for years."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"chat"
+text = "You can leave the beard here. It will be safe. It will be warm."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Mmh. Two coats. Three coats. Sheep."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"idle"
+text = "No running in the cloakroom. No reason. I just heard it once."
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "The Cloakroom"
+color = Color(0.78, 0.88, 0.95, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.3
+volume_db = -10
+pace = 4.6
+chattiness = 0
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9")])

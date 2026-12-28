@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode shadows_disabled;
 // Coat buttons with light under them. Which ones shine is decided anew on every beat, in one of
-// four ways that take turns. 11 by 8, as in dev/props36/make_club.py.
+// four ways that take turns. 13 by 9, as in dev/props36/make_club.py.
 #include "res://props/club/club_light.gdshaderinc"
 
 const float PITCH = 0.118;
@@ -16,7 +16,7 @@ void vertex() {
 
 float shine(vec2 cell, float beat) {
 	float way = mod(floor(beat / 16.0), 4.0);
-	vec2 from_middle = cell - vec2(5.0, 3.5);
+	vec2 from_middle = cell - vec2(6.0, 4.0);
 	if (way < 0.5) {
 		return step(0.62, club_hash(cell + floor(beat) * 7.0));
 	}
@@ -26,11 +26,11 @@ float shine(vec2 cell, float beat) {
 	if (way < 2.5) {
 		return mod(cell.x + cell.y + floor(beat), 2.0);
 	}
-	return smoothstep(1.6, 0.2, abs(mod(cell.x - beat * 1.375 + 11.0, 11.0) - 5.0));
+	return smoothstep(1.6, 0.2, abs(mod(cell.x - beat * 1.625 + 13.0, 13.0) - 6.0));
 }
 
 void fragment() {
-	vec2 cell = floor(vec2(own_place.x, own_place.z + 0.05) / PITCH + vec2(5.5, 4.0));
+	vec2 cell = floor(vec2(own_place.x, own_place.z) / PITCH + vec2(6.5, 4.5));
 	float beat = club_beat.x;
 	float now = shine(cell, beat);
 	float before = shine(cell, beat - 1.0);

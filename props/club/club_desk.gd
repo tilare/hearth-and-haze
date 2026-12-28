@@ -21,6 +21,8 @@ const PALE: Color = Color("e8dcef")
 const DIM: Color = Color("a08fb0")
 
 var queue: ClubQueue
+## What the DJ plays when nobody has asked for anything.
+var beat: ClubBeat
 
 var _texture: Texture2D
 var _pointer: Vector2 = -Vector2.ONE
@@ -107,8 +109,7 @@ func _draw_current() -> void:
 	draw_rect(Rect2(LIST_X, 92.0, LIST_WIDTH, 176.0), BACK)
 	var song: ClubQueue.Song = queue.current()
 	if not song:
-		_write(_caps, "Playing: something of his own", 142.0, 30, PALE)
-		_write(_caps, "Click a video, and he plays it.", 186.0, 28, DIM)
+		_draw_own()
 		return
 	_write(_plain, song.title, 138.0, 27, PALE, 16.0)
 	var state: String = "Coming up…"
@@ -116,12 +117,29 @@ func _draw_current() -> void:
 		state = _clock(minf(queue.elapsed(), queue.length) if queue.length > 0.0 else queue.elapsed())
 		if queue.length > 0.0:
 			state += " of " + _clock(queue.length)
-			var bar: Rect2 = Rect2(LIST_X + 16.0, 160.0, LIST_WIDTH - 32.0, 8.0)
-			draw_rect(bar, LINE)
-			bar.size.x *= clampf(queue.elapsed() / queue.length, 0.0, 1.0)
-			draw_rect(bar, TEAL)
+			_draw_bar(160.0, queue.elapsed() / queue.length)
 	_write(_caps, state, 212.0, 28, DIM, 16.0)
 	_button("Skip", Rect2(LIST_X + LIST_WIDTH - 136.0, 184.0, 120.0, 52.0), queue.skip)
+
+
+## His own music: what it is called, how far it is, and what follows.
+func _draw_own() -> void:
+	var track: ClubTrack = beat.playing()
+	var lasts: float = track.seconds() - ClubBeat.MIX_SECONDS
+	_write(_caps, track.title, 134.0, 31, PALE, 16.0)
+	_write(_caps, track.style, 164.0, 23, TEAL, 16.0)
+	_draw_bar(180.0, beat.seconds_in() / lasts)
+	_write(_caps, "%s of %s" % [_clock(beat.seconds_in()), _clock(lasts)], 217.0, 24, DIM, 16.0)
+	_write(_caps, "Next: " + beat.coming().title, 252.0, 24, DIM, 16.0)
+	_write(_caps, "DJ Whiskers plays his own.", 330.0, 28, PALE)
+	_write(_caps, "Click a video, and he plays yours.", 368.0, 28, DIM)
+
+
+func _draw_bar(y: float, share: float) -> void:
+	var bar: Rect2 = Rect2(LIST_X + 16.0, y, LIST_WIDTH - 32.0, 8.0)
+	draw_rect(bar, LINE)
+	bar.size.x *= clampf(share, 0.0, 1.0)
+	draw_rect(bar, TEAL)
 
 
 func _draw_waiting() -> void:

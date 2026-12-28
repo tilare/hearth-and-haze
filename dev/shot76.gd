@@ -8,7 +8,7 @@ func bliss76(level: float, wave := 0.0, glow := 0.0) -> void:
 func look76(a) -> void:
 	if a[0] in ["club", "bar"]:
 		await in74(a[1]); await skip74(1, 40); var f = main.get_node("TowerRoom/Props/MouseClub")
-		await eyes52(f.to_global(V(-.55,.004,.45) if a[0] == "club" else V(.60,.004,.25)), f.to_global(V(0,.22,-.9) if a[0] == "club" else V(1.15,.14,-.02)), "lo_%s_%s_0" % [a[0], a[1]])
+		await eyes52(f.to_global(V(-.55,.004,.45) if a[0] == "club" else V(.95,.004,.25)), f.to_global(V(0,.22,-.9) if a[0] == "club" else V(1.45,.14,-.02)), "lo_%s_%s_0" % [a[0], a[1]])
 	else:
 		await calm(a[1], "clear"); main.get_node("Hud").hide(); var p: Array = {"hearth": [V(2.2,0,-.6), V(5,.9,.3)], "table": [V(1.7,0,2.2), V(4,1.0,3.6)], "room": [V(-2.5,0,2.4), V(2.5,1.6,-2)], "balcony": [V(.2,0,-7.2), V(-4,-6,-60)]}[a[0]]
 		await eyes52(p[0], p[1], "lo_%s_%s_0" % [a[0], a[1]])
@@ -17,14 +17,14 @@ func look76(a) -> void:
 # the bowl, a tablet falling in, the glass in the hand and at the lips, every color: glass76
 func glass76(_a) -> void:
 	await in74("night"); await skip74(0, 20); var f = main.get_node("TowerRoom/Props/MouseClub"); var d = f._bar._bliss; var g = d._glass
-	await c74(V(.80,.19,.21), V(1.0,.11,.215), 60, "gl_bar"); await c74(V(.915,.135,.205), V(.967,.104,.215), 45, "gl_near")
-	await eyes52(f.to_global(V(.88,.004,.21)), f.to_global(V(1.0,.105,.215)), "gl_own"); d._next = 0; d.take(); await secs(.35); await snap("gl_hop"); await secs(.8); await snap("gl_mix"); await secs(.9); await snap("gl_mix2"); await secs(2.2); await eyes52(f.to_global(V(.75,.004,.21)), f.to_global(V(0,.12,-.6)), "gl_held")
+	await c74(V(1.1,.19,.21), V(1.3,.11,.215), 60, "gl_bar"); await c74(V(1.215,.135,.205), V(1.267,.104,.215), 45, "gl_near")
+	await eyes52(f.to_global(V(1.18,.004,.21)), f.to_global(V(1.3,.105,.215)), "gl_own"); d._next = 0; d.take(); await secs(.35); await snap("gl_hop"); await secs(.8); await snap("gl_mix"); await secs(.9); await snap("gl_mix2"); await secs(2.2); await eyes52(f.to_global(V(1.05,.004,.21)), f.to_global(V(0,.12,-.6)), "gl_held")
 	var c: Camera3D = pl.get_viewport_camera(); var n := 0
 	for s in ["star","moon","heart","mushroom","toad","cat"]: g.shape = StringName(s); g.mixed = 1.0; g.fizz = .6; await secs(.25); await snap("gl_c%d" % n); n += 1
 	g.raised = true; g._gulp_in = 99.0; await secs(.9); await snap("gl_lips"); g.fill = .35; await secs(.3); await snap("gl_lips2")
 func close76(_a) -> void:
 	await in74("night"); await skip74(0, 20); var f = main.get_node("TowerRoom/Props/MouseClub"); var g = f._bar._bliss._glass; g.shape = &"star"; g.mixed = 1.0; g.fizz = .8; await secs(.4)
-	await c74(V(.930,.114,.200), V(.962,.107,.202), 26, "gl_z1"); g.shape = &"cat"; await c74(V(.940,.120,.190), V(.962,.107,.200), 26, "gl_z2")
+	await c74(V(1.23,.114,.200), V(1.262,.107,.202), 26, "gl_z1"); g.shape = &"cat"; await c74(V(1.24,.120,.190), V(1.262,.107,.200), 26, "gl_z2")
 # what is in the hand glows: warm76 <class ...>
 func warm76(a) -> void:
 	await calm("night", "clear"); main.get_node("Hud").hide(); pl.get_node("Head/Camera/Hands").show()

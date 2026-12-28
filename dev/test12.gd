@@ -322,7 +322,7 @@ func t_slim() -> void:
 	ok(tris < 7600000, "%.1f million triangles" % (tris/1e6))
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
-	ok(club < 2500000, "%.1f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")
+	ok(club < 4200000, "%.1f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")
 	ok(main.find_children("Sector*","",true,false).size() > 40, "the valley is cut into slices")
 	var c = N("Cat"); ok(not c.has_node("Visual/Head/ShutEyes"), "only one lid"); c._blink_in = -.01; await secs(.2); var least := 1.0
 	c._blink_in = 0.0

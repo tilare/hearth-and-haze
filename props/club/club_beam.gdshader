@@ -1,10 +1,10 @@
 shader_type spatial;
 render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
-// The light of one lamp in the haze. Runs along -Y from the lamp, 0.72 long.
+// The light of one lamp in the haze. Runs along -Y from the lamp, 0.96 long.
 instance uniform vec3 tint : source_color = vec3(1.0);
 instance uniform float strength = 0.0;
 uniform float density = 0.30;
-const float LENGTH = 0.72;
+const float LENGTH = 0.96;
 
 varying vec3 world;
 varying float along;

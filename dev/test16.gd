@@ -30,10 +30,10 @@ func t_clubway() -> void:
 	pl.global_position = h.to_global(Vector3(-.04,.02,.6)); await secs(.3); h._interactable.interact(); await secs(3.2); ok(not h._is_open and said[-1] in h.TALL_LINES, "nobody large is let in")
 	await small74(); ok(pl.size < .1, "small"); ok(await in74(), "in, and up the stairs"); ok(T.keep_small and pl.slim and h.is_upstairs(pl.global_position), "on the landing"); ok("small_door" in seen, "greeted")
 	ok(not await walk74(h, Vector3(-.16,.262,-.095), 2.0), "the rope holds"); await walk74(h, Vector3(-.03,.262,-.17)); ok(await past74(), "past the bouncer"); ok(c.is_below(pl.global_position) and K.holds("in_club") and "club_entered" in seen and "bouncer_passed" in seen, "down in the club")
-	ok(await walk74(c, Vector3(-1.37,0,.62)) and await walk74(c, Vector3(-1.2,0,.62)) and await walk74(c, Vector3(-.9,0,.5)) and await walk74(c, Vector3(0,0,-.1), 14), "on the dance floor"); await secs(.3); ok(pl.is_on_floor() and absf(c.to_local(pl.global_position).y) < .02, "standing on it")
+	ok(await walk74(c, Vector3(-1.67,0,.97)) and await walk74(c, Vector3(-1.5,0,.97)) and await walk74(c, Vector3(-.95,0,.62)) and await walk74(c, Vector3(0,0,-.1), 14), "on the dance floor"); await secs(.3); ok(pl.is_on_floor() and absf(c.to_local(pl.global_position).y) < .02, "standing on it")
 	T.skip_stage(); T.skip_stage(); await secs(.5); while T.is_active(): T.skip_stage(); await secs(.1)
 	await secs(1.5); ok(pl.size < .1 and T.KEPT_LINE in said, "the caps are done, the size stays")
-	ok(await walk74(c, Vector3(-.9,0,.5), 14) and await walk74(c, Vector3(-1.2,0,.62)) and await walk74(c, Vector3(-1.36,0,.62)) and await walk74(c, Vector3(-1.37,0,.86), 5), "back out"); ok(not K.holds("in_club") and h.is_upstairs(pl.global_position), "upstairs again")
+	ok(await walk74(c, Vector3(-.95,0,.62), 14) and await walk74(c, Vector3(-1.5,0,.97)) and await walk74(c, Vector3(-1.66,0,.97)) and await walk74(c, Vector3(-1.67,0,1.21), 5), "back out"); ok(not K.holds("in_club") and h.is_upstairs(pl.global_position), "upstairs again")
 	ok(await walk74(h, Vector3(-.18,.262,-.100)) and await walk74(h, Vector3(-.10,.262,-.095)), "past the rope"); var down := UP74.duplicate(); down.reverse()
 	var all := true
 	for p in down: all = all and await walk74(h, p)
@@ -46,31 +46,46 @@ func until74(test: Callable, most: float) -> bool:
 # Beer, joint and pipe without bringing anything, and none of it leaves.
 func t_clubbar() -> void:
 	brisk()
-	var c = await below74(); ok(K.holds("in_club") and pl.size < .1, "F1 makes one small and brings them"); var b = c._bar; var hn = pl.get_node("Head/Camera/Hands"); var buzz := []; E.buzz_added.connect(func(k, _a): buzz.append(str(k))); pl.global_position = c.to_global(V3(.80,.004,.05)); await secs(.3)
+	var c = await below74(); ok(K.holds("in_club") and pl.size < .1, "F1 makes one small and brings them"); var b = c._bar; var hn = pl.get_node("Head/Camera/Hands"); var buzz := []; E.buzz_added.connect(func(k, _a): buzz.append(str(k))); pl.global_position = c.to_global(V3(1.08,.004,.05)); await secs(.3)
 	var tb = N("ApothecaryTable"); var beers: int = tb._beers; b._barrel.interact(); ok(await until74(func(): return b._mug.held, 7), "a mug, filled"); ok(b._mug.fill > .9, "to the brim (%.2f)" % b._mug.fill)
 	b._barrel.interact(); await secs(.4); ok(b._mug.held, "a full one is not filled again"); Input.action_press("use_item"); await secs(2.0); Input.action_release("use_item"); ok(b._mug.fill < .9 and "beer" in buzz, "it is beer (%.2f)" % b._mug.fill); await secs(1.0)
 	b._cap.interact(); ok(await until74(func(): return b._joint.held, 4) and not b._mug.held, "a joint, the mug goes back"); ok(b._joint.left > .99, "whole"); await secs(1.2); Input.action_press("use_item"); await secs(2.0); Input.action_release("use_item"); await secs(1.2); ok(b._joint.left < .99 and "joint" in buzz, "and it is one (%.2f)" % b._joint.left)
 	await act("put_away"); await secs(1.6); ok(not b._joint.held and b._joint.left == 1.0 and b._joint.visible, "the next one lies ready"); b._pipe_home.request(); ok(await until74(func(): return b._pipe.held if "_pipe" in b else b._pipe_home.item.held, 3), "the pipe"); await secs(1.0); Input.action_press("use_item"); await secs(1.2); Input.action_release("use_item"); await secs(.5); ok(buzz.size() >= 3, "smokes")
-	ok(tb._beers == beers, "no rings on the table upstairs"); pl.global_position = c.to_global(V3(-1.37,.004,.62)); await secs(.2); ok(await walk74(c, V3(-1.37,0,.86), 5), "out"); await secs(1.5); ok(hn.state == 0 and not b._pipe_home.is_away(), "the pipe stays at the bar")
+	ok(tb._beers == beers, "no rings on the table upstairs"); pl.global_position = c.to_global(V3(-1.67,.004,.97)); await secs(.2); ok(await walk74(c, V3(-1.67,0,1.21), 5), "out"); await secs(1.5); ok(hn.state == 0 and not b._pipe_home.is_away(), "the pipe stays at the bar")
 	# what one brings along works too, and is at its place upstairs again at once
 	E.item_requested.emit(N("PipeStand").get_node("%PipeHome")); await secs(2.0); ok(hn.home != null and hn.state == 2, "their own pipe"); await below74(); await secs(.3); ok(hn.state == 2, "comes along"); await act("put_away"); await secs(.3); ok(hn.state == 0 and not N("PipeStand").get_node("%PipeHome").is_away(), "and is upstairs")
 func t_clubseats() -> void:
 	brisk()
 	var c = await below74()
-	for i in 6:
-		var s = c.get_node("Seat%d/Seat" % (i+1)); s.interactable.interact(); await secs(1.8); ok(s.is_busy() and pl.state == 2, "seat %d" % (i+1)); var e: Vector3 = c.to_local(pl.get_viewport_camera().global_position); ok(e.y > .08 and e.y < .16, "eyes at %.3f" % e.y); await act("jump"); await secs(1.6); var q: Vector3 = c.to_local(pl.global_position); ok(pl.state == 0 and pl.is_on_floor() and absf(q.y) < .02, "up again at %v" % q)
-		ok((i > 3 or await walk74(c, V3(-.15,0,.855), 8)) and await walk74(c, V3(-.72,0,.62), 14), "and away")
+	for one in range(1,14).map(func(i): return "Seat%d" % i) + range(1,6).map(func(i): return "Stool%d" % i):
+		var s = c.get_node(one + "/Seat"); s.interactable.interact(); await secs(1.8); ok(s.is_busy() and pl.state == 2, one); var e: Vector3 = c.to_local(pl.get_viewport_camera().global_position); var fl: float = c.to_local(s.exit.global_position).y; ok(e.y - fl > .08 and e.y - fl < .16, "eyes at %.3f" % (e.y - fl))
+		await act("jump"); await secs(1.6); var q: Vector3 = c.to_local(pl.global_position); ok(pl.state == 0 and pl.is_on_floor() and absf(q.y - fl) < .02, "up again at %v" % q)
+		var to: Array = [V3(q.x,0,.95), V3(-.85,0,.80)] if one in ["Seat1","Seat2","Seat3","Seat4"] else [V3(-1.21,.44,-.02)] if one in ["Seat7","Seat8","Seat9","Seat10"] else [V3(q.x-.04,.44,1.15), V3(.60,.44,1.10)] if one in ["Seat5","Seat6"] else [V3(-2.02,.115,-.53), V3(-1.75,.115,-.62), V3(-1.30,0,-.62)] if one.begins_with("Seat") else [V3(.95,0,0)]
+		var got := true
+		for t in to: got = got and await walk74(c, t, 9)
+		ok(got, "and away")
+# One gets everywhere in the hall on foot: up on the gallery and all around it, behind the DJ, into the jar and the washroom.
+func t_clubtour() -> void:
+	brisk(); var c = await below74(); T.current.peak_seconds = 9999.0
+	for way in [["the bar", V3(-1.45,0,.97), V3(-.9,0,.72), V3(.9,0,.62), V3(1.08,0,.03)], ["the gallery", V3(1.05,0,.80), V3(1.50,0,1.11), V3(1.10,.22,1.11), V3(.70,.44,1.11), V3(.30,.44,1.15), V3(-.86,.44,1.15), V3(-1.18,.44,.95), V3(-1.19,.44,.0), V3(-1.25,.44,-.62)],
+		["and down again", V3(-1.19,.44,.0), V3(-1.18,.44,.95), V3(-.86,.44,1.15), V3(.30,.44,1.15), V3(.70,.44,1.11), V3(1.10,.22,1.11), V3(1.52,0,1.11)], ["the DJ", V3(1.53,0,.90), V3(1.05,0,.72), V3(.60,0,-.62), V3(.60,.09,-.9), V3(.62,.09,-1.155), V3(.36,.15,-1.15), V3(.13,.15,-1.18)], ["the jar", V3(.36,.15,-1.15), V3(.62,.09,-1.155), V3(.60,.09,-.9), V3(.60,0,-.64), V3(-1.20,0,-.62), V3(-1.74,.115,-.62), V3(-2.0,.115,-.70)], ["the washroom", V3(-1.74,.115,-.62), V3(-1.25,0,-.62), V3(-1.25,0,.10), V3(-1.45,0,.10), V3(-1.75,0,.10), V3(-1.85,0,.45), V3(-1.75,0,.43), V3(-1.40,0,.43)], ["the cloakroom", V3(-1.14,0,1.0)]]:
+		var got := true
+		for p in way.slice(1): got = got and await walk74(c, p, 12)
+		ok(got, "to " + way[0])
 # Nobody gets through a wall, wherever they push, walking or jumping, in the club, the passages or the house.
 func t_clubwalls() -> void:
 	brisk(); pl.spring = 2.5
 	var c = await below74(); var h = H(); T.current.peak_seconds = 9999.0; h._is_open = true; var out := []
-	for place in [V3(0,.004,.2), V3(-1.2,.004,.62), V3(1.12,.004,.7), V3(1.13,.004,-.2), V3(0,.09,-.95), V3(-1.1,.004,-.9), V3(-1.37,.004,.65), V3(-1.1,.004,.95), V3(1.1,.004,-.95)]:
-		for d in 12:
-			pl.global_position = c.to_global(place); pl.velocity = V3(0,0,0); pl.reset_physics_interpolation(); pl.get_node("Head").rotation.y = d*TAU/12; Input.action_press("move_forward"); Input.action_press("hurry"); if d % 2: Input.action_press("jump")
+	for place in [V3(0,.004,.2), V3(-1.45,.004,.9), V3(1.40,.004,.95), V3(1.41,.004,-.2), V3(0,.154,-1.2), V3(-1.45,.004,-1.0), V3(-1.67,.004,1.0), V3(-1.4,.004,1.25), V3(1.45,.004,-1.2), V3(-1.9,.13,-.62), V3(-1.9,.004,.3), V3(-1.4,.45,0.1), V3(.6,.45,1.2), V3(-1.4,.45,-.65), V3(1.0,.35,1.11)]:
+		for d in 8:
+			pl.global_position = c.to_global(place); pl.velocity = V3(0,0,0); pl.reset_physics_interpolation(); pl.get_node("Head").rotation.y = d*TAU/8; Input.action_press("move_forward"); Input.action_press("hurry"); if (d / 2) % 2: Input.action_press("jump")
 			await secs(2.6); for k in ["move_forward","hurry","jump"]: Input.action_release(k)
 			var p: Vector3 = c.to_local(pl.global_position); if h.holds(pl.global_position): continue
-			if absf(p.x) > 1.45 or absf(p.z) > 1.1 or p.y < -.02 or p.y > .7: out.append([place, d, p])
-	ok(out.is_empty(), "nobody leaves the club through a wall %s" % str(out.slice(0,4))); out.clear()
+			if p.x > 1.62 or p.x < (-1.62 if p.z < -.96 or p.z > .64 and p.z < .85 else -2.45) or absf(p.z) > 1.36 or p.y < -.02 or p.y > .95: out.append([place, d, p])
+	ok(out.is_empty(), "nobody leaves the club through a wall %s" % str(out.slice(0,4)))
+func t_housewalls() -> void:
+	brisk(); pl.spring = 2.5
+	await below74(); var h = H(); T.current.peak_seconds = 9999.0; h._is_open = true; var out := []
 	for place in [V3(-.04,.012,-.1), V3(.05,.012,-.42), V3(-.18,.012,-.355), V3(-.18,.066,-.51), V3(.13,.012,-.40), V3(.185,.266,-.35), V3(-.02,.266,-.2), V3(0,.266,-.42)]:
 		for d in 12:
 			pl.global_position = h.to_global(place); pl.velocity = V3(0,0,0); pl.reset_physics_interpolation(); pl.get_node("Head").rotation.y = d*TAU/12 + .1; Input.action_press("move_forward"); if d % 2: Input.action_press("jump")
@@ -87,8 +102,10 @@ func t_clubmusic() -> void:
 	pl.respawn(); await secs(4.0); ok(not K.holds("in_club") and pl.size < .1 and AudioServer.get_bus_volume_db(bus) > -1 and b.nearness < .001, "nothing of it is left behind")
 # Everything in house and club can be looked at and used by somebody of that size.
 func t_clubreach() -> void:
-	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.09,.09,-.95)], "club_booth": [c,V3(.352,.09,-.95)], "club_barkeep": [c,V3(.89,.004,-.02)], "club_barrel": [c,V3(.89,.004,.12)], "club_mug": [c,V3(.89,.004,.0)], "club_joints": [c,V3(.89,.004,-.20)], "club_pipe": [c,V3(.89,.004,.37)], "small_neighbor": [H(),V3(.0,.012,-.1)], "smaller_door": [H(),V3(.045,.012,-.36)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
-	for i in 6: from["club_seat_%d" % (i+1)] = [c, c.to_local(c.get_node("Seat%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
+	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.10,.154,-1.20)], "club_booth": [c,V3(.352,.154,-1.13)], "club_barkeep": [c,V3(1.19,.004,-.02)], "club_barrel": [c,V3(1.19,.004,.12)], "club_mug": [c,V3(1.19,.004,.0)], "club_joints": [c,V3(1.19,.004,-.215)], "club_pipe": [c,V3(1.19,.004,.37)], "small_neighbor": [H(),V3(.0,.012,-.1)], "smaller_door": [H(),V3(.045,.012,-.36)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
+	from["club_cloak"] = [c,V3(-1.14,.004,.99)]; from["club_stall"] = [c,V3(-1.92,.004,.31)]
+	for i in 13: from["club_seat_%d" % (i+1)] = [c, c.to_local(c.get_node("Seat%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
+	for i in 5: from["club_stool_%d" % (i+1)] = [c, c.to_local(c.get_node("Stool%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	H().perform(&"open", [], false)
 	for id in from:
 		var a = main.find_children("*","Area3D",true,false).filter(func(q): return "prompt" in q and str(q.id) == id)[0]; pl.global_position = from[id][0].to_global(from[id][1]); pl.velocity = V3(0,0,0); await secs(2.5 if id == "small_neighbor" else .5)
@@ -154,7 +171,7 @@ func t_blisstrip() -> void:
 # The bowl on the bar: a tablet hops into the glass, and the trip begins with the last gulp.
 func t_blissbar() -> void:
 	brisk(); var moments := []; K.moment_passed.connect(func(m): moments.append(str(m)))
-	var c = await below74(); var d = c._bar._bliss; var g = d._glass; var hn = pl.get_node("Head/Camera/Hands"); pl.global_position = c.to_global(V3(.80,.004,.21)); await secs(.3)
+	var c = await below74(); var d = c._bar._bliss; var g = d._glass; var hn = pl.get_node("Head/Camera/Hands"); pl.global_position = c.to_global(V3(1.17,.004,.15)); await secs(.3)
 	ok(d.interactable.prompt == d.DROP and g.fill == 1.0 and not g.shape, "water and a bowl"); c._bar._bliss_home.request(); await secs(1.2); ok(g.held, "one may hold the water"); g.use(); g.stop_using(); ok(g.fill == 1.0 and g.WATER_LINE in said, "and be told"); await act("put_away"); await secs(1.5)
 	d.interactable.interact(); await secs(.3); ok(d.morsel.visible and not d.interactable.enabled, "one hops"); ok(await until74(func(): return g.held, 7) and g.shape and g.mixed > .99, "mixed, and in the hand (%s)" % g.shape); await secs(1.0)
 	Input.action_press("use_item"); await secs(1.7); Input.action_release("use_item"); ok(g.fill < .8 and g.fill > .2 and str(T.current.id) == "moon_caps", "some of it does nothing (%.2f)" % g.fill); await act("put_away"); await secs(1.6)
@@ -166,3 +183,23 @@ func t_blissbar() -> void:
 	# what is in the hand glows, only as long as it should
 	E.item_requested.emit(N("PipeStand").get_node("%PipeHome")); await secs(2.0); var w = main.find_children("*", "", true, false).filter(func(x): return x.get_script() and x.get_script().get_global_name() == &"Warmth")[0]; ok(w._lit.size() > 1, "warm hands (%d)" % w._lit.size()); var lit: Array = w._lit.duplicate()
 	E.sober_requested.emit(); await secs(2.5); ok(w._lit.is_empty() and lit.all(func(m): return m.material_overlay == null), "and as before")
+
+# The jar keeps its smoke, doors open for whoever comes, speakers thump, and the hum of the caps gives way to the music.
+func t_clubrooms() -> void:
+	brisk(); var c = await below74(); T.current.peak_seconds = 9999.0; var j = c._jar; var tricks = pl.get_node("Head/Camera/Mouth"); var hum = main.find_children("*", "", true, false).filter(func(x): return x.get_script() and str(x.get_script().resource_path).ends_with("trip_sound.gd"))[0]
+	await secs(1.5); ok(hum._drone.volume_db < -50 or not hum._drone.playing, "no hum down here (%.0f)" % hum._drone.volume_db)
+	pl.global_position = c.to_global(V3(-1.95,.119,-.62)); await secs(1.2); ok(j.keeps(pl.get_viewport_camera().global_position) and c._ears.get_script() != null, "in the jar"); ok(c._beat.cutoff < 400 if "cutoff" in c._beat else true, "the music is a heartbeat (%.0f Hz)" % c._beat.cutoff)
+	var out := []; var eye := Transform3D(Basis.looking_at(c.global_basis*V3(1,.05,0)), c.to_global(V3(-1.90,.26,-.62)))
+	for i in 6:
+		tricks.blow(tricks.puff, 1.0, Color(.77,.54,.84), eye)
+		for k in 30:
+			await secs(.1)
+			for s in get_nodes_in_group(&"smoke"): if c.to_local(s.global_position).x > -1.58: out.append(c.to_local(s.global_position))
+		if i == 0: ok(j.haze > .03 and j.haze < .3, "one breath is %.3f" % j.haze)
+	ok(out.is_empty(), "none of it gets out %s" % str(out.slice(0,2))); ok(j.haze > .3 and j._haze.visible, "it hangs in there (%.2f)" % j.haze); ok(j.haze_color.b > j.haze_color.g, "in its color")
+	var door = c._doors[0]; ok(absf(door._leaf.rotation.y) < .05, "shut"); pl.global_position = c.to_global(V3(-1.50,.004,.10)); await secs(1.2); ok(door._leaf.rotation.y < -1.4, "opens for whoever comes"); pl.global_position = c.to_global(V3(-.5,.004,.3)); await secs(2.0); ok(absf(door._leaf.rotation.y) < .05, "and shuts behind them")
+	ok(c._beat.cutoff > 10000, "all of the music again"); var sp = c._speakers[0]; var far := [9.0, -9.0]; var hop := 0.0; c._beat.skipped += 60.0
+	for i in 240: await process_frame; far = [minf(far[0], sp._cones[0].position.z), maxf(far[1], sp._cones[0].position.z)]; hop = maxf(hop, sp._height.max())
+	ok(far[1]-far[0] > .012, "the cones move %.0f mm" % ((far[1]-far[0])*1000)); ok(hop > .002 and hop < .03, "things hop %.0f mm" % (hop*1000))
+	var m = c._bar._mug; m._play(m._gulp_sound, m.GULP_DB, m.GULP_DB_BELOW); ok(m._gulp_sound.max_db < -10, "a small gulp"); var b = c._beat; ok(b.playing().style != "" and b.seconds_in() > 0 and b.coming() != b.playing(), "the screen knows %s, %s" % [b.playing().title, b.playing().style])
+	c._chatters[0]._use.interact(); await secs(.4); ok(c._chatters[0]._talker.talking, "coats")

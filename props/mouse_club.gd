@@ -21,6 +21,12 @@ const GROUND_FLOOR: Vector2 = Vector2(0.32, 140.0)
 const LANDING: Vector2 = Vector2(0.60, 230.0)
 const CURTAIN: Vector2 = Vector2(0.72, 520.0)
 const CLUB: Vector2 = Vector2(1.0, 20000.0)
+## In the jar, and in the washroom with its doors shut.
+const JAR: Vector2 = Vector2(0.40, 240.0)
+const WASHROOM: Vector2 = Vector2(0.62, 620.0)
+## Behind the wall at -X, and how far south the washroom begins, in the measures of the club.
+const BEHIND_WALL: float = -1.62
+const WASHROOM_FROM: float = -0.08
 const EARSHOT: float = 0.9
 const HEARING_RATE: float = 6.0
 ## How far away the outdoors is in the house and down here, see SoapFilm.shut_out().
@@ -67,6 +73,10 @@ var _cheered: int = 0
 @onready var _queue: ClubQueue = $Queue
 @onready var _song: ClubPage = $Song
 @onready var _booth: ClubBooth = $Booth
+@onready var _jar: ClubJar = %Jar
+@onready var _speakers: Array[ClubSpeaker] = [$Hall/SpeakerLeft, $Hall/SpeakerRight]
+@onready var _doors: Array[ClubDoor] = [$Hall/WashDoor1, $Hall/WashDoor2]
+@onready var _chatters: Array[ClubChatter] = [$Cloakroom, $Stall]
 @onready var _way: Vector3 = _passage.global_position - house.passage().global_position
 
 
@@ -81,6 +91,7 @@ func _ready() -> void:
 	add_child(_ears)
 	_queue.use_page(_song)
 	_beat.song = _song
+	_booth.use_beat(_beat)
 	_booth.picked.connect(_on_picked)
 	_queue.gave_up.connect(func(_title: String) -> void: _dj_talker.say_about(&"broken"))
 	_make_air()
@@ -183,6 +194,13 @@ func _process(delta: float) -> void:
 	_lights.live(delta)
 	_bar.live(delta)
 	_booth.live(delta)
+	_jar.live(delta)
+	for speaker: ClubSpeaker in _speakers:
+		speaker.live(_beat.bass, delta)
+	for door: ClubDoor in _doors:
+		door.live(delta)
+	for one: ClubChatter in _chatters:
+		one.live(delta)
 	_tiles.set_shader_parameter(&"film_share", _queue.share)
 	if _queue.share > 0.0 and _song.get_picture():
 		_tiles.set_shader_parameter(&"film", _song.get_picture())
@@ -201,6 +219,12 @@ func _listen(ears: Vector3, delta: float) -> void:
 	if is_below(ears):
 		var along: float = clampf(inverse_lerp(PAST, -0.17, _passage.to_local(ears).z), 0.0, 1.0) if _passage.is_in(ears) else 1.0
 		goal = CURTAIN.lerp(CLUB, along * along)
+		var here: Vector3 = to_local(ears)
+		if here.x < BEHIND_WALL and not _passage.is_in(ears):
+			goal = CLUB.lerp(WASHROOM, clampf((BEHIND_WALL - here.x) / 0.12, 0.0, 1.0)) if here.z > WASHROOM_FROM else goal
+		var deep: float = _jar.depth_of(ears)
+		if deep > 0.0:
+			goal = Vector2(lerpf(CLUB.x, JAR.x, deep), CLUB.y * pow(JAR.y / CLUB.y, sqrt(deep)))
 		hush = HUSH_CLUB
 	elif house.holds(ears, true):
 		hush = HUSH_HOUSE
@@ -299,8 +323,8 @@ func _make_air() -> void:
 	_air.background_mode = Environment.BG_COLOR
 	_air.background_color = Color.BLACK
 	_air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_air.ambient_light_color = Color("6a5a92")
-	_air.ambient_light_energy = 0.52
+	_air.ambient_light_color = Color("6a5588")
+	_air.ambient_light_energy = 0.70
 	_air.tonemap_mode = Environment.TONE_MAPPER_AGX
 	var room: Environment = get_world_3d().environment
 	if room:

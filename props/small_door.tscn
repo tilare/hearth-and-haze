@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://props/club/club_mouse.gd" id="c74_8_club_mouse"]
 [ext_resource type="Resource" path="res://characters/data/club_bouncer.tres" id="c74_9_club_bouncer"]
 [ext_resource type="PackedScene" path="res://characters/talker.tscn" id="c74_10_talker"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_rope.res" id="c74_11_club_rope"]
+[ext_resource type="Script" path="res://props/club/club_rope.gd" id="c74_11_club_rope"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_tin.wav" id="c74_12_tea_tin"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_outside.res" id="made_house_outside"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/house_panes.res" id="made_house_panes"]
@@ -531,7 +531,7 @@ house = NodePath("..")
 visible = false
 
 [node name="Mouse" type="MeshInstance3D" parent="Bouncer"]
-transform = Transform3D(0.053151, 0, 0.163582, 0, 0.172, -0, -0.163582, 0, 0.053151, 0, 0, 0)
+transform = Transform3D(0.053151, 0, 0.163582, 0, 0.172, -0, -0.163582, 0, 0.053151, 0.014, 0, 0)
 mesh = ExtResource("c74_7_mouse_bounce")
 script = ExtResource("c74_8_club_mouse")
 dance = 8
@@ -556,12 +556,10 @@ prompt = "Ask to be let in"
 [node name="Shape" type="CollisionShape3D" parent="Bouncer/Interactable"]
 shape = SubResource("c74_BoxShape3D_46")
 
-[node name="Rope" type="Node3D" parent="Bouncer"]
+[node name="Rope" type="MeshInstance3D" parent="Bouncer"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.004, 0, 0.046)
-
-[node name="Mesh" type="MeshInstance3D" parent="Bouncer/Rope"]
-mesh = ExtResource("c74_11_club_rope")
+script = ExtResource("c74_11_club_rope")
 cast_shadow = 0
 gi_mode = 0
 

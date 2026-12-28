@@ -3,7 +3,6 @@ extends Node3D
 ## Stands before the door of the Squeakeasy, and is as wide as it. Has never turned anybody
 ## away, and would like that not to get around.
 
-const ROPE_OPEN: float = -1.75
 const ROPE_SECONDS: float = 0.9
 const OPENS_AFTER: float = 1.1
 ## The rope is put back once nobody has been up here for a while.
@@ -22,7 +21,7 @@ var _swing: Tween
 @onready var _mouse: ClubMouse = $Mouse
 @onready var _talker: Talker = $Talker
 @onready var _interactable: Interactable = $Interactable
-@onready var _rope: Node3D = %Rope
+@onready var _rope: ClubRope = %Rope
 @onready var _rope_shape: CollisionShape3D = %RopeShape
 @onready var _rope_sound: AudioStreamPlayer3D = %RopeSound
 
@@ -84,4 +83,4 @@ func _set_open(open: bool) -> void:
 	if _swing:
 		_swing.kill()
 	_swing = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_swing.tween_property(_rope, "rotation:y", ROPE_OPEN if open else 0.0, ROPE_SECONDS)
+	_swing.tween_property(_rope, "let_down", 1.0 if open else 0.0, ROPE_SECONDS)

@@ -101,6 +101,19 @@ func _length() -> float:
 	return all
 
 
+## What is on: the piece, seconds into it, and the piece after it.
+func playing() -> ClubTrack:
+	return _tracks[int(_now().x)]
+
+
+func seconds_in() -> float:
+	return _now().y
+
+
+func coming() -> ClubTrack:
+	return _tracks[(int(_now().x) + 1) % _tracks.size()]
+
+
 ## What has to be skipped so that the next piece begins now.
 func to_next() -> float:
 	var at: Vector2 = _now()

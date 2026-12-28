@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Occupied!"
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"chat"
+text = "One moment. I have been saying that since Tuesday."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I am fine. The lock is not. We have come to an understanding."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Is it still Tuesday? Do not tell me."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Could you ask them to play the one that goes thump? They are. Never mind."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I came in for a quick think. It was not quick."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"chat"
+text = "There is a lot to read in here. I wrote most of it."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Slide some cheese under the door. No reason."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Hello? Is the queue still there? Tell it I say hello."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"idle"
+text = "I have named all the tiles."
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "Somebody in there"
+color = Color(0.86, 0.93, 0.72, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.7
+volume_db = -11
+pace = 6.0
+chattiness = 0
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10")])

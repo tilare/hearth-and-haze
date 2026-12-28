@@ -4,6 +4,8 @@ extends Resource
 ## Files in props/club/tracks/, written by dev/club_music74.py together with the music.
 
 @export var title: String
+## What the DJ would call it, for his screen.
+@export var style: String
 @export var stream: AudioStream
 @export var bpm: float = 124.0
 ## One number per bar of four beats: how wild it is, and how hard the drum hits. From 0 to 1.

@@ -21,6 +21,12 @@ const LACE_SECONDS: float = 240.0
 const SWING: float = 13.0
 const SWING_DAMPING: float = 2.6
 
+## Among mice the same gulp sounds far too large.
+const GULP_DB: Vector2 = Vector2(0.0, 3.0)
+const GULP_DB_BELOW: Vector2 = Vector2(-16.0, -14.0)
+const SIGH_DB: Vector2 = Vector2(-6.0, 3.0)
+const SIGH_DB_BELOW: Vector2 = Vector2(-20.0, -18.0)
+
 const FINISHED_LINES: Array[String] = [
 	"Empty. The tankard looks at you with quiet understanding.",
 	"That was the good beer. They are all the good beer.",
@@ -103,7 +109,7 @@ func _held_process(delta: float) -> void:
 		return
 	_gulp_timer = GULP_SECONDS
 	_gulp_sound.pitch_scale = randf_range(0.92, 1.08)
-	_gulp_sound.play()
+	_play(_gulp_sound, GULP_DB, GULP_DB_BELOW)
 	_slosh.stir = 1.0
 	var after: float = maxf(roundf(fill * GULPS) - 1.0, 0.0) / GULPS
 	create_tween().tween_property(self, "fill", after, GULP_SECONDS * 0.6)
@@ -120,7 +126,7 @@ func amount() -> float:
 
 func imitate(shown: float, _variety: String) -> void:
 	if shown < fill - 0.02 and raised and not _gulp_sound.playing:
-		_gulp_sound.play()
+		_play(_gulp_sound, GULP_DB, GULP_DB_BELOW)
 		_slosh.stir = 1.0
 	if not is_equal_approx(shown, fill):
 		fill = shown
@@ -128,7 +134,15 @@ func imitate(shown: float, _variety: String) -> void:
 
 func _lower() -> void:
 	raised = false
-	_sigh_sound.play()
+	_play(_sigh_sound, SIGH_DB, SIGH_DB_BELOW)
+
+
+## Loudness, and the most of it from close by.
+func _play(sound: AudioStreamPlayer3D, usual: Vector2, below: Vector2) -> void:
+	var loud: Vector2 = below if MouseClub.is_below(global_position) else usual
+	sound.volume_db = loud.x
+	sound.max_db = loud.y
+	sound.play()
 
 
 func _show_fill() -> void:

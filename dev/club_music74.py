@@ -29,6 +29,7 @@ def echo(x,s,fb=.45,n=6,hi=3500):
         if k>=len(x): break
         y=band(y,200,hi,1)*fb; o[k:]+=y[:len(x)-k][:, ::(-1 if i%2 else 1)]
     return o
+STYLES={'01': 'Warehouse, but small', '02': 'Acid. Lemon, mostly', '03': 'Slow and heavy, like cheese', '04': 'Fast and silly', '05': 'Dub', '06': 'Disco', '07': 'Electro swing', '08': 'Garage. No cars', '09': 'Trance', '10': 'Drum and bass'}   # for the DJ's screen
 class Song:
     def __init__(s,name,title,bpm,bars): s.name=name; s.title=title; s.bpm=bpm; s.bars=bars; s.b=60/bpm; s.n=int(bars*4*s.b*SR); s.bus={}; s.kicks=[]; s.energy=np.zeros(bars); s.kick=np.zeros(bars); s.swing=0
     def at(s,bar,step): return (bar*4+step/4+(s.swing/4 if step%2==1 else 0))*s.b
@@ -49,7 +50,7 @@ class Song:
         mix=mix-mix.mean(0); mix=band(mix,28,17500,2); mix/=np.sqrt((mix**2).mean())+1e-9; mix=np.tanh(mix*.30)/.30; e=np.minimum(1,np.arange(s.n)/(.02*SR))[:,None]*np.minimum(1,np.arange(s.n)[::-1]/(.8*SR))[:,None]; mix=mix*e; mix*=.89/np.abs(mix).max(); rms=20*np.log10(np.sqrt((mix**2).mean()))
         p=os.path.join(OUT,s.name+'.ogg'); aud.Sound.buffer(mix.astype(np.float32),SR).write(p,SR,aud.CHANNELS_STEREO,aud.FORMAT_S16,aud.CONTAINER_OGG,aud.CODEC_VORBIS,192000)
         c=', '.join('%.3f, %.3f, %.3f, 1'%tuple(int(h[i:i+2],16)/255 for i in(0,2,4)) for h in colors); arr=lambda a:', '.join('%g'%round(float(q),3) for q in a)
-        open(os.path.join(D,'props','club','tracks',s.name+'.tres'),'w',newline='\n').write(f'[gd_resource type="Resource" script_class="ClubTrack" format=3]\n\n[ext_resource type="Script" path="res://props/club/club_track.gd" id="1"]\n[ext_resource type="AudioStream" path="res://assets/audio/club/{s.name}.ogg" id="2"]\n\n[resource]\nscript = ExtResource("1")\ntitle = "{s.title}"\nstream = ExtResource("2")\nbpm = {s.bpm:.1f}\nenergy = PackedFloat32Array({arr(s.energy)})\nkick = PackedFloat32Array({arr(s.kick)})\ncolors = PackedColorArray({c})\n'); print('SONG',s.name,round(s.n/SR,1),'s  rms',round(rms,1),'dB',os.path.getsize(p)//1024,'KB')
+        open(os.path.join(D,'props','club','tracks',s.name+'.tres'),'w',newline='\n').write(f'[gd_resource type="Resource" script_class="ClubTrack" format=3]\n\n[ext_resource type="Script" path="res://props/club/club_track.gd" id="1"]\n[ext_resource type="AudioStream" path="res://assets/audio/club/{s.name}.ogg" id="2"]\n\n[resource]\nscript = ExtResource("1")\ntitle = "{s.title}"\nstyle = "{STYLES[s.name[:2]]}"\nstream = ExtResource("2")\nbpm = {s.bpm:.1f}\nenergy = PackedFloat32Array({arr(s.energy)})\nkick = PackedFloat32Array({arr(s.kick)})\ncolors = PackedColorArray({c})\n'); print('SONG',s.name,round(s.n/SR,1),'s  rms',round(rms,1),'dB',os.path.getsize(p)//1024,'KB')
 # ---- drums
 def kick(f0=48,f1=190,d=.30,click=.5,drive=1.6): t=tt(.42); f=f0+(f1-f0)*np.exp(-t/.022)+260*np.exp(-t/.004); y=np.sin(TAU*np.cumsum(f)/SR)*np.exp(-t/d)*np.clip((.42-t)/.05,0,1); y+=click*band(rng.standard_normal(len(t)),1800,7000)*np.exp(-t/.004); return np.tanh(y*drive)/np.tanh(drive)
 def clap(tone=1500,d=.09): t=tt(.35); n=band(rng.standard_normal((len(t),2)),tone*.6,tone*4.5); e=sum(np.where(t>=q,np.exp(-(t-q)/.006),0) for q in(0,.011,.021))*.8+np.where(t>=.030,np.exp(-(t-.030)/d),0); return n*e[:,None]*1.6

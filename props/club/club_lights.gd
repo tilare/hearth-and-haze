@@ -9,21 +9,21 @@ const YOKE: Mesh = preload("res://assets/models/wizard_props/club_yoke.res")
 const BEAM: Mesh = preload("res://assets/models/wizard_props/club_beam.res")
 ## Where they hang from the needles.
 const PLACES: Array[Vector3] = [
-	Vector3(-0.62, 0.640, -0.36), Vector3(0.0, 0.640, -0.36), Vector3(0.62, 0.640, -0.36),
-	Vector3(-0.62, 0.640, 0.26), Vector3(0.0, 0.640, 0.26), Vector3(0.62, 0.640, 0.26),
+	Vector3(-0.66, 0.920, -0.55), Vector3(0.0, 0.920, -0.55), Vector3(0.66, 0.920, -0.55),
+	Vector3(-0.66, 0.920, 0.45), Vector3(0.0, 0.920, 0.45), Vector3(0.66, 0.920, 0.45),
 ]
 const PIN: Vector3 = Vector3(0.0, -0.040, 0.0)
 ## Lamps on the floor that wash the walls: where, and which of the two colors.
 const WASHES: Array[Vector3] = [
-	Vector3(-1.12, 0.16, -0.20), Vector3(-1.12, 0.16, 0.95), Vector3(-0.30, 0.36, 0.98),
-	Vector3(0.72, 0.16, 0.98), Vector3(1.18, 0.52, -0.80), Vector3(1.18, 0.36, 0.80), Vector3(-0.98, 0.52, -0.86),
+	Vector3(-1.46, 0.60, -0.92), Vector3(-1.44, 0.66, 0.44), Vector3(-0.72, 0.68, 1.20),
+	Vector3(0.46, 0.68, 1.20), Vector3(1.44, 0.74, -0.86), Vector3(1.42, 0.62, 0.92), Vector3(0.0, 0.72, -0.96),
 ]
-const WASH_ENERGY: float = 0.34
+const WASH_ENERGY: float = 0.55
 ## Two fans of thin light over the wall of sequins, only for when it gets wild.
 const LASER: Shader = preload("res://props/club/club_laser.gdshader")
-const LASER_FROM: Array[Vector3] = [Vector3(-0.46, 0.700, -0.99), Vector3(0.46, 0.700, -0.99)]
+const LASER_FROM: Array[Vector3] = [Vector3(-0.62, 0.800, -1.20), Vector3(0.62, 0.800, -1.20)]
 const LASERS: int = 6
-const LASER_LENGTH: float = 2.6
+const LASER_LENGTH: float = 3.1
 const LASER_STRENGTH: float = 0.85
 const SPOT_ENERGY: float = 1.5
 const BALL_SPEED: float = 0.35
@@ -67,7 +67,7 @@ func _hang(place: Vector3) -> void:
 	var spot: SpotLight3D = SpotLight3D.new()
 	spot.rotation.x = -PI * 0.5
 	spot.position.y = -0.02
-	spot.spot_range = 1.1
+	spot.spot_range = 1.45
 	spot.spot_angle = 13.0
 	spot.spot_attenuation = 0.6
 	spot.light_specular = 0.6
@@ -83,7 +83,7 @@ func _hang(place: Vector3) -> void:
 func _add_wash(place: Vector3) -> void:
 	var lamp: OmniLight3D = OmniLight3D.new()
 	lamp.position = place
-	lamp.omni_range = 0.8
+	lamp.omni_range = 0.95
 	lamp.omni_attenuation = 1.1
 	lamp.light_specular = 0.2
 	lamp.light_volumetric_fog_energy = 0.0

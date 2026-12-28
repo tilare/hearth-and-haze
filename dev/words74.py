@@ -29,3 +29,9 @@ write('club_barkeep','The Barkeep','0.95, 0.86, 0.68','raven',1.45,-8,6.5,0,{
  'full':['You have one. I admire the ambition.','That one is still full. Drink, then talk.'],
  'chat':['The bottles? Colored water, mostly. One is not. I lost track.','Thirty years behind this counter. It is made of dominoes. I am waiting for the obvious.','I water the plants with what is left. We have no plants any more.','The one with the hat like a lampshade? That is a lampshade.','You can take it to the sofa. Do not take it to the beans.','Tips are in buttons. The floor is paid off by spring.'],
  'idle':['Last orders! No. I just like saying it.','Same again for the frog.','If anybody has lost a tail, it is behind the bar.']})
+write('club_cloak','The Cloakroom','0.78, 0.88, 0.95','raven',1.3,-10,4.6,0,{
+ 'chat':['Coat? No. You need that. It is most of you.','I look after the coats. The coats look after me.','Number seven. You are always number seven. There is only one ticket.','I am not asleep. I am checking my eyelids for moths.','Somebody handed in a hat last winter. There was somebody in it.','Take your time. I have been taking mine for years.','You can leave the beard here. It will be safe. It will be warm.'],
+ 'idle':['Mmh. Two coats. Three coats. Sheep.','No running in the cloakroom. No reason. I just heard it once.']})
+write('club_stall','Somebody in there','0.86, 0.93, 0.72','raven',1.7,-11,6.0,0,{
+ 'chat':['Occupied!','One moment. I have been saying that since Tuesday.','I am fine. The lock is not. We have come to an understanding.','Is it still Tuesday? Do not tell me.','Could you ask them to play the one that goes thump? They are. Never mind.','I came in for a quick think. It was not quick.','There is a lot to read in here. I wrote most of it.','Slide some cheese under the door. No reason.'],
+ 'idle':['Hello? Is the queue still there? Tell it I say hello.','I have named all the tiles.']})

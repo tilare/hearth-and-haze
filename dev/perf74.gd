@@ -19,7 +19,7 @@ func run() -> void:
 	var b = c._beat; b.skipped = 40*4*60/138.0 + 94.4+96+96-18 - root.get_node("Party").shared_seconds(); pl.set_physics_process(false); pl.set_process(false)
 	for q in [1, 0]:
 		quality(q); for i in 90: await process_frame
-		for v in [["door", Vector3(-1.16,.14,.60), Vector3(.2,.2,-.4)], ["dance floor", Vector3(0,.144,.35), Vector3(0,.25,-1.0)], ["bar", Vector3(.55,.144,.35), Vector3(1.15,.16,0)], ["corner", Vector3(1.1,.144,.95), Vector3(-.2,.1,-.3)]]:
+		for v in [["door", Vector3(-1.5,.144,.97), Vector3(.4,.24,-.3)], ["dance floor", Vector3(0,.144,.45), Vector3(0,.3,-1.1)], ["bar", Vector3(.7,.144,.35), Vector3(1.5,.17,-.05)], ["corner", Vector3(1.1,.144,-.62), Vector3(-1.0,.3,1.0)], ["gallery", Vector3(.75,.585,.92), Vector3(-.4,.25,-.6)], ["jar", Vector3(-2.3,.27,-.56), Vector3(-1.6,.2,-.62)], ["washroom", Vector3(-1.74,.144,.10), Vector3(-2.2,.15,.4)]]:
 			pl.global_position = c.to_global(v[1]) - Vector3(0,.144,0); look(c.to_global(v[1]), c.to_global(v[2])); var r: Array = await one(""); print("%s, club, %s: %.2f ms, slowest %.2f, gpu %.2f" % [["High","Max Beauty"][q], v[0], r[0], r[2], r[1]])
 	# perf74 <name of a video>: the same with a song on, and leaning in at the DJ's screen (needs the internet)
 	if OS.get_cmdline_user_args().is_empty(): quit(); return

@@ -12,7 +12,10 @@ class Mouse:
     def put(s,part,p,pos=(0,0,0),r=None,k=1.0,tint=None,shiny=0):
         # shiny: 0 fur and cloth, 1 polished, 2 glowing
         p.extra=np.full(len(p.v),(PARTS[part]*3+shiny+.5)/24*.88); return s.T.put(M,p,pos,r,k,tint)
-def mouse(name,fur,shirt=None,look=None,stout=1.0,trousers=None,belly='d9c4b0',arms=None,ear=1.0,feet=None):
+TAIL=[(0,.150,-.110),(.02,.085,-.200),(.07,.050,-.290),(.15,.060,-.350),(.22,.105,-.340),(.25,.150,-.300)]
+# Around the feet, for whoever stands with their back to a wall: the shader swings only what is behind z -.11
+CURLED=[(0,.140,-.100),(.09,.075,-.112),(.165,.030,-.070),(.185,.020,.030),(.150,.020,.125),(.060,.020,.170),(-.030,.020,.165)]
+def mouse(name,fur,shirt=None,look=None,stout=1.0,trousers=None,belly='d9c4b0',arms=None,ear=1.0,feet=None,tail=TAIL):
     m=Mouse(name); F=col(fur); FL=col(fur,1.25); S=col(shirt) if shirt else None; skin_=col('d99a94')
     hair=lambda p,s=0:(.80+.40*noise3(p*V(38,20,38),s))[:,None]
     # the body: a pear
@@ -48,7 +51,7 @@ def mouse(name,fur,shirt=None,look=None,stout=1.0,trousers=None,belly='d9c4b0',a
             if trousers: c=p[:,1]>.085; o[c]=(col(trousers)*(.85+.3*noise3(p*14,6))[:,None])[c]
             return o
         m.put('leg_l' if s>0 else 'leg_r',skin(l,(min(s*.0,s*.19),-.006,-.09),(max(s*.0,s*.19),.30,.14),.0100),tint=tl)
-    m.put('tail',rope([(0,.150,-.110),(.02,.085,-.200),(.07,.050,-.290),(.15,.060,-.350),(.22,.105,-.340),(.25,.150,-.300)],lambda t:.022*(1-t*.78),34),tint=lambda p:skin_*(.8+.3*(np.sin(p[:,0]*160+p[:,2]*90)>0))[:,None])
+    m.put('tail',rope(tail,lambda t:.022*(1-t*.78),34),tint=lambda p:skin_*(.8+.3*(np.sin(p[:,0]*160+p[:,2]*90)>0))[:,None])
     return m
 def shades(m,c='0c0a12'):
     for s in(-1,1): m.put('head',lathe([(0,.010),(.034,.009),(.041,0),(.036,-.008),(0,-.008)],0,26),(s*.066,.795,.142),(72,s*20,0),(1.12,1,.85),tint=flat(c),shiny=1); m.put('head',rope([(s*.105,.800,.128),(s*.150,.805,.060),(s*.158,.800,-.010)],.0065,12),tint=flat(c),shiny=1)
@@ -102,7 +105,7 @@ def suit(m,c,y0=.215,open_=.030,w=1.0):
     for y in(.300,.355): m.put('body',ball(.0095,(1,1,.5),12,8),(.0,y,.146*w-(y-.300)*.24),tint=flat('e0b85a'),shiny=1)
 def bouncer():
     # everybody's idea of a wall, including the wall's
-    m=mouse('mouse_bouncer','5a4c48','ece6da',stout=1.22,trousers='1c1a24',belly='a08c80',ear=.86,feet='141018',arms=0); suit(m,'23202c',w=1.24); bow(m,.545,.105,'14101a'); shades(m)
+    m=mouse('mouse_bouncer','5a4c48','ece6da',stout=1.22,trousers='1c1a24',belly='a08c80',ear=.86,feet='141018',arms=0,tail=CURLED); suit(m,'23202c',w=1.24); bow(m,.545,.105,'14101a'); shades(m)
     for s,p in((1,'arm_l'),(-1,'arm_r')):
         x,y=SHOULDER; f=lambda p,s=s:np.maximum(chain([(s*x*.80,y,0),(s*(x+.012),y-.13,.006),(s*(x+.012),y-.240,.020)],[.064,.050,.041],10)(p),y-.236-p[:,1]); m.put(p,skin(f,(min(s*.02,s*.29),y-.29,-.10),(max(s*.02,s*.29),y+.09,.12),.0105),tint=lambda p:np.outer(.8+.35*noise3(p*18,3),col('23202c'))); m.put(p,hoop(.034,.010,24,1.4),(s*(x+.012),y-.240,.020),tint=flat('ece6da'))
     m.put('head',rope([(.150,.800,-.02),(.168,.760,.010),(.150,.700,.0),(.120,.640,-.03),(.100,.590,-.06)],.0055,26),tint=flat('e8dccb')); m.put('head',ball(.013,(1,1,1),12,8),(.155,.800,-.005),tint=flat('8fff7a',.6),shiny=2); m.put('body',plate([(-.026,-.016),(.026,-.016),(.026,.016),(-.026,.016)],.006,.002),(.088,.430,.108),(-10,28,0),tint=flat('f0dcae'))
@@ -115,6 +118,11 @@ def barkeep():
     m=mouse('mouse_barkeep','8f6b4e','ece6da',stout=1.10,trousers='3a2a24',belly='d8bfa4',arms=.20); suit(m,'6a2f3c',w=1.12,open_=.050); bow(m,.552,.096,'24505a')
     for s in(-1,1): m.put('head',rope([(0,.698,.212),(s*.045,.690,.205),(s*.095,.706,.180),(s*.112,.735,.165),(s*.092,.742,.165)],lambda t:.014*(1-t*.75),20),tint=flat('4a2f20'))
     f=lambda p:np.maximum.reduce([join(.05,ell((0,.255,-.005),(.176,.180,.166)),cap((0,.10,0),(0,.26,0),.160,.165))(p),.085-p[:,1],p[:,1]-.290,-p[:,2]+.045]); m.put('body',skin(f,(-.21,.05,-.02),(.21,.32,.21),.0120),tint=lambda p:np.outer(.85+.25*noise3(p*18,3),col('e8dcc0')))
-for f in(raver,bucket,cool,sequins,granny,frog,bouncer,dj,barkeep):
+def cloak():
+    # keeps the coats, and most of a dream
+    m=mouse('mouse_cloak','9a8474','4d6b72',stout=1.04,belly='d8c4b0',trousers='4a3a4e',arms=.24,feet='8e3247'); suit(m,'7a5a3c',w=1.06,open_=.060)
+    m.put('head',shell([(.128,-.012),(.134,.0),(.128,.030),(.100,.075),(.062,.118),(.030,.150),(.0,.166),(.0,.160),(.090,.070),(.120,.020)],0,48),(0,.850,-.010),(-6,0,0),tint=lambda p:np.where((np.sin(p[:,1]*150)>0)[:,None],col('3f5a78'),col('e8dcc0'))); m.put('head',rope([(0,1.005,-.030),(.045,1.030,-.060),(.110,.985,-.085),(.140,.900,-.080)],lambda t:.034*(1-t*.62),18),tint=flat('3f5a78')); m.put('head',ball(.026,(1,1,1),16,10),(.143,.880,-.078),tint=flat('f2e8d4')); m.put('head',hoop(.130,.017,48,1.1,12),(0,.850,.0),(-6,0,0),tint=flat('f2e8d4'))
+    for s in(-1,1): m.put('head',ball(.0315,(1.05,.70,.78),20,12),(s*.070,.806,.1185),(-14,s*22,0),tint=flat('8a7464')); m.put('head',rope([(s*.045,.797,.150),(s*.070,.790,.149),(s*.095,.797,.138)],.0028,10),tint=flat('3a2a28'))
+for f in(raver,bucket,cool,sequins,granny,frog,bouncer,dj,barkeep,cloak):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('clubmice')

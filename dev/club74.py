@@ -22,68 +22,118 @@ s.node('Body','StaticBody3D','.',collision_mask=0)
 for n,*b in(('Ground',-.08,.078,-.02,0,-.23,.23),('Back',-.08,-.05,0,.2,-.23,.23),('EndIn',-.08,.078,0,.2,.2,.23),('EndOut',-.08,.078,0,.2,-.23,-.2),('Middle',.05,.078,0,.2,-.1125,.1125),('LintelIn',.05,.078,.175,.2,.11,.2),('LintelOut',.05,.078,.175,.2,-.2,-.11),('Top',-.08,.078,.2,.23,-.23,.23)): solid(s,'Body',n,*b)
 s.write()
 
-# ---- the club. Across x, the DJ at -Z, the way in at -X
-X,Z,H,DOOR=1.30,1.10,.76,.62
+# ---- the club. Across x, the DJ at -Z, the way in at -X. All measures: dev/props36/club_plan.py
+exec(open('dev/props36/club_plan.py',encoding='utf8').read())
 s=scene('mouse_club','MouseClub','res://props/mouse_club.gd')
-inst(s,'Passage','res://props/club/club_passage.tscn','.',T(-1.37,0,.775))
+inst(s,'Passage','res://props/club/club_passage.tscn','.',T(-X-.07,0,PASS))
 s.node('Beat','Node','.',script=s.res('Script','res://props/club/club_beat.gd'))
 for d in 'AB': s.node('Deck'+d,'AudioStreamPlayer','Beat',bus='&"Club"')
 FRAME=dict(disable_3d='true',size='Vector2i(2, 2)',render_target_update_mode=0); PAGE_=s.res('Script','res://props/club/club_page.gd')
 s.node('Queue','Node','.',script=s.res('Script','res://props/club/club_queue.gd')); s.node('Song','Node','.',script=PAGE_); s.node('Frame','SubViewport','Song',**FRAME)
 s.node('Hall','Node3D','.',None,True,visible='false'); h='Hall'
-for n in('hall','booth','tiles_frame','tiles','bar','bar_glass','lounge','cheese','rigs','strings','bulbs','neon'): s.mesh(n.title().replace('_',''),'club_'+n,h,T(0,.360,-1.045) if 'tiles' in n else None,n=='tiles',**QUIET)
+for n in('hall','gallery','stage','footlights','marquee','drapes','booth','booth_glow','tiles_frame','tiles','bar','bar_glow','bar_glass','lounge','lamp_glow','cheese','jar','jar_earth','jar_glow','jar_glass','washroom','washroom_glow','rigs','strings','bulbs','neon'): s.mesh({'jar':'JarThings'}.get(n,n.title().replace('_','')),'club_'+n,h,T(*WALL) if 'tiles' in n else None,n=='tiles',**QUIET)
 s.mesh('Floor','club_floor',h,None,True,**QUIET)
 for sg,n in((-1,'Left'),(1,'Right')):
-    s.mesh('Deck'+n,'club_deck',h,T(sg*.140,.185,-.772),True,**QUIET); s.node('Speaker'+n,'Node3D',h,T(sg*.930,0,-.880,1,0,-sg*24)); s.mesh('Case','club_speaker',f'{h}/Speaker{n}',**QUIET); s.mesh('Cone','club_cone',f'{h}/Speaker{n}',**QUIET)
+    s.mesh('Deck'+n,'club_deck',h,T(sg*.143,RISER+.1030,BZ-.002),True,**QUIET)
+    v='Speaker'+n; s.node(v,'Node3D',h,T(sg*SPK[0],0,SPK[1],1,0,-sg*SPK[2]),script=s.res('Script','res://props/club/club_speaker.gd')); v=f'{h}/{v}'
+    for part,mesh,y in(('Low','club_speaker_low',0),('Mid','club_speaker_mid',.2585),('Top','club_speaker_top',.3925)): s.mesh(part,mesh,v,T(0,y,0),**QUIET)
+    for part,name,x,y,z,r in(('Low','Cone',0,.140,.060,.1040),('Mid','ConeA',-.051,.068,.0735,.0440),('Mid','ConeB',.051,.068,.0735,.0440)): s.mesh(name,'club_cone',v+'/'+part,T(x,y,z,r),**QUIET)
+    s.node('Loose','Node3D',v,T(0,.3925,0))
+    for i,(k,x,z) in enumerate(((0,-.088,.036),(1,.085,.030),(2,-.070,-.030),(0,.080,-.036))): s.mesh(f'Thing{i}',f'club_jumper_{k}',v+'/Loose',T(x*sg,0,z,1,0,i*67),**QUIET)
+    s.node('Dust','GPUParticles3D',v,T(0,.394,0),emitting='false',amount=26,lifetime=.55,one_shot='true',explosiveness=.95,cast_shadow=0,gi_mode=0,process_material=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.1, 0.002, 0.06)',direction='Vector3(0, 1, 0)',spread=22.0,initial_velocity_min=.05,initial_velocity_max=.17,gravity='Vector3(0, -0.55, 0)'),draw_pass_1=s.subr('SphereMesh',radius=.0014,height=.0028,radial_segments=8,rings=4,material=s.subr('StandardMaterial3D',albedo_color='Color(0.72, 0.62, 0.7, 1)',roughness=1.0)))
 CM='res://props/club/club_mouse.gd'
 def mouse(name,look,parent,at,dance,unique=False,**kw): s.node(name,'MeshInstance3D',parent,at,unique,mesh=s.res('ArrayMesh',M%('mouse_'+look)),script=s.res('Script',CM),dance=dance,stands_firm='true',**kw)
-mouse('Dj','dj',h,T(0,.085,-.900,.135),6,True,notices=.7)
+mouse('Dj','dj',h,T(*DJ),6,True,notices=.7)
 s.node('Crowd','Node3D',h,None,True,paths='"beat"',script=s.res('Script','res://props/club/club_crowd.gd'),beat='NodePath("../../Beat")')
 s.node('Cheer','AudioStreamPlayer3D',h+'/Crowd',T(0,.12,0),stream=s.res('AudioStream',A%'fireworks_cheer'),volume_db=-3.0,pitch_scale=1.7,unit_size=1.0,max_db=0.0,bus='&"Effects"')
 s.node('Lights','Node3D',h,None,True,paths='"beat"',script=s.res('Script','res://props/club/club_lights.gd'),beat='NodePath("../../Beat")')
-s.mesh('Ball','club_ball',h+'/Lights',T(0,.550,-.05),True,**QUIET)
-def lamp(name,x,y,z,color,energy,reach,**kw): s.node(name,'OmniLight3D',h+'/Lights',T(x,y,z),True,light_color=f'Color({color}, 1)',light_energy=energy,omni_range=reach,omni_attenuation=1.2,light_volumetric_fog_energy=0.0,**{'light_specular':.3,**kw})
+s.mesh('Ball','club_ball',h+'/Lights',T(*BALL),True,**QUIET)
+def lamp(name,x,y,z,color,energy,reach,**kw): s.node(name,'OmniLight3D',h+'/Lights',T(x,y,z),True,light_color=f'Color({color}, 1)',light_energy=round(energy*1.8,3),omni_range=reach,omni_attenuation=1.2,light_volumetric_fog_energy=0.0,**{'light_specular':.3,**kw})
 s.node('Specks','MeshInstance3D',h+'/Lights',T(0,H/2,0),True,cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(%s)'%g(2*X+.1,H+.06,2*Z+.1)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_specks.gdshader')))
-s.node('Confetti','GPUParticles3D',h,T(0,.70,-.05),True,emitting='false',amount=420,lifetime=6.0,one_shot='true',explosiveness=.55,cast_shadow=0,gi_mode=0,visibility_aabb='AABB(-1.3, -0.9, -1.1, 2.6, 1.0, 2.2)',process_material=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.7, 0.01, 0.6)',direction='Vector3(0, -1, 0)',spread=40.0,initial_velocity_min=.02,initial_velocity_max=.12,gravity='Vector3(0, -0.11, 0)',damping_min=.08,damping_max=.2),draw_pass_1=s.subr('QuadMesh',size='Vector2(0.013, 0.009)',material=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_confetti.gdshader'))))
-lamp('FloorGlow',0,.10,-.05,'1, 0.4, 0.6',.2,.85,light_specular=0.0); lamp('WallGlow',0,.36,-.82,'0.3, 0.7, 1',.2,1.0)
-lamp('BarLight',1.08,.40,0,'1, 0.72, 0.42',.34,.75); lamp('CheeseLight',-1.10,.16,-.58,'1, 0.68, 0.3',.22,.55); lamp('LoungeLight',-.15,.26,.84,'1, 0.5, 0.6',.26,.85); lamp('DoorLight',-1.16,.22,.62,'0.75, 0.45, 1',.16,.6); lamp('StageLight',0,.40,-.70,'1, 0.8, 0.62',.11,.45)
+s.node('Confetti','GPUParticles3D',h,T(0,.98,0),True,emitting='false',amount=560,lifetime=7.0,one_shot='true',explosiveness=.55,cast_shadow=0,gi_mode=0,visibility_aabb='AABB(-1.6, -1.1, -1.35, 3.2, 1.2, 2.7)',process_material=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.9, 0.01, 0.7)',direction='Vector3(0, -1, 0)',spread=40.0,initial_velocity_min=.02,initial_velocity_max=.12,gravity='Vector3(0, -0.12, 0)',damping_min=.08,damping_max=.2),draw_pass_1=s.subr('QuadMesh',size='Vector2(0.013, 0.009)',material=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_confetti.gdshader'))))
+lamp('FloorGlow',0,.10,0,'1, 0.4, 0.6',.2,1.05,light_specular=0.0); lamp('WallGlow',0,.52,-1.12,'0.3, 0.7, 1',.2,1.1); lamp('StageLight',0,.56,-.86,'1, 0.8, 0.62',.22,.62); lamp('FootLight',0,.17,-.80,'1, 0.72, 0.46',.16,.60,light_specular=0.0)
+WARM='1, 0.74, 0.45'
+for i,z in enumerate((-.40,0,.40)): lamp(f'BarLight{i+1}',X-.19,.235,z,'1, 0.70, 0.40',.13,.46); lamp(f'CounterLight{i+1}',1.13,.29,z,WARM,.10,.42)
+lamp('CheeseLight',CHEESE[0]+.03,.17,CHEESE[1],'1, 0.68, 0.3',.07,.45)
+for sg,n in((-1,'Left'),(1,'Right')): lamp('Speaker'+n+'Light',sg*1.10,.34,-.80,'1, 0.62, 0.55',.13,.42)
+for i,(x,z) in enumerate(((SOFAS[0]+.02,1.090),(SOFAS[1]+.02,1.090),(CLOAK[0],1.120),(-1.36,.60))): lamp(f'LoungeLight{i+1}',x,.262,z,('1, 0.62, 0.44','1, 0.66, 0.42',WARM,'0.9, 0.58, 0.9')[i],.17,.50)
+lamp('StairLight',1.12,.62,1.10,'1, 0.66, 0.5',.12,.70); lamp('GalleryLight1',-1.36,.62,0,'1, 0.62, 0.62',.17,.62); lamp('GalleryLight2',-.20,.62,1.10,'0.86, 0.6, 1',.15,.70); lamp('DoorLight',-X+.14,.22,DOOR,'0.75, 0.45, 1',.12,.45)
+lamp('JarLight',-2.10,.225,JZ,'1, 0.70, 0.42',.16,.42); lamp('JarGlow',-2.16,.50,JZ+.05,'0.35, 0.95, 0.85',.14,.42,light_specular=.1); lamp('JarGlow2',-2.02,.04,JZ-.10,'0.6, 0.45, 1',.12,.38,light_specular=.1)
+lamp('WashLight',-1.90,.262,.30,'1, 0.86, 0.66',.18,.52); lamp('MirrorLight',-1.88,.24,.06,'1, 0.86, 0.68',.10,.32)
 # signs
-def sign(name,text,x,y,z,ry,size,color): s.words(name,text,h,T(x,y,z,1,0,ry),size,.00040,color)
-sign('House1','THE SQUEAKEASY',0,.690,-1.030,0,118,'Color(1, 0.42, 0.7, 1)'); s.body[-1]=s.body[-1].replace('shaded = true','shaded = false')
-sign('House2','No cats. No exceptions. No cats.',-1.283,.330,-.24,90,62,'Color(0.93, 0.86, 0.72, 1)'); sign('House3','Tips: buttons only',1.243,.425,.005,-90,62,'Color(1, 0.8, 0.5, 1)')
+def sign(name,text,x,y,z,ry,size,color,lit=False): s.words(name,text,h,T(x,y,z,1,0,ry),size,.00040,color); s.body[-1]=s.body[-1].replace('shaded = true','shaded = false') if lit else s.body[-1]
+sign('House1','THE SQUEAKEASY',0,.904,SF+.0470,0,150,'Color(1, 0.78, 0.52, 1)',True)
+sign('House2','No cats. No exceptions. No cats.',-X+.030,.386,.490,90,34,'Color(0.93, 0.86, 0.72, 1)'); sign('House3','Tips: buttons only',X-.262,.527,0,-90,52,'Color(1, 0.86, 0.6, 1)')
+INK='Color(0.16, 0.08, 0.14, 1)'
+for i,(x,y,z,ry,a,b,c) in enumerate(((-X+.0155,.300,.72,90,'TONIGHT','DJ Whiskers','and every night. He has nowhere else to be.'),(-X+.0155,.300,.265,90,'LOST','one tail','Sentimental value. Also structural.'),(X-.0205,.47,-.80,-90,'LADIES NIGHT','is Tuesday','Gentlemen: also Tuesday.'),(X-.0205,.35,.76,-90,'WANTED','A cat','Not here. Anywhere else.'))):
+    r=math.radians(ry); up=lambda d:(x,y+d,z)
+    s.words(f'Poster{i+1}A',a,h,T(*up(.040),1,0,ry),44,.00034,INK); s.words(f'Poster{i+1}B',b,h,T(*up(.008),1,0,ry),56 if i!=2 else 46,.00034,INK); s.words(f'Poster{i+1}C',c.replace('. ','.\\n',1),h,T(*up(-.034),1,0,ry),24,.00034,INK)
+sign('Cloak1','CLOAKROOM',CLOAK[0]-.03,.268,Z-.055,180,44,'Color(0.95, 0.84, 0.6, 1)'); sign('Cloak2','Tails at your own risk',CLOAK[0]-.02,.0430,CLOAK[1]-.0325,180,20,'Color(0.95, 0.84, 0.6, 1)')
+s.words('Slate','Brown: 1 button\\nOther brown: 2\\nTap: ask nicely',h,T(1.305+(0.00391),.1000+0.03592,-.440+(-0.00142),1,-12,-70),15,.00036,'Color(0.9, 0.92, 0.9, 1)')
+WX=W1-.005
+for i,(t,x,y,z,ry,k) in enumerate((('for a good time call the cat',-2.0,.300,WS-.0095,180,26),('NO',-1.80,.262,WS-.0095,180,40),('squeak if you read this',WX,.300,.27,-90,24),('the cheese is a lie\\nthe cheese is a lamp',WX,.268,.575,-90,20),('Bertram was here\\nBertram left',-1.80,.312,WS-.0095,180,20),('I love whoever is reading this\\n(it is probably the queue)',-2.10,.255,WS-.0095,180,18))): s.words(f'Scrawl{i+1}',t,h,T(x,y,z,1,0,ry),k,.00036,('Color(0.95, 0.75, 0.82, 1)','Color(0.86, 0.9, 0.62, 1)','Color(0.7, 0.88, 0.95, 1)')[i%3])
+s.words('Occupied','OCCUPIED\\nsince Tuesday',h,T(-2.0425,.178,WS-.018-.196*1.5,1,0,90),22,.00036,INK)
+# washroom doors, which open for whoever comes
+for i,d in enumerate(WD): s.node(f'WashDoor{i+1}','Node3D',h,T(-X-.012,0,d-.0475),script=s.res('Script','res://props/club/club_door.gd')); s.mesh('Leaf','club_door',f'{h}/WashDoor{i+1}',**QUIET); s.node('Sound','AudioStreamPlayer3D',f'{h}/WashDoor{i+1}',T(0,.09,.045),stream=s.res('AudioStream',A%'small_door'),volume_db=-16.0,pitch_scale=1.5,unit_size=.35,max_db=-12.0,bus='&"Effects"')
+# the jar keeps what is smoked in it
+s.node('Jar','Node3D',h,T((JX1+JX2)/2,JA,JZ),True,script=s.res('Script','res://props/club/club_jar.gd'))
+s.node('Haze','MeshInstance3D',h+'/Jar',visible='false',cast_shadow=0,gi_mode=0,mesh=s.subr('BoxMesh',size='Vector3(%s)'%g(JX1-JX2+.02,2*JR,2*JR)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_haze.gdshader')))
+s.node('Film','MeshInstance3D',h+'/Jar',T(JX0-.030-(JX1+JX2)/2,0,0,1,0,90),cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',size='Vector2(%s)'%g(2*JN,2*JN)),material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_jar_film.gdshader')))
+s.node('Fireflies','GPUParticles3D',h+'/Jar',amount=34,lifetime=9.0,preprocess=9.0,cast_shadow=0,gi_mode=0,visibility_aabb='AABB(-0.5, -0.45, -0.45, 1.0, 0.9, 0.9)',process_material=s.subr('ParticleProcessMaterial',emission_shape=6,emission_ring_axis='Vector3(1, 0, 0)',emission_ring_height=.50,emission_ring_radius=.365,emission_ring_inner_radius=.325,direction='Vector3(1, 0, 0)',spread=180.0,initial_velocity_min=.002,initial_velocity_max=.008,gravity='Vector3(0, 0, 0)'),draw_pass_1=s.subr('SphereMesh',radius=.0032,height=.0064,radial_segments=10,rings=5,material=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/club/club_firefly.gdshader'))))
 # solid things
-s.node('Body','StaticBody3D','.',collision_mask=0); b='Body'
-for n,*q in(('Ground',-X-.02,X+.1,-.05,0,-Z-.1,Z+.1),('Top',-X-.1,X+.1,H-.01,H+.05,-Z-.1,Z+.1),('North',-X-.1,X+.1,0,H,-Z-.1,-Z),('South',-X-.1,X+.1,0,H,Z,Z+.1),('East',X,X+.1,0,H,-Z,Z),
-    ('West1',-X-.1,-X,0,H,-Z,DOOR-.0475),('West2',-X-.1,-X,0,H,1.0,Z),('West3',-X-.02,-X,.178,H,DOOR-.05,1.0),('West4',-X-.02,-X,0,.18,DOOR+.0475,1.0),
-    ('Stage',-.56,.56,0,.085,-Z,-.690),('Booth',-.222,.222,.08,.180,-.826,-.714),('Tiles',-.70,.70,0,.65,-Z,-1.020),
-    ('Screen',.270,.434,.085,.245,-.806,-.774),('Counter',.932,1.040,0,.107,-.458,.466),('Shelves',1.205,1.30,0,.42,-.46,.46),('Barrel',.965,1.075,.10,.198,.030,.120),
-    ('Sofa1',-.650,-.290,0,.060,.905,1.03),('Sofa1Back',-.650,-.290,.06,.145,1.005,1.05),('Sofa2',0,.360,0,.060,.905,1.03),('Sofa2Back',0,.360,.06,.145,1.005,1.05),
-    ('Bean1',-1.215,-1.085,0,.045,.105,.235),('Bean2',-1.215,-1.085,0,.045,.305,.435),('Cheese',-1.21,-1.03,0,.116,-.72,-.53)): solid(s,b,n,*q)
-ramp(s,b,'Ruler',[(x,y,z) for z in(-.950,-.842) for x,y in((.772,0),(.515,.088),(.515,0))])
-for sg,n in((-1,'Left'),(1,'Right')): round_(s,b,'Speaker'+n,sg*.930,0,-.890,.105,.40)
-for i,z in enumerate((-.300,-.095,.300)): round_(s,b,f'Stool{i+1}',.850,0,z,.030,.062)
-for i,x in enumerate((-.470,.180)): round_(s,b,f'Table{i+1}',x,0,.765,.033,.062)
-round_(s,b,'DjBody',0,.085,-.905,.030,.13); round_(s,b,'KeeperBody',1.125,0,.030,.030,.13)
-use(s,'DjUse','club_dj','Talk to the DJ',T(0,.165,-.895),(.10,.17,.08)); talker(s,'DjTalker','club_dj','.',T(0,.245,-.88),1.3)
+s.node('Body','StaticBody3D','.',collision_mask=0); b='Body'; WY=X+.1; low=GY-GT
+for n,*q in(('Ground',W0-.1,X+.1,-.05,0,-Z-.1,Z+.1),('Top',-WY,X+.1,H-.01,H+.05,-Z-.1,Z+.1),('North',-WY,X+.1,0,H,-Z-.1,-Z),('South',-WY,X+.1,0,H,Z,Z+.1),('East',X,X+.1,0,H,-Z,Z),
+    ('West1',-WY,-X,0,H,-Z,JZ-.150),('WestJar',-WY,-X,JA+JN,H,JZ-.150,JZ+.150),('West2',-WY,-X,0,H,JZ+.150,WD[0]-.047),('West3',-WY,-X,0,H,WD[0]+.047,WD[1]-.047),('West4',-WY,-X,0,H,WD[1]+.047,DOOR-.0475),('WestTop1',-WY,-X,.188,H,WD[0]-.05,WD[0]+.05),('WestTop2',-WY,-X,.188,H,WD[1]-.05,WD[1]+.05),
+    ('West5',-X-.02,-X,.178,H,DOOR-.05,Z),('West6',-X-.02,-X,0,.18,DOOR+.0475,Z),
+    ('Stage',-SW,SW,0,STAGE,-Z,SF),('Riser',-RW,RW,STAGE,RISER,-Z,RF),('Booth',-.232,.232,RISER,RISER+.090,BZ-.058,BZ+.058),('Tiles',-.84,.84,0,.90,-Z,-1.278),('Screen',.270,.434,RISER,RISER+.160,BZ-.016,BZ+.016),('Records',-.41,-.31,RISER,RISER+.075,-1.045,-.955),
+    ('FrameLeft',-1.0,-.850,0,H,SF-.056,SF+.012),('FrameRight',.850,1.0,0,H,SF-.056,SF+.012),('WingLeft',-.905,-.802,0,H,-Z,SF-.04),('WingRight',.802,.905,0,H,-Z,SF-.04),
+    ('Counter',.932+BAR,1.040+BAR,0,.107,-BL,BL),('Shelves',X-.108,X,0,.51,-BL-.005,BL+.005),('Barrel',.965+BAR,1.075+BAR,.10,.198,.030,.120),
+    ('GalleryWest',-X,GW,low,GY,GN,Z),('GallerySouth',GW,GE,low,GY,GS,Z),('Rail1',GW-.022,GW-.010,GY,GY+.086,GN,GS+.022),('Rail2',GW-.010,GE,GY,GY+.086,GS+.010,GS+.022),('Rail3',-X,GW-.01,GY,GY+.086,GN+.010,GN+.022),('Rail4',GE-.022,GE-.010,GY,GY+.086,GS+.01,SZ0-.004),('Rail5',GE-.022,GE-.010,GY,GY+.086,SZ1+.004,Z),
+    ('Cloak',CLOAK[0]-.175,CLOAK[0]+.175,0,.091,CLOAK[1]-.042,CLOAK[1]+.034),('Prize',.27,.57,GY,GY+.185,Z-.08,Z),
+    ('JarFloor',JX2,-X+.03,JF-.02,JF,JZ-.26,JZ+.26),('JarNeckL',-1.765,-X+.02,0,.45,JZ-.30,JZ-.100),('JarNeckR',-1.765,-X+.02,0,.45,JZ+.100,JZ+.30),('JarL',JX2,-1.765,0,.6,JZ-.36,JZ-.252),('JarR',JX2,-1.765,0,.6,JZ+.252,JZ+.36),('JarEnd',JX2-.05,JX2+.035,0,.6,JZ-.3,JZ+.3),('JarTop',JX2,-X,JA+.235,.6,JZ-.3,JZ+.3),('JarTable',-2.135,-2.065,JF,JF+.034,JZ-.034,JZ+.034),('JarBooks',-1.925,-1.875,JF,JF+.034,JZ-.225,JZ-.175),
+    ('WashWest',W0-.1,W0,0,WH,WN-.1,WS+.1),('WashNorth',W0,-WY,0,WH,WN-.1,WN),('WashSouth',W0,-WY,0,WH,WS,WS+.1),('WashTop',W0,-WY,WH,WH+.05,WN,WS),('Basins',-2.035,-1.725,0,.096,WN,WN+.072),('Stalls',W0,-2.046,0,.27,WS-.018-.196*3-.008,WS),
+    ('Crate1',X-.19,X-.03,0,.15,-.84,-.68),('Crate2',X-.155,X-.025,0,.125,.675,.805),('Lid',-X,-X+.075,0,.29,JZ+.166,JZ+.444),('Cheese',CHEESE[0]-.095,CHEESE[0]+.095,0,.116,CHEESE[1]-.09,CHEESE[1]+.09)): solid(s,b,n,*q)
+for i,x in enumerate(SOFAS): solid(s,b,f'Sofa{i+1}',x-.176,x+.176,0,.042,SZ-.056,SZ+.056); solid(s,b,f'Sofa{i+1}Back',x-.176,x+.176,.04,.120,SZ+.040,SZ+.075); round_(s,b,f'SofaTable{i+1}',x+.02,0,1.040,.031,.056)
+for i,(x,z) in enumerate(CUPS): solid(s,b,f'Cup{i+1}',x-.125,x+.058,GY,GY+.050,z-.115,z+.115); solid(s,b,f'Cup{i+1}Back',x-.135,x-.105,GY,GY+.115,z-.115,z+.115); round_(s,b,f'CupTable{i+1}',-1.265,GY,z,.031,.056)
+for i,(x,z) in enumerate(BEANS): round_(s,b,f'Bean{i+1}',x,GY,z,.066,.054)
+round_(s,b,'BeanTable',-.34,GY,1.02,.031,.056)
+for i,(x,z) in enumerate(((-X+.06,GN+.08),(-X+.07,Z-.08),(.72,Z-.06))): round_(s,b,f'Plant{i+1}',x,GY,z,.032,.09)
+for i,(x,z) in enumerate(COLUMNS): round_(s,b,f'Pencil{i+1}',x-.012*(x<=GW+.01),0,z+.012*(z>=GS-.01),.020,low)
+for sg,n in((-1,'Left'),(1,'Right')):
+    round_(s,b,'Speaker'+n,sg*SPK[0],0,SPK[1],.125,.60); ramp(s,b,'StageSteps'+n,[(sg*.60+x,y,z) for x in(-.095,.095) for y,z in((0,SF+.122),(STAGE,SF),(0,SF))]); ramp(s,b,'RiserSteps'+n,[(sg*x,y,z) for z in(-1.232,-1.078) for x,y in((RW+.095,STAGE),(RW,RISER),(RW,STAGE))])
+ramp(s,b,'JarSteps',[(x,y,z) for z in(JZ-.105,JZ+.105) for x,y in((-1.400,0),(-X+.030,JF),(-X+.030,0))])
+ramp(s,b,'Stairs',[(x,y,z) for z in(SZ0,SZ1) for x,y in((SX1+.012,0),(SX1-.056,.043),(SX0+.006,GY+.0004),(SX0-.030,GY+.0004),(SX0-.002,0))])
+for n,z in(('Banister1',SZ0+.004),('Banister2',SZ1-.012)): ramp(s,b,n,[(x,y,z+d) for d in(0,.008) for x,y in((SX1-.02,0),(SX1-.02,.100),(SX0,GY+.080),(SX0,GY-.05))])
+for i,z in enumerate(STOOLS): round_(s,b,f'Stool{i+1}',STX,0,z,.026,.066)
+round_(s,b,'DjBody',0,RISER,DJ[2],.030,.19); round_(s,b,'KeeperBody',1.125+BAR,0,.030,.030,.13); round_(s,b,'CloakBody',CLOAK[0],0,1.235,.030,.13)
+use(s,'DjUse','club_dj','Talk to the DJ',T(0,DJ[1]+.085,DJ[2]),(.10,.17,.08)); talker(s,'DjTalker','club_dj','.',T(0,DJ[1]+.185,DJ[2]+.02),1.5)
+s.node('Cloakroom','Node3D','.',script=s.res('Script','res://props/club/club_chatter.gd'),topics='Array[StringName]([&"chat"])'); mouse('Mouse','cloak','Cloakroom',T(CLOAK[0],.012,1.235,.140,0,180),4,notices=.6); talker(s,'Talker','club_cloak','Cloakroom',T(CLOAK[0],.178,1.215),.8,'Vector2(60, 140)'); use(s,'Interactable','club_cloak','Hand in your coat',T(CLOAK[0],.115,1.215),(.11,.13,.09),'Cloakroom')
+s.node('Stall','Node3D','.',script=s.res('Script','res://props/club/club_chatter.gd'),topics='Array[StringName]([&"chat"])',knocks='true'); zq=WS-.018-.196*1.5; talker(s,'Talker','club_stall','Stall',T(-2.06,.215,zq),.6,'Vector2(70, 160)'); use(s,'Interactable','club_stall','Knock',T(-2.045,.120,zq),(.03,.19,.165),'Stall'); s.node('Knock','AudioStreamPlayer3D','Stall',T(-2.045,.12,zq),stream=s.res('AudioStream',A%'small_knock'),volume_db=-8.0,unit_size=.5,max_db=-6.0,bus='&"Effects"')
 # the screen beside the DJ, facing whoever stands behind it
-s.node('Booth','Node3D','.',T(.352,.085,-.790,1,0,180),paths='"queue"',script=s.res('Script','res://props/club/club_booth.gd'),queue='NodePath("../Queue")')
+s.node('Booth','Node3D','.',T(.352,RISER,BZ,1,0,180),paths='"queue"',script=s.res('Script','res://props/club/club_booth.gd'),queue='NodePath("../Queue")')
 s.mesh('Stand','club_screen','Booth',**QUIET); s.node('Screen','MeshInstance3D','Booth',T(0,.1150,.0075,1,-14),True,mesh=s.subr('QuadMesh',size='Vector2(0.1561, 0.068)'),**QUIET)
 use(s,'Use','club_booth','Choose a song',T(0,.085,.004),(.185,.150,.050),'Booth')
 s.node('LeanIn','Node3D','Booth',T(0,.1450,.1290,1,-14),paths='"interactable"',script=s.res('Script','res://interaction/lean_in.gd'),interactable='NodePath("../Use")',fov=40.0,hint='"[Mouse]  Point, click and scroll        [Keys]  Type        [Alt] [Left]  Back one page        [Esc]  Step back"')
 s.node('Page','Node','Booth',script=PAGE_,for_choosing='true'); s.node('Frame','SubViewport','Booth/Page',**FRAME)
 s.node('Desk','SubViewport','Booth',disable_3d='true',size='Vector2i(2480, 1080)',render_target_update_mode=0); s.node('View','Control','Booth/Desk',script=s.res('Script','res://props/club/club_desk.gd'),offset_right=2480.0,offset_bottom=1080.0)
-# where to sit
+# where to sit. After moving one or changing its shape: dev/seats58.gd
 SEAT=s.res('Script','res://interaction/seat.gd'); PS=s.res('Script','res://props/plain_seat.gd')
-def seat(i,x,z,yaw,top,lines,prompt):
-    n=f'Seat{i}'; s.node(n,'Node3D','.',T(x,0,z,1,0,yaw),script=PS,lines='Array[String]([%s])'%', '.join(f'"{l}"' for l in lines))
-    use(s,'Use',f'club_seat_{i}',prompt,T(0,.060,.0),(.120,.125,.110),n)
-    s.node('Seat','Node3D',n,None,paths='"eye", "exit", "interactable"',script=SEAT,eye='NodePath("../Eye")',exit='NodePath("../Exit")',interactable='NodePath("../Use")',yaw_limit=2.4,rest_pitch=.03,for_the_tiny='true')
-    s.node('Eye','Marker3D',n,T(0,top+PLAIN*S,.012,1,0,180)); s.node('Exit','Marker3D',n,T(0,.004,.105 if i<5 else .115))
+def seat(n,id,x,y,z,yaw,top,lines,prompt,out,size=(.120,.110,.110),back=0,**kw):
+    s.node(n,'Node3D','.',T(x,y,z,1,0,yaw),script=PS,lines='Array[String]([%s])'%', '.join(f'"{l}"' for l in lines)); use(s,'Use',id,prompt,T(0,size[1]/2,back),size,n)
+    s.node('Seat','Node3D',n,None,paths='"eye", "exit", "interactable"',script=SEAT,eye='NodePath("../Eye")',exit='NodePath("../Exit")',interactable='NodePath("../Use")',yaw_limit=2.4,rest_pitch=.03,for_the_tiny='true',**kw)
+    s.node('Eye','Marker3D',n,T(0,top+(PLAIN if 'cross_legged' not in kw else .84)*S,0,1,0,180)); s.node('Exit','Marker3D',n,T(out[0],.004,out[1]))
 SOFA=["A sardine tin, reupholstered. There is still a hint of the sea.","The lid is rolled up behind you like a very small wave.","From here one can see everybody pretend not to look at each other."]
-for i,x in enumerate((-.544,-.396,.106,.254)): seat(i+1,x,.962,180,.060,SOFA,'Sit in the sardine tin')
-for i,(z,yaw) in enumerate(((.170,78),(.370,104))): seat(i+5,-1.150,z,yaw,.045,["An actual bean. It has been sat in by better mice than you.","The bean takes your shape, and keeps its opinion to itself.","It is very hard to leave a bean."],'Sink into the bean')
+CUPL=["A teacup with a bite taken out of it. The best table in the house.","Box seats. The box is porcelain.","From up here the dance floor looks almost organized."]
+BEAN=["An actual bean. It has been sat in by better mice than you.","The bean takes your shape, and keeps its opinion to itself.","It is very hard to leave a bean."]
+JARL=["Inside the glass, the music is only a heartbeat somebody else is having.","The earth glows a little. It has been told not to.","Whoever buried this jar forgot what for. This, probably."]
+STL=["The regulars nod. You are a regular now.","A stool that does not wobble. In here, that is a luxury.","Elbows on the dominoes. Do not finish the row."]
+for i in range(4): sg=-1 if i%2==0 else 1; seat(f'Seat{i+1}',f'club_seat_{i+1}',SOFAS[i//2]+sg*.072,0,SZ-.014,180,.043,SOFA,'Sit in the sardine tin',(-sg*.024,.100),(.130,.115,.110),-.005)
+for i,(x,z) in enumerate(BEANS): seat(f'Seat{i+5}',f'club_seat_{i+5}',x,GY,z-.018,180,.0545,BEAN,'Sink into the bean',(.09,-.004),(.140,.125,.130),-.01)
+for i in range(4): sg=-1 if i%2==0 else 1; x,z=CUPS[i//2]; seat(f'Seat{i+7}',f'club_seat_{i+7}',x+.018,GY,z+sg*.046,90,.0525,CUPL,'Sit in the teacup',(-sg*.060,.090),(.088,.120,.130),-.02)
+for i,(x,z,yaw) in enumerate(CUSHIONS): seat(f'Seat{i+11}',f'club_seat_{i+11}',x,JF,z,yaw,.0225,JARL,'Sit on the cushion',((.0,.13),(-.10,.03),(.10,.03))[i],(.115,.045,.115),cross_legged='true')
+for i,z in enumerate(STOOLS): seat(f'Stool{i+1}',f'club_stool_{i+1}',STX,0,z,90,.0675,STL,'Sit at the bar',(0,-.075),(.062,.082,.062))
 # ---- the bar
-s.node('Bar','Node3D','.',None,True,script=s.res('Script','res://props/club/club_bar.gd'))
+s.node('Bar','Node3D','.',T(BAR,0,0),True,script=s.res('Script','res://props/club/club_bar.gd'))
 s.node('Keeper','Node3D','Bar'); mouse('Mouse','barkeep','Bar/Keeper',T(1.120,0,.030,.138,0,-90),5,notices=.7); talker(s,'Talker','club_barkeep','Bar/Keeper',T(1.112,.160,.030),.8)
 use(s,'Interactable','club_barkeep','Ask for a beer',T(1.112,.150,.030),(.070,.100,.090),'Bar/Keeper')
 use(s,'Barrel','club_barrel','Pour yourself a beer',T(1.000,.150,.100),(.130,.095,.075),'Bar'); use(s,'Cap','club_joints','Take a joint',T(.979,.110,-.180),(.070,.034,.070),'Bar')
@@ -101,7 +151,8 @@ K=.125; s.node('PourSpot','Node3D','Bar',T(.9525,.1008,.075,S,0,-125),True)
 s.node('Tap','Node3D','Bar',T(.9675,.1315,.075,K,0,-90),True,script=s.res('Script','res://props/beer_tap.gd')); t='Bar/Tap'
 s.mesh('Part','keg_tap',t,**QUIET); s.node('Handle','Node3D',t,T(0,.022,.12),True); s.mesh('Part','keg_handle',t+'/Handle',**QUIET); s.node('Spout','Node3D',t,T(0,-.057,.12),True); s.node('Stream','Node3D',t+'/Spout',None,True)
 s.node('Mesh','MeshInstance3D',t+'/Spout/Stream',T(0,-.5,0),cast_shadow=0,material_override=s.subr('ShaderMaterial',shader=s.res('Shader','res://props/beer_stream.gdshader'),**{'shader_parameter/beer':'Color(0.9, 0.56, 0.12, 1)','shader_parameter/glint':'Color(1, 0.86, 0.52, 1)'}),mesh=s.subr('CylinderMesh',top_radius=.0078,bottom_radius=.0052,height=1.0,radial_segments=20,rings=14))
-s.node('Drip','Node3D',t+'/Spout',None,True); s.mesh('Part','cargo_marble',t+'/Spout/Drip',None,visible='false'); s.node('Splash','GPUParticles3D',t+'/Spout',T(0,-.1,0),True,emitting='false',amount=1,cast_shadow=0)
+s.node('Drip','Node3D',t+'/Spout',None,True); s.node('Part','MeshInstance3D',t+'/Spout/Drip',T(0,0,0,1),cast_shadow=0,mesh=s.subr('SphereMesh',radius=.007,height=.020,radial_segments=14,rings=8,material=s.subr('StandardMaterial3D',albedo_color='Color(0.95, 0.62, 0.2, 1)',roughness=.1)))
+s.node('Splash','GPUParticles3D',t+'/Spout',T(0,-.1,0),True,emitting='false',amount=22,lifetime=.38,local_coords='true',cast_shadow=0,process_material=s.subr('ParticleProcessMaterial',emission_shape=1,emission_sphere_radius=.012,direction='Vector3(0, 1, 0)',spread=62.0,initial_velocity_min=.12,initial_velocity_max=.32,gravity='Vector3(0, -2.6, 0)'),draw_pass_1=s.subr('SphereMesh',radius=.0045,height=.009,radial_segments=10,rings=5,material=s.subr('StandardMaterial3D',albedo_color='Color(0.98, 0.86, 0.6, 1)',roughness=.2)))
 s.node('PourSound','AudioStreamPlayer3D',t,None,True,stream=s.res('AudioStream',A%'beer_pour'),unit_size=1.0,volume_db=-4.0,max_db=0.0,bus='&"Effects"')
 s.write()
 
@@ -130,9 +181,9 @@ use(s,'TalkTo','small_neighbor','Talk to the very small wizard',T(0,.85,0),(.75,
 s.node('FireLight','OmniLight3D','Visual',T(.143,.040,-.1305),True,light_color='Color(1, 0.6, 0.28, 1)',light_energy=0.0,omni_range=.42)
 s.node('LandingLight','OmniLight3D','Visual',T(.100,.405,-.250),True,light_color='Color(1, 0.74, 0.46, 1)',light_energy=.05,omni_range=.42); s.node('Neon','OmniLight3D','Visual',T(-.060,.475,-.100),True,light_color='Color(1, 0.36, 0.62, 1)',light_energy=.05,omni_range=.30)
 s.words('Sign','The Squeakeasy','Visual/Upstairs',T(-.1100,.4600,-.095,1,0,90),60,.00020,'Color(1, 0.62, 0.8, 1)'); s.body[-1]=s.body[-1].replace('shaded = true','shaded = false')
-s.node('Bouncer','Node3D','.',T(-.082,.262,-.196),True,paths='"house"',script=s.res('Script','res://props/club/bouncer.gd'),house='NodePath("..")',visible='false'); mouse('Mouse','bouncer','Bouncer',T(0,0,0,.172,0,72),8,notices=.45)
+s.node('Bouncer','Node3D','.',T(-.082,.262,-.196),True,paths='"house"',script=s.res('Script','res://props/club/bouncer.gd'),house='NodePath("..")',visible='false'); mouse('Mouse','bouncer','Bouncer',T(.014,0,0,.172,0,72),8,notices=.45)
 talker(s,'Talker','club_bouncer','Bouncer',T(.010,.198,0),.7,'Vector2(50, 120)'); use(s,'Interactable','club_bouncer','Ask to be let in',T(.004,.088,0),(.085,.176,.078),'Bouncer')
-s.node('Rope','Node3D','Bouncer',T(.004,0,.046),True); s.mesh('Mesh','club_rope','Bouncer/Rope',**QUIET)
+s.node('Rope','MeshInstance3D','Bouncer',T(.004,0,.046),True,script=s.res('Script','res://props/club/club_rope.gd'),cast_shadow=0,gi_mode=0)
 s.node('RopeBody','StaticBody3D','Bouncer',collision_mask=0); solid(s,'Bouncer/RopeBody','RopeShape',-.006,.012,0,.16,.030,.170,True); s.node('Self','StaticBody3D','Bouncer',collision_mask=0); solid(s,'Bouncer/Self','Shape',-.036,.034,0,.16,-.040,.038)
 s.node('RopeSound','AudioStreamPlayer3D','Bouncer',T(0,.06,.1),True,stream=s.res('AudioStream',A%'tea_tin'),volume_db=-12.0,pitch_scale=1.3,unit_size=.6,max_db=-3.0,bus='&"Effects"')
 head=lambda q:tuple(re.search(k+r'="([^"]*)"',q.split('\n')[0]) and re.search(k+r'="([^"]*)"',q.split('\n')[0])[1] for k in('name','parent')); fresh={head(q) for q in s.body}

@@ -7,17 +7,23 @@ const LOOKS: Array[String] = ["raver", "bucket", "cool", "sequins", "granny", "f
 const MESH: String = "res://assets/models/wizard_props/mouse_%s.res"
 ## Places, in meters of the hall: across, along, and the size of the mouse.
 const FLOOR: Array[Vector3] = [
-	Vector3(-0.50, -0.42, 0.135), Vector3(-0.27, -0.46, 0.124), Vector3(-0.06, -0.41, 0.140), Vector3(0.17, -0.45, 0.128), Vector3(0.41, -0.42, 0.133),
-	Vector3(-0.56, -0.23, 0.126), Vector3(-0.36, -0.27, 0.141), Vector3(-0.15, -0.24, 0.121), Vector3(0.08, -0.26, 0.136), Vector3(0.30, -0.22, 0.125), Vector3(0.54, -0.25, 0.139),
-	Vector3(-0.47, -0.04, 0.138), Vector3(-0.24, -0.07, 0.127), Vector3(0.21, -0.05, 0.132), Vector3(0.45, -0.03, 0.122),
-	Vector3(-0.54, 0.16, 0.124), Vector3(-0.33, 0.13, 0.133), Vector3(-0.09, 0.17, 0.129), Vector3(0.13, 0.14, 0.142), Vector3(0.36, 0.17, 0.126), Vector3(0.55, 0.12, 0.135),
-	Vector3(-0.40, 0.33, 0.137), Vector3(0.24, 0.34, 0.125),
+	Vector3(-0.63, -0.41, 0.135), Vector3(-0.34, -0.46, 0.124), Vector3(-0.08, -0.40, 0.140), Vector3(0.21, -0.45, 0.128), Vector3(0.52, -0.41, 0.133),
+	Vector3(-0.71, -0.19, 0.126), Vector3(-0.45, -0.24, 0.141), Vector3(-0.19, -0.20, 0.121), Vector3(0.10, -0.23, 0.136), Vector3(0.38, -0.18, 0.125),
+	Vector3(0.68, -0.21, 0.139), Vector3(-0.59, 0.03, 0.138), Vector3(-0.30, -0.00, 0.127), Vector3(0.26, 0.02, 0.132), Vector3(0.57, 0.05, 0.122),
+	Vector3(-0.68, 0.27, 0.124), Vector3(-0.42, 0.23, 0.133), Vector3(-0.11, 0.28, 0.129), Vector3(0.16, 0.25, 0.142), Vector3(0.45, 0.28, 0.126),
+	Vector3(0.69, 0.22, 0.135), Vector3(-0.50, 0.47, 0.137), Vector3(0.30, 0.48, 0.125),
 ]
-## At the bar and along the walls: across, along, size; and which way they look, in degrees.
+## At the bar, along the walls and in the queue of the washroom: across, along, size; and which way they look, in degrees.
 const ASIDE: Array[Vector4] = [
-	Vector4(0.830, -0.205, 0.128, 78.0), Vector4(0.835, 0.200, 0.134, 112.0),
-	Vector4(-0.86, -0.36, 0.130, 70.0), Vector4(-0.95, -0.22, 0.122, 120.0), Vector4(0.80, 0.68, 0.131, 215.0), Vector4(0.67, 0.75, 0.120, 160.0),
+	Vector4(1.140, -0.415, 0.128, 78.0), Vector4(1.140, 0.585, 0.134, 104.0), Vector4(-0.70, 0.98, 0.126, 150.0),
+	Vector4(-1.00, -0.46, 0.130, 70.0), Vector4(-0.96, 0.30, 0.122, 100.0), Vector4(1.00, 0.72, 0.131, 220.0), Vector4(0.96, -0.62, 0.124, 210.0),
+	Vector4(-1.930, 0.300, 0.127, -92.0), Vector4(-1.800, 0.235, 0.133, -80.0),
 ]
+## Up on the gallery, looking down on everybody.
+const UPSTAIRS: Array[Vector4] = [
+	Vector4(-1.175, 0.02, 0.129, 90.0), Vector4(-1.180, 0.56, 0.135, 100.0), Vector4(0.42, 0.935, 0.126, 185.0), Vector4(-0.86, 0.930, 0.132, 172.0),
+]
+const GALLERY: float = 0.44
 const BEATS_PER_DANCE: float = 32.0
 const CALM: Array[int] = [ClubMouse.Dance.BOUNCE, ClubMouse.Dance.STEP, ClubMouse.Dance.NOD, ClubMouse.Dance.STEP]
 const WILD: Array[int] = [ClubMouse.Dance.HANDS_UP, ClubMouse.Dance.TWIST, ClubMouse.Dance.BOUNCE, ClubMouse.Dance.HANDS_UP, ClubMouse.Dance.STEP]
@@ -49,6 +55,12 @@ func _ready() -> void:
 		var spot: Vector4 = ASIDE[index]
 		var mouse: ClubMouse = _add(index + 40, Vector3(spot.x, 0.0, spot.y), spot.z, spot.w)
 		mouse.turn_to(ClubMouse.Dance.NOD if index % 3 else ClubMouse.Dance.REST)
+		_others.append(mouse)
+	for index: int in UPSTAIRS.size():
+		var spot: Vector4 = UPSTAIRS[index]
+		var mouse: ClubMouse = _add(index + 60, Vector3(spot.x, GALLERY, spot.y), spot.z, spot.w)
+		mouse.stands_firm = true
+		mouse.turn_to(ClubMouse.Dance.NOD if index % 2 else ClubMouse.Dance.STEP)
 		_others.append(mouse)
 
 
