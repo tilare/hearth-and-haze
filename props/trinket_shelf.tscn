@@ -1,29 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_shelf.res" id="made_trinket_shelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_button.res" id="made_trinket_button"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/geode.res" id="made_geode"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/023.res" id="round_023"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/024.res" id="round_024"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/025.res" id="round_025"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/026.res" id="round_026"]
@@ -33,10 +12,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/030.res" id="round_030"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/031.res" id="round_031"]
 [ext_resource type="Script" path="res://props/trinket_shelf.gd" id="1_1222m"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="2_tx5ev"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_g8c14"]
-[ext_resource type="Material" path="res://materials/clay.tres" id="4_qcjei"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="5_bjamn"]
 [ext_resource type="Material" path="res://materials/brass.tres" id="7_6t8jc"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="8_b7ii4"]
 [ext_resource type="Material" path="res://materials/red_cap.tres" id="9_c1gr0"]
@@ -75,52 +50,10 @@ script = ExtResource("1_1222m")
 [node name="Visual" type="Node3D" parent="." unique_id=765969566]
 
 [node name="Board" type="MeshInstance3D" parent="Visual" unique_id=1564047452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.13)
-material_override = ExtResource("2_tx5ev")
-mesh = ExtResource("round_000")
-
-[node name="Bracket" type="MeshInstance3D" parent="Visual" unique_id=686596355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.09, 0.09)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_001")
-
-[node name="Bracket2" type="MeshInstance3D" parent="Visual" unique_id=143837544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -0.09, 0.09)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_002")
-
-[node name="Board2" type="MeshInstance3D" parent="Visual" unique_id=352695670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.13)
-material_override = ExtResource("2_tx5ev")
-mesh = ExtResource("round_003")
-
-[node name="Bracket3" type="MeshInstance3D" parent="Visual" unique_id=963383343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.39, 0.09)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_004")
-
-[node name="Bracket4" type="MeshInstance3D" parent="Visual" unique_id=1366055576]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.39, 0.09)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_005")
-
-[node name="Cup" type="MeshInstance3D" parent="Visual" unique_id=1674331700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.085, 0.13)
-material_override = ExtResource("4_qcjei")
-mesh = ExtResource("round_006")
-
-[node name="CupInside" type="MeshInstance3D" parent="Visual" unique_id=686378827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.128, 0.13)
-material_override = ExtResource("5_bjamn")
-mesh = ExtResource("round_007")
+mesh = ExtResource("made_trinket_shelf")
 
 [node name="Crystal" type="MeshInstance3D" parent="Visual" unique_id=603427313]
 mesh = ExtResource("made_geode")
-
-[node name="Box" type="MeshInstance3D" parent="Visual" unique_id=546768560]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0.06, 0.57, 0.13)
-material_override = ExtResource("7_6t8jc")
-mesh = ExtResource("round_009")
 
 [node name="Buttons" type="Node3D" parent="Visual" unique_id=283011167]
 unique_name_in_owner = true
@@ -129,52 +62,52 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.131, 0.13)
 [node name="Button" type="MeshInstance3D" parent="Visual/Buttons" unique_id=1255572270]
 transform = Transform3D(0.9612617, -0.27563736, 0, 0.27563736, 0.9612617, 0, 0, 0, 1, 0, 0.003, 0)
 material_override = ExtResource("8_b7ii4")
-mesh = ExtResource("round_010")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button2" type="MeshInstance3D" parent="Visual/Buttons" unique_id=588061745]
 transform = Transform3D(0.97887343, 0.204467, 0, -0.20084037, 0.9615112, -0.18750836, -0.038339272, 0.18354695, 0.982263, -0.007373937, 0.0075, 0.0067546316)
 material_override = ExtResource("9_c1gr0")
-mesh = ExtResource("round_011")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button3" type="MeshInstance3D" parent="Visual/Buttons" unique_id=394725476]
 transform = Transform3D(0.9997015, -0.024431895, 0, 0.023492645, 0.9612694, 0.27460766, -0.0067091854, -0.2745257, 0.9615564, 0.0012374225, 0.012, -0.014087895)
 material_override = ExtResource("7_6t8jc")
-mesh = ExtResource("round_012")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button4" type="MeshInstance3D" parent="Visual/Buttons" unique_id=1618763483]
 transform = Transform3D(0.9856044, -0.16906776, 0, 0.16493228, 0.9614961, -0.21982382, 0.03716512, 0.21665932, 0.97553957, 0.010536954, 0.0165, 0.013746731)
 material_override = ExtResource("10_yyidf")
-mesh = ExtResource("round_013")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button5" type="MeshInstance3D" parent="Visual/Buttons" unique_id=2011006598]
 transform = Transform3D(0.9624315, 0.27152455, 0, -0.27120286, 0.9612913, 0.048661992, 0.013212926, -0.04683383, 0.9988153, -0.019693756, 0.021, -0.0034865355)
 material_override = ExtResource("11_duwir")
-mesh = ExtResource("round_014")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button6" type="MeshInstance3D" parent="Visual/Buttons" unique_id=1486383234]
 transform = Transform3D(0.9723631, -0.2334736, 0, 0.23085754, 0.9614678, 0.14927937, -0.03485279, -0.14515376, 0.98879504, 0.018869149, 0.0255, -0.011998136)
 material_override = ExtResource("12_vq2su")
-mesh = ExtResource("round_015")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button7" type="MeshInstance3D" parent="Visual/Buttons" unique_id=837704114]
 transform = Transform3D(0.99736905, 0.07249105, 0, -0.069871284, 0.961325, -0.26640618, -0.019312063, 0.2657053, 0.96386087, -0.0063641993, 0.03, 0.023653688)
 material_override = ExtResource("13_5ugmt")
-mesh = ExtResource("round_016")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button8" type="MeshInstance3D" parent="Visual/Buttons" unique_id=502482322]
 transform = Transform3D(0.99173653, 0.12829119, 0, -0.12437071, 0.96142983, 0.24532554, 0.031473104, -0.24329829, 0.96944076, -0.012188409, 0.0345, -0.023482816)
 material_override = ExtResource("14_k6xam")
-mesh = ExtResource("round_017")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button9" type="MeshInstance3D" parent="Visual/Buttons" unique_id=848828587]
 transform = Transform3D(0.96580136, -0.25928307, 0, 0.2580924, 0.96136624, -0.09572481, 0.024819823, 0.092451155, 0.9954078, 0.026565162, 0.039, 0.0097104125)
 material_override = ExtResource("15_65slu")
-mesh = ExtResource("round_018")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Button10" type="MeshInstance3D" parent="Visual/Buttons" unique_id=338603817]
 transform = Transform3D(0.96686107, 0.25530314, 0, -0.25385758, 0.9613866, -0.106264204, -0.027129585, 0.102742724, 0.9943379, -0.027734153, 0.0435, 0.011437515)
 material_override = ExtResource("16_esomm")
-mesh = ExtResource("round_019")
+mesh = ExtResource("made_trinket_button")
 
 [node name="Slots" type="Node3D" parent="Visual" unique_id=1040647391]
 unique_name_in_owner = true
@@ -202,26 +135,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.505, 0.15)
 
 [node name="Slot8" type="Marker3D" parent="Visual/Slots" unique_id=1195768156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.505, 0.15)
-
-[node name="Rack" type="MeshInstance3D" parent="Visual" unique_id=698607720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.1, 0.045)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_020")
-
-[node name="Rack2" type="MeshInstance3D" parent="Visual" unique_id=890891584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.07, 0.135)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_021")
-
-[node name="Rack3" type="MeshInstance3D" parent="Visual" unique_id=745980634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.07, 0.215)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_022")
-
-[node name="RackBase" type="MeshInstance3D" parent="Visual" unique_id=250942051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.031, 0.13)
-material_override = ExtResource("3_g8c14")
-mesh = ExtResource("round_023")
 
 [node name="Envelopes" type="Node3D" parent="Visual" unique_id=412233031]
 unique_name_in_owner = true

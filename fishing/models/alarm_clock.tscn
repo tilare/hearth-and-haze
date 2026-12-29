@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__alarm_clock/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/odd_alarm_clock.res" id="made_odd_alarm_clock"]
 [node name="AlarmClock" type="Node3D" unique_id=2015002758]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=736106743]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_odd_alarm_clock")
+

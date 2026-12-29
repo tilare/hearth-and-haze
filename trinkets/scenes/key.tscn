@@ -1,32 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__key/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__key/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__key/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__key/003.res" id="round_003"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="1_0cw05"]
-
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_key.res" id="made_trinket_key"]
 [node name="Trinket" type="Node3D" unique_id=1519032669]
 
-[node name="Model" type="Node3D" parent="." unique_id=58300478]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=58300478]
+mesh = ExtResource("made_trinket_key")
 
-[node name="Part" type="MeshInstance3D" parent="Model" unique_id=243428212]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.066, 0)
-material_override = ExtResource("1_0cw05")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Model" unique_id=25309582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
-material_override = ExtResource("1_0cw05")
-mesh = ExtResource("round_001")
-
-[node name="Part3" type="MeshInstance3D" parent="Model" unique_id=335265518]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, 0.008, 0)
-material_override = ExtResource("1_0cw05")
-mesh = ExtResource("round_002")
-
-[node name="Part4" type="MeshInstance3D" parent="Model" unique_id=1821066349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009, 0.021, 0)
-material_override = ExtResource("1_0cw05")
-mesh = ExtResource("round_003")

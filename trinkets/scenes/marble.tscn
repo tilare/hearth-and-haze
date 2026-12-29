@@ -1,40 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__marble/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__marble/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__marble/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__marble/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__marble/004.res" id="round_004"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="1_hgodn"]
-[ext_resource type="Material" path="res://materials/storm_glass.tres" id="2_udj05"]
-[ext_resource type="Material" path="res://materials/cream.tres" id="3_jcpcg"]
-
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_marble.res" id="made_trinket_marble"]
 [node name="Trinket" type="Node3D" unique_id=511842043]
 
-[node name="Model" type="Node3D" parent="." unique_id=1757547556]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1757547556]
+mesh = ExtResource("made_trinket_marble")
 
-[node name="Part" type="MeshInstance3D" parent="Model" unique_id=2023065828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
-material_override = ExtResource("1_hgodn")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Model" unique_id=50007498]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, 0)
-material_override = ExtResource("2_udj05")
-mesh = ExtResource("round_001")
-
-[node name="Part3" type="MeshInstance3D" parent="Model" unique_id=1879182115]
-transform = Transform3D(1.3, 0, 0, 0, 0.7, 0, 0, 0, 0.5, -0.008, 0.045, 0.024)
-material_override = ExtResource("3_jcpcg")
-mesh = ExtResource("round_002")
-
-[node name="Part4" type="MeshInstance3D" parent="Model" unique_id=187466740]
-transform = Transform3D(1.3, 0, 0, 0, 0.7, 0, 0, 0, 0.5, 0.008, 0.041, 0.026)
-material_override = ExtResource("3_jcpcg")
-mesh = ExtResource("round_003")
-
-[node name="Part5" type="MeshInstance3D" parent="Model" unique_id=568586632]
-transform = Transform3D(1.3, 0, 0, 0, 0.7, 0, 0, 0, 0.5, 0, 0.049, 0.022)
-material_override = ExtResource("3_jcpcg")
-mesh = ExtResource("round_004")

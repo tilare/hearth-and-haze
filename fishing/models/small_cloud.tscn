@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__small_cloud/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keep_cloud.res" id="made_keep_cloud"]
 [ext_resource type="Script" path="res://fishing/small_cloud.gd" id="1_psds8"]
 [sub_resource type="Gradient" id="Gradient_8ev00"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -43,7 +43,7 @@ script = ExtResource("1_psds8")
 unique_name_in_owner = true
 
 [node name="Model" type="MeshInstance3D" parent="Puffs" unique_id=1336756954]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_keep_cloud")
 
 [node name="Rain" type="GPUParticles3D" parent="." unique_id=725127822]
 unique_name_in_owner = true

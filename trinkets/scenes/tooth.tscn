@@ -1,20 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__tooth/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__tooth/001.res" id="round_001"]
-[ext_resource type="Material" path="res://materials/bone.tres" id="1_h45cq"]
-[ext_resource type="Material" path="res://materials/ember.tres" id="2_35gqf"]
-
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_tooth.res" id="made_trinket_tooth"]
 [node name="Trinket" type="Node3D" unique_id=1693300141]
 
-[node name="Model" type="Node3D" parent="." unique_id=211430000]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=211430000]
+mesh = ExtResource("made_trinket_tooth")
 
-[node name="Tooth" type="MeshInstance3D" parent="Model" unique_id=1330356625]
-material_override = ExtResource("1_h45cq")
-mesh = ExtResource("round_000")
-
-[node name="Part" type="MeshInstance3D" parent="Model" unique_id=1946585691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
-material_override = ExtResource("2_35gqf")
-mesh = ExtResource("round_001")

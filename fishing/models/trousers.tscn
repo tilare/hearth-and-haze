@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__trousers/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/odd_trousers.res" id="made_odd_trousers"]
 [node name="Trousers" type="Node3D" unique_id=1827179888]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1488013841]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_odd_trousers")
+

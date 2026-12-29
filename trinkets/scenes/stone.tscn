@@ -1,32 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__stone/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__stone/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__stone/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__stone/003.res" id="round_003"]
-[ext_resource type="Material" path="res://materials/stone_light.tres" id="1_3xhmh"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="2_g6umr"]
-
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_stone.res" id="made_trinket_stone"]
 [node name="Trinket" type="Node3D" unique_id=212962079]
 
-[node name="Model" type="Node3D" parent="." unique_id=771229833]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=771229833]
+mesh = ExtResource("made_trinket_stone")
 
-[node name="Stone" type="MeshInstance3D" parent="Model" unique_id=1468711288]
-material_override = ExtResource("1_3xhmh")
-mesh = ExtResource("round_000")
-
-[node name="Part" type="MeshInstance3D" parent="Model" unique_id=165300079]
-transform = Transform3D(0.9583498, -0.1517877, -0.2419219, 0.15643448, 0.98768836, 0, 0.23894344, -0.037844926, 0.9702957, -0.017, 0.045, 0.032)
-material_override = ExtResource("2_g6umr")
-mesh = ExtResource("round_001")
-
-[node name="Part2" type="MeshInstance3D" parent="Model" unique_id=153226711]
-transform = Transform3D(0.9583498, 0.1517877, 0.2419219, -0.15643448, 0.98768836, 0, -0.23894344, -0.037844926, 0.9702957, 0.017, 0.045, 0.032)
-material_override = ExtResource("2_g6umr")
-mesh = ExtResource("round_002")
-
-[node name="Part3" type="MeshInstance3D" parent="Model" unique_id=1108095434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, 0.028, 0.0335)
-material_override = ExtResource("2_g6umr")
-mesh = ExtResource("round_003")

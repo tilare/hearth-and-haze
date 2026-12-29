@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__river_robe/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/odd_river_robe.res" id="made_odd_river_robe"]
 [node name="RiverRobe" type="Node3D" unique_id=2055383434]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=626441860]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_odd_river_robe")
+

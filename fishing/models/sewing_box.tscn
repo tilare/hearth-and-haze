@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__sewing_box/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/odd_sewing_box.res" id="made_odd_sewing_box"]
 [node name="SewingBox" type="Node3D" unique_id=923884067]
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1225772223]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_odd_sewing_box")
+

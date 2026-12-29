@@ -1,21 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__thimble/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/trinkets__scenes__thimble/001.res" id="round_001"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="1_xhbfc"]
-[ext_resource type="Material" path="res://materials/moonlight.tres" id="2_tgra3"]
-
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_thimble.res" id="made_trinket_thimble"]
 [node name="Trinket" type="Node3D" unique_id=186175599]
 
-[node name="Model" type="Node3D" parent="." unique_id=856035885]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=856035885]
+mesh = ExtResource("made_trinket_thimble")
 
-[node name="Part" type="MeshInstance3D" parent="Model" unique_id=709196217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
-material_override = ExtResource("1_xhbfc")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Model" unique_id=239635663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0365, 0)
-material_override = ExtResource("2_tgra3")
-mesh = ExtResource("round_001")

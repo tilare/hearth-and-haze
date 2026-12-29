@@ -1,17 +1,18 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__weathervane/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/fishing__models__weathervane/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keep_weathervane.res" id="made_keep_weathervane"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keep_vane.res" id="made_keep_vane"]
 [ext_resource type="Script" path="res://fishing/weathervane.gd" id="1_5ck6o"]
 [node name="Weathervane" type="Node3D" unique_id=726626695 node_paths=PackedStringArray("turning")]
 script = ExtResource("1_5ck6o")
 turning = NodePath("Turning")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1485137649]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_keep_weathervane")
 
 [node name="Turning" type="Node3D" parent="." unique_id=1777636326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
 
 [node name="Arrow" type="MeshInstance3D" parent="Turning" unique_id=1210702383]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_keep_vane")
+
