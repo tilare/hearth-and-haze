@@ -7,6 +7,7 @@ extends MeshInstance3D
 enum Dance {
 	BOUNCE, STEP, HANDS_UP, TWIST, NOD, REST, DECKS, CHEER, FOLDED,
 	WALK, CONGA, CARRY, SURF, CHAT, SIT, SLEEP, CLAP, SCRATCH, HEADPHONE, BUILD,
+	ROLL,
 }
 
 const CHANGE_SECONDS: float = 0.7
@@ -63,6 +64,7 @@ var _hop_from: Vector3
 var _walked: float = 0.0
 var _cup: MeshInstance3D
 var _holding: float = 0.0
+var _sips: bool = true
 var _grasp: Vector3
 
 
@@ -128,8 +130,15 @@ func face(turned: float) -> void:
 	_turn()
 
 
-## A drink for the right hand, or null.
-func hold(drink: Mesh) -> void:
+## How far whoever rolls is with this joint, from 0 to 1.
+func roll(share: float) -> void:
+	_walked = share * TAU
+	_tell(&"walked", _walked)
+
+
+## A drink for the right hand, or null. Whatever is not a drink never goes to the mouth.
+func hold(drink: Mesh, sips: bool = true) -> void:
+	_sips = sips
 	if not drink:
 		if _cup:
 			_cup.hide()
@@ -160,7 +169,7 @@ func live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3A
 		_show_dance()
 	_look_at(eyes, delta)
 	_tell(&"talk", talk)
-	var held: float = move_toward(_holding, 1.0 if _cup and _cup.visible else 0.0, delta * 2.5)
+	var held: float = move_toward(_holding, 1.0 if _sips and _cup and _cup.visible else 0.0, delta * 2.5)
 	if held != _holding:
 		_holding = held
 		_tell(&"holding", _holding)

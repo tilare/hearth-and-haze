@@ -4,7 +4,7 @@ func F(n: String) -> Node: return main.get_node("TowerRoom/Furnishings/" + n)
 func at_time(id: String, weather := "clear") -> void:
 	C.set_weather(C.weathers.filter(func(w): return str(w.id) == weather)[0]); C.clock = C.find_time(id).center; await process_frame; await process_frame; E.slow_changes_skipped.emit(); await secs(3.5)
 func t_hang() -> void:
-	C = root.get_node("Climate"); C.speed = 0; await at_time("day"); var all := F("Hanging").get_children(); ok(all.size() == 11, "eleven things hang"); var wild := []
+	C = root.get_node("Climate"); C.speed = 0; await at_time("day"); var all := F("Hanging").get_children(); ok(all.size() == 8, "eight things hang"); var wild := []
 	for i in 40:
 		await secs(.1)
 		for s in all: if s._swing.length() > .25: wild.append(s.name)

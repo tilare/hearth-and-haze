@@ -109,9 +109,21 @@ def eaves():
     place('room/tower_outside','Far/Eaves','tower_eaves')
 ROOF=[(7.20,3.90),(6.86,4.10),(6.32,4.62),(5.20,5.82),(3.62,7.56),(1.92,9.43),(.97,10.52),(.45,11.30),(.24,11.95),(.12,12.55)]
 def bent(q): f=sm(10.4,12.7,q[:,1]); return q+np.stack([.52*f*f,0*f-.10*f*f,.16*f],1)
+DORMERS=(-60,60,180)     # also in make_ceiling.py, and as cuts in room/tower_room.tscn
+def clear(v):
+    # no shingles where the dormers have their rooms
+    v=v.copy()
+    for a in DORMERS:
+        q=v@rot(0,180-a,0); x,y,z=q.mean(0)
+        if z<2.5 or abs(x)>.9 or not 5.0<y<6.8: continue
+        if abs(x)<.36 and y>5.20: return None
+        m=(np.abs(q[:,0])<.49)&(q[:,1]>5.24)&(q[:,1]<6.62)&(q[:,2]<5.74); q[m,0]=.49 if x>0 else -.49; v=q@rot(0,180-a,0).T
+    return v
 def roof():
     T=Hero('tower_roof',group='roof',seen=True); P=spline(ROOF,240); S=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]); at=lambda s:V(np.interp(s,S,P[:,0]),np.interp(s,S,P[:,1]),0)
-    p=shell([(max(r-.05,.02),y-.02) for r,y in P[::8]],0,72); p.v=bent(p.v); T.put('plum_dark',p,tint=.7)
+    p=shell([(max(r-.05,.02),y-.02) for r,y in P[::8]],0,72); p.v=bent(p.v)
+    for a in DORMERS: q=p.v[p.f].mean(1)@rot(0,180-a,0); p.f=p.f[~((np.abs(q[:,0])<.55)&(q[:,1]>5.0)&(q[:,1]<6.75)&(q[:,2]>2.5))]
+    T.put('plum_dark',p,tint=.7)
     s=.0; k=0; step=.385
     while s<S[-1]-.95:
         a,b=at(max(s-.06,0)),at(s+.50); d=unit((a-b)[None])[0]; m=(a+b)/2; r=m[0]; n=max(7,round(TAU*r/.47)); tall=np.linalg.norm(a-b)
@@ -120,21 +132,28 @@ def roof():
             # narrower toward the top, rounded at the bottom, lying on the one below
             u=q.v[:,2]/tall+.5; q.v[:,0]*=(b[0]/a[0] if a[0]>0 else 1)+(1-(b[0]/a[0]))*u; q.v[:,2]-=.10*np.maximum(u-.7,0)/.3*(q.v[:,0]/(w/2))**2*tall*.5; q.v[:,1]+=.050*u+rng.uniform(-.006,.010)
             out=V(math.sin(g),0,-math.cos(g)); X=V(math.cos(g),0,math.sin(g)); Z=out*d[0]+V(0,d[1],0); Y=np.cross(Z,X); Y=Y if Y[1]>0 else -Y; M=np.stack([X,Y,Z],1); f=q.f if np.linalg.det(M)>0 else q.f[:,::-1]
-            v=q.v@M.T+out*m[0]+V(0,m[1],0); v=bent(v); h=rng.uniform(); mat='plum' if h<.80 else 'plum_dark' if h<.93 else 'slate'
-            c=np.array([.80,.80,.72])*rng.uniform(.70,1.12)*(1.7 if mat!='plum' else 1); moss=sm(.62,.82,noise3(v*.55,9))*sm(9,4.5,v[:,1]); t=mix(np.tile(c*alb(mat),(len(v),1)),lin('4d5c38'),moss*.75)*(.86+.22*u)[:,None]
+            v=q.v@M.T+out*m[0]+V(0,m[1],0); v=clear(bent(v)); h=rng.uniform(); mat='plum' if h<.80 else 'plum_dark' if h<.93 else 'slate'
+            c=np.array([.80,.80,.72])*rng.uniform(.70,1.12)*(1.7 if mat!='plum' else 1); 
+            if v is None: rng.uniform(); continue
+            moss=sm(.62,.82,noise3(v*.55,9))*sm(9,4.5,v[:,1]); t=mix(np.tile(c*alb(mat),(len(v),1)),lin('4d5c38'),moss*.75)*(.86+.22*u)[:,None]
             T.put(mat,Piece(v,q.n@M.T,f,q.wear,X,'stone'),tint=t/np.maximum(alb(mat),.01))
         s+=step; k+=1
     # the tip leans, and carries a moon
     c=lathe([(max(P[i][0]+.045,.03),P[i][1]) for i in range(int(len(P)*.905),len(P),3)],0,30); c.v=bent(c.v); T.put('plum',c,tint=(.80,.80,.72)); tip=bent(V(0,12.55,0)[None])[0]
     T.put('brass',lathe([(.15,-.06),(.17,0),(.12,.05),(.07,.08),(.10,.14),(.15,.21),(.10,.29),(.045,.34),(.03,.42),(.022,.95),(0,.96)],44,28),tip,(3,0,-9)); T.put('brass',moved(plate(crescent(.30),.05,.014),(0,0,-.025),(0,0,90)),tip+V(.20,1.30,.0),(0,24,-9)); T.put('brass',moved(plate(star(.09,5),.035,.008),(0,0,-.017)),tip+V(.21,1.36,.0),(0,24,-9))
     # three attic windows, each with a hat of its own
-    for j,a in enumerate((-48,72,196)):
+    for j,a in enumerate(DORMERS):
         Q=lambda m,p,pos=(0,0,0),r=(0,0,0),tint=None,a=a:T.put(m,moved(p,pos,r),polar(a,0),rot(0,180-a,0),tint=tint)     # z out of the roof
-        z,y=5.62,5.10; box=block((1.02,1.16,1.6),.8); deep=z-.80+box.v[:,2]; box.v[:,2]+=np.maximum(5.95-(box.v[:,1]+.55+y-4.05)*.913-deep,0)     # it ends inside the roof, or it would hang into the room
-        Q('cream',box,(0,y+.55,z-.80),tint=lambda p:np.outer(.90+.18*noise3(p*3,j),(1,.93,.84)))
+        # front and cheeks around the room behind it, which is `dormer` in make_ceiling.py (the same measures there)
+        z,y=5.62,5.10; plaster=lambda p:np.outer(.90+.18*noise3(p*3,j),(1,.93,.84))
+        def front(p): x,h,o=p.T; d=np.maximum.reduce([np.abs(x)-.51,y-.03-h,h-6.26,np.abs(o-(z-.035))-.035]); return np.maximum(d,-np.where(h<5.74,np.maximum(np.abs(x)-.31,5.30-h),np.hypot(x,h-5.74)-.31))
+        Q('cream',skin(front,(-.54,5.03,z-.10),(.54,6.30,z+.03),.02),tint=plaster)
+        for x in(-1,1):
+            box=block((.034,1.16,1.6),.8); deep=z-.80+box.v[:,2]; box.v[:,2]+=np.maximum(5.95-(box.v[:,1]+.55+y-4.05)*.913-deep,0)     # it ends inside the roof, or it would hang into the room
+            Q('cream',box,(x*.493,y+.55,z-.80),tint=plaster)
         for x in(-.52,.52): Q('wood_dark',stone((.13,1.22,.15),j*3+int(x*10),6,.45,.4),(x,y+.52,z),tint=tone())
         Q('wood_dark',stone((1.24,.12,.26),j+3,6,.5,.4),(0,y+.08,z+.05)); Q('wood_dark',stone((1.14,.12,.16),j+4,6,.5,.4),(0,y+1.06,z+.01))
-        Q('window_light',plate([(-.31,0),(.31,0)]+[(.31*math.cos(g),.44+.31*math.sin(g)) for g in np.linspace(0,math.pi,18)],.03,.006),(0,y+.20,z+.005)); Q('wood',rope([(-.34,y+.17,z+.05),(-.34,y+.62,z+.05)]+[(-.34*math.cos(g),y+.64+.34*math.sin(g),z+.05) for g in np.linspace(.1,math.pi-.1,14)]+[(.34,y+.62,z+.05),(.34,y+.17,z+.05)],.035),tint=.9)
+        Q('wood',rope([(-.34,y+.17,z+.05),(-.34,y+.62,z+.05)]+[(-.34*math.cos(g),y+.64+.34*math.sin(g),z+.05) for g in np.linspace(.1,math.pi-.1,14)]+[(.34,y+.62,z+.05),(.34,y+.17,z+.05)],.035),tint=.9)
         Q('wood_dark',rope([(0,y+.18,z+.045),(0,y+.96,z+.045)],.018,4)); Q('wood_dark',rope([(-.32,y+.55,z+.045),(.32,y+.55,z+.045)],.018,4))
         Q('cream',plate([(-.55,0),(.55,0),(0,.66)],.10,.01),(0,y+1.10,z-.10),tint=(1,.93,.84))
         for sx in(-1,1):

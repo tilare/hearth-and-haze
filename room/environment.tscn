@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_base.res" id="made_tower_base"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s0.res" id="made_mountain_snow_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s1.res" id="made_mountain_snow_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s2.res" id="made_mountain_snow_s2"]
@@ -23,7 +24,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s7.res" id="made_mountains_near_s7"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/village_houses_s0.res" id="made_village_houses_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/village_hill.res" id="made_village_hill"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_base.res" id="made_tower_base"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_b.res" id="made_pine_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_a.res" id="made_pine_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__environment/000.res" id="round_000"]
@@ -222,6 +222,7 @@ environment = SubResource("Environment_l50ww")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=478626496]
 transform = Transform3D(-0.9135454, 0.09149584, -0.39631203, 0, 0.97437006, 0.22495106, 0.40673664, 0.20550302, -0.89013135, 0, 0, 0)
+light_cull_mask = 4294959103
 light_color = Color(1, 0.69803923, 0.47843137, 1)
 light_energy = 2.2
 light_volumetric_fog_energy = 2.0
@@ -452,6 +453,7 @@ gi_mode = 0
 mesh = ExtResource("made_village_hill")
 
 [node name="Moon" type="DirectionalLight3D" parent="." unique_id=983413973]
+light_cull_mask = 4294959103
 light_color = Color(0.6627451, 0.72156864, 1, 1)
 light_energy = 0.5
 light_volumetric_fog_energy = 2.5

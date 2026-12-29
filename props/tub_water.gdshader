@@ -21,9 +21,11 @@ uniform float rain : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 bodies[4];
 /// Their color from above, and how much of the water it covers.
 uniform vec4 looks[4];
-uniform vec3 shallow : source_color = vec3(0.30, 0.66, 0.66);
-uniform vec3 deep_color : source_color = vec3(0.03, 0.17, 0.22);
-uniform vec3 wood : source_color = vec3(0.36, 0.20, 0.12);
+uniform vec3 shallow : source_color = vec3(0.24, 0.74, 0.70);
+uniform vec3 deep_color : source_color = vec3(0.03, 0.27, 0.38);
+uniform vec3 wood : source_color = vec3(0.60, 0.38, 0.23);
+/// Froth, and the light strokes of the brush on every crest.
+uniform vec3 froth : source_color = vec3(0.90, 0.97, 0.95);
 uniform vec3 lamp : source_color = vec3(1.0, 0.56, 0.20);
 
 varying vec2 at;
@@ -72,12 +74,40 @@ float drops(vec2 p, float grid, float speed, out vec2 slope) {
 	return ring * step(seed, rain);
 }
 
+/// Round things that crowd each other: how far to the middle of the nearest (x) and to the seam with the
+/// next one (y), its number (z), and the way to its middle.
+vec3 crowd(vec2 p, out vec2 toward) {
+	vec2 cell = floor(p);
+	float first = 9.0;
+	float second = 9.0;
+	float number = 0.0;
+	toward = vec2(0.0);
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 c = cell + vec2(float(x), float(y));
+			float h = trip_hash(vec3(c, 3.0));
+			vec2 m = c + 0.5 + 0.34 * vec2(sin(h * 40.0 + TIME * 0.5), cos(h * 71.0 + TIME * 0.4)) - p;
+			float d = length(m);
+			if (d < first) {
+				second = first;
+				first = d;
+				number = h;
+				toward = m;
+			} else if (d < second) {
+				second = d;
+			}
+		}
+	}
+	return vec3(first, second - first, number);
+}
+
 void fragment() {
 	const float STEP = 0.008;
 	float here = height(at);
 	vec2 slope = vec2(height(at + vec2(STEP, 0.0)) - here, height(at + vec2(0.0, STEP)) - here) / STEP;
-	float fine = trip_noise(vec3(at * 42.0, TIME * 1.1));
-	slope += (vec2(fine, trip_noise(vec3(at.yx * 42.0 + 9.0, TIME * 1.1))) - 0.5) * (0.07 + 0.30 * boil(at));
+	float churn = boil(at);
+	float fine = trip_noise(vec3(at * 15.0, TIME * 0.9));
+	slope += (vec2(fine, trip_noise(vec3(at.yx * 15.0 + 9.0, TIME * 0.9))) - 0.5) * (0.13 + 0.26 * churn);
 	vec2 splash;
 	float wet = drops(at, 9.0, 1.7, splash);
 	slope += splash * wet * 0.8;
@@ -111,12 +141,17 @@ void fragment() {
 	// Dark under the lip of the bench.
 	ground *= on_seat ? 1.15 * (0.6 + 0.4 * smoothstep(BENCH, BENCH + 0.04, length(hit.xz))) : 1.0;
 	// Light, gathered by the waves, dances over the wood.
-	vec2 net_at = hit.xz * 9.0 + hit.y * 4.0;
-	float net = abs(sin(net_at.x + 2.2 * trip_noise(vec3(net_at * 0.6, TIME * 0.7))) + sin(net_at.y - 2.2 * trip_noise(vec3(net_at.yx * 0.6 + 4.0, TIME * 0.6))));
-	float caustic = smoothstep(0.42, 0.0, net);
-	vec3 murk = mix(shallow, deep_color, smoothstep(0.05, 1.1, far));
-	float gone = 1.0 - exp(-far * 2.1);
-	vec3 color = mix(ground * (0.9 + 0.7 * caustic), murk * 0.75, gone);
+	vec2 net_at = hit.xz * 4.6 + vec2(hit.y * 3.0, hit.y * 2.0);
+	net_at += 0.32 * vec2(sin(net_at.y * 1.7 + TIME * 0.8), cos(net_at.x * 1.9 - TIME * 0.7));
+	net_at += 0.11 * vec2(sin(net_at.y * 5.3 - TIME * 0.9), sin(net_at.x * 4.7 + TIME * 1.1));
+	vec2 unused;
+	float seam_of_light = crowd(net_at, unused).y;
+	float caustic = smoothstep(0.34, 0.0, seam_of_light) * 0.45 + smoothstep(0.10, 0.0, seam_of_light);
+	// Water takes the red out of things first, so wood turns green and then blue with depth.
+	vec3 through = exp(-far * vec3(2.9, 0.85, 0.75));
+	float gone = 1.0 - exp(-far * 1.55);
+	vec3 murk = mix(shallow, deep_color, smoothstep(0.10, 1.25, far));
+	vec3 color = ground * (0.85 + 0.95 * caustic) * through + murk * gone * 0.62 + shallow * caustic * 0.20 * (1.0 - gone * 0.6);
 	// Somebody's robe, spread out in the water.
 	for (int i = 0; i < 4; i++) {
 		float there = bodies[i].z * smoothstep(0.44, 0.10, distance(hit.xz * 0.6 + at * 0.4, bodies[i].xy) + 0.05 * fine);
@@ -124,24 +159,46 @@ void fragment() {
 	}
 	// The stove warms one side; the lamp of it reaches through the water.
 	float warm_side = smoothstep(1.1, -1.25, at.x);
-	vec3 glow = lamp * heat * (0.050 + 0.17 * warm_side * warm_side) * (0.55 + 0.45 * caustic) + shallow * heat * 0.045;
+	// Warm only close by: more orange in this much teal makes mud.
+	vec3 glow = lamp * heat * 0.16 * pow(warm_side, 5.0) * (0.55 + 0.45 * caustic) + mix(shallow, deep_color, 0.62) * heat * (0.085 + 0.085 * caustic * (1.0 - gone * 0.5));
 
-	// Bubbles: foam over the nozzles, and pearls that drift away from them.
-	float churn = boil(at);
-	float foam = smoothstep(0.42, 0.95, churn * 0.95 + (trip_noise(vec3(at * 26.0, TIME * 2.6)) - 0.5) * 0.9 + (fine - 0.5) * 0.5);
-	vec2 grid = at * 34.0 + vec2(sin(TIME * 0.23), cos(TIME * 0.19)) * 2.0;
-	float pearl_seed = trip_hash(vec3(floor(grid), 9.0));
-	float size = 0.16 + 0.26 * fract(pearl_seed * 17.0);
-	vec2 off = fract(grid) - 0.5;
-	float pearl = smoothstep(size, size - 0.10, length(off)) * step(pearl_seed, 0.05 + 0.55 * min(churn + heat * 0.10 * smoothstep(0.95, 1.17, length(at)), 1.0));
-	float edge = pearl * smoothstep(size - 0.20, size, length(off));
-	color = mix(color, vec3(0.82, 0.90, 0.92), clamp(foam * 0.72 + edge * 0.45 + wet * 0.35, 0.0, 0.9));
-	slope += off * pearl * 0.9;
+	// Froth over the nozzles: bubbles packed side by side, large where it boils, small at its hem, where
+	// they part and drift off one by one. Each has a bright rim, a clear middle and a glint.
+	float blur = max(length(fwidth(at)) * 0.7, 0.0004);
+	float ragged = trip_noise(vec3(at * 7.0, TIME * 0.55)) - 0.5;
+	float wall_edge = smoothstep(0.060, 0.004, WIDE - length(at) + ragged * 0.05);
+	float foam = smoothstep(0.24, 0.86, churn + ragged * 0.55 + (trip_noise(vec3(at * 19.0, TIME * 1.4)) - 0.5) * 0.22);
+	foam = max(foam, wall_edge * (0.28 + 0.45 * heat) * smoothstep(-0.15, 0.25, ragged + heat * 0.2));
+	float froth_seen = 0.0;
+	float glint = 0.0;
+	for (int layer = 0; layer < 2; layer++) {
+		float many = layer == 0 ? 21.0 : 46.0;
+		vec2 toward;
+		vec2 drift = vec2(sin(TIME * 0.21 + float(layer)), cos(TIME * 0.17)) * 0.05;
+		vec3 c = crowd((at + drift) * many, toward);
+		float soft = blur * many;
+		// Whether there is a bubble here at all: everywhere in the froth, seldom outside.
+		float share = foam * 1.25 + (layer == 0 ? 0.035 : 0.075) * heat * (0.4 + churn * 3.0);
+		float there = smoothstep(c.z - 0.06, c.z + 0.06, share);
+		float size = mix(0.20 + 0.20 * fract(c.z * 17.0), 0.62, foam);
+		float inside = smoothstep(size + soft, size - soft, c.x) * there;
+		float rim = inside * smoothstep(size - 0.17 - soft, size - 0.02, c.x);
+		float seam = inside * foam * smoothstep(0.16 + soft, 0.02, c.y);
+		float strength = (layer == 0 ? 1.0 : 0.75) * smoothstep(0.55, 0.20, soft);
+		froth_seen = max(froth_seen, max(rim * 0.62, max(seam * 0.80, inside * foam * 0.50)) * strength);
+		glint = max(glint, smoothstep(0.13 + soft, 0.05, length(toward - vec2(0.12, 0.13) * size * 2.0)) * inside * strength * 0.55);
+		slope += toward * inside * 0.9 * strength;
+	}
+	froth_seen = max(froth_seen, foam * foam * 0.62);
+	// The crests carry a stroke of light, as a painter would set it.
+	float crest = smoothstep(0.55, 1.0, trip_noise(vec3(at * vec2(5.0, 8.5) + slope * 0.9, TIME * 0.35))) * (0.10 + 0.10 * heat);
+	color += shallow * crest * (1.0 - foam);
+	color = mix(color, froth, clamp(froth_seen + glint + wet * 0.30, 0.0, 0.94));
 	color *= mix(0.72, 1.0, smoothstep(0.0, 0.05, WIDE - length(at)));
 
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(normalize(vec3(-slope.x, 1.0, -slope.y)), 0.0)).xyz);
 	ALBEDO = color;
 	EMISSION = glow * (1.0 - foam * 0.5);
-	ROUGHNESS = mix(0.06, 0.55, foam);
-	SPECULAR = 0.55;
+	ROUGHNESS = mix(0.05, 0.60, clamp(froth_seen, 0.0, 1.0));
+	SPECULAR = 0.6;
 }

@@ -42,7 +42,7 @@ func _initialize() -> void:
 	for q in [["Left",Vector3(.5,6.6,5.9),Vector3(-2.95,2.8,-3.35)],["Right",Vector3(.5,6.6,5.9),Vector3(2.95,2.8,-3.35)],["Back",Vector3(6.4,6.6,.5),Vector3(0,2.8,-6.80)],["Top",Vector3(6.4,.4,6.6),Vector3(0,5.92,-3.70)]]: # shadows begin too late behind walls this thin, so more is hidden in the masonry around them
 		var b := MeshInstance3D.new(); b.mesh = BoxMesh.new(); b.mesh.size = q[1]; b.position = q[2]; add(b, "Dark"+q[0], home); quiet(b); b.layers |= 1 << 10 | 1 << 11; b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	var pane := made("home_pane", "Pane", Transform3D.IDENTITY, null, false); pane.unique_name_in_owner = true; var glow: ShaderMaterial = load("res://materials/moonlight.tres").duplicate(); glow.set_shader_parameter("emission_energy", .3); pane.material_override = glow
-	made("home_stairs", "Stairs"); made("home_things", "Things"); made("home_bed", "Bed", at(Vector3(-1.93,0,-1.47)))
+	made("home_stairs", "Stairs"); made("home_things", "Things"); made("home_bed", "Bed", at(Vector3(-1.76,0,-1.55)))
 	# the hearth, a little more than half as large as the one next door
 	take("props/fireplace", ["Visual/Part","Visual/Embers","Visual/Books","Visual/Candle1","Visual/Candle2","Visual/MantelFlame","Visual/MantelFlame2","Visual/Flames"], "Hearth", -90, .6, {"x":1.93,"y":0.0,"z":-1.45}, 0, true)
 	# the kitchen, whose two halves follow a round wall in the tower and stand straight in here
@@ -57,10 +57,10 @@ func _initialize() -> void:
 	take("room/furnishings", ["Hanging/Garlic"], "Garlic", 0, .8, {"x=":1.42,"y>":2.50,"z=":-3.18})
 	take("room/furnishings", ["Hanging/Herbs2"], "Herbs1", 30, .8, {"x=":1.05,"y>":2.50,"z=":-3.18})
 	take("room/furnishings", ["Hanging/Herbs9"], "Herbs2", 0, .8, {"x=":1.72,"y>":2.50,"z=":-3.18})
-	made("books_long", "Books", at(Vector3(-2.40,1.543,-1.16),90)); made("candle_short", "ShelfCandle", at(Vector3(-2.37,1.543,-.56),40)); made("book_stack", "BookStack", at(Vector3(-2.24,.56,-2.92),70,.8))
-	made("candle_tall", "BedCandle", at(Vector3(-2.06,.565,-2.74),0,.9)); made("teacup", "Cup", at(Vector3(.98,.762,.30),200))
+	made("books_long", "Books", at(Vector3(-2.40,1.543,-1.16),90)); made("candle_short", "ShelfCandle", at(Vector3(-2.37,1.543,-.56),40)); made("book_stack", "BookStack", at(Vector3(-2.24,.56,-2.98),70,.8))
+	made("candle_tall", "BedCandle", at(Vector3(-2.06,.565,-2.80),0,.9)); made("teacup", "Cup", at(Vector3(.98,.762,.30),200))
 	take("fishing/models/teapot", ["."], "Teapot", 150, 1.0, {"x=":1.39,"y<":.761,"z=":.58})
-	for q in [["ShelfFlame",Vector3(-2.37,1.698,-.56)],["BedFlame",Vector3(-2.06,.817,-2.74)]]: var f := made("candle_flame", q[0], at(q[1]), null, false); f.extra_cull_margin = .1
+	for q in [["ShelfFlame",Vector3(-2.37,1.698,-.56)],["BedFlame",Vector3(-2.06,.817,-2.80)]]: var f := made("candle_flame", q[0], at(q[1]), null, false); f.extra_cull_margin = .1
 	# somebody even smaller
 	var S := Node3D.new(); S.set_script(load("res://props/smaller_door.gd")); add(S, "SmallerDoor", home, true); S.position = Vector3(.56,0,-5.03)
 	made("home_tiny", "Front", Transform3D.IDENTITY, S); var hinge: Node3D = add(Node3D.new(), "Leaf", S, true); hinge.position = Vector3(-.126,.008,.0); made("home_tiny_door", "Boards", Transform3D.IDENTITY, hinge)

@@ -22,7 +22,7 @@ func greens86(a) -> void:
 	var L: Node3D = main.find_child("Litter", true, false); main.find_child("WeatherEffects", true, false).set_process(false)
 	for c in L.get_children(): c.show()
 	await cam33(V(1.6,1.6,-7.2), V(2.82,.75,-5.72), 45, "g8_lemon_"+a[0]); await cam33(V(-.9,1.6,-7.4), V(-1.98,.95,-8.59), 45, "g8_box_"+a[0]); await cam33(V(-.5,1.9,-7.6), V(-1.157,2.4,-8.614), 45, "g8_fern_"+a[0])
-	await cam33(V(-2.2,3.3,.9), o.call("Bat")+V(0,-.2,0), 32, "g8_bat_"+a[0]); await cam33(V(-3.4,3.1,-.3), V(-3.4,3.9,-1.7), 55, "g8_h1_"+a[0]); await cam33(V(3.6,3.1,.3), V(3.6,3.9,1.7), 55, "g8_h2_"+a[0]); await cam33(V(3.6,3.1,-.3), V(3.6,3.9,-1.7), 50, "g8_h3_"+a[0]); await cam33(V(-3.55,3.1,.3), V(-3.55,3.9,1.7), 50, "g8_h4_"+a[0])
+	await cam33(V(-3.4,3.1,-.3), V(-3.4,3.9,-1.7), 55, "g8_h1_"+a[0]); await cam33(V(3.6,3.1,.3), V(3.6,3.9,1.7), 55, "g8_h2_"+a[0]); await cam33(V(3.6,3.1,-.3), V(3.6,3.9,-1.7), 50, "g8_h3_"+a[0]); await cam33(V(-3.55,3.1,.3), V(-3.55,3.9,1.7), 50, "g8_h4_"+a[0])
 	await cam33(V(-1.0,.55,-6.3), V(-1.35,.0,-7.1), 45, "g8_leaf_"+a[0])
 # orbs86 <visions, or all>  the small worlds of the orb, without the glass
 func orbs86(a) -> void:

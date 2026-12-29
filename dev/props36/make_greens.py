@@ -1,4 +1,4 @@
-# What grows on the balcony and what hangs from the beams: lemon tree, flower boxes, ferns, bundles of herbs, garlic, the bat, fallen leaves.
+# What grows on the balcony and what hangs from the beams: lemon tree, flower boxes, ferns, bundles of herbs, garlic, fallen leaves.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit86 import *
 rng=np.random.default_rng(86)
@@ -109,9 +109,9 @@ def bunch_stems(T,drop,n,spread,L,h,r=.0018,up=.045,mat='sage'):
     return o
 def herbs():
     global rng
-    H=[('1','lav',.16+.07*0,.32),('2','sage',.23,.50),('3','wheat',.30,.36),('4','chili',.16,.355),('5','bay',.23,.42),('6','lantern',.30,.38),('7','lav',.16,.485),('8','mint',.23,.48),('9','rose',.30,.39)]
+    H=[('1','lav',.16+.07*0,.32),('2','sage',.23,.50),('3','wheat',.30,.36),('6','lantern',.30,.38),('7','lav',.16,.485),('8','mint',.23,.48),('9','rose',.30,.39)]
     for k,kind,drop,L in H:
-        rng=np.random.default_rng(int(k)); T=Shape('herbs_'+k); place('room/furnishings','Hanging/Herbs%s/Model'%k,'herbs_'+k); tie(T,drop,.018 if kind!='chili' else .010)
+        rng=np.random.default_rng(int(k)); T=Shape('herbs_'+k); place('room/furnishings','Hanging/Herbs%s/Model'%k,'herbs_'+k); tie(T,drop,.018)
         if kind=='lav':
             for P in bunch_stems(T,drop,34,.088,L-.03,'8a9a68'):
                 for j in range(9): 
@@ -130,11 +130,6 @@ def herbs():
                 if m%5==4: T.add('amber',ball(.013,(1,1,1),12,8),'b8702c',e); [blossom(T,e+d*.004,d,.021-.004*q,vary(('d8783a','e8b84c')[m%2]),'8a4a24',11,.2+.5*q) for q in range(2)]; continue
                 for j in range(9):
                     for s in(-1,1): q=e+d*(.0072*j-.022); a=X*s; T.add('leaf_gold',ball(.0040,(1,2.0,1),8,6),vary('dcb458',.10),q+a*.0040,stand(d*.9+a*.45)); T.add('leaf_gold',cord([q+a*.005+d*.006,q+a*.012+d*.036],lambda t:.0005*(1-.7*t),3,4),'e8cb7c')
-        elif kind=='chili':
-            for i in range(44):
-                t=i/43; a=i*2.399; y=-drop-.004-t*(L-.095); d=V(math.cos(a),0,math.sin(a)); r=.016+.030*math.sin(PI*min(1,t*.8+.15)); b=V(0,y+.010,0); q=b+d*r; ln=rng.uniform(.046,.070); tip=q+d*.016*rng.uniform(.2,1.3)+V(0,-ln,0); c=vary(('b32a22','c83a26','8e1f1e','d0641f')[int(rng.integers(4)) if i%9 else 3],.08); m=(q+tip)/2+d*.0085
-                T.add('leaf',cord([b,q+V(0,.008,0),q],.0014,6,5),'6f7a3c'); T.add('leaf',lathe([(0,.004),(.0046,.002),(.0066,-.003),(.006,-.004)],0,10),'6f7a3c',q); T.add('red_cap',cord([q,q*.55+m*.45+d*.002,m,tip+V(d[2],0,-d[0])*.006],lambda t:.0064*max(.05,(1-t**2.2))**.8,16,10),c,g=.2)
-            T.add('rope',cord([(0,-drop,0),(0,-drop-L+.09,0)],.0030,4,8),'b5915c')
         elif kind=='lantern':
             for m,P in enumerate(bunch_stems(T,drop,9,.062,L-.05,'9a7a48',.0022)):
                 for j in(9,13,17,21,23): 
@@ -156,25 +151,6 @@ def garlic():
         a=j*2.399; y=-.165-.0435*j; d=V(math.cos(a),0,math.sin(a)); q=V(0,y,0)+d*(.046 if j<12 else .012)-V(0,.012,0); s=rng.uniform(.88,1.10); ax=unit(V(0,.95,0)-d*.80); n=int(rng.integers(6,9)); ph=rng.uniform(0,6)
         T.add('cream',lathe([(0,-.0315),(.010,-.0320),(.022,-.0270),(.0325,-.0110),(.0330,.0030),(.0240,.0190),(.0110,.0320),(.0062,.0440),(.0055,.0600),(0,.0600)],46,60,lambda z,g,n=n:z*(1+.075*np.abs(np.sin(g*n/2))**.7*sm(.004,.022,np.hypot(z[:,0],z[:,2])))[:,None]*V(1,0,1)+z*V(0,1,0)),(lambda ph,s:(lambda f:(setattr(f,'own',1),f)[1])(lambda p:mix(mix(flatc(p,'efe4cf'),flatc(p,'b98aa8'),sm(.45,.8,noise3(np.stack([np.sin(np.arctan2(p[:,0],p[:,2])*3+ph)*3,p[:,1]*8,0*p[:,1]],1),j)+.25*np.abs(np.sin(np.arctan2(p[:,0],p[:,2])*19+ph)))*.55),flatc(p,'c9ac74'),sm(.030,.050,p[:,1]))))(ph,s),q,stand(ax),s); T.add('rope',at(ball(.0085,(1,.5,1),12,8),q-ax*.031*s,stand(ax)),'a8875a',g=.7,sc=300)
         for i in range(7): g=i*.9; X=stand(ax); T.add('rope',cord([q-ax*.032*s,q-ax*.042*s+X@V(math.cos(g)*.006,0,math.sin(g)*.006)],lambda t:.0008*(1-.5*t),3,4),'b99a68')
-def bat():
-    # asleep, upside down, wrapped in its own wings
-    T=Shape('bat_asleep'); place('room/furnishings','Hanging/Bat/Model','bat_asleep',at=[-1,0,0,0,1,0,0,0,-1,0,0,0]); 
-    body=join(.018,ell((0,-.165,.012),(.050,.088,.044)),ell((0,-.250,.010),(.040,.036,.036))); head=join(.010,ell((0,-.304,.014),(.0430,.0400,.0390)),ell((0,-.313,.048),(.0215,.0170,.0170)),mirror(ell((.0205,-.310,.036),(.0140,.0130,.0130)))); f=join(.012,body,head,mirror(ell((.020,-.080,.010),(.020,.030,.020))))
-    f=cut(.003,f,mirror(ell((.0065,-.3170,.0655),(.0032,.0026,.0050)))); f=cut(.0022,f,chain([(-.017,-.2990,.0600),(0,-.2960,.0640),(.017,-.2990,.0600)],.0013,8)); g=push(f,lambda p:-.0042*(noise3(p*V(300,62,300),6)-.3)*sm(.056,.044,p[:,2]))
-    T.add('fur',skin(g,(-.07,-.36,-.05),(.07,-.04,.08),.0017),lambda p:mix(mix(flatc(p,'4a3340'),flatc(p,'7d5a58'),sm(.25,.75,noise3(p*V(120,30,120),2))),flatc(p,'a87f70'),sm(.046,.060,p[:,2])*sm(-.28,-.30,p[:,1])))
-    for s in(-1,1):
-        # ears hang down, large; eyes shut; a smile the wrong way up
-        T.add('fur',at(sheet(12,14,lambda u,v,s=s:((lambda x,w:(x*w,-.075*v,.016*(1-x*x)*(-1)*math.sin(PI*min(1,v+.15))))((u*2-1),.0245*math.sin(PI*(.16+.80*v))**.8)),(0,0,1),True),(s*.0255,-.318,.012),rot(8,-s*24,s*16)),lambda p:mix(flatc(p,'5a3e46'),flatc(p,'c08a88'),sm(.0,.010,.018-np.abs(np.abs(p[:,0])-.036))*.75))
-        T.add('ink',cord([(s*.0110,-.3035,.0530),(s*.0185,-.3005,.0515),(s*.0260,-.3045,.0445)],lambda t:.0013*(1-.4*abs(t*2-1)),10,6),'1c1620'); [T.add('ink',cord([(s*(.0125+.0060*i),-.3015-.001*(i==1)*-1,.0530-.0030*i),(s*(.0120+.0075*i),-.2975,.0550-.0030*i)],.0006,2,5),'1c1620') for i in range(3)]
-        T.add('cream',at(lathe([(.0018,0),(.0010,.0040),(0,.0060)],0,8),(s*.0075,-.2965,.0632)),'f4ecd8')
-        # feet hold the beam
-        for i in range(4): x=s*(.012+.0055*i); T.add('ink',cord([(s*.020,-.056,.008),(x,-.022,.012),(x,.000,.013),(x,.008,.004),(x,.004,-.006)],lambda t:.0032*(1-.55*t),16,8),'3a2c34')
-        # the wing: skin between long fingers, folded around the front, one edge over the other
-        fold=.012 if s>0 else .020
-        def wing(u,v,s=s,fold=fold): a=(-.35+u*2.35); w=math.sin(PI*(.10+.80*v))**.55; r=.060*w+.008*(1-u)+fold*u*.55; rib=.0034*abs(math.sin(u*PI*4)); y=-.050-v*(.212+.030*math.sin(u*PI*4+.3)**2*(v>.8)+.030*u*v); return (s*math.cos(a)*r*1.16*(1),y,.012+math.sin(a)*(r-rib)*.98)
-        T.add('raven',sheet(56,30,wing,(0,0,1),True),lambda p,s=s:mix(flatc(p,'43303f'),flatc(p,'75505a'),noise3(p*V(60,24,60),4))*(.8+.35*noise3(p*V(200,70,200)))[:,None])
-        for i in range(5): u=i/4; T.add('raven',cord([V(*wing(u,v))*V(1.02,1,1.02) for v in np.linspace(0,1,26)],lambda t:.0027*(1-.6*t),0,8),'4a3542')
-        q=V(*wing(.02,0)); T.add('raven',ball(.0085,seg=14,rings=10),'33242f',q); T.add('bone',cord([q,q+V(s*.004,.014,.004),q+V(s*.001,.022,.010)],lambda t:.0024*(1-.8*t),8,6),'d8c8b0')
 def leaves():
     # maple, oak, beech and birch, lying curled; their colors come from the nodes
     def lobes(L):
@@ -190,4 +166,4 @@ def leaves():
         T.put('leaf_orange',P,tint=lambda p,vein=vein:((.66+.55*noise3(p*55,3)+.30*noise3(p*260,4))*(1-.42*sm(.62,.8,noise3(p*80,8))))[:,None]*V(1,1,1)+vein(p)[:,None]*V(.42,.40,.30)); z=-S*1.05 if not R else -.012; T.put('leaf_orange',cord([(0,lift(0,z)+.0005,z+.004),(.002,.0045,z-.014),(.007,.0035,z-.030)],lambda t:.0015-.0004*t,10,6),tint=.7)
     t=open(os.path.join(D,'..','..','climate','weather_effects.tscn'),encoding='utf8').read(); i=0
     for m in re.findall(r'\[node name="((?:Terrace)?Leaf\d*)" type="MeshInstance3D" parent="Litter"',t): place('climate/weather_effects','Litter/'+m,'litter_'+('maple','beech','oak','birch','maple')[i%5],stay=True,keep=True); i+=1
-run('greens',lemon_tree,planters,ferns,herbs,garlic,bat,leaves)
+run('greens',lemon_tree,planters,ferns,herbs,garlic,leaves)

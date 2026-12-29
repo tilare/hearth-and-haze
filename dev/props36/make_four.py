@@ -1,6 +1,12 @@
 # The pipe and what belongs to it, Prism Tabs, Toad Venom, the pondering orb, kettle and teacup.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from hero import *
+from sdf import *
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'dye.py')).read()); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'budkit.py'),encoding='utf8').read())
+# the four pipeweeds as buds, in the color of their smoke: Old Tidewater, Widow's Plum, Emberleaf, Mossback
+WEEDS=[[dict(deep='123c40',body='2f8a86',tip='7fd0c4',low='2f6a86',hair='ffb45a',frost='eefcff',mix=.35),dict(deep='173a34',body='3f9a78',tip='98d6b4',low='2c5f78',hair='f2923a',frost='eefcff',mix=.3)],
+       [dict(deep='32184e',body='7a3f96',tip='b684cc',low='41305e',hair='f08a2c',frost='f2e6ff',mix=.3),dict(deep='2a1740',body='5f3f8e',tip='a082c8',low='47603a',hair='ffa04a',frost='f2e6ff',mix=.25)],
+       [dict(deep='5a2412',body='c05a1a',tip='ee9a3c',low='8a3a22',hair='ffd06a',frost='fff4dc',mix=.3),dict(deep='4a2a14',body='b06a1e',tip='e8b04a',low='9a4424',hair='e85a24',frost='fff4dc',mix=.35)],
+       [dict(deep='24401c',body='6a9a3c',tip='bcd878',low='3f6a2c',hair='f2782a',frost='fbffe8',mix=.2),dict(deep='2c461e',body='87a848',tip='d0dc8a',low='4a7030',hair='e8902c',frost='fbffe8',mix=.25)]]
 # ---------------- the long pipe. Mouth at zero, bowl at -.53; radius and place of the bowl belong to the grip
 def pipe():
     T=Hero('long_pipe'); C=[(0,0,.004),(0,-.001,-.03),(0,-.003,-.09),(0,-.008,-.17),(0,-.018,-.26),(0,-.034,-.35),(0,-.057,-.44),(0,-.080,-.500),(0,-.088,-.522)]
@@ -73,14 +79,8 @@ def stand():
     G=Hero('pipe_jar_glass',group='jarglass'); o=[(.0,1.001),(.050,1.001),(.060,1.004),(.0655,1.014),(.0665,1.06),(.0660,1.115),(.0600,1.142),(.0490,1.156),(.0455,1.164),(.0460,1.171),(.0500,1.174),(.0515,1.179),(.0490,1.184),(.0450,1.183)]
     G.put('bottle_glass',shell(o,60,48))
     for i,nm in enumerate(names):
-        W=Hero('pipe_weed_%d'%(i+1),group='jar%d'%i); sd=i*2.1
-        def lump(q,g): 
-            h=(q[:,1]-1.006)/.1; k=1+.05*wave(q,60,sd)*sm(.55,.9,h); return np.stack([q[:,0]*k,q[:,1]+sm(.75,1,h)*.010*wave(q,75,sd+3),q[:,2]*k],1)
-        W.put('leaf',lathe([(0,1.006),(.046,1.006),(.0575,1.011),(.0605,1.024),(.0608,1.082),(.054,1.092),(.038,1.099),(.018,1.103),(0,1.104)],40,48,lump),tint=lambda p:.80+.32*wave(p,130,sd)+.2*wave(p,300,sd))
-        for k in range(46):
-            a=rng.uniform(0,TAU); r=.055*math.sqrt(rng.uniform(0,1)); y=1.099-.10*(r/.055)**2*.12; c=V(math.sin(a)*r,y,math.cos(a)*r); b=rng.uniform(0,TAU); L=rng.uniform(.008,.015); d=V(math.sin(b)*L,rng.uniform(-.001,.005),math.cos(b)*L)
-            W.put('leaf',rope([c-d,c+V(0,.004,0),c+d*.8+V(0,.003,0)],lambda t:.0024*math.sin(.35+t*2.4),4),tint=rng.uniform(.65,1.45))
-        place('props/pipe_stand','Visual/Jars/%s/Weed'%nm,'pipe_weed_%d'%(i+1),keep=True)
+        W=Hero('pipe_weed_%d'%(i+1),group='jar%d'%i); jarful(Smaller(W,(0,1.0075,0),1),.0592,.099,WEEDS[i],i+3)
+        place('props/pipe_stand','Visual/Jars/%s/Weed'%nm,'pipe_weed_%d'%(i+1))
         K=Hero('pipe_cork_%d'%(i+1),group='cork%d'%i)
         def cork(q,g): return q*(1+.018*wave(q,170,i))[:,None]*V(1,0,1)+q*V(0,1,0)
         K.put('wood_light',lathe([(0,1.160),(.040,1.160),(.0425,1.165),(.0455,1.186),(.0480,1.200),(.0470,1.210),(.041,1.2145),(0,1.2155)],24,40,cork),tint=lambda p:np.outer(.95+.3*wave(p,200,i)-.3*(wave(p,330,i+4)>.55),(1.15,1.0,.86)))
@@ -257,5 +257,6 @@ def cup():
     P=[(.0480,.0170,0),(.0660,.0110,0),(.0860,.0125,0),(.0985,.0250,0),(.1015,.0500,0),(.0985,.0760,0),(.0860,.0895,0),(.0670,.0915,0),(.0520,.0885,0)]; T.put('slate',rope(P,lambda t:.0068+.0026*abs(2*t-1)**3,40),tint=(1.05,1.12,1.22))
     # its place in the scene was for a cup with the handle the other way round
     place('items/teacup','Cup','teacup')
-for f in (pipe,stand,tabs,venom,orb,kettle,cup): f()
+for f in (pipe,stand,tabs,venom,orb,kettle,cup):
+    if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('four')

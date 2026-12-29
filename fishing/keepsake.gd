@@ -10,11 +10,15 @@ const FLIGHT_SECONDS: float = 3.4
 const ARCH: Vector3 = Vector3(0.0, 1.9, -5.6)
 
 @export var data: CatchData
+## What holds it on the wall, and has no business there without it.
+@export var fitting: Node3D
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	visible = Progress.has(data.progress_id())
+	if fitting:
+		fitting.visible = visible
 	Events.catch_landed.connect(_on_catch_landed)
 
 
@@ -27,6 +31,8 @@ func _on_catch_landed(caught: CatchData, from: Vector3) -> void:
 			func(other: CatchData) -> bool: return not other.is_wanted()):
 		Events.happened.emit(&"keepsakes_all")
 	show()
+	if fitting:
+		fitting.show()
 	_drift_in(from)
 
 

@@ -8,6 +8,9 @@ extends Node
 const GROUP: StringName = &"overhead"
 ## Of what stands at the wall only words, glass and flames go: the rest shows the night by itself.
 const WALL_GROUP: StringName = &"night_wall"
+## The panes of the dormers: behind them is the real sky, so they turn solid and show the night like a wall.
+const PANE_GROUP: StringName = &"night_pane"
+const SOLID: Material = preload("res://materials/ink.tres")
 ## The edge of the night, from no trip to the whole of it. Also in materials/surface.gdshaderinc.
 const EDGE_FROM: float = 11.6
 const EDGE_TO: float = 0.9
@@ -26,6 +29,8 @@ var _worn: Array[Array] = []
 ## Flames, glass and words cannot be cut, so they go as a whole.
 var _whole: Array[GeometryInstance3D] = []
 var _at_wall: Array[GeometryInstance3D] = []
+## Each pane with its glass.
+var _panes: Dictionary[MeshInstance3D, Material] = {}
 var _copies: Dictionary[Material, ShaderMaterial] = {}
 
 
@@ -40,6 +45,11 @@ func _process(_delta: float) -> void:
 		_open()
 	_hide_above(_whole, lerpf(EDGE_FROM, EDGE_TO, amount))
 	_hide_above(_at_wall, lerpf(EDGE_FROM, CEILING_EDGE_TO, amount))
+	for pane: MeshInstance3D in _panes:
+		if pane.global_position.y >= lerpf(EDGE_FROM, CEILING_EDGE_TO, amount):
+			pane.material_override = SOLID
+		else:
+			pane.material_override = _panes[pane]
 
 
 func _hide_above(things: Array[GeometryInstance3D], edge: float) -> void:
@@ -63,6 +73,8 @@ func _open() -> void:
 	for words: Node in lantern.get_parent().find_children("*", "Label3D", true, false):
 		if (words as Label3D).visible:
 			_at_wall.append(words as Label3D)
+	for pane: Node in get_tree().get_nodes_in_group(PANE_GROUP):
+		_panes[pane as MeshInstance3D] = (pane as MeshInstance3D).material_override
 	for root: Node in get_tree().get_nodes_in_group(WALL_GROUP):
 		var all: Array[Node] = root.find_children("*", "GeometryInstance3D", true, false)
 		all.append(root)
@@ -130,6 +142,9 @@ func _close() -> void:
 	for thing: GeometryInstance3D in _whole + _at_wall:
 		if is_instance_valid(thing):
 			thing.visible = true
+	for pane: MeshInstance3D in _panes:
+		pane.material_override = _panes[pane]
+	_panes.clear()
 	_worn.clear()
 	_whole.clear()
 	_at_wall.clear()

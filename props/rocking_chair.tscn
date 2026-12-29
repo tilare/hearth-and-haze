@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__rocking_chair/000.res" id="round_000"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rocking_chair.res" id="made_rocking_chair"]
 [ext_resource type="Script" path="res://props/rocking_chair.gd" id="1_swu0e"]
 [ext_resource type="Script" path="res://characters/cat_spot.gd" id="12_tflon"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="13_xp42u"]
@@ -26,7 +26,7 @@ script = ExtResource("1_swu0e")
 unique_name_in_owner = true
 
 [node name="Model" type="MeshInstance3D" parent="Visual/Rocker" unique_id=1132499846]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_rocking_chair")
 
 [node name="CatLap" type="Marker3D" parent="Visual/Rocker" unique_id=547948060]
 transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 0.02, 0.52, 0.16)

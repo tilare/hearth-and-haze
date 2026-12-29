@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="1_ovd06"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ovd06")
+shader_parameter/albedo = Color(0.7882353, 0.6039216, 0.27058825, 1)
+shader_parameter/roughness = 0.6
+shader_parameter/metallic = 0.15
+shader_parameter/emission = Color(1, 0.72, 0.34, 1)
+shader_parameter/emission_energy = 0.32
+shader_parameter/stuff = 3

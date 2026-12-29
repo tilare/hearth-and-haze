@@ -198,10 +198,34 @@ def acorn(q):
     q(shell([(.0,-.045),(.030,-.036),(.050,.0),(.052,.018),(.046,.018),(.043,.0),(.0,-.030)],0,36),c=cloth('9a6a38',2,60)); q(lathe([(0,.014),(.045,.014),(.046,.008),(0,.004)],0,30),c='ff8ab0',s=2,k=.55); q(rope([(-.012,.0,.0),(.018,.075,.010),(.045,.090,.014)],.0055,12),c='f4ecd8'); q(lathe([(0,.022),(.034,.004),(.036,0),(0,.014)],0,10),(-.030,.050,0),(0,0,24),'6fe0ff'); q(rope([(-.022,.0,0),(-.032,.055,0)],.003,4),c='c8a060')
 def thimble(q): q(shell([(0,-.050),(.036,-.050),(.046,.040),(.049,.042),(.047,.046),(.041,.042),(.0,-.040)],0,36),c='c8b070',s=1); q(ball(.042,(1,.45,1),22,12),(0,.040,0),c=cloth('fbf4e2',2,60)); q(hoop(.040,.0045,30,1),(0,-.030,0),c='a88a4a',s=1)
 def coupe(q): q(lathe([(0,-.060),(.030,-.060),(.030,-.054),(.006,-.048),(.006,-.010),(.040,.018),(.052,.044),(.0,.034)],0,34),c='dceef0',s=1); q(lathe([(0,.040),(.046,.040),(.044,.034),(0,.030)],0,30),c='8fff9a',s=2,k=.5); q(ball(.013,(1,1,1),14,9),(.030,.052,.010),c='c8283a',s=1)
-cast=(astronaut,pirate,bee,disco,punk,grandpa,painter,unicorn,cowboy,ballerina,bathrobe,knight,sailor,hippie,aerobics,fan,swimmer,diva,rocker,shark,detective,flapper,gentleman,cheesehead,strawberry,ghost,robot,sunflower,gardener,sleeper)
+def roller():
+    # rolls for the bar (props/club/club_roller.gd): green eyeshade, a watchmaker's glass, sleeve garters, and one behind the ear for later
+    m=mouse('mouse_roller','8c9099','efe6d2',stout=1.06,trousers='3c3446',belly='dcd8d4',arms=.215,feet='6a4428'); wear(m,.012,.225,.520,'46603a',1.06,.062); buttons(m,(.30,.35,.40),'e0b050',.160)
+    for s,p in((1,'arm_l'),(-1,'arm_r')): m.put(p,hoop(.0445,.0090,28,1.3,10),(s*(SHOULDER[0]+.010),SHOULDER[1]-.090,.004),tint=flat('b23a4a'))
+    cuffs(m,'efe6d2',.215,.036,.0085); bow=[(0,.548,.098)]
+    for s in(-1,1): m.put('body',ball(.026,(1.25,.8,.5),16,10),(s*.028,.545,.096),(0,0,s*12),tint=flat('b23a4a'))
+    m.put('body',ball(.012,(1,1,.8),12,8),(0,.545,.106),tint=flat('d8606a'))
+    # the eyeshade: a band around the head, a brim of green glass
+    m.put('head',hoop(.147,.0135,60,2.0,12),(0,.862,-.004),(-7,0,0),tint=flat('2c4a34')); brim=lambda u,v:(lambda a:V(math.sin(a)*(.146+.088*v*math.cos(a*.80)),.872+.016*v-.014*v*v,-.004+math.cos(a)*(.146+.088*v*math.cos(a*.80))))((u-.5)*2.7)
+    m.put('head',sheet(40,10,brim,(0,1,0),True),tint=lambda p:np.outer(.75+.5*sm(.12,.23,np.hypot(p[:,0],p[:,2])),col('4fae62')),shiny=1); m.put('head',rope([brim(i/40,1.0) for i in range(41)],.0050),tint=flat('2c4a34'),shiny=1)
+    # the glass on a wire, before the left eye
+    m.put('head',shell([(.030,-.004),(.034,-.004),(.028,.040),(.031,.044),(.026,.046),(.022,.038),(.026,.0)],0,34),(.067,.792,.134),(78,20,0),tint=flat('d8a84a'),shiny=1); m.put('head',lathe([(0,.040),(.024,.038),(.024,.034),(0,.034)],0,26),(.067,.792,.134),(78,20,0),tint=flat('bfe8e4',.8),shiny=1); m.put('head',rope([(.098,.796,.142),(.146,.815,.075),(.153,.835,.010)],.0045,14),tint=flat('d8a84a'),shiny=1)
+    # brows, a white moustache that was waxed this morning, and a tuft under the chin
+    m.put('head',rope([(-.100,.822,.122),(-.070,.836,.134),(-.036,.826,.146)],lambda t:.010*(.5+.6*math.sin(t*math.pi)),12),tint=cloth('f4f0ea',3,60))
+    for s in(-1,1): m.put('head',rope([(0,.700,.212),(s*.040,.688,.206),(s*.088,.692,.186),(s*.128,.716,.166),(s*.140,.744,.158),(s*.122,.752,.158)],lambda t:.0155*(1-t*.78),22),tint=cloth('f4f0ea',4,60))
+    m.put('head',lathe([(0,.012),(.020,.004),(.017,-.022),(.007,-.046),(0,-.052)],14,18),(0,.655,.150),(-16,0,0),tint=cloth('f4f0ea',5,60))
+    m.put('head',lathe([(0,-.058),(.0065,-.058),(.0070,-.030),(.0100,.040),(.0060,.050),(.0060,.056),(0,.058)],0,16),(-.158,.842,.020),(72,-8,0),tint=lambda p:np.where((p[:,1]<-.030)[:,None],col('c99a5a'),col('f4ecd8')))
+    # the apron, with a leaf on its pocket
+    f=lambda p:np.maximum.reduce([join(.05,ell((0,.255,-.005),(.172,.180,.162)),cap((0,.10,0),(0,.26,0),.158,.162))(p),.095-p[:,1],p[:,1]-.285,-p[:,2]+.050]); m.put('body',skin(f,(-.21,.05,-.02),(.21,.32,.21),.0120),tint=cloth('7a4a2c',6,22)); belt(m,.020,.286,.0085,'5a3420',1.06)
+    for a in(-64,-32,0,32,64): L=.040 if a==0 else .033 if abs(a)==32 else .022; m.put('body',plate([(0,0),(.0065,L*.45),(0,L),(-.0065,L*.45)],.004,.001),(0,.178,.1665),rot(-2,0,0)@rot(0,0,-a),tint=flat('9fc85a'))
+def roll_sheet(q): # half rolled: a gutter of paper with what is in it. The right hand has one end of it
+    q(sheet(18,14,lambda u,v:(lambda a:V(.045+(u-.5)*.125,.016-math.cos(a)*.017,.026+math.sin(a)*.017))((v-.42)*4.4),(0,1,0),True),c=cloth('f4ecd8',2,60)); k=np.random.default_rng(5)
+    for i in range(46): q(ball(k.uniform(.0040,.0075),(1.4,.8,1),7,5),(.045+k.uniform(-.046,.046),.008+k.uniform(0,.008),.026+k.uniform(-.007,.007)),(0,k.uniform(0,360),0),c=('7fb040','6f47a0','5a8a3a','a07ac8')[i%4])
+def roll_joint(q): q(lathe([(0,-.058),(.0062,-.058),(.0070,-.028),(.0098,.036),(.0080,.044),(.0040,.049),(.0050,.055),(0,.060)],0,18),(.045,.012,.030),(0,0,-90),c=lambda p:np.where((p[:,1]<-.029)[:,None],col('c99a5a'),col('f4ecd8')))
+cast=(astronaut,pirate,bee,disco,punk,grandpa,painter,unicorn,cowboy,ballerina,bathrobe,knight,sailor,hippie,aerobics,fan,swimmer,diva,rocker,shark,detective,flapper,gentleman,cheesehead,strawberry,ghost,robot,sunflower,gardener,sleeper,roller)
 want=os.environ.get('WHO','').split(',') if os.environ.get('WHO') else None
 for f in cast:
     if not want or f.__name__ in want: f()
-for f in(acorn,thimble,coupe):
+for f in(acorn,thimble,coupe,roll_sheet,roll_joint):
     if not want or f.__name__ in want: cup('mousecup_'+f.__name__,f)
 finish('clubcast')

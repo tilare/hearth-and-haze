@@ -261,6 +261,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Window2 | . | Node3D | 3.96, 1.95, -3.96 |
 | Decor | . | Node3D |  |
 | ChandelierLight | Decor | OmniLight3D | 0.00, 3.55, 0.00 |
+| CeilingLight | Decor | OmniLight3D | 0.00, 6.40, 0.00 |
 | Props | . | Node3D |  |
 | Fireplace | Props | props/fireplace.tscn | 4.60, 0.00, -0.00 |
 | Armchair | Props | props/armchair.tscn | 2.00, 0.00, 1.25 |
@@ -346,14 +347,11 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Herbs1 | Hanging | Node3D | -4.10, 4.24, -1.70 |
 | Herbs2 | Hanging | Node3D | -3.45, 4.24, -1.70 |
 | Herbs3 | Hanging | Node3D | -2.90, 4.24, -1.70 |
-| Herbs4 | Hanging | Node3D | 3.30, 4.24, -1.70 |
-| Herbs5 | Hanging | Node3D | 3.90, 4.24, -1.70 |
 | Herbs6 | Hanging | Node3D | -3.90, 4.24, 1.70 |
 | Herbs7 | Hanging | Node3D | -3.20, 4.24, 1.70 |
 | Herbs8 | Hanging | Node3D | 3.00, 4.24, 1.70 |
 | Herbs9 | Hanging | Node3D | 4.20, 4.24, 1.70 |
 | Garlic | Hanging | Node3D | 3.60, 4.24, 1.70 |
-| Bat | Hanging | Node3D | -2.20, 4.24, 1.72 |
 | Planets | . | Node3D | 0.00, 4.47, -3.35 |
 | Text7 | . | Label3D | 0.00, 0.02, -4.79 |
 | Daylight | . | Node3D |  |
@@ -436,6 +434,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `club_mug` | Take the mug | props/mouse_club.tscn | MugSpot |
 | `club_pipe` | Take the pipe | props/mouse_club.tscn | PipeSpot |
 | `club_popper` | Pull the string | props/mouse_club.tscn | Use |
+| `club_roller` | Watch the master at work | props/mouse_club.tscn | Interactable |
 | `club_seat_10` | Sit in the teacup | props/mouse_club.tscn | Use |
 | `club_seat_11` | Sit on the cushion | props/mouse_club.tscn | Use |
 | `club_seat_12` | Sit on the cushion | props/mouse_club.tscn | Use |
@@ -531,14 +530,15 @@ What the player can use, with the id the codex sees as `used:<id>`.
 
 Adding one of these needs no code unless `TECHNICAL.md` says so.
 
-### `characters/data/` (9)
+### `characters/data/` (10)
 
 | File | Contents |
 |---|---|
-| `club_barkeep.tres` | title: The Barkeep; 26 lines; topics: beer, bliss, chat, full, idle, joint, pipe |
+| `club_barkeep.tres` | title: The Barkeep; 23 lines; topics: beer, bliss, chat, full, idle, pipe |
 | `club_bouncer.tres` | title: The Bouncer; 22 lines; topics: chat, enter, greeting, idle |
 | `club_cloak.tres` | title: The Cloakroom; 9 lines; topics: chat, idle |
 | `club_dj.tres` | title: DJ Whiskers; 38 lines; topics: asked, broken, chat, club_song, confetti, danced, fog, idle, podium |
+| `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
 | `raven.tres` | title: Raven; 69 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
@@ -1176,7 +1176,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `ROOM_ON_SAND = 0.31`, `HIDE_SECONDS = 5.0`, `SET_DOWN = 0.40`, `STRIDE = 0.0055`, `GIRTH = 0.042`
 
 **`keepsake.gd`** Keepsake < Node3D: Where something from the end of the line ends up for good. Place it where the thing belongs, with the thing as its child. It is hidden until it was caught, and then floats here from the hook.
-- Exports: `data: CatchData`
+- Exports: `data: CatchData`, `fitting: Node3D`
 - Tuning: `FLIGHT_SECONDS = 3.4`
 
 **`portal.gd`** FishingPortal < Node3D: A round hole in the air off the balcony. Behind it is a world that is all water. A cast opens it, the line goes in, and it stays for as long as there is a line in it.
@@ -1602,7 +1602,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - State: `is_open: bool`
 - Tuning: `ROPE_SECONDS = 0.9`, `OPENS_AFTER = 1.1`, `CLOSES_AFTER = 6.0`, `GREETS_WITHIN = 0.24`, `GREETS_AGAIN = 90.0`
 
-**`club_bar.gd`** ClubBar < Node3D: The bar of the Squeakeasy: beer from an acorn, joints that never run out, and a pipe. All of it is here for whoever comes with empty hands, and stays here when they leave. Everybody has their own, as upstairs.
+**`club_bar.gd`** ClubBar < Node3D: The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, and a pipe. All of it is here for whoever comes with empty hands, and stays here when they leave. Everybody has their own, as upstairs.
 - Methods: `live(delta: float) -> void`, `owns(home: ItemHome) -> bool`
 - Tuning: `POUR_SECONDS = 1.7`, `MOVE_SECONDS = 0.4`
 
@@ -1658,7 +1658,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`club_mouse.gd`** ClubMouse < MeshInstance3D: One mouse of the Squeakeasy. The shader does the dancing, this decides which dance, where the head turns, that nobody gets walked through, and how it gets from one place to another.
 - Exports: `dance: Dance = Dance.REST`, `zeal: float = 1.0`, `late: float = 0.0`, `notices: float = 0.4`, `stands_firm: bool = false`
-- Methods: `turn_to(new_dance: Dance) -> void`, `go(way: PackedVector3Array, then: float) -> void`, `put(place: Vector3, then: float) -> void`, `carry(place: Vector3, turned: float, delta: float) -> void`, `is_walking() -> bool`, `home() -> Vector3`, `face(turned: float) -> void`, `hold(drink: Mesh) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3Array = []) -> void`, `around_podium(place: Vector3, room: float) -> Vector3`, `lie(middle: Vector3, turned: float, share: float, rolled: float = 0.0) -> void`, `lift(there: Vector3, share: float) -> void`, `stand_up(turned: float) -> void`
+- Methods: `turn_to(new_dance: Dance) -> void`, `go(way: PackedVector3Array, then: float) -> void`, `put(place: Vector3, then: float) -> void`, `carry(place: Vector3, turned: float, delta: float) -> void`, `is_walking() -> bool`, `home() -> Vector3`, `face(turned: float) -> void`, `roll(share: float) -> void`, `hold(drink: Mesh, sips: bool = true) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3Array = []) -> void`, `around_podium(place: Vector3, room: float) -> Vector3`, `lie(middle: Vector3, turned: float, share: float, rolled: float = 0.0) -> void`, `lift(there: Vector3, share: float) -> void`, `stand_up(turned: float) -> void`
 - State: `yaw: float`, `size: float`, `is_quick: bool`, `climbs_ahead: bool`
 - Tuning: `CHANGE_SECONDS = 0.7`, `CHANGE_FAST = 0.22`, `ELBOW_ROOM = 0.085`, `STEP_RATE = 6.0`, `NECK = Vector2(1.1, 0.5)`, `LOOK_RATE = 5.0`, `HEAD = 0.75`, `MIDDLE = 0.45`, `BAR = 1.165`, `LOUNGE = 1.0`, `PACE = 0.150`, `STEPS = 9.0`, `TURN_RATE = 7.0`, `ARRIVED = 0.004`, `HOP = 0.03`, `PODIUM = Vector2(0.46, 0.02)`, `PODIUM_ROOM = 0.205`, `PODIUM_EDGE = 0.192`, `STAGE = -0.785`
 
@@ -1687,6 +1687,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `use_page(page: ClubPage) -> void`, `current() -> Song`, `is_full() -> bool`, `elapsed() -> float`, `add(film: String, title: String) -> void`, `remove(song: Song) -> void`, `skip() -> void`, `can_remove(song: Song, who: int) -> bool`, `may(action: StringName, args: Array, who: int) -> bool`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `live(near: bool, alone: bool, delta: float) -> void`
 - State: `songs: Array[Song]`, `begun: bool`, `started: float`, `length: float`, `sounding: bool`, `share: float`
 - Tuning: `MOST_SONGS = 12`, `APART = 1.5`, `PATIENCE = 30.0`, `ASK_AFTER = 1.0`, `LONGEST_SONG = 6.0 * 3600.0`, `OVERTIME = 3.0`, `FADE_SECONDS = 1.8`
+
+**`club_roller.gd`** ClubRoller < Node3D: Whoever rolls the joints of the bar, and the tray they lie on. What is taken is rolled anew. Its origin is the foot of the tray, with the mouse at +X. Everybody has a tray of their own, like the joint.
+- Exports: `paper: Mesh`, `rolled: Mesh`
+- Methods: `place(index: int) -> Vector3`, `count() -> int`, `take() -> Vector3`, `give_back() -> void`, `say(topic: StringName) -> void`, `live(delta: float) -> void`
+- Tuning: `SECONDS_CALM = 17.0`, `SECONDS_BUSY = 9.0`, `PLACES = 8`, `FULL_AT_FIRST = 6`, `PLACE_X = -0.0247`, `PLACE_Y = 0.0088`, `PLACE_STEP = 0.0066`, `TOSS_SECONDS = 0.42`, `TOSS_HEIGHT = 0.012`, `HAS_PAPER = 0.255`, `IS_ROLLED = 0.46`, `IS_DONE = 0.90`, `NOTICES = 0.45`
 
 **`club_rope.gd`** ClubRope < MeshInstance3D: The rope before the door of the club. It stays tied to the post beside the bouncer, at the origin, and reaches along +Z to the other one. Unhooked, it hangs down from its post, with its end on the floor well clear of the doorway.
 - State: `let_down: float`
@@ -2197,6 +2202,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. |  |
 | `props/aquarium_surface.gdshader` | The water of the aquarium as seen through the opening at the top, where no glass is in front of it. |  |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
+| `props/beer_ring.gdshader` | What a full mug leaves on the table: a stain with a darker edge where it dried, open somewhere, a faint wash inside, and a few drops beside it. Lies on a flat square; no two are alike. | stain |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
 | `props/bubble_ring.gdshader` | The film in the brass ring on the rim of the tub, always ready for one more bubble. |  |
 | `props/chess/board_light.gdshader` | Light on the squares of the chessboard: where one points, where a piece may go, the last move, a king in check. One quad over the board; props/chessboard.gd says what glows. | marks, brightness |
@@ -2249,7 +2255,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/tub_dome.gdshader` | The soap bubble over the hot tub, cut off by its rim. Related to the film across the arch (arch_ward.gdshader), but round, so it always shows its colors along the outline. Positions are in meters, in the space of the tub. | spread, burst, origin, touches, strengths, rain, sky, edge_color |
 | `props/tub_haze.gdshader` | The haze under the dome. Every pixel walks through the bubble and adds it up. A little of it gathers under the crown; the more there is, the further down it reaches, until it lies on the water. What came in last keeps its color for a while. | **volume_detail**, noise, depth_texture, amount, tint, fresh_tint, fresh, arrivals, sky, daylight |
 | `props/tub_steam.gdshader` | Steam over the hot tub: soft torn puffs that always face the camera. As bright as the sky lets it be. | tint, strength, depth_texture, **tub_dome** |
-| `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, bodies, looks, shallow, deep_color, wood, lamp |
+| `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, bodies, looks, shallow, deep_color, wood, froth, lamp |
 | `props/ward_rune.gdshader` | One sign cut into an arch stone: a stave with a few strokes, chosen by `sign_seed`. It is faintly there by day and glows while the ward stands. | glow_color |
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, noise |
 | `room/water.gdshader` | River and lake, seen from high above: sky on the surface and slow glitter. | deep, sky_color, sun_color, glitter, seconds, **snow_cover** |
@@ -2307,6 +2313,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `fungus_teal` | #3f8f94 | soft (leaf, fur, wax) |
 | `fungus_violet` | #6d4fa8 | soft (leaf, fur, wax) |
 | `fur` | #ffcc9e | fur |
+| `gilt` | #c99a45 | metal |
 | `hide` | #cccc99 | damp hide |
 | `horn` | #2b2a30 | plain |
 | `ink` | #17141c | plain |
@@ -2363,8 +2370,8 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `glass`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 
-252 scripts, 163 scenes, 129 shaders, 112 interactables, 315 data files.
+253 scripts, 163 scenes, 130 shaders, 113 interactables, 316 data files.

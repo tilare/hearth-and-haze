@@ -1,5 +1,13 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_1.res" id="made_herbs_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_2.res" id="made_herbs_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_3.res" id="made_herbs_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_6.res" id="made_herbs_6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_7.res" id="made_herbs_7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_8.res" id="made_herbs_8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_9.res" id="made_herbs_9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/garlic_braid.res" id="made_garlic_braid"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/portrait_oil.res" id="made_portrait_oil"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/portrait.res" id="made_portrait"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/clock_face.res" id="made_clock_face"]
@@ -13,17 +21,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_sea.res" id="made_planet_sea"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_lilac.res" id="made_planet_lilac"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_ringed.res" id="made_planet_ringed"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_1.res" id="made_herbs_1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_2.res" id="made_herbs_2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_3.res" id="made_herbs_3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_4.res" id="made_herbs_4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_5.res" id="made_herbs_5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_6.res" id="made_herbs_6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_7.res" id="made_herbs_7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_8.res" id="made_herbs_8"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_9.res" id="made_herbs_9"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/garlic_braid.res" id="made_garlic_braid"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bat_asleep.res" id="made_bat_asleep"]
 [ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
@@ -229,22 +226,6 @@ length = 0.48000000000000004
 [node name="Model" type="MeshInstance3D" parent="Hanging/Herbs3" unique_id=1796833028]
 mesh = ExtResource("made_herbs_3")
 
-[node name="Herbs4" type="Node3D" parent="Hanging" unique_id=426518673]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.24, -1.7)
-script = ExtResource("39_aavr1")
-length = 0.33999999999999997
-
-[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs4" unique_id=1533134552]
-mesh = ExtResource("made_herbs_4")
-
-[node name="Herbs5" type="Node3D" parent="Hanging" unique_id=111314106]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 4.24, -1.7)
-script = ExtResource("39_aavr1")
-length = 0.446
-
-[node name="Model" type="MeshInstance3D" parent="Hanging/Herbs5" unique_id=1666462941]
-mesh = ExtResource("made_herbs_5")
-
 [node name="Herbs6" type="Node3D" parent="Hanging" unique_id=853247305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 4.24, 1.7)
 script = ExtResource("39_aavr1")
@@ -284,16 +265,6 @@ lightness = 0.5
 
 [node name="Model" type="MeshInstance3D" parent="Hanging/Garlic" unique_id=398195861]
 mesh = ExtResource("made_garlic_braid")
-
-[node name="Bat" type="Node3D" parent="Hanging" unique_id=2024724740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 4.24, 1.72)
-script = ExtResource("39_aavr1")
-length = 0.22
-lightness = 0.6
-
-[node name="Model" type="MeshInstance3D" parent="Hanging/Bat" unique_id=1775465710]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
-mesh = ExtResource("made_bat_asleep")
 
 [node name="Planets" type="Node3D" parent="." unique_id=1997000373 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, -3.35)

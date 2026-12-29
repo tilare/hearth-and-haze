@@ -1,10 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/apothecary_table.res" id="made_apothecary_table"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg.res" id="made_keg"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="made_keg_tap"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="made_keg_handle"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tray_buds.res" id="made_tray_buds"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism_tin.res" id="made_prism_tin"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism.res" id="made_prism"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_glass.res" id="made_venom_glass"]
@@ -14,6 +9,12 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_eyes.res" id="made_venom_eyes"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/venom_thread.res" id="made_venom_thread"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/drop.res" id="made_drop"]
+[ext_resource type="Shader" path="res://props/beer_ring.gdshader" id="ring_shader"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/apothecary_table.res" id="made_apothecary_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg.res" id="made_keg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="made_keg_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="made_keg_handle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tray_buds.res" id="made_tray_buds"]
 [ext_resource type="Script" path="res://trips/venom_dose.gd" id="venom_dose"]
 [ext_resource type="Script" path="res://trips/tab_dose.gd" id="tab_dose"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/prism_tab.res" id="made_prism_tab"]
@@ -28,16 +29,9 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_1.res" id="made_scroll_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pouch.res" id="made_pouch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/021.res" id="round_021"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/026.res" id="round_026"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/027.res" id="round_027"]
 [ext_resource type="Script" path="res://props/apothecary_table.gd" id="1_4rvdb"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_u1mxb"]
 [ext_resource type="Script" path="res://props/beer_tap.gd" id="5_koj5i"]
 [ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="7_0snqh"]
 [ext_resource type="Material" path="res://materials/beer.tres" id="8_hllva"]
@@ -69,6 +63,12 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/trip_toad_venom.wav" id="42_5gxu4"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/bump_glass.wav" id="snd_bump_glass"]
+
+[sub_resource type="ShaderMaterial" id="ring_look"]
+shader = ExtResource("ring_shader")
+
+[sub_resource type="PlaneMesh" id="ring_quad"]
+size = Vector2(0.15, 0.15)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eyes37"]
 shader = ExtResource("tinted37")
@@ -401,34 +401,52 @@ mesh = ExtResource("made_prism")
 unique_name_in_owner = true
 
 [node name="Ring" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=570856674]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.33, 0.8195, 0.31)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_016")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.8203, 0.31)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 1.0
 
 [node name="Ring2" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=697411038]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.2, 0.8195, 0.24)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_017")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.8203, 0.24)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 2.0
 
 [node name="Ring3" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=143879180]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.45, 0.8195, 0.33)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_018")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.8203, 0.33)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 3.0
 
 [node name="Ring4" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=1868746318]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.12, 0.8195, 0.33)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_019")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.8203, 0.33)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 4.0
 
 [node name="Ring5" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=395889502]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0.66, 0.8195, 0.05)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_020")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 0.8203, 0.05)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 5.0
 
 [node name="Ring6" type="MeshInstance3D" parent="Visual/BeerRings" unique_id=1288325453]
-transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, -0.24, 0.8195, 0.35)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_021")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.8203, 0.35)
+material_override = SubResource("ring_look")
+mesh = SubResource("ring_quad")
+cast_shadow = 0
+gi_mode = 0
+instance_shader_parameters/number = 6.0
 
 [node name="PourSpot" type="Node3D" parent="Visual" unique_id=893344791]
 unique_name_in_owner = true

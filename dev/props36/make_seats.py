@@ -8,28 +8,6 @@ def turnedleg(T,a,b,r,mat='wood',tint=None):
     q=lambda t:r*(.78+.42*math.exp(-((t-.42)/.20)**2)+.34*math.exp(-((t-.16)/.022)**2)+.34*math.exp(-((t-.74)/.022)**2)); a,b=V(*a),V(*b)
     T.put(mat,rope([tuple(a+(b-a)*i/40) for i in range(41)],q),tint=tint)
 grain=lambda s:(lambda p:.86+.26*noise3(p*V(9,30,9),s)+.10*np.sin(p[:,0]*140+4*noise3(p*8,s)))
-# ---------------- a chair as old as the rocking one, but calmer. Faces +Z, the seat is at .45
-def garden_chair():
-    T=Hero('garden_chair'); Y=.415
-    def seat(q,g): k=1+.10*np.abs(np.cos(g))**3; d=np.hypot(q[:,0]*.92,q[:,2]); return np.stack([q[:,0]*1.04,q[:,1]-.012*np.exp(-(d/.14)**2)*(q[:,1]>0),q[:,2]*.94*k],1)
-    T.put('wood',lathe([(0,-.020),(.16,-.022),(.215,-.020),(.236,-.010),(.240,.004),(.230,.016),(.20,.021),(.12,.018),(0,.016)],36,56,seat),(0,Y,0),tint=grain(1))
-    for x,z in((-1,1),(1,1),(-1,-1),(1,-1)): turnedleg(T,(x*.215,.004,z*.215-.01),(x*.150,Y-.01,z*.145),.0215,tint=.92)
-    for z in(-1,1): turnedleg(T,(-.186,.165,z*.180-.008),(.186,.165,z*.180-.008),.0115,tint=.85)
-    turnedleg(T,(-.186,.215,-.17),(-.186,.215,.16),.0115,tint=.85); turnedleg(T,(.186,.215,-.17),(.186,.215,.16),.0115,tint=.85)
-    top=lambda t:V(math.sin(t)*.268,.905+.040*math.cos(t*1.5),-.075-.215*math.cos(t)); 
-    for t in(-.78,-.39,0,.39,.78): b=V(math.sin(t*1.0)*.205,Y+.012,-.03-.150*math.cos(t)); turnedleg(T,b,top(t)-V(0,.02,0),.0105 if t else .013,tint=1.0)
-    # the rail at the top, fat in the middle, with a moon on it
-    P=[tuple(top(t)) for t in np.linspace(-1.12,1.12,41)]; T.put('wood',moved(rope([(p[0],p[1]/1.0,p[2]) for p in P],lambda t:.021+.013*math.sin(t*math.pi)**2,0)),tint=grain(2))
-    T.put('brass',plate(crescent(.030),.007,.002),V(0,.935,-.262)+V(-.006,0,0),(8,0,20))
-    # arms that bend out and rest on posts
-    for x in(-1,1):
-        P=[(x*.245,.735,-.165),(x*.292,.700,-.06),(x*.305,.688,.08),(x*.292,.684,.185),(x*.268,.682,.215)]
-        T.put('wood',rope(P,lambda t:.0165+.012*sm(.45,.9,t)-.010*sm(.95,1.0,t),36),tint=grain(3+x)); turnedleg(T,(x*.212,Y+.008,.095),(x*.296,.680,.12),.0145)
-        turnedleg(T,(x*.214,Y+.008,-.10),(x*.246,.735,-.16),.0135)
-    def tuft(q,g):
-        sq=1/np.maximum(np.abs(np.sin(g)),np.abs(np.cos(g)))**.45; f=np.abs(np.cos(g*4))**.7; rr=np.hypot(q[:,0],q[:,2])/.2; return np.stack([q[:,0]*sq,q[:,1]-.010*(1-f)*np.exp(-((rr-.45)/.35)**2)*(q[:,1]>.03),q[:,2]*sq*.93],1)
-    T.put('amber',lathe([(0,.004),(.12,.0),(.172,.006),(.188,.026),(.178,.046),(.13,.060),(.07,.056),(.025,.046),(0,.042)],40,72,tuft),(0,Y+.018,.005),tint=lambda p:.82+.28*noise3(p*20,5)); T.put('plum',lathe([(0,.010),(.014,.008),(.017,.002),(0,-.004)],12,20),(0,Y+.062,.005))
-    place('props/garden_chair','Visual/Chair','garden_chair')
 # ---------------- three legs, a round top with the rings of the tree in it. The top is at .42
 def stool():
     T=Hero('stool'); warp=lambda q,g:q*np.stack([1+.022*np.sin(g*3+1),1+0*g,1+.022*np.sin(g*3+1)],1)-np.stack([0*g,.010*np.exp(-(np.hypot(q[:,0],q[:,2])/.10)**2)*(q[:,1]>0),0*g],1)
@@ -96,6 +74,6 @@ def nook():
     pillow('amber','plum',(-.615,.735,.08),(0,8,-76),1.0,11); pillow('lilac','cream',(.600,.715,-.10),(0,-14,74),.92,12); pillow('sage','cream',(-.505,.665,-.13),(12,30,-58),.74,13)
     for i in range(4): T.put(['blanket','cream','blanket','amber'][i],stone((.30-.012*i,.022,.24-.008*i),140+i,8,.9,.6),(.545,.535+.021*i,.435),(0,-9+3*i,0),tint=lambda p:.85+.25*noise3(p*V(60,20,60),i))
     place('props/window_seat','Visual/Seat','window_seat')
-for f in(garden_chair,stool,hearth,nook):
+for f in(stool,hearth,nook):
     if not _run or f.__name__ in _run.split(','): f()
 finish('seats')

@@ -1,6 +1,6 @@
 class_name ClubBar
 extends Node3D
-## The bar of the Squeakeasy: beer from an acorn, joints that never run out, and a pipe. All of
+## The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, and a pipe. All of
 ## it is here for whoever comes with empty hands, and stays here when they leave. Everybody has
 ## their own, as upstairs.
 
@@ -23,19 +23,22 @@ var _busy: bool = false
 @onready var _joint: Joint = _joint_home.item as Joint
 @onready var _pour_spot: Node3D = %PourSpot
 @onready var _tap: BeerTap = %Tap
+@onready var _roller: ClubRoller = $Roller
 
 
 func _ready() -> void:
 	_barrel.interacted.connect(_pour)
 	_cap.interacted.connect(_take_joint)
 	_keeper_use.interacted.connect(_ask)
-	_joint_home.returned.connect(_lay_out_joint)
+	_joint_home.taken.connect(_hand_over_joint)
+	_joint_home.returned.connect(_put_out_joint)
 	_pipe_home.taken.connect(func() -> void: _talker.say_about(&"pipe"))
 	_bliss.interactable.interacted.connect(_talker.say_about.bind(&"bliss"))
-	_lay_out_joint()
+	_put_out_joint()
 
 
 func live(delta: float) -> void:
+	_roller.live(delta)
 	_keeper.live(Party.nearest_eyes(_keeper.global_position), delta, _talker.mouth)
 
 
@@ -77,14 +80,33 @@ func _pour() -> void:
 func _take_joint() -> void:
 	if _busy or _joint_home.is_away():
 		return
-	_talker.say_about(&"joint")
+	if _roller.count() == 0:
+		_roller.say(&"none")
+		return
+	# Straight out of its place on the tray.
+	_joint_home.position = _roller.transform * ClubRoller.place(_roller.count() - 1)
 	_joint_home.request()
 
 
-## The next one is always rolled already.
-func _lay_out_joint() -> void:
+func _hand_over_joint() -> void:
 	_joint.left = 1.0
 	_joint.visible = true
+	_roller.take()
+	_roller.say(&"joint")
+	# What is left of it goes into the ashes.
+	_rest_in_ashes.call_deferred()
+
+
+func _rest_in_ashes() -> void:
+	if _joint_home.is_away():
+		_joint_home.position = _roller.transform * ClubRoller.ASHES
+
+
+func _put_out_joint() -> void:
+	if _joint.visible and _joint.left > 0.99:
+		_roller.give_back()
+	_joint.left = 1.0
+	_joint.visible = false
 
 
 func _set_busy(value: bool) -> void:

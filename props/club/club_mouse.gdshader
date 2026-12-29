@@ -8,7 +8,7 @@ render_mode cull_disabled, shadows_disabled;
 /// Which dance: 0 bounce, 1 two-step, 2 hands up, 3 twist, 4 slow nod, 5 at rest, 6 at the decks,
 /// 7 a cheer, 8 hands folded, waiting for trouble, 9 walking, 10 in a conga line, 11 holding somebody up,
 /// 12 being held up, 13 talking, 14 sitting and talking, 15 sitting asleep, 16 clapping, 17 scratching a record,
-/// 18 an ear on the headphones, 19 hands up before it all comes back. ClubMouse.Dance has the same list.
+/// 18 an ear on the headphones, 19 hands up before it all comes back, 20 rolling a joint, as far as `walked` says. ClubMouse.Dance has the same list.
 instance uniform float dance = 0.0;
 instance uniform float next_dance = 0.0;
 instance uniform float changing = 0.0;
@@ -203,6 +203,25 @@ Pose strike(float which, float b, float zest) {
 		p.head = vec3(-0.30, 0.16 + 0.14 * down, 0.10);
 		p.left = vec3(0.10, 2.30, 1.25);
 		p.right = vec3(0.35, 0.85 + 0.08 * sway, 0.70);
+	} else if (which > 19.5) {
+		// `walked` goes once around for each joint: sprinkle, roll, lick, twist, lay it down, look up. ClubRoller has the same times.
+		float u = walked / TAU;
+		float sprinkles = smoothstep(0.02, 0.07, u) * (1.0 - smoothstep(0.20, 0.25, u));
+		float licks = smoothstep(0.62, 0.67, u) * (1.0 - smoothstep(0.75, 0.79, u));
+		float lays = smoothstep(0.85, 0.90, u) * (1.0 - smoothstep(0.93, 0.99, u));
+		float looks = smoothstep(0.90, 0.94, u) * (1.0 - smoothstep(0.97, 1.0, u));
+		float rubs = smoothstep(0.25, 0.30, u) * (1.0 - smoothstep(0.58, 0.62, u));
+		float rub = sin(u * TAU * 26.0);
+		float twists = smoothstep(0.79, 0.81, u) * (1.0 - smoothstep(0.84, 0.86, u));
+		p.hips = vec2(0.006 * slow, -0.010 * down);
+		p.lean = vec3(0.02 * slow, 0.20, 0.0);
+		p.head = vec3(0.03 * slow, 0.30 - 0.34 * looks + 0.03 * down, 0.14 * sin((u - 0.71) * 40.0) * licks);
+		p.left = vec3(-0.48, 0.88 + 0.055 * rub * rubs, 0.44);
+		p.right = vec3(-0.47, 0.90 - 0.055 * rub * rubs + 0.05 * twists * sin(u * TAU * 60.0), 0.40);
+		p.right = mix(p.right, vec3(-0.51 + 0.05 * sin(u * TAU * 34.0), 1.08, 0.54), sprinkles);
+		p.left = mix(p.left, vec3(-0.50, 1.39, 0.65), licks);
+		p.right = mix(p.right, vec3(-0.50, 1.39, 0.65), licks);
+		p.right = mix(p.right, vec3(-0.20, 1.27, 0.0), lays);
 	} else {
 		float shake = sin(b * TAU * 2.0);
 		p.hips = vec2(0.0, -0.045 + 0.012 * down);

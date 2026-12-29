@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ceiling_boards.res" id="made_ceiling_boards"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_inside.res" id="made_dormer_inside"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_1.res" id="made_dormer_things_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_2.res" id="made_dormer_things_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_3.res" id="made_dormer_things_3"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
@@ -304,10 +309,81 @@ sides = 24
 smooth_faces = false
 material = ExtResource("5_4604h")
 
+[node name="DormerCut1" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(-0.5000000, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.5000000, -5.54256, 0, -3.20000)
+operation = 2
+polygon = PackedVector2Array(-0.47, 5.13, 0.47, 5.13, 0.47, 6.14, 0, 6.57, -0.47, 6.14)
+depth = 3.1
+material = ExtResource("4_qaqvu")
+
+[node name="DormerCut2" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(-0.5000000, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5000000, 5.54256, 0, -3.20000)
+operation = 2
+polygon = PackedVector2Array(-0.47, 5.13, 0.47, 5.13, 0.47, 6.14, 0, 6.57, -0.47, 6.14)
+depth = 3.1
+material = ExtResource("4_qaqvu")
+
+[node name="DormerCut3" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(1.0000000, 0, 0.0000000, 0, 1, 0, -0.0000000, 0, 1.0000000, 0.00000, 0, 6.40000)
+operation = 2
+polygon = PackedVector2Array(-0.47, 5.13, 0.47, 5.13, 0.47, 6.14, 0, 6.57, -0.47, 6.14)
+depth = 3.1
+material = ExtResource("4_qaqvu")
+
 [node name="Structure" type="Node3D" parent="." unique_id=708324287]
 
 [node name="Seam" type="MeshInstance3D" parent="Structure" unique_id=1323306525]
 mesh = ExtResource("made_floor_boards")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Structure"]
+layers = 8192
+cast_shadow = 0
+mesh = ExtResource("made_ceiling_boards")
+
+[node name="Dormer1" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(-0.5000000, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.5000000, -0.00000, 0, -0.00000)
+cast_shadow = 0
+mesh = ExtResource("made_dormer_inside")
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/Dormer1" groups=["night_pane"]]
+transform = Transform3D(0.45, 0, 0, 0, 0.47, 0, 0, 0, 0.4, 0, 5.68, 5.545)
+material_override = ExtResource("8_qnil1")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jhn1t")
+
+[node name="Things" type="MeshInstance3D" parent="Structure/Dormer1"]
+cast_shadow = 0
+mesh = ExtResource("made_dormer_things_1")
+
+[node name="Dormer2" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(-0.5000000, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5000000, 0.00000, 0, -0.00000)
+cast_shadow = 0
+mesh = ExtResource("made_dormer_inside")
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/Dormer2" groups=["night_pane"]]
+transform = Transform3D(0.45, 0, 0, 0, 0.47, 0, 0, 0, 0.4, 0, 5.68, 5.545)
+material_override = ExtResource("8_qnil1")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jhn1t")
+
+[node name="Things" type="MeshInstance3D" parent="Structure/Dormer2"]
+cast_shadow = 0
+mesh = ExtResource("made_dormer_things_2")
+
+[node name="Dormer3" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1.0000000, 0, 0.0000000, 0, 1, 0, -0.0000000, 0, 1.0000000, 0.00000, 0, 0.00000)
+cast_shadow = 0
+mesh = ExtResource("made_dormer_inside")
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/Dormer3" groups=["night_pane"]]
+transform = Transform3D(0.45, 0, 0, 0, 0.47, 0, 0, 0, 0.4, 0, 5.68, 5.545)
+material_override = ExtResource("8_qnil1")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jhn1t")
+
+[node name="Things" type="MeshInstance3D" parent="Structure/Dormer3"]
+cast_shadow = 0
+mesh = ExtResource("made_dormer_things_3")
 
 [node name="Rafter" type="MeshInstance3D" parent="Structure" unique_id=1227467177 groups=["overhead"]]
 transform = Transform3D(-0.9659258, 0.19151057, 0.17410053, 0, 0.67267275, -0.73994005, -0.25881904, -0.71472716, -0.649752, 0.7376343, 7, -2.7528887)
@@ -710,6 +786,14 @@ omni_attenuation = 1.2
 script = ExtResource("37_yrjju")
 amount = 0.1
 follows_time = true
+
+[node name="CeilingLight" type="OmniLight3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 0)
+light_color = Color(1, 0.8, 0.62, 1)
+light_energy = 1.1
+light_specular = 0.2
+omni_range = 4.6
+omni_attenuation = 0.8
 
 [node name="BookGroupMedium1" parent="Decor" unique_id=1812430241 type="MeshInstance3D"]
 transform = Transform3D(0.3061467, 0, 0.7391036, 0, 0.8, 0, -0.7391036, 0, 0.3061467, -4.983795, 0, -1.956116)

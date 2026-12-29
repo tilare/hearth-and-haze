@@ -18,114 +18,122 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_bar.res" id="16_club_bar"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_bar_glow.res" id="17_club_bar_glo"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_bar_glass.res" id="18_club_bar_gla"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_lounge.res" id="19_club_lounge"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_candles.res" id="20_club_candles"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_lamp_glow.res" id="21_club_lamp_gl"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cheese.res" id="22_club_cheese"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar.res" id="23_club_jar"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_earth.res" id="24_club_jar_ear"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_glow.res" id="25_club_jar_glo"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_glass.res" id="26_club_jar_gla"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_washroom.res" id="27_club_washroo"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_washroom_glow.res" id="28_club_washroo"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_rigs.res" id="29_club_rigs"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_strings.res" id="30_club_strings"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_bulbs.res" id="31_club_bulbs"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_neon.res" id="32_club_neon"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_floor.res" id="33_club_floor"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_deck.res" id="34_club_deck"]
-[ext_resource type="Script" path="res://props/club/club_speaker.gd" id="35_club_speaker"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_low.res" id="36_club_speaker"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_mid.res" id="37_club_speaker"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_top.res" id="38_club_speaker"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cone.res" id="39_club_cone"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_0.res" id="40_club_jumper_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_1.res" id="41_club_jumper_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_2.res" id="42_club_jumper_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_dj.res" id="43_mouse_dj"]
-[ext_resource type="Script" path="res://props/club/club_mouse.gd" id="44_club_mouse"]
-[ext_resource type="Script" path="res://props/club/club_crowd.gd" id="45_club_crowd"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/fireworks_cheer.wav" id="46_fireworks_ch"]
-[ext_resource type="Script" path="res://props/club/club_lights.gd" id="47_club_lights"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_ball.res" id="48_club_ball"]
-[ext_resource type="Shader" path="res://props/club/club_specks.gdshader" id="49_club_specks"]
-[ext_resource type="Shader" path="res://props/club/club_confetti.gdshader" id="50_club_confett"]
-[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="51_IMFellEnglis"]
-[ext_resource type="Script" path="res://props/club/club_door.gd" id="52_club_door"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_door.res" id="53_club_door"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/small_door.wav" id="54_small_door"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="55_candle_flame"]
-[ext_resource type="Script" path="res://room/flicker_light.gd" id="56_flicker_ligh"]
-[ext_resource type="Script" path="res://props/club/club_jar.gd" id="57_club_jar"]
-[ext_resource type="Shader" path="res://props/club/club_jar_haze.gdshader" id="58_club_jar_haz"]
-[ext_resource type="Shader" path="res://props/club/club_jar_film.gdshader" id="59_club_jar_fil"]
-[ext_resource type="Shader" path="res://props/club/club_firefly.gdshader" id="60_club_firefly"]
-[ext_resource type="Script" path="res://props/club/club_podium.gd" id="61_club_podium"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_podium.res" id="62_club_podium"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_podium_glow.res" id="63_club_podium_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cog.res" id="64_club_cog"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_yoke.res" id="65_club_yoke"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_head.res" id="66_club_head"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_beam.res" id="67_club_beam"]
-[ext_resource type="Script" path="res://props/club/club_fog.gd" id="68_club_fog"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger.res" id="69_club_fogger"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_tin.res" id="70_club_fogger_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_lid.res" id="71_club_fogger_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_needle.res" id="72_club_fogger_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_button.res" id="73_club_fogger_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_sign.res" id="74_club_fogger_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_arrow.res" id="75_club_fogger_"]
-[ext_resource type="Script" path="res://interaction/interactable.gd" id="76_interactable"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/fog_button.wav" id="77_fog_button"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/fog_steam.wav" id="78_fog_steam"]
-[ext_resource type="Shader" path="res://props/club/club_fog.gdshader" id="79_club_fog"]
-[ext_resource type="Script" path="res://props/club/club_popper.gd" id="80_club_popper"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper.res" id="81_club_popper"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_tube.res" id="82_club_popper_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_paper.res" id="83_club_popper_"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_string.res" id="84_club_popper_"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/popper_bang.wav" id="85_popper_bang"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/popper_load.wav" id="86_popper_load"]
-[ext_resource type="Resource" path="res://characters/data/club_dj.tres" id="87_club_dj"]
-[ext_resource type="PackedScene" path="res://characters/talker.tscn" id="88_talker"]
-[ext_resource type="Script" path="res://props/club/club_chatter.gd" id="89_club_chatter"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_cloak.res" id="90_mouse_cloak"]
-[ext_resource type="Resource" path="res://characters/data/club_cloak.tres" id="91_club_cloak"]
-[ext_resource type="Resource" path="res://characters/data/club_stall.tres" id="92_club_stall"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/small_knock.wav" id="93_small_knock"]
-[ext_resource type="Script" path="res://props/club/club_booth.gd" id="94_club_booth"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_screen.res" id="95_club_screen"]
-[ext_resource type="Script" path="res://interaction/lean_in.gd" id="96_lean_in"]
-[ext_resource type="Script" path="res://props/club/club_desk.gd" id="97_club_desk"]
-[ext_resource type="Script" path="res://interaction/seat.gd" id="98_seat"]
-[ext_resource type="Script" path="res://props/plain_seat.gd" id="99_plain_seat"]
-[ext_resource type="Script" path="res://props/club/club_bar.gd" id="100_club_bar"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_barkeep.res" id="101_mouse_barkee"]
-[ext_resource type="Resource" path="res://characters/data/club_barkeep.tres" id="102_club_barkeep"]
-[ext_resource type="Script" path="res://interaction/item_home.gd" id="103_item_home"]
-[ext_resource type="PackedScene" path="res://items/tankard.tscn" id="104_tankard"]
-[ext_resource type="PackedScene" path="res://items/joint.tscn" id="105_joint"]
-[ext_resource type="Resource" path="res://pipeweed/widows_plum.tres" id="106_widows_plum"]
-[ext_resource type="PackedScene" path="res://items/long_pipe.tscn" id="107_long_pipe"]
-[ext_resource type="PackedScene" path="res://items/bliss_glass.tscn" id="108_bliss_glass"]
-[ext_resource type="Script" path="res://trips/bliss_dose.gd" id="109_bliss_dose"]
-[ext_resource type="Resource" path="res://trips/data/bliss_bombs.tres" id="110_bliss_bombs"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_bowl.res" id="111_bliss_bowl"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_pile.res" id="112_bliss_pile"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_star.res" id="113_bliss_star"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_plop.wav" id="114_bliss_plop"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_fizz.wav" id="115_bliss_fizz"]
-[ext_resource type="Script" path="res://props/beer_tap.gd" id="116_beer_tap"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="117_keg_tap"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="118_keg_handle"]
-[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="119_beer_stream"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_pour.wav" id="120_beer_pour"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_weed.res" id="19_club_weed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_lounge.res" id="20_club_lounge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_candles.res" id="21_club_candles"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_lamp_glow.res" id="22_club_lamp_gl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cheese.res" id="23_club_cheese"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar.res" id="24_club_jar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_earth.res" id="25_club_jar_ear"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_glow.res" id="26_club_jar_glo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jar_glass.res" id="27_club_jar_gla"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_washroom.res" id="28_club_washroo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_washroom_glow.res" id="29_club_washroo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_rigs.res" id="30_club_rigs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_strings.res" id="31_club_strings"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_bulbs.res" id="32_club_bulbs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_neon.res" id="33_club_neon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_floor.res" id="34_club_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_deck.res" id="35_club_deck"]
+[ext_resource type="Script" path="res://props/club/club_speaker.gd" id="36_club_speaker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_low.res" id="37_club_speaker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_mid.res" id="38_club_speaker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_speaker_top.res" id="39_club_speaker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cone.res" id="40_club_cone"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_0.res" id="41_club_jumper_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_1.res" id="42_club_jumper_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_jumper_2.res" id="43_club_jumper_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_dj.res" id="44_mouse_dj"]
+[ext_resource type="Script" path="res://props/club/club_mouse.gd" id="45_club_mouse"]
+[ext_resource type="Script" path="res://props/club/club_crowd.gd" id="46_club_crowd"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fireworks_cheer.wav" id="47_fireworks_ch"]
+[ext_resource type="Script" path="res://props/club/club_lights.gd" id="48_club_lights"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_ball.res" id="49_club_ball"]
+[ext_resource type="Shader" path="res://props/club/club_specks.gdshader" id="50_club_specks"]
+[ext_resource type="Shader" path="res://props/club/club_confetti.gdshader" id="51_club_confett"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="52_IMFellEnglis"]
+[ext_resource type="Script" path="res://props/club/club_door.gd" id="53_club_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_door.res" id="54_club_door"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/small_door.wav" id="55_small_door"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="56_candle_flame"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="57_flicker_ligh"]
+[ext_resource type="Script" path="res://props/club/club_jar.gd" id="58_club_jar"]
+[ext_resource type="Shader" path="res://props/club/club_jar_haze.gdshader" id="59_club_jar_haz"]
+[ext_resource type="Shader" path="res://props/club/club_jar_film.gdshader" id="60_club_jar_fil"]
+[ext_resource type="Shader" path="res://props/club/club_firefly.gdshader" id="61_club_firefly"]
+[ext_resource type="Script" path="res://props/club/club_podium.gd" id="62_club_podium"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_podium.res" id="63_club_podium"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_podium_glow.res" id="64_club_podium_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_cog.res" id="65_club_cog"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_yoke.res" id="66_club_yoke"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_head.res" id="67_club_head"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_beam.res" id="68_club_beam"]
+[ext_resource type="Script" path="res://props/club/club_fog.gd" id="69_club_fog"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger.res" id="70_club_fogger"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_tin.res" id="71_club_fogger_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_lid.res" id="72_club_fogger_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_needle.res" id="73_club_fogger_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_button.res" id="74_club_fogger_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_sign.res" id="75_club_fogger_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_fogger_arrow.res" id="76_club_fogger_"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="77_interactable"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fog_button.wav" id="78_fog_button"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/fog_steam.wav" id="79_fog_steam"]
+[ext_resource type="Shader" path="res://props/club/club_fog.gdshader" id="80_club_fog"]
+[ext_resource type="Script" path="res://props/club/club_popper.gd" id="81_club_popper"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper.res" id="82_club_popper"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_tube.res" id="83_club_popper_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_paper.res" id="84_club_popper_"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_popper_string.res" id="85_club_popper_"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/popper_bang.wav" id="86_popper_bang"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/popper_load.wav" id="87_popper_load"]
+[ext_resource type="Resource" path="res://characters/data/club_dj.tres" id="88_club_dj"]
+[ext_resource type="PackedScene" path="res://characters/talker.tscn" id="89_talker"]
+[ext_resource type="Script" path="res://props/club/club_chatter.gd" id="90_club_chatter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_cloak.res" id="91_mouse_cloak"]
+[ext_resource type="Resource" path="res://characters/data/club_cloak.tres" id="92_club_cloak"]
+[ext_resource type="Resource" path="res://characters/data/club_stall.tres" id="93_club_stall"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/small_knock.wav" id="94_small_knock"]
+[ext_resource type="Script" path="res://props/club/club_booth.gd" id="95_club_booth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_screen.res" id="96_club_screen"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="97_lean_in"]
+[ext_resource type="Script" path="res://props/club/club_desk.gd" id="98_club_desk"]
+[ext_resource type="Script" path="res://interaction/seat.gd" id="99_seat"]
+[ext_resource type="Script" path="res://props/plain_seat.gd" id="100_plain_seat"]
+[ext_resource type="Script" path="res://props/club/club_bar.gd" id="101_club_bar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_barkeep.res" id="102_mouse_barkee"]
+[ext_resource type="Resource" path="res://characters/data/club_barkeep.tres" id="103_club_barkeep"]
+[ext_resource type="Script" path="res://interaction/item_home.gd" id="104_item_home"]
+[ext_resource type="PackedScene" path="res://items/tankard.tscn" id="105_tankard"]
+[ext_resource type="PackedScene" path="res://items/joint.tscn" id="106_joint"]
+[ext_resource type="Resource" path="res://pipeweed/widows_plum.tres" id="107_widows_plum"]
+[ext_resource type="PackedScene" path="res://items/long_pipe.tscn" id="108_long_pipe"]
+[ext_resource type="PackedScene" path="res://items/bliss_glass.tscn" id="109_bliss_glass"]
+[ext_resource type="Script" path="res://props/club/club_roller.gd" id="110_club_roller"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mousecup_roll_sheet.res" id="111_mousecup_rol"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mousecup_roll_joint.res" id="112_mousecup_rol"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_tray.res" id="113_club_tray"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/club_joint.res" id="114_club_joint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mouse_roller.res" id="115_mouse_roller"]
+[ext_resource type="Resource" path="res://characters/data/club_roller.tres" id="116_club_roller"]
+[ext_resource type="Script" path="res://trips/bliss_dose.gd" id="117_bliss_dose"]
+[ext_resource type="Resource" path="res://trips/data/bliss_bombs.tres" id="118_bliss_bombs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_bowl.res" id="119_bliss_bowl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_pile.res" id="120_bliss_pile"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_star.res" id="121_bliss_star"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_plop.wav" id="122_bliss_plop"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/bliss_fizz.wav" id="123_bliss_fizz"]
+[ext_resource type="Script" path="res://props/beer_tap.gd" id="124_beer_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="125_keg_tap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="126_keg_handle"]
+[ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="127_beer_stream"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/beer_pour.wav" id="128_beer_pour"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 size = Vector3(3.3, 1.11, 2.8)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
-shader = ExtResource("49_club_specks")
+shader = ExtResource("50_club_specks")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3"]
 emission_shape = 3
@@ -139,7 +147,7 @@ damping_min = 0.08
 damping_max = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
-shader = ExtResource("50_club_confett")
+shader = ExtResource("51_club_confett")
 
 [sub_resource type="QuadMesh" id="QuadMesh_5"]
 size = Vector2(0.013, 0.009)
@@ -149,13 +157,13 @@ material = SubResource("ShaderMaterial_4")
 size = Vector3(0.64, 0.6, 0.6)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7"]
-shader = ExtResource("58_club_jar_haz")
+shader = ExtResource("59_club_jar_haz")
 
 [sub_resource type="QuadMesh" id="QuadMesh_8"]
 size = Vector2(0.33, 0.33)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_9"]
-shader = ExtResource("59_club_jar_fil")
+shader = ExtResource("60_club_jar_fil")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_10"]
 emission_shape = 6
@@ -170,7 +178,7 @@ initial_velocity_max = 0.008
 gravity = Vector3(0, 0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_11"]
-shader = ExtResource("60_club_firefly")
+shader = ExtResource("61_club_firefly")
 
 [sub_resource type="SphereMesh" id="SphereMesh_12"]
 radius = 0.0032
@@ -190,7 +198,7 @@ size = Vector3(3.19, 0.22, 2.69)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_16"]
 render_priority = -1
-shader = ExtResource("79_club_fog")
+shader = ExtResource("80_club_fog")
 shader_parameter/spout = Vector3(-0.939754, 0.083, -0.696694)
 shader_parameter/falls = Vector3(-0.650329, 0.018, -0.591352)
 
@@ -625,7 +633,7 @@ size = Vector3(0.07, 0.1, 0.09)
 size = Vector3(0.105, 0.12, 0.105)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_146"]
-size = Vector3(0.07, 0.034, 0.07)
+size = Vector3(0.042, 0.03, 0.064)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_147"]
 size = Vector3(0.036, 0.036, 0.036)
@@ -634,32 +642,35 @@ size = Vector3(0.036, 0.036, 0.036)
 size = Vector3(0.07, 0.044, 0.11)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_149"]
+size = Vector3(0.07, 0.1, 0.085)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_150"]
 size = Vector3(0.4, 0.24, 0.3)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_150"]
-shader = ExtResource("119_beer_stream")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_151"]
+shader = ExtResource("127_beer_stream")
 shader_parameter/beer = Color(0.9, 0.56, 0.12, 1)
 shader_parameter/glint = Color(1, 0.86, 0.52, 1)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_151"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_152"]
 top_radius = 0.0078
 bottom_radius = 0.0052
 height = 1.0
 radial_segments = 20
 rings = 14
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_152"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_153"]
 albedo_color = Color(0.95, 0.62, 0.2, 1)
 roughness = 0.1
 
-[sub_resource type="SphereMesh" id="SphereMesh_153"]
+[sub_resource type="SphereMesh" id="SphereMesh_154"]
 radius = 0.007
 height = 0.02
 radial_segments = 14
 rings = 8
-material = SubResource("StandardMaterial3D_152")
+material = SubResource("StandardMaterial3D_153")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_154"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_155"]
 emission_shape = 1
 emission_sphere_radius = 0.012
 direction = Vector3(0, 1, 0)
@@ -668,16 +679,16 @@ initial_velocity_min = 0.12
 initial_velocity_max = 0.32
 gravity = Vector3(0, -2.6, 0)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_155"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_156"]
 albedo_color = Color(0.98, 0.86, 0.6, 1)
 roughness = 0.2
 
-[sub_resource type="SphereMesh" id="SphereMesh_156"]
+[sub_resource type="SphereMesh" id="SphereMesh_157"]
 radius = 0.0045
 height = 0.009
 radial_segments = 10
 rings = 5
-material = SubResource("StandardMaterial3D_155")
+material = SubResource("StandardMaterial3D_156")
 
 [node name="MouseClub" type="Node3D"]
 script = ExtResource("1_mouse_club")
@@ -777,126 +788,131 @@ mesh = ExtResource("18_club_bar_gla")
 cast_shadow = 0
 gi_mode = 0
 
+[node name="Weed" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("19_club_weed")
+cast_shadow = 0
+gi_mode = 0
+
 [node name="Lounge" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("19_club_lounge")
+mesh = ExtResource("20_club_lounge")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Candles" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("20_club_candles")
+mesh = ExtResource("21_club_candles")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="LampGlow" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("21_club_lamp_gl")
+mesh = ExtResource("22_club_lamp_gl")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Cheese" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("22_club_cheese")
+mesh = ExtResource("23_club_cheese")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="JarThings" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("23_club_jar")
+mesh = ExtResource("24_club_jar")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="JarEarth" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("24_club_jar_ear")
+mesh = ExtResource("25_club_jar_ear")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="JarGlow" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("25_club_jar_glo")
+mesh = ExtResource("26_club_jar_glo")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="JarGlass" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("26_club_jar_gla")
+mesh = ExtResource("27_club_jar_gla")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Washroom" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("27_club_washroo")
-cast_shadow = 0
-gi_mode = 0
-
-[node name="WashroomGlow" type="MeshInstance3D" parent="Hall"]
 mesh = ExtResource("28_club_washroo")
 cast_shadow = 0
 gi_mode = 0
 
+[node name="WashroomGlow" type="MeshInstance3D" parent="Hall"]
+mesh = ExtResource("29_club_washroo")
+cast_shadow = 0
+gi_mode = 0
+
 [node name="Rigs" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("29_club_rigs")
+mesh = ExtResource("30_club_rigs")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Strings" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("30_club_strings")
+mesh = ExtResource("31_club_strings")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Bulbs" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("31_club_bulbs")
+mesh = ExtResource("32_club_bulbs")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Neon" type="MeshInstance3D" parent="Hall"]
-mesh = ExtResource("32_club_neon")
+mesh = ExtResource("33_club_neon")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Floor" type="MeshInstance3D" parent="Hall"]
 unique_name_in_owner = true
-mesh = ExtResource("33_club_floor")
+mesh = ExtResource("34_club_floor")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="DeckLeft" type="MeshInstance3D" parent="Hall"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.143, 0.253, -0.987)
-mesh = ExtResource("34_club_deck")
+mesh = ExtResource("35_club_deck")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="SpeakerLeft" type="Node3D" parent="Hall"]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, -0, -0.34202, 0, 0.939693, -1.205, 0, -1.02)
-script = ExtResource("35_club_speaker")
+script = ExtResource("36_club_speaker")
 
 [node name="Low" type="MeshInstance3D" parent="Hall/SpeakerLeft"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0, 0)
-mesh = ExtResource("36_club_speaker")
+mesh = ExtResource("37_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Mid" type="MeshInstance3D" parent="Hall/SpeakerLeft"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.2585, 0)
-mesh = ExtResource("37_club_speaker")
+mesh = ExtResource("38_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Top" type="MeshInstance3D" parent="Hall/SpeakerLeft"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.3925, 0)
-mesh = ExtResource("38_club_speaker")
+mesh = ExtResource("39_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Cone" type="MeshInstance3D" parent="Hall/SpeakerLeft/Low"]
 transform = Transform3D(0.104, 0, 0, 0, 0.104, -0, -0, 0, 0.104, 0, 0.14, 0.06)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="ConeA" type="MeshInstance3D" parent="Hall/SpeakerLeft/Mid"]
 transform = Transform3D(0.044, 0, 0, 0, 0.044, -0, -0, 0, 0.044, -0.051, 0.068, 0.0735)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="ConeB" type="MeshInstance3D" parent="Hall/SpeakerLeft/Mid"]
 transform = Transform3D(0.044, 0, 0, 0, 0.044, -0, -0, 0, 0.044, 0.051, 0.068, 0.0735)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
@@ -905,72 +921,72 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.3925, 0)
 
 [node name="Thing0" type="MeshInstance3D" parent="Hall/SpeakerLeft/Loose"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.088, 0, 0.036)
-mesh = ExtResource("40_club_jumper_")
+mesh = ExtResource("41_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing1" type="MeshInstance3D" parent="Hall/SpeakerLeft/Loose"]
 transform = Transform3D(0.390731, 0, 0.920505, 0, 1, -0, -0.920505, 0, 0.390731, -0.085, 0, 0.03)
-mesh = ExtResource("41_club_jumper_")
+mesh = ExtResource("42_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing2" type="MeshInstance3D" parent="Hall/SpeakerLeft/Loose"]
 transform = Transform3D(-0.694658, 0, 0.71934, 0, 1, -0, -0.71934, -0, -0.694658, 0.07, 0, -0.03)
-mesh = ExtResource("42_club_jumper_")
+mesh = ExtResource("43_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing3" type="MeshInstance3D" parent="Hall/SpeakerLeft/Loose"]
 transform = Transform3D(-0.93358, -0, -0.358368, 0, 1, -0, 0.358368, -0, -0.93358, -0.08, 0, -0.036)
-mesh = ExtResource("40_club_jumper_")
+mesh = ExtResource("41_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="DeckRight" type="MeshInstance3D" parent="Hall"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.143, 0.253, -0.987)
-mesh = ExtResource("34_club_deck")
+mesh = ExtResource("35_club_deck")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="SpeakerRight" type="Node3D" parent="Hall"]
 transform = Transform3D(0.939693, -0, -0.34202, 0, 1, -0, 0.34202, 0, 0.939693, 1.205, 0, -1.02)
-script = ExtResource("35_club_speaker")
+script = ExtResource("36_club_speaker")
 
 [node name="Low" type="MeshInstance3D" parent="Hall/SpeakerRight"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0, 0)
-mesh = ExtResource("36_club_speaker")
+mesh = ExtResource("37_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Mid" type="MeshInstance3D" parent="Hall/SpeakerRight"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.2585, 0)
-mesh = ExtResource("37_club_speaker")
+mesh = ExtResource("38_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Top" type="MeshInstance3D" parent="Hall/SpeakerRight"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.3925, 0)
-mesh = ExtResource("38_club_speaker")
+mesh = ExtResource("39_club_speaker")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Cone" type="MeshInstance3D" parent="Hall/SpeakerRight/Low"]
 transform = Transform3D(0.104, 0, 0, 0, 0.104, -0, -0, 0, 0.104, 0, 0.14, 0.06)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="ConeA" type="MeshInstance3D" parent="Hall/SpeakerRight/Mid"]
 transform = Transform3D(0.044, 0, 0, 0, 0.044, -0, -0, 0, 0.044, -0.051, 0.068, 0.0735)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="ConeB" type="MeshInstance3D" parent="Hall/SpeakerRight/Mid"]
 transform = Transform3D(0.044, 0, 0, 0, 0.044, -0, -0, 0, 0.044, 0.051, 0.068, 0.0735)
-mesh = ExtResource("39_club_cone")
+mesh = ExtResource("40_club_cone")
 cast_shadow = 0
 gi_mode = 0
 
@@ -979,40 +995,40 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.3925, 0)
 
 [node name="Thing0" type="MeshInstance3D" parent="Hall/SpeakerRight/Loose"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.088, 0, 0.036)
-mesh = ExtResource("40_club_jumper_")
+mesh = ExtResource("41_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing1" type="MeshInstance3D" parent="Hall/SpeakerRight/Loose"]
 transform = Transform3D(0.390731, 0, 0.920505, 0, 1, -0, -0.920505, 0, 0.390731, 0.085, 0, 0.03)
-mesh = ExtResource("41_club_jumper_")
+mesh = ExtResource("42_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing2" type="MeshInstance3D" parent="Hall/SpeakerRight/Loose"]
 transform = Transform3D(-0.694658, 0, 0.71934, 0, 1, -0, -0.71934, -0, -0.694658, -0.07, 0, -0.03)
-mesh = ExtResource("42_club_jumper_")
+mesh = ExtResource("43_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Thing3" type="MeshInstance3D" parent="Hall/SpeakerRight/Loose"]
 transform = Transform3D(-0.93358, -0, -0.358368, 0, 1, -0, 0.358368, -0, -0.93358, 0.08, 0, -0.036)
-mesh = ExtResource("40_club_jumper_")
+mesh = ExtResource("41_club_jumper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Dj" type="MeshInstance3D" parent="Hall"]
 unique_name_in_owner = true
 transform = Transform3D(0.172, 0, 0, 0, 0.172, -0, -0, 0, 0.172, 0, 0.215, -1.115)
-mesh = ExtResource("43_mouse_dj")
-script = ExtResource("44_club_mouse")
+mesh = ExtResource("44_mouse_dj")
+script = ExtResource("45_club_mouse")
 dance = 6
 stands_firm = true
 notices = 0.7
 
 [node name="Crowd" type="Node3D" parent="Hall" node_paths=PackedStringArray("beat", "sofas", "bed", "podium")]
 unique_name_in_owner = true
-script = ExtResource("45_club_crowd")
+script = ExtResource("46_club_crowd")
 beat = NodePath("../../Beat")
 podium = NodePath("../Podium")
 sofas = [NodePath("../../Seat1/Seat"), NodePath("../../Seat2/Seat"), NodePath("../../Seat3/Seat"), NodePath("../../Seat4/Seat")]
@@ -1020,7 +1036,7 @@ bed = NodePath("../SpeakerRight/Mid")
 
 [node name="Cheer" type="AudioStreamPlayer3D" parent="Hall/Crowd"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.12, 0)
-stream = ExtResource("46_fireworks_ch")
+stream = ExtResource("47_fireworks_ch")
 volume_db = -3.0
 pitch_scale = 1.7
 unit_size = 1.0
@@ -1029,13 +1045,13 @@ bus = &"Effects"
 
 [node name="Lights" type="Node3D" parent="Hall" node_paths=PackedStringArray("beat")]
 unique_name_in_owner = true
-script = ExtResource("47_club_lights")
+script = ExtResource("48_club_lights")
 beat = NodePath("../../Beat")
 
 [node name="Ball" type="MeshInstance3D" parent="Hall/Lights"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.8, 0)
-mesh = ExtResource("48_club_ball")
+mesh = ExtResource("49_club_ball")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1327,7 +1343,7 @@ pixel_size = 0.0004
 shaded = false
 modulate = Color(1, 0.78, 0.52, 1)
 text = "THE SQUEAKEASY"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 150
 outline_size = 0
 line_spacing = -6.0
@@ -1338,7 +1354,7 @@ pixel_size = 0.0004
 shaded = true
 modulate = Color(0.93, 0.86, 0.72, 1)
 text = "No cats. No exceptions. No cats."
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 34
 outline_size = 0
 line_spacing = -6.0
@@ -1349,7 +1365,7 @@ pixel_size = 0.0004
 shaded = true
 modulate = Color(1, 0.86, 0.6, 1)
 text = "Tips: buttons only"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 52
 outline_size = 0
 line_spacing = -6.0
@@ -1360,7 +1376,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "TONIGHT"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 44
 outline_size = 0
 line_spacing = -6.0
@@ -1371,7 +1387,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "DJ Whiskers"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 56
 outline_size = 0
 line_spacing = -6.0
@@ -1382,7 +1398,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "and every night.\nHe has nowhere else to be."
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1393,7 +1409,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "LOST"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 44
 outline_size = 0
 line_spacing = -6.0
@@ -1404,7 +1420,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "one tail"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 56
 outline_size = 0
 line_spacing = -6.0
@@ -1415,7 +1431,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "Sentimental value.\nAlso structural."
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1426,7 +1442,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "LADIES NIGHT"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 44
 outline_size = 0
 line_spacing = -6.0
@@ -1437,7 +1453,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "is Tuesday"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 46
 outline_size = 0
 line_spacing = -6.0
@@ -1448,7 +1464,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "Gentlemen: also Tuesday."
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1459,7 +1475,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "WANTED"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 44
 outline_size = 0
 line_spacing = -6.0
@@ -1470,7 +1486,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "A cat"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 56
 outline_size = 0
 line_spacing = -6.0
@@ -1481,7 +1497,7 @@ pixel_size = 0.00034
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "Not here.\nAnywhere else."
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1492,7 +1508,7 @@ pixel_size = 0.0004
 shaded = true
 modulate = Color(0.95, 0.84, 0.6, 1)
 text = "CLOAKROOM"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 44
 outline_size = 0
 line_spacing = -6.0
@@ -1503,7 +1519,7 @@ pixel_size = 0.0004
 shaded = true
 modulate = Color(0.95, 0.84, 0.6, 1)
 text = "Tails at your own risk"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 20
 outline_size = 0
 line_spacing = -6.0
@@ -1514,7 +1530,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.9, 0.92, 0.9, 1)
 text = "Brown: 1 button\nOther brown: 2\nTap: ask nicely"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 15
 outline_size = 0
 line_spacing = -6.0
@@ -1525,7 +1541,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.95, 0.75, 0.82, 1)
 text = "for a good time call the cat"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 26
 outline_size = 0
 line_spacing = -6.0
@@ -1536,7 +1552,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.86, 0.9, 0.62, 1)
 text = "NO"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 40
 outline_size = 0
 line_spacing = -6.0
@@ -1547,7 +1563,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.7, 0.88, 0.95, 1)
 text = "squeak if you read this"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1558,7 +1574,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.95, 0.75, 0.82, 1)
 text = "the cheese is a lie\nthe cheese is a lamp"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 20
 outline_size = 0
 line_spacing = -6.0
@@ -1569,7 +1585,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.86, 0.9, 0.62, 1)
 text = "Bertram was here\nBertram left"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 20
 outline_size = 0
 line_spacing = -6.0
@@ -1580,7 +1596,7 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.7, 0.88, 0.95, 1)
 text = "I love whoever is reading this\n(it is probably the queue)"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 18
 outline_size = 0
 line_spacing = -6.0
@@ -1591,23 +1607,23 @@ pixel_size = 0.00036
 shaded = true
 modulate = Color(0.16, 0.08, 0.14, 1)
 text = "OCCUPIED\nsince Tuesday"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 22
 outline_size = 0
 line_spacing = -6.0
 
 [node name="WashDoor1" type="Node3D" parent="Hall"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.612, 0, 0.0525)
-script = ExtResource("52_club_door")
+script = ExtResource("53_club_door")
 
 [node name="Leaf" type="MeshInstance3D" parent="Hall/WashDoor1"]
-mesh = ExtResource("53_club_door")
+mesh = ExtResource("54_club_door")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="Hall/WashDoor1"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.09, 0.045)
-stream = ExtResource("54_small_door")
+stream = ExtResource("55_small_door")
 volume_db = -16.0
 pitch_scale = 1.5
 unit_size = 0.35
@@ -1616,16 +1632,16 @@ bus = &"Effects"
 
 [node name="WashDoor2" type="Node3D" parent="Hall"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.612, 0, 0.3825)
-script = ExtResource("52_club_door")
+script = ExtResource("53_club_door")
 
 [node name="Leaf" type="MeshInstance3D" parent="Hall/WashDoor2"]
-mesh = ExtResource("53_club_door")
+mesh = ExtResource("54_club_door")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="Hall/WashDoor2"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.09, 0.045)
-stream = ExtResource("54_small_door")
+stream = ExtResource("55_small_door")
 volume_db = -16.0
 pitch_scale = 1.5
 unit_size = 0.35
@@ -1634,13 +1650,13 @@ bus = &"Effects"
 
 [node name="Flame1" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -1.265, 0.5234, -0.34)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight1" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.265, 0.5332, -0.34)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1651,13 +1667,13 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame2" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -1.265, 0.519125, 0.28)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight2" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.265, 0.5287, 0.28)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1668,13 +1684,13 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame3" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -0.34, 0.521975, 1.02)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight3" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.34, 0.5317, 1.02)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1685,13 +1701,13 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame4" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -0.4, 0.08055, 1.04)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight4" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.4, 0.0902, 1.04)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1702,13 +1718,13 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame5" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, 0.28, 0.084825, 1.04)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight5" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.28, 0.0947, 1.04)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1719,13 +1735,13 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame6" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -2.108, 0.175375, -0.625)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="CandleLight6" type="OmniLight3D" parent="Hall/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.108, 0.1853, -0.625)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.0015
 light_color = Color(1, 0.66, 0.32, 1)
 light_energy = 0.026
@@ -1736,20 +1752,20 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Flame7" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -2.092, 0.16825, -0.616)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Flame8" type="MeshInstance3D" parent="Hall"]
 transform = Transform3D(0.24, 0, 0, 0, 0.24, -0, -0, 0, 0.24, -2.105, 0.163975, -0.6075)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Jar" type="Node3D" parent="Hall"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.11, 0.25, -0.62)
-script = ExtResource("57_club_jar")
+script = ExtResource("58_club_jar")
 
 [node name="Haze" type="MeshInstance3D" parent="Hall/Jar"]
 visible = false
@@ -1798,20 +1814,20 @@ light_specular = 0.3
 [node name="Podium" type="Node3D" parent="Hall"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.46, 0, 0.02)
-script = ExtResource("61_club_podium")
+script = ExtResource("62_club_podium")
 
 [node name="Case" type="MeshInstance3D" parent="Hall/Podium"]
-mesh = ExtResource("62_club_podium")
+mesh = ExtResource("63_club_podium")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Glow" type="MeshInstance3D" parent="Hall/Podium"]
-mesh = ExtResource("63_club_podium_")
+mesh = ExtResource("64_club_podium_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Wheel" type="MeshInstance3D" parent="Hall/Podium"]
-mesh = ExtResource("64_club_cog")
+mesh = ExtResource("65_club_cog")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1823,19 +1839,19 @@ shape = SubResource("ConvexPolygonShape3D_13")
 
 [node name="Yoke" type="MeshInstance3D" parent="Hall/Podium"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.13, 0.915, 0.43)
-mesh = ExtResource("65_club_yoke")
+mesh = ExtResource("66_club_yoke")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Lamp" type="MeshInstance3D" parent="Hall/Podium"]
 transform = Transform3D(0.986291, -0.144845, 0.07906, 0.165016, 0.865726, -0.472534, 0, 0.479102, 0.877759, -0.13, 0.875, 0.43)
-mesh = ExtResource("66_club_head")
+mesh = ExtResource("67_club_head")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Beam" type="MeshInstance3D" parent="Hall/Podium/Lamp"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, -0.019, 0)
-mesh = ExtResource("67_club_beam")
+mesh = ExtResource("68_club_beam")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1851,28 +1867,28 @@ light_volumetric_fog_energy = 0.0
 
 [node name="FogMachine" type="Node3D" parent="."]
 transform = Transform3D(0.34202, 0, 0.939693, 0, 1, -0, -0.939693, 0, 0.34202, -1.045, 0, -0.735)
-script = ExtResource("68_club_fog")
+script = ExtResource("69_club_fog")
 
 [node name="Cart" type="MeshInstance3D" parent="FogMachine"]
-mesh = ExtResource("69_club_fogger")
+mesh = ExtResource("70_club_fogger")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tin" type="MeshInstance3D" parent="FogMachine"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0925, 0)
-mesh = ExtResource("70_club_fogger_")
+mesh = ExtResource("71_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Lid" type="MeshInstance3D" parent="FogMachine/Tin"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.006, 0.0388, -0.022)
-mesh = ExtResource("71_club_fogger_")
+mesh = ExtResource("72_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Needle" type="MeshInstance3D" parent="FogMachine/Tin"]
 transform = Transform3D(0, 0.207912, -0.978148, 0, 0.978148, 0.207912, 1, -0, 0, -0.0439, 0.0109, 0.029)
-mesh = ExtResource("72_club_fogger_")
+mesh = ExtResource("73_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1882,7 +1898,7 @@ pixel_size = 0.0004
 shaded = true
 modulate = Color(0.16, 0.26, 0.10, 1)
 text = "PEA\nSOUP"
-font = ExtResource("51_IMFellEnglis")
+font = ExtResource("52_IMFellEnglis")
 font_size = 24
 outline_size = 0
 line_spacing = -6.0
@@ -1892,19 +1908,19 @@ transform = Transform3D(0, -0.819152, -0.573576, 0, 0.573576, -0.819152, 1, 0, 0
 
 [node name="Button" type="MeshInstance3D" parent="FogMachine/Panel"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.006, 0)
-mesh = ExtResource("73_club_fogger_")
+mesh = ExtResource("74_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Sign" type="MeshInstance3D" parent="FogMachine"]
 transform = Transform3D(0, 0.069756, -0.997564, 0, 0.997564, 0.069756, 1, -0, 0, -0.0775, 0.1772, -0.037)
-mesh = ExtResource("74_club_fogger_")
+mesh = ExtResource("75_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Arrow" type="MeshInstance3D" parent="FogMachine"]
 transform = Transform3D(0, -0.069756, -0.997564, 0, 0.997564, -0.069756, 1, 0, 0, -0.085, 0.143, -0.037)
-mesh = ExtResource("75_club_fogger_")
+mesh = ExtResource("76_club_fogger_")
 cast_shadow = 0
 gi_mode = 0
 
@@ -1912,25 +1928,25 @@ gi_mode = 0
 
 [node name="Flame1" type="MeshInstance3D" parent="FogMachine/Flames"]
 transform = Transform3D(0.17, 0, 0, 0, 0.17, -0, -0, 0, 0.17, 0, 0.04265, -0.019)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Flame2" type="MeshInstance3D" parent="FogMachine/Flames"]
 transform = Transform3D(0.17, 0, 0, 0, 0.17, -0, -0, 0, 0.17, 0.002, 0.044075, 0.001)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Flame3" type="MeshInstance3D" parent="FogMachine/Flames"]
 transform = Transform3D(0.17, 0, 0, 0, 0.17, -0, -0, 0, 0.17, -0.001, 0.0417, 0.0205)
-mesh = ExtResource("55_candle_flame")
+mesh = ExtResource("56_candle_flame")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Burner" type="OmniLight3D" parent="FogMachine"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.045, 0)
-script = ExtResource("56_flicker_ligh")
+script = ExtResource("57_flicker_ligh")
 sway = 0.001
 light_color = Color(1, 0.62, 0.28, 1)
 light_energy = 0.022
@@ -1944,7 +1960,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.02, 0.105, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_fog"
 prompt = "Press the button"
 
@@ -1953,7 +1969,7 @@ shape = SubResource("BoxShape3D_14")
 
 [node name="Click" type="AudioStreamPlayer3D" parent="FogMachine"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.08, 0.07, -0.04)
-stream = ExtResource("77_fog_button")
+stream = ExtResource("78_fog_button")
 volume_db = -8.0
 unit_size = 0.5
 max_db = -8.0
@@ -1961,7 +1977,7 @@ bus = &"Effects"
 
 [node name="Steam" type="AudioStreamPlayer3D" parent="FogMachine"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.09, 0.1)
-stream = ExtResource("78_fog_steam")
+stream = ExtResource("79_fog_steam")
 volume_db = -8.0
 unit_size = 0.5
 max_db = -8.0
@@ -1978,28 +1994,28 @@ material_override = SubResource("ShaderMaterial_16")
 
 [node name="Popper" type="Node3D" parent="." node_paths=PackedStringArray("hall")]
 transform = Transform3D(0.642788, -0, -0.766044, 0, 1, -0, 0.766044, 0, 0.642788, 1.02, 0, -0.715)
-script = ExtResource("80_club_popper")
+script = ExtResource("81_club_popper")
 hall = NodePath("../Hall")
 
 [node name="Carriage" type="MeshInstance3D" parent="Popper"]
-mesh = ExtResource("81_club_popper")
+mesh = ExtResource("82_club_popper")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tube" type="MeshInstance3D" parent="Popper"]
 transform = Transform3D(1, -0, 0, 0, 0.743145, 0.669131, -0, -0.669131, 0.743145, 0, 0.056, 0)
-mesh = ExtResource("82_club_popper_")
+mesh = ExtResource("83_club_popper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Paper" type="MeshInstance3D" parent="Popper/Tube"]
-mesh = ExtResource("83_club_popper_")
+mesh = ExtResource("84_club_popper_")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="String" type="MeshInstance3D" parent="Popper/Tube"]
 transform = Transform3D(1, 0, 0, 0, 0.743145, -0.669131, -0, 0.669131, 0.743145, 0, 0, -0.044)
-mesh = ExtResource("84_club_popper_")
+mesh = ExtResource("85_club_popper_")
 cast_shadow = 0
 gi_mode = 0
 
@@ -2029,7 +2045,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.075, 0.005)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_popper"
 prompt = "Pull the string"
 
@@ -2038,7 +2054,7 @@ shape = SubResource("BoxShape3D_20")
 
 [node name="Bang" type="AudioStreamPlayer3D" parent="Popper"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.12, 0.05)
-stream = ExtResource("85_popper_bang")
+stream = ExtResource("86_popper_bang")
 volume_db = -5.0
 unit_size = 0.5
 max_db = -5.0
@@ -2046,7 +2062,7 @@ bus = &"Effects"
 
 [node name="Load" type="AudioStreamPlayer3D" parent="Popper"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.08, 0)
-stream = ExtResource("86_popper_load")
+stream = ExtResource("87_popper_load")
 volume_db = -14.0
 unit_size = 0.5
 max_db = -14.0
@@ -2452,34 +2468,34 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.3, -1.115)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_dj"
 prompt = "Talk to the DJ"
 
 [node name="Shape" type="CollisionShape3D" parent="DjUse"]
 shape = SubResource("BoxShape3D_121")
 
-[node name="DjTalker" parent="." instance=ExtResource("88_talker")]
+[node name="DjTalker" parent="." instance=ExtResource("89_talker")]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.4, -1.095)
-character = ExtResource("87_club_dj")
+character = ExtResource("88_club_dj")
 earshot = 1.5
 idle_gap = Vector2(45, 110)
 
 [node name="Cloakroom" type="Node3D" parent="."]
-script = ExtResource("89_club_chatter")
+script = ExtResource("90_club_chatter")
 topics = Array[StringName]([&"chat"])
 
 [node name="Mouse" type="MeshInstance3D" parent="Cloakroom"]
 transform = Transform3D(-0.14, 0, 0, 0, 0.14, -0, -0, -0, -0.14, -1.14, 0.012, 1.235)
-mesh = ExtResource("90_mouse_cloak")
-script = ExtResource("44_club_mouse")
+mesh = ExtResource("91_mouse_cloak")
+script = ExtResource("45_club_mouse")
 dance = 4
 stands_firm = true
 notices = 0.6
 
-[node name="Talker" parent="Cloakroom" instance=ExtResource("88_talker")]
+[node name="Talker" parent="Cloakroom" instance=ExtResource("89_talker")]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.14, 0.178, 1.215)
-character = ExtResource("91_club_cloak")
+character = ExtResource("92_club_cloak")
 earshot = 0.8
 idle_gap = Vector2(60, 140)
 
@@ -2488,7 +2504,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -1.14, 0.115, 1.215)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_cloak"
 prompt = "Hand in your coat"
 
@@ -2496,13 +2512,13 @@ prompt = "Hand in your coat"
 shape = SubResource("BoxShape3D_122")
 
 [node name="Stall" type="Node3D" parent="."]
-script = ExtResource("89_club_chatter")
+script = ExtResource("90_club_chatter")
 topics = Array[StringName]([&"chat"])
 knocks = true
 
-[node name="Talker" parent="Stall" instance=ExtResource("88_talker")]
+[node name="Talker" parent="Stall" instance=ExtResource("89_talker")]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.06, 0.215, 0.308)
-character = ExtResource("92_club_stall")
+character = ExtResource("93_club_stall")
 earshot = 0.6
 idle_gap = Vector2(70, 160)
 
@@ -2511,7 +2527,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.045, 0.12, 0.308)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stall"
 prompt = "Knock"
 
@@ -2520,7 +2536,7 @@ shape = SubResource("BoxShape3D_123")
 
 [node name="Knock" type="AudioStreamPlayer3D" parent="Stall"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.045, 0.12, 0.308)
-stream = ExtResource("93_small_knock")
+stream = ExtResource("94_small_knock")
 volume_db = -8.0
 unit_size = 0.5
 max_db = -6.0
@@ -2528,11 +2544,11 @@ bus = &"Effects"
 
 [node name="Booth" type="Node3D" parent="." node_paths=PackedStringArray("queue")]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, 0.352, 0.15, -0.985)
-script = ExtResource("94_club_booth")
+script = ExtResource("95_club_booth")
 queue = NodePath("../Queue")
 
 [node name="Stand" type="MeshInstance3D" parent="Booth"]
-mesh = ExtResource("95_club_screen")
+mesh = ExtResource("96_club_screen")
 cast_shadow = 0
 gi_mode = 0
 
@@ -2548,7 +2564,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.085, 0.004)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_booth"
 prompt = "Choose a song"
 
@@ -2557,7 +2573,7 @@ shape = SubResource("BoxShape3D_125")
 
 [node name="LeanIn" type="Node3D" parent="Booth" node_paths=PackedStringArray("interactable")]
 transform = Transform3D(1, -0, 0, 0, 0.970296, 0.241922, -0, -0.241922, 0.970296, 0, 0.145, 0.129)
-script = ExtResource("96_lean_in")
+script = ExtResource("97_lean_in")
 interactable = NodePath("../Use")
 fov = 40.0
 hint = "[Mouse]  Point, click and scroll        [Keys]  Type        [Alt] [Left]  Back one page        [Esc]  Step back"
@@ -2577,13 +2593,13 @@ size = Vector2i(2480, 1080)
 render_target_update_mode = 0
 
 [node name="View" type="Control" parent="Booth/Desk"]
-script = ExtResource("97_club_desk")
+script = ExtResource("98_club_desk")
 offset_right = 2480.0
 offset_bottom = 1080.0
 
 [node name="Seat1" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, -0.492, 0, 1.198)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A sardine tin, reupholstered. There is still a hint of the sea.", "The lid is rolled up behind you like a very small wave.", "From here one can see everybody pretend not to look at each other."])
 
 [node name="Use" type="Area3D" parent="Seat1"]
@@ -2591,7 +2607,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0575, -0.005)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_1"
 prompt = "Sit in the sardine tin"
 
@@ -2599,7 +2615,7 @@ prompt = "Sit in the sardine tin"
 shape = SubResource("BoxShape3D_126")
 
 [node name="Seat" type="Node3D" parent="Seat1" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2615,7 +2631,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.024, 0.004, 0.1)
 
 [node name="Seat2" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, -0.348, 0, 1.198)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A sardine tin, reupholstered. There is still a hint of the sea.", "The lid is rolled up behind you like a very small wave.", "From here one can see everybody pretend not to look at each other."])
 
 [node name="Use" type="Area3D" parent="Seat2"]
@@ -2623,7 +2639,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0575, -0.005)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_2"
 prompt = "Sit in the sardine tin"
 
@@ -2631,7 +2647,7 @@ prompt = "Sit in the sardine tin"
 shape = SubResource("BoxShape3D_127")
 
 [node name="Seat" type="Node3D" parent="Seat2" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2647,7 +2663,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.024, 0.004, 0.1)
 
 [node name="Seat3" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, 0.188, 0, 1.198)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A sardine tin, reupholstered. There is still a hint of the sea.", "The lid is rolled up behind you like a very small wave.", "From here one can see everybody pretend not to look at each other."])
 
 [node name="Use" type="Area3D" parent="Seat3"]
@@ -2655,7 +2671,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0575, -0.005)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_3"
 prompt = "Sit in the sardine tin"
 
@@ -2663,7 +2679,7 @@ prompt = "Sit in the sardine tin"
 shape = SubResource("BoxShape3D_128")
 
 [node name="Seat" type="Node3D" parent="Seat3" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2679,7 +2695,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.024, 0.004, 0.1)
 
 [node name="Seat4" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, 0.332, 0, 1.198)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A sardine tin, reupholstered. There is still a hint of the sea.", "The lid is rolled up behind you like a very small wave.", "From here one can see everybody pretend not to look at each other."])
 
 [node name="Use" type="Area3D" parent="Seat4"]
@@ -2687,7 +2703,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0575, -0.005)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_4"
 prompt = "Sit in the sardine tin"
 
@@ -2695,7 +2711,7 @@ prompt = "Sit in the sardine tin"
 shape = SubResource("BoxShape3D_129")
 
 [node name="Seat" type="Node3D" parent="Seat4" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2711,7 +2727,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.024, 0.004, 0.1)
 
 [node name="Seat5" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, -0.66, 0.44, 0.967)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["An actual bean. It has been sat in by better mice than you.", "The bean takes your shape, and keeps its opinion to itself.", "It is very hard to leave a bean."])
 
 [node name="Use" type="Area3D" parent="Seat5"]
@@ -2719,7 +2735,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0625, -0.01)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_5"
 prompt = "Sink into the bean"
 
@@ -2727,7 +2743,7 @@ prompt = "Sink into the bean"
 shape = SubResource("BoxShape3D_130")
 
 [node name="Seat" type="Node3D" parent="Seat5" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2743,7 +2759,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.09, 0.004, -0.004)
 
 [node name="Seat6" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, -0.02, 0.44, 0.967)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["An actual bean. It has been sat in by better mice than you.", "The bean takes your shape, and keeps its opinion to itself.", "It is very hard to leave a bean."])
 
 [node name="Use" type="Area3D" parent="Seat6"]
@@ -2751,7 +2767,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0625, -0.01)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_6"
 prompt = "Sink into the bean"
 
@@ -2759,7 +2775,7 @@ prompt = "Sink into the bean"
 shape = SubResource("BoxShape3D_131")
 
 [node name="Seat" type="Node3D" parent="Seat6" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2775,7 +2791,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.09, 0.004, -0.004)
 
 [node name="Seat7" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, -1.412, 0.44, -0.386)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A teacup with a bite taken out of it. The best table in the house.", "Box seats. The box is porcelain.", "From up here the dance floor looks almost organized."])
 
 [node name="Use" type="Area3D" parent="Seat7"]
@@ -2783,7 +2799,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.06, -0.02)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_7"
 prompt = "Sit in the teacup"
 
@@ -2791,7 +2807,7 @@ prompt = "Sit in the teacup"
 shape = SubResource("BoxShape3D_132")
 
 [node name="Seat" type="Node3D" parent="Seat7" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2807,7 +2823,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.06, 0.004, 0.09)
 
 [node name="Seat8" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, -1.412, 0.44, -0.294)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A teacup with a bite taken out of it. The best table in the house.", "Box seats. The box is porcelain.", "From up here the dance floor looks almost organized."])
 
 [node name="Use" type="Area3D" parent="Seat8"]
@@ -2815,7 +2831,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.06, -0.02)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_8"
 prompt = "Sit in the teacup"
 
@@ -2823,7 +2839,7 @@ prompt = "Sit in the teacup"
 shape = SubResource("BoxShape3D_133")
 
 [node name="Seat" type="Node3D" parent="Seat8" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2839,7 +2855,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.06, 0.004, 0.09)
 
 [node name="Seat9" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, -1.412, 0.44, 0.234)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A teacup with a bite taken out of it. The best table in the house.", "Box seats. The box is porcelain.", "From up here the dance floor looks almost organized."])
 
 [node name="Use" type="Area3D" parent="Seat9"]
@@ -2847,7 +2863,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.06, -0.02)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_9"
 prompt = "Sit in the teacup"
 
@@ -2855,7 +2871,7 @@ prompt = "Sit in the teacup"
 shape = SubResource("BoxShape3D_134")
 
 [node name="Seat" type="Node3D" parent="Seat9" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2871,7 +2887,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.06, 0.004, 0.09)
 
 [node name="Seat10" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, -1.412, 0.44, 0.326)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["A teacup with a bite taken out of it. The best table in the house.", "Box seats. The box is porcelain.", "From up here the dance floor looks almost organized."])
 
 [node name="Use" type="Area3D" parent="Seat10"]
@@ -2879,7 +2895,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.06, -0.02)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_10"
 prompt = "Sit in the teacup"
 
@@ -2887,7 +2903,7 @@ prompt = "Sit in the teacup"
 shape = SubResource("BoxShape3D_135")
 
 [node name="Seat" type="Node3D" parent="Seat10" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2903,7 +2919,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.06, 0.004, 0.09)
 
 [node name="Seat11" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, -2.27, 0.115, -0.62)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["Inside the glass, the music is only a heartbeat somebody else is having.", "The earth glows a little. It has been told not to.", "Whoever buried this jar forgot what for. This, probably."])
 
 [node name="Use" type="Area3D" parent="Seat11"]
@@ -2911,7 +2927,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0225, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_11"
 prompt = "Sit on the cushion"
 
@@ -2919,7 +2935,7 @@ prompt = "Sit on the cushion"
 shape = SubResource("BoxShape3D_136")
 
 [node name="Seat" type="Node3D" parent="Seat11" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2936,7 +2952,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, 0.13)
 
 [node name="Seat12" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -2.07, 0.115, -0.79)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["Inside the glass, the music is only a heartbeat somebody else is having.", "The earth glows a little. It has been told not to.", "Whoever buried this jar forgot what for. This, probably."])
 
 [node name="Use" type="Area3D" parent="Seat12"]
@@ -2944,7 +2960,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0225, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_12"
 prompt = "Sit on the cushion"
 
@@ -2952,7 +2968,7 @@ prompt = "Sit on the cushion"
 shape = SubResource("BoxShape3D_137")
 
 [node name="Seat" type="Node3D" parent="Seat12" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -2969,7 +2985,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.1, 0.004, 0.03)
 
 [node name="Seat13" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, -0, -0, -0, -1, -2.07, 0.115, -0.45)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["Inside the glass, the music is only a heartbeat somebody else is having.", "The earth glows a little. It has been told not to.", "Whoever buried this jar forgot what for. This, probably."])
 
 [node name="Use" type="Area3D" parent="Seat13"]
@@ -2977,7 +2993,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0225, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_seat_13"
 prompt = "Sit on the cushion"
 
@@ -2985,7 +3001,7 @@ prompt = "Sit on the cushion"
 shape = SubResource("BoxShape3D_138")
 
 [node name="Seat" type="Node3D" parent="Seat13" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3002,7 +3018,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1, 0.004, 0.03)
 
 [node name="Stool1" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, 1.15, 0, -0.5)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["The regulars nod. You are a regular now.", "A stool that does not wobble. In here, that is a luxury.", "Elbows on the dominoes. Do not finish the row."])
 
 [node name="Use" type="Area3D" parent="Stool1"]
@@ -3010,7 +3026,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.041, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stool_1"
 prompt = "Sit at the bar"
 
@@ -3018,7 +3034,7 @@ prompt = "Sit at the bar"
 shape = SubResource("BoxShape3D_139")
 
 [node name="Seat" type="Node3D" parent="Stool1" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3034,7 +3050,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, -0.075)
 
 [node name="Stool2" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, 1.15, 0, -0.33)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["The regulars nod. You are a regular now.", "A stool that does not wobble. In here, that is a luxury.", "Elbows on the dominoes. Do not finish the row."])
 
 [node name="Use" type="Area3D" parent="Stool2"]
@@ -3042,7 +3058,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.041, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stool_2"
 prompt = "Sit at the bar"
 
@@ -3050,7 +3066,7 @@ prompt = "Sit at the bar"
 shape = SubResource("BoxShape3D_140")
 
 [node name="Seat" type="Node3D" parent="Stool2" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3066,7 +3082,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, -0.075)
 
 [node name="Stool3" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, 1.15, 0, -0.1)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["The regulars nod. You are a regular now.", "A stool that does not wobble. In here, that is a luxury.", "Elbows on the dominoes. Do not finish the row."])
 
 [node name="Use" type="Area3D" parent="Stool3"]
@@ -3074,7 +3090,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.041, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stool_3"
 prompt = "Sit at the bar"
 
@@ -3082,7 +3098,7 @@ prompt = "Sit at the bar"
 shape = SubResource("BoxShape3D_141")
 
 [node name="Seat" type="Node3D" parent="Stool3" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3098,7 +3114,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, -0.075)
 
 [node name="Stool4" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, 1.15, 0, 0.225)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["The regulars nod. You are a regular now.", "A stool that does not wobble. In here, that is a luxury.", "Elbows on the dominoes. Do not finish the row."])
 
 [node name="Use" type="Area3D" parent="Stool4"]
@@ -3106,7 +3122,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.041, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stool_4"
 prompt = "Sit at the bar"
 
@@ -3114,7 +3130,7 @@ prompt = "Sit at the bar"
 shape = SubResource("BoxShape3D_142")
 
 [node name="Seat" type="Node3D" parent="Stool4" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3130,7 +3146,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, -0.075)
 
 [node name="Stool5" type="Node3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, -0, -1, 0, 0, 1.15, 0, 0.5)
-script = ExtResource("99_plain_seat")
+script = ExtResource("100_plain_seat")
 lines = Array[String](["The regulars nod. You are a regular now.", "A stool that does not wobble. In here, that is a luxury.", "Elbows on the dominoes. Do not finish the row."])
 
 [node name="Use" type="Area3D" parent="Stool5"]
@@ -3138,7 +3154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.041, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_stool_5"
 prompt = "Sit at the bar"
 
@@ -3146,7 +3162,7 @@ prompt = "Sit at the bar"
 shape = SubResource("BoxShape3D_143")
 
 [node name="Seat" type="Node3D" parent="Stool5" node_paths=PackedStringArray("eye", "exit", "interactable")]
-script = ExtResource("98_seat")
+script = ExtResource("99_seat")
 eye = NodePath("../Eye")
 exit = NodePath("../Exit")
 interactable = NodePath("../Use")
@@ -3163,21 +3179,21 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.004, -0.075)
 [node name="Bar" type="Node3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.3, 0, 0)
-script = ExtResource("100_club_bar")
+script = ExtResource("101_club_bar")
 
 [node name="Keeper" type="Node3D" parent="Bar"]
 
 [node name="Mouse" type="MeshInstance3D" parent="Bar/Keeper"]
 transform = Transform3D(0, -0, -0.138, 0, 0.138, -0, 0.138, 0, 0, 1.12, 0, 0.03)
-mesh = ExtResource("101_mouse_barkee")
-script = ExtResource("44_club_mouse")
+mesh = ExtResource("102_mouse_barkee")
+script = ExtResource("45_club_mouse")
 dance = 5
 stands_firm = true
 notices = 0.7
 
-[node name="Talker" parent="Bar/Keeper" instance=ExtResource("88_talker")]
+[node name="Talker" parent="Bar/Keeper" instance=ExtResource("89_talker")]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 1.112, 0.16, 0.03)
-character = ExtResource("102_club_barkeep")
+character = ExtResource("103_club_barkeep")
 earshot = 0.8
 idle_gap = Vector2(45, 110)
 
@@ -3186,7 +3202,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 1.112, 0.15, 0.03)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_barkeep"
 prompt = "Ask for a beer"
 
@@ -3198,7 +3214,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 1.0085, 0.155, 0.075)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_barrel"
 prompt = "Pour yourself a beer"
 
@@ -3206,11 +3222,11 @@ prompt = "Pour yourself a beer"
 shape = SubResource("BoxShape3D_145")
 
 [node name="Cap" type="Area3D" parent="Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.979, 0.11, -0.18)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.977, 0.114, -0.18)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_joints"
 prompt = "Take a joint"
 
@@ -3222,7 +3238,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.96, 0.112, 0.01)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_mug"
 prompt = "Take the mug"
 
@@ -3234,7 +3250,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.975, 0.118, 0.345)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_pipe"
 prompt = "Take the pipe"
 
@@ -3244,59 +3260,154 @@ shape = SubResource("BoxShape3D_148")
 [node name="MugHome" type="Node3D" parent="Bar" node_paths=PackedStringArray("item", "interactable")]
 unique_name_in_owner = true
 transform = Transform3D(0.051622, -0, -0.073724, 0, 0.09, -0, 0.073724, 0, 0.051622, 0.96, 0.1008, 0.01)
-script = ExtResource("103_item_home")
+script = ExtResource("104_item_home")
 item = NodePath("Tankard")
 interactable = NodePath("../MugSpot")
 
-[node name="Tankard" parent="Bar/MugHome" instance=ExtResource("104_tankard")]
+[node name="Tankard" parent="Bar/MugHome" instance=ExtResource("105_tankard")]
 
 [node name="JointHome" type="Node3D" parent="Bar" node_paths=PackedStringArray("item")]
 unique_name_in_owner = true
-transform = Transform3D(0.030782, 0, 0.084572, 0, 0.09, -0, -0.084572, 0, 0.030782, 0.979, 0.1055, -0.18)
-script = ExtResource("103_item_home")
+transform = Transform3D(0, -0, -0.09, 0, 0.09, -0, 0.09, 0, 0, 0.9755, 0.109, -0.18)
+script = ExtResource("104_item_home")
 item = NodePath("Joint")
 
-[node name="Joint" parent="Bar/JointHome" instance=ExtResource("105_joint")]
+[node name="Joint" parent="Bar/JointHome" instance=ExtResource("106_joint")]
 
 [node name="PipeHome" type="Node3D" parent="Bar" node_paths=PackedStringArray("item", "interactable")]
 unique_name_in_owner = true
 transform = Transform3D(0.088033, 0.002604, 0.01853, 0, 0.089124, -0.012526, -0.018712, 0.012252, 0.087177, 0.99, 0.118, 0.364)
-script = ExtResource("103_item_home")
+script = ExtResource("104_item_home")
 item = NodePath("LongPipe")
 interactable = NodePath("../PipeSpot")
 
-[node name="LongPipe" parent="Bar/PipeHome" instance=ExtResource("107_long_pipe")]
-weed = ExtResource("106_widows_plum")
+[node name="LongPipe" parent="Bar/PipeHome" instance=ExtResource("108_long_pipe")]
+weed = ExtResource("107_widows_plum")
 
 [node name="BlissHome" type="Node3D" parent="Bar" node_paths=PackedStringArray("item")]
 unique_name_in_owner = true
 transform = Transform3D(0.135, 0, 0, 0, 0.135, -0, -0, 0, 0.135, 0.96, 0.1003, 0.2)
-script = ExtResource("103_item_home")
+script = ExtResource("104_item_home")
 item = NodePath("BlissGlass")
 
-[node name="BlissGlass" parent="Bar/BlissHome" instance=ExtResource("108_bliss_glass")]
+[node name="BlissGlass" parent="Bar/BlissHome" instance=ExtResource("109_bliss_glass")]
+
+[node name="Roller" type="Node3D" parent="Bar"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 1, 0.1003, -0.18)
+script = ExtResource("110_club_roller")
+paper = ExtResource("111_mousecup_rol")
+rolled = ExtResource("112_mousecup_rol")
+
+[node name="Tray" type="MeshInstance3D" parent="Bar/Roller"]
+mesh = ExtResource("113_club_tray")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joints" type="Node3D" parent="Bar/Roller"]
+unique_name_in_owner = true
+
+[node name="Joint1" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, -0.0231)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint2" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, -0.0165)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint3" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, -0.0099)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint4" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, -0.0033)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint5" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, 0.0033)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint6" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, 0.0099)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint7" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, 0.0165)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Joint8" type="MeshInstance3D" parent="Bar/Roller/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0247, 0.0088, 0.0231)
+mesh = ExtResource("114_club_joint")
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Flying" type="MeshInstance3D" parent="Bar/Roller"]
+unique_name_in_owner = true
+mesh = ExtResource("114_club_joint")
+visible = false
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Mouse" type="MeshInstance3D" parent="Bar/Roller"]
+transform = Transform3D(0, -0, -0.138, 0, 0.138, -0, 0.138, 0, 0, 0.062, -0.0403, 0)
+mesh = ExtResource("115_mouse_roller")
+script = ExtResource("45_club_mouse")
+dance = 20
+stands_firm = true
+notices = 0
+
+[node name="Talker" parent="Bar/Roller" instance=ExtResource("89_talker")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.055, 0.1, 0)
+character = ExtResource("116_club_roller")
+earshot = 0.8
+idle_gap = Vector2(70, 150)
+
+[node name="Interactable" type="Area3D" parent="Bar/Roller"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.06, 0.05, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("77_interactable")
+id = &"club_roller"
+prompt = "Watch the master at work"
+
+[node name="Shape" type="CollisionShape3D" parent="Bar/Roller/Interactable"]
+shape = SubResource("BoxShape3D_149")
 
 [node name="Bliss" type="Node3D" parent="Bar" node_paths=PackedStringArray("glass_home", "interactable", "morsel")]
 transform = Transform3D(0, -0, -0.17, 0, 0.17, -0, 0.17, 0, 0, 0.966, 0.1003, 0.234)
-script = ExtResource("109_bliss_dose")
+script = ExtResource("117_bliss_dose")
 glass_home = NodePath("../BlissHome")
-trip = ExtResource("110_bliss_bombs")
+trip = ExtResource("118_bliss_bombs")
 interactable = NodePath("Use")
 morsel = NodePath("Tablet")
 
 [node name="Bowl" type="MeshInstance3D" parent="Bar/Bliss"]
-mesh = ExtResource("111_bliss_bowl")
+mesh = ExtResource("119_bliss_bowl")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Pile" type="MeshInstance3D" parent="Bar/Bliss"]
-mesh = ExtResource("112_bliss_pile")
+mesh = ExtResource("120_bliss_pile")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Tablet" type="MeshInstance3D" parent="Bar/Bliss"]
 transform = Transform3D(1, -0, 0, 0, 0.173648, 0.984808, -0, -0.984808, 0.173648, -0.02, 0.045, 0.02)
-mesh = ExtResource("113_bliss_star")
+mesh = ExtResource("121_bliss_star")
 cast_shadow = 0
 gi_mode = 0
 
@@ -3305,20 +3416,20 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.1, 0.05, 0.02)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("76_interactable")
+script = ExtResource("77_interactable")
 id = &"club_bliss"
 prompt = "Drop a Bliss Bomb into the water"
 
 [node name="Shape" type="CollisionShape3D" parent="Bar/Bliss/Use"]
-shape = SubResource("BoxShape3D_149")
+shape = SubResource("BoxShape3D_150")
 
 [node name="Sound" type="AudioStreamPlayer" parent="Bar/Bliss"]
-stream = ExtResource("114_bliss_plop")
+stream = ExtResource("122_bliss_plop")
 volume_db = -9.0
 bus = &"Effects"
 
 [node name="Fizz" type="AudioStreamPlayer3D" parent="Bar/Bliss"]
-stream = ExtResource("115_bliss_fizz")
+stream = ExtResource("123_bliss_fizz")
 unit_size = 0.5
 volume_db = -6.0
 max_db = -3.0
@@ -3331,10 +3442,10 @@ transform = Transform3D(-0.051622, -0, -0.073724, 0, 0.09, -0, 0.073724, -0, -0.
 [node name="Tap" type="Node3D" parent="Bar"]
 unique_name_in_owner = true
 transform = Transform3D(0, -0, -0.125, 0, 0.125, -0, 0.125, 0, 0, 0.9675, 0.1315, 0.075)
-script = ExtResource("116_beer_tap")
+script = ExtResource("124_beer_tap")
 
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap"]
-mesh = ExtResource("117_keg_tap")
+mesh = ExtResource("125_keg_tap")
 cast_shadow = 0
 gi_mode = 0
 
@@ -3343,7 +3454,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.022, 0.12)
 
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap/Handle"]
-mesh = ExtResource("118_keg_handle")
+mesh = ExtResource("126_keg_handle")
 cast_shadow = 0
 gi_mode = 0
 
@@ -3357,8 +3468,8 @@ unique_name_in_owner = true
 [node name="Mesh" type="MeshInstance3D" parent="Bar/Tap/Spout/Stream"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, -0.5, 0)
 cast_shadow = 0
-material_override = SubResource("ShaderMaterial_150")
-mesh = SubResource("CylinderMesh_151")
+material_override = SubResource("ShaderMaterial_151")
+mesh = SubResource("CylinderMesh_152")
 
 [node name="Drip" type="Node3D" parent="Bar/Tap/Spout"]
 unique_name_in_owner = true
@@ -3366,7 +3477,7 @@ unique_name_in_owner = true
 [node name="Part" type="MeshInstance3D" parent="Bar/Tap/Spout/Drip"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0, 0)
 cast_shadow = 0
-mesh = SubResource("SphereMesh_153")
+mesh = SubResource("SphereMesh_154")
 
 [node name="Splash" type="GPUParticles3D" parent="Bar/Tap/Spout"]
 unique_name_in_owner = true
@@ -3376,12 +3487,12 @@ amount = 22
 lifetime = 0.38
 local_coords = true
 cast_shadow = 0
-process_material = SubResource("ParticleProcessMaterial_154")
-draw_pass_1 = SubResource("SphereMesh_156")
+process_material = SubResource("ParticleProcessMaterial_155")
+draw_pass_1 = SubResource("SphereMesh_157")
 
 [node name="PourSound" type="AudioStreamPlayer3D" parent="Bar/Tap"]
 unique_name_in_owner = true
-stream = ExtResource("120_beer_pour")
+stream = ExtResource("128_beer_pour")
 unit_size = 1.0
 volume_db = -4.0
 max_db = 0.0

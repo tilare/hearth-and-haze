@@ -16,7 +16,6 @@
 [ext_resource type="Resource" path="res://pipeweed/widows_plum.tres" id="4_oiwk7"]
 [ext_resource type="Resource" path="res://pipeweed/emberleaf.tres" id="5_ryltm"]
 [ext_resource type="Resource" path="res://pipeweed/mossback.tres" id="6_og0gj"]
-[ext_resource type="Shader" path="res://materials/tinted.gdshader" id="10_7jd8s"]
 [ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="14_5tred"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="14_pfhjq"]
 [ext_resource type="Script" path="res://interaction/item_home.gd" id="15_g2w2u"]
@@ -24,42 +23,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/pipe_pack.wav" id="18_ruhhh"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/bump_glass.wav" id="snd_bump_glass"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rnkk0"]
-render_priority = 0
-shader = ExtResource("10_7jd8s")
-shader_parameter/albedo = Color(0.18431373, 0.62352943, 0.5921569, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(0.18431373, 0.62352943, 0.5921569, 1)
-shader_parameter/emission_energy = 0.12
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_konv2"]
-render_priority = 0
-shader = ExtResource("10_7jd8s")
-shader_parameter/albedo = Color(0.49019608, 0.24705882, 0.5254902, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(0.49019608, 0.24705882, 0.5254902, 1)
-shader_parameter/emission_energy = 0.12
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7m27"]
-render_priority = 0
-shader = ExtResource("10_7jd8s")
-shader_parameter/albedo = Color(0.8509804, 0.5803922, 0.24705882, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(0.8509804, 0.5803922, 0.24705882, 1)
-shader_parameter/emission_energy = 0.12
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vkaf6"]
-render_priority = 0
-shader = ExtResource("10_7jd8s")
-shader_parameter/albedo = Color(0.36862746, 0.54901963, 0.34117648, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/emission = Color(0.36862746, 0.54901963, 0.34117648, 1)
-shader_parameter/emission_energy = 0.12
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ym2hj"]
 size = Vector3(0.86, 1, 0.42)
@@ -95,7 +58,6 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -0.1)
 
 [node name="Weed" type="MeshInstance3D" parent="Visual/Jars/Jar" unique_id=1555818908]
-material_override = SubResource("ShaderMaterial_rnkk0")
 mesh = ExtResource("made_pipe_weed_1")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/Jar" unique_id=1017029544]
@@ -109,7 +71,6 @@ mesh = ExtResource("made_pipe_cork_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, -0.1)
 
 [node name="Weed" type="MeshInstance3D" parent="Visual/Jars/Jar2" unique_id=7861404]
-material_override = SubResource("ShaderMaterial_konv2")
 mesh = ExtResource("made_pipe_weed_2")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/Jar2" unique_id=801308256]
@@ -123,7 +84,6 @@ mesh = ExtResource("made_pipe_cork_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -0.1)
 
 [node name="Weed" type="MeshInstance3D" parent="Visual/Jars/Jar3" unique_id=1719118023]
-material_override = SubResource("ShaderMaterial_c7m27")
 mesh = ExtResource("made_pipe_weed_3")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/Jar3" unique_id=269576922]
@@ -137,7 +97,6 @@ mesh = ExtResource("made_pipe_cork_3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -0.1)
 
 [node name="Weed" type="MeshInstance3D" parent="Visual/Jars/Jar4" unique_id=143753883]
-material_override = SubResource("ShaderMaterial_vkaf6")
 mesh = ExtResource("made_pipe_weed_4")
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/Jar4" unique_id=1890053803]

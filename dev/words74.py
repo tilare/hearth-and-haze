@@ -26,12 +26,16 @@ write('club_dj','DJ Whiskers','1, 0.82, 0.55','reflection',1.75,-12,8.0,.3,{
  'idle':['Make some noise! Quieter than that. There is a cat.','This next one goes out to whoever owns the broom.','Is everybody here? Nobody count.','Hands up! Both kinds!']})
 write('club_barkeep','The Barkeep','0.95, 0.86, 0.68','raven',1.45,-8,6.5,0,{
  'beer':['One acorn stout. It has been in there since October.','Here. The foam is mostly foam.','On the house. The house is downstairs and does not know.','Pint of the brown. There is only the brown.','That is a small beer. Relatively speaking, it is enormous.'],
- 'joint':['Take one. They grow back.','Hand rolled. I have very small hands.','Those are the mild ones. I have been told. By people who then sat down.'],
  'pipe':['Careful, that one is older than the barrel.','Bring it back. It lives on the cork.','Smoke rings go toward the lights, please. They like it.'],
  'bliss':['Fizzers. One glass, one fizzer. The toad ones are not made of toad. I asked.','Sip it. Then go and stand near something warm. That will be everything.','The shape does nothing. The arguments about the shape have been terrible.','Bring the glass back when you love it less.'],
  'full':['You have one. I admire the ambition.','That one is still full. Drink, then talk.'],
  'chat':['The bottles? Colored water, mostly. One is not. I lost track.','Thirty years behind this counter. It is made of dominoes. I am waiting for the obvious.','I water the plants with what is left. We have no plants any more.','The one with the hat like a lampshade? That is a lampshade.','You can take it to the sofa. Do not take it to the beans.','Tips are in buttons. The floor is paid off by spring.'],
  'idle':['Last orders! No. I just like saying it.','Same again for the frog.','If anybody has lost a tail, it is behind the bar.']})
+write('club_roller','Twiddle','0.72, 0.92, 0.66','raven',1.6,-10,6.2,0,{
+ 'joint':['Fresh. Still warm from my thinking about it.','Left end in the mouth. The other left.','That one I am proud of. Go on.','Take it. I get lonely when the tray is full.','Hand rolled. I have very small hands.','Mild. I have been told. By somebody who then sat down.'],
+ 'none':['One moment. Art. One moment.','The tray is empty. This has never happened. I am rolling. I am rolling!'],
+ 'chat':['Tuck, roll, lick, twist. That is also how I was raised.','Four thousand and six. No. Four thousand and seven.','I was a watchmaker. This is the same, but people come back happier.','The one behind my ear? That is for later. It has been later for years.','Nobody asked me to stop, so.','The trick is not to sneeze. I have sneezed. We do not speak of March.','The green shade is for the light. And for the look.'],
+ 'idle':['Tuck. Roll. Lick. Twist.','That one came out slightly philosophical.','Eight on the tray. Nobody breathe.']})
 write('club_cloak','The Cloakroom','0.78, 0.88, 0.95','raven',1.3,-10,4.6,0,{
  'chat':['Coat? No. You need that. It is most of you.','I look after the coats. The coats look after me.','Number seven. You are always number seven. There is only one ticket.','I am not asleep. I am checking my eyelids for moths.','Somebody handed in a hat last winter. There was somebody in it.','Take your time. I have been taking mine for years.','You can leave the beard here. It will be safe. It will be warm.'],
  'idle':['Mmh. Two coats. Three coats. Sheep.','No running in the cloakroom. No reason. I just heard it once.']})
