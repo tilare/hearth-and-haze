@@ -1,41 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__telescope/028.res" id="round_028"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/telescope_stand.res" id="made_telescope_stand"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/telescope_barrel.res" id="made_telescope_barrel"]
 [ext_resource type="Script" path="res://props/telescope.gd" id="1_v0kfe"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="2_4x2ql"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="3_nl4es"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="4_ps0io"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="5_g3gm3"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="6_ljkn0"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="7_yacgi"]
 [ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="8_3fcrq"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="9_gsv1l"]
 [ext_resource type="Script" path="res://interaction/lean_in.gd" id="10_mxlgp"]
@@ -64,153 +31,14 @@ script = ExtResource("1_v0kfe")
 [node name="Visual" type="Node3D" parent="." unique_id=287304950]
 
 [node name="Leg" type="MeshInstance3D" parent="Visual" unique_id=2080759593]
-transform = Transform3D(1, 0, 0, 0, 0.31353903, -0.9495753, 0, 0.9495753, 0.31353903, 0, 0.53, 0.22500001)
-material_override = ExtResource("2_4x2ql")
-mesh = ExtResource("round_000")
-
-[node name="Foot" type="MeshInstance3D" parent="Visual" unique_id=1527002928]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0.02, 0.4)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_001")
-
-[node name="Brace" type="MeshInstance3D" parent="Visual" unique_id=871849763]
-transform = Transform3D(-1, 0, 0, 0, 0.99607265, 0.088539705, 0, 0.088539705, -0.99607265, 0, 0.51, 0.1125)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_002")
-
-[node name="Leg2" type="MeshInstance3D" parent="Visual" unique_id=2112848564]
-transform = Transform3D(-0.50000006, 0.8223564, 0.27153274, 0, 0.31353903, -0.9495753, -0.86602545, -0.4747877, -0.15676951, 0.19485572, 0.53, -0.112500004)
-material_override = ExtResource("2_4x2ql")
-mesh = ExtResource("round_003")
-
-[node name="Foot2" type="MeshInstance3D" parent="Visual" unique_id=1620860955]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0.34641016, 0.02, -0.2)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_004")
-
-[node name="Brace2" type="MeshInstance3D" parent="Visual" unique_id=1981721053]
-transform = Transform3D(0.5, 0.076677635, -0.8626242, 0, 0.99607265, 0.088539705, 0.8660254, -0.044269852, 0.49803632, 0.09742786, 0.51, -0.05625)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_005")
-
-[node name="Leg3" type="MeshInstance3D" parent="Visual" unique_id=1024536779]
-transform = Transform3D(-0.50000006, -0.8223564, -0.27153274, 0, 0.31353903, -0.9495753, 0.86602545, -0.4747877, -0.15676951, -0.19485572, 0.53, -0.112500004)
-material_override = ExtResource("2_4x2ql")
-mesh = ExtResource("round_006")
-
-[node name="Foot3" type="MeshInstance3D" parent="Visual" unique_id=1012684190]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -0.34641016, 0.02, -0.2)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_007")
-
-[node name="Brace3" type="MeshInstance3D" parent="Visual" unique_id=271498700]
-transform = Transform3D(0.5, -0.076677635, 0.8626242, 0, 0.99607265, 0.088539705, -0.8660254, -0.044269852, 0.49803632, -0.09742786, 0.51, -0.05625)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_008")
-
-[node name="Head" type="MeshInstance3D" parent="Visual" unique_id=85775154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_009")
-
-[node name="Post" type="MeshInstance3D" parent="Visual" unique_id=568916902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_010")
+mesh = ExtResource("made_telescope_stand")
 
 [node name="Barrel" type="Node3D" parent="Visual" unique_id=914337578]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27, 0)
 
-[node name="Joint" type="MeshInstance3D" parent="Visual/Barrel" unique_id=784787090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_011")
-
 [node name="Tube" type="MeshInstance3D" parent="Visual/Barrel" unique_id=894135076]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.51)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_012")
-
-[node name="Ring" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1055158119]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.62)
-material_override = ExtResource("4_ps0io")
-mesh = ExtResource("round_013")
-
-[node name="Tube2" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1294537641]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.27)
-material_override = ExtResource("5_g3gm3")
-mesh = ExtResource("round_014")
-
-[node name="Ring2" type="MeshInstance3D" parent="Visual/Barrel" unique_id=98883875]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.41)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_015")
-
-[node name="Tube3" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1803904812]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.05)
-material_override = ExtResource("6_ljkn0")
-mesh = ExtResource("round_016")
-
-[node name="Ring3" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1722766228]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.13)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_017")
-
-[node name="Ring4" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1182858786]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_018")
-
-[node name="Tube4" type="MeshInstance3D" parent="Visual/Barrel" unique_id=193170481]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.48)
-material_override = ExtResource("6_ljkn0")
-mesh = ExtResource("round_019")
-
-[node name="Ring5" type="MeshInstance3D" parent="Visual/Barrel" unique_id=897237960]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.23)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_020")
-
-[node name="Ring6" type="MeshInstance3D" parent="Visual/Barrel" unique_id=763840480]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.74)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_021")
-
-[node name="Ring7" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1820045529]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.772)
-material_override = ExtResource("4_ps0io")
-mesh = ExtResource("round_022")
-
-[node name="Ring8" type="MeshInstance3D" parent="Visual/Barrel" unique_id=500302298]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.5)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_023")
-
-[node name="Finder" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1169068207]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.066, 0.075, -0.02)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_024")
-
-[node name="Knob" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1953376254]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.07, 0, -0.3)
-material_override = ExtResource("3_nl4es")
-mesh = ExtResource("round_025")
-
-[node name="Star" type="MeshInstance3D" parent="Visual/Barrel" unique_id=961618722]
-transform = Transform3D(0.70710677, -0.70710677, 0, -3.090862e-08, -3.090862e-08, 1, -0.70710677, -0.70710677, -4.371139e-08, 0.027846172, 0.07872002, 0.3)
-material_override = ExtResource("7_yacgi")
-mesh = ExtResource("round_026")
-
-[node name="Star2" type="MeshInstance3D" parent="Visual/Barrel" unique_id=1796365161]
-transform = Transform3D(0.70710677, -0.70710677, 0, -3.090862e-08, -3.090862e-08, 1, -0.70710677, -0.70710677, -4.371139e-08, -0.047147647, 0.06891552, 0.38)
-material_override = ExtResource("7_yacgi")
-mesh = ExtResource("round_027")
-
-[node name="Star3" type="MeshInstance3D" parent="Visual/Barrel" unique_id=439636927]
-transform = Transform3D(0.70710677, -0.70710677, 0, -3.090862e-08, -3.090862e-08, 1, -0.70710677, -0.70710677, -4.371139e-08, 0.0654078, 0.051904432, 0.6)
-material_override = ExtResource("7_yacgi")
-mesh = ExtResource("round_028")
+mesh = ExtResource("made_telescope_barrel")
 
 [node name="TripHum" parent="Visual/Barrel" unique_id=507237781 instance=ExtResource("8_3fcrq")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0.8)

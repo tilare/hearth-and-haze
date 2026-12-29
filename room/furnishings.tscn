@@ -1,5 +1,18 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/portrait_oil.res" id="made_portrait_oil"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/portrait.res" id="made_portrait"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/clock_face.res" id="made_clock_face"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/clock.res" id="made_clock"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ladder.res" id="made_ladder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/moon_phases.res" id="made_moon_phases"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_sun.res" id="made_pennant_sun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_moon.res" id="made_pennant_moon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_sun.res" id="made_planet_sun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_clay.res" id="made_planet_clay"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_sea.res" id="made_planet_sea"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_lilac.res" id="made_planet_lilac"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_ringed.res" id="made_planet_ringed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_1.res" id="made_herbs_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_2.res" id="made_herbs_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_3.res" id="made_herbs_3"]
@@ -12,25 +25,14 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/garlic_braid.res" id="made_garlic_braid"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bat_asleep.res" id="made_bat_asleep"]
 [ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/006.res" id="round_006"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/009.res" id="round_009"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/011.res" id="round_011"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/014.res" id="round_014"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/017.res" id="round_017"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/018.res" id="round_018"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/019.res" id="round_019"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/020.res" id="round_020"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/033.res" id="round_033"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/034.res" id="round_034"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/035.res" id="round_035"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/036.res" id="round_036"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/037.res" id="round_037"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="round_040"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/boots.res" id="made_boots"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
@@ -53,15 +55,19 @@ script = ExtResource("27_80cc8")
 follows_time = true
 
 [node name="Ladder" type="MeshInstance3D" parent="." unique_id=1524935950]
-transform = Transform3D(0.999144, 0.0413653, -0.0002863973, -0.0413653, 0.9990482, -0.01384063, -0.0002863973, 0.01384063, 0.9999042, -0.03253846, -0.1975958, -0.01088722)
-mesh = ExtResource("round_006")
+transform = Transform3D(0.317304, 0.041365, 0.947421, 4.406e-07, 0.999048, -0.0436192, -0.948323, 0.013841, 0.317003, -4.76964, 0.0205001, -1.5959)
+mesh = ExtResource("made_ladder")
 
 [node name="Tapestry" type="MeshInstance3D" parent="." unique_id=1184927359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038, 0, -0.092)
 mesh = ExtResource("round_007")
 
 [node name="Portrait" type="MeshInstance3D" parent="." unique_id=368086584]
-mesh = ExtResource("round_008")
+transform = Transform3D(6.11872e-17, 2.35058e-18, -1, -0.0383878, 0.999263, 0, 0.999263, 0.0383878, 6.12323e-17, 4.725, 2.24, 0)
+mesh = ExtResource("made_portrait")
+
+[node name="Oil" type="MeshInstance3D" parent="Portrait"]
+mesh = ExtResource("made_portrait_oil")
 
 [node name="Text" type="Label3D" parent="." unique_id=1951603852 groups=["night_wall"]]
 transform = Transform3D(-4.367917e-08, -1.6779844e-09, -1, -0.03838781, 0.9992629, 0, 0.9992629, 0.03838781, -4.371139e-08, 4.661, 1.7203833, -0.019961664)
@@ -84,7 +90,11 @@ script = ExtResource("27_80cc8")
 follows_time = true
 
 [node name="Clock" type="MeshInstance3D" parent="." unique_id=1844296959]
-mesh = ExtResource("round_009")
+transform = Transform3D(-0.92388, 0, -0.382683, 0, 1, 0, 0.382683, 0, -0.92388, 2.05501, 2.45, 4.96123)
+mesh = ExtResource("made_clock")
+
+[node name="Face" type="MeshInstance3D" parent="Clock"]
+mesh = ExtResource("made_clock_face")
 
 [node name="Text2" type="Label3D" parent="." unique_id=30131276 groups=["night_wall"]]
 transform = Transform3D(-0.9238795, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, -0.9238795, 2.0272653, 2.605, 4.8942513)
@@ -126,8 +136,8 @@ line_spacing = -14.0
 mesh = ExtResource("round_010")
 
 [node name="MoonPhases" type="MeshInstance3D" parent="." unique_id=684408902]
-mesh = ExtResource("round_011")
-
+transform = Transform3D(-0.608761, 0, 0.793353, 0, 1, 0, -0.793353, 0, -0.608761, -4.26824, 2.3, 3.27514)
+mesh = ExtResource("made_moon_phases")
 
 [node name="Curios1" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.25237, 1.6, 3.26296)
@@ -169,10 +179,12 @@ outline_size = 0
 line_spacing = -14.0
 
 [node name="Pennant" type="MeshInstance3D" parent="." unique_id=1270512623]
-mesh = ExtResource("round_016")
+transform = Transform3D(0.936672, 0, 0.350207, 0, 1, 0, -0.350207, 0, 0.936672, -1.88061, 3.05, -5.02993)
+mesh = ExtResource("made_pennant_sun")
 
 [node name="Pennant2" type="MeshInstance3D" parent="." unique_id=175508936]
-mesh = ExtResource("round_017")
+transform = Transform3D(0.93358, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.93358, 1.92444, 3.05, -5.01333)
+mesh = ExtResource("made_pennant_moon")
 
 [node name="Cobweb" type="MeshInstance3D" parent="." unique_id=1300666335 groups=["overhead"]]
 cast_shadow = 0
@@ -287,7 +299,7 @@ mesh = ExtResource("made_bat_asleep")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, -3.35)
 
 [node name="Sun" type="MeshInstance3D" parent="Planets" unique_id=533850488]
-mesh = ExtResource("round_033")
+mesh = ExtResource("made_planet_sun")
 
 [node name="Orbits" type="Node3D" parent="Planets" unique_id=44904631]
 script = ExtResource("43_u72me")
@@ -295,19 +307,19 @@ periods = PackedFloat32Array(38, -67, 104, -160)
 
 [node name="Planet" type="MeshInstance3D" parent="Planets/Orbits" unique_id=17512504]
 transform = Transform3D(0.33495593, 0, -0.9422338, 0, 1, 0, 0.9422338, 0, 0.33495593, 0, 0, 0)
-mesh = ExtResource("round_034")
+mesh = ExtResource("made_planet_clay")
 
 [node name="Planet2" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1334090474]
 transform = Transform3D(-0.6493565, 0, 0.76048416, 0, 1, 0, -0.76048416, 0, -0.6493565, 0, 0, 0)
-mesh = ExtResource("round_035")
+mesh = ExtResource("made_planet_sea")
 
 [node name="Planet3" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1684787581]
 transform = Transform3D(-0.41589648, 0, -0.90941197, 0, 1, 0, 0.90941197, 0, -0.41589648, 0, 0, 0)
-mesh = ExtResource("round_036")
+mesh = ExtResource("made_planet_lilac")
 
 [node name="Planet4" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1726641714]
 transform = Transform3D(0.31810814, 0, 0.94805443, 0, 1, 0, -0.94805443, 0, 0.31810814, 0, 0, 0)
-mesh = ExtResource("round_037")
+mesh = ExtResource("made_planet_ringed")
 
 [node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
 mesh = ExtResource("round_040")

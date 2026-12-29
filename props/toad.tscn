@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_stump.res" id="made_toad_stump"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_cushion.res" id="made_toad_cushion"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_hat.res" id="made_toad_hat"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_body.res" id="made_toad_body"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_head.res" id="made_toad_head"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_throat.res" id="made_toad_throat"]
@@ -8,20 +11,12 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_pupil.res" id="made_toad_pupil"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_glint.res" id="made_toad_glint"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_lid.res" id="made_toad_lid"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/021.res" id="round_021"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/022.res" id="round_022"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/023.res" id="round_023"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/024.res" id="round_024"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__toad/025.res" id="round_025"]
 [ext_resource type="Script" path="res://props/toad.gd" id="1_r8wea"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="2_dwcfq"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="3_blpji"]
 [ext_resource type="Material" path="res://materials/ink.tres" id="7_c25jk"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="8_go8r1"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="9_uco8i"]
 [ext_resource type="Material" path="res://materials/red_cap.tres" id="10_luakd"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="11_7sc5s"]
@@ -45,14 +40,11 @@ script = ExtResource("1_r8wea")
 [node name="Visual" type="Node3D" parent="." unique_id=2134432716]
 
 [node name="Stool" type="MeshInstance3D" parent="Visual" unique_id=544102205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_dwcfq")
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_toad_stump")
 
 [node name="Cushion" type="MeshInstance3D" parent="Visual" unique_id=225283395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_blpji")
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_toad_cushion")
 
 [node name="Torso" type="Node3D" parent="Visual" unique_id=1638787393]
 unique_name_in_owner = true
@@ -128,17 +120,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004, 0.15)
 transform = Transform3D(0.86093444, -0.1666909, 0.48063084, 0.32877085, 0.9032905, -0.27563736, -0.38820305, 0.3953231, 0.83247703, -0.34, 0.03, -0.17)
 
 [node name="Brim" type="MeshInstance3D" parent="Visual/Hat" unique_id=885509745]
-material_override = ExtResource("3_blpji")
-mesh = ExtResource("round_019")
-
-[node name="Cone" type="MeshInstance3D" parent="Visual/Hat" unique_id=286718299]
-material_override = ExtResource("3_blpji")
-mesh = ExtResource("round_020")
-
-[node name="Band" type="MeshInstance3D" parent="Visual/Hat" unique_id=1831024882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
-material_override = ExtResource("8_go8r1")
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_toad_hat")
 
 [node name="Fly" type="Node3D" parent="." unique_id=883514437]
 unique_name_in_owner = true

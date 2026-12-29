@@ -66,6 +66,7 @@ def allowed(x,y,z,h,w):
     near=LINE[np.hypot(LINE[:,0]-x,LINE[:,2]-z)<.085+w]
     if len(near) and np.any((near[:,1]+.20>y)&(near[:,1]-.05<top)): return False         # the train has to get past
     if y<.1 and abs(x)<1.15+w and z<-3.4: return False                              # the way out
+    if y>4.2 and math.hypot(x,z)+h*.35>5.22: return False                                  # no head room where the roof comes down
     for v in views:
         k,n,px,py,pz,dx,dy,dz=v[:8]; q=np.array([px,pz])
         if k=='door':
@@ -128,6 +129,6 @@ def on_top(r0,r1,lo,hi,a0=0,a1=TAU):
         return x,LO[1]+(j0+t.min())*C-.006,z
     return g
 print('large',put(13,(.60,1.10),ground(3.6,5.2)),'middle',put(12,(.32,.58),beside),put(10,(.28,.55),ground(2.9,5.2)),'small',put(20,(.10,.26),beside),put(24,(.07,.22),ground(1.9,5.2)))
-print('mantel',put(5,(.09,.20),on_top(4.7,5.4,1.3,1.75,1.25,1.9)),'beams',put(13,(.26,.60),on_top(4.6,5.3,3.95,4.45),tries=60000))
+print('mantel',put(5,(.09,.20),on_top(4.7,5.4,1.3,1.75,1.25,1.9)),'beams',put(13,(.20,.60),on_top(4.6,5.3,3.95,4.45),tries=60000))
 # they sprout in no order
 o=[out[i] for i in R.permutation(len(out))]; json.dump(o,open('fungi39.json','w'),indent=0); print(len(o),'mushrooms')

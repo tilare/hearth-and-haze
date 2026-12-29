@@ -12,6 +12,7 @@ const TURN_SPEED: float = 0.05
 const MOUSE_TURN: float = 0.004
 const SWIRL_FADE: float = 0.9
 const LIGHT: float = 0.22
+const SHAKEN_WITHIN: float = 2.4
 ## From a tap on the small world until somebody taps on this one.
 const REPLY_SECONDS: float = 2.4
 const TEXTS: Array[String] = [
@@ -59,7 +60,7 @@ func _ready() -> void:
 	_lean.confirmed.connect(tap)
 	Party.room.share(self, {&"tap": [TYPE_INT]})
 	Events.note_played.connect(func(_string: int, _from: Vector3) -> void: _pulse = 1.0)
-	($Bump as Bump).bumped.connect(func(_push: Vector3, strength: float) -> void: _swirl += 3.0 * strength)
+	Events.bumped.connect(_on_bumped)
 
 
 func _process(delta: float) -> void:
@@ -124,6 +125,12 @@ func _answer() -> void:
 	_sky_sound.play()
 	Events.remarked.emit(REPLY_LINE)
 	Events.happened.emit(&"sky_tapped")
+
+
+## Somebody walked into the table below: that is felt up here, too.
+func _on_bumped(_what: Node3D, place: Vector3, velocity: Vector3) -> void:
+	if place.distance_to(global_position) < SHAKEN_WITHIN:
+		_swirl += minf(velocity.length(), 3.0)
 
 
 func _go(step: int) -> void:

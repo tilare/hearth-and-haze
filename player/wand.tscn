@@ -1,10 +1,7 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/player__wand/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/player__wand/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wand_stick.res" id="made_wand_stick"]
 [ext_resource type="Script" path="res://player/wand.gd" id="1_wfq5f"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="2_c3g27"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="3_5owec"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_spark.wav" id="7_frs3b"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_gust.wav" id="8_ud1js"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ward.wav" id="9_5owec"]
@@ -192,14 +189,8 @@ play = 0.15
 elbow = Vector3(0.32, -0.3, 0.04)
 
 [node name="Stick" type="MeshInstance3D" parent="Grip" unique_id=251844164]
-material_override = ExtResource("2_c3g27")
 cast_shadow = 0
-mesh = ExtResource("round_000")
-
-[node name="Rings" type="MeshInstance3D" parent="Grip" unique_id=1800101940]
-material_override = ExtResource("3_5owec")
-cast_shadow = 0
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_wand_stick")
 
 [node name="Tip" type="Node3D" parent="Grip" unique_id=1689824066]
 unique_name_in_owner = true

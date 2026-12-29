@@ -1,53 +1,21 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://props/mouse_club.tscn" id="club_74"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_frame.res" id="made_window_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_sill.res" id="made_window_sill"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_tie.res" id="made_beam_tie"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_high.res" id="made_beam_high"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_rafter.res" id="made_beam_rafter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_ring.res" id="made_beam_ring"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_collar.res" id="made_beam_collar"]
+[ext_resource type="PackedScene" path="res://props/mouse_club.tscn" id="club_74"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_2.res" id="made_scroll_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/books_long.res" id="made_books_long"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chandelier.res" id="made_chandelier"]
 [ext_resource type="PackedScene" path="res://props/hot_tub.tscn" id="hottub_39"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/031.res" id="round_031"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/032.res" id="round_032"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/033.res" id="round_033"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/034.res" id="round_034"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/035.res" id="round_035"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/036.res" id="round_036"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/037.res" id="round_037"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/038.res" id="round_038"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/039.res" id="round_039"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/040.res" id="round_040"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/041.res" id="round_041"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/042.res" id="round_042"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/043.res" id="round_043"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/044.res" id="round_044"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/045.res" id="round_045"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/046.res" id="round_046"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/047.res" id="round_047"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/048.res" id="round_048"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/049.res" id="round_049"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/050.res" id="round_050"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/051.res" id="round_051"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/052.res" id="round_052"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/053.res" id="round_053"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/054.res" id="round_054"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/055.res" id="round_055"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/056.res" id="round_056"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/057.res" id="round_057"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/058.res" id="round_058"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/059.res" id="round_059"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/060.res" id="round_060"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/061.res" id="round_061"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/062.res" id="round_062"]
@@ -69,19 +37,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/078.res" id="round_078"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/079.res" id="round_079"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/080.res" id="round_080"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/081.res" id="round_081"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/082.res" id="round_082"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/083.res" id="round_083"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/084.res" id="round_084"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/085.res" id="round_085"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/086.res" id="round_086"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/088.res" id="round_088"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/089.res" id="round_089"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/090.res" id="round_090"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/091.res" id="round_091"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/092.res" id="round_092"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/093.res" id="round_093"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/094.res" id="round_094"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/095.res" id="round_095"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/108.res" id="round_108"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/109.res" id="round_109"]
@@ -122,7 +77,6 @@
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="4_qaqvu"]
 [ext_resource type="Material" path="res://materials/floor_wood.tres" id="5_4604h"]
 [ext_resource type="Material" path="res://materials/stone_dark.tres" id="6_jo22s"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="7_v6m38"]
 [ext_resource type="Material" path="res://materials/glass.tres" id="8_qnil1"]
 [ext_resource type="Shader" path="res://materials/frost.gdshader" id="9_38gr4"]
 [ext_resource type="Script" path="res://room/window_frost.gd" id="10_qaqvu"]
@@ -357,198 +311,159 @@ mesh = ExtResource("made_floor_boards")
 
 [node name="Rafter" type="MeshInstance3D" parent="Structure" unique_id=1227467177 groups=["overhead"]]
 transform = Transform3D(-0.9659258, 0.19151057, 0.17410053, 0, 0.67267275, -0.73994005, -0.25881904, -0.71472716, -0.649752, 0.7376343, 7, -2.7528887)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam" type="MeshInstance3D" parent="Structure" unique_id=956268887 groups=["overhead"]]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 2.5983405, 4.2, -4.500458)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_022")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam" type="MeshInstance3D" parent="Structure" unique_id=513036087 groups=["overhead"]]
 transform = Transform3D(-0.5000001, 0, -0.8660254, 0, 1.0000001, 0, 0.8660254, 0, -0.5000001, 1.4005924, 6.9, -2.4258971)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_023")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter2" type="MeshInstance3D" parent="Structure" unique_id=1142273149 groups=["overhead"]]
 transform = Transform3D(-0.70710677, 0.52321666, 0.47565153, 0, 0.6726728, -0.7399401, -0.70710677, -0.52321666, -0.47565153, 2.0152543, 7, -2.0152543)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_024")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam2" type="MeshInstance3D" parent="Structure" unique_id=1100080630 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 4.500458, 4.2, -2.5983405)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_025")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam2" type="MeshInstance3D" parent="Structure" unique_id=206870018 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, -0.5000001, 0, 1.0000001, 0, 0.5000001, 0, -0.8660254, 2.4258971, 6.9, -1.4005924)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_026")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter3" type="MeshInstance3D" parent="Structure" unique_id=77111527 groups=["overhead"]]
 transform = Transform3D(-0.25881904, 0.71472716, 0.649752, 0, 0.67267275, -0.73994005, -0.9659258, -0.19151057, -0.17410053, 2.7528887, 7, -0.7376343)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_027")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam3" type="MeshInstance3D" parent="Structure" unique_id=1933024306 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.196681, 4.2, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_028")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam3" type="MeshInstance3D" parent="Structure" unique_id=1391605341 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.801185, 6.9, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_029")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter4" type="MeshInstance3D" parent="Structure" unique_id=884619598 groups=["overhead"]]
 transform = Transform3D(0.25881904, 0.71472716, 0.649752, 0, 0.67267275, -0.73994005, -0.9659258, 0.19151057, 0.17410053, 2.7528887, 7, 0.7376343)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_030")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam4" type="MeshInstance3D" parent="Structure" unique_id=674771018 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 4.500458, 4.2, 2.5983405)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_031")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam4" type="MeshInstance3D" parent="Structure" unique_id=689237701 groups=["overhead"]]
 transform = Transform3D(-0.8660254, 0, 0.5000001, 0, 1.0000001, 0, -0.5000001, 0, -0.8660254, 2.4258971, 6.9, 1.4005924)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_032")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter5" type="MeshInstance3D" parent="Structure" unique_id=1239234811 groups=["overhead"]]
 transform = Transform3D(0.70710677, 0.52321666, 0.47565153, 0, 0.6726728, -0.7399401, -0.70710677, 0.52321666, 0.47565153, 2.0152543, 7, 2.0152543)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_033")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam5" type="MeshInstance3D" parent="Structure" unique_id=2135398088 groups=["overhead"]]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 2.5983405, 4.2, 4.500458)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_034")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam5" type="MeshInstance3D" parent="Structure" unique_id=1852041287 groups=["overhead"]]
 transform = Transform3D(-0.5000001, 0, 0.8660254, 0, 1.0000001, 0, -0.8660254, 0, -0.5000001, 1.4005924, 6.9, 2.4258971)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_035")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter6" type="MeshInstance3D" parent="Structure" unique_id=1686799054 groups=["overhead"]]
 transform = Transform3D(0.9659258, 0.19151057, 0.17410053, 0, 0.67267275, -0.73994005, -0.25881904, 0.71472716, 0.649752, 0.7376343, 7, 2.7528887)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_036")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam6" type="MeshInstance3D" parent="Structure" unique_id=1405180351 groups=["overhead"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 4.2, 5.196681)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_037")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam6" type="MeshInstance3D" parent="Structure" unique_id=1012642587 groups=["overhead"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 6.9, 2.801185)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_038")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter7" type="MeshInstance3D" parent="Structure" unique_id=1788283219 groups=["overhead"]]
 transform = Transform3D(0.9659258, -0.19151057, -0.17410053, 0, 0.67267275, -0.73994005, 0.25881904, 0.71472716, 0.649752, -0.7376343, 7, 2.7528887)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_039")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam7" type="MeshInstance3D" parent="Structure" unique_id=1811665056 groups=["overhead"]]
 transform = Transform3D(0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.50000006, -2.5983405, 4.2, 4.500458)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_040")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam7" type="MeshInstance3D" parent="Structure" unique_id=553732542 groups=["overhead"]]
 transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1.0000001, 0, -0.8660254, 0, 0.5000001, -1.4005924, 6.9, 2.4258971)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_041")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter8" type="MeshInstance3D" parent="Structure" unique_id=1523356799 groups=["overhead"]]
 transform = Transform3D(0.70710677, -0.52321666, -0.47565153, 0, 0.6726728, -0.7399401, 0.70710677, 0.52321666, 0.47565153, -2.0152543, 7, 2.0152543)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_042")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam8" type="MeshInstance3D" parent="Structure" unique_id=344803927 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, 0.8660254, -4.500458, 4.2, 2.5983405)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_043")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam8" type="MeshInstance3D" parent="Structure" unique_id=1113902329 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, 0.5000001, 0, 1.0000001, 0, -0.5000001, 0, 0.8660254, -2.4258971, 6.9, 1.4005924)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_044")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter9" type="MeshInstance3D" parent="Structure" unique_id=1546191092 groups=["overhead"]]
 transform = Transform3D(0.25881904, -0.71472716, -0.649752, 0, 0.67267275, -0.73994005, 0.9659258, 0.19151057, 0.17410053, -2.7528887, 7, 0.7376343)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_045")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam9" type="MeshInstance3D" parent="Structure" unique_id=1110806643 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.196681, 4.2, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_046")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam9" type="MeshInstance3D" parent="Structure" unique_id=1827142326 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.801185, 6.9, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_047")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter10" type="MeshInstance3D" parent="Structure" unique_id=293547334 groups=["overhead"]]
 transform = Transform3D(-0.25881904, -0.71472716, -0.649752, 0, 0.67267275, -0.73994005, 0.9659258, -0.19151057, -0.17410053, -2.7528887, 7, -0.7376343)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_048")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam10" type="MeshInstance3D" parent="Structure" unique_id=1857617029 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, 0.8660254, -4.500458, 4.2, -2.5983405)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_049")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam10" type="MeshInstance3D" parent="Structure" unique_id=1373258184 groups=["overhead"]]
 transform = Transform3D(0.8660254, 0, -0.5000001, 0, 1.0000001, 0, 0.5000001, 0, 0.8660254, -2.4258971, 6.9, -1.4005924)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_050")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter11" type="MeshInstance3D" parent="Structure" unique_id=504920094 groups=["overhead"]]
 transform = Transform3D(-0.70710677, -0.52321666, -0.47565153, 0, 0.6726728, -0.7399401, 0.70710677, -0.52321666, -0.47565153, -2.0152543, 7, -2.0152543)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_051")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam11" type="MeshInstance3D" parent="Structure" unique_id=804687368 groups=["overhead"]]
 transform = Transform3D(0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.50000006, -2.5983405, 4.2, -4.500458)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_052")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam11" type="MeshInstance3D" parent="Structure" unique_id=401894012 groups=["overhead"]]
 transform = Transform3D(0.5000001, 0, -0.8660254, 0, 1.0000001, 0, 0.8660254, 0, 0.5000001, -1.4005924, 6.9, -2.4258971)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_053")
+mesh = ExtResource("made_beam_collar")
 
 [node name="Rafter12" type="MeshInstance3D" parent="Structure" unique_id=436882109 groups=["overhead"]]
 transform = Transform3D(-0.9659258, -0.19151057, -0.17410053, 0, 0.67267275, -0.73994005, 0.25881904, -0.71472716, -0.649752, -0.7376343, 7, -2.7528887)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_054")
+mesh = ExtResource("made_beam_rafter")
 
 [node name="RingBeam12" type="MeshInstance3D" parent="Structure" unique_id=1000905868 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.2, -5.196681)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_055")
+mesh = ExtResource("made_beam_ring")
 
 [node name="CollarBeam12" type="MeshInstance3D" parent="Structure" unique_id=1997649004 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 6.9, -2.801185)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_056")
+mesh = ExtResource("made_beam_collar")
 
 [node name="TieBeam" type="MeshInstance3D" parent="Structure" unique_id=1166173004 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.35, -1.7)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_057")
+mesh = ExtResource("made_beam_tie")
 
 [node name="TieBeam2" type="MeshInstance3D" parent="Structure" unique_id=489883749 groups=["overhead"]]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 4.35, 1.7)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_058")
+mesh = ExtResource("made_beam_tie")
 
 [node name="TieBeam3" type="MeshInstance3D" parent="Structure" unique_id=1980377343 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.58, 0)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_059")
+mesh = ExtResource("made_beam_high")
 
 [node name="ArchStone" type="MeshInstance3D" parent="Structure" unique_id=812892557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 2.2, -5.36)
@@ -664,33 +579,8 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_jhn1t")
 
 [node name="Frame" type="MeshInstance3D" parent="Window" unique_id=371905298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_081")
-
-[node name="Frame2" type="MeshInstance3D" parent="Window" unique_id=639813148]
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_082")
-
-[node name="Frame3" type="MeshInstance3D" parent="Window" unique_id=1787790491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_083")
-
-[node name="Frame4" type="MeshInstance3D" parent="Window" unique_id=83763216]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_084")
-
-[node name="Frame5" type="MeshInstance3D" parent="Window" unique_id=1216727504]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_085")
-
-[node name="Frame6" type="MeshInstance3D" parent="Window" unique_id=1916398175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_086")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_window_frame")
 
 [node name="Body" type="StaticBody3D" parent="Window" unique_id=949161110]
 collision_mask = 0
@@ -721,38 +611,12 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_jhn1t")
 
 [node name="Frame" type="MeshInstance3D" parent="Window2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_088")
-
-[node name="Frame2" type="MeshInstance3D" parent="Window2"]
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_089")
-
-[node name="Frame3" type="MeshInstance3D" parent="Window2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_090")
-
-[node name="Frame4" type="MeshInstance3D" parent="Window2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_091")
-
-[node name="Frame5" type="MeshInstance3D" parent="Window2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_092")
-
-[node name="Frame6" type="MeshInstance3D" parent="Window2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-material_override = ExtResource("4_qaqvu")
-mesh = ExtResource("round_093")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_window_frame")
 
 [node name="Sill" type="MeshInstance3D" parent="Window2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0.2)
-material_override = ExtResource("7_v6m38")
-mesh = ExtResource("round_094")
+mesh = ExtResource("made_window_sill")
 
 [node name="Body" type="StaticBody3D" parent="Window2"]
 collision_mask = 0
@@ -1220,7 +1084,7 @@ transform = Transform3D(-0.156434, 0, 0.987688, 0, 1, 0, -0.987688, 0, -0.156434
 transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, 0.87692, 0, 4.9733)
 
 [node name="JarUniverse" parent="Props" instance=ExtResource("jar_31")]
-transform = Transform3D(0.625243, 0, -0.78043, 0, 1, 0, 0.78043, 0, 0.625243, 2.30041, 0, -4.32644)
+transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 3.94200, 1.60000, 3.44076)
 
 [node name="MysteriousEgg" parent="Props" instance=ExtResource("egg_31")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 4.36, 0.06, 1)
@@ -1247,7 +1111,7 @@ transform = Transform3D(-0.898794, 0, -0.438371, 0, 1, 0, 0.438371, 0, -0.898794
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -3.9597979, 0, -3.9597979)
 
 [node name="BottleShip" parent="Props" instance=ExtResource("bottle_ship_50")]
-transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.15507, 1.6, 3.16309)
+transform = Transform3D(-0.608761, -0, -0.793353, 0, 1, -0, 0.793353, -0, -0.608761, 4.28595, 1.60000, 2.99251)
 
 [node name="BottledStorm" parent="Props" instance=ExtResource("bottled_storm_50")]
 transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793353, 2.93484, 1.6, 4.33399)

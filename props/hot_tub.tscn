@@ -1,12 +1,12 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_duck.res" id="made_tub_duck"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_body.res" id="made_tub_body"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_stove.res" id="made_tub_stove"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_ember.res" id="made_tub_ember"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_clothes.res" id="made_tub_clothes"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_things.res" id="made_tub_things"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_bench.res" id="made_tub_bench"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_duck.res" id="made_tub_duck"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_down.wav" id="cloth_62"]
 [ext_resource type="PackedScene" path="res://props/tub_dome.tscn" id="dome_53"]
 [ext_resource type="Script" path="res://props/hot_tub.gd" id="1_tk5ip"]

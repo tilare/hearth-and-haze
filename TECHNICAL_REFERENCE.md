@@ -51,7 +51,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `letter_taken(letter: LetterData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd |
 | `trinket_taken(trinket: TrinketData, from: Vector3)` | raven_perch.gd | trinket_shelf.gd |
 | `stepped(place: Vector3)` | player.gd | tea_mood.gd, ripples.gd |
-| `bumped(body: Node3D, place: Vector3, velocity: Vector3)` | shown.gd, player.gd | bump.gd, shown.gd |
+| `bumped(body: Node3D, place: Vector3, velocity: Vector3)` | shown.gd, player.gd | bump.gd, shown.gd, jar_universe.gd |
 | `landed(place: Vector3, speed: float)` | shown.gd, player.gd | bump.gd, shown.gd, floating_candle.gd, sway.gd |
 | `note_played(string: int, from: Vector3)` | lute.gd, crystals.gd | aquarium.gd, crystals.gd, jar_universe.gd, mysterious_egg.gd, floating_candle.gd, ripples.gd |
 | `melody_played(melody: MelodyData)` | debug_menu.gd, lute.gd, shown.gd | shown.gd, cat.gd, fireplace.gd, mysterious_egg.gd, raven_perch.gd, toad.gd, floating_candle.gd, nap.gd |
@@ -315,7 +315,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Keepsakes | . | fishing/keepsakes.tscn |  |
 | Aquarium | Props | props/aquarium.tscn | -3.10, 0.00, 0.65 |
 | Wardrobe | Props | props/wardrobe.tscn | 0.88, 0.00, 4.97 |
-| JarUniverse | Props | props/jar_universe.tscn | 2.30, 0.00, -4.33 |
+| JarUniverse | Props | props/jar_universe.tscn | 3.94, 1.60, 3.44 |
 | MysteriousEgg | Props | props/mysterious_egg.tscn | 4.36, 0.06, 1.00 |
 | Mirror | Props | props/mirror.tscn | -2.08, 0.00, 4.47 |
 | Stool | Props | props/stool.tscn | 1.60, 0.00, 3.00 |
@@ -323,7 +323,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | HearthCushion2 | Props | props/hearth_cushion.tscn | 3.05, 0.01, 0.16 |
 | GardenChair | Props | props/garden_chair.tscn | 2.47, 0.00, -6.84 |
 | WindowSeat | Props | props/window_seat.tscn | -3.96, 0.00, -3.96 |
-| BottleShip | Props | props/bottle_ship.tscn | 4.16, 1.60, 3.16 |
+| BottleShip | Props | props/bottle_ship.tscn | 4.29, 1.60, 2.99 |
 | BottledStorm | Props | props/bottled_storm.tscn | 2.93, 1.60, 4.33 |
 | Crystals | Props | props/crystals.tscn | 4.14, 2.10, 3.18 |
 | LittleLand | Props | props/little_land.tscn | 3.33, 1.60, 4.01 |
@@ -1732,7 +1732,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`jar_universe.gd`** JarUniverse < Node3D: A jar with a universe in it, on a stand of its own. Lean in and the wheel goes from its galaxy down to one small world. A tap on the glass is not without consequences.
 - Methods: `tap() -> void`, `perform(_action: StringName, args: Array, mine: bool) -> void`
 - State: `stars: int`, `level: Depth`
-- Tuning: `MOST_STARS = 24`, `SINKING = 2.6`, `TURN_SPEED = 0.05`, `MOUSE_TURN = 0.004`, `SWIRL_FADE = 0.9`, `LIGHT = 0.22`, `REPLY_SECONDS = 2.4`
+- Tuning: `MOST_STARS = 24`, `SINKING = 2.6`, `TURN_SPEED = 0.05`, `MOUSE_TURN = 0.004`, `SWIRL_FADE = 0.9`, `LIGHT = 0.22`, `SHAKEN_WITHIN = 2.4`, `REPLY_SECONDS = 2.4`
 
 **`kitchen.gd`** Kitchen < Node3D: The kitchen on the southwest wall. A tin floats over and pours leaf into the kettle, a spark from the wand lights the stove, the kettle takes its time and sings, and then it pours. The cabinet waits for food.
 - Exports: `teas: Array[TeaData] = []`

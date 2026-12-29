@@ -5,7 +5,9 @@ func _initialize() -> void:
 		var n: Node = load("res://" + s + ".tscn").instantiate(); print("== ", s, "  ", n.get_class())
 		for m in [n] + n.find_children("*", "Node3D", true, false):
 			var t: Transform3D = Transform3D(); var p: Node = m
-			while p and p != n: t = p.transform * t; p = p.get_parent()
+			while p and p != n:
+				if p is Node3D: t = p.transform * t
+				p = p.get_parent()
 			var line := "%s <%s> at %.3v" % [n.get_path_to(m), m.get_class().left(6), t.origin]
 			if not t.basis.is_equal_approx(Basis()): line += " r%.0v s%.2v" % [t.basis.get_euler() * 57.3, t.basis.get_scale()]
 			if m is MeshInstance3D and m.mesh:

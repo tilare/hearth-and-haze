@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/perch.res" id="made_perch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_body.res" id="made_raven_body"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_legs.res" id="made_raven_legs"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_tail.res" id="made_raven_tail"]
@@ -12,12 +13,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_lost.res" id="made_raven_lost"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_eye.res" id="made_raven_eye"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_pupil.res" id="made_raven_pupil"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/005.res" id="round_005"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/007.res" id="round_007"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/008.res" id="round_008"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/009.res" id="round_009"]
@@ -26,9 +21,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/012.res" id="round_012"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/013.res" id="round_013"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/017.res" id="round_017"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/018.res" id="round_018"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/019.res" id="round_019"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/020.res" id="round_020"]
@@ -36,11 +28,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/022.res" id="round_022"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/023.res" id="round_023"]
 [ext_resource type="Script" path="res://props/raven_perch.gd" id="1_rnu0w"]
-[ext_resource type="Material" path="res://materials/stone_dark.tres" id="2_sw5wq"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="3_t0tmi"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="4_cecd1"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="5_v750v"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="6_yhk0d"]
 [ext_resource type="Material" path="res://materials/wood_light.tres" id="8_byfk8"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="9_nu51w"]
 [ext_resource type="Material" path="res://materials/red_cap.tres" id="10_c1cjh"]
@@ -74,35 +61,8 @@ script = ExtResource("1_rnu0w")
 
 [node name="Visual" type="Node3D" parent="." unique_id=940993290]
 
-[node name="Foot" type="MeshInstance3D" parent="Visual" unique_id=293131735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
-material_override = ExtResource("2_sw5wq")
-mesh = ExtResource("round_000")
-
 [node name="Post" type="MeshInstance3D" parent="Visual" unique_id=2002726554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-material_override = ExtResource("3_t0tmi")
-mesh = ExtResource("round_001")
-
-[node name="Bar" type="MeshInstance3D" parent="Visual" unique_id=2022982283]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.45, 0)
-material_override = ExtResource("4_cecd1")
-mesh = ExtResource("round_002")
-
-[node name="Arm" type="MeshInstance3D" parent="Visual" unique_id=1658181108]
-transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 1.3, 0.095)
-material_override = ExtResource("4_cecd1")
-mesh = ExtResource("round_003")
-
-[node name="Bowl" type="MeshInstance3D" parent="Visual" unique_id=968298647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.322, 0.205)
-material_override = ExtResource("5_v750v")
-mesh = ExtResource("round_004")
-
-[node name="BowlInside" type="MeshInstance3D" parent="Visual" unique_id=160952570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.344, 0.205)
-material_override = ExtResource("6_yhk0d")
-mesh = ExtResource("round_005")
+mesh = ExtResource("made_perch")
 
 [node name="Feather" type="MeshInstance3D" parent="Visual" unique_id=2021799088]
 transform = Transform3D(0.81915206, -0.079826415, -0.5679944, 0, 0.99026805, -0.1391731, 0.57357645, 0.114003934, 0.8111801, -0.22, 1.485, 0.03)
@@ -151,21 +111,6 @@ mesh = ExtResource("round_013")
 transform = Transform3D(0.4092331, -0.2662734, 0.8727123, 0.3393232, 0.93228287, 0.12533322, -0.8469876, 0.24484101, 0.47187376, -0.008, 0.005, 0.044)
 material_override = ExtResource("9_nu51w")
 mesh = ExtResource("round_014")
-
-[node name="TrayBoard" type="MeshInstance3D" parent="Visual" unique_id=433158868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.125)
-material_override = ExtResource("3_t0tmi")
-mesh = ExtResource("round_015")
-
-[node name="TrayLip" type="MeshInstance3D" parent="Visual" unique_id=1814530156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.016, 0.226)
-material_override = ExtResource("4_cecd1")
-mesh = ExtResource("round_016")
-
-[node name="TrayBrace" type="MeshInstance3D" parent="Visual" unique_id=863745664]
-transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, 0, 0.945, 0.085)
-material_override = ExtResource("4_cecd1")
-mesh = ExtResource("round_017")
 
 [node name="Envelope" type="Node3D" parent="Visual" unique_id=527478795]
 unique_name_in_owner = true

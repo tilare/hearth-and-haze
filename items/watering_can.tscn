@@ -1,15 +1,7 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__watering_can/005.res" id="round_005"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/watering_can.res" id="made_watering_can"]
 [ext_resource type="Script" path="res://items/watering_can.gd" id="1_v5dku"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="2_j38ml"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="3_ydvei"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="4_ykbeg"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/water_pour.wav" id="8_i58ro"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
@@ -62,31 +54,7 @@ mouth_degrees = Vector3(-31, 14, 0)
 raise_seconds = 0.4
 
 [node name="Can" type="MeshInstance3D" parent="." unique_id=685066731]
-material_override = ExtResource("2_j38ml")
-mesh = ExtResource("round_000")
-
-[node name="Hoop" type="MeshInstance3D" parent="." unique_id=535574323]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
-material_override = ExtResource("3_ydvei")
-mesh = ExtResource("round_001")
-
-[node name="Opening" type="MeshInstance3D" parent="." unique_id=2087140797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-material_override = ExtResource("4_ykbeg")
-mesh = ExtResource("round_002")
-
-[node name="Spout" type="MeshInstance3D" parent="." unique_id=786430343]
-material_override = ExtResource("2_j38ml")
-mesh = ExtResource("round_003")
-
-[node name="Rose" type="MeshInstance3D" parent="." unique_id=666604670]
-transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, 0, 0.182, -0.226)
-material_override = ExtResource("2_j38ml")
-mesh = ExtResource("round_004")
-
-[node name="Handle" type="MeshInstance3D" parent="." unique_id=1835536162]
-material_override = ExtResource("3_ydvei")
-mesh = ExtResource("round_005")
+mesh = ExtResource("made_watering_can")
 
 [node name="Hand" type="Node3D" parent="." unique_id=307228899]
 transform = Transform3D(0.9975641, -0.06975647, 0, 0.06937434, 0.99209934, 0.104528464, -0.007291537, -0.10427384, 0.9945219, 0.004, 0.106, 0.134)

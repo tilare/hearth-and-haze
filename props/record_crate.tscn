@@ -1,28 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_crate/017.res" id="round_017"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/record_crate.res" id="made_record_crate"]
 [ext_resource type="Script" path="res://props/record_crate.gd" id="1_0l611"]
 [ext_resource type="PackedScene" path="res://props/record_sleeve.tscn" id="2_j4vh8"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="3_m24yi"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="4_6qg55"]
-[ext_resource type="Material" path="res://materials/wood_light.tres" id="5_e1fsq"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="6_ldsmx"]
 [ext_resource type="Script" path="res://interaction/lean_in.gd" id="7_s7h0d"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_flip2.ogg" id="8_1lhex"]
@@ -42,94 +22,7 @@ sleeve_scene = ExtResource("2_j4vh8")
 [node name="Visual" type="Node3D" parent="." unique_id=296717557]
 
 [node name="Part" type="MeshInstance3D" parent="Visual" unique_id=1268513017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.335, 0)
-material_override = ExtResource("3_m24yi")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Visual" unique_id=553338100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.155, -0.26)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_001")
-
-[node name="Part3" type="MeshInstance3D" parent="Visual" unique_id=1488960646]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.155, 0.26)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_002")
-
-[node name="Part4" type="MeshInstance3D" parent="Visual" unique_id=850403971]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.155, -0.26)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_003")
-
-[node name="Part5" type="MeshInstance3D" parent="Visual" unique_id=1367648457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.155, 0.26)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_004")
-
-[node name="Part6" type="MeshInstance3D" parent="Visual" unique_id=457318659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_005")
-
-[node name="Part7" type="MeshInstance3D" parent="Visual" unique_id=1212708264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.42, 0)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_006")
-
-[node name="Part8" type="MeshInstance3D" parent="Visual" unique_id=1298608691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.52, 0)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_007")
-
-[node name="Part9" type="MeshInstance3D" parent="Visual" unique_id=113737595]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 0.42, 0)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_008")
-
-[node name="Part10" type="MeshInstance3D" parent="Visual" unique_id=560072959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 0.52, 0)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_009")
-
-[node name="Part11" type="MeshInstance3D" parent="Visual" unique_id=347108093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.275)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_010")
-
-[node name="Part12" type="MeshInstance3D" parent="Visual" unique_id=1213097618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.275)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_011")
-
-[node name="Part13" type="MeshInstance3D" parent="Visual" unique_id=379942563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.185, 0.475, -0.262)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_012")
-
-[node name="Part14" type="MeshInstance3D" parent="Visual" unique_id=1244116687]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0.475, -0.262)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_013")
-
-[node name="Part15" type="MeshInstance3D" parent="Visual" unique_id=1105027496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.275)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_014")
-
-[node name="Part16" type="MeshInstance3D" parent="Visual" unique_id=612924321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.275)
-material_override = ExtResource("5_e1fsq")
-mesh = ExtResource("round_015")
-
-[node name="Part17" type="MeshInstance3D" parent="Visual" unique_id=1176582785]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.185, 0.475, 0.262)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_016")
-
-[node name="Part18" type="MeshInstance3D" parent="Visual" unique_id=1747801475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0.475, 0.262)
-material_override = ExtResource("4_6qg55")
-mesh = ExtResource("round_017")
+mesh = ExtResource("made_record_crate")
 
 [node name="Rack" type="Node3D" parent="Visual" unique_id=2132924735]
 unique_name_in_owner = true

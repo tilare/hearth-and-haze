@@ -83,7 +83,7 @@ BOOK = [
   ('bottle_whale', 'Something came up beside it, breathed, and went back down.', 'bottle_whale', {}),
  ('in_bloom', 'The Plant', 'It drinks, it sulks, it listens to records. Be kind to it for a whole day and do not mention it.', 'It bloomed. The Wizard stood in front of it for some time and then apologized for things that they had not done yet.', 'plant_bloomed', {}),
 ], [ # ---------------- Curiosities
- ('jar_universe', 'Some Night, Bottled', 'Between the bell and the hammock stands a jar. Whatever is in it was not pickled.', 'One universe, lightly used. The Wizard tapped on the glass, and there was a star more than before.', 'star_made', {}),
+ ('jar_universe', 'Some Night, Bottled', 'A jar stands among the curiosities, above the table with the potions. Whatever is in it was not pickled.', 'One universe, lightly used. The Wizard tapped on the glass, and there was a star more than before.', 'star_made', {}),
   ('sky_tapped', "Tapped on a very small sky. Something then tapped on ours.", 'sky_tapped', {}),
  ('little_land', 'The Little Land', 'Seven people live under glass. Keep looking in on them, and they will draw conclusions.', 'They have put up a statue of somebody very large, with a pointed hat. The Wizard tries to look in more thoughtfully now.', 'land_statue', {}),
  ('mandrake', 'The Mandrake', 'One of the labels on the shelf is a clear instruction. You know what to do.', 'The jar said not to wake it. The Wizard only tapped. It has gone back to sleep, and holds a grudge there.', 'mandrake_woken', {}),

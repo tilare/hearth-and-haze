@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/apothecary_table.res" id="made_apothecary_table"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg.res" id="made_keg"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_tap.res" id="made_keg_tap"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/keg_handle.res" id="made_keg_handle"]
@@ -26,13 +27,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_stack.res" id="made_book_stack"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_1.res" id="made_scroll_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pouch.res" id="made_pouch"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/006.res" id="round_006"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/013.res" id="round_013"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/016.res" id="round_016"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/017.res" id="round_017"]
@@ -43,7 +37,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/026.res" id="round_026"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__apothecary_table/027.res" id="round_027"]
 [ext_resource type="Script" path="res://props/apothecary_table.gd" id="1_4rvdb"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="2_qkimh"]
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_u1mxb"]
 [ext_resource type="Script" path="res://props/beer_tap.gd" id="5_koj5i"]
 [ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="7_0snqh"]
@@ -209,39 +202,7 @@ script = ExtResource("1_4rvdb")
 [node name="Visual" type="Node3D" parent="." unique_id=1182805566]
 
 [node name="Part" type="MeshInstance3D" parent="Visual" unique_id=267174488]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
-material_override = ExtResource("2_qkimh")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Visual" unique_id=574784565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_001")
-
-[node name="Part3" type="MeshInstance3D" parent="Visual" unique_id=736766370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.365, -0.3)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_002")
-
-[node name="Part4" type="MeshInstance3D" parent="Visual" unique_id=395651712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.365, 0.3)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_003")
-
-[node name="Part5" type="MeshInstance3D" parent="Visual" unique_id=1062706966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.365, -0.3)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_004")
-
-[node name="Part6" type="MeshInstance3D" parent="Visual" unique_id=2043222322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.365, 0.3)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_005")
-
-[node name="Part7" type="MeshInstance3D" parent="Visual" unique_id=1590938989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.845, -0.15)
-material_override = ExtResource("3_u1mxb")
-mesh = ExtResource("round_006")
+mesh = ExtResource("made_apothecary_table")
 
 [node name="Keg" parent="Visual" unique_id=1395316436 type="MeshInstance3D"]
 mesh = ExtResource("made_keg")

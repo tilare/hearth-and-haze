@@ -40,7 +40,7 @@ shader_parameter/slosh_way = Vector2(1, 0)
 [sub_resource type="CylinderMesh" id="CylinderMesh_surface"]
 top_radius = 0.399
 bottom_radius = 0.399
-height = 0.0
+height = 0.0001
 radial_segments = 48
 rings = 0
 cap_bottom = false

@@ -1,16 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__lute/008.res" id="round_008"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="1_jlfcg"]
-[ext_resource type="Material" path="res://materials/leather.tres" id="2_d63v5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lute_stand.res" id="made_lute_stand"]
 [ext_resource type="Script" path="res://interaction/item_home.gd" id="3_gjeib"]
 [ext_resource type="PackedScene" path="res://items/lute.tscn" id="4_dm03b"]
 [ext_resource type="Script" path="res://items/lute.gd" id="5_3lf8m"]
@@ -37,49 +27,7 @@ size = Vector3(0.56, 1.25, 0.56)
 [node name="Visual" type="Node3D" parent="." unique_id=1195967269]
 
 [node name="FrontLeg" type="MeshInstance3D" parent="Visual" unique_id=345196501]
-transform = Transform3D(0.9702957, 0.2419219, 0, -0.23663533, 0.94909245, 0.2079117, 0.050298393, -0.20173584, 0.9781476, -0.13, 0.17, 0.05)
-material_override = ExtResource("1_jlfcg")
-mesh = ExtResource("round_000")
-
-[node name="Cradle" type="MeshInstance3D" parent="Visual" unique_id=644611801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.245, 0.11)
-material_override = ExtResource("2_d63v5")
-mesh = ExtResource("round_001")
-
-[node name="FrontLeg2" type="MeshInstance3D" parent="Visual" unique_id=320725248]
-transform = Transform3D(0.9702957, -0.2419219, 0, 0.23663533, 0.94909245, 0.2079117, -0.050298393, -0.20173584, 0.9781476, 0.13, 0.17, 0.05)
-material_override = ExtResource("1_jlfcg")
-mesh = ExtResource("round_002")
-
-[node name="Cradle2" type="MeshInstance3D" parent="Visual" unique_id=627707060]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.245, 0.11)
-material_override = ExtResource("2_d63v5")
-mesh = ExtResource("round_003")
-
-[node name="BackLeg" type="MeshInstance3D" parent="Visual" unique_id=90216712]
-transform = Transform3D(1, 0, 0, 0, 0.9781476, -0.2079117, 0, 0.2079117, 0.9781476, 0, 0.38, -0.115)
-material_override = ExtResource("1_jlfcg")
-mesh = ExtResource("round_004")
-
-[node name="Bar" type="MeshInstance3D" parent="Visual" unique_id=1410075766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.045)
-material_override = ExtResource("1_jlfcg")
-mesh = ExtResource("round_005")
-
-[node name="Rest" type="MeshInstance3D" parent="Visual" unique_id=554849075]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.035)
-material_override = ExtResource("1_jlfcg")
-mesh = ExtResource("round_006")
-
-[node name="RestPad" type="MeshInstance3D" parent="Visual" unique_id=1481869738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052, 0.76, -0.012)
-material_override = ExtResource("2_d63v5")
-mesh = ExtResource("round_007")
-
-[node name="RestPad2" type="MeshInstance3D" parent="Visual" unique_id=1660857773]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.76, -0.012)
-material_override = ExtResource("2_d63v5")
-mesh = ExtResource("round_008")
+mesh = ExtResource("made_lute_stand")
 
 [node name="Home" type="Node3D" parent="Visual" unique_id=308151652 node_paths=PackedStringArray("item", "interactable")]
 unique_name_in_owner = true

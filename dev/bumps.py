@@ -14,7 +14,6 @@ P={
  'aquarium':(.5,'',-14,''),
  'hot_tub':(0,'bump_wood',-15,''),
  'wardrobe':(.5,'bump_wood',-14,''),
- 'jar_universe':(1.6,'bump_wood',-16,''),
  'mysterious_egg':(.6,'',-14,''),
  'stool':(2.4,'bump_wood',-16,''),'hearth_cushion':(2.0,'bump_soft',-18,''),'garden_chair':(2.0,'bump_wood',-16,''),'window_seat':(0,'bump_wood',-17,''),
  'mirror':(.5,'bump_glass',-18,'','bumped:mirror'),
