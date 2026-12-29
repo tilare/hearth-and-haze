@@ -80,6 +80,14 @@ func t_orb() -> void:
 		if v.scene == null or v.text.length() < 40 or v.text.length() > 190: bad.append(v.id)
 		for n in v.needs + v.any_of: if not (str(n) in ["fire_out","buzz:beer","buzz:joint","tripping","music"] or (str(n).begins_with("weather:") and C.weathers.any(func(w): return str(w.id) == str(n).get_slice(":",1))) or (str(n).begins_with("time:") and C.times.any(func(w): return str(w.id) == str(n).get_slice(":",1)))): bad.append(n)
 	ok(bad.is_empty(), "scenes, texts and states valid %s" % str(bad))
+	var hollow := []; var copies := 0
+	for v in o.visions:
+		var w: Node = v.scene.instantiate(); var sv := SubViewport.new(); sv.own_world_3d = true; sv.add_child(w); root.add_child(sv)
+		for n in w.find_children("*", "Node3D", true, false):
+			if n is VisionCopy: copies += 1; if n.find_children("*", "MeshInstance3D", true, false).is_empty(): hollow.append("%s/%s" % [v.id, n.name])
+			if n is MeshInstance3D and n.mesh == null: hollow.append("%s/%s" % [v.id, n.name])
+		await process_frame; sv.free()
+	ok(copies > 8 and hollow.is_empty(), "everything borrowed from the tower is in the visions: %d %s" % [copies, hollow])
 	var usual: int = o.visions.filter(func(v): return v.is_possible()).size(); ok(usual == 4, "four on an ordinary evening: %d" % usual)
 	use("OrbAlcove"); await secs(3); ok(pl.state == 5 and o.current != null and not o.current.is_special() and o._clarity() == 1.0, "a vision clears"); ok("orb" in notes and not "cold_ponder" in notes, "orb entry"); var first = o.current
 	await act("use_item"); await secs(2.4); ok(o.current != first, "look deeper shows another"); await act("shape_previous"); await act("shape_previous"); await secs(2.4); ok(o._own_view.get_child_count() + o._live_view.get_child_count() == 1, "one scene at a time")

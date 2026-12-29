@@ -1,437 +1,160 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/031.res" id="round_031"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/032.res" id="round_032"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/033.res" id="round_033"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/034.res" id="round_034"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/035.res" id="round_035"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/036.res" id="round_036"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/037.res" id="round_037"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/038.res" id="round_038"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/039.res" id="round_039"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/040.res" id="round_040"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/041.res" id="round_041"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/042.res" id="round_042"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/043.res" id="round_043"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/044.res" id="round_044"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/045.res" id="round_045"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/046.res" id="round_046"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/047.res" id="round_047"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/048.res" id="round_048"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/049.res" id="round_049"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/050.res" id="round_050"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/051.res" id="round_051"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/052.res" id="round_052"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/053.res" id="round_053"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/054.res" id="round_054"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__snow_globe/055.res" id="round_055"]
-[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_to7vh"]
-[ext_resource type="Material" path="res://materials/snow.tres" id="2_mkjv5"]
-[ext_resource type="Material" path="res://materials/stone.tres" id="3_phhjg"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="4_3igwi"]
-[ext_resource type="Material" path="res://materials/window_light.tres" id="5_j2skg"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="6_icqev"]
-[ext_resource type="Material" path="res://materials/pine.tres" id="7_cimli"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="8_l8x6j"]
-[ext_resource type="Material" path="res://materials/leaf.tres" id="9_exvfd"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="10_2hg7e"]
-[ext_resource type="Material" path="res://materials/red_cap.tres" id="11_m2lmu"]
-[ext_resource type="Material" path="res://materials/lilac.tres" id="12_xb5ns"]
-[ext_resource type="Material" path="res://materials/wood_light.tres" id="13_chltb"]
-[ext_resource type="Material" path="res://materials/glass.tres" id="14_4car8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_shelf.res" id="1_vis_shelf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_globe_base.res" id="2_vis_globe_base"]
+[ext_resource type="Script" path="res://visions/vision_copy.gd" id="3_vision_copy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_frames.res" id="4_tower_frames"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_tower_foot.res" id="5_vis_tower_foot"]
+[ext_resource type="Material" path="res://props/curiosities/clear_glass.tres" id="6_clear_glass"]
+[ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="7_IMFellEnglishS"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="8_candle_flame"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="9_vision_scene"]
 
-[sub_resource type="Environment" id="Environment_g3eoy"]
+[sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0.22745098, 0.16470589, 0.1882353, 1)
+background_color = Color(0.22745, 0.16471, 0.18824, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.72156864, 0.6039216, 0.5647059, 1)
-ambient_light_energy = 0.9
+ambient_light_color = Color(0.72157, 0.60392, 0.56471, 1)
+ambient_light_energy = 0.7
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_threshold = 1.1
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 1.6
 
-[sub_resource type="SphereMesh" id="SphereMesh_m4cbm"]
-radius = 0.62
-height = 1.24
-radial_segments = 24
-rings = 14
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.22745, 0.12549, 0.094118, 1)
+emission_enabled = true
+emission = Color(1, 0.60392, 0.25098, 1)
+emission_energy_multiplier = 1.4
 
-[node name="SnowGlobe" type="Node3D" unique_id=1321890443 node_paths=PackedStringArray("turning", "drifting")]
-script = ExtResource("1_to7vh")
-turning = NodePath("Turning")
-turn_speed = 0.25
-drifting = NodePath("Drifting")
-drift = Vector3(0.02, -0.16, 0)
-drift_span = 0.42
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 5.55
+bottom_radius = 5.55
+height = 4.4
+material = SubResource("StandardMaterial3D_2")
 
-[node name="World" type="WorldEnvironment" parent="." unique_id=1951177009]
-environment = SubResource("Environment_g3eoy")
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.68
+height = 1.36
+radial_segments = 96
+rings = 48
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1417770953]
-transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
-light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.6
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.95)
+billboard_mode = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = SubResource("StandardMaterial3D_5")
+radius = 0.0055
+height = 0.011
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7"]
+emission_shape = 3
+emission_box_extents = Vector3(0.36, 0.3, 0.36)
+direction = Vector3(0.02, -0.07, 0.01)
+spread = 25.0
+initial_velocity_min = 0.058787753826796275
+initial_velocity_max = 0.0881816307401944
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.04
+turbulence_noise_scale = 2.0
+
+[node name="SnowGlobe" type="Node3D"]
+script = ExtResource("9_vision_scene")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.69466, 0.42282, -0.58196, 0, 0.80902, 0.58779, 0.71934, -0.40831, 0.56199, 0, 0, 0)
+light_color = Color(1, 0.85098, 0.65882, 1)
+light_energy = 1.3
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1976498624]
-transform = Transform3D(1, 0, 0, 0, 0.9971427, 0.07554112, 0, -0.07554112, 0.9971427, 0, 1, 3.3)
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 0.99653, 0.083292, -0, -0.083292, 0.99653, 0, 1, 3.35)
 current = true
 fov = 42.0
 
-[node name="Turning" type="Node3D" parent="." unique_id=240996918]
+[node name="Shelf" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_vis_shelf")
 
-[node name="Part" type="MeshInstance3D" parent="Turning" unique_id=770868610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
-material_override = ExtResource("2_mkjv5")
-mesh = ExtResource("round_000")
+[node name="Base" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_vis_globe_base")
 
-[node name="Part2" type="MeshInstance3D" parent="Turning" unique_id=160507948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
-material_override = ExtResource("3_phhjg")
-mesh = ExtResource("round_001")
+[node name="Tower" type="Node3D" parent="."]
+transform = Transform3D(0.038812, 0, 0.0096769, 0, 0.04, -0, -0.0096769, 0, 0.038812, 0, 0.6, 0)
 
-[node name="Part3" type="MeshInstance3D" parent="Turning" unique_id=67815260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("4_3igwi")
-mesh = ExtResource("round_002")
+[node name="Outside" type="Node3D" parent="Tower"]
+script = ExtResource("3_vision_copy")
+scene = "res://room/tower_outside.tscn"
+part = NodePath("Far")
+without = Array[NodePath]([NodePath("Smoke")])
 
-[node name="Part4" type="MeshInstance3D" parent="Turning" unique_id=1923481109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.11)
-material_override = ExtResource("5_j2skg")
-mesh = ExtResource("round_003")
+[node name="Frames" type="MeshInstance3D" parent="Tower"]
+mesh = ExtResource("4_tower_frames")
 
-[node name="Part5" type="MeshInstance3D" parent="Turning" unique_id=1915104790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.55, 0.1)
-material_override = ExtResource("5_j2skg")
-mesh = ExtResource("round_004")
+[node name="Within" type="MeshInstance3D" parent="Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("CylinderMesh_3")
 
-[node name="Part6" type="MeshInstance3D" parent="Turning" unique_id=1170720936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.433, 0.1)
-material_override = ExtResource("6_icqev")
-mesh = ExtResource("round_005")
+[node name="Foot" type="MeshInstance3D" parent="Tower"]
+mesh = ExtResource("5_vis_tower_foot")
 
-[node name="Part7" type="MeshInstance3D" parent="Turning" unique_id=766051839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.51, 0.1)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_006")
-
-[node name="Part8" type="MeshInstance3D" parent="Turning" unique_id=367734695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.587, 0.1)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_007")
-
-[node name="Part9" type="MeshInstance3D" parent="Turning" unique_id=862334641]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.433, -0.12)
-material_override = ExtResource("6_icqev")
-mesh = ExtResource("round_008")
-
-[node name="Part10" type="MeshInstance3D" parent="Turning" unique_id=475571223]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.51, -0.12)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_009")
-
-[node name="Part11" type="MeshInstance3D" parent="Turning" unique_id=1128187475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.587, -0.12)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_010")
-
-[node name="Part12" type="MeshInstance3D" parent="Turning" unique_id=1981528710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.433, 0.28)
-material_override = ExtResource("6_icqev")
-mesh = ExtResource("round_011")
-
-[node name="Part13" type="MeshInstance3D" parent="Turning" unique_id=1269590780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.51, 0.28)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_012")
-
-[node name="Part14" type="MeshInstance3D" parent="Turning" unique_id=1173564162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.587, 0.28)
-material_override = ExtResource("7_cimli")
-mesh = ExtResource("round_013")
-
-[node name="Drifting" type="Node3D" parent="." unique_id=1443528501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
-
-[node name="Flake" type="MeshInstance3D" parent="Drifting" unique_id=435897200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10948692, -0.18625708, -0.14799696)
-material_override = ExtResource("2_mkjv5")
+[node name="Glass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.86, 0)
 cast_shadow = 0
-mesh = ExtResource("round_014")
+mesh = SubResource("SphereMesh_4")
+material_override = ExtResource("6_clear_glass")
 
-[node name="Flake2" type="MeshInstance3D" parent="Drifting" unique_id=166326813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14756633, -0.24242842, -0.27559364)
-material_override = ExtResource("2_mkjv5")
+[node name="Plaque" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.163, 0.74)
+pixel_size = 0.0011
+shaded = true
+modulate = Color(0.16471, 0.094118, 0.062745, 1)
+text = "Home, more or less"
+font = ExtResource("7_IMFellEnglishS")
+font_size = 40
+outline_size = 0
+
+[node name="Snow" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.95, 0)
+amount = 150
+lifetime = 5.0
+preprocess = 5.0
 cast_shadow = 0
-mesh = ExtResource("round_015")
+process_material = SubResource("ParticleProcessMaterial_7")
+draw_pass_1 = SubResource("SphereMesh_6")
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
 
-[node name="Flake3" type="MeshInstance3D" parent="Drifting" unique_id=835219702]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14206019, 0.16460076, -0.10577589)
-material_override = ExtResource("2_mkjv5")
+[node name="Window" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.72, 0.42)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 0.25
+omni_range = 0.7
+omni_attenuation = 1.2
+shadow_bias = 0.04
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, -0, 0, 0, 3.2, -1.98, 0.64, 0.05)
+mesh = ExtResource("8_candle_flame")
 cast_shadow = 0
-mesh = ExtResource("round_016")
 
-[node name="Flake4" type="MeshInstance3D" parent="Drifting" unique_id=1693427547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020178318, -0.3493916, -0.06689318)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_017")
-
-[node name="Flake5" type="MeshInstance3D" parent="Drifting" unique_id=299069593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04475214, 0.101670116, 0.12717697)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_018")
-
-[node name="Flake6" type="MeshInstance3D" parent="Drifting" unique_id=1634411305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26978868, 0.2628989, 0.01859292)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_019")
-
-[node name="Flake7" type="MeshInstance3D" parent="Drifting" unique_id=1050548701]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14082746, 0.15600112, -0.03563264)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_020")
-
-[node name="Flake8" type="MeshInstance3D" parent="Drifting" unique_id=1591046097]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15638891, -0.36200893, -0.25981373)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_021")
-
-[node name="Flake9" type="MeshInstance3D" parent="Drifting" unique_id=720058749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10049409, 0.16600516, -0.10066562)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_022")
-
-[node name="Flake10" type="MeshInstance3D" parent="Drifting" unique_id=248508706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018035505, -0.23938, 0.014804188)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_023")
-
-[node name="Flake11" type="MeshInstance3D" parent="Drifting" unique_id=2016663388]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14716431, -0.11167306, 0.08715501)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_024")
-
-[node name="Flake12" type="MeshInstance3D" parent="Drifting" unique_id=356434658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23228323, -0.1879869, -0.17893234)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_025")
-
-[node name="Flake13" type="MeshInstance3D" parent="Drifting" unique_id=2067992001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007607689, -0.23708431, -0.044011403)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_026")
-
-[node name="Flake14" type="MeshInstance3D" parent="Drifting" unique_id=1787804699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0071608587, 0.25759372, 0.02774231)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_027")
-
-[node name="Flake15" type="MeshInstance3D" parent="Drifting" unique_id=529695905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06250464, -0.22053812, -0.011797595)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_028")
-
-[node name="Flake16" type="MeshInstance3D" parent="Drifting" unique_id=1224979110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21116945, 0.17253688, 0.14505446)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_029")
-
-[node name="Flake17" type="MeshInstance3D" parent="Drifting" unique_id=1450678656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.049895857, 0.2060028, -0.05935388)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_030")
-
-[node name="Flake18" type="MeshInstance3D" parent="Drifting" unique_id=591511815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030309165, 0.061016083, 0.1061866)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_031")
-
-[node name="Flake19" type="MeshInstance3D" parent="Drifting" unique_id=1199700497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013201104, 0.21178153, 0.13106453)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_032")
-
-[node name="Flake20" type="MeshInstance3D" parent="Drifting" unique_id=908896610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01146806, 0.19087175, -0.052475136)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_033")
-
-[node name="Flake21" type="MeshInstance3D" parent="Drifting" unique_id=1025982043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19172767, -0.32913762, 0.0618186)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_034")
-
-[node name="Flake22" type="MeshInstance3D" parent="Drifting" unique_id=1755561648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30971807, -0.26136526, -0.105025135)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_035")
-
-[node name="Flake23" type="MeshInstance3D" parent="Drifting" unique_id=216676951]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21920013, 0.3409181, 0.005559887)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_036")
-
-[node name="Flake24" type="MeshInstance3D" parent="Drifting" unique_id=1810270288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08497213, 0.04729706, 0.1443987)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_037")
-
-[node name="Flake25" type="MeshInstance3D" parent="Drifting" unique_id=410572653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3252146, -0.21015169, -0.05007719)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_038")
-
-[node name="Flake26" type="MeshInstance3D" parent="Drifting" unique_id=42309203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041116584, 0.18476555, 0.009149895)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_039")
-
-[node name="Flake27" type="MeshInstance3D" parent="Drifting" unique_id=916488712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09750451, 0.27216968, 0.0050572706)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_040")
-
-[node name="Flake28" type="MeshInstance3D" parent="Drifting" unique_id=1686472133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003996382, -0.054171205, 0.32819745)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_041")
-
-[node name="Flake29" type="MeshInstance3D" parent="Drifting" unique_id=745037362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2014878, 0.22385415, -0.038477186)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_042")
-
-[node name="Flake30" type="MeshInstance3D" parent="Drifting" unique_id=1868875707]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20854586, 0.0035391748, -0.03180639)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_043")
-
-[node name="Flake31" type="MeshInstance3D" parent="Drifting" unique_id=1647651405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0404366, -0.074434936, 0.08918874)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_044")
-
-[node name="Flake32" type="MeshInstance3D" parent="Drifting" unique_id=1063095869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17372635, 0.34521654, -0.11709834)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_045")
-
-[node name="Flake33" type="MeshInstance3D" parent="Drifting" unique_id=1819646343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030818535, 0.1271961, 0.07165122)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_046")
-
-[node name="Flake34" type="MeshInstance3D" parent="Drifting" unique_id=919817625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16085315, -0.21141565, 0.22172259)
-material_override = ExtResource("2_mkjv5")
-cast_shadow = 0
-mesh = ExtResource("round_047")
-
-[node name="Part" type="MeshInstance3D" parent="." unique_id=1080022476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-material_override = ExtResource("8_l8x6j")
-mesh = ExtResource("round_048")
-
-[node name="Part2" type="MeshInstance3D" parent="." unique_id=587950735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.3)
-material_override = ExtResource("6_icqev")
-mesh = ExtResource("round_049")
-
-[node name="Part3" type="MeshInstance3D" parent="." unique_id=1510631984]
-transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 1.15, 0.45, -0.7)
-material_override = ExtResource("4_3igwi")
-mesh = ExtResource("round_050")
-
-[node name="Part4" type="MeshInstance3D" parent="." unique_id=1609852668]
-transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 1.35, 0.45, -0.7)
-material_override = ExtResource("9_exvfd")
-mesh = ExtResource("round_051")
-
-[node name="Part5" type="MeshInstance3D" parent="." unique_id=1632375950]
-transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 1.55, 0.45, -0.7)
-material_override = ExtResource("10_2hg7e")
-mesh = ExtResource("round_052")
-
-[node name="Part6" type="MeshInstance3D" parent="." unique_id=1113406177]
-transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 1.75, 0.45, -0.7)
-material_override = ExtResource("11_m2lmu")
-mesh = ExtResource("round_053")
-
-[node name="Part7" type="MeshInstance3D" parent="." unique_id=1720274430]
-transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 1.95, 0.45, -0.7)
-material_override = ExtResource("12_xb5ns")
-mesh = ExtResource("round_054")
-
-[node name="Part8" type="MeshInstance3D" parent="." unique_id=68661084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
-material_override = ExtResource("13_chltb")
-mesh = ExtResource("round_055")
-
-[node name="Globe" type="MeshInstance3D" parent="." unique_id=1310785092]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-material_override = ExtResource("14_4car8")
-cast_shadow = 0
-mesh = SubResource("SphereMesh_m4cbm")
+[node name="Candle" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -1.9, 0.95, 0.2)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 1.2
+omni_range = 3.0
+omni_attenuation = 1.2
+shadow_bias = 0.04

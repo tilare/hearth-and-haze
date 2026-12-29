@@ -2126,12 +2126,18 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 ### `visions/`
 
+**`vision_copy.gd`** VisionCopy < Node3D: Something from the tower inside a vision: takes the model out of its own scene, so a vision always shows the cat, the toad or the lute as they really look. Only the model comes along; whatever has a script stays behind, and nothing of it ever runs.
+- Exports: `scene: String`, `part: NodePath = ^"Visual"`, `without: Array[NodePath] = []`, `turned: Dictionary[NodePath, Vector3] = {}`, `eyes_open: float = 1.0`, `worn: Mesh`, `worn_by: NodePath`, `worn_at: Transform3D`
+
 **`vision_data.gd`** VisionData < Resource: One thing the orb can show, and when. Visions with conditions come first.
 - Exports: `id: StringName`, `text: String`, `scene: PackedScene`, `live: bool = false`, `needs: Array[StringName] = []`, `any_of: Array[StringName] = []`
 - Methods: `is_possible() -> bool`, `is_special() -> bool`, `progress_id() -> String`
 
 **`vision_scene.gd`** VisionScene < Node3D: A small world for the orb. Moves its parts in simple ways, so none needs its own code.
-- Exports: `turning: Node3D`, `turn_speed: float = 0.3`, `hopping: Node3D`, `hop_height: float = 0.1`, `hop_speed: float = 3.0`, `drifting: Node3D`, `drift: Vector3 = Vector3(0.2, 0.0, 0.0)`, `drift_span: float = 3.0`, `camera_sway: Vector3 = Vector3(0.05, 0.03, 0.0)`
+- Exports: `turning: Node3D`, `turn_speed: float = 0.3`, `hopping: Node3D`, `hop_height: float = 0.1`, `hop_speed: float = 3.0`, `drifting: Node3D`, `drift: Vector3 = Vector3(0.2, 0.0, 0.0)`, `drift_span: float = 3.0`, `breathing: Node3D`, `rolling: Node3D`, `roll_degrees: Vector3 = Vector3(7.0, 3.0, 9.0)`, `roll_height: float = 0.12`, `camera_sway: Vector3 = Vector3(0.05, 0.03, 0.0)`
+
+**`vision_wizard.gd`** VisionWizard < Node3D: A wizard inside a vision. They wear whatever The Wizard wears, which nobody mentions. Looks along +Z.
+- Exports: `look: Vector2 = Vector2.ZERO`, `tired: float = 0.0`, `surprise: float = 0.0`, `habits: Array[StringName] = []`, `habit_gap: float = 6.0`
 
 ## Shaders
 
@@ -2261,7 +2267,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `ui/opening.gdshader` | Letters that gather out of smoke, and go back to it. | shown, gone |
 | `ui/pause_blur.gdshader` | The room behind the menu, out of focus and a little darker toward the edges. | screen, blur, tint |
 | `ui/portrait.gdshader` | A small round picture of the wizard: a plum evening behind them, light from below, a brass rim. | low, high, rim |
+| `visions/jelly.gdshader` | A jellyfish of light: the bell pulses, everything below it trails along. The mesh hangs from y = 0. | glow, strength |
 | `visions/orb.gdshader` | A glass ball full of slow mist, which parts to show a scene. | scene, clarity, mist_dark, mist_light |
+| `visions/smoke_ship.gdshader` | A ship made of smoke: solid enough to sail, frayed where the wind gets at it. | pale, dusk, grain |
+| `visions/storm_sea.gdshader` | A sea that is taking the weather personally. Drawn on a finely divided plane. | deep, shallow, foam, high |
 | `trips/trip_trails.glsl` | Keeps a fading, hue-turning memory of bright pixels and adds it back to the view. |  |
 
 ## Palette
@@ -2358,4 +2367,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-250 scripts, 163 scenes, 126 shaders, 112 interactables, 315 data files.
+252 scripts, 163 scenes, 129 shaders, 112 interactables, 315 data files.

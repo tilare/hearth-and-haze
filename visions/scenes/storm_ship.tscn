@@ -1,60 +1,144 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_waves.res" id="made_orb_waves"]
-[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_ih6h4"]
-[ext_resource type="Material" path="res://materials/lilac.tres" id="2_ulxsq"]
-[ext_resource type="ArrayMesh" path="res://smoke/meshes/ship.res" id="3_s05vl"]
-[sub_resource type="Environment" id="Environment_ub4lm"]
+[ext_resource type="Shader" path="res://visions/storm_sea.gdshader" id="1_storm_sea"]
+[ext_resource type="Shader" path="res://visions/smoke_ship.gdshader" id="2_smoke_ship"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bottle_brig.res" id="3_bottle_brig"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="4_vision_scene"]
+
+[sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0.16470589, 0.19215687, 0.28235295, 1)
+background_color = Color(0.16471, 0.19216, 0.28235, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.33333334, 0.38039216, 0.5411765, 1)
+ambient_light_color = Color(0.33333, 0.38039, 0.54118, 1)
 ambient_light_energy = 0.9
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_threshold = 1.1
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 1.6
 fog_enabled = true
-fog_light_color = Color(0.16470589, 0.19215687, 0.28235295, 1)
-fog_density = 0.05
+fog_light_color = Color(0.16471, 0.19216, 0.28235, 1)
+fog_density = 0.055
 
-[node name="StormShip" type="Node3D" unique_id=342442453 node_paths=PackedStringArray("hopping", "drifting")]
-script = ExtResource("1_ih6h4")
-hopping = NodePath("Hopping")
-hop_height = 0.22
-hop_speed = 0.9
-drifting = NodePath("Drifting")
-drift = Vector3(0.5, 0, 0)
-drift_span = 4.0
-camera_sway = Vector3(0.1, 0.12, 0)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("1_storm_sea")
 
-[node name="World" type="WorldEnvironment" parent="." unique_id=1268046846]
-environment = SubResource("Environment_ub4lm")
+[sub_resource type="PlaneMesh" id="PlaneMesh_3"]
+size = Vector2(26, 20)
+subdivide_width = 259
+subdivide_depth = 199
+material = SubResource("ShaderMaterial_2")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1202237500]
-transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
-light_color = Color(0.72156864, 0.76862746, 1, 1)
-light_energy = 1.1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("2_smoke_ship")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.78, 0.84, 1, 0.34)
+billboard_mode = 0
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+material = SubResource("StandardMaterial3D_5")
+size = Vector2(0.0045, 0.207)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7"]
+emission_shape = 3
+emission_box_extents = Vector3(4.5, 2.2, 2.6)
+direction = Vector3(-1.7, -7.5, 0.2)
+spread = 4.0
+initial_velocity_min = 6.154283061413409
+initial_velocity_max = 9.231424592120113
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.86, 0.92, 1, 0.6)
+billboard_mode = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+material = SubResource("StandardMaterial3D_8")
+radius = 0.009
+height = 0.018
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_10"]
+emission_shape = 3
+emission_box_extents = Vector3(1.3, 0.06, 0.5)
+direction = Vector3(-0.5, 0.5, 0.1)
+spread = 25.0
+initial_velocity_min = 0.571314274283428
+initial_velocity_max = 0.856971411425142
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.2
+turbulence_noise_scale = 2.0
+
+[node name="StormShip" type="Node3D" node_paths=PackedStringArray("rolling")]
+script = ExtResource("4_vision_scene")
+rolling = NodePath("Ship")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.5, 0.48428, -0.71797, 0, 0.82904, 0.55919, 0.86603, 0.2796, -0.41452, 0, 0, 0)
+light_color = Color(0.72157, 0.76863, 1, 1)
+light_energy = 1.2
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
-[node name="Camera" type="Camera3D" parent="." unique_id=271796041]
-transform = Transform3D(1, 0, 0, 0, 0.99852633, 0.054267738, 0, -0.054267738, 0.99852633, 0, 1, 4.6)
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 0.99815, 0.060757, -0, -0.060757, 0.99815, 0, 1, 4.6)
 current = true
 fov = 44.0
 
-[node name="Hopping" type="Node3D" parent="." unique_id=1356798976]
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -0.05, -3)
+mesh = SubResource("PlaneMesh_3")
 
-[node name="Ship" type="Node3D" parent="Hopping" unique_id=1027595739]
-transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 0, 0.55, 0)
+[node name="Ship" type="Node3D" parent="."]
+transform = Transform3D(0.91355, -0, -0.40674, 0, 1, -0, 0.40674, 0, 0.91355, 0.1, 0.3, 0.1)
 
-[node name="Hull" type="MeshInstance3D" parent="Hopping/Ship" unique_id=636910933]
-transform = Transform3D(3.383246, 0, 0, 0, 3.383246, 0, 0, 0, 3.383246, 0.0065644705, -0.578535, 0.15418859)
-material_override = ExtResource("2_ulxsq")
-mesh = ExtResource("3_s05vl")
+[node name="Brig" type="MeshInstance3D" parent="Ship"]
+transform = Transform3D(11.5, 0, 0, 0, 11.5, -0, 0, 0, 11.5, 0, 0, 0)
+mesh = ExtResource("3_bottle_brig")
+cast_shadow = 0
+material_override = SubResource("ShaderMaterial_4")
 
-[node name="Drifting" type="Node3D" parent="." unique_id=1421411378]
+[node name="Stern" type="OmniLight3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.75, 0.62, 0.1)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 1.0
+omni_range = 1.8
+omni_attenuation = 1.2
+shadow_bias = 0.04
 
-[node name="Wave" type="MeshInstance3D" parent="Drifting" unique_id=1695483021]
-mesh = ExtResource("made_orb_waves")
+[node name="Rain" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2.4, 0.8)
+amount = 900
+lifetime = 0.9
+preprocess = 0.9
+cast_shadow = 0
+process_material = SubResource("ParticleProcessMaterial_7")
+draw_pass_1 = SubResource("QuadMesh_6")
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
 
+[node name="Spray" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.2, 0.35, 0.4)
+amount = 70
+lifetime = 1.2
+preprocess = 1.2
+cast_shadow = 0
+process_material = SubResource("ParticleProcessMaterial_10")
+draw_pass_1 = SubResource("SphereMesh_9")
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)

@@ -87,12 +87,6 @@ def hill():
     T=Hero('village_hill',(-45,-62.5,-190)); P=[(0,7.5),(10,7.5),(20,7.5),(27,7.48),(30,7.15),(32.5,6.2),(35.5,4.2),(39,.8),(43,-3.2),(48,-6.3),(54,-7.9)]
     def w(q,g): r=np.hypot(q[:,0],q[:,2]); k=1+sm(28,40,r)*(.05*np.sin(g*3+1)+.035*np.sin(g*7+2)); return np.stack([q[:,0]*k,q[:,1]+sm(30,38,r)*.5*np.sin(g*5),q[:,2]*k],1)
     T.put('valley',lathe(P[::-1],40,72,w),tint=lambda p:1+.10*wave(p,.16)+.06*wave(p,.5)); place('room/environment','Landscape/Village/Hill','village_hill',stay=True)
-def sea():
-    # the sea of the ghost ship. It repeats after 8 m, which is how far it drifts before it starts over: two sheets of swell in two blues
-    T=Hero('orb_waves')
-    for m,dy,ph in(('orb_sea',0,0.),('mountain',-.045,1.7)):
-        f=lambda u,v:(lambda x,z:V(x+.05*math.sin(z*3+ph),.035*(z-1.6)+dy-.03+.085*math.sin(x*TAU/1.6+ph+.7*math.sin(z*1.7))*(.6+.4*math.sin(z*2.3+ph))+.055*math.sin(z*3.4+x*TAU/4+ph)+.018*math.sin(x*TAU*9/8+z*5),z))(-9+18*u,-3.2+6.2*v); T.put(m,sheet(150,56,f,(0,1,0)),tint=lambda p:.80+3.0*np.clip(p[:,1]-.035*(p[:,2]-1.6)+.09,0,.2))
-    place('visions/scenes/storm_ship','Drifting/Wave','orb_waves',['Drifting/Wave%d'%i for i in range(2,55)])
 caps()
-for f in [x for x in (floor,walls,rug,mountains,trees,hill,sea) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,walls,rug,mountains,trees,hill) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')

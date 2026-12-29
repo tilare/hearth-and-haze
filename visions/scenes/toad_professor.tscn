@@ -1,1029 +1,166 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/031.res" id="round_031"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/032.res" id="round_032"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/033.res" id="round_033"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/034.res" id="round_034"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/035.res" id="round_035"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/036.res" id="round_036"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/037.res" id="round_037"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/038.res" id="round_038"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/039.res" id="round_039"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/040.res" id="round_040"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/041.res" id="round_041"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/042.res" id="round_042"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/043.res" id="round_043"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/044.res" id="round_044"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/045.res" id="round_045"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/046.res" id="round_046"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/047.res" id="round_047"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/048.res" id="round_048"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/049.res" id="round_049"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/050.res" id="round_050"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/051.res" id="round_051"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/052.res" id="round_052"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/053.res" id="round_053"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/054.res" id="round_054"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/055.res" id="round_055"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/056.res" id="round_056"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/057.res" id="round_057"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/058.res" id="round_058"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/059.res" id="round_059"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/060.res" id="round_060"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/061.res" id="round_061"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/062.res" id="round_062"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/063.res" id="round_063"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/064.res" id="round_064"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/065.res" id="round_065"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/066.res" id="round_066"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/067.res" id="round_067"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/068.res" id="round_068"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/069.res" id="round_069"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/070.res" id="round_070"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/071.res" id="round_071"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/072.res" id="round_072"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/073.res" id="round_073"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/074.res" id="round_074"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/075.res" id="round_075"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/076.res" id="round_076"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/077.res" id="round_077"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/078.res" id="round_078"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/079.res" id="round_079"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/080.res" id="round_080"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/081.res" id="round_081"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/082.res" id="round_082"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/083.res" id="round_083"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/084.res" id="round_084"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/085.res" id="round_085"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/086.res" id="round_086"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/087.res" id="round_087"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/088.res" id="round_088"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/089.res" id="round_089"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/090.res" id="round_090"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/091.res" id="round_091"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/092.res" id="round_092"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/093.res" id="round_093"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/094.res" id="round_094"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/095.res" id="round_095"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/096.res" id="round_096"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/097.res" id="round_097"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/098.res" id="round_098"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/099.res" id="round_099"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/100.res" id="round_100"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/101.res" id="round_101"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/102.res" id="round_102"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/103.res" id="round_103"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/104.res" id="round_104"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/105.res" id="round_105"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/106.res" id="round_106"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/107.res" id="round_107"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/108.res" id="round_108"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/109.res" id="round_109"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/110.res" id="round_110"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/111.res" id="round_111"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/112.res" id="round_112"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/113.res" id="round_113"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/114.res" id="round_114"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/115.res" id="round_115"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/116.res" id="round_116"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/117.res" id="round_117"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/118.res" id="round_118"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/119.res" id="round_119"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/120.res" id="round_120"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/121.res" id="round_121"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/122.res" id="round_122"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/123.res" id="round_123"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/124.res" id="round_124"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/125.res" id="round_125"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/126.res" id="round_126"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/127.res" id="round_127"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/128.res" id="round_128"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/129.res" id="round_129"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/130.res" id="round_130"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/131.res" id="round_131"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/132.res" id="round_132"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/133.res" id="round_133"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/134.res" id="round_134"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/135.res" id="round_135"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/136.res" id="round_136"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/137.res" id="round_137"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/138.res" id="round_138"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/139.res" id="round_139"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/140.res" id="round_140"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/141.res" id="round_141"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/142.res" id="round_142"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/143.res" id="round_143"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/144.res" id="round_144"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/145.res" id="round_145"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/146.res" id="round_146"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/147.res" id="round_147"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/148.res" id="round_148"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/149.res" id="round_149"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/150.res" id="round_150"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__toad_professor/151.res" id="round_151"]
-[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_icw0r"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="2_cta3u"]
-[ext_resource type="Material" path="res://materials/plum.tres" id="3_rw40l"]
-[ext_resource type="Material" path="res://materials/toad.tres" id="4_ycajx"]
-[ext_resource type="Material" path="res://materials/toad_belly.tres" id="5_si8cj"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="6_64cpp"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="7_u5fqs"]
-[ext_resource type="Material" path="res://materials/leaf.tres" id="8_biqgk"]
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="9_g1igr"]
-[ext_resource type="Material" path="res://materials/plum_dark.tres" id="10_rt60s"]
-[ext_resource type="Material" path="res://materials/pine.tres" id="11_hcpu2"]
-[ext_resource type="Material" path="res://materials/cream.tres" id="12_8qqaj"]
-[ext_resource type="Material" path="res://materials/wood_light.tres" id="13_scane"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_lecture.res" id="1_vis_lecture"]
+[ext_resource type="Script" path="res://visions/vision_copy.gd" id="2_vision_copy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_mortarboard.res" id="3_vis_mortarboar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="4_candle_flame"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="5_vision_scene"]
 
-[sub_resource type="Environment" id="Environment_kpnc1"]
+[sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0.16862746, 0.11372549, 0.2, 1)
+background_color = Color(0.16863, 0.11373, 0.2, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.5411765, 0.43529412, 0.6039216, 1)
-ambient_light_energy = 0.8
+ambient_light_color = Color(0.54118, 0.43529, 0.60392, 1)
+ambient_light_energy = 0.75
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_threshold = 1.1
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 1.6
 
-[node name="ToadProfessor" type="Node3D" unique_id=1663172024 node_paths=PackedStringArray("hopping")]
-script = ExtResource("1_icw0r")
-hopping = NodePath("Hopping")
-hop_height = 0.03
-hop_speed = 1.6
+[node name="ToadProfessor" type="Node3D"]
+script = ExtResource("5_vision_scene")
 
-[node name="World" type="WorldEnvironment" parent="." unique_id=1722838516]
-environment = SubResource("Environment_kpnc1")
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=172406190]
-transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
-light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.6
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.82904, 0.40225, -0.38845, 0, 0.69466, 0.71934, 0.55919, -0.59636, 0.5759, 0, 0, 0)
+light_color = Color(1, 0.85098, 0.65882, 1)
+light_energy = 0.7
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1677184708]
-transform = Transform3D(1, 0, 0, 0, 0.9743912, 0.2248595, 0, -0.2248595, 0.9743912, 0, 1.75, 3.9)
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 0.97213, 0.23445, 0, -0.23445, 0.97213, 0, 2.35, 5.1)
 current = true
 fov = 42.0
 
-[node name="Hopping" type="Node3D" parent="." unique_id=1266692741]
-
-[node name="Student" type="Node3D" parent="Hopping" unique_id=2133945333]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, -1.2, -0.12, 0.75)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student" unique_id=2119831036]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_000")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student" unique_id=1891632274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_001")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student" unique_id=931230930]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_002")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student" unique_id=1673841113]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_003")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student" unique_id=1621115736]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_004")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student" unique_id=1427015926]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_005")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student" unique_id=638473290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_006")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student" unique_id=42740717]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_007")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student" unique_id=651196248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_008")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student" unique_id=974528093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_009")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student" unique_id=627493001]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_010")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student" unique_id=738974301]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_011")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student" unique_id=1768833958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_012")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student" unique_id=1383619843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_013")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student" unique_id=163096508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student2" type="Node3D" parent="Hopping" unique_id=551157479]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, -0.6, -0.12, 0.75)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1331472396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_014")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student2" unique_id=2102911491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_015")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1221568458]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_016")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student2" unique_id=670691685]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_017")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1384798988]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_018")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1723484808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_019")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student2" unique_id=914066494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_020")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1941929680]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_021")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student2" unique_id=201821968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_022")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1421192814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_023")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1203749393]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_024")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1122972945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_025")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1112080094]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_026")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student2" unique_id=1989268930]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_027")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student2" unique_id=899338975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student3" type="Node3D" parent="Hopping" unique_id=1679255800]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0, -0.12, 0.75)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1441029675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_028")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1109667191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_029")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1521632749]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_030")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1567117018]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_031")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1433871346]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_032")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1883075584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_033")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student3" unique_id=78985643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_034")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student3" unique_id=811261926]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_035")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1096012654]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_036")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1109128693]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_037")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student3" unique_id=2010612003]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_038")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student3" unique_id=422407557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_039")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student3" unique_id=298939499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_040")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student3" unique_id=1718851991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_041")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student3" unique_id=330772712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student4" type="Node3D" parent="Hopping" unique_id=794624359]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0.6, -0.12, 0.75)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student4" unique_id=409153102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_042")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1843774392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_043")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student4" unique_id=617085883]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_044")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1572880997]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_045")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student4" unique_id=866066665]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_046")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1980805192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_047")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1547839022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_048")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student4" unique_id=63754140]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_049")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student4" unique_id=343099483]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_050")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student4" unique_id=2090848580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_051")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student4" unique_id=713098926]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_052")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1203529046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_053")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student4" unique_id=752520161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_054")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student4" unique_id=1341529902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_055")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student4" unique_id=1672072376]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student5" type="Node3D" parent="Hopping" unique_id=1175674461]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 1.2, -0.12, 0.75)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1132197364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_056")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student5" unique_id=723935107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_057")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student5" unique_id=216089328]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_058")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1769025911]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_059")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student5" unique_id=2022134584]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_060")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1732756032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_061")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1177895607]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_062")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student5" unique_id=536087454]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_063")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student5" unique_id=2030351438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_064")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1440164797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_065")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1009414786]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_066")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student5" unique_id=949728765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_067")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1021652052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_068")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student5" unique_id=1363728193]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_069")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student5" unique_id=2051752288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student6" type="Node3D" parent="Hopping" unique_id=1814301468]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, -0.9, -0.12, 1.25)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student6" unique_id=604426503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_070")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student6" unique_id=2076805312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_071")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student6" unique_id=886025578]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_072")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student6" unique_id=360714253]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_073")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student6" unique_id=2128144369]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_074")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student6" unique_id=2104444980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_075")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1619010787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_076")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1578463480]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_077")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student6" unique_id=434526495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_078")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1071018584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_079")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1471013599]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_080")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1004023001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_081")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student6" unique_id=1923884816]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_082")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student6" unique_id=460331635]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_083")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student6" unique_id=1247641924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student7" type="Node3D" parent="Hopping" unique_id=1673122722]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, -0.3, -0.12, 1.25)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1048679904]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_084")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student7" unique_id=898029299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_085")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1640072909]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_086")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1024677633]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_087")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1218506535]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_088")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student7" unique_id=582144443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_089")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1437780564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_090")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1368677329]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_091")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student7" unique_id=873302413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_092")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student7" unique_id=2046732912]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_093")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1887720110]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_094")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student7" unique_id=609028031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_095")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student7" unique_id=1168358286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_096")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student7" unique_id=526491770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_097")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student7" unique_id=404302686]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student8" type="Node3D" parent="Hopping" unique_id=1876728116]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0.3, -0.12, 1.25)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student8" unique_id=2136172984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_098")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student8" unique_id=1538272772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_099")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student8" unique_id=120457864]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_100")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student8" unique_id=545794635]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_101")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student8" unique_id=407286341]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_102")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student8" unique_id=35147709]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_103")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student8" unique_id=533523805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_104")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student8" unique_id=925236422]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_105")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student8" unique_id=648339183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_106")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student8" unique_id=1304387540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_107")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student8" unique_id=736367264]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_108")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student8" unique_id=1171812284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_109")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student8" unique_id=555250761]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_110")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student8" unique_id=1493768506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_111")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student8" unique_id=501184935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Student9" type="Node3D" parent="Hopping" unique_id=1549180253]
-transform = Transform3D(-0.62, 0, -5.4202122e-08, 0, 0.62, 0, 5.4202122e-08, 0, -0.62, 0.9, -0.12, 1.25)
-
-[node name="Part" type="MeshInstance3D" parent="Hopping/Student9" unique_id=627437500]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_112")
-
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1570383877]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_113")
-
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Student9" unique_id=951349935]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_114")
-
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Student9" unique_id=512761490]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_115")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Student9" unique_id=140536387]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_116")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Student9" unique_id=389703787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_117")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Student9" unique_id=525359942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_118")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1033106530]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_119")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Student9" unique_id=768919321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_120")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1297207302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_121")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Student9" unique_id=853284702]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_122")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1449763746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_123")
-
-[node name="Part13" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1067345275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_124")
-
-[node name="Part14" type="MeshInstance3D" parent="Hopping/Student9" unique_id=1280745148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_125")
-
-[node name="Mouth" type="Node3D" parent="Hopping/Student9" unique_id=1497242989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=172212344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-material_override = ExtResource("9_g1igr")
-mesh = ExtResource("round_126")
-
-[node name="Part" type="MeshInstance3D" parent="." unique_id=1330662743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.5)
-material_override = ExtResource("10_rt60s")
-mesh = ExtResource("round_127")
-
-[node name="Part2" type="MeshInstance3D" parent="." unique_id=268898910]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -1.42)
-material_override = ExtResource("11_hcpu2")
-mesh = ExtResource("round_128")
-
-[node name="Part3" type="MeshInstance3D" parent="." unique_id=929085433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, -1.4)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_129")
-
-[node name="Part4" type="MeshInstance3D" parent="." unique_id=1765384638]
-transform = Transform3D(0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, 0, 0, 0, 1, -0.8, 1.95, -1.38)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_130")
-
-[node name="Part5" type="MeshInstance3D" parent="." unique_id=1092579231]
-transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -0.5, 1.7, -1.38)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_131")
-
-[node name="Part6" type="MeshInstance3D" parent="." unique_id=963135570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.9, -1.38)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_132")
-
-[node name="Part7" type="MeshInstance3D" parent="." unique_id=1985462194]
-transform = Transform3D(0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, 0, 0, 0, 1, 0.75, 1.7, -1.38)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_133")
-
-[node name="Part8" type="MeshInstance3D" parent="." unique_id=1677453578]
-transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0.85, 1.95, -1.38)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_134")
-
-[node name="Toad" type="Node3D" parent="." unique_id=1788845010]
-transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0.35, -0.55)
-
-[node name="Part" type="MeshInstance3D" parent="Toad" unique_id=244171443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_135")
-
-[node name="Part2" type="MeshInstance3D" parent="Toad" unique_id=1750255231]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
-material_override = ExtResource("3_rw40l")
-mesh = ExtResource("round_136")
-
-[node name="Part3" type="MeshInstance3D" parent="Toad" unique_id=1061485710]
-transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.54, -0.02)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_137")
-
-[node name="Part4" type="MeshInstance3D" parent="Toad" unique_id=1731118020]
-transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 0.8, 0, 0.5, 0.09)
-material_override = ExtResource("5_si8cj")
-mesh = ExtResource("round_138")
-
-[node name="Part5" type="MeshInstance3D" parent="Toad" unique_id=1707460224]
-transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.95, 0, 0.65, 0.09)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_139")
-
-[node name="Part6" type="MeshInstance3D" parent="Toad" unique_id=1078289437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_140")
-
-[node name="Part7" type="MeshInstance3D" parent="Toad" unique_id=1463036138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_141")
-
-[node name="Part8" type="MeshInstance3D" parent="Toad" unique_id=129961431]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, -0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_142")
-
-[node name="Part9" type="MeshInstance3D" parent="Toad" unique_id=786363008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.74, 0.12)
-material_override = ExtResource("6_64cpp")
-mesh = ExtResource("round_143")
-
-[node name="Part10" type="MeshInstance3D" parent="Toad" unique_id=1737050660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.742, 0.163)
-material_override = ExtResource("7_u5fqs")
-mesh = ExtResource("round_144")
-
-[node name="Part11" type="MeshInstance3D" parent="Toad" unique_id=1463327659]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1.4, 0.2, 0.44, 0.1)
-material_override = ExtResource("4_ycajx")
-mesh = ExtResource("round_145")
-
-[node name="Part12" type="MeshInstance3D" parent="Toad" unique_id=862045463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.68, -0.1)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_146")
-
-[node name="Part13" type="MeshInstance3D" parent="Toad" unique_id=1221149874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.66, -0.08)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_147")
-
-[node name="Part14" type="MeshInstance3D" parent="Toad" unique_id=1069950339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.06)
-material_override = ExtResource("8_biqgk")
-mesh = ExtResource("round_148")
-
-[node name="Mouth" type="Node3D" parent="Toad" unique_id=495856905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.24)
-
-[node name="Part9" type="MeshInstance3D" parent="." unique_id=726075606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.1)
-material_override = ExtResource("2_cta3u")
-mesh = ExtResource("round_149")
-
-[node name="Part10" type="MeshInstance3D" parent="." unique_id=74833051]
-transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, 0.57, -0.08)
-material_override = ExtResource("13_scane")
-mesh = ExtResource("round_150")
-
-[node name="Part11" type="MeshInstance3D" parent="." unique_id=1530092878]
-transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, 0.62, -0.06)
-material_override = ExtResource("12_8qqaj")
-mesh = ExtResource("round_151")
-
-[node name="Lamp" type="OmniLight3D" parent="." unique_id=357527090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.4)
-light_color = Color(1, 0.7607843, 0.47843137, 1)
-light_energy = 3.0
-shadow_bias = 0.04
-omni_range = 4.0
+[node name="Hall" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_vis_lecture")
+
+[node name="Professor" type="Node3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, -0, 0, 0, 1.5, 0, 0.26, -0.42)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(-4, 0, 0)})
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2367, -0.055328, 0.17354, 0.043518, 1.2462, 0.087196, -0.17687, -0.080223, 1.2348, 0, 1.4, -0.4)
+mesh = ExtResource("3_vis_mortarboar")
+
+[node name="Class" type="Node3D" parent="."]
+
+[node name="Student1" type="Node3D" parent="Class"]
+transform = Transform3D(-0.61397, 0, 0.086287, 0, 0.62, -0, -0.086287, 0, -0.61397, -1.55, -0.0387, 1.52)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(-6, 6, 0)})
+
+[node name="Student2" type="Node3D" parent="Class"]
+transform = Transform3D(-0.54699, 0, -0.057491, 0, 0.55, -0, 0.057491, -0, -0.54699, -0.78, -0.01175, 1.55)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(4, -9, 0)})
+
+[node name="Student3" type="Node3D" parent="Class"]
+transform = Transform3D(-0.6, 0, 7.3479e-17, 0, 0.6, -0, -7.3479e-17, 0, -0.6, 0.02, -0.031, 1.5)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(2, 0, 0)})
+
+[node name="Student4" type="Node3D" parent="Class"]
+transform = Transform3D(-0.51873, 0, 0.036273, 0, 0.52, -0, -0.036273, 0, -0.51873, 0.8, -0.0002, 1.54)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(-8, 8, 0)})
+
+[node name="Student5" type="Node3D" parent="Class"]
+transform = Transform3D(-0.63028, 0, -0.11113, 0, 0.64, -0, 0.11113, -0, -0.63028, 1.55, -0.0464, 1.5)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(5, -6, 0)})
+
+[node name="Student6" type="Node3D" parent="Class"]
+transform = Transform3D(-0.59918, 0, -0.031402, 0, 0.6, -0, 0.031402, -0, -0.59918, -1.2, 0.009, 2.38)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(-3, 4, 0)})
+
+[node name="Student7" type="Node3D" parent="Class"]
+transform = Transform3D(-0.55693, 0, 0.058536, 0, 0.56, -0, -0.058536, 0, -0.55693, 1.15, 0.0244, 2.36)
+script = ExtResource("2_vision_copy")
+scene = "res://props/toad.tscn"
+part = NodePath("Visual")
+without = Array[NodePath]([NodePath("Hat"), NodePath("Stool"), NodePath("Cushion")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(0, -5, 0)})
+
+[node name="Guest" type="Node3D" parent="Class"]
+transform = Transform3D(-1.0474, 0, 0.073244, 0, 1.05, -0, -0.073244, 0, -1.0474, -0.05, 0.245, 2.38)
+script = ExtResource("2_vision_copy")
+scene = "res://props/raven_perch.tscn"
+part = NodePath("Raven/Model")
+without = Array[NodePath]([NodePath("LeftWing"), NodePath("RightWing")])
+
+[node name="Flame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.35, 2.25, -1.37)
+mesh = ExtResource("4_candle_flame")
+cast_shadow = 0
+
+[node name="Light1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.256, 2.3, -1.25)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 1.5
+omni_range = 3.4
 omni_attenuation = 1.2
+shadow_bias = 0.04
+
+[node name="Flame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.35, 2.25, -1.37)
+mesh = ExtResource("4_candle_flame")
+cast_shadow = 0
+
+[node name="Light2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.256, 2.3, -1.25)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 1.5
+omni_range = 3.4
+omni_attenuation = 1.2
+shadow_bias = 0.04
+
+[node name="Flame3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.38, 0.97, 0.7)
+mesh = ExtResource("4_candle_flame")
+cast_shadow = 0
+
+[node name="Light3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.3648, 1.02, 0.82)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 0.8
+omni_range = 1.8
+omni_attenuation = 1.2
+shadow_bias = 0.04
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2.7, 1)
+light_color = Color(1, 0.76078, 0.47843, 1)
+light_energy = 1.5
+omni_range = 4.2
+omni_attenuation = 1.2
+shadow_bias = 0.04

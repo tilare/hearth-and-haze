@@ -1,174 +1,79 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/visions__scenes__raven_post/020.res" id="round_020"]
-[ext_resource type="Script" path="res://visions/vision_scene.gd" id="1_e1dvc"]
-[ext_resource type="Material" path="res://materials/raven.tres" id="2_gsodu"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="3_cussf"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="4_x7rmu"]
-[ext_resource type="Material" path="res://materials/brass.tres" id="5_kwgrd"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="6_gisks"]
-[ext_resource type="Material" path="res://materials/cream.tres" id="7_n10qx"]
-[ext_resource type="Material" path="res://materials/bone.tres" id="8_c2ald"]
-[ext_resource type="Material" path="res://materials/red_cap.tres" id="9_x4wor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_office.res" id="1_vis_office"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/vis_spectacles.res" id="2_vis_spectacles"]
+[ext_resource type="Script" path="res://visions/vision_copy.gd" id="3_vision_copy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="4_candle_flame"]
+[ext_resource type="Script" path="res://visions/vision_scene.gd" id="5_vision_scene"]
 
-[sub_resource type="Environment" id="Environment_a80f8"]
+[sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0.9411765, 0.76862746, 0.6039216, 1)
+background_color = Color(0.18039, 0.1098, 0.10196, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.72156864, 0.6039216, 0.78431374, 1)
-ambient_light_energy = 0.9
+ambient_light_color = Color(0.72157, 0.60392, 0.78431, 1)
+ambient_light_energy = 0.6
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_threshold = 1.1
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 1.6
 
-[node name="RavenPost" type="Node3D" unique_id=233892576 node_paths=PackedStringArray("hopping")]
-script = ExtResource("1_e1dvc")
-hopping = NodePath("Hopping")
-hop_height = 0.035
-hop_speed = 1.4
+[node name="RavenPost" type="Node3D"]
+script = ExtResource("5_vision_scene")
 
-[node name="World" type="WorldEnvironment" parent="." unique_id=1045042480]
-environment = SubResource("Environment_a80f8")
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1723893170]
-transform = Transform3D(0.64278764, 0.49240384, -0.58682406, 0, 0.76604444, 0.6427876, 0.76604444, -0.4131759, 0.4924039, 0, 0, 0)
-light_color = Color(1, 0.8509804, 0.65882355, 1)
-light_energy = 1.6
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.74314, 0.41196, -0.52728, 0, 0.78801, 0.61566, 0.66913, -0.45753, 0.58561, 0, 0, 0)
+light_color = Color(1, 0.85098, 0.65882, 1)
+light_energy = 1.3
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1930537404]
-transform = Transform3D(0.9656158, -0.036329646, 0.25742254, 0, 0.99018776, 0.13974367, -0.25997347, -0.1349387, 0.9561409, 0.7, 1, 2.6)
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.9704, -0.052853, 0.23567, 0, 0.97576, 0.21883, -0.24152, -0.21236, 0.94688, 0.62, 0.92, 2.25)
 current = true
 fov = 42.0
 
-[node name="Hopping" type="Node3D" parent="." unique_id=894460750]
+[node name="Desk" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_vis_office")
 
-[node name="Raven" type="Node3D" parent="Hopping" unique_id=1932398751]
-transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -0.1, 0, -0.1)
+[node name="Raven" type="Node3D" parent="."]
+transform = Transform3D(1.8745, 0, 0.53749, 0, 1.95, -0, -0.53749, 0, 1.8745, 0, 0.03, 0.02)
+script = ExtResource("3_vision_copy")
+scene = "res://props/raven_perch.tscn"
+part = NodePath("Raven/Model")
+worn = ExtResource("2_vis_spectacles")
+worn_by = NodePath("Head")
+worn_at = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.02, 0.062)
+without = Array[NodePath]([NodePath("LeftWing"), NodePath("RightWing")])
+turned = Dictionary[NodePath, Vector3]({NodePath("Head"): Vector3(17, 8, 6)})
 
-[node name="Part" type="MeshInstance3D" parent="Hopping/Raven" unique_id=581210160]
-transform = Transform3D(0.85, 0, 0, 0, 1.0239401, -0.5162188, 0, 0.71697056, 0.73723686, 0, 0.48, 0)
-material_override = ExtResource("2_gsodu")
-mesh = ExtResource("round_000")
+[node name="Flame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.5, 0.315, -0.22)
+mesh = ExtResource("4_candle_flame")
+cast_shadow = 0
 
-[node name="Part2" type="MeshInstance3D" parent="Hopping/Raven" unique_id=234159733]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.12)
-material_override = ExtResource("2_gsodu")
-mesh = ExtResource("round_001")
+[node name="Light1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.5, 0.375, -0.12)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 0.9
+omni_range = 2.2
+omni_attenuation = 1.2
+shadow_bias = 0.04
 
-[node name="Part3" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1626159302]
-transform = Transform3D(1, 0, 0, 0, -0.13917308, -0.99026805, 0, 0.99026805, -0.13917308, 0, 0.93, 0.36)
-material_override = ExtResource("3_cussf")
-mesh = ExtResource("round_002")
+[node name="Flame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.4, 0.225, -0.3)
+mesh = ExtResource("4_candle_flame")
+cast_shadow = 0
 
-[node name="Part4" type="MeshInstance3D" parent="Hopping/Raven" unique_id=755928254]
-transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 0.28, -0.42)
-material_override = ExtResource("2_gsodu")
-mesh = ExtResource("round_003")
-
-[node name="Part5" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1627692452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 1, 0.25)
-material_override = ExtResource("4_x7rmu")
-mesh = ExtResource("round_004")
-
-[node name="Part6" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1314214375]
-transform = Transform3D(0.9396926, -0.33682406, -0.059391186, 0, 0.17364822, -0.9848077, 0.34202012, 0.9254165, 0.16317596, -0.1, 1, 0.275)
-material_override = ExtResource("5_kwgrd")
-mesh = ExtResource("round_005")
-
-[node name="Part7" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1619295974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.1, 0.02)
-material_override = ExtResource("3_cussf")
-mesh = ExtResource("round_006")
-
-[node name="Part8" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1265866427]
-transform = Transform3D(0.99026805, -0.1391731, 0, 0.12613367, 0.89748764, -0.42261827, 0.058817096, 0.41850537, 0.90630776, -0.27, 0.5, -0.04)
-material_override = ExtResource("2_gsodu")
-mesh = ExtResource("round_007")
-
-[node name="Part9" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1239423281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 1, 0.25)
-material_override = ExtResource("4_x7rmu")
-mesh = ExtResource("round_008")
-
-[node name="Part10" type="MeshInstance3D" parent="Hopping/Raven" unique_id=961588286]
-transform = Transform3D(0.9396926, 0.33682406, 0.059391186, 0, 0.17364822, -0.9848077, -0.34202012, 0.9254165, 0.16317596, 0.1, 1, 0.275)
-material_override = ExtResource("5_kwgrd")
-mesh = ExtResource("round_009")
-
-[node name="Part11" type="MeshInstance3D" parent="Hopping/Raven" unique_id=1593134708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.1, 0.02)
-material_override = ExtResource("3_cussf")
-mesh = ExtResource("round_010")
-
-[node name="Part12" type="MeshInstance3D" parent="Hopping/Raven" unique_id=591886390]
-transform = Transform3D(0.99026805, 0.1391731, 0, -0.12613367, 0.89748764, -0.42261827, -0.058817096, 0.41850537, 0.90630776, 0.27, 0.5, -0.04)
-material_override = ExtResource("2_gsodu")
-mesh = ExtResource("round_011")
-
-[node name="Part" type="MeshInstance3D" parent="." unique_id=399671102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = ExtResource("6_gisks")
-mesh = ExtResource("round_012")
-
-[node name="Part2" type="MeshInstance3D" parent="." unique_id=1926007417]
-transform = Transform3D(0.9781476, -0.18357512, -0.09760864, 0, 0.4694716, -0.88294756, 0.2079117, 0.86365306, 0.45921254, 0.35, 0.3, 0.34)
-material_override = ExtResource("7_n10qx")
-mesh = ExtResource("round_013")
-
-[node name="Part3" type="MeshInstance3D" parent="." unique_id=1228685384]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.01, -0.15)
-material_override = ExtResource("8_c2ald")
-mesh = ExtResource("round_014")
-
-[node name="Part4" type="MeshInstance3D" parent="." unique_id=990682555]
-transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 0.92, 0.024, -0.15)
-material_override = ExtResource("7_n10qx")
-mesh = ExtResource("round_015")
-
-[node name="Part5" type="MeshInstance3D" parent="." unique_id=889586773]
-transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0.95, 0.038, -0.15)
-material_override = ExtResource("7_n10qx")
-mesh = ExtResource("round_016")
-
-[node name="Part6" type="MeshInstance3D" parent="." unique_id=938012273]
-transform = Transform3D(0.62932044, 0, 0.7771459, 0, 1, 0, -0.7771459, 0, 0.62932044, 0.92, 0.052, -0.15)
-material_override = ExtResource("8_c2ald")
-mesh = ExtResource("round_017")
-
-[node name="Part7" type="MeshInstance3D" parent="." unique_id=1369971840]
-transform = Transform3D(0.37460664, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, 0.37460664, 0.95, 0.066, -0.15)
-material_override = ExtResource("7_n10qx")
-mesh = ExtResource("round_018")
-
-[node name="Part8" type="MeshInstance3D" parent="." unique_id=40830515]
-transform = Transform3D(0.087155804, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, 0.087155804, 0.92, 0.08, -0.15)
-material_override = ExtResource("7_n10qx")
-mesh = ExtResource("round_019")
-
-[node name="Part9" type="MeshInstance3D" parent="." unique_id=1175109961]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.1, -0.15)
-material_override = ExtResource("9_x4wor")
-mesh = ExtResource("round_020")
+[node name="Light2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.4, 0.285, -0.2)
+light_color = Color(1, 0.6902, 0.37647, 1)
+light_energy = 0.9
+omni_range = 2.2
+omni_attenuation = 1.2
+shadow_bias = 0.04

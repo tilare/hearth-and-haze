@@ -14,8 +14,7 @@ def mug():
         for i in range(10): g=i*TAU/10+.3; T.put('brass',ball(.0030,(1,1,.55),10,6),(math.sin(g)*(r+.0018),(a+b)/2,math.cos(g)*(r+.0018)),(0,math.degrees(g),0))
     P=spline([(.0560,.0365,-.0016),(.0700,.0400,-.0016),(.0860,.0500,-.0016),(.0950,.0650,-.0016),(.0985,.0880,-.0016),(.0995,.1120,-.0016),(.0975,.1310,-.0016),(.0885,.1420,-.0016),(.0720,.1450,-.0016),(.0560,.1440,-.0016)],44)
     q=tube(P,[.0090+.0012*abs(2*i/44-1)**4 for i in range(45)],False,14); q.v=(q.v-V(0,0,-.0016))*V(1,1,1.16)+V(0,0,-.0016); T.put('wood_dark',q); T.put('brass',ball(.0070,(1.1,.8,1.1),16,10),(.0945,.1435,-.0016))
-    place('items/tankard','Mug','mug'); place('visions/scenes/tankard_parade','Hopping/Tankard/Mug','mug')
-    for i in range(2,20): place('visions/scenes/tankard_parade','Hopping/Tankard%d/Mug'%i,'mug')
+    place('items/tankard','Mug','mug')
 def bottle(T,at,prof,mat,cork=True,label=None,seg=40,k=1.0,cap='wood_light'):
     r1,y1=prof[-1]; T.put(mat,lathe([(r*k,y*k) for r,y in prof],56,seg),at)
     T.put(mat,hoop(r1*k+.0010,.0030*k+.0008,28),V(*at)+V(0,(y1-.006)*k,0))
