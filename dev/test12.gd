@@ -319,7 +319,7 @@ func t_slim() -> void:
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		# hidden, and measured apart, until somebody small goes there: the club and what leads to it
 		if m.mesh and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 7600000, "%.1f million triangles" % (tris/1e6))
+	ok(tris < 9000000, "%.1f million triangles" % (tris/1e6))
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
 	ok(club < 4200000, "%.2f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")

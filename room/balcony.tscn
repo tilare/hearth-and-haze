@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lemon_tree.res" id="made_lemon_tree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_a.res" id="made_planter_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_b.res" id="made_planter_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_a.res" id="made_fern_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_b.res" id="made_fern_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
@@ -10,12 +15,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_under.res" id="made_terrace_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/004.res" id="round_004"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/011.res" id="round_011"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/012.res" id="round_012"]
 [ext_resource type="Material" path="res://materials/stone.tres" id="1_mo33c"]
 [ext_resource type="Script" path="res://room/sway.gd" id="8_ep4ik"]
@@ -327,7 +327,7 @@ lightness = 0.35
 
 [node name="Model" type="MeshInstance3D" parent="Cover/HangingFern" unique_id=1865767711]
 layers = 4
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_fern_a")
 
 [node name="HangingFern2" type="Node3D" parent="Cover" unique_id=858367847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8846147, 2.6868117, -6.517656)
@@ -337,7 +337,7 @@ lightness = 0.35
 
 [node name="Model" type="MeshInstance3D" parent="Cover/HangingFern2" unique_id=441422660]
 layers = 4
-mesh = ExtResource("round_004")
+mesh = ExtResource("made_fern_b")
 
 [node name="WashingLine" type="MeshInstance3D" parent="." unique_id=935455793]
 transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 4.21472, 0.00000, 0.27192)
@@ -371,14 +371,14 @@ lightness = 1.5
 mesh = ExtResource("made_sock_small")
 
 [node name="Planter" type="MeshInstance3D" parent="." unique_id=493300752]
-mesh = ExtResource("round_009")
+mesh = ExtResource("made_planter_a")
 
 [node name="Planter2" type="MeshInstance3D" parent="." unique_id=1683547528]
-mesh = ExtResource("round_010")
+mesh = ExtResource("made_planter_b")
 
 [node name="LemonTree" type="MeshInstance3D" parent="." unique_id=1404612232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0, 0.38)
-mesh = ExtResource("round_011")
+mesh = ExtResource("made_lemon_tree")
 
 [node name="LemonTreeBody" type="StaticBody3D" parent="." unique_id=839607181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.82, 0.18, -5.72)

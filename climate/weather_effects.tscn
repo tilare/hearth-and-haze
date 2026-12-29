@@ -1,32 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_maple.res" id="made_litter_maple"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_beech.res" id="made_litter_beech"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_oak.res" id="made_litter_oak"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_birch.res" id="made_litter_birch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_bird.res" id="made_valley_bird"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/climate__weather_effects/025.res" id="round_025"]
 [ext_resource type="Shader" path="res://climate/precipitation.gdshader" id="90_fall"]
 [ext_resource type="Shader" path="res://climate/drifting.gdshader" id="91_drift"]
 [ext_resource type="Script" path="res://climate/weather_effects.gd" id="1_es3gk"]
@@ -476,172 +454,172 @@ unique_name_in_owner = true
 [node name="Leaf" type="MeshInstance3D" parent="Litter" unique_id=114153435]
 transform = Transform3D(-0.08904469, -0.11180662, 0.831794, 0.04905482, 0.83433914, 0.11740011, -0.83783984, 0.060732536, -0.08152847, 1.2785994, 0.012, -6.94189)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf2" type="MeshInstance3D" parent="Litter" unique_id=873812815]
 transform = Transform3D(-0.9764022, 0.038576655, 0.35264018, 0.068218075, 1.0338311, 0.0757898, -0.34812292, 0.094390884, -0.97422034, 0.8659937, 0.012, -3.4551525)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_litter_beech")
 
 [node name="TerraceLeaf1" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(-0.9764022, 0.038576655, 0.35264018, 0.068218075, 1.0338311, 0.0757898, -0.34812292, 0.094390884, -0.97422034, -3.35, 0.016, -7)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf3" type="MeshInstance3D" parent="Litter" unique_id=1908718380]
 transform = Transform3D(0.23792265, 0.08619011, -0.7818329, -0.054975633, 0.81664175, 0.07329762, 0.7846458, 0.031082578, 0.24220525, -0.13946067, 0.012, -4.8429008)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_002")
+mesh = ExtResource("made_litter_birch")
 
 [node name="Leaf4" type="MeshInstance3D" parent="Litter" unique_id=406860239]
 transform = Transform3D(-0.8557346, -0.025271675, 0.26129815, -0.016332794, 0.8943382, 0.03300784, -0.26200882, 0.026788434, -0.85547113, -1.1543906, 0.012, -6.190235)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf5" type="MeshInstance3D" parent="Litter" unique_id=210681048]
 transform = Transform3D(0.1643447, -0.05429941, -0.8176347, 0.035014227, 0.8336204, -0.048323162, 0.8186873, -0.02475274, 0.16620012, 0.3892138, 0.012, -5.0023146)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_004")
+mesh = ExtResource("made_litter_maple")
 
 [node name="TerraceLeaf2" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(0.1643447, -0.05429941, -0.8176347, 0.035014227, 0.8336204, -0.048323162, 0.8186873, -0.02475274, 0.16620012, -3.6, 0.016, -8.3)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_004")
+mesh = ExtResource("made_litter_beech")
 
 [node name="Leaf6" type="MeshInstance3D" parent="Litter" unique_id=185200028]
 transform = Transform3D(-0.7482225, -0.038795035, 0.35991552, -0.06840276, 0.8266699, -0.053095214, -0.35547894, -0.07741437, -0.7473438, 0.3370698, 0.012, -4.8445687)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_005")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf7" type="MeshInstance3D" parent="Litter" unique_id=661644520]
 transform = Transform3D(0.36547798, -0.08172108, -0.741364, -0.04666534, 0.82146245, -0.1135555, 0.74439317, 0.0916197, 0.35687202, -0.91767657, 0.012, -7.1060925)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_006")
+mesh = ExtResource("made_litter_birch")
 
 [node name="Leaf8" type="MeshInstance3D" parent="Litter" unique_id=1109457220]
 transform = Transform3D(-0.51231194, 0.012016981, 0.8102183, 0.045392342, 0.957492, 0.01450088, -0.80903494, 0.046112172, -0.51224774, 0.11949425, 0.012, -4.849641)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_007")
+mesh = ExtResource("made_litter_maple")
 
 [node name="TerraceLeaf3" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(-0.51231194, 0.012016981, 0.8102183, 0.045392342, 0.957492, 0.01450088, -0.80903494, 0.046112172, -0.51224774, -3.15, 0.016, -6.2)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_007")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf9" type="MeshInstance3D" parent="Litter" unique_id=168814280]
 transform = Transform3D(-0.81416476, 0.0005941243, 0.2116045, 0.0005734578, 0.8412139, -0.00015546202, -0.21160455, -6.211799e-06, -0.814165, -0.6238472, 0.012, -4.316449)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_008")
+mesh = ExtResource("made_litter_beech")
 
 [node name="Leaf10" type="MeshInstance3D" parent="Litter" unique_id=1763972492]
 transform = Transform3D(0.77020484, -0.042899184, -0.21470334, 0.02918788, 0.79830956, -0.05480204, 0.21699293, 0.04488715, 0.7694496, -1.5696962, 0.012, -6.645768)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_009")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf11" type="MeshInstance3D" parent="Litter" unique_id=1325120211]
 transform = Transform3D(0.9518546, -0.05665356, -0.18816249, 0.04687879, 0.9692542, -0.05468634, 0.1908327, 0.04448135, 0.9519696, -0.18407951, 0.012, -4.569262)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_010")
+mesh = ExtResource("made_litter_birch")
 
 [node name="TerraceLeaf4" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(0.9518546, -0.05665356, -0.18816249, 0.04687879, 0.9692542, -0.05468634, 0.1908327, 0.04448135, 0.9519696, -4.35, 0.016, -8.85)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_010")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf12" type="MeshInstance3D" parent="Litter" unique_id=613787102]
 transform = Transform3D(-0.99896735, -0.037317123, -0.24705431, -0.07004593, 1.0191875, 0.12928519, 0.23983738, 0.14222704, -0.9912687, 0.9265154, 0.012, -3.9370751)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_011")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf13" type="MeshInstance3D" parent="Litter" unique_id=1204540964]
 transform = Transform3D(0.11557194, -0.05169087, -0.92250776, -0.117787674, 0.9212868, -0.066378914, 0.9164161, 0.12493257, 0.10780845, -1.5322661, 0.012, -7.1336308)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_012")
+mesh = ExtResource("made_litter_beech")
 
 [node name="Leaf14" type="MeshInstance3D" parent="Litter" unique_id=622662587]
 transform = Transform3D(-0.2772591, 0.010291783, 0.84067374, 0.12083638, 0.8765052, 0.0291221, -0.8320077, 0.123869315, -0.27591747, 0.22423467, 0.012, -3.3620093)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_013")
+mesh = ExtResource("made_litter_oak")
 
 [node name="TerraceLeaf5" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(-0.2772591, 0.010291783, 0.84067374, 0.12083638, 0.8765052, 0.0291221, -0.8320077, 0.123869315, -0.27591747, -3.9, 0.016, -5.5)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_013")
+mesh = ExtResource("made_litter_birch")
 
 [node name="Leaf15" type="MeshInstance3D" parent="Litter" unique_id=697808238]
 transform = Transform3D(1.0962937, 0.10209268, -0.2945567, -0.13011722, 1.1284674, -0.093151614, 0.28329504, 0.12322663, 1.0970896, -0.9930392, 0.012, -3.0894454)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_014")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf16" type="MeshInstance3D" parent="Litter" unique_id=77655783]
 transform = Transform3D(0.6803806, -0.060484115, -0.5216744, 0.10872803, 0.8514942, 0.043081585, 0.5137906, -0.10009734, 0.68170375, 1.0623883, 0.012, -6.542819)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_015")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf17" type="MeshInstance3D" parent="Litter" unique_id=1362168555]
 transform = Transform3D(0.62055486, 0.103930056, -0.60754, -0.034302194, 0.86660343, 0.113210246, 0.6154102, -0.056495495, 0.6189291, 0.22166435, 0.012, -4.248131)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_016")
+mesh = ExtResource("made_litter_beech")
 
 [node name="TerraceLeaf6" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(0.62055486, 0.103930056, -0.60754, -0.034302194, 0.86660343, 0.113210246, 0.6154102, -0.056495495, 0.6189291, -3, 0.016, -7.6)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_016")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf18" type="MeshInstance3D" parent="Litter" unique_id=1671298514]
 transform = Transform3D(1.086634, 0.014122415, 0.45531154, 0.042390697, 1.169442, -0.1374411, -0.45355383, 0.14313483, 1.0779995, -0.82221353, 0.012, -4.9577127)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_017")
+mesh = ExtResource("made_litter_birch")
 
 [node name="Leaf19" type="MeshInstance3D" parent="Litter" unique_id=1447416904]
 transform = Transform3D(0.68608767, -0.13595408, 0.81019443, 0.14858396, 1.0587026, 0.051831163, -0.8079736, 0.07924739, 0.697505, -1.1135877, 0.012, -7.031317)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_018")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf20" type="MeshInstance3D" parent="Litter" unique_id=1110638667]
 transform = Transform3D(-1.1582186, 0.100907244, -0.2686173, 0.08605656, 1.1877533, 0.07512772, 0.27373672, 0.05355029, -1.160176, -0.7198035, 0.012, -4.0078435)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_019")
+mesh = ExtResource("made_litter_maple")
 
 [node name="TerraceLeaf7" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(-1.1582186, 0.100907244, -0.2686173, 0.08605656, 1.1877533, 0.07512772, 0.27373672, 0.05355029, -1.160176, -4.6, 0.016, -5.25)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_019")
+mesh = ExtResource("made_litter_beech")
 
 [node name="Leaf21" type="MeshInstance3D" parent="Litter" unique_id=921381988]
 transform = Transform3D(1.1267303, -0.13715002, -0.06950848, 0.14127252, 1.1263369, 0.06760174, 0.060692944, -0.07561608, 1.133032, 0.6691993, 0.012, -4.1996703)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_020")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf22" type="MeshInstance3D" parent="Litter" unique_id=160299637]
 transform = Transform3D(1.0245819, 0.15250948, -0.22464986, -0.13055159, 1.0456362, 0.114438534, 0.23808189, -0.08295036, 1.0295296, -1.3057284, 0.012, -7.1253467)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_litter_birch")
 
 [node name="Leaf23" type="MeshInstance3D" parent="Litter" unique_id=1723345752]
 transform = Transform3D(0.886237, 0.08762758, -0.13884863, -0.09137567, 0.8965042, -0.017443484, 0.13641122, 0.031228108, 0.89038783, -0.0065682274, 0.012, -3.8339412)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_022")
+mesh = ExtResource("made_litter_maple")
 
 [node name="TerraceLeaf8" type="MeshInstance3D" parent="Litter"]
 transform = Transform3D(0.886237, 0.08762758, -0.13884863, -0.09137567, 0.8965042, -0.017443484, 0.13641122, 0.031228108, 0.89038783, -3.75, 0.016, -7.75)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_022")
+mesh = ExtResource("made_litter_maple")
 
 [node name="Leaf24" type="MeshInstance3D" parent="Litter" unique_id=2067191076]
 transform = Transform3D(0.15695105, -0.031097375, -1.1401587, 0.09265615, 1.1474465, -0.01854136, 1.1368129, -0.08922946, 0.15892419, 0.80118203, 0.012, -3.1130776)
 material_override = ExtResource("5_33hbw")
-mesh = ExtResource("round_023")
+mesh = ExtResource("made_litter_beech")
 
 [node name="Leaf25" type="MeshInstance3D" parent="Litter" unique_id=1108648977]
 transform = Transform3D(0.75861967, -0.007008036, -0.4323756, -0.04311517, 0.8675223, -0.08970822, 0.43027765, 0.099284284, 0.75332946, 0.88761103, 0.012, -7.1020646)
 material_override = ExtResource("3_i04ye")
-mesh = ExtResource("round_024")
+mesh = ExtResource("made_litter_oak")
 
 [node name="Leaf26" type="MeshInstance3D" parent="Litter" unique_id=101675333]
 transform = Transform3D(-0.7350692, 0.083374, 0.53206944, 0.06758267, 0.9074275, -0.048824307, -0.5343049, 7.618657e-05, -0.7381695, 0.4532189, 0.012, -5.0006094)
 material_override = ExtResource("4_4pefg")
-mesh = ExtResource("round_025")
+mesh = ExtResource("made_litter_birch")
 
 [node name="FlashLight" type="DirectionalLight3D" parent="." unique_id=1267283376]
 unique_name_in_owner = true
