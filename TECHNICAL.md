@@ -126,8 +126,6 @@ A later autoload may use an earlier one in `_ready`, not the other way round.
 - `items/lute.gd`: see 13.
 - `items/fishing_rod.gd`: see 29. The only item that carries on while it rests.
 
-Every finished beer leaves a ring on the table, six at most (`beer_rings`), drawn by `props/beer_ring.gdshader`; they lie .8 mm above the wood.
-
 **Buds** all come from `dev/props36/budkit.py`: `bud()` the one on the rolling tray, coarser with `fine`, and `jarful()` a jar of them, for the four pipeweeds (in the colors of their smoke, `WEEDS` in `make_four.py`) and for the club. By request of the user, who found those on the tray the best.
 
 Homes: `props/pipe_stand.gd` (pipe and four jars), `props/apothecary_table.gd` (keg, tankard, joints, and the trip doses), the plant's can, the letter rack, the lute stand. The arms one sees are the nodes `Own` (`player/wizard/wizard_own_arm.gd`), see 32; their grips are computed by `dev/fits.sh` and written by `python dev/arms59.py`. Poses and hints belong in `items/`, never as overrides in a prop scene.
@@ -467,7 +465,7 @@ A rod on the balcony railing. A cast tears open a portal in the air, to a world 
 - `fishing/catch_data.gd`, files in `fishing/catches/` (40), models in `fishing/models/`, hanging from their origin. Kinds: ODD (20, thrown back), KEEPSAKE (8, once each), FISH (12; `most` of a kind fit the aquarium). `needs`, `any_of` (codex states) and `effect` (a trip) decide when it may bite.
 - `fishing/catch_library.gd` decides: the first catch ever is the left boot; a fish with a share of 0.17, at the latest after 8 others (`PATIENCE`, saved as `fishless`); a keepsake 0.22; odd things do not return before 9 others. Fish that need this very moment come first. Once there is no room left, fish are let go with a remark.
 - `Events.catch_landed(data, from)` sends it off. A `fishing/keepsake.gd` node (all in `fishing/keepsakes.tscn`) hides its child until it was caught (and its `fitting`, such as the bracket of the pub sign, which hung there empty and puzzled the user), then lets it float in through the arch. `fishing/small_cloud.gd` rains into the aquarium (`fishing/small_cloud.gdshader` draws it inside a plain box, soft balls frayed by the smoke's noise: its measures repeat the box in `make_keeps.py`), `fishing/weathervane.gd` follows `Wind`.
-- States `line_out`, `bite`; moments `caught:<id>`, `caught_odd`, `caught_fish`, `keepsake`, `keepsakes_all`. Saved: discoveries `catch/<id>`, counts `fish/<id>`. A line that is out is not saved. F1 has "Something bites", "Next catch is a fish" and "Add all fish" and "Remove all fish" (for good, for everybody in company; the actions `fill` and `empty` are for the host alone).
+- States `line_out`, `bite`; moments `caught:<id>`, `caught_odd`, `caught_fish`, `keepsake`, `keepsakes_all`. Saved: discoveries `catch/<id>`, counts `fish/<id>`. A line that is out is not saved. F1 has "Something bites", "Next catch is a fish" and "Add all fish", "Remove all fish" and "Add all fishing collectibles", which are the eight keepsakes (for good, for everybody in company; these actions are for the host alone).
 - Sounds: jobs `fishing` and `globe` in `dev/audio.js`.
 
 ## 30. Aquarium

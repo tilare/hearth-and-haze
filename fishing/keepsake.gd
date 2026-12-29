@@ -36,6 +36,17 @@ func _on_catch_landed(caught: CatchData, from: Vector3) -> void:
 	_drift_in(from)
 
 
+## For the debug menu: it is there at once. Says whether it was missing.
+func add() -> bool:
+	if visible:
+		return false
+	Progress.discover(data.progress_id())
+	show()
+	if fitting:
+		fitting.show()
+	return true
+
+
 func _drift_in(from: Vector3) -> void:
 	var rest: Transform3D = transform
 	var goal: Vector3 = global_position

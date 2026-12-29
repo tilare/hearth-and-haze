@@ -11,7 +11,6 @@ const VENOM_KEY: String = "toad_venom_given"
 const VENOM_SECONDS: float = 2.2
 
 var _busy: bool = false
-var _beers: int = 0
 var _ash: float = 0.0
 
 @onready var _keg: Interactable = $Keg
@@ -22,7 +21,6 @@ var _ash: float = 0.0
 @onready var _joint: Joint = _joint_home.item as Joint
 @onready var _pour_spot: Node3D = %PourSpot
 @onready var _tap: BeerTap = %Tap
-@onready var _rings: Node3D = %BeerRings
 @onready var _ash_pile: Node3D = %Ash
 @onready var _sparkle: GPUParticles3D = %Sparkle
 @onready var _vial: Node3D = %VenomVial
@@ -38,16 +36,12 @@ func _ready() -> void:
 	Events.venom_given.connect(_receive_venom)
 	_show_venom(Progress.has(VENOM_KEY))
 	_joint_home.returned.connect(_on_joint_returned)
-	Party.room.share(self, {&"beer": [], &"joint": []})
-	Events.beer_finished.connect(_leave_trace.bind(&"beer"))
-	Events.joint_finished.connect(_leave_trace.bind(&"joint"))
+	Party.room.share(self, {&"joint": []})
+	Events.joint_finished.connect(_leave_trace)
 
 
-## Rings, ash, and whatever was left in the mug and on the tray.
+## Ash, and whatever was left in the mug and on the tray.
 func _recall() -> void:
-	_beers = int(Progress.recall("beer_rings", 0))
-	for index: int in _rings.get_child_count():
-		(_rings.get_child(index) as Node3D).visible = index < _beers
 	_ash = float(Progress.recall("ash", 0.0))
 	_show_ash()
 	_tankard.fill = float(Progress.recall("tankard_fill", 0.0))
@@ -56,7 +50,6 @@ func _recall() -> void:
 
 
 func _remember() -> void:
-	Progress.remember("beer_rings", _beers)
 	Progress.remember("ash", _ash)
 	Progress.remember("tankard_fill", _tankard.fill)
 	Progress.remember("joint_left", _joint.left)
@@ -126,24 +119,15 @@ func _on_joint_returned() -> void:
 	_tray.prompt = "Roll a joint" if _joint.is_finished() else "Take the joint"
 
 
-## What was had in the club leaves none up here.
-func _leave_trace(kind: StringName) -> void:
+## What was smoked in the club leaves no ash up here.
+func _leave_trace() -> void:
 	if not Codex.holds(MouseClub.STATE):
-		Party.room.ask(self, kind)
+		Party.room.ask(self, &"joint")
 
 
-## The traces of everybody's evening end up on the same table.
-func perform(action: StringName, _args: Array, _mine: bool) -> void:
-	if action == &"beer":
-		_leave_ring()
-	else:
-		_leave_ash()
-
-
-func _leave_ring() -> void:
-	if _beers < _rings.get_child_count():
-		(_rings.get_child(_beers) as Node3D).show()
-	_beers += 1
+## The ash of everybody's evening ends up in the same tray.
+func perform(_action: StringName, _args: Array, _mine: bool) -> void:
+	_leave_ash()
 
 
 func _leave_ash() -> void:

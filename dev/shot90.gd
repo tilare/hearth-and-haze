@@ -1,8 +1,5 @@
 extends "res://dev/shot87.gd"
-# rings90 <time>: the marks of beer on the table. eyes90 as eye87
-func rings90(a) -> void:
-	await ready86(a[0]); var T = N("ApothecaryTable"); for r in T.get_node("Visual/BeerRings").get_children(): r.show()
-	await cam33(T.to_global(V(0,1.7,.9)), T.to_global(V(0,.85,0)), 60, "s7_rings"); await cam33(T.to_global(V(-.1,1.25,.6)), T.to_global(V(-.1,.85,.1)), 45, "s7_rings2")
+# sign90 <time>: the pub sign and its bracket
 func whatis90(a) -> void:
 	await ready86("day"); var p := V(float(a[0]),float(a[1]),float(a[2]))
 	for m in main.find_children("*","GeometryInstance3D",true,false):

@@ -23,7 +23,7 @@ func run() -> void:
 		th.interact(); await secs(1); ok(hands.state == 2 and m.held and hands.home == k, "take the empty tankard")
 		Input.action_press("use_item"); await secs(.2); Input.action_release("use_item"); ok("Empty" in str(said[-1]), "empty mug remark")
 		t.get_node("Keg").interact(); t.get_node("Keg").interact(); await secs(5.5); ok(hands.state == 2 and m.fill > .99 and hands.home == k, "keg takes it back, fills it, hands it over: %.2f" % m.fill)
-		Input.action_press("use_item"); await secs(6); ok(m.fill < .01 and not m.raised, "five gulps empty it"); ok(t.get_node("%BeerRings").get_child(0).visible and not t.get_node("%BeerRings").get_child(1).visible, "one beer ring left")
+		Input.action_press("use_item"); await secs(6); ok(m.fill < .01 and not m.raised, "five gulps empty it"); ok(not t.has_node("%BeerRings"), "and leaves no ring")
 		ok(bz.levels[&"beer"] > .2, "beer buzz %.2f" % bz.levels[&"beer"]); Input.action_release("use_item"); await secs(.3)
 		await key("put_away"); await secs(1.2); ok(hands.state == 0 and m.get_parent() == k and m.global_position.distance_to(k.global_position) < .001 and not m.get_node("Hand").visible, "right mouse floats it home")
 		# race: pipe held, ask tankard, then keg at once

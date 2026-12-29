@@ -134,6 +134,7 @@ func _build() -> void:
 	_add_button("Reveal the constellations", _call.bind(StarDome.GROUP, &"reveal_all"))
 	_add_button("Add all letters and trinkets", _call.bind(TrinketShelf.GROUP, &"fill"))
 	_add_button("Add all fish", _call.bind(Aquarium.GROUP, &"fill"))
+	_add_button("Add all fishing collectibles", _call.bind(FishingSpot.GROUP, &"add_keepsakes"))
 
 	_add_section("Start over")
 	_add_careful_button("Reset the Grimoire", _reset_grimoire)

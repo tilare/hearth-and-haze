@@ -9,7 +9,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
 | `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
@@ -29,7 +29,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `sober_requested` | debug_menu.gd, brass_bell.gd | codex.gd, buzz.gd, tea_mood.gd, brass_bell.gd, trips.gd |
 | `buzz_worn_off(kind: StringName)` | buzz.gd | codex.gd |
 | `tea_sipped(tea: TeaData, share: float)` | teacup.gd | tea_mood.gd |
-| `beer_finished` | tankard.gd | codex.gd, apothecary_table.gd |
+| `beer_finished` | tankard.gd | codex.gd |
 | `joint_finished` | joint.gd | codex.gd, apothecary_table.gd |
 | `pipe_packed(weed: PipeweedData)` | pipe_stand.gd | codex.gd |
 | `puffed` | smoke_tricks.gd | codex.gd |
@@ -119,7 +119,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | climate/climate.gd | `clock`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
-| props/apothecary_table.gd | `beer_rings`, `ash`, `tankard_fill`, `joint_left` |
+| props/apothecary_table.gd | `ash`, `tankard_fill`, `joint_left` |
 | props/arch_ward.gd | `ward` |
 | props/bottle_ship.gd | `ship_miles` |
 | props/bottled_storm.gd | `storm_charge` |
@@ -195,6 +195,7 @@ Discoveries are ids in the list `progress/found`:
 | props/club/club_podium.gd |  | `&"dancing"` |
 | props/crystals.gd | `&"crystal_rung"` |  |
 | props/fireplace.gd | `&"fire_lit" if lit else &"fire_out"` |  |
+| props/fishing_spot.gd | `&"keepsake"`, `&"keepsakes_all"` |  |
 | props/hot_tub.gd | `&"duck_squeezed"`, `&"tub_splash"`, `&"tub_soaked"` | `&"tub_warm"` |
 | props/hourglass.gd | `&"hourglass_agreed"` |  |
 | props/jar_universe.gd | `&"star_made"`, `&"sky_tapped"` |  |
@@ -1177,6 +1178,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`keepsake.gd`** Keepsake < Node3D: Where something from the end of the line ends up for good. Place it where the thing belongs, with the thing as its child. It is hidden until it was caught, and then floats here from the hook.
 - Exports: `data: CatchData`, `fitting: Node3D`
+- Methods: `add() -> bool`
 - Tuning: `FLIGHT_SECONDS = 3.4`
 
 **`portal.gd`** FishingPortal < Node3D: A round hole in the air off the balcony. Behind it is a world that is all water. A cast opens it, the line goes in, and it stays for as long as there is a line in it.
@@ -1540,7 +1542,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 ### `props/`
 
 **`apothecary_table.gd`** ApothecaryTable < Node3D: Beer from the keg, joints from the tray, and the toad's venom once it is given. Finished drinks and joints leave traces. The other substances are Dose nodes.
-- Methods: `receive_joint(left: float, from: Transform3D) -> bool`, `perform(action: StringName, _args: Array, _mine: bool) -> void`
+- Methods: `receive_joint(left: float, from: Transform3D) -> bool`, `perform(_action: StringName, _args: Array, _mine: bool) -> void`
 - Tuning: `POUR_SECONDS = 1.9`, `MOVE_SECONDS = 0.45`, `ASH_PER_JOINT = 0.18`, `VENOM_SECONDS = 2.2`
 
 **`aquarium.gd`** Aquarium < Node3D: A globe of water for whatever fish the valley gives up. Lean in to get to know them, and click to tap the glass, which they do not care for.
@@ -1719,7 +1721,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GUST_SECONDS = 0.12`, `EMBER_COOL_SECONDS = 25.0`, `EMBER_GLOW = 1.6`, `EMBER_AFTERGLOW = 0.55`, `LOUD_DB = -10.0`, `DOUSE_SECONDS = 0.6`, `DOZE_SECONDS = 100.0`, `DOZE_INTENSITY = 0.3`
 
 **`fishing_spot.gd`** FishingSpot < Node3D: A holder on the railing for a rod, and the hole in the air that its line goes into.
-- Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
+- Methods: `add_keepsakes() -> void`, `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 
 **`hammock.gd`** Hammock < Node3D: Swings like a slow pendulum. Getting in and out nudges it, and leaning with the left and right movement keys rocks it.
 - Methods: `swing() -> float`, `follow_swing(angle: float) -> void`
@@ -2202,7 +2204,6 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. |  |
 | `props/aquarium_surface.gdshader` | The water of the aquarium as seen through the opening at the top, where no glass is in front of it. |  |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
-| `props/beer_ring.gdshader` | What a full mug leaves on the table: a stain with a darker edge where it dried, open somewhere, a faint wash inside, and a few drops beside it. Lies on a flat square; no two are alike. | stain |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
 | `props/bubble_ring.gdshader` | The film in the brass ring on the rim of the tub, always ready for one more bubble. |  |
 | `props/chess/board_light.gdshader` | Light on the squares of the chessboard: where one points, where a piece may go, the last move, a king in check. One quad over the board; props/chessboard.gd says what glows. | marks, brightness |
@@ -2374,4 +2375,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-253 scripts, 163 scenes, 130 shaders, 113 interactables, 316 data files.
+253 scripts, 163 scenes, 129 shaders, 113 interactables, 316 data files.
