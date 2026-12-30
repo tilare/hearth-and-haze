@@ -3,6 +3,8 @@
 ; able to write where it stands. Given from outside: Version, App (folder with the launcher), Out, Art.
 #define Name "Hearth & Haze"
 #define Launcher "Hearth & Haze Launcher.exe"
+; The folder all games of the studio share. Every installer of theirs has to spell it the same way.
+#define Studio "Zaltware"
 
 [Setup]
 ; Never change this: Windows knows an installed game by it.
@@ -16,9 +18,11 @@ VersionInfoVersion={#Version}
 VersionInfoDescription=Hearth & Haze Setup
 VersionInfoProductName={#Name}
 PrivilegesRequired=lowest
-DefaultDirName={localappdata}\Programs\{#Name}
-AppendDefaultDirName=yes
-DirExistsWarning=auto
+DefaultDirName={localappdata}\Programs\{#Studio}\{#Name}
+; InStudio() below does it, since Windows would add only the last of the two folders
+AppendDefaultDirName=no
+AlwaysShowDirOnReadyPage=yes
+DirExistsWarning=no
 DisableWelcomePage=no
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -50,7 +54,7 @@ WelcomeLabel2=A tower, a pipe, and no particular plans.%n%nThis puts the launche
 WizardSelectTasks=Shortcuts
 SelectTasksDesc=How would you like to find the way back?
 SelectTasksLabel2=Choose what you want, then click Next.
-SelectDirLabel3=The launcher and the game will live in this folder.
+SelectDirLabel3=Pick any place you like. The game gets a folder of its own there, inside one called {#Studio}.
 FinishedHeadingLabel=The door is open
 FinishedLabel=The launcher is ready. Press Install in it to download the game.
 FinishedLabelNoIcons=The launcher is ready. Press Install in it to download the game.
@@ -77,6 +81,34 @@ Type: filesandordirs; Name: "{userappdata}\Hearth & Haze Launcher"
 Type: dirifempty; Name: "{app}"
 
 [Code]
+{ Whatever is picked becomes <picked>\Zaltware\Hearth & Haze, without doubling what is there already. A folder that has
+  the launcher in it stays as it is, so whoever installed before that rule keeps their place. }
+function InStudio(Folder: String): String;
+begin
+  Result := RemoveBackslashUnlessRoot(Trim(Folder));
+  if (Result = '') or FileExists(AddBackslash(Result) + '{#Launcher}') then
+    Exit;
+  if CompareText(ExtractFileName(Result), '{#Name}') = 0 then
+    Result := RemoveBackslashUnlessRoot(ExtractFileDir(Result));
+  if CompareText(ExtractFileName(Result), '{#Studio}') <> 0 then
+    Result := AddBackslash(Result) + '{#Studio}';
+  Result := AddBackslash(Result) + '{#Name}';
+end;
+
+procedure BrowseClick(Sender: TObject);
+var
+  Folder: String;
+begin
+  Folder := WizardForm.DirEdit.Text;
+  if BrowseForFolder(SetupMessage(msgBrowseDialogLabel), Folder, True) then
+    WizardForm.DirEdit.Text := InStudio(Folder);
+end;
+
+procedure InitializeWizard();
+begin
+  WizardForm.DirBrowseButton.OnClick := @BrowseClick;
+end;
+
 function CanWrite(Folder: String): Boolean;
 var
   Existing, Trial: String;
@@ -94,6 +126,9 @@ end;
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
   Result := True;
+  { Typed by hand it is added here, and the last page shows it }
+  if CurPageID = wpSelectDir then
+    WizardForm.DirEdit.Text := InStudio(WizardForm.DirEdit.Text);
   if (CurPageID = wpSelectDir) and not CanWrite(WizardDirValue) then
   begin
     MsgBox('Windows protects this folder, and the launcher could not update the game in it.' + #13#10#13#10 + 'Please choose another one, for example in your own folders or on another drive.', mbError, MB_OK);
@@ -101,7 +136,7 @@ begin
   end;
 end;
 
-function IsRunning(FileName: String): Boolean;
+function IsHeld(FileName: String): Boolean;
 var
   Stream: TFileStream;
 begin
@@ -116,6 +151,20 @@ begin
   end;
 end;
 
+{ A virus scanner holds a new file for about a second as well, so only what is held for longer runs }
+function IsRunning(FileName: String): Boolean;
+var
+  Tries: Integer;
+begin
+  Result := IsHeld(FileName);
+  for Tries := 1 to 12 do
+    if Result then
+    begin
+      Sleep(250);
+      Result := IsHeld(FileName);
+    end;
+end;
+
 function InitializeUninstall(): Boolean;
 begin
   Result := True;
@@ -125,8 +174,12 @@ end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
-  Saves: String;
+  Saves, Studio: String;
 begin
+  { Goes only when it is empty, so other games in it are safe }
+  Studio := ExtractFileDir(ExpandConstant('{app}'));
+  if (CurUninstallStep = usPostUninstall) and (CompareText(ExtractFileName(Studio), '{#Studio}') = 0) then
+    RemoveDir(Studio);
   Saves := ExpandConstant('{userappdata}\Hearth & Haze');
   if (CurUninstallStep = usPostUninstall) and DirExists(Saves) then
     if SuppressibleMsgBox('Do you want to delete your save as well: the Grimoire, the plant, your settings and everything else you left in the tower?' + #13#10#13#10 + 'With No, everything will be where you left it, should you ever come back.', mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
