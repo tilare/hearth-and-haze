@@ -26,7 +26,7 @@ extends Node
 ##   star_whale (it passes over the tower once in every Star Tincture),
 ##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
-##   drain_startled, mandrake_woken, teeth_answered, tuesday_again, storm_let_go, storm_fed
+##   drain_startled, mandrake_woken, koi_undone, moonflower_breathed, moonflower_sulked, storm_let_go, storm_fed
 ##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap),
 ##   emote:<id> (a gesture), danced (for a while), every_dance, foretold (read in the self-turning book before it happened),
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,

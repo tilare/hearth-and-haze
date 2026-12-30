@@ -702,9 +702,6 @@ jobs.shelves = () => {
   out('drain_fright', 2.2, .36, b => { mix(b, air(.35, t => hump(t, 0, .04, .35), t => 900 - 1600 * t, 1.6), 0, 1); for (let i = 0; i < 16; i++) mix(b, bubble(180 + 420 * rnd(), .07 + .08 * rnd()), .12 + 1.5 * rnd() ** 1.6, .45 * rnd(), rnd() - .5); mix(b, mono(.4, t => Math.sin(TAU * (95 - 90 * t) * t) * Math.exp(-t * 9)), 0, .8); });
   // a scream behind thick glass, which makes it nearly comical
   out('mandrake', 3.6, .34, b => { const w = buf(3.6); mix(w, throat(2.9, u => 520 * (1 + .45 * Math.sin(Math.PI * Math.min(1, u * 1.25)) + .035 * Math.sin(TAU * 21 * u)), between('a', 'e', 1.35, [150, 200, 300], [1, .9, .5]), { breath: .25, rough: .16, sub: .15, a: .06, r: .5 }), .02, 1); for (const [k, c] of w.entries()) { lp(lp(c, 820), 1100); mix(b, c, 0, 1, k ? .2 : -.2); } }, .18, .4);
-  out('teeth_chatter', 2.8, .40, b => { let t = .02; while (t < 2.5) { const w = 3 + (rnd() * 6 | 0); for (let i = 0; i < w && t < 2.6; i++) { const f = 1250 + 500 * rnd(); mix(b, sum(.05, [[f, 1], [f * 1.83, .5], [f * .43, .5]], 120), t, .4 + .5 * rnd(), rnd() * .4 - .2); mix(b, noiseHit(.003, 700, 1500, 7000), t, .3); t += .055 + .05 * rnd(); } t += .16 + .2 * rnd(); } });
-  // rain on a window, a clock that has changed its mind, a spoon
-  out('tuesday', 6, .24, b => { for (let i = 0; i < 520; i++) mix(b, lp(noiseHit(.004 + .01 * rnd(), 330, 500, 4200), 2600), 5.4 * rnd(), .13 * rnd(), rnd() * 1.8 - .9); mix(b, air(5.8, t => hump(t, 0, 2.4, 5.8), t => 620, .8), 0, .16); for (let i = 0; i < 12; i++) { const t = .4 + i * .43 - .012 * i * i; mix(b, sum(.08, [[i % 2 ? 1700 : 2100, 1], [3300, .3]], 90).reverse(), t, .30); } for (const t of [2.3, 3.6]) mix(b, sum(.7, [[2380, 1], [3920, .5], [5400, .2]], 9), t, .10, .4); }, .3, .8);
   // a hum with small crackles in it, a loop of 6 seconds
   { const L = 6, b = buf(L + .5); mix(b, lp(mono(L, t => { const q = TAU * 100 * t; return (Math.sin(q) + .5 * Math.sin(2 * q) + .35 * Math.sin(3 * q) + .16 * Math.sin(5 * q)) * (.75 + .15 * Math.sin(TAU * t / 3) + .1 * Math.sin(TAU * t * 1.5)); }), 700), 0, .30);
     for (let i = 0; i < 90; i++) { let t = rnd() * L; for (let k = 0; k < 1 + 5 * rnd(); k++) { mix(b, noiseHit(.002 + .003 * rnd(), 800, 1600, 8000), t % L, .20 * rnd(), rnd() * 1.2 - .6); t += .006 + .02 * rnd(); } } save('effects/storm_hum', wrap(b, L), .26, true); }
@@ -789,5 +786,14 @@ jobs.cosmos = () => {
     mix(b, call(8, u => 58 + 9 * Math.sin(Math.PI * u), .5), 1.2, .55);
     mix(b, air(10, t => .4 * hump(t, 0, 4, 10), t => 2600 + 900 * Math.sin(t * .9), 4), .4, .10);
   }, .5, 1.5);
+};
+// Two of the jars: a fish that falls to ink and is painted again, and a flower that breathes out light.
+jobs.jars = () => {
+  const { hump, air, out, bubble } = kit27();
+  const sum = (d, L, k) => mono(d, t => L.reduce((a, [f, g, q]) => a + g * Math.sin(TAU * f * t) * Math.exp(-t * (q || k)), 0) * Math.min(1, t * 400));
+  out('koi_ink', 7, .30, b => { mix(b, air(.7, t => hump(t, 0, .06, .7), t => 760 - 620 * t, 1.4), 0, .8); for (let i = 0; i < 9; i++) mix(b, bubble(210 + 300 * rnd(), .07 + .06 * rnd()), .15 + 2.0 * rnd() ** 1.5, .30 * rnd() + .08, rnd() - .5);
+    // a soft brush on wet paper, five strokes, and one small dot for the eye
+    [[3.5, .55], [4.15, .40], [4.62, .62], [5.35, .34], [5.78, .30]].forEach(([t, d], i) => mix(b, air(d, u => hump(u, 0, .35 * d, d) * (.75 + .25 * nz()), u => 1500 + 900 * Math.sin(Math.PI * u / d) + 160 * i, .9), t, .42, (i % 2 ? .3 : -.3))); mix(b, bubble(620, .07), 6.3, .32); }, .3, .8);
+  out('moonflower', 4, .22, b => { mix(b, air(2.0, t => hump(t, 0, .5, 2.0), t => 520 + 380 * hump(t, 0, .6, 2.0), .9), 0, .55); [74, 81, 86, 78, 88, 93].forEach((m, i) => mix(b, sum(2.2, [[hz(m), 1, 1.6], [hz(m) * 2.003, .22, 2.6]], 1.2).map((x, k) => x * Math.min(1, k / SR * 9)), .25 + i * .17, .16 - .012 * i, i % 2 ? .45 : -.45)); }, .5, 1.1);
 };
 jobs[job]();

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://props/curiosities/little_rain.gdshader" id="1"]
+
+[resource]
+render_priority = -1
+shader = ExtResource("1")
+shader_parameter/color = Color(1, 0.93, 0.66, 1)
+shader_parameter/round_ = 1.0
+shader_parameter/bright = 2.2

@@ -15,9 +15,10 @@ func run() -> void:
 	C.clock = C.find_time("day").center; for i in 250: await process_frame
 	for n in ["Crystals","BottleShip","LittleLand","Specimens","BottledStorm"]: all_of_it.append(P.get_node(n))
 	var l: Node3D = P.get_node("LittleLand/LeanIn"); var t := l.global_transform
+	var koi: Vector3 = P.get_node("Specimens/Visual/Jars/KoiJar").global_position+Vector3(0,.07,0)
 	for q in [1, 0]:
 		quality(q); for i in 90: await process_frame
-		for place in [["across the room", Vector3(0,1.7,0), Vector3(3.35,1.4,3.35)], ["at the table", Vector3(2.0,1.62,2.0), Vector3(3.5,1.8,3.5)], ["leaning into the land", t.origin, t.origin-t.basis.z]]:
+		for place in [["across the room", Vector3(0,1.7,0), Vector3(3.35,1.4,3.35)], ["at the table", Vector3(2.0,1.62,2.0), Vector3(3.5,1.8,3.5)], ["leaning into the land", t.origin, t.origin-t.basis.z], ["close to the koi", koi+Vector3(-.20,.03,-.20), koi]]:
 			look(place[1], place[2]); var sum := {true: [0.0,0.0,0.0,0.0], false: [0.0,0.0,0.0,0.0]}
 			for turn in 4: for on in [false, true]: there(on); var r: Array = await one(""); for i in 4: sum[on][i] += r[i] / 4.0
 			print("%s, %s: frame %.2f -> %.2f ms (+%.2f) | gpu +%.2f | drawing cpu +%.2f" % [["High","Max Beauty"][q], place[0], sum[false][0], sum[true][0], sum[true][0]-sum[false][0], sum[true][1]-sum[false][1], sum[true][2]-sum[false][2]])

@@ -60,19 +60,24 @@ s.use('little_land','Look into the little land',(.30,.36,.28),T(0,.17,0),T(0,.20
 s.sound('Hello','land_hello',-8.0,T(0,.1,.1),1.0); s.sound('Tap','glass_tap',-12.0,T(0,.2,.1)); s.write()
 # ---- specimens
 s=Scene('specimens','Specimens','res://props/specimens.gd'); s.node('Jars','Node3D','Visual',T(0,0,0,1.25),True)
-X=[-.375,-.200,-.015,.165,.345]; NAMES=['Eye','Drain','Mandrake','Teeth','Tuesday']; R=[.0560,.0620,.0490,.0628,.0560]; WORDS=['Eye,\nunclaimed','From\nthe drain','Do not\nwake','Teeth,\nprev. tenant','Last\nTuesday']; LIQ=['0.72, 0.62, 0.32','0.22, 0.46, 0.4','0.62, 0.4, 0.16','0.5, 0.56, 0.62']
+X=[-.375,-.200,-.015,.165,.345]; NAMES=['Eye','Drain','Mandrake','Koi','Moon']; R=[.0560,.0620,.0490,.0628,.0560]; WORDS=['Eye,\nunclaimed','From\nthe drain','Do not\nwake','Koi,\nunframed','Opens\nlate']; LIQ=['0.72, 0.62, 0.32','0.22, 0.46, 0.4','0.62, 0.4, 0.16','0.66, 0.74, 0.70']
 for i,n in enumerate(NAMES):
-    J=f'Visual/Jars/{n}Jar'; s.node(f'{n}Jar','Node3D','Visual/Jars',T(X[i],0,(0,-.012,.008,.004,-.006)[i])); s.mesh('Glass',f'specimen_{i}_glass',J,cast_shadow=0,**NO); s.mesh('Lid',f'specimen_{i}_lid',J); s.mesh('Label',f'specimen_{i}_label',J,cast_shadow=0); s.words('Words',WORDS[i],J,T(0,.0260,R[i]+.0016),44,(.0002,.0002,.0002,.000165,.0002)[i])
-    if i in(1,2): s.mesh('Floor',f'specimen_{i}_floor',J,**NO)
+    J=f'Visual/Jars/{n}Jar'; s.node(f'{n}Jar','Node3D','Visual/Jars',T(X[i],0,(0,-.012,.008,.004,-.006)[i])); s.mesh('Glass',f'specimen_{i}_glass',J,cast_shadow=0,**NO); s.mesh('Lid',f'specimen_{i}_lid',J); s.mesh('Label',f'specimen_{i}_label',J,cast_shadow=0); s.words('Words',WORDS[i],J,T(0,.0260,R[i]+.0016),44,(.0002,.0002,.0002,.0002,.0002)[i])
+    if i in(1,2,3): s.mesh('Floor',f'specimen_{i}_floor',J,**NO)
     if i<4: s.mesh('Ink' if i==1 else 'Liquid',f'specimen_{i}_liquid',J,None,i==1,cast_shadow=0,**NO,instance_shader_parameters__hue=f'Color({LIQ[i]}, 1)')
 s.mesh('Eye','spec_eye','Visual/Jars/EyeJar',T(0,.080,0),True,**NO); s.words('Ticket','1 of 2','Visual/Jars/EyeJar',T(.0266,.1090,.0553,1,4,24),40,.00013); s.mesh('Squid','spec_squid','Visual/Jars/DrainJar',T(0,.010,0,.93),True,**NO); s.mesh('Asleep','spec_mandrake','Visual/Jars/MandrakeJar',T(0,.0170,0),True,**NO); s.mesh('Awake','spec_mandrake_awake','Visual/Jars/MandrakeJar',T(0,.0170,0),True,visible='false',**NO)
-s.node('Bite','Node3D','Visual/Jars/TeethJar',T(0,.0600,-.0190,1.02))
-for n,m in(('Upper','spec_teeth_up'),('Lower','spec_teeth_low')): s.node(n,'Node3D','Visual/Jars/TeethJar/Bite',None,True); s.mesh('Row',m,f'Visual/Jars/TeethJar/Bite/{n}',T(0,0,.016),**NO)
-s.node('Mist','MeshInstance3D','Visual/Jars/TuesdayJar',T(0,.072,-.004),True,cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',material=s.res('Material',C%'tuesday'),size='Vector2(0.12, 0.144)')); s.node('Hands','Node3D','Visual/Jars/TuesdayJar',T(-.0155,.0765,.0010),True); s.mesh('Street','spec_tuesday','Visual/Jars/TuesdayJar',**NO); s.words('Page','Tue','Visual/Jars/TuesdayJar',T(.0221,.0676,.0024,1,10,-16),40,.00026)
-p=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.026, 0.002, 0.012)',direction='Vector3(0.04, -1, 0)',spread=1.0,initial_velocity_min=.17,initial_velocity_max=.20,gravity='Vector3(0, 0, 0)'); s.node('Rain','GPUParticles3D','Visual/Jars/TuesdayJar',T(0,.0975,.002),cast_shadow=0,amount=46,lifetime=.42,local_coords='true',visibility_aabb='AABB(-0.05, -0.1, -0.05, 0.1, 0.12, 0.1)',process_material=p,draw_pass_1=s.subr('QuadMesh',material=s.res('Material',C%'little_rain'))); s.mesh('Hour','spec_hands','Visual/Jars/TuesdayJar/Hands',**NO); s.mesh('Minute','spec_hand2','Visual/Jars/TuesdayJar/Hands',**NO)
+K='Visual/Jars/KoiJar'; s.mesh('Paper','spec_koi_paper',K,cast_shadow=0,**NO); s.mesh('Koi','spec_koi',K,None,True,cast_shadow=0,**NO,extra_cull_margin=.1)
+s.node('Trail','MeshInstance3D',K,T(0,.053,0),True,cast_shadow=0,**NO,mesh=s.subr('BoxMesh',material=s.res('Material',C%'koi_ink'),size='Vector3(0.108, 0.076, 0.104)'),visibility_range_end=3.2,visibility_range_end_margin=.4)
+K='Visual/Jars/MoonJar'; s.mesh('Garden','spec_moon_base',K,**NO); s.mesh('Leaves','spec_moon_leaves',K,None,True,cast_shadow=0,**NO); s.node('Flowers','Node3D',K,None,True)
+for n,at,k in(('Large',(0,.0600,-.0030),.74),('High',(-.0170,.1000,-.0010),.40),('Low',(.0290,.0440,.0030),.42)):
+    s.node(n,'Node3D',K+'/Flowers',T(*at,k)); s.mesh('Calyx','spec_moon_calyx',f'{K}/Flowers/{n}',cast_shadow=0,**NO); s.mesh('Bloom','spec_moon_bloom',f'{K}/Flowers/{n}',cast_shadow=0,**NO)
+for n,num,life,once in(('Pollen',16,7.0,0),('Puff',70,3.6,1)):
+    p=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.030, 0.026, 0.016)' if not once else 'Vector3(0.006, 0.006, 0.004)',direction='Vector3(0, 0.55, 1)',spread=180.0 if not once else 70.0,initial_velocity_min=.001 if not once else .012,initial_velocity_max=.004 if not once else .042,gravity='Vector3(0, 0.0004, 0)' if not once else 'Vector3(0, -0.0015, 0)',damping_min=0.0 if not once else .010,damping_max=0.0 if not once else .016,scale_min=.5,scale_max=1.0); q=s.subr('QuadMesh',material=s.res('Material',C%'pollen'))
+    s.node(n,'GPUParticles3D',K,T(0,.068,.006 if not once else .018),True,cast_shadow=0,emitting='false',amount=num,lifetime=life,**({'one_shot':'true','explosiveness':.92} if once else {}),local_coords='true',visibility_aabb='AABB(-0.07, -0.07, -0.07, 0.14, 0.14, 0.14)',process_material=p,draw_pass_1=q)
+s.light('MoonLight',K,T(0,.070,-.034),'0.68, 0.78, 1',0,.55)
 s.use('specimens','Look at the jars',(1.06,.30,.18),T(-.02,.14,0),T(0,.125,.44,1,-5),'[Wheel]  Another jar        [{use_item}]  Tap the glass',40.0)
 s.sound('Tap','glass_tap',-9.0); 
-for n,w,db,i in(('EyeSound','eye_roll',-12.0,0),('DrainSound','drain_fright',-10.0,1),('MandrakeSound','mandrake',-12.0,2),('TeethSound','teeth_chatter',-14.0,3),('TuesdaySound','tuesday',-12.0,4)): s.sound(n,w,db,T(X[i]*1.25,.09,.03))
+for n,w,db,i in(('EyeSound','eye_roll',-12.0,0),('DrainSound','drain_fright',-10.0,1),('MandrakeSound','mandrake',-12.0,2),('KoiSound','koi_ink',-10.0,3),('MoonSound','moonflower',-12.0,4)): s.sound(n,w,db,T(X[i]*1.25,.09,.03))
 s.write()
 # ---- storm
 s=Scene('bottled_storm','BottledStorm','res://props/bottled_storm.gd'); s.mesh('Foot','storm_foot'); s.mesh('Core','storm_core'); s.node('Bolts','MeshInstance3D','Visual',T(0,.118,0),cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',material=s.res('Material',C%'storm'),size='Vector2(0.17, 0.17)')); s.mesh('Glass','storm_glass',cast_shadow=0,**NO)

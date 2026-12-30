@@ -1,9 +1,9 @@
-# The five jars with labels (props/specimens.gd): an eye, something from the drain, a mandrake, somebody's teeth, and
-# last Tuesday. Scene: dev/shelves50.py. The eye's measures are in props/curiosities/eye.gdshader as well.
+# The five jars with labels (props/specimens.gd): an eye, something from the drain, a mandrake, a koi of ink, and
+# a moonflower. Scene: dev/shelves50.py. The eye's measures are in props/curiosities/eye.gdshader as well.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from minikit import *
 from carve import grain,twine,leather
-C='res://props/curiosities/'; GLASS,FLESH,WIGGLE,DRY,EYE=C+'clear_glass.tres',C+'flesh.tres',C+'specimen.tres',C+'little_things.tres',C+'eye.tres'
+C='res://props/curiosities/'; GLASS,FLESH,WIGGLE,DRY,EYE,KOI=C+'clear_glass.tres',C+'flesh.tres',C+'specimen.tres',C+'little_things.tres',C+'eye.tres',C+'koi.tres'
 SPEC=[[(.040,.0),(.052,.003),(.0555,.012),(.0560,.110),(.0520,.128),(.0440,.138),(.0430,.146),(.0470,.150)],[(.042,.0),(.056,.004),(.0620,.020),(.0620,.120),(.0570,.150),(.0450,.166),(.0425,.176),(.0460,.181)],[(.036,.0),(.046,.003),(.0490,.014),(.0490,.150),(.0450,.172),(.0360,.184),(.0350,.192),(.0390,.197)],[(.046,.0),(.060,.004),(.0640,.018),(.0610,.070),(.0500,.098),(.0440,.106),(.0440,.114),(.0480,.118)],[(.030,.0),(.044,.004),(.0540,.026),(.0580,.060),(.0520,.096),(.0360,.122),(.0280,.140),(.0275,.152),(.0315,.157)]]
 FILL=[.112,.142,.150,.092,0]
 def new(n,mat=FLESH,seen=False): H=Hero(n,group='sp_'+n,seen=seen); H.reach=.006; return H,Site(H,mat)
@@ -133,60 +133,60 @@ def mandrake():
         S.add(ball(.0018,(1,1,1),12,8),'f0c850',tuple(fc+V(0,.0012,0)))
     F,s=new('specimen_2_floor',DRY,True); s.add(lathe([(0,.0085),(.043,.0085),(.0450,.0110),(.0445,.0165),(.040,.0190),(.020,.0200),(0,.0200)],50,60,lambda q,g:q+np.stack([0*g,.0024*(noise3(q*90,2)-.5)*(q[:,1]>.013),0*g],1)),lambda p:np.minimum(mix(dy('2f2018')[None],dy('7a5436')[None],noise3(p*V(200,420,200),4)),1.97)); r=np.random.default_rng(2)
     for j in range(46): a=r.uniform(0,TAU); d=.041*math.sqrt(r.uniform(.12,1)); k=r.uniform(.0018,.0042); s.add(ball(k,(1.2,.7,1.2),12,8),gr('4f7a34','a0bc56',400,j),(math.sin(a)*d,.0195,math.cos(a)*d)) if j%3 else s.add(stone((k*1.2,k*.8,k),j,5,.7,1.),gr('7a6e70','aea2a2',300,j),(math.sin(a)*d,.0192,math.cos(a)*d))
-def teeth():
-    # an old set: pink gums that follow every tooth, a plate, and a spring of brass at each end. The joint is at z -.016
-    TH=np.array([-1.46,-1.16,-.90,-.66,-.43,-.215,.0]) ; W=[.0098,.0092,.0076,.0070,.0072,.0066,.0]
-    arc=lambda t:V(math.sin(t)*.0300,0,math.cos(t)*.0335-.0075)
-    def place_(up):
-        # middles and widths along the arch, from left to right; the lower front teeth are smaller
-        w=[.0096,.0092,.0072,.0070,.0070,.0062,.0076] if up else [.0100,.0094,.0074,.0070,.0066,.0056,.0056]; w=w+w[::-1]; L=np.linspace(-1.75,1.75,900); P=np.array([arc(t) for t in L]); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; m=s[-1]/2; k=(s[-1]*.94)/sum(w); e=m-sum(w)*k/2; out=[]
-        for q in w: out.append((float(np.interp(e+q*k/2,s,L)),q*k)); e+=q*k
-        return out
-    for nm,up in(('spec_teeth_up',1),('spec_teeth_low',-1)):
-        H,S=new(nm); T_=place_(up>0); r=np.random.default_rng(5+up); y=lambda q:q*up; ts=np.array([t for t,_ in T_])
-        gum=chain([tuple(arc(t)+V(0,y(.0125),0)) for t in np.linspace(-1.62,1.62,30)],[.0066+.0014*sm(.7,1.5,abs(t)) for t in np.linspace(-1.62,1.62,30)],60)
-        roots=join(.0015,*[ell(tuple(arc(t)*V(1.035,0,1.035)+V(0,y(.0118),.0004)),(w*.30,.0068,.0052),(0,math.degrees(t),0)) for t,w in T_]); plate_=ell((0,y(.0200 if up>0 else .0185),.004),(.0275,.0040,.0250)) if up>0 else ell((0,y(.0170),.021),(.017,.0044,.0060))
-        f=join(.0030,gum,roots); f=join(.0050,f,plate_) 
-        S.add(skin(f,(-.044,min(y(.002),y(.028)),-.026),(.044,max(y(.002),y(.028)),.038),.00105),lambda p:np.minimum(mix(mix(dy('b04858')[None],dy('e08488')[None],sm(.0055,.0135,np.abs(p[:,1]))*.8+.2*noise3(p*200,3)),dy('8a2c3c')[None],sm(.0072,.0050,np.abs(p[:,1]))*.7+.35*sm(.60,.72,noise3(p*V(260,90,260),6))),1.97))
-        for i,(t,w) in enumerate(T_):
-            k=min(i,13-i); mol=k<2; pre=k in(2,3); can=k==4; h=(.0072 if mol else .0078 if pre else .0094 if can else .0092 if k==5 else .0104)*(1. if up>0 else .92); d=.0090 if mol else .0076 if pre else .0062 if can else .0050
-            if mol or pre: q=join(.0016,ell((0,0,0),(w*.47,h*.52,d*.48)),*[ell((sx*w*.21,-h*.40,sz*d*.24),(w*.20,h*.20,d*.20)) for sx in((-1,1) if mol else (0,)) for sz in(-1,1)])
-            elif can: q=join(.0012,ell((0,.0004,0),(w*.46,h*.52,d*.50)),ell((0,-h*.40,.0002),(w*.22,h*.24,d*.28)))
-            else: q=both(.0010,join(.0010,ell((0,.0008,-.0004),(w*.44,h*.60,d*.48)),ell((0,-h*.26,0),(w*.50,h*.36,d*.36))),lambda p,h=h:-(p[:,1]+h*.46)+.0002*np.sin(p[:,0]*2400))
-            gold=(i==8 and up>0) or (i==2 and up<0); col=gr('c8902c','f4cc60',200) if gold else (lambda p,i=i,h=h:np.minimum(mix(dy('fbf4e0')[None],dy('d4b47a')[None],np.clip(sm(-.10,.55,p[:,1]/h)*.85+.35*sm(.55,.75,noise3(p*V(900,160,900)+i,i)),0,1)),1.97))
-            m=skin(q,(-w,-h*.8,-d),(w,h*.8,d),.00055); R=rot(0,math.degrees(t),0)@rot(r.uniform(-4,4),r.uniform(-5,5),r.uniform(-3,3)); 
-            if up<0: m.v=m.v*V(1,-1,1); m.f=m.f[:,::-1]; col=(lambda c:lambda p:c(p*V(1,-1,1)))(col); 
-            if hasattr(m,'n') and up<0 and m.n is not None: m.n=m.n*V(1,-1,1)
-            S.add(m,col,tuple(arc(t)*V(1.0,0,1.0)+V(0,y(.0062+(.0002 if k<4 else -.0002)+r.uniform(-.0003,.0003)),.0010)),R)
-        for s in(-1,1):     # half of each spring, and its wire into the gum
-            c=[(s*(.0345+.0013*(j/16)*2.4*up),.0036*math.sin(j*.785),-.0160+.0036*math.cos(j*.785)) for j in range(0,18)]; S.H.put('brass',cord(c,.00062,110,8),tint=1.1); S.H.put('brass',cord([c[0],(s*.0345,y(.0050),-.0105),(s*.0325,y(.0105),-.0060)],.00075,20,8),tint=1.1)
-            S.H.put('brass',ball(.0022,(1,1,1),14,10),(s*.0330,y(.0108),-.0058),tint=1.15); S.H.put('brass',ball(.0016,(1,1,1),12,8),(s*.0345,0,-.0160),tint=1.) if up>0 else None
-def tuesday():
-    H,S=new('spec_tuesday',DRY); r=np.random.default_rng(3); g0=.0165
-    # a round of wet cobbles with a gutter; a puddle; a street clock; a small table with soup, a chair pushed back, an umbrella
-    S.add(lathe([(0,.0090),(.036,.0090),(.0445,.0130),(.0455,.0150),(.0440,.0162),(0,.0162)],30,64),gr('4a4652','7a7480',200)); n=0
-    for a in range(11):
-        for b in range(11):
-            x,z=(a-5)*.0084+(b%2)*.0042,(b-5)*.0076
-            if math.hypot(x,z)>.0405: continue
-            n+=1; S.add(stone((.0078,.0040,.0070),n,6,.7,.7),gr('5a5866','9a96a4',260,n),(x+r.uniform(-.0004,.0004),.0158,z+r.uniform(-.0004,.0004)),(r.uniform(-4,4),r.uniform(-8,8),r.uniform(-4,4)))
-    S2=Site(H,FLESH); S2.add(lathe([(0,.0190),(.0115,.0190),(.0132,.0183),(.0125,.0176),(0,.0176)],0,44,lambda q,g:q*(1+.14*np.sin(g*3+1)+.07*np.sin(g*5))[:,None]*V(1,0,1)+q*V(0,1,0)),lambda p:np.minimum(mix(dy('3a4a66')[None],dy('8aa0bc')[None],sm(.4,.7,noise3(p*120,3))),1.97),(-.006,0,.028))
-    I='2f3a40'; cx,cz=-.0155,-.004; iron=gr('26343a','4a5e62',200)
-    S.add(lathe([(0,0),(.0072,0),(.0078,.0020),(.0052,.0042),(.0040,.0100),(.0052,.0118),(.0026,.0140),(.0022,.0400),(.0036,.0420),(.0022,.0440),(0,.0445)],50,28),iron,(cx,g0,cz)); c=V(cx,.0765,cz)
-    S.add(lathe([(0,-.0042),(.0165,-.0042),(.0185,-.0030),(.0190,0),(.0185,.0030),(.0166,.0046),(.0160,.0032),(0,.0032)],50,56),iron,tuple(c),(90,0,0))
-    def dial(p): a=np.arctan2(p[:,0],p[:,2]); d=np.hypot(p[:,0],p[:,2]); m=(np.abs(((a/TAU*12+.5)%1)-.5)<(.10+.0*d))&(d>.0112)&(d<.0145); k=(np.abs(((a/TAU*60+.5)%1)-.5)<.14)&(d>.0146)&(d<.0154); c=mix(dy('fbeecb')[None],dy('e0b878')[None],sm(.006,.016,d+.004*noise3(p*200,2))); return np.minimum(np.where((m|k)[:,None],dy('2a1c1c')[None],c),1.97)
-    S.add(sheet(150,46,lambda u,v:V(math.sin(u*TAU)*.0162*v,0,math.cos(u*TAU)*.0162*v),(0,1,0)),dial,tuple(c+V(0,0,.0036)),rot(90,0,0)@rot(0,180,0)); [S.add(cord([(cx+s*.0150,.0905,cz),(cx+s*.0060,.0965,cz),(cx,.0958,cz)],.0009,16,8),iron) for s in(-1,1)]; S.add(lathe([(0,.0945),(.0040,.0945),(.0046,.0965),(.0020,.0990),(.0006,.1040),(0,.1042)],20,20),iron,(cx,0,cz))
-    # the table: a cloth, soup, a spoon, bread, a candle that went out
-    t=S.at((.0195,g0+.001,.0095),(0,-18,0)); w=gr('6b432a','9a6a44',160); t.add(lathe([(0,.0230),(.0130,.0230),(.0140,.0242),(.0132,.0254),(0,.0256)],20,40),w); t.add(lathe([(.0,0),(.0065,0),(.0058,.0018),(.0022,.0040),(.0018,.0130),(.0028,.0160),(.0020,.0232),(0,.0232)],50,24),w)
-    t.add(lathe([(0,.0262),(.0136,.0262),(.0150,.0250),(.0156,.0225),(.0166,.0165),(.0160,.0164),(.0148,.0222),(.0140,.0246)],50,140,lambda q,g:q*(1+.055*np.sin(g*8)*sm(.0245,.017,q[:,1]))[:,None]*V(1,0,1)+q*V(0,1,0)),lambda p:np.minimum(np.where(((np.floor(p[:,0]*330)+np.floor(p[:,2]*330))%2>0)[:,None],dy('c8564c')[None],dy('f4e6cc')[None])*(.85+.3*noise3(p*400,2))[:,None],1.97))
-    t.add(shell([(0,.0266),(.0036,.0266),(.0064,.0300),(.0076,.0328),(.0070,.0330),(.0056,.0302),(0,.0290)],40,40),gr('5a86a0','8ab4c4',200),(-.0015,0,.002)); t.add(lathe([(0,.0318),(.0066,.0318),(0,.0319)],0,30),gr('d8742c','f0a848',500),(-.0015,0,.002)); [t.add(ball(.0011,(1,.6,1),8,6),('6f9a3c','e8c050','c8442c')[j%3],(-.0015+.0040*math.sin(j*2.4),.0320,.002+.0036*math.cos(j*2.4))) for j in range(6)]
-    t.add(cord([(.0020,.0318,.0040),(.0066,.0345,.0062),(.0110,.0375,.0080)],lambda q:.00060+.0004*sm(.2,0,q),16,8),gr('b8b4b8','e8e4e4',200)); t.add(ball(.0036,(1.5,.75,1),18,12,lambda q:q*(1+.05*np.sin(q[:,:1]*2600))),gr('a8662c','dca058',400),(.0070,.0286,-.0050),(0,30,0)); t.add(cord([(-.0085,.0262,-.0045),(-.0085,.0325,-.0045)],.0015,8,12),'f0e4c8'); t.add(cord([(-.0085,.0325,-.0045),(-.0082,.0340,-.0045)],.0003,4,6),'2a2020')
-    # the umbrella, left open on the ground
-    u=S.at((-.0285,.0265,.0160),(-38,-34,16),.86); u.add(lathe([(0,.0125),(.006,.0114),(.013,.0070),(.0180,.0006),(.0172,.0002),(.0124,.0060),(.0056,.0100),(0,.0110)],50,128,lambda q,g:q*(1-.07*np.abs(np.sin(g*4))**.7*sm(.004,.016,np.hypot(q[:,0],q[:,2])))[:,None]*V(1,0,1)+q*V(0,1,0)+np.stack([0*g,-.0022*np.abs(np.cos(g*4))**4*sm(.012,.018,np.hypot(q[:,0],q[:,2])),0*g],1)),lambda p:np.minimum(np.where((np.floor(np.arctan2(p[:,0],p[:,2])/(PI/4))%2>0)[:,None],dy('6a3f86')[None],dy('d8a040')[None])*(.85+.3*noise3(p*300,2))[:,None],1.97)); u.add(cord([(0,.0145,0),(0,-.0100,0),(.0005,-.0135,0),(.0030,-.0145,0),(.0042,-.0125,0)],.0007,30,8),w)
-    # the page of that day, on its way down
-    k=S.at((.0225,.0700,-.0010),(10,-16,-14)); k.add(sheet(24,24,lambda a,b:V((a-.5)*.0230,(b-.5)*.0260,.0020*math.sin(a*3.4+b)+.0016*math.sin(b*4)),(0,0,1),True),lambda p:np.minimum(np.where((p[:,1]>.0068)[:,None],dy('b0483c')[None],mix(dy('f8eed2')[None],dy('dcc494')[None],noise3(p*140,2))),1.97)); 
-    # and its cloud
-    f=join(.006,*[ell(((-.0205+.0085*j),.1030+.0022*math.sin(j*2.4),r.uniform(-.004,.004)),(.0105,(.0070,.0098,.0118,.0108,.0086,.0062)[j],.0110)) for j in range(6)],ell((-.004,.1105,.002),(.0095,.0080,.0085)),ell((.007,.1085,.004),(.0085,.0070,.0080))); S.add(skin(both(.003,push(f,lambda p:.0026*(noise3(p*210,3)-.5)),lambda p:.0985-p[:,1]),(-.036,.092,-.018),(.036,.124,.018),.0011),lambda p:np.minimum(mix(dy('5a6076')[None],dy('d8dce6')[None],sm(.098,.115,p[:,1])),1.97))
-    Q,s=new('spec_hands',DRY); s.add(ball(.0016,(1,1,.6),14,10),I); s.add(cord([(0,-.002,0),(0,.0070,0)],lambda t:.0008,8,8),I); s.add(plate([(-.0017,0),(0,.0040),(.0017,0),(0,-.0010)],.0007,.0002),I,(0,.0060,-.0003))
-    Q,s=new('spec_hand2',DRY); s.add(cord([(0,-.003,.0010),(0,.0105,.0010)],lambda t:.0006,8,8),I); s.add(plate([(-.0012,0),(0,.0040),(.0012,0),(0,-.0008)],.0006,.0002),I,(0,.0095,.0008))
-run('specimens',jars,lids,eye,drain,mandrake,teeth,tuesday)
+def koi():
+    # it lies along Z, head to +Z; koi_path.gdshaderinc bends it along its way. Alpha of the paint: .5 the body, less toward the edge of a fin
+    H,S=new('spec_koi',KOI); one=lambda p:np.ones((len(p),3)); dark=lambda p:np.full((len(p),3),.07)
+    P=[(0,0,.0150),(0,.0004,.0080),(0,.0006,-.0010),(0,.0002,-.0120),(0,0,-.0230),(0,0,-.0320)]; W=[.0030,.0062,.0076,.0066,.0040,.0021]
+    f=join(.004,*[ell(p,(w*.80,w,.0085)) for p,w in zip(P,W)]); f=join(.0022,f,ell((0,-.0012,.0195),(.0028,.0024,.0030)),mirror(ell((.0036,.0012,.0120),(.0026,.0030,.0034))))
+    body=skin(f,(-.010,-.012,-.046),(.010,.012,.028),.00055); body.extra=np.full(len(body.v),.5); S.add(body,one)
+    for s in(-1,1): e=ball(.0011,(.6,1,1),14,10); e.extra=np.full(len(e.v),.5); S.add(e,dark,(s*.0055,.0020,.0146)); b=cord([(s*.0018,-.0022,.0205),(s*.0036,-.0036,.0222),(s*.0044,-.0052,.0218)],lambda t:.00040*(1-.7*t),10,6); b.extra=np.full(len(b.v),.5); S.add(b,dark)
+    def fin(f,nu,nv,up):      # u from the body to the edge
+        q=sheet(nu,nv,f,up,True); a=np.array([[.46*(1-(i/nu)**1.7)+.015 for j in range(nv+1)] for i in range(nu+1)]).reshape(-1); q.extra=np.concatenate([a,a]); S.add(q,one)
+    for s in(1,-1):           # the tail: two long veils
+        fin(lambda u,v,s=s:V(.0016*math.sin(u*7+v*5)*u,s*(.0008+.0170*u**1.15*(v**.8)-.0030*u*u*(1-v)),-.0330-.0300*u*(.55+.45*math.sin(v*PI*.85))-.0020*math.sin(v*22)*u*u),26,20,(1,0,0))
+    fin(lambda u,v:V(.0010*math.sin(u*5+v*6)*u,.0066-.0030*v+.0105*u*math.sin((v*.86+.14)*PI)**.7,.0070-.0250*v-.0090*u),16,24,(1,0,0))
+    for s in(-1,1):
+        fin(lambda u,v,s=s:V(s*(.0048+.0150*u*math.sin((v*.8+.15)*PI)**.6),-.0034-.0060*u-.0016*math.sin(u*4+v*3),.0100-.0050*v-.0120*u*(.35+v)),18,16,(0,1,0))
+        fin(lambda u,v,s=s:V(s*(.0034+.0075*u),-.0048-.0050*u,-.0100-.0040*v-.0085*u*(.3+v)),12,10,(0,1,0))
+def koi_paper():
+    # the sheet it swam off, standing in the water; koi_paper.gdshader paints it
+    H,S=new('spec_koi_paper',C+'koi_paper.tres'); H.reach=.0002; A0,Y0,Y1=1.24,.0135,.0865
+    def f(u,v):
+        a=(u-.5)*2*A0; y=Y0+(Y1-Y0)*v; e=abs(u-.5)*2; r=min(.0545,rim(SPEC[3],y)-.0070)-.0035*sm(.90,1.,e)*(1+.4*math.sin(v*9)); y+=(.0007*math.sin(u*19)+.0004*math.sin(u*47+2))*(abs(v-.5)*2)**5; a+=(.012*math.sin(v*13)+.007*math.sin(v*31))*np.sign(u-.5)*e**8
+        return V(math.sin(a)*r,y,-math.cos(a)*r)
+    S.add(sheet(80,24,f,(0,0,1)),lambda p:np.ones((len(p),3))); r=np.random.default_rng(6)
+    F,s=new('specimen_3_floor',DRY,True)
+    for j in range(30): a=r.uniform(0,TAU); d=.046*math.sqrt(r.uniform(.02,1)); k=r.uniform(.0034,.0072); s.add(stone((k*1.5,k*.75,k*1.2),j+3,6,.8,.8),gr(*(('2c2c36','565666') if j%4 else ('8a8088','b8aeb0')),260,j),(math.sin(a)*d,.0078+k*.34,math.cos(a)*d*.96),(r.uniform(-8,8),r.uniform(0,180),0))
+# How the open flower is drawn: distance from the middle and height at s along a petal add up to s, so moonflower.gdshader
+# finds s again and can fold the flower up. Change both.
+def bloom_r(s): x=np.clip((s-.024)/.036,0,1); return .0014+.05*s+.035*x**1.25
+MOON_C,MOON_R=V(.002,.0660,-.0140),.0345
+def crescent_at(d,off=0.,z=0.): a=math.radians(d); return MOON_C+V(math.cos(a)*(MOON_R+off),math.sin(a)*(MOON_R+off),z)
+def moonflower():
+    H,S=new('spec_moon_bloom',C+'moonflower.tres')
+    def f(u,v): s=.060*v; a=u*TAU; q=bloom_r(s); q=q*(1+.065*math.cos(5*a)*sm(.5,1.,v)); return V(math.sin(a)*q,s-q,math.cos(a)*q)
+    S.add(sheet(80,30,f,(0,1,0)),lambda p:np.ones((len(p),3)))
+    H,S=new('spec_moon_calyx',DRY); S.add(cord([(0,-.0090,0),(.0004,-.0040,0),(0,.0010,0)],lambda t:.0011+.0004*t,10,10),gr('5a7a3c','8aa858',300)); S.add(lathe([(0,-.0006),(.0018,-.0004),(.0030,.0020),(.0026,.0050),(.0020,.0052),(0,.0030)],30,30,lambda q,g:q*(1+.10*np.cos(g*5))[:,None]*V(1,0,1)+q*V(0,1,0)),gr('4f7236','86a650',400))
+    for k in range(5): S.add(leafy(.0085,.0036,-.35,.25),veins('4f7236','9cba66',.0036,.0085,4,k),(0,.0012,0),rot(0,k*72,0)@rot(-66,0,0))
+    H,S=new('spec_moon_base',DRY); r=np.random.default_rng(12)
+    S.add(lathe([(0,.0085),(.038,.0085),(.0445,.0125),(.0470,.0170),(.0440,.0195),(.024,.0225),(0,.0240)],50,60,lambda q,g:q+np.stack([0*g,.0030*(noise3(q*80,4)-.5)*(q[:,1]>.013),0*g],1)),lambda p:np.minimum(mix(dy('241a1c')[None],dy('5e4434')[None],noise3(p*V(200,420,200),4)),1.97))
+    for j in range(66):
+        a=r.uniform(0,TAU); d=.042*math.sqrt(r.uniform(.03,1)); k=r.uniform(.0018,.0046); y=.0232-.0040*(d/.042)**2
+        S.add(ball(k,(1.2,.75,1.2),12,8),gr('3f6a44','86a85c',400,j),(math.sin(a)*d,y,math.cos(a)*d)) if j%5 else S.add(stone((k*1.5,k,k*1.2),j,5,.7,1.),gr('6c6a86','a6a4bc',300,j),(math.sin(a)*d,y,math.cos(a)*d))
+    # a crescent of brass to climb on
+    A=np.linspace(58,302,40); H.put('brass',cord([tuple(crescent_at(d)) for d in A],lambda t:.0007+.0040*math.sin(t*PI)**1.4,90,14),tint=1.12)
+    for d in(58,302): H.put('brass',ball(.0017,(1,1,1),14,10),tuple(crescent_at(d)),tint=1.2)
+    b=crescent_at(262); H.put('brass',cord([(b[0]-.001,.016,b[2]),(b[0]+.0008,.024,b[2]),tuple(b)],.0015,14,10),tint=1.05)
+    # the vine around it, with branches to its three flowers and tendrils
+    G=gr('4a6a36','82a052',240,3); V_=[(.016,.0215,.004),(.004,.0245,-.004)]+[tuple(crescent_at(d,.0036*math.cos(d*.105),.0036*math.sin(d*.105))) for d in np.linspace(278,66,46)]
+    S.add(cord(V_,lambda t:.0017*(1-.55*t),190,10),G)
+    for q in([crescent_at(196,-.001),(-.020,.0500,-.0060),(-.008,.0540,-.0040),(0,.0600,-.0030)],[crescent_at(104),(-.0140,.1010,-.0090),(-.0170,.1000,-.0010)],[crescent_at(292),(.0240,.0370,-.0060),(.0290,.0440,.0030)]): S.add(cord([tuple(x) for x in q],lambda t:.0012-.0002*t,26,9),G)
+    for d,s,k in((226,-1,.8),(150,-1,1.),(76,1,.9)):
+        o=crescent_at(d,.002,.003); S.add(cord([tuple(o+V(s*(.0010+.0050*t)*k,.0060*t*k,.0030*t)+V(math.cos(t*15),math.sin(t*15),0)*.0024*t*(1-.55*t)) for t in np.linspace(0,1,34)],lambda t:.00050*(1-.6*t),70,6),gr('7a9a4c','a8c070',300))
+    H,S=new('spec_moon_leaves',C+'moonleaf.tres')     # hearts, as the real ones have
+    heart=lambda v:max(math.sin(PI*min(v*.94+.06,1)**.55),0)**.72
+    for i,(d,y,p,l,o) in enumerate(((250,-28,14,.021,.004),(222,-62,30,.024,.003),(200,-86,8,.019,.004),(176,-70,42,.023,.003),(150,-104,16,.020,.004),(128,-50,48,.019,.003),(92,8,40,.0165,.003),(74,58,26,.0170,.003),(285,52,20,.0215,.003),(270,96,34,.018,.004),(236,20,4,.016,.004))):
+        q=crescent_at(d,.001,.003); R=rot(0,y,0)@rot(p,0,0); e=q+R@V(0,0,o+.004); S.add(cord([tuple(q),tuple(q+(e-q)*.5+V(0,.0012,0)),tuple(e)],.0006,8,7),G)
+        def lobes(u,v,l=l,i=i): x=u*2-1; w=l*.47*heart(v); z=l*(v-.20*math.exp(-(v/.16)**2)*(abs(x)**.8)*1.); return V(x*w,.0030*abs(x)*(1-v*.4)-.10*l*v*v*1.6+.0007*math.sin(v*14+x*3+i),z)
+        S.add(sheet(14,18,lobes,(0,1,0),True),veins('2f5a3c','8fb06a',l*.94,l,6,i),tuple(e),R)
+run('specimens',jars,lids,eye,drain,mandrake,koi,koi_paper,moonflower)

@@ -21,7 +21,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
-| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
+| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, specimens.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
 | `item_requested(home: ItemHome)` | item_home.gd, bliss_dose.gd | hands.gd |
 | `put_away_requested` | fishing_rod.gd, joint.gd, closeness.gd, player.gd, apothecary_table.gd, club_bar.gd, kitchen.gd, mouse_club.gd, bliss_dose.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
@@ -140,6 +140,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | props/self_turning_book.gd | `book_page` |
 | props/skull.gd | `skull_best` |
 | props/small_door.gd | `small_door_visits` |
+| props/specimens.gd | `koi_painted` |
 | props/table_lantern.gd | `lantern_lit` |
 | props/telescope.gd | `telescope_aim` |
 | props/toad.gd | `toad_visits` |
@@ -215,7 +216,7 @@ Discoveries are ids in the list `progress/found`:
 | props/skull.gd | `&"skull_impressed"` |  |
 | props/small_door.gd | `&"small_door"` |  |
 | props/smaller_door.gd | `&"smaller_door"` |  |
-| props/specimens.gd | `MOMENTS[jar]` |  |
+| props/specimens.gd | `SHUT_MOMENT if shut else MOMENTS[jar]` |  |
 | props/telescope.gd | `data.moment()`, `&"constellation:own"`, `StringName("sight:%s" % _sight.id)` |  |
 | props/trinket_shelf.gd | `moment`, `&"trinket"`, `&"shelf_full"`, `&"letter"` |  |
 | props/tub_dome.gd | `&"dome_full"`, `&"dome_raised"`, `&"dome_popped"`, `&"cloud_released"` |  |
@@ -547,8 +548,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
 | `raven.tres` | title: Raven; 70 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
-| `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
-| `skull.tres` | title: Skull; 147 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, koi_undone, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
+| `skull.tres` | title: Skull; 147 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
 | `toad.tres` | title: Toad; 109 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
@@ -1879,10 +1880,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `keeps(_place: Vector3) -> bool`, `take_in(_place: Vector3, _amount: float, _tint: Color) -> void`, `shut_out(who: int, times: float) -> void`
 - Tuning: `HUSHED_DB = -10.0`, `HUSHED_HZ = 2600.0`, `RUMBLE_DB = -4.0`, `RUMBLE_HZ = 380.0`, `OPEN_HZ = 20000.0`
 
-**`specimens.gd`** Specimens < Node3D: Five jars with labels. Hardly anything in them agrees with being a specimen.
-- Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `choose(step: int) -> void`
+**`specimens.gd`** Specimens < Node3D: Five jars with labels. Hardly anything in them agrees with being a specimen. The moonflower goes by the sky.
+- Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`, `is_open() -> bool`, `choose(step: int) -> void`
 - State: `chosen: Jar`
-- Tuning: `PIXELS_PER_STEP = 160.0`, `GLIDE = 5.0`, `CHATTER_GAP = Vector2(70.0, 200.0)`
+- Tuning: `PIXELS_PER_STEP = 160.0`, `GLIDE = 5.0`, `LAP = 19.0`, `DUSK = Vector2(0.15, 0.6)`, `UNWINDING = 0.9`, `HANGING = 2.5`, `LOOKING = 1.12`, `MOONSHINE = 0.10`
 
 **`table_lantern.gd`** TableLantern < Node3D: The lantern on the balcony table. A flick of the wand lights it and puts it out, nothing else does, and it stays that way.
 - Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`
@@ -2259,6 +2260,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `props/curiosities/flesh.gdshader` | Wet, soft things in jars: painted, with a little light coming through where they are thin. | wetness |
 | `props/curiosities/jar_glass.gdshader` | The near side of the jar with the universe: a pale edge, and a window reflected in it. |  |
 | `props/curiosities/jar_things.gdshader` | What is in the jar besides the galaxy: a sun with its planets, and one small world. All of it is painted, and lit by a sun of its own. Alpha of the paint below one half glows by itself. | jar, jar_size, brightness |
+| `props/curiosities/koi.gdshader` | A koi of ink: brush strokes that swim. It bends along its way, and can fall to ink and paint itself again. |  |
+| `props/curiosities/koi_ink.gdshader` | Ink in water: a thread that the koi leaves behind, and the cloud it turns into. Walked through, inside a box. | depths |
+| `props/curiosities/koi_paper.gdshader` | The sheet the koi swam off: washed hills, a sun, reeds, a seal, and rings where the fish was. Brush and ink, drawn here, since in the points of the mesh the thin strokes would cost more triangles than the rest of the jar. |  |
 | `props/curiosities/little_cloud.gdshader` | A cloud for the little land, soft at the edge. `there` lets it gather and dissolve. |  |
 | `props/curiosities/little_land.gdshader` | The little land and everybody in it, in the light of its own sun. The room's light only just reaches it. White paint takes the color of a coat. |  |
 | `props/curiosities/little_pond.gdshader` | The pond of the little land: sky in it, rings from the rain, ice when it snows. |  |
@@ -2266,10 +2270,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `props/curiosities/little_sky.gdshader` | The far side of the glass, where the sky of the little land is. The near side stays clear. |  |
 | `props/curiosities/little_star.gdshader` | Sun and moon of the little land. | color, strength |
 | `props/curiosities/little_window.gdshader` | Windows of the little land: dark glass by day, lamps behind them in the evening. |  |
+| `props/curiosities/moonflower.gdshader` | A flower that is wound up like an umbrella by day and unwinds at night. The mesh is the open one. |  |
+| `props/curiosities/moonleaf.gdshader` | Leaves of the moonflower. They stir, and pull themselves in when somebody taps by day. |  |
 | `props/curiosities/specimen.gdshader` | Soft things in jars, which have not been told that they are specimens. Whatever hangs low sways. |  |
 | `props/curiosities/specimen_liquid.gdshader` | Whatever they are kept in. Darker where one looks through more of it. |  |
 | `props/curiosities/storm.gdshader` | Lightning in a flask. One quad that faces the eyes; every bolt runs from the knob in the middle to the glass, and most of them prefer the finger on the other side of it. | charge, finger, touched, burst, clock |
-| `props/curiosities/tuesday.gdshader` | Last Tuesday, as far as it could be saved: the gray afternoon behind the models. The rain is little_rain.tres. One quad that faces the eyes, cut to the shape of the jar. |  |
 | `props/egg.gdshader` | The shell of the egg: scales in rows, and now and then a light behind them with something curled up in it. | shell_dark, shell_pale, speck, ember, glow, stir, tall |
 | `props/jar_universe.gdshader` | A jar with a universe in it. This is drawn on the far side of the glass, behind the models of sun, planets and world (jar_things.gdshader); what shines on the near side is props/curiosities/jar_glass.gdshader. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, middle, reach |
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
@@ -2411,4 +2416,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-255 scripts, 164 scenes, 140 shaders, 114 interactables, 318 data files.
+255 scripts, 164 scenes, 144 shaders, 114 interactables, 318 data files.

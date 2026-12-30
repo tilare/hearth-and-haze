@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c8on38lx7f31c"
-path="res://.godot/imported/tuesday.wav-0f5c954c53c8a548cb9fe2a9c6ccc659.sample"
+uid="uid://c7wovi74lafgn"
+path="res://.godot/imported/koi_ink.wav-f0a70402c976b68caf74b0e9f36b47a5.sample"
 
 [deps]
 
-source_file="res://assets/audio/effects/tuesday.wav"
-dest_files=["res://.godot/imported/tuesday.wav-0f5c954c53c8a548cb9fe2a9c6ccc659.sample"]
+source_file="res://assets/audio/effects/koi_ink.wav"
+dest_files=["res://.godot/imported/koi_ink.wav-f0a70402c976b68caf74b0e9f36b47a5.sample"]
 
 [params]
 
