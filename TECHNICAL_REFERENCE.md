@@ -269,7 +269,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | CeilingLight | Decor | OmniLight3D | 0.00, 6.40, 0.00 |
 | Props | . | Node3D |  |
 | Fireplace | Props | props/fireplace.tscn | 4.60, 0.00, -0.00 |
-| Armchair | Props | props/armchair.tscn | 2.00, 0.00, 1.25 |
+| Armchair | Props | props/armchair.tscn | 1.90, 0.00, 1.50 |
 | Cat | Props | props/cat.tscn | 3.65, 0.03, -0.60 |
 | PipeStand | Props | props/pipe_stand.tscn | 4.52, 0.00, 2.01 |
 | Hammock | Props | props/hammock.tscn | 3.14, 0.00, -2.64 |
@@ -315,7 +315,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Outside | . | room/tower_outside.tscn |  |
 | Balcony | . | room/balcony.tscn |  |
 | Kitchen | Props | props/kitchen.tscn | -4.83, 0.00, 1.29 |
-| MagicLantern | Props | props/magic_lantern.tscn | 1.00, 0.00, 1.70 |
+| MagicLantern | Props | props/magic_lantern.tscn | 1.95, 0.00, 1.70 |
 | Chessboard | Props | props/chessboard.tscn | -2.33, 0.00, -2.33 |
 | FishingSpot | Props | props/fishing_spot.tscn | 1.81, 0.00, -8.39 |
 | HotTub | Props | props/hot_tub.tscn | -5.37, 0.00, -7.29 |
@@ -1769,10 +1769,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `hour: float`, `sky: Weather`, `visits: int`
 - Tuning: `DAY_SECONDS = 240.0`, `WHEEL_STEP = 0.035`, `SKY_GAP = Vector2(45.0, 110.0)`, `SECONDS_BETWEEN_VISITS = 20.0`, `WAVE_AFTER = 1.3`, `WAVE_SECONDS = 4.5`, `WALK_SPEED = 0.016`, `BRIDGE = Vector2(0.158, 0.362)`, `HURRY = 0.020`
 
-**`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
+**`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller, on ropes from the two beams across the room. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
 - Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `running: bool`
-- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `WING_BEATS = 5.5`, `WING_SWING = Vector2(-0.15, 0.95)`, `WING_FOLDED = 1.22`, `WING_BREATH = 0.025`, `STRETCH_SECONDS = 0.9`, `STRETCH_GAP = Vector2(16.0, 45.0)`, `LIFT = 0.022`, `BOB = 0.004`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
+- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
 - State: `watched: bool`

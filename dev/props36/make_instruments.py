@@ -97,16 +97,16 @@ def telescope():
     B.add('brass',lathe([(0,-.118),(.020,-.116),(.034,-.108),(.045,-.094),(.050,-.076),(.048,-.060),(0,-.050)],40,44),'c98f36'); B.add('brass',at(lathe([(0,-.060),(.0125,-.060),(.0165,-.054),(.0165,-.046),(.0085,-.042),(.0085,.042),(.0165,.046),(.0165,.054),(.0125,.060),(0,.060)],40,28),(0,-.076,0),stand((1,0,0))),'e6b54e')
     place(S,'Visual/Barrel/Tube','telescope_barrel',['Visual/Barrel/'+q for q in('Joint','Ring','Tube2','Ring2','Tube3','Ring3','Ring4','Tube4','Ring5','Ring6','Ring7','Ring8','Finder','Knob','Star','Star2','Star3')])
 def lantern():
-    S='props/magic_lantern'; T=Shape('magic_lantern'); C=V(0,2.05,.30); up=4.23; yaw=-147.67
+    S='props/magic_lantern'; T=Shape('magic_lantern'); C=V(0,2.05,.30); up=4.23; yaw=-162.89
     # what it hangs from: rope around the beam, a brass bail
-    T.add('rope',cord([(0,2.555,0),(.004,3.0,.002),(-.003,3.7,-.002),(0,4.215,0)],.0098,70,12),twine('b5966a','7a5c3c')); RB=rot(0,yaw,0)
-    for o in(-.024,0,.024): T.add('rope',at(loop(dense([(o,-.137,-.137),(o,-.137,.137),(o,.137,.137),(o,.137,-.137)],.03),.0098,90,10),(0,4.35,0),RB),twine('b5966a','7a5c3c'))
-    for i in range(3): T.add('rope',hoop(.0165,.0088,22),twine('b5966a','7a5c3c'),(0,4.196-.017*i,0),(8*(i-1),0,6))
+    [T.add('rope',q,twine('b5966a','7a5c3c')) for q in laid([(0,2.597,0),(.004,3.0,.002),(-.003,3.7,-.002),(0,4.215,0)],.0140,.080)]; RB=rot(0,yaw,0)
+    for o in(-.030,0,.030): [T.add('rope',at(q,(0,4.35,0),RB),twine('b5966a','7a5c3c')) for q in laid([(o,a*.119+.022*math.sin(g),b*.119+.022*math.cos(g)) for a,b,g0 in((1,1,0),(1,-1,90),(-1,-1,180),(-1,1,270)) for g in np.radians(np.linspace(g0,g0+90,7))],.0132,.080,True)]
+    for i in range(3): T.add('rope',hoop(.0195,.0100,22),twine('b5966a','7a5c3c'),(0,4.190-.019*i,0),(8*(i-1),0,6))
     T.add('rope',at(loop([(-.0,.02,0),(-.018,-.012,0),(0,-.040,0),(.018,-.012,0)],.0090,40,10),(0,2.585,0)),twine('b5966a','7a5c3c')); 
-    for i in range(4): T.add('rope',hoop(.0150,.0066,20),twine('b5966a','7a5c3c'),(0,2.612+.0125*i,0))
+    for i in range(4): T.add('rope',hoop(.0178,.0076,20),twine('b5966a','7a5c3c'),(0,2.614+.0145*i,0))
     T.add('brass',cord([(-.128,2.05,0),(-.127,2.16,0),(-.120,2.34,0),(-.100,2.455,0),(-.055,2.508,0),(0,2.522,0),(.055,2.508,0),(.100,2.455,0),(.120,2.34,0),(.127,2.16,0),(.128,2.05,0)],lambda t:.0066+.0030*math.exp(-((t-.5)/.05)**2),110,14),'d6a040'); T.add('brass',at(hoop(.0190,.0048,30),(0,2.545,0),(90,0,0)),'e6b54e')
     for s in(-1,1): T.add('brass',at(lathe([(0,.016),(.010,.015),(.0165,.010),(.0180,.003),(.0150,0),(.0120,-.012),(0,-.012)],24,30,lambda q,g:q*(1+.05*np.cos(g*9)*sm(.013,.016,np.hypot(q[:,0],q[:,2])))[:,None]),(s*.1285,2.05,0),stand((s,0,0))),'e6b54e')
-    R=rot(-3.83,0,0); L=lambda q,p=(0,0,0),r=(0,0,0):at(at(q,p,r),C,R); ham=lambda h,k=3:lambda p:flatc(p,h)*(.76+.46*noise3(p*V(28,28,28),k))[:,None]*(.9+.2*noise3(p*V(110,110,110),k+1))[:,None]
+    R=rot(-8.21,0,0); L=lambda q,p=(0,0,0),r=(0,0,0):at(at(q,p,r),C,R); ham=lambda h,k=3:lambda p:flatc(p,h)*(.76+.46*noise3(p*V(28,28,28),k))[:,None]*(.9+.2*noise3(p*V(110,110,110),k+1))[:,None]
     # case: sheet brass between copper frames, engraved with moons
     T.add('brass',L(block((.224,.232,.262),.6),(0,0,-.30)),ham('b07a30'))
     for y in(-1,1):

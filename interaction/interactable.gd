@@ -11,6 +11,8 @@ signal held
 const LAYER: int = 2
 ## Those with a leeway.
 const FORGIVING: StringName = &"forgiving"
+## Those one sits down on.
+const SEATS: StringName = &"seat_uses"
 const TAKEN: String = "Somebody is using it"
 
 ## Unique name, used by the event bus and later the codex.

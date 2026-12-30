@@ -16,6 +16,14 @@ def leather(h,seed=0):
 def twine(h,h2):
     # the turns of a rope, by the angle around the shape's own middle line are not known: slanted stripes do
     return lambda p:mix(flatc(p,h2),flatc(p,h),sm(-.7,.5,np.sin((p[:,0]+p[:,1]*.8+p[:,2])*620)))
+def laid(P,r,pitch,closed=False,k=7,per=16):
+    # a rope laid of three strands, r thick in all; painted turns alone are smeared by the thinning and look like a pipe
+    P=np.array(P,float); P=np.vstack([P,P[:1]]) if closed else P; L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; turns=max(1,round(L[-1]/pitch)); m=turns*per; u=np.linspace(0,L[-1],m+1); Q=np.stack([np.interp(u,L,P[:,i]) for i in range(3)],1); o=[]
+    D=np.roll(Q[:-1],-1,0)-np.roll(Q[:-1],1,0) if closed else np.gradient(Q,axis=0); D=np.vstack([D,D[:1]]) if closed else D; D/=np.linalg.norm(D,axis=1)[:,None]; A=np.cross(D,V(1,0,0) if abs(D[0][0])<.9 else V(0,1,0)); A/=np.linalg.norm(A,axis=1)[:,None]; B=np.cross(D,A)
+    for j in range(3):
+        g=TAU*(np.arange(m+1)/per+j/3); H=Q+r*.50*(A*np.cos(g)[:,None]+B*np.sin(g)[:,None])
+        o.append(sweep(list(H[:-1]),lambda t:circ(r*.56,k),0,None,False,True) if closed else sweep(list(H),lambda t:circ(r*.56,k),0))
+    return o
 def tome(T,w,h,d,pos,yaw,c,gold=True,seed=0):
     # a book lying on its side: w along the spine, d deep, h thick; pos is the middle of its foot, the spine looks to +Z
     R=rot(0,yaw,0); P=V(*pos); L=lambda q,p,r=None:at(at(q,p,r),P,R); b=.0052

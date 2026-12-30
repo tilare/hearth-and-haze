@@ -944,7 +944,7 @@ mesh = ExtResource("made_scroll_2")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6, 0, -2.8165947e-16)
 
 [node name="Armchair" parent="Props" unique_id=322018222 instance=ExtResource("16_r7wqv")]
-transform = Transform3D(-0.44721353, 0, 0.89442724, 0, 1, 0, -0.89442724, 0, -0.44721353, 2, 0, 1.25)
+transform = Transform3D(-0.6634693, 0, 0.7482035, 0, 1, 0, -0.7482035, 0, -0.6634693, 1.9, 0, 1.5)
 
 [node name="Cat" parent="Props" unique_id=1145387072 instance=ExtResource("17_wpjlu")]
 transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 3.65, 0.03, -0.6)
@@ -1286,7 +1286,7 @@ transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 
 transform = Transform3D(-0.258819, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.258819, -4.82963, 0, 1.2941)
 
 [node name="MagicLantern" parent="Props" instance=ExtResource("magic_lantern_14")]
-transform = Transform3D(-0.84491, 0.0, 0.53491, 0.0, 1.0, 0.0, -0.53491, 0.0, -0.84491, 1.0, 0.0, 1.7)
+transform = Transform3D(-0.9557669, 0, 0.2941252, 0, 1, 0, -0.2941252, 0, -0.9557669, 1.95, 0, 1.7)
 
 [node name="Chessboard" parent="Props" instance=ExtResource("chessboard_14")]
 transform = Transform3D(-0.75471, 0.0, 0.65606, 0.0, 1.0, 0.0, -0.65606, 0.0, -0.75471, -2.33, 0.0, -2.33)

@@ -55,8 +55,10 @@ func _physics_process(delta: float) -> void:
 		found = null
 	else:
 		found = _stood_in(found)
-		if not found:
-			found = _nearly_looked_at()
+		# With the cat on the lap, a cushion further off does not come before the cat.
+		if not found or found.is_in_group(Interactable.SEATS):
+			var close: Interactable = _nearly_looked_at()
+			found = close if close else found
 	if _riding and found and not found.owner is Guest:
 		# Other passengers can still be handed something.
 		found = null

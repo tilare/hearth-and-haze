@@ -68,7 +68,7 @@ void fragment() {
 	vec3 base = cloth;
 	// Two patches and a hem.
 	float stitch = 0.0;
-	vec4 patches[2] = {vec4(0.42, 0.34, 0.13, 0.10), vec4(2.12, 0.42, 0.10, 0.12)};
+	vec4 patches[2] = {vec4(0.42, 0.34, 0.13, 0.10), vec4(1.90, 0.42, 0.10, 0.12)};
 	vec3 colors[2] = {vec3(0.42, 0.28, 0.42), vec3(0.62, 0.45, 0.24)};
 	for (int i = 0; i < 2; i++) {
 		float edge = box(place, patches[i].xy, patches[i].zw, 0.12 - 0.3 * float(i));

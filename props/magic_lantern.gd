@@ -1,6 +1,6 @@
 class_name MagicLantern
 extends Node3D
-## A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock.
+## A brass projector hanging behind the armchair and a bedsheet on a roller, on ropes from the two beams across the room.
 ## A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also
 ## from the armchair, is for choosing a video. The picture lights the room and the smoke.
 
@@ -38,18 +38,6 @@ const TELL_SECONDS: float = 3.0
 ## The host takes over if nothing was heard for this long.
 const LEADERLESS_SECONDS: float = 12.0
 const MOST_HEADS: int = 4
-## Two clockwork moths sit on the rail, wings folded, and only work while the sheet is on its way:
-## how often their wings then beat in a second, and how far they swing back.
-const WING_BEATS: float = 5.5
-const WING_SWING: Vector2 = Vector2(-0.15, 0.95)
-## Folded wings, how much they stir with every breath, and how long a moth takes to stretch them.
-const WING_FOLDED: float = 1.22
-const WING_BREATH: float = 0.025
-const STRETCH_SECONDS: float = 0.9
-const STRETCH_GAP: Vector2 = Vector2(16.0, 45.0)
-## How far they lift the rail when they work, and how much it trembles then, in meters.
-const LIFT: float = 0.022
-const BOB: float = 0.004
 ## The lid over the lens stands open while there is light behind it.
 const LID_OPEN: float = -2.25
 const LID_SECONDS: float = 0.45
@@ -69,11 +57,6 @@ var _waiting: bool = false
 ## The spark sitting in the lens, from 0 to 1.
 var _ember: float = 0.0
 var _lid: float = 0.0
-var _hurry: float = 0.0
-var _wing_time: float = 0.0
-## Seconds until one of them stretches its wings, and which one.
-var _stretch_in: float = 12.0
-var _stretching: int = 0
 var _motion: Tween
 var _leads: bool = true
 var _tell_in: float = 0.0
@@ -90,9 +73,6 @@ var _beam_material: ShaderMaterial
 @onready var _sheet: MeshInstance3D = %Sheet
 @onready var _bar: Node3D = %Bar
 @onready var _cord: Node3D = %Cord
-@onready var _hanging: Node3D = $Hanging
-@onready var _hanging_y: float = _hanging.position.y
-@onready var _moths: Array[Node3D] = [$Hanging/Moth1, $Hanging/Moth2]
 @onready var _cap: Node3D = $Visual/Cap/Model
 @onready var _beam: MeshInstance3D = %Beam
 @onready var _lens: Node3D = %Lens
@@ -135,7 +115,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# Not on the first bounce of the bar, but once the sheet hangs still.
 	var moving: bool = _motion != null and _motion.is_running()
-	_fly(delta, moving)
 	_move_lid(delta)
 	var lit: bool = running and _drop > 0.98 and not moving
 	# The bar shows whether the last bit of rolling up was drawn.
@@ -155,27 +134,6 @@ func _process(delta: float) -> void:
 	_show()
 	if running and Party.is_connected_up():
 		_keep_together(delta)
-
-
-## The moths doze on the rail. With work to do they wake up, spread their wings and pull.
-func _fly(delta: float, moving: bool) -> void:
-	_hurry = move_toward(_hurry, 1.0 if moving else 0.0, delta * (4.0 if moving else 1.4))
-	_wing_time += delta
-	_stretch_in -= delta
-	if _stretch_in < -STRETCH_SECONDS:
-		_stretch_in = randf_range(STRETCH_GAP.x, STRETCH_GAP.y)
-		_stretching = 1 - _stretching
-	var effort: float = smoothstep(0.0, 1.0, _hurry)
-	for index: int in _moths.size():
-		var beat: float = sin((_wing_time * WING_BEATS + index * 0.31) * TAU)
-		var folded: float = WING_FOLDED + sin(_wing_time * 1.3 + index * 2.0) * WING_BREATH
-		if index == _stretching and _stretch_in < 0.0:
-			folded -= 0.75 * sin(-_stretch_in / STRETCH_SECONDS * PI)
-		var angle: float = lerpf(folded, lerpf(WING_SWING.x, WING_SWING.y, 0.5 - 0.5 * beat), effort)
-		(_moths[index].get_node("WingL") as Node3D).basis = Basis(Vector3.UP, angle)
-		(_moths[index].get_node("WingR") as Node3D).basis = Basis(Vector3.UP, -angle) * Basis.from_scale(Vector3(-1.0, 1.0, 1.0))
-	_hanging.position.y = _hanging_y + (LIFT + sin(_wing_time * WING_BEATS * TAU) * BOB) * effort
-	_hanging.rotation.z = sin(_wing_time * 7.0) * BOB * effort
 
 
 func _move_lid(delta: float) -> void:

@@ -23,7 +23,7 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** whole plaster on a foot of stone with a painted border (2026-12-30), waiting for feedback. Much older work was never explicitly approved; do not chase it.
+**Latest:** the sheet of the magic lantern on ropes from its own beam, armchair turned toward it (2026-12-30), waiting for feedback; before it whole plaster on a foot of stone, also waiting. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 
@@ -37,7 +37,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 - *Sound:* room sounds, replacing weak sounds, more records, records that set the beat of dances
 - *Settings:* invert look, crouch toggle, crosshair switch, a "calmer picture" switch
 - *Launcher:* sharing changes from it, a desktop shortcut
-- *Room:* trapdoor, chandelier, signpost, bat, rings of beer on the apothecary table, ropes on the sheet, snow on the balcony floor, plaster opening onto stones, paneling, all stone or dark painted walls, cracks and anything run down, faces on furniture, checkered robes
+- *Room:* trapdoor, chandelier, signpost, bat, rings of beer on the apothecary table, brass moths on the sheet, snow on the balcony floor, plaster opening onto stones, paneling, all stone or dark painted walls, cracks and anything run down, faces on furniture, checkered robes
 - *Play:* turning the telescope's face around, chess alone, draws by agreement, faster time while sitting, leaving Toad Venom early, clothes that have to be found
 - *Club:* photo booth, light desk, guest book, closing time, lost-and-found box, theme nights, the teapot, a perfume atomizer or an old pipe with bellows as fog machine, a second nozzle, signs that forbid; more in 9 for Bliss Bombs
 - *Website:* smoke that follows the mouse, a lute, a picture book
@@ -115,7 +115,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Lantern | On the balcony table; lit and put out only by the player, with the wand |
 | Orrery | Under the roof in place of the chandelier; follows the clock, lit and put out with the wand |
 | Star Tincture | The same sky everywhere; tower and balcony roof dissolve, valley in islands at the peak, a whale once per trip; only for whoever took it |
-| YouTube | Magic lantern projecting onto a sheet above the hammock, held by two brass moths, watched from the armchair; ordinary videos only, no livestreams |
+| YouTube | Magic lantern projecting onto a sheet between hearth and hammock, both hung on ropes from twin beams, watched from the armchair; ordinary videos only, no livestreams |
 | Fishing | The cast opens a portal to a world of water off the balcony, where everything is pulled out. Rod in hand or left in its holder; nothing escapes; rarely fish. Fish go to the aquarium, seven keepsakes stay in the room, the rest goes back |
 | Hot tub | On an open round terrace west of the balcony, wood-fired, warm from the start; one walks around in it and sits only in marked places; no feet shown; stove by wand; pipe, beer and rod work in it |
 | Aquarium | Glass globe on a brass stand where the trapdoor was; fish pretty and natural with a hint of personality, never funny characters with expressive faces |

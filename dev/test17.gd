@@ -1,5 +1,5 @@
 extends "test16.gd"
-# The orrery, the moths of the sheet, and what Star Tincture does outside.
+# The orrery, the ropes of the sheet, and what Star Tincture does outside.
 func tinct() -> void: T.begin(by74("star_tincture")); T.skip_stage(); T._process(.01)
 func shader_in(p: String) -> String: return load(p).shader.resource_path.get_file()
 func t_orrery() -> void:
@@ -11,14 +11,15 @@ func t_orrery() -> void:
 	for i in 60: await process_frame; far = maxf(far, absf(wrapf(o._hand.rotation.y - last, -PI, PI))); last = o._hand.rotation.y
 	ok(far < .05, "no jump at midnight, %.3f" % far)
 	tinct(); await secs(.3); ok(not use_it.enabled, "nothing to light while the roof is gone"); E.sober_requested.emit(); await secs(4); ok(use_it.enabled, "but afterwards")
-func t_moths() -> void:
-	var L = N("MagicLantern"); var a: Node3D = L.find_child("Moth1", true, false); var b: Node3D = L.find_child("Moth2", true, false); ok(a != null and b != null, "two moths")
-	var w: Node3D = a.get_node("WingL"); var turns := {}
-	L._stretch_in = 30.0; var least := 9.0; var most := -9.0; var h: float = L._hanging.position.y
-	for i in 40: await process_frame; least = minf(least, w.basis.x.x); most = maxf(most, w.basis.x.x)
-	ok(most - least < .06 and most < .5, "they doze with folded wings"); ok(is_equal_approx(h, L._hanging.position.y), "and the rail hangs still"); ok(L._cap.rotation.x == 0, "the cap is shut"); L.perform(&"set", [true, false], false)
-	for i in 60: await process_frame; turns[snappedf(w.basis.x.x, .01)] = 1
-	ok(turns.size() > 8, "they flutter when there is work"); await secs(6); ok(w.basis.x.x < .5, "and doze off again"); ok(absf(L._cap.rotation.x) > .1, "and opens for the film"); ok(L._lid > .99, "all the way")
+func t_ropes() -> void:
+	var L = N("MagicLantern"); var S = main.find_child("Structure", true, false); var h: Node3D = L.get_node("Hanging"); var r: MeshInstance3D = h.get_node("Ropes"); await secs(.5)
+	var box: AABB = r.global_transform * r.get_aabb(); var beam: AABB = S.get_node("TieBeam").global_transform * S.get_node("TieBeam").get_aabb()
+	ok(box.position.y < h.global_position.y + .08 and box.end.y > beam.end.y and box.position.z < beam.position.z and box.end.z > beam.end.z, "the ropes go from the rail around the beam, %s around %s" % [box, beam])
+	ok(absf(h.global_basis.x.z) < .001 and box.position.x > beam.position.x and box.end.x < beam.end.x, "and the sheet hangs along it"); var l: MeshInstance3D = L.get_node("Visual/Model"); var top: AABB = l.global_transform * l.get_aabb(); var other: AABB = S.get_node("TieBeam2").global_transform * S.get_node("TieBeam2").get_aabb()
+	ok(top.end.y > other.end.y and absf(L.global_position.z - other.get_center().z) < .01, "the lantern from the other")
+	var y: float = h.global_position.y - L._length; ok(y > 1.75, "one can walk below the sheet, %.2f" % y); var lens: Vector3 = L._lens.global_position; var ahead: Vector3 = L.get_node("SheetUse").global_position - lens; ok(rad_to_deg(L.get_node("%SmokeLight").global_basis.z.angle_to(-ahead)) < .5, "the lantern points at the middle of the picture")
+	ok(L._cap.rotation.x == 0, "the cap is shut"); L.perform(&"set", [true, false], false); await secs(7); ok(absf(L._cap.rotation.x) > .1, "and opens for the film"); ok(L._lid > .99, "all the way")
+	pl.global_position = V3(2.3,.05,-.9); pl.rotation.y = 0.0; pl._head.rotation = Vector3.ZERO; Input.action_press("move_forward"); await secs(1.6); Input.action_release("move_forward"); ok(pl.global_position.z < -1.75, "nothing stops one below it, %s" % pl.global_position)
 	L.perform(&"set", [false, false], false); await secs(5); ok(absf(L._cap.rotation.x) < .01, "and shuts")
 func t_galaxy() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; ok(C.seen_look == C.look and C.seen_air == C.air, "one sees what there is"); var sun: float = C.look.sun_energy; tinct(); await secs(.5)

@@ -50,4 +50,4 @@
 
 ## Tools
 
-- Star Tincture outside, orrery and moths: pictures with `SHOT=shot92`, tests in `dev/test17.gd` (orrery moths galaxy isles whale), `bash dev/isles93.sh` the islands, `bash dev/run.sh perf92` the cost (9 in `TECHNICAL.md`)
+- Star Tincture outside, orrery: pictures with `SHOT=shot92`, tests in `dev/test17.gd` (orrery ropes galaxy isles whale), `bash dev/isles93.sh` the islands, `bash dev/run.sh perf92` the cost (9 in `TECHNICAL.md`)

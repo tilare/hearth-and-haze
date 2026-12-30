@@ -44,6 +44,7 @@ var occupied: bool = false:
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
+	interactable.add_to_group(Interactable.SEATS)
 	Party.room.share_use(self)
 
 
