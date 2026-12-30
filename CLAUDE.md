@@ -23,7 +23,7 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** an ink koi and a moonflower among the specimen jars (2026-12-30), waiting for feedback; before it the sheet of the magic lantern on ropes from its own beam, armchair turned toward it and whole plaster on a foot of stone, also waiting. Much older work was never explicitly approved; do not chase it.
+**Latest:** a new armchair, an oak sill in the doorway to the balcony, bottles and keg of the club's bar put right (2026-12-30), waiting for feedback; before it the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 

@@ -32,7 +32,7 @@ for d in 'AB': s.node('Deck'+d,'AudioStreamPlayer','Beat',bus='&"Club"')
 FRAME=dict(disable_3d='true',size='Vector2i(2, 2)',render_target_update_mode=0); PAGE_=s.res('Script','res://props/club/club_page.gd')
 s.node('Queue','Node','.',script=s.res('Script','res://props/club/club_queue.gd')); s.node('Song','Node','.',script=PAGE_); s.node('Frame','SubViewport','Song',**FRAME)
 s.node('Hall','Node3D','.',None,True,visible='false'); h='Hall'
-for n in('hall','gallery','stage','footlights','marquee','drapes','booth','booth_glow','tiles_frame','tiles','bar','bar_glow','bar_glass','weed','lounge','candles','lamp_glow','cheese','jar','jar_earth','jar_glow','jar_glass','washroom','washroom_glow','rigs','strings','bulbs','neon'): s.mesh({'jar':'JarThings'}.get(n,n.title().replace('_','')),'club_'+n,h,T(*WALL) if 'tiles' in n else None,n=='tiles',**QUIET)
+for n in('hall','gallery','stage','footlights','marquee','drapes','booth','booth_glow','tiles_frame','tiles','bar','bottles','bar_glow','bar_glass','weed','lounge','candles','lamp_glow','cheese','jar','jar_earth','jar_glow','jar_glass','washroom','washroom_glow','rigs','strings','bulbs','neon'): s.mesh({'jar':'JarThings'}.get(n,n.title().replace('_','')),'club_'+n,h,T(*WALL) if 'tiles' in n else None,n=='tiles',**QUIET)
 s.mesh('Floor','club_floor',h,None,True,**QUIET)
 for sg,n in((-1,'Left'),(1,'Right')):
     s.mesh('Deck'+n,'club_deck',h,T(sg*.143,RISER+.1030,BZ-.002),True,**QUIET)

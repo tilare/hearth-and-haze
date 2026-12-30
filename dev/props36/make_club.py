@@ -413,14 +413,24 @@ def cap_(q,at,r,m='red_cap',k=1.0,up=1):
     # a crown cap, its teeth down (or up)
     w=lambda p,g:p*np.stack([1+.05*np.sin(g*21)*sm(r*.80,r*.98,np.hypot(p[:,0],p[:,2]))]*3,1)*V(1,0,1)+p*V(0,1,0); p=[(0,r*.30),(r*.80,r*.285),(r*.92,r*.21),(r,0),(r*.93,.02*r),(r*.80,r*.16),(0,r*.20)]
     q.put(m,lathe([(a,b*up) for a,b in(p if up>0 else p[::-1])],0,84,w),at,tint=k)
+def front(p): p.f=p.f[p.n[p.f][:,:,0].mean(1)<.86]; return p          # what faces the wall behind the bar is never seen; any more and the outline is notched from the side
 def bottle(q,at,w,h,c,kind,s=0):
     prof={0:[(0,0),(w,.0),(w,h*.55),(w*.35,h*.72),(w*.32,h*.95),(w*.42,h*.96),(w*.42,h),(0,h)],1:[(0,0),(w*.7,.001),(w,h*.30),(w*.75,h*.58),(w*.28,h*.70),(w*.30,h*.94),(0,h*.95)],2:[(0,0),(w*.9,0),(w,h*.08),(w*.85,h*.45),(w*.95,h*.62),(w*.3,h*.72),(w*.3,h*.93),(0,h*.94)],3:[(0,0),(w*.8,0),(w,h*.12),(w,h*.62),(w*.5,h*.72),(w*.36,h*.90),(0,h*.91)]}[kind]
-    q.put(LIQUOR,lathe(prof,0,28),at,tint=lambda p:np.outer(np.where(p[:,1]<h*.57,1.0,.42),col(c))); q.put('wood_light',lathe([(0,0),(w*.27,0),(w*.33,h*.10),(0,h*.11)],0,16),V(*at)+V(0,h*.94,0))
-    q.put(P,shell([(w*1.012,h*.16),(w*1.012,h*.42),(w*1.004,h*.42),(w*1.004,h*.16)],0,30),at,tint=lambda p:mix(np.tile(col('efe0bc'),(len(p),1)),col(('8e2f44','24505a','5a3520')[s%3]),(np.abs(p[:,1]-h*.29)<h*.035)*.9)) if kind in(0,3) else None
+    G=lathe(prof,0,40); q.put(LIQUOR,front(G),at,tint=lambda p:np.outer(np.where(p[:,1]<h*.57,1.0,.42),col(c))); q.put('wood_light',front(lathe([(0,0),(w*.27,0),(w*.33,h*.10),(0,h*.11)],0,16)),V(*at)+V(0,h*.94,0))
+    # a paper label, around the glass as it is and not as it was drawn: lathe() lets a belly swell between two rings, and it came through in shards; its stripes are strips of their own
+    if kind not in(0,3): return
+    y,e=G.v[:,1],np.hypot(G.v[:,0],G.v[:,2]); R=lambda t:float(max(e[np.abs(y-t)<h*.035].max(initial=0),np.interp(t,*zip(*sorted((float(u),float(e[np.abs(y-u)<1e-5].max())) for u in np.unique(np.round(y,5)))))))+.00035
+    def ring(a,b,o,m,t): n=8 if b-a>.1 else 2; Y=[h*(a+(b-a)*i/n) for i in range(n+1)]; q.put(m,front(lathe([(R(Y[0])+o-.0006,Y[0])]+[(R(u)+o,u) for u in Y]+[(R(Y[-1])+o-.0006,Y[-1])],0,40)),at,tint=t)
+    ink=('8e2f44','24505a','5a3520')[s%3]; ring(.16,.44,0,P,lambda p:np.outer(.90+.18*noise3(p*260,s),col('efe0bc')))
+    for a,b in((.185,.210),(.390,.415)): ring(a,b,.00018,P,flat(ink))
+    for i in range(6):
+        a=i*TAU/6+s
+        if math.sin(a)>.75: continue
+        q.put('brass' if s%2 else P,plate((star(h*.062,5,.46),crescent(h*.058),star(h*.062,8,.5))[s%3],.0004,.0001),V(*at)+V(math.sin(a)*(R(h*.3)-.0001),h*.300,math.cos(a)*(R(h*.3)-.0001)),(0,math.degrees(a),0),tint=1.0 if s%2 else flat(ink))
 
 raw=lambda h,k=1.0:(lambda p:np.tile(lin(h)*2*k,(len(p),1)))     # for materials whose whole color is the paint
 def keg(T,x,z):
-    # an acorn that takes its job seriously: upright on three twigs, its cap for a lid. The tap (props/mouse_club.tscn) sits at y .1315 on the side of the guests
+    # an acorn that takes its job seriously: upright on four twigs, its cap for a lid. The tap (props/mouse_club.tscn) sits at y .1315 on the side of the guests
     q=At(T,(x,.1003,z)); nut=[(0,.0105),(.0045,.0112),(.0090,.0150),(.0205,.0190),(.0330,.0265),(.0395,.0370),(.0425,.0500),(.0425,.0620),(.0395,.0720),(0,.0720)]
     def wood(p): a=np.arctan2(p[:,0],p[:,2]); t=np.clip((p[:,1]-.010)/.06,0,1); return mix(np.outer((.70+.42*noise3(np.stack([a*7,p[:,1]*16,a*0],1),4))*(1-.16*(np.sin(a*26+noise3(p*40,2)*3)>.72)),col('b9782f')),col('6e3f1c'),(sm(.25,0,t)*.7+sm(.85,1,t)*.5))
     q.put(P,lathe(nut,40,72),tint=wood)
@@ -432,9 +442,9 @@ def keg(T,x,z):
         for j in range(m): a=(j+.5*(i%2))/m*TAU; q.put(P,ball(.0060,(.80,1.0,.30),10,6),(math.sin(a)*(r+.0002),y,math.cos(a)*(r+.0002)),rot(0,math.degrees(a),0)@rot(-tilt-9,0,0),tint=lambda p,k=.78+.4*((i*7+j*5)%6)/5:np.outer(k*(1.12-.45*sm(-.002,.006,p[:,1])),col('8a5a2c')))
     q.put(P,rope([(0,.0970,0),(.0006,.1040,0),(.0030,.1105,.0010),(.0075,.1150,.0015)],lambda t:.0040-.0012*t+.0012*sm(.8,1,t),16),tint=long('6b4425',1,.4))
     leaf=lambda u,v:V(.0050+.0290*u,.1120+.0085*math.sin(u*2.6)-.0050*u,.0010+(v-.5)*.0170*math.sin(min(u*1.06,1)*math.pi)**.6*(1+.34*math.sin(u*20))+.006*u)+V(0,-.0020*abs(v-.5)*2,0); q.put(P,sheet(44,8,leaf,(0,1,0),True),tint=lambda p:np.outer(.8+.4*noise3(p*260,3),col('7d8f3e')))
-    # what it stands in: a ring on three bent twigs with brass feet
+    # what it stands in: a ring on four bent twigs with brass feet, all of them on the counter: one straight back would stand behind it
     q.put(P,hoop(.0352,.0028,60,1,12),(0,.0245,0),tint=long('6b4425',1,.4,3))
-    for k in range(3): a=k*TAU/3+math.pi/2; c=lambda r,y:(math.sin(a)*r,y,math.cos(a)*r); q.put(P,rope([c(.0345,.0290),c(.0385,.0225),c(.0365,.0110),c(.0420,.0030)],lambda t:.0036-.0006*t,18),tint=long('7a4e2a',1,.4,k)); q.put('brass',ball(.0040,(1,.75,1),16,10),c(.0420,.0028)); q.put(P,rope([c(.0365,.0125),c(.018,.0085),(0,.0075,0)],.0020,10),tint=long('7a4e2a',0,.4,k))
+    for k,a in enumerate(math.radians(g) for g in(30,150,210,330)): c=lambda r,y:(math.sin(a)*r,y,math.cos(a)*r); q.put(P,rope([c(.0345,.0290),c(.0385,.0225),c(.0365,.0110),c(.0420,.0030)],lambda t:.0036-.0006*t,18),tint=long('7a4e2a',1,.4,k)); q.put('brass',ball(.0040,(1,.75,1),16,10),c(.0420,.0028)); q.put(P,rope([c(.0365,.0125),c(.018,.0085),(0,.0075,0)],.0020,10),tint=long('7a4e2a',0,.4,k))
     # a plate with what is in it, above the tap, and a button to catch the drops
     n=At(T,(x-.0424,.1003+.0540,z),-90); n.put('brass',plate(disc(.0088,30,.62),.0016,.0005)); n.put(P,plate(disc(.0074,30,.58),.0010,.0003),(0,0,.0012),tint=flat('3a2430')); n.put('brass',plate(crescent(.0036),.0008,.0002),(0,0,.0021))
 def weed(T,N,x,z):
@@ -521,6 +531,7 @@ def bar():
         q=At(T,(xf-.0012,.043,zc),-90); q.put('brass',plate((crescent(.0150),star(.0165,5,.45))[i%2],.0022,.0006)); [q.put('brass',plate(star(.0050,5,.45),.0018,.0005),(s*.030,-.012,0)) for s in(-1,1)]
     T.put('brass',rope([(x0-.066,.020,-.600),(x0-.066,.020,.600)],.0042)); [(T.put('brass',rope([(x0-.066,.020,z),(x0-.052,.012,z),(x0-.046,.0,z)],.0032,10)),T.put('brass',ball(.0062,(1,1,1),16,10),(x0-.066,.020,z))) for z in(-.600,-.30,0,.30,.600)]
     for s in(-1,1): T.put(P,stone((.098,.088,.014),430+s,9,.4,.2),(x0+.002,.044,s*.604),tint=long('6a3322',1)); T.put('brass',plate(crescent(.022),.003,.001),(x0+.002,.046,s*.611-(.003 if s<0 else 0)),tint=1)
+    BT=Hero('club_bottles',group='bar'); BT.reach=.03
     # the back bar: three arches with a mirror of chocolate foil, shelves with a light under every bottle
     bx=X-.052; 
     T.put(P,stone((.100,.100,1.200),440,20,.25,.10),(bx,.050,0),tint=long('5a2f22',2,.42)); T.put(P,block((.112,.010,1.216),2),(bx-.002,.104,0),tint=long('8a5a34',2,.4))
@@ -539,7 +550,7 @@ def bar():
                 r=rng.uniform(.0115,.0190); 
                 if z+2*r>zc+w*.88: break
                 t=abs((z+r-zc)/(w*.92)); room=(h-.070+.070*math.sqrt(max(1-t*t,0)))-y-.012; hh=min(rng.uniform(.70,1.0)*hm,room if k==2 else 9)
-                if hh>.028: bottle(T,(X-.047+rng.uniform(-.010,.006),y,z+r),r,hh,('c8413a','3f9fa6','e9a23c','6fae5c','9f7fe0','e07aac','e8dcc0')[int(rng.integers(7))],int(rng.integers(4)),int(rng.integers(3)))
+                if hh>.028: bottle(BT,(X-.047+rng.uniform(-.010,.006),y,z+r),r,hh,('c8413a','3f9fa6','e9a23c','6fae5c','9f7fe0','e07aac','e8dcc0')[int(rng.integers(7))],int(rng.integers(4)),int(rng.integers(3)))
                 z+=2*r+rng.uniform(.003,.012)
     for z,w in((-.590,.022),(-.206,.026),(.206,.026),(.590,.022)): T.put(P,stone((.056,.400,w),470+int(z*50),16,.5,.15),(X-.030,.300,z),tint=long('5a2f22',1,.42)); T.put('brass',ball(.0085,(1,1,1),18,11),(X-.030,.505,z)); [T.put('brass',plate(star(.0085,5,.45),.002,.0006),(X-.0580,y,z),(0,-90,0)) for y in(.17,.33)]
     T.put(P,stone((.070,.026,1.216),480,20,.6,.10),(X-.036,.492,0),tint=long('6a3322',2,.42)); [T.put('brass',ball(.0048,(.7,1,1),12,8),(X-.072,.492,-.57+i*.060)) for i in range(20)]

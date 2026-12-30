@@ -17,7 +17,7 @@ const LIES_AHEAD: float = 0.60
 ## Heights compared to the eyes, from BEGINS on, a value every GAP. NO where there is nothing. Seats of the
 ## tiny (the club) in the measures of whoever is that small.
 const OUTLINES: Dictionary[String, Array] = {
-	"armchair/Seat": [NO, NO, NO, 0.07, 0.1, 0.09, 0.05, -0.12, -0.47, -0.38, -0.37, -0.4, -0.5, -0.72, -0.74, -0.73, -0.74, -0.74, -0.74, -0.74, -0.74, -0.74, -0.75, -0.77, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
+	"armchair/Seat": [NO, NO, NO, 0.17, 0.18, 0.18, 0.06, -0.13, -0.48, -0.39, -0.39, -0.41, -0.49, -0.74, -0.74, -0.74, -0.74, -0.74, -0.74, -0.74, -0.74, -0.74, -0.75, -0.76, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],
 	"chessboard/BlackSeat": [NO, NO, NO, NO, NO, NO, NO, -0.88, -0.84, -0.82, -0.82, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.82, -0.84, -0.63, -0.61, -0.53, -0.54, -0.55, -0.55, -0.6, -0.57, -0.53, -0.6, -0.61, NO, -0.83, -0.81, -0.81, -0.81, -0.81, -0.81, -0.82, -0.81, -0.81, -0.81, -0.81, -0.81, -0.83],
 	"chessboard/WhiteSeat": [NO, NO, NO, NO, NO, NO, NO, NO, -0.83, -0.81, -0.81, -0.81, -0.81, -0.81, -0.82, -0.81, -0.81, -0.81, -0.81, -0.81, -0.83, -0.63, -0.61, -0.6, -0.53, -0.57, -0.6, -0.55, -0.55, -0.54, -0.53, -0.61, -0.88, -0.84, -0.82, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.81, -0.82, -0.82, -0.85],
 	"garden_chair/Seat": [NO, NO, NO, NO, NO, NO, -0.17, -0.17, -0.25, -0.36, -0.44, -0.66, -0.66, -0.66, -0.66, -0.66, -0.66, -0.66, -0.68, -0.73, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO],

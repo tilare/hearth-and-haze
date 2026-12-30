@@ -9,6 +9,7 @@ def floor():
         z=-a+0; cuts=[-a]; z=-a+rng.uniform(.5,1.9)
         while z<a-.45: cuts.append(z); z+=rng.uniform(1.3,2.5)
         cuts.append(a)
+        if e<1.35: cuts[0]=-5.352          # in the doorway they end straight, at the sill (make_sill.py)
         for k in range(len(cuts)-1):
             L=cuts[k+1]-cuts[k]-.005; c=(cuts[k]+cuts[k+1])/2; h=.030; b=.0045; hw=w/2-.0022; lift=rng.uniform(-.0006,.0008); m=max(2,int(L/.30)); cup=rng.uniform(-.0004,.0008)
             # a board seen from above: rounded edges, very slightly uneven

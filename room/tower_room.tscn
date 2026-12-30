@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/door_sill.res" id="made_door_sill"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_0.res" id="made_wall_plaster_0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_1.res" id="made_wall_plaster_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_2.res" id="made_wall_plaster_2"]
@@ -199,9 +200,9 @@ smooth_faces = false
 material = ExtResource("plaster_98")
 
 [node name="ArchCut" type="CSGBox3D" parent="Shell" unique_id=999067981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -5.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, -5.8)
 operation = 2
-size = Vector3(2.44, 2.2, 2)
+size = Vector3(2.44, 2.25, 2)
 material = ExtResource("2_pucur")
 
 [node name="ArchTop" type="CSGCylinder3D" parent="Shell" unique_id=2116279813]
@@ -618,6 +619,10 @@ mesh = ExtResource("made_beam_tie")
 [node name="TieBeam3" type="MeshInstance3D" parent="Structure" unique_id=1980377343 groups=["overhead"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.58, 0)
 mesh = ExtResource("made_beam_high")
+
+[node name="DoorSill" type="MeshInstance3D" parent="Structure"]
+cast_shadow = 0
+mesh = ExtResource("made_door_sill")
 
 [node name="ArchStone" type="MeshInstance3D" parent="Structure" unique_id=812892557]
 cast_shadow = 0

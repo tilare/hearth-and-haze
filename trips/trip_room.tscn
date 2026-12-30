@@ -137,722 +137,722 @@ fungus_materials = Array[ShaderMaterial]([ExtResource("2_ee508"), ExtResource("3
 [node name="Fungi" type="Node3D" parent="." unique_id=17821687]
 unique_name_in_owner = true
 
-[node name="Fungus" type="Node3D" parent="Fungi" unique_id=512572126]
+[node name="Fungus" type="Node3D" parent="Fungi" unique_id=336195730]
 transform = Transform3D(0.75509363, 0.17865735, 0.6308052, -0.1286227, 0.98382545, -0.12467473, -0.6428762, 0.013005242, 0.7658597, -3.0977, -0.012, 1.5125)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus" unique_id=722360425]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus" unique_id=320353335]
 transform = Transform3D(0.232, 0, 0, 0, 0.232, 0, 0, 0, 0.232, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("12_5mjgi")
 
-[node name="Fungus2" type="Node3D" parent="Fungi" unique_id=665216692]
+[node name="Fungus2" type="Node3D" parent="Fungi" unique_id=72922488]
 transform = Transform3D(0.9320272, -0.09528523, -0.3496369, 0.10281751, 0.9946957, 0.0029999956, 0.34749645, -0.038744874, 0.9368805, 3.566, -0.012, 1.9091)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus2" unique_id=1947320133]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus2" unique_id=1597349430]
 transform = Transform3D(0.159, 0, 0, 0, 0.159, 0, 0, 0, 0.159, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus3" type="Node3D" parent="Fungi" unique_id=2033999793]
+[node name="Fungus3" type="Node3D" parent="Fungi" unique_id=1360617554]
 transform = Transform3D(0.96055514, 0.020838603, 0.27730766, -0.023996929, 0.99968, 0.007999915, -0.27705222, -0.014338892, 0.96074784, -3.0359, -0.012, 2.1285)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus3" unique_id=1012026313]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus3" unique_id=956772650]
 transform = Transform3D(0.132, 0, 0, 0, 0.132, 0, 0, 0, 0.132, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus4" type="Node3D" parent="Fungi" unique_id=1723891009]
+[node name="Fungus4" type="Node3D" parent="Fungi" unique_id=1887773620]
 transform = Transform3D(0.8092393, -0.034349006, -0.5864741, -0.0039918004, 0.9979447, -0.06395632, 0.5874656, 0.054097056, 0.80743897, 3.921, -0.012, 3.5006)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus4" unique_id=672124454]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus4" unique_id=1349580971]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus5" type="Node3D" parent="Fungi" unique_id=53392056]
+[node name="Fungus5" type="Node3D" parent="Fungi" unique_id=577392291]
 transform = Transform3D(-0.22573084, 0.18138787, -0.9571541, 0.14380448, 0.9779538, 0.15141536, 0.9635175, -0.10346393, -0.24683872, 2.9674, -0.012, 3.9586)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus5" unique_id=1494856353]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus5" unique_id=230731772]
 transform = Transform3D(0.205, 0, 0, 0, 0.205, 0, 0, 0, 0.205, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus6" type="Node3D" parent="Fungi" unique_id=1997507386]
+[node name="Fungus6" type="Node3D" parent="Fungi" unique_id=1078422258]
 transform = Transform3D(-0.9664444, -0.13921906, 0.21587805, -0.12114884, 0.98809165, 0.094857164, -0.22651322, 0.0655208, -0.9718018, -4.607, 4.294, -2.2222)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus6" unique_id=618070216]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus6" unique_id=1011487320]
 transform = Transform3D(0.213, 0, 0, 0, 0.213, 0, 0, 0, 0.213, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus7" type="Node3D" parent="Fungi" unique_id=1025017635]
+[node name="Fungus7" type="Node3D" parent="Fungi" unique_id=1981239495]
 transform = Transform3D(0.5919507, 0.18049416, -0.7855038, -0.08177875, 0.9830226, 0.16425234, 0.80181456, -0.03299176, 0.5966615, -0.3927, 4.314, 5.1254)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus7" unique_id=475123765]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus7" unique_id=492495544]
 transform = Transform3D(0.203, 0, 0, 0, 0.203, 0, 0, 0, 0.203, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus8" type="Node3D" parent="Fungi" unique_id=1849472619]
+[node name="Fungus8" type="Node3D" parent="Fungi" unique_id=816206179]
 transform = Transform3D(-0.35479352, 0.010671666, -0.9348838, -0.019995056, 0.9996196, 0.018998856, 0.9347308, 0.025433723, -0.35444516, 2.5565, -0.012, -4.4001)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus8" unique_id=540796858]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus8" unique_id=506570047]
 transform = Transform3D(0.659, 0, 0, 0, 0.659, 0, 0, 0, 0.659, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus9" type="Node3D" parent="Fungi" unique_id=613535707]
+[node name="Fungus9" type="Node3D" parent="Fungi" unique_id=1078609003]
 transform = Transform3D(-0.9721772, -0.05682638, 0.22724922, -0.07083696, 0.99602664, -0.05397376, -0.22327913, -0.068569705, -0.9723398, 3.4208, -0.012, 1.52)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus9" unique_id=178610033]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus9" unique_id=1079137270]
 transform = Transform3D(0.394, 0, 0, 0, 0.394, 0, 0, 0, 0.394, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus10" type="Node3D" parent="Fungi" unique_id=1857221340]
+[node name="Fungus10" type="Node3D" parent="Fungi" unique_id=798583952]
 transform = Transform3D(0.2054628, -0.05909257, 0.9768793, 0.12361099, 0.99174833, 0.033993453, -0.97082716, 0.11376862, 0.21107188, 4.68, 1.574, 0.5314)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus10" unique_id=1360049328]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus10" unique_id=927207010]
 transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus11" type="Node3D" parent="Fungi" unique_id=1773922096]
+[node name="Fungus11" type="Node3D" parent="Fungi" unique_id=1711106524]
 transform = Transform3D(0.6511373, 0.006934017, 0.75892836, 0.08954638, 0.99227196, -0.08589403, -0.7536589, 0.12388809, 0.6454843, -3.479, -0.012, 2.8217)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus11" unique_id=531792035]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus11" unique_id=1659037540]
 transform = Transform3D(0.535, 0, 0, 0, 0.535, 0, 0, 0, 0.535, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus12" type="Node3D" parent="Fungi" unique_id=1740080147]
+[node name="Fungus12" type="Node3D" parent="Fungi" unique_id=1633994026]
 transform = Transform3D(0.9433092, 0.17842263, 0.2798805, -0.14825347, 0.9809326, -0.12566687, -0.29696572, 0.077049464, 0.95177454, 2.2664, 4.314, 4.6186)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus12" unique_id=141507421]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus12" unique_id=420094436]
 transform = Transform3D(0.211, 0, 0, 0, 0.211, 0, 0, 0, 0.211, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus13" type="Node3D" parent="Fungi" unique_id=830521974]
+[node name="Fungus13" type="Node3D" parent="Fungi" unique_id=435244422]
 transform = Transform3D(0.22903527, -0.03748162, 0.97269624, 0.052957285, 0.99825835, 0.02599707, -0.97197646, 0.045557104, 0.2306213, -4.1246, -0.012, 2.3291)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus13" unique_id=501012172]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus13" unique_id=896774581]
 transform = Transform3D(0.218, 0, 0, 0, 0.218, 0, 0, 0, 0.218, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus14" type="Node3D" parent="Fungi" unique_id=1330913335]
+[node name="Fungus14" type="Node3D" parent="Fungi" unique_id=1324101488]
 transform = Transform3D(0.70498145, -0.03529854, -0.70834684, 0.04198631, 0.99908614, -0.007999915, 0.70798194, -0.024101079, 0.70581925, 1.9555, -0.012, -4.399)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus14" unique_id=779171232]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus14" unique_id=1782702854]
 transform = Transform3D(0.413, 0, 0, 0, 0.413, 0, 0, 0, 0.413, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus15" type="Node3D" parent="Fungi" unique_id=1514968168]
+[node name="Fungus15" type="Node3D" parent="Fungi" unique_id=1652684569]
 transform = Transform3D(-0.4560602, -0.029135317, -0.8894719, -0.09285556, 0.9955666, 0.014999437, 0.8850915, 0.08943305, -0.4567437, -4.3072, 4.314, -2.8061)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus15" unique_id=770061571]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus15" unique_id=430165241]
 transform = Transform3D(0.223, 0, 0, 0, 0.223, 0, 0, 0, 0.223, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus16" type="Node3D" parent="Fungi" unique_id=1293343171]
+[node name="Fungus16" type="Node3D" parent="Fungi" unique_id=362803573]
 transform = Transform3D(0.8852902, -0.02594045, -0.4643149, -0.00797976, 0.9974486, -0.07094037, 0.46497047, 0.06650793, 0.88282454, -4.1802, -0.012, -1.6234)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus16" unique_id=846584432]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus16" unique_id=638053110]
 transform = Transform3D(0.127, 0, 0, 0, 0.127, 0, 0, 0, 0.127, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus17" type="Node3D" parent="Fungi" unique_id=470824379]
+[node name="Fungus17" type="Node3D" parent="Fungi" unique_id=1417746128]
 transform = Transform3D(0.49192458, 0.007378444, 0.87060654, 0.14782149, 0.9847379, -0.09187027, -0.8579971, 0.1738876, 0.48332608, -2.9699, -0.012, 1.9094)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus17" unique_id=1949072038]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus17" unique_id=769768778]
 transform = Transform3D(0.244, 0, 0, 0, 0.244, 0, 0, 0, 0.244, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus18" type="Node3D" parent="Fungi" unique_id=2130437653]
+[node name="Fungus18" type="Node3D" parent="Fungi" unique_id=714251207]
 transform = Transform3D(-0.19938968, -0.07427646, -0.9771012, 0.13683334, 0.9852437, -0.102817975, 0.97031975, -0.15420087, -0.18628393, -5.1294, 4.314, -0.1114)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus18" unique_id=1998333128]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus18" unique_id=1393162041]
 transform = Transform3D(0.218, 0, 0, 0, 0.218, 0, 0, 0, 0.218, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus19" type="Node3D" parent="Fungi" unique_id=2103510032]
+[node name="Fungus19" type="Node3D" parent="Fungi" unique_id=1638279528]
 transform = Transform3D(0.4467041, -0.02369562, -0.89436793, 0.026994439, 0.99955106, -0.012999634, 0.8942744, -0.01833597, 0.4471432, 3.2306, -0.012, 1.6702)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus19" unique_id=297663032]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus19" unique_id=241010208]
 transform = Transform3D(0.641, 0, 0, 0, 0.641, 0, 0, 0, 0.641, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus20" type="Node3D" parent="Fungi" unique_id=198734822]
+[node name="Fungus20" type="Node3D" parent="Fungi" unique_id=473555657]
 transform = Transform3D(-0.6017968, 0.0058982894, -0.79862744, -0.069816984, 0.995756, 0.059964005, 0.7955918, 0.09184391, -0.598831, 1.236, -0.012, -2.885)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus20" unique_id=1757548579]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus20" unique_id=593126034]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus21" type="Node3D" parent="Fungi" unique_id=1125490709]
+[node name="Fungus21" type="Node3D" parent="Fungi" unique_id=1672789146]
 transform = Transform3D(-0.006551609, -0.032752547, 0.99944204, 0.0409662, 0.9986157, 0.03299401, -0.9991391, 0.041159507, -0.0052007916, 4.263, -0.012, 2.9046)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus21" unique_id=452857988]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus21" unique_id=571852234]
 transform = Transform3D(0.288, 0, 0, 0, 0.288, 0, 0, 0, 0.288, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus22" type="Node3D" parent="Fungi" unique_id=1449329960]
+[node name="Fungus22" type="Node3D" parent="Fungi" unique_id=1516824137]
 transform = Transform3D(-0.6751369, -0.03975264, 0.73662055, -0.0009985957, 0.99859536, 0.05297519, -0.73769176, 0.035029918, -0.67422825, -2.5042, -0.012, 2.2228)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus22" unique_id=1576223710]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus22" unique_id=557307978]
 transform = Transform3D(0.163, 0, 0, 0, 0.163, 0, 0, 0, 0.163, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus23" type="Node3D" parent="Fungi" unique_id=1465084000]
+[node name="Fungus23" type="Node3D" parent="Fungi" unique_id=1840214893]
 transform = Transform3D(-0.88615525, 0.0016675331, -0.46338558, -0.038871568, 0.9962015, 0.077920936, 0.46175534, 0.08706257, -0.8827243, -3.1691, -0.012, 2.2257)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus23" unique_id=2146321168]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus23" unique_id=1828399301]
 transform = Transform3D(0.393, 0, 0, 0, 0.393, 0, 0, 0, 0.393, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus24" type="Node3D" parent="Fungi" unique_id=852935633]
+[node name="Fungus24" type="Node3D" parent="Fungi" unique_id=990588396]
 transform = Transform3D(0.7959981, 0.06726834, -0.6015497, -0.032917757, 0.9971457, 0.06794761, 0.60440344, -0.034284502, 0.7959404, 3.5326, -0.012, 1.7344)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus24" unique_id=1405379504]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus24" unique_id=445872316]
 transform = Transform3D(0.468, 0, 0, 0, 0.468, 0, 0, 0, 0.468, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus25" type="Node3D" parent="Fungi" unique_id=1480685793]
+[node name="Fungus25" type="Node3D" parent="Fungi" unique_id=251497717]
 transform = Transform3D(0.82780737, -0.037434712, -0.5597621, 0.055963572, 0.9983046, 0.015999319, 0.5582141, -0.04457064, 0.8284989, -2.6761, -0.012, -3.5932)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus25" unique_id=1287541951]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus25" unique_id=1997193167]
 transform = Transform3D(0.444, 0, 0, 0, 0.444, 0, 0, 0, 0.444, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus26" type="Node3D" parent="Fungi" unique_id=374702493]
+[node name="Fungus26" type="Node3D" parent="Fungi" unique_id=1034981749]
 transform = Transform3D(0.9958709, -0.090758815, 0.0019966357, 0.09072165, 0.99418783, -0.057967484, 0.0032760294, 0.057909265, 0.99831647, -2.3934, -0.012, -3.5986)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus26" unique_id=1163360891]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus26" unique_id=2057376967]
 transform = Transform3D(0.239, 0, 0, 0, 0.239, 0, 0, 0, 0.239, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus27" type="Node3D" parent="Fungi" unique_id=107656433]
+[node name="Fungus27" type="Node3D" parent="Fungi" unique_id=1746091804]
 transform = Transform3D(0.9919287, -0.018164497, 0.12548935, 0.0009907662, 0.99076575, 0.13558115, -0.12679331, -0.1343625, 0.98278695, 1.8987, -0.012, -2.3506)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus27" unique_id=1704254372]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus27" unique_id=93492105]
 transform = Transform3D(0.19, 0, 0, 0, 0.19, 0, 0, 0, 0.19, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus28" type="Node3D" parent="Fungi" unique_id=2001704302]
+[node name="Fungus28" type="Node3D" parent="Fungi" unique_id=254567940]
 transform = Transform3D(-0.88885224, 0.10857357, -0.44514436, 0.12961541, 0.9914186, -0.016999181, 0.4394787, -0.07280733, -0.89529747, 2.1206, -0.012, 2.9195)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus28" unique_id=369835387]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus28" unique_id=1242307700]
 transform = Transform3D(0.198, 0, 0, 0, 0.198, 0, 0, 0, 0.198, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus29" type="Node3D" parent="Fungi" unique_id=1354253585]
+[node name="Fungus29" type="Node3D" parent="Fungi" unique_id=705228942]
 transform = Transform3D(-0.8516965, 0.10301008, 0.51381123, 0.1676452, 0.9825215, 0.08091146, -0.49649587, 0.15505001, -0.8540792, 1.5171, -0.012, -3.3148)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus29" unique_id=662662339]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus29" unique_id=2110478309]
 transform = Transform3D(0.078, 0, 0, 0, 0.078, 0, 0, 0, 0.078, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus30" type="Node3D" parent="Fungi" unique_id=1306666237]
+[node name="Fungus30" type="Node3D" parent="Fungi" unique_id=143324590]
 transform = Transform3D(0.99735606, 0.042495593, 0.058948793, -0.043973133, 0.9987444, 0.023997696, -0.057854984, -0.026526412, 0.9979725, -3.3124, -0.012, 2.0014)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus30" unique_id=438955909]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus30" unique_id=1489633224]
 transform = Transform3D(0.634, 0, 0, 0, 0.634, 0, 0, 0, 0.634, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus31" type="Node3D" parent="Fungi" unique_id=115077456]
+[node name="Fungus31" type="Node3D" parent="Fungi" unique_id=1237598022]
 transform = Transform3D(-0.2613029, -0.06680426, -0.9629424, 0.039861437, 0.9960044, -0.07991469, 0.9644335, -0.059266202, -0.2575959, 2.2904, -0.012, -4.6497)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus31" unique_id=1893142564]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus31" unique_id=2123094257]
 transform = Transform3D(0.395, 0, 0, 0, 0.395, 0, 0, 0, 0.395, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus32" type="Node3D" parent="Fungi" unique_id=323092914]
+[node name="Fungus32" type="Node3D" parent="Fungi" unique_id=682202361]
 transform = Transform3D(0.30986318, -0.04056208, -0.9499155, -0.09361164, 0.9929337, -0.07293518, 0.9461615, 0.11152308, 0.30387652, -1.2792, -0.012, -3.6642)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus32" unique_id=334296733]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus32" unique_id=982763792]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus33" type="Node3D" parent="Fungi" unique_id=656131332]
+[node name="Fungus33" type="Node3D" parent="Fungi" unique_id=1425466662]
 transform = Transform3D(-0.2988022, -0.11216918, 0.9477, 0.08500502, 0.98599243, 0.14350285, -0.95052165, 0.123438224, -0.28508174, 4.0323, -0.012, 3.3756)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus33" unique_id=595396234]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus33" unique_id=1653147971]
 transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus34" type="Node3D" parent="Fungi" unique_id=64486037]
+[node name="Fungus34" type="Node3D" parent="Fungi" unique_id=1696148680]
 transform = Transform3D(-0.61847717, 0.0046473667, 0.785789, 0.14560191, 0.9833444, 0.10878429, -0.7721956, 0.18169299, -0.6088527, -2.1408, -0.012, -3.7498)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus34" unique_id=1527893747]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus34" unique_id=206461214]
 transform = Transform3D(0.137, 0, 0, 0, 0.137, 0, 0, 0, 0.137, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus35" type="Node3D" parent="Fungi" unique_id=259447360]
+[node name="Fungus35" type="Node3D" parent="Fungi" unique_id=234222014]
 transform = Transform3D(0.47846022, -0.008549459, 0.8780676, 0.08384689, 0.99582845, -0.035992224, -0.874097, 0.09084408, 0.47718114, 3.0258, -0.012, 2.4719)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus35" unique_id=1908814972]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus35" unique_id=119564627]
 transform = Transform3D(0.112, 0, 0, 0, 0.112, 0, 0, 0, 0.112, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus36" type="Node3D" parent="Fungi" unique_id=1236720594]
+[node name="Fungus36" type="Node3D" parent="Fungi" unique_id=2089546833]
 transform = Transform3D(-0.9510422, -0.03513382, 0.30705762, -0.06763475, 0.9930951, -0.09585261, -0.30156973, -0.11192764, -0.94685155, 4.8958, -0.012, -1.3293)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus36" unique_id=555376339]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus36" unique_id=503932153]
 transform = Transform3D(0.163, 0, 0, 0, 0.163, 0, 0, 0, 0.163, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus37" type="Node3D" parent="Fungi" unique_id=1692782791]
+[node name="Fungus37" type="Node3D" parent="Fungi" unique_id=617218098]
 transform = Transform3D(0.9086217, 0.10563034, -0.40404063, -0.061507255, 0.9907811, 0.12070496, 0.41306597, -0.08482371, 0.9067422, -2.6965, -0.012, -2.9875)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus37" unique_id=1780640456]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus37" unique_id=1855685280]
 transform = Transform3D(0.177, 0, 0, 0, 0.177, 0, 0, 0, 0.177, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus38" type="Node3D" parent="Fungi" unique_id=2133228915]
+[node name="Fungus38" type="Node3D" parent="Fungi" unique_id=1590306053]
 transform = Transform3D(-0.53353953, 0.13711011, -0.83458763, 0.059496146, 0.9904123, 0.12467473, 0.84367996, 0.01686415, -0.53658164, -3.2992, -0.012, 2.3289)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus38" unique_id=2056933453]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus38" unique_id=833129698]
 transform = Transform3D(0.128, 0, 0, 0, 0.128, 0, 0, 0, 0.128, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus39" type="Node3D" parent="Fungi" unique_id=7396965]
+[node name="Fungus39" type="Node3D" parent="Fungi" unique_id=1139534854]
 transform = Transform3D(0.13070774, -0.16861905, -0.9769765, 0.14482644, 0.97810715, -0.14943814, 0.9807858, -0.121959314, 0.15226667, 4.5358, -0.012, -1.8423)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus39" unique_id=575555540]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus39" unique_id=642817429]
 transform = Transform3D(0.152, 0, 0, 0, 0.152, 0, 0, 0, 0.152, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus40" type="Node3D" parent="Fungi" unique_id=699072993]
+[node name="Fungus40" type="Node3D" parent="Fungi" unique_id=1621713228]
 transform = Transform3D(0.67373663, -0.015190709, -0.7388154, -0.080554254, 0.992321, -0.093861625, 0.7345678, 0.12275273, 0.6673394, 3.0098, -0.012, 2.9343)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus40" unique_id=1721490015]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus40" unique_id=1554177253]
 transform = Transform3D(0.179, 0, 0, 0, 0.179, 0, 0, 0, 0.179, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus41" type="Node3D" parent="Fungi" unique_id=1361325269]
+[node name="Fungus41" type="Node3D" parent="Fungi" unique_id=1073918774]
 transform = Transform3D(-0.05475097, 0.105922915, 0.9928659, 0.022871312, 0.99422956, -0.10480717, -0.9982381, 0.01696985, -0.05685763, -0.1556, -0.012, -2.4788)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus41" unique_id=329257215]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus41" unique_id=814588715]
 transform = Transform3D(0.131, 0, 0, 0, 0.131, 0, 0, 0, 0.131, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus42" type="Node3D" parent="Fungi" unique_id=1031761323]
+[node name="Fungus42" type="Node3D" parent="Fungi" unique_id=661673828]
 transform = Transform3D(-0.63946545, -0.0974942, 0.7626132, -0.09674551, 0.9942463, 0.04598378, -0.7627084, -0.044374365, -0.6452183, -1.3788, -0.012, -4.6751)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus42" unique_id=359701568]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus42" unique_id=974001558]
 transform = Transform3D(0.606, 0, 0, 0, 0.606, 0, 0, 0, 0.606, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus43" type="Node3D" parent="Fungi" unique_id=996737369]
+[node name="Fungus43" type="Node3D" parent="Fungi" unique_id=691035934]
 transform = Transform3D(0.91322553, 0.02805547, -0.40648738, -0.007989513, 0.99866784, 0.050977893, 0.40737605, -0.04330668, 0.9122332, 1.4032, -0.012, -2.8967)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus43" unique_id=1650932234]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus43" unique_id=1996676433]
 transform = Transform3D(0.186, 0, 0, 0, 0.186, 0, 0, 0, 0.186, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus44" type="Node3D" parent="Fungi" unique_id=654050057]
+[node name="Fungus44" type="Node3D" parent="Fungi" unique_id=76332690]
 transform = Transform3D(-0.73154944, 0.1184616, 0.6714181, 0.051608983, 0.9915857, -0.11871934, -0.6798322, -0.05219786, -0.73150766, 2.8395, -0.012, 4.1591)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus44" unique_id=641285146]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus44" unique_id=589666599]
 transform = Transform3D(0.166, 0, 0, 0, 0.166, 0, 0, 0, 0.166, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus45" type="Node3D" parent="Fungi" unique_id=1975546366]
+[node name="Fungus45" type="Node3D" parent="Fungi" unique_id=2031599586]
 transform = Transform3D(-0.8349922, -0.042157274, -0.54864466, -0.07983379, 0.9957926, 0.044984818, 0.5444399, 0.08136235, -0.8348446, 4.6257, 1.574, -1.0291)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus45" unique_id=1093443872]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus45" unique_id=314335568]
 transform = Transform3D(0.128, 0, 0, 0, 0.128, 0, 0, 0, 0.128, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus46" type="Node3D" parent="Fungi" unique_id=2048908037]
+[node name="Fungus46" type="Node3D" parent="Fungi" unique_id=1926474919]
 transform = Transform3D(-0.6612439, 0.016298652, -0.7499939, 0.052958634, 0.99828374, -0.024997396, 0.74829936, -0.056248028, -0.6609722, -2.6944, -0.012, 1.6328)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus46" unique_id=1290594389]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus46" unique_id=327460041]
 transform = Transform3D(0.415, 0, 0, 0, 0.415, 0, 0, 0, 0.415, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus47" type="Node3D" parent="Fungi" unique_id=1835543142]
+[node name="Fungus47" type="Node3D" parent="Fungi" unique_id=234049458]
 transform = Transform3D(0.35979033, 0.08948125, -0.92873245, -0.16515927, 0.98577976, 0.030995034, 0.91829914, 0.14223707, 0.3694527, 1.5185, -0.012, -2.1085)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus47" unique_id=958701240]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus47" unique_id=1243789835]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus48" type="Node3D" parent="Fungi" unique_id=1638278244]
+[node name="Fungus48" type="Node3D" parent="Fungi" unique_id=995296984]
 transform = Transform3D(-0.13216978, 0.120118976, -0.98392206, 0.15065892, 0.98353195, 0.09983342, 0.97971064, -0.13504165, -0.1480902, 2.5485, -0.012, 4.3714)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus48" unique_id=1656289006]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus48" unique_id=1306245373]
 transform = Transform3D(0.293, 0, 0, 0, 0.293, 0, 0, 0, 0.293, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus49" type="Node3D" parent="Fungi" unique_id=2070998881]
+[node name="Fungus49" type="Node3D" parent="Fungi" unique_id=205709303]
 transform = Transform3D(-0.9331051, 0.13370907, -0.33382154, 0.1144067, 0.99045134, 0.07692394, 0.3409194, 0.0335867, -0.9394924, 4.7166, -0.012, -1.6901)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus49" unique_id=1036597652]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus49" unique_id=2107534496]
 transform = Transform3D(0.167, 0, 0, 0, 0.167, 0, 0, 0, 0.167, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus50" type="Node3D" parent="Fungi" unique_id=858044380]
+[node name="Fungus50" type="Node3D" parent="Fungi" unique_id=332932571]
 transform = Transform3D(-0.8696257, -0.12870711, 0.47664, -0.060212392, 0.9858638, 0.15635581, -0.49002618, 0.10727139, -0.8650822, 3.6981, -0.012, 1.8911)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus50" unique_id=1438512696]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus50" unique_id=2053190681]
 transform = Transform3D(0.252, 0, 0, 0, 0.252, 0, 0, 0, 0.252, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus51" type="Node3D" parent="Fungi" unique_id=809174641]
+[node name="Fungus51" type="Node3D" parent="Fungi" unique_id=1889400296]
 transform = Transform3D(0.16280085, 0.02938475, -0.9862213, -0.040977675, 0.9988954, 0.022997972, 0.9858077, 0.036668967, 0.16382514, -2.9302, -0.012, 1.5451)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus51" unique_id=722313485]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus51" unique_id=2013369586]
 transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus52" type="Node3D" parent="Fungi" unique_id=2055141979]
+[node name="Fungus52" type="Node3D" parent="Fungi" unique_id=1256278321]
 transform = Transform3D(-0.9331434, -0.09132656, 0.3477109, -0.07881923, 0.9956353, 0.04997917, -0.35075766, 0.019231426, -0.9362688, 3.1915, -0.012, -4.0908)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus52" unique_id=1025327803]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus52" unique_id=94411592]
 transform = Transform3D(0.492, 0, 0, 0, 0.492, 0, 0, 0, 0.492, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus53" type="Node3D" parent="Fungi" unique_id=936035031]
+[node name="Fungus53" type="Node3D" parent="Fungi" unique_id=1399632]
 transform = Transform3D(-0.75389224, 0.021973036, -0.6566305, 0.15945703, 0.97567683, -0.15042682, 0.63735384, -0.21810997, -0.739059, 2.6835, 4.314, -4.3684)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus53" unique_id=1523260295]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus53" unique_id=1187675433]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus54" type="Node3D" parent="Fungi" unique_id=1105704689]
+[node name="Fungus54" type="Node3D" parent="Fungi" unique_id=105329894]
 transform = Transform3D(-0.96338505, 0.025031094, -0.26695088, 0.015988953, 0.9992242, 0.035992224, 0.26764467, 0.030406106, -0.96303785, -4.5089, 4.314, -2.457)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus54" unique_id=939704779]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus54" unique_id=1910298429]
 transform = Transform3D(0.223, 0, 0, 0, 0.223, 0, 0, 0, 0.223, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus55" type="Node3D" parent="Fungi" unique_id=1828807571]
+[node name="Fungus55" type="Node3D" parent="Fungi" unique_id=480045510]
 transform = Transform3D(0.013915244, 0.13812725, 0.9903167, 0.036634777, 0.9896772, -0.13855283, -0.9992318, 0.03820803, 0.008711338, 2.5478, -0.012, -4.1593)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus55" unique_id=409274980]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus55" unique_id=1415652644]
 transform = Transform3D(0.141, 0, 0, 0, 0.141, 0, 0, 0, 0.141, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus56" type="Node3D" parent="Fungi" unique_id=694737420]
+[node name="Fungus56" type="Node3D" parent="Fungi" unique_id=464944523]
 transform = Transform3D(0.9803788, -0.035286307, -0.1939388, 0.033991754, 0.99937207, -0.009999833, 0.1941699, 0.0032113036, 0.98096263, -2.095, -0.012, 2.6719)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus56" unique_id=1854508699]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus56" unique_id=1843182829]
 transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus57" type="Node3D" parent="Fungi" unique_id=1266408145]
+[node name="Fungus57" type="Node3D" parent="Fungi" unique_id=588881422]
 transform = Transform3D(0.80381423, -0.073426686, -0.5903315, 0.027892876, 0.99591374, -0.08589403, 0.59422624, 0.052576803, 0.8025777, -3.455, -0.012, 2.4304)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus57" unique_id=1523156218]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus57" unique_id=1162656430]
 transform = Transform3D(0.447, 0, 0, 0, 0.447, 0, 0, 0, 0.447, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus58" type="Node3D" parent="Fungi" unique_id=1413347929]
+[node name="Fungus58" type="Node3D" parent="Fungi" unique_id=489951828]
 transform = Transform3D(0.63687164, 0.048499875, 0.7694429, -0.005989875, 0.99830055, -0.057967484, -0.7709466, 0.03230898, 0.6360797, 3.9284, -0.012, 1.8851)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus58" unique_id=1814299074]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus58" unique_id=1842869343]
 transform = Transform3D(0.446, 0, 0, 0, 0.446, 0, 0, 0, 0.446, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus59" type="Node3D" parent="Fungi" unique_id=1200843079]
+[node name="Fungus59" type="Node3D" parent="Fungi" unique_id=1702074479]
 transform = Transform3D(0.9763151, -0.1062346, 0.18847556, 0.076962575, 0.98469776, 0.15635581, -0.20220187, -0.13814698, 0.9695514, 1.6328, -0.012, -2.7901)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus59" unique_id=1012678738]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus59" unique_id=658507931]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus60" type="Node3D" parent="Fungi" unique_id=622881840]
+[node name="Fungus60" type="Node3D" parent="Fungi" unique_id=1617950043]
 transform = Transform3D(-0.58604735, 0.020061344, -0.8100284, -0.05982542, 0.9958936, 0.06794761, 0.80806524, 0.08828081, -0.5824406, 2.9359, -0.012, -4.2418)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus60" unique_id=1528094443]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus60" unique_id=1220895453]
 transform = Transform3D(0.394, 0, 0, 0, 0.394, 0, 0, 0, 0.394, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus61" type="Node3D" parent="Fungi" unique_id=1223367777]
+[node name="Fungus61" type="Node3D" parent="Fungi" unique_id=1837488522]
 transform = Transform3D(-0.9979878, 0.011539297, -0.06234735, 0.0099967085, 0.9996375, 0.024997396, 0.062613204, 0.024323829, -0.9977414, 3.6363, -0.012, 3.6367)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus61" unique_id=1994520445]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus61" unique_id=160572978]
 transform = Transform3D(0.753, 0, 0, 0, 0.753, 0, 0, 0, 0.753, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus62" type="Node3D" parent="Fungi" unique_id=1417344563]
+[node name="Fungus62" type="Node3D" parent="Fungi" unique_id=2102898234]
 transform = Transform3D(0.20217313, -0.107911035, 0.97338647, 0.0019879108, 0.99395406, 0.1097783, -0.9793478, -0.020259218, 0.20116533, -1.9805, -0.012, -3.6781)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus62" unique_id=1357243650]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus62" unique_id=300455546]
 transform = Transform3D(0.191, 0, 0, 0, 0.191, 0, 0, 0, 0.191, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus63" type="Node3D" parent="Fungi" unique_id=1812318695]
+[node name="Fungus63" type="Node3D" parent="Fungi" unique_id=283858920]
 transform = Transform3D(-0.4403367, -0.08106131, 0.8941659, -0.091777265, 0.99476296, 0.044984818, -0.89312965, -0.062255636, -0.4454702, -2.1581, -0.012, -3.6117)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus63" unique_id=1898175196]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus63" unique_id=2084838075]
 transform = Transform3D(0.482, 0, 0, 0, 0.482, 0, 0, 0, 0.482, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus64" type="Node3D" parent="Fungi" unique_id=587319975]
+[node name="Fungus64" type="Node3D" parent="Fungi" unique_id=1185313710]
 transform = Transform3D(-0.9959191, -0.078542024, 0.044455994, -0.08168398, 0.99391234, -0.073932484, -0.038378555, -0.07726212, -0.9962719, -3.991, -0.012, -2.0582)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus64" unique_id=654879237]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus64" unique_id=1846690175]
 transform = Transform3D(0.158, 0, 0, 0, 0.158, 0, 0, 0, 0.158, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus65" type="Node3D" parent="Fungi" unique_id=27870239]
+[node name="Fungus65" type="Node3D" parent="Fungi" unique_id=382801341]
 transform = Transform3D(0.7343263, 0.103346705, 0.6708833, -0.058732398, 0.99430907, -0.08888255, -0.67625105, 0.025866203, 0.736217, -2.3646, -0.012, 2.1956)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus65" unique_id=828675698]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus65" unique_id=404100469]
 transform = Transform3D(0.362, 0, 0, 0, 0.362, 0, 0, 0, 0.362, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus66" type="Node3D" parent="Fungi" unique_id=1877387862]
+[node name="Fungus66" type="Node3D" parent="Fungi" unique_id=896045843]
 transform = Transform3D(0.88242847, -0.095506996, -0.46064988, 0.08581829, 0.9954257, -0.041987654, 0.46255282, -0.0024810806, 0.8865882, -0.5296, -0.012, 2.8537)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus66" unique_id=1828817175]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus66" unique_id=696851956]
 transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus67" type="Node3D" parent="Fungi" unique_id=829991549]
+[node name="Fungus67" type="Node3D" parent="Fungi" unique_id=854061943]
 transform = Transform3D(-0.4691849, 0.03903202, 0.88223696, 0.08290473, 0.9965575, 0, -0.87919986, 0.07314162, -0.47080567, -2.4706, -0.012, -3.8262)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus67" unique_id=1135442083]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus67" unique_id=374487210]
 transform = Transform3D(0.711, 0, 0, 0, 0.711, 0, 0, 0, 0.711, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus68" type="Node3D" parent="Fungi" unique_id=549902972]
+[node name="Fungus68" type="Node3D" parent="Fungi" unique_id=1778876029]
 transform = Transform3D(0.98684, -0.14048709, -0.0800633, 0.13849048, 0.9899094, -0.0299955, 0.08346938, 0.018512754, 0.99633837, 3.3976, -0.012, -4.0789)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus68" unique_id=2020553587]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus68" unique_id=1647617018]
 transform = Transform3D(0.246, 0, 0, 0, 0.246, 0, 0, 0, 0.246, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus69" type="Node3D" parent="Fungi" unique_id=1833905151]
+[node name="Fungus69" type="Node3D" parent="Fungi" unique_id=1388903420]
 transform = Transform3D(-0.73174745, -0.08856966, -0.6757966, 0.0108890645, 0.989875, -0.14152327, 0.6814889, -0.11091808, -0.72337407, 2.8223, 4.314, 4.288)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus69" unique_id=1989360399]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus69" unique_id=315196206]
 transform = Transform3D(0.226, 0, 0, 0, 0.226, 0, 0, 0, 0.226, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus70" type="Node3D" parent="Fungi" unique_id=89584772]
+[node name="Fungus70" type="Node3D" parent="Fungi" unique_id=179612032]
 transform = Transform3D(-0.8081827, -0.17784992, 0.5614358, -0.10744633, 0.98183924, 0.15635581, -0.57904756, 0.066039845, -0.81261474, 0.6477, -0.012, 2.258)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus70" unique_id=1170545180]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus70" unique_id=258762636]
 transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus71" type="Node3D" parent="Fungi" unique_id=945923921]
+[node name="Fungus71" type="Node3D" parent="Fungi" unique_id=1516881223]
 transform = Transform3D(-0.36527297, -0.06311008, 0.92875874, -0.01996268, 0.9980009, 0.059964005, -0.9306864, 0.003362717, -0.3658026, 4.6887, -0.012, -1.471)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus71" unique_id=1428232553]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus71" unique_id=638661981]
 transform = Transform3D(0.669, 0, 0, 0, 0.669, 0, 0, 0, 0.669, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus72" type="Node3D" parent="Fungi" unique_id=1938623114]
+[node name="Fungus72" type="Node3D" parent="Fungi" unique_id=437278060]
 transform = Transform3D(-0.35303056, -0.075029254, 0.93259853, 0.07943169, 0.99077713, 0.1097783, -0.9322339, 0.11283298, -0.34381488, 4.6555, 1.574, -0.9365)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus72" unique_id=1076159008]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus72" unique_id=1394372130]
 transform = Transform3D(0.107, 0, 0, 0, 0.107, 0, 0, 0, 0.107, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("11_4dj6n")
 
-[node name="Fungus73" type="Node3D" parent="Fungi" unique_id=1138214969]
+[node name="Fungus73" type="Node3D" parent="Fungi" unique_id=1120865366]
 transform = Transform3D(-0.17384127, 0.14936599, 0.9733802, -0.009881489, 0.988116, -0.15339202, -0.9847241, -0.036284305, -0.17029938, 4.4704, 4.314, 2.5173)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus73" unique_id=627152529]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus73" unique_id=745328750]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("7_2nxep")
 
-[node name="Fungus74" type="Node3D" parent="Fungi" unique_id=669572010]
+[node name="Fungus74" type="Node3D" parent="Fungi" unique_id=2046024860]
 transform = Transform3D(-0.04299083, -0.15948297, -0.98626417, 0.10732463, 0.98072714, -0.16326584, 0.9932941, -0.11286937, -0.025045821, 2.4523, 4.314, -4.5085)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus74" unique_id=952443634]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus74" unique_id=1531695869]
 transform = Transform3D(0.203, 0, 0, 0, 0.203, 0, 0, 0, 0.203, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("13_mxs24")
 
-[node name="Fungus75" type="Node3D" parent="Fungi" unique_id=118686940]
+[node name="Fungus75" type="Node3D" parent="Fungi" unique_id=1674968902]
 transform = Transform3D(0.9952585, 0.083608285, -0.049701236, -0.076213636, 0.9878306, 0.13558115, 0.060432106, -0.13115036, 0.9895188, -2.7735, -0.012, 3.938)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus75" unique_id=1949013893]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus75" unique_id=1340149742]
 transform = Transform3D(0.091, 0, 0, 0, 0.091, 0, 0, 0, 0.091, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus76" type="Node3D" parent="Fungi" unique_id=877069235]
+[node name="Fungus76" type="Node3D" parent="Fungi" unique_id=843747738]
 transform = Transform3D(0.99974024, -0.005417758, -0.022137916, 0.0039918004, 0.9979447, -0.06395632, 0.022438915, 0.06385133, 0.99770707, 4.6583, 1.574, 0.6369)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus76" unique_id=1393303558]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus76" unique_id=1769452348]
 transform = Transform3D(0.143, 0, 0, 0, 0.143, 0, 0, 0, 0.143, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus77" type="Node3D" parent="Fungi" unique_id=870279260]
+[node name="Fungus77" type="Node3D" parent="Fungi" unique_id=1614076860]
 transform = Transform3D(-0.5997435, 0.032838643, 0.7995182, -0.1630484, 0.9731807, -0.16227917, -0.7834047, -0.22768605, -0.5783045, -0.344, -0.012, 2.8848)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus77" unique_id=1094869740]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus77" unique_id=1093211683]
 transform = Transform3D(0.257, 0, 0, 0, 0.257, 0, 0, 0, 0.257, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus78" type="Node3D" parent="Fungi" unique_id=485242811]
+[node name="Fungus78" type="Node3D" parent="Fungi" unique_id=1479915157]
 transform = Transform3D(0.92334044, -0.11186137, 0.36732748, 0.1575866, 0.9827446, -0.09684796, -0.3501556, 0.14730953, 0.92503566, 4.6838, 1.574, -0.5391)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus78" unique_id=1610035204]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus78" unique_id=1291354650]
 transform = Transform3D(0.108, 0, 0, 0, 0.108, 0, 0, 0, 0.108, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus79" type="Node3D" parent="Fungi" unique_id=252183035]
+[node name="Fungus79" type="Node3D" parent="Fungi" unique_id=630748378]
 transform = Transform3D(-0.16236113, -0.060412325, -0.9848803, -0.14934132, 0.98813045, -0.035992224, 0.97536457, 0.14123958, -0.16945602, 4.577, 4.314, -2.3438)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus79" unique_id=1000204994]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus79" unique_id=1690989139]
 transform = Transform3D(0.207, 0, 0, 0, 0.207, 0, 0, 0, 0.207, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus80" type="Node3D" parent="Fungi" unique_id=2094323698]
+[node name="Fungus80" type="Node3D" parent="Fungi" unique_id=2017514035]
 transform = Transform3D(0.3811639, -0.14087531, 0.91371125, 0.09524129, 0.9890472, 0.11275967, -0.9195886, 0.044043124, 0.39040625, 3.5688, -0.012, 3.3362)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus80" unique_id=2028162636]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus80" unique_id=924817685]
 transform = Transform3D(0.224, 0, 0, 0, 0.224, 0, 0, 0, 0.224, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus81" type="Node3D" parent="Fungi" unique_id=1698448442]
+[node name="Fungus81" type="Node3D" parent="Fungi" unique_id=1008802263]
 transform = Transform3D(-0.92679214, -0.13413289, -0.35080576, -0.087949805, 0.98558956, -0.14449243, 0.3651317, -0.103061154, -0.9252336, 1.3095, -0.012, -2.7742)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus81" unique_id=1235763419]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus81" unique_id=1356423258]
 transform = Transform3D(0.101, 0, 0, 0, 0.101, 0, 0, 0, 0.101, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus82" type="Node3D" parent="Fungi" unique_id=1641506444]
+[node name="Fungus82" type="Node3D" parent="Fungi" unique_id=319938660]
 transform = Transform3D(-0.22557667, -0.050936274, 0.972893, -0.08684581, 0.99570787, 0.03199454, -0.97034687, -0.07727446, -0.22903205, 2.1885, -0.012, -4.3925)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus82" unique_id=1884386635]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus82" unique_id=1114191803]
 transform = Transform3D(0.432, 0, 0, 0, 0.432, 0, 0, 0, 0.432, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("8_p0po0")
 
-[node name="Fungus83" type="Node3D" parent="Fungi" unique_id=1242750553]
+[node name="Fungus83" type="Node3D" parent="Fungi" unique_id=493503920]
 transform = Transform3D(0.38915625, -0.06519992, -0.91886145, 0.16523866, 0.9862536, 0, 0.90623045, -0.15183143, 0.3945803, 1.473, -0.012, -4.6292)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus83" unique_id=1838938051]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus83" unique_id=1747680678]
 transform = Transform3D(0.083, 0, 0, 0, 0.083, 0, 0, 0, 0.083, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus84" type="Node3D" parent="Fungi" unique_id=2125478126]
+[node name="Fungus84" type="Node3D" parent="Fungi" unique_id=2031608672]
 transform = Transform3D(0.9250019, -0.14838123, 0.34979206, 0.13633421, 0.9889065, 0.058965776, -0.35466105, -0.006854832, 0.93496984, -2.8805, -0.012, -3.6052)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus84" unique_id=1025139159]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus84" unique_id=1495637575]
 transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus85" type="Node3D" parent="Fungi" unique_id=2076718229]
+[node name="Fungus85" type="Node3D" parent="Fungi" unique_id=1107359322]
 transform = Transform3D(0.94943684, -0.10039514, -0.29747334, 0.09580948, 0.9949477, -0.0299955, 0.29898182, -2.1932647e-05, 0.9542588, -2.8012, 4.314, 4.3127)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus85" unique_id=1917359301]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus85" unique_id=723780564]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus86" type="Node3D" parent="Fungi" unique_id=53514336]
+[node name="Fungus86" type="Node3D" parent="Fungi" unique_id=1644554886]
 transform = Transform3D(-0.82848704, 0.10521701, -0.5500351, 0.029680723, 0.98906064, 0.14449243, 0.55922115, 0.103384666, -0.82254684, 4.5237, -0.012, -2.3029)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus86" unique_id=98816131]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus86" unique_id=553811347]
 transform = Transform3D(0.194, 0, 0, 0, 0.194, 0, 0, 0, 0.194, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("10_5qe1l")
 
-[node name="Fungus87" type="Node3D" parent="Fungi" unique_id=235441183]
+[node name="Fungus87" type="Node3D" parent="Fungi" unique_id=1343495170]
 transform = Transform3D(-0.13198611, 0.054181516, 0.9897697, 0.034949124, 0.9981386, -0.04997917, -0.9906352, 0.027995028, -0.13363402, -1.0903, -0.012, -2.5401)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus87" unique_id=67769625]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus87" unique_id=1022068118]
 transform = Transform3D(0.098, 0, 0, 0, 0.098, 0, 0, 0, 0.098, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("5_km3a6")
 
-[node name="Fungus88" type="Node3D" parent="Fungi" unique_id=1137566240]
+[node name="Fungus88" type="Node3D" parent="Fungi" unique_id=13055301]
 transform = Transform3D(0.1946832, 0.09287034, -0.97645974, -0.14517464, 0.98727167, 0.064954236, 0.9700633, 0.12911168, 0.20568761, 3.4507, -0.012, 2.4355)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus88" unique_id=1001548815]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus88" unique_id=636005237]
 transform = Transform3D(0.131, 0, 0, 0, 0.131, 0, 0, 0, 0.131, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")
 
-[node name="Fungus89" type="Node3D" parent="Fungi" unique_id=1445624955]
+[node name="Fungus89" type="Node3D" parent="Fungi" unique_id=191047417]
 transform = Transform3D(-0.47829238, 0.05514294, 0.87646776, 0.05094667, 0.9980881, -0.034992855, -0.8767217, 0.027916301, -0.48018727, -3.68, -0.012, 1.3684)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus89" unique_id=1938209152]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus89" unique_id=1181154146]
 transform = Transform3D(0.532, 0, 0, 0, 0.532, 0, 0, 0, 0.532, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("9_v60p1")
 
-[node name="Fungus90" type="Node3D" parent="Fungi" unique_id=335361616]
+[node name="Fungus90" type="Node3D" parent="Fungi" unique_id=2052997351]
 transform = Transform3D(-0.5982964, 0.07929679, 0.7973415, 0.04688651, 0.99685067, -0.06395632, -0.7999019, -0.0008802749, -0.6001301, -0.4838, -0.012, 2.9959)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus90" unique_id=1618126662]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus90" unique_id=1210824625]
 transform = Transform3D(0.346, 0, 0, 0, 0.346, 0, 0, 0, 0.346, 0, 0, 0)
 cast_shadow = 0
 mesh = ExtResource("6_tk5yl")

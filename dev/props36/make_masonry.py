@@ -89,9 +89,9 @@ def picture(T):
     q.v[:,:2]+=o; q=lay(q,-.0015); T.add('stone',q,lambda p:mix(slate(p),pale(p),sm(-.0008,.0008,l))*(1-.50*np.exp(-(l/.0030)**2))[:,None]*(1-.35*np.exp(-(d/.007)**2))[:,None])
 def floors():
     c=(C[0],-C[2]); F=Shape('balcony_floor',group='floor'); F.reach=.03; out=ring_(c,3.235);
-    away=lambda q:MR-np.hypot(q[:,0]-MOON[0],q[:,1]-MOON[1]); mortar(F,C,all_(ring_(c,3.25),lambda q:5.50-q[:,1]),3.25,0)
+    away=lambda q:MR-np.hypot(q[:,0]-MOON[0],q[:,1]-MOON[1]); mortar(F,C,all_(ring_(c,3.25),lambda q:5.57-q[:,1]),3.25,0)
     # the step in the doorway, then rings that open out from it
-    for i,(x0,x1) in enumerate(((-1.22,-.42),(-.42,.40),(.40,1.22))): pave(F,np.array([(x0,5.555),(x1,5.555),(x1,6.150),(x0,6.150)]),(),600+i,1.12,.0)
+    for i,(x0,x1) in enumerate(((-1.22,-.42),(-.42,.40),(.40,1.22))): pave(F,np.array([(x0,5.598),(x1,5.598),(x1,6.150),(x0,6.150)]),(),600+i,1.12,.0)
     s=0
     for r0,r1,n in((.0,.56,3),(.56,1.06,7),(1.06,1.60,11),(1.60,2.14,15),(2.14,2.69,19),(2.69,3.235,24)):
         off=rng.uniform(0,1); span=208; w=span/n

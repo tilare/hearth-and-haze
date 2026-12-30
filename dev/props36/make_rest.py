@@ -1,4 +1,4 @@
-# The standing mirror, the hammock with its stand, and the cords along the seams of the armchair.
+# The standing mirror and the hammock with its stand. The armchair is in make_armchair.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from carve import *
 W=('6d4430','9a6a44'); DK=('4c3026','7a523d'); LT=('8d6440','c1915f'); TOP=('74492f','a5734a')
@@ -151,23 +151,4 @@ def hammock():
     for u in(0,1):
         for i in range(17): p=thr(u,.03+.94*i/16,.002); S.add('cream',ball(.0066,(1,1,1),12,8),'e0d0a4',p); [S.add('cream',cord([p,p+V(j*.004,-.022,0),p+V(j*.0055+.002*(i%3-1),-.046-.004*(i%2),0)],lambda t:.0030-.0008*t,7,6),'cdbb8e') for j in(-1,1)]
     place('props/hammock','Visual/Sling/Model','hammock_sling')
-def cords():
-    # the cords along the seams of the armchair (its body comes from dev/build26.gd): the converter had torn them
-    T=Shape('armchair_cords'); c=rope_paint('e0a844','a87428',560); box=lambda w,d,y,z,e,n=2400:[(float(sp(math.cos(a),e))*w/2,y,z+float(sp(math.sin(a),e))*d/2) for a in np.linspace(0,TAU,n,False)]
-    T.add('amber',ring_(even(box(.930,.861,.1880,-.010,.16),420,True),.0072,12),c)
-    M=rot(-8,0,0); O=V(0,.780,-.380); top=lambda x:.385+.115*math.cos(max(-1,min(1,x))*PI*.5)**.8; w=.375+.035*math.sin(PI*.9)
-    T.add('amber',cord(even([O+M@V(x*.985*w,top(x)+.0015,-.0050) for x in np.linspace(-1,1,900)],160),.0078,0,12),c)
-    # the buttons of the back, which had sunk into the cloth
-    for i in range(-4,5):
-        for j in range(-3,5):
-            x,y=i*.115,j*.125+.02
-            if (i+j)%2==0 and abs(x)<.31 and y>-.16 and y<top(x/.40)-.07: T.add('brass',at(lathe([(0,.0062),(.0062,.0052),(.0108,.0012),(.0112,-.0015),(.009,-.004),(0,-.004)],18,24),O+M@V(x,y,.0535),M@rot(90,0,0)),'d6a040')
-    for s in(-1,1):
-        def seam(h): z0=-.26+(-.015+.26)*math.sin(max(0,min(1,h*.82+.12))*PI)**.7; back=-.42-.075*(h-.3); on=max(0,min(1,(z0-back)/.42)); return V(s*(.402+.045*on*on),.60+.615*h,z0+.0015)
-        T.add('amber',cord(even([seam(h) for h in np.linspace(0,1,600)],110),.0072,0,12),c)
-        T.add('amber',at(hoop(.1055,.0076,120,1.,14),(s*.474,.667,.4265),(90,0,0)),c)
-    place('props/armchair','Visual/Cords','armchair_cords')
-    C=Shape('cushion_cords')
-    for y in(.0600,.1040): C.add('amber',ring_(even(box(.7480,.7830,y,.020,.22),400,True),.0074,12),c)
-    place('props/armchair','Visual/Cushion/Cords','cushion_cords')
-run('rest',mirror,hammock,cords)
+run('rest',mirror,hammock)

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_little.res" id="little_101"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_shell.res" id="1_aop0a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_stairs.res" id="2_1blck"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/home_pane.res" id="3_hvpc0"]
@@ -29,9 +30,9 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle.res" id="27_7ddcf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_stove.res" id="27_i3mlx"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle_lid.res" id="28_435fx"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/000.res" id="29_d2hva"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/001.res" id="30_k3811"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/002.res" id="31_ap0sx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_cushion.res" id="29_d2hva"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_frame.res" id="30_k3811"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_comforts.res" id="31_ap0sx"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_cords.res" id="31_iimco"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/table_lantern.res" id="33_hvpc0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/stool.res" id="33_slto6"]
@@ -551,21 +552,7 @@ transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.139
 layers = 4097
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("30_k3811")
-
-[node name="ChairCushion" type="MeshInstance3D" parent="SmallerDoor" unique_id=1502991617]
-transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.13925585, 0.21512459, 0.069800004, -0.3930372)
-layers = 4097
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("29_d2hva")
-
-[node name="ChairComforts" type="MeshInstance3D" parent="SmallerDoor" unique_id=2076095875]
-transform = Transform3D(0.13925585, 0, -0.097508, 0, 0.17, 0, 0.097508, 0, 0.13925585, 0.22, 0.012, -0.4)
-layers = 4097
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("31_ap0sx")
+mesh = ExtResource("little_101")
 
 [node name="TinyBooks" type="MeshInstance3D" parent="SmallerDoor" unique_id=469025237]
 transform = Transform3D(0.18793853, 0, 0.06840403, 0, 0.2, 0, -0.06840403, 0, 0.18793853, -0.23, 0.012, -0.56)

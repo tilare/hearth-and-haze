@@ -64,10 +64,7 @@ func _initialize() -> void:
 	# somebody even smaller
 	var S := Node3D.new(); S.set_script(load("res://props/smaller_door.gd")); add(S, "SmallerDoor", home, true); S.position = Vector3(.56,0,-5.03)
 	made("home_tiny", "Front", Transform3D.IDENTITY, S); var hinge: Node3D = add(Node3D.new(), "Leaf", S, true); hinge.position = Vector3(-.126,.008,.0); made("home_tiny_door", "Boards", Transform3D.IDENTITY, hinge)
-	for q in [["Frame","Visual/Frame"],["Cushion","Visual/Cushion/Model"],["Comforts","Visual/Comforts"]]:
-		var a: MeshInstance3D = loaded["props/armchair"].get_node(q[1]); var b := MeshInstance3D.new(); b.mesh = a.mesh; b.transform = at(Vector3(.22,.012,-.40),-35,.17)*(Transform3D(Basis.IDENTITY,Vector3(0,.34,.05)) if q[0] == "Cushion" else Transform3D.IDENTITY)
-		for s in a.mesh.get_surface_count(): if a.get_surface_override_material(s): b.set_surface_override_material(s, a.get_surface_override_material(s))
-		add(b, "Chair"+q[0], S); quiet(b, false)
+	made("armchair_little", "ChairFrame", at(Vector3(.22,.012,-.40),-35,.17), S, false) # one coarse mesh (make_armchair.py)
 	made("books_long", "TinyBooks", at(Vector3(-.23,.012,-.56),20,.20), S, false); made("teacup", "TinyCup", at(Vector3(-.25,.075,-.545),0,.22), S, false)
 	var z: Node3D = add(Node3D.new(), "Smaller", S, true); z.transform = at(Vector3(-.02,.012,-.32),0,.19); var fig: Node3D = load("res://player/wizard/wizard_figure.tscn").instantiate(); add(fig, "SmallerFigure", z, true); fig.transform = at(Vector3.ZERO,180)
 	var mo := Node.new(); mo.set_script(load("res://player/wizard/wizard_motion.gd")); add(mo, "SmallerMotion", z, true); mo.set("figure", fig)

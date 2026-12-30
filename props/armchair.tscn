@@ -1,10 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_frame.res" id="made_armchair_frame"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_cords.res" id="made_armchair_cords"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_cushion.res" id="made_armchair_cushion"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_cords.res" id="made_cushion_cords"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_comforts.res" id="made_armchair_comforts"]
 [ext_resource type="Script" path="res://props/armchair.gd" id="1_2dxfj"]
 [ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="6_6c6r1"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="6_uarl1"]
@@ -39,7 +39,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.05)
 
 [node name="Model" type="MeshInstance3D" parent="Visual/Cushion" unique_id=421677391]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_armchair_cushion")
 
 [node name="Cords" type="MeshInstance3D" parent="Visual/Cushion"]
 mesh = ExtResource("made_cushion_cords")
@@ -50,13 +50,13 @@ part = 1
 wakes_at = 0.15
 
 [node name="Frame" type="MeshInstance3D" parent="Visual" unique_id=332338721]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_armchair_frame")
 
 [node name="Cords" type="MeshInstance3D" parent="Visual"]
 mesh = ExtResource("made_armchair_cords")
 
 [node name="Comforts" type="MeshInstance3D" parent="Visual" unique_id=57462685]
-mesh = ExtResource("round_002")
+mesh = ExtResource("made_armchair_comforts")
 
 [node name="Body" type="StaticBody3D" parent="." unique_id=1829490181]
 collision_mask = 0
