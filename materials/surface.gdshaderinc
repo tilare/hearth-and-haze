@@ -25,7 +25,8 @@ const vec3 SNOW = vec3(0.80, 0.84, 0.94);
 
 #ifdef TINTED
 /// What it is made of: 0 plain, 1 wood, 2 stone, 3 metal, 4 cloth, 5 soft things such as leaves,
-/// fur and wax, 6 bark and rock, larger and rougher, 7 fur, 8 feathers, 9 damp hide, 10 bark from close by.
+/// fur and wax, 6 bark and rock, larger and rougher, 7 fur, 8 feathers, 9 damp hide, 10 bark from close by,
+/// 11 hewn stone.
 uniform int stuff = 0;
 /// How strongly that shows.
 uniform float marks : hint_range(0.0, 2.0) = 1.0;
@@ -165,6 +166,19 @@ void vertex() {
 	}
 }
 
+#ifdef TINTED
+/// Tilts a normal by how a height changes on the screen, in meters for a height of 1.
+vec3 roughened(vec3 normal, vec3 place, float height, float deep) {
+	vec3 dx = dFdx(place);
+	vec3 dy = dFdy(place);
+	vec3 r1 = cross(dy, normal);
+	vec3 r2 = cross(normal, dx);
+	float det = dot(dx, r1);
+	vec3 slope = (r1 * dFdx(height) + r2 * dFdy(height)) * sign(det) * deep;
+	return normalize(max(abs(det), 1e-12) * normal - slope);
+}
+#endif
+
 void fragment() {
 #ifdef EYELID
 	float along = own_place.x / EYE;
@@ -197,6 +211,18 @@ void fragment() {
 			mark = blotches(own_place, 42.0) * 0.30 * near;
 		} else if (stuff == 6) {
 			mark = blotches(own_place, 0.06) * 0.40;
+		} else if (stuff == 11) {
+			// Soft unevenness, a fine grain, and here and there a few small pits.
+			float soft = trip_noise(own_place * 9.0) - 0.5;
+			float rough = trip_noise(own_place * 41.0 + 5.0) - 0.5;
+			mark = (soft * 0.27 + rough * 0.18) * near;
+			float close = 1.0 - smoothstep(2.5, 6.0, length(VERTEX) / copied);
+			if (close > 0.0) {
+				float pits = smoothstep(0.66, 0.80, trip_noise(own_place * 71.0 + 11.0)) * smoothstep(-0.05, 0.15, soft);
+				float height = rough * 0.42 + trip_noise(own_place * 160.0) * 0.14 - pits * 0.30;
+				mark += height * 0.42 * close;
+				NORMAL = roughened(NORMAL, VERTEX, height, 0.0021 * marks * close * copied);
+			}
 		} else {
 			vec3 lay = normalize(grain);
 			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX) / copied);
@@ -204,15 +230,9 @@ void fragment() {
 			float height = stuff == 10 ? bark(own_place, lay) : (stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine));
 			mark = (height - 0.5) * (stuff == 10 ? 1.05 : (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22))) * close;
 			if (close > 0.0) {
-				// The same strokes catch the light: tilts the normal by how the height changes on the screen.
-				vec3 dx = dFdx(VERTEX);
-				vec3 dy = dFdy(VERTEX);
-				vec3 r1 = cross(dy, NORMAL);
-				vec3 r2 = cross(NORMAL, dx);
-				float det = dot(dx, r1);
+				// The same strokes catch the light.
 				float deep = (stuff == 10 ? 0.0035 : (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009))) * marks * close * copied;
-				vec3 slope = (r1 * dFdx(height) + r2 * dFdy(height)) * sign(det) * deep;
-				NORMAL = normalize(max(abs(det), 1e-12) * NORMAL - slope);
+				NORMAL = roughened(NORMAL, VERTEX, height, deep);
 			}
 			float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 			if (stuff == 7) {

@@ -198,12 +198,12 @@ table(['File', 'Purpose', 'Uniforms (global ones in bold)'], rows)
 used = [f for f in files('*.tres') if f.startswith('materials/')]
 
 section('Palette', 'Every shared material with its color. New models take theirs from here; the rules are in section 37 of `TECHNICAL.md`.')
-KINDS = ['plain', 'wood', 'stone', 'metal', 'cloth', 'soft (leaf, fur, wax)', 'rock and land', 'fur', 'feathers', 'damp hide']
+KINDS = ['plain', 'wood', 'stone', 'metal', 'cloth', 'soft (leaf, fur, wax)', 'rock and land', 'fur', 'feathers', 'damp hide', 'bark', 'hewn stone']
 rows = []
 for f in used:
     s = read(f)
     color = re.search(r'shader_parameter/(?:albedo|tint) = Color\(([^)]*)\)', s)
-    kind = re.search(r'shader_parameter/stuff = (\d)', s)
+    kind = re.search(r'shader_parameter/stuff = (\d+)', s)
     if color and 'tinted.gdshader' in s:
         rows.append(['`%s`' % short(f)[:-5], '#' + ''.join('%02x' % round(float(x) * 255) for x in color[1].split(',')[:3]), KINDS[int(kind[1]) if kind else 0]])
 table(['Material', 'Color', 'Made of'], rows)

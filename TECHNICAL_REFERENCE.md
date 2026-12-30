@@ -2319,7 +2319,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `ash` | #8f8a90 | stone |
 | `balloon_cream` | #e2cfa4 | cloth |
 | `balloon_glow` | #b5483f | cloth |
-| `bark` | #7d5236 | wood |
+| `bark` | #7d5236 | bark |
 | `beer` | #d98a1f | plain |
 | `blanket` | #7d3f4e | cloth |
 | `bone` | #ddd2b6 | stone |
@@ -2384,9 +2384,9 @@ Every shared material with its color. New models take theirs from here; the rule
 | `soot` | #2a2228 | plain |
 | `spell` | #bafff2 | plain |
 | `star_white` | #ffffff | plain |
-| `stone` | #8a7f86 | stone |
-| `stone_dark` | #675d69 | stone |
-| `stone_light` | #a3969a | stone |
+| `stone` | #8a7f86 | hewn stone |
+| `stone_dark` | #675d69 | hewn stone |
+| `stone_light` | #a3969a | hewn stone |
 | `storm_glass` | #3c4a78 | plain |
 | `teal_glow` | #2f9f97 | plain |
 | `toad` | #7c8a48 | soft (leaf, fur, wax) |

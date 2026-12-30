@@ -167,19 +167,6 @@ def base():
         for k in range(5): g=(k+.5)/5*math.pi; q('stone_light',stone((.25,.25,.28),j+k+5,4,.6,.6),(math.cos(g)*.38,y+.42+.36*math.sin(g),.08),tone())
         q('stone_light',stone((.98,.15,.40),j,5,.5,.5),(0,y-.60,.12),tone())
     place('room/environment','Landscape/TowerBase','tower_base',at=(0,70,0))
-C=V(0,0,-5.9); TC=V(-4.730,0,-7.123)
-def under():
-    # what carries the balcony: rings of stone that get smaller toward the tower, and a carved drop at the end
-    U=Hero('balcony_under',group='under'); s=0
-    for r,y,h,n in((3.42,-.175,.27,40),(3.10,-.47,.32,34),(2.72,-.80,.34,28),(2.24,-1.15,.36,22),(1.70,-1.52,.38,16),(1.12,-1.90,.38,10),(.62,-2.24,.32,6)):
-        for i in range(n):
-            a=(i+(.5 if s%2 else 0))*360/n; q=C+polar(a,r-.18)
-            if math.hypot(q[0],q[2])<5.98 or math.hypot(*(q-TC)[[0,2]])<2.05: continue
-            p=moved(stone((TAU*(r-.18)/n-.010,h,.36),i*3+s,5,.42,.55)); g=p.v[:,0]/(r-.18)+math.radians(a); rr=r-.18+p.v[:,2]; c,ss=np.cos(g),np.sin(g); t=lambda d:np.stack([d[:,0]*c+d[:,2]*ss,d[:,1],d[:,0]*ss-d[:,2]*c],1)
-            U.put(['stone','stone_light','stone','stone_dark'][int(rng.integers(4))],Piece(np.stack([C[0]+ss*rr,y+p.v[:,1],C[2]-c*rr],1),t(p.n),p.f[:,::-1],p.wear,t(np.tile(V(1,0,0),(len(p.v),1)))[0],p.kind),tint=tone(.13))
-        s+=1
-    U.put('stone_dark',lathe([(0,-2.34),(.40,-2.30),(1.0,-1.98),(1.55,-1.60),(2.08,-1.24),(2.55,-.88),(2.95,-.54),(3.2,-.26),(3.2,-.12),(0,-.12)],0,40),C); U.put('stone_light',lathe([(.42,.0),(.46,-.06),(.36,-.16),(.30,-.22),(.36,-.32),(.26,-.48),(.09,-.60),(0,-.62)][::-1],36,30),C+V(0,-2.36,-.30))
-    place('room/balcony','BalconyUnder','balcony_under')
 # ---------------- somebody in the village, on a tower of their own, with a telescope (stars/watcher.gd)
 def watcher():
     T=Hero('watcher_tower',group='watcher'); rt=lambda y:np.interp(y,[-1,0,.8,8.4],[2.75,2.62,2.42,2.00]); q=T.put
@@ -237,6 +224,6 @@ def watcher():
     place('stars/watcher','Wizard','watcher_wizard',['Wizard/Part']+['Wizard/Part%d'%i for i in range(2,9)]+['Wizard/Arm','Wizard/Arm2'],at=(-.10,9.19,.30))
     A=Hero('watcher_arm'); A.put('leaf',lathe([(0,.05),(.085,.03),(.105,-.06),(.115,-.30),(.150,-.58),(.205,-.80),(.195,-.82),(.12,-.74),(0,-.70)][::-1],36,26,lambda q,g:q*np.stack([1+.05*np.sin(g*5),1+0*g,1+.05*np.sin(g*5)],1)),tint=robe); A.put('amber',hoop(.200,.020,26,1.2,8),(0,-.80,0)); A.put('skin',skin(join(.03,ell((0,-.93,0),(.085,.095,.055)),cap((0,-.70,0),(0,-.90,0),.055),*[chain([(x*.7,-.97,.0),(x*1.35,-1.09+abs(x)*.35,.01)],.027) for x in(-.075,-.025,.025,.075)],chain([(-.06,-.90,.02),(-.135,-.95,.05)],.027)),(-.2,-1.18,-.10),(.2,-.62,.14),.012)); place('stars/watcher','Arm/Sleeve','watcher_arm',['Arm/Hand'])
     G=Hero('watcher_glass',seen=False); G.put('window_light',lathe([(0,-.26),(.20,-.26),(.245,-.1),(.255,.08),(.21,.33),(0,.34)],16,20)); place('stars/watcher','Lantern','watcher_glass',keep=True,at=(-2.1,10.98,.9))
-for f in(wall,frames,eaves,roof,base,under,watcher):
+for f in(wall,frames,eaves,roof,base,watcher):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('tower')

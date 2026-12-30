@@ -1,4 +1,4 @@
-# The railing of the balcony with its opening, the open terrace beyond it, the hot tub and all that belongs to it,
+# The hot tub on the terrace and all that belongs to it (railings and paving: make_masonry.py),
 # and the mushrooms of the Moon Caps trip.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sdf import *
@@ -13,44 +13,6 @@ def bend(p,mid,r,a,y,flat=0):
     n=turn(p.n); ax=turn(np.tile(np.asarray(p.axis,float),(len(q),1))) if np.ndim(p.axis)==1 else p.axis
     return Piece(v,n,p.f[:,::-1],p.wear,unit(ax.mean(0)[None])[0],p.kind)
 def tone(k=.10,c=(1,.98,.95)): return np.array(c)*(1+rng.uniform(-k,k))
-def rail(H,mid,r,a0,a1,top,big):
-    L=math.radians(a1-a0)*r; n=max(1,round(L/big)); d=(a1-a0)/n; m=math.degrees(1/r)
-    for i in range(n):
-        a=a0+(i+.5)*d; l=L/n-.010
-        H.put('stone_light',bend(stone((l,.125,.215),i*7+int(r*10),7,.45,.35),mid,r,a,top-.062),tint=tone())
-        H.put('stone',bend(stone((l,.13,.19),i*5+3,6,.4,.4),mid,r,a,.055),tint=tone())
-    k=max(2,round(L/.255)); h=top-.18
-    for i in range(k):
-        a=a0+(i+.5)*(a1-a0)/k; s=rng.uniform(.96,1.05); y0=.105
-        prof=[(.060,0),(.066,.02),(.058,.045),(.040,.07),(.050,h*.20),(.069*s,h*.36),(.060*s,h*.50),(.041,h*.70),(.036,h*.84),(.052,h*.92),(.062,h*.97),(.060,h)]
-        H.put('stone',lathe(prof,22,16),mid+polar(a,r)+V(0,y0,0),(rng.uniform(-1,1),rng.uniform(0,360),rng.uniform(-1,1)),tint=tone(.13))
-def newel(H,p,a,h):
-    H.put('stone',stone((.27,h,.27),int(a*3)%97,7,.30,.5),p+V(0,h/2-.02,0),(0,-a,0),tint=tone()); H.put('stone_light',stone((.33,.09,.33),5,6,.45,.4),p+V(0,h+.02,0),(0,-a,0),tint=tone())
-    H.put('stone_light',ball(.095,(1,.95,1),24,14),p+V(0,h+.145,0),tint=tone())
-def pier(H,p,a):
-    H.put('stone',stone((.25,1.0,.25),23,8,.30,.4),p+V(0,.47,0),(0,-a,0),tint=tone()); H.put('stone',stone((.31,.12,.31),24,7,.40,.4),p+V(0,.05,0),(0,-a,0),tint=tone()); H.put('stone_light',stone((.31,.105,.31),25,7,.45,.4),p+V(0,1.005,0),(0,-a,0),tint=tone())
-def terrace():
-    M=Hero('balcony_rail',group='rail'); rail(M,C,R,-101,-94.9,1.06,.5); rail(M,C,R,-56.2,101,1.06,.78)
-    for a in(-93.2,): newel(M,C+polar(a,R),a,1.06)
-    pier(M,C+polar(-57.71,R),-57.71)      # carries a post of the roof (make_cover.py)
-    S=Hero('terrace_rail',group='rail'); e=75.5+.0; e=math.degrees(math.atan2((C-T)[0],-(C-T)[2]))
-    rail(S,T,RT,e+29.5,e+360-29.5,.80,.80)
-    # paving: rings of flat stones around a middle one, wider joints than the balcony's floor
-    F=Hero('terrace_floor',group='floor'); F.put('stone',lathe([(0,.006),(.30,.006),(.335,.002),(.35,-.02)],0,30),T,tint=tone())
-    for r0,r1,n in((.36,.80,9),(.81,1.27,14),(1.28,1.74,19),(1.75,2.27,24)):
-        off=rng.uniform(0,40)
-        for i in range(n):
-            a=off+(i+.5)*360/n; rr=(r0+r1)/2; q=T+polar(a,rr); 
-            if np.linalg.norm(q-C)<3.18: continue
-            F.put('stone',bend(stone((TAU*rr/n-.012,.05,r1-r0-.012),i*3+n,6,.30,.25),T,rr,a,-.021+rng.uniform(-.002,.002)),tint=tone(.13))
-    # what carries it: stones in rings that get smaller, and two arms back to the tower
-    U=Hero('terrace_under',group='under')
-    for r,y,h,n in((2.28,-.17,.24,30),(2.02,-.44,.30,24),(1.62,-.76,.34,18),(1.12,-1.10,.36,12),(.62,-1.42,.32,7)):
-        for i in range(n):
-            a=(i+(.5 if n%4 else 0))*360/n; U.put('stone',bend(stone((TAU*r/n-.008,h,.34),i+n,5,.35,.5),T,r-.17,a,y),tint=tone(.13))
-    U.put('stone_dark',lathe([(0,-1.56),(.5,-1.55),(1.0,-1.24),(1.5,-.9),(1.9,-.58),(2.1,-.28),(2.1,-.06),(0,-.06)],0,30),T)
-    for m in('balcony_rail','terrace_rail','terrace_floor','terrace_under'): pass
-    place('room/balcony','Railing','balcony_rail'); place('room/balcony','TerraceRailing','terrace_rail'); place('room/balcony','TerraceFloor','terrace_floor'); place('room/balcony','TerraceUnder','terrace_under')
 PILLOWS=[(-.65,.76),(-.55,-.83),(.95,.30)]; EDGE=(.45,-.89)     # directions of the seats, also in dev/build39.gd
 TOP=.95; RO=1.25
 def tub():
@@ -164,5 +126,5 @@ def bubble_ring():
     # a moon on top, two leaves where the stem meets the ring
     T.put('brass',plate(crescent(.017),.005,.0014),(-.002,.266,-.0025),(0,0,-20)); T.put('brass',ball(.0062,(1,1,1),14,10),(0,.250,0))
     for s in(-1,1): T.put('brass',rope([(0,.094,0),(s*.022,.090,0),(s*.040,.099,0),(s*.047,.113,0)],lambda t:.0050*(1-t)+.0012,16))
-terrace(); tub(); duck(); fungi(); bubble_ring()
+tub(); duck(); fungi(); bubble_ring()
 finish('terrace')

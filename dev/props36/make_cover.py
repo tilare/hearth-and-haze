@@ -2,7 +2,7 @@
 # those of the tower. Its measures are also in climate/precipitation.gdshader, materials/surface.gdshaderinc and
 # balcony10 in dev/build10.gd (which made the one before and must not run again). All of it is on visual layer 3.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from carve import *
+from masonry import *
 rng=np.random.default_rng(96)
 C=V(0,0,-5.9); APEX=V(0,4.0,-5.75); EAVE,LOW=3.45,2.75; RAIL=3.1; SPAN=101.; SIDES=14; HIGH=2.655      # HIGH: middle of the ring beam
 POSTS=(-97.4,-57.71,57.71,97.4)
@@ -36,6 +36,22 @@ def rafters(T):
         T.add('wood',sweep(P,sec,46,tuple(-under(a,.5))),grain(*OAK,20+i))
         q=C+polar(a,RAIL,0); q[1]=cone(a,.8986)[1]-.115; r=C+polar(a,RAIL-.052,0); 
         for s in(-1,1): T.add('wood_light',at(ball(.0105,(1,1,.6),12,8),q+polar(a+90,.042*s)+V(0,.012,0),aim(polar(a+90,s))),'b98a5c')
+def phase(T,o,face,k,r):
+    # they are a model of their own, which is hardly thinned out
+    T=T.moons
+    # a turned wooden ring around a dark field, in it the moon as a rounded piece of old brass: 0 full, 1 and 2 waning,
+    # 9 a star. Brass, not gilt: that one shines by itself and looks pasted on out here
+    M=aim(face); T.add('wood',at(ring_z(r,.0058,44,.9),o+unit(face)*.0045,M),grain(*OAK,int(r*900)+k)); T.add('wood',at(plate(disc(r,40),.0030,.0008),o,M),'a87850')
+    if k==0: P=np.array(circle(r*.76,48))
+    elif k==9: P=soften(np.array(dense(star(r*.80,8,.54),.0035)),1)
+    else: P=turned_(soften(np.array(dense(crescent(r*.76,44,(.86,.90)[abs(k)-1],(.62,.36)[abs(k)-1]),.003)),1),180 if k>0 else 0)
+    f=pillow(.0070,.013); pits=((-.30,.28,.24),(.32,.05,.17),(-.10,-.36,.20),(.18,.46,.12),(-.52,-.12,.11))
+    def top(v,d,l):
+        z=f(v,d,l)
+        if k==0:
+            for x,y,s in pits: z=z-.0016*sm(1.,.6,np.hypot(v[:,0]/r/.76-x,v[:,1]/r/.76-y)/s)
+        return z
+    q=tile(P,top,.0055,(.0008,.0022,.0042,.0070,.0105),(),(),.002,3); T.add('brass',at(q,o+unit(face)*.0028,M),lambda p:old_brass('d8a650','9a6c30')(p)*(.55+.55*sm(.0,.005,q.d))[:,None])
 def beam(T):
     # one piece from post to post, with a bead below and a groove along both faces
     def sec(t): 
@@ -49,12 +65,9 @@ def beam(T):
         # in straight pieces from rafter to rafter, for the grain cannot follow a bend; the shape and paint go on
         edge=[a0+.1]+[x for x in rows(SIDES,-SPAN,SPAN) if a0+1<x<a1-1]+[a1-.1]
         for x0,x1 in zip(edge,edge[1:]): s=sweep([C+polar(a,RAIL,HIGH+.004*math.sin(a*.09+j)) for a in rows(6,x0,x1)],sec,0,(0,1,0),False); m=math.radians((x0+x1)/2); s.axis=V(math.cos(m),0,math.sin(m)); T.add('wood',s,look)
-    # the moon goes through its phases above the middle, stars beside it
-    face=lambda a,o=.0635:C+polar(a,RAIL-o,HIGH+.022)
-    def put(p,a,roll=0,h='d9a548'): T.add('gilt',at(p,face(a),aim(-polar(a,1),roll)),h)
-    put(turnz(lathe([(0,.012),(.018,.0115),(.031,.007),(.034,.001),(.034,-.004),(0,-.004)],16,36)),0,0,'e6bb5a')
-    for s in(-1,1): put(plate(crescent(.030,30,.86,.30),.009,.0025),s*2.5,90+s*90); put(plate(crescent(.027,30),.009,.0025),s*4.8,90+s*90); put(plate(star(.015,5,.46),.007,.002),s*6.8)
-    for a in(POSTS[1],POSTS[2]): put(plate(star(.034,8,.5),.009,.0025),a)
+    # the moon goes through its phases above the middle, each in a round field cut into the beam
+    for a,k in((0,0),(-3.1,1),(3.1,-1),(-6.0,2),(6.0,-2)): phase(T,C+polar(a,RAIL-.0600,HIGH+.018),-polar(a,1),k,(.046,.040,.034)[abs(k)])
+    for a in(POSTS[1],POSTS[2]): phase(T,C+polar(a,RAIL-.0600,HIGH+.018),-polar(a,1),9,.040)
     T.add('wood',sweep([cone(a,1.0)+V(0,-.040,0) for a in rows(70,-SPAN,SPAN)],lambda t:boxy(.034,.082,18,5),0,(0,1,0)),lambda p:mix(flatc(p,DEEP[0]),flatc(p,OAK[1]),sm(.3,.75,noise3(np.stack([np.arctan2(p[:,0],-(p[:,2]-C[2]))*4,p[:,1]*30,0*p[:,0]],1),5))))
     # iron hooks for whatever hangs here (the places of WindChime and both ferns in room/balcony.tscn)
     for a in(28.86,-23.09,77.91):
@@ -72,7 +85,7 @@ def post(T,a,seed,braces):
         return q-.0045*math.exp(-((y-1.95)/.016)**2)
     T.add('wood',sweep(P,lambda t:circ(r(t),28),150),grain(*OAK,seed+1)); T.add('brass',at(hoop(.0725,.0055,36,1.4,10),line(1.345)),'b98838')
     T.add('wood',at(stone((.158,.120,.158),seed+5,9,.42,.35),o+V(0,2.535,0),R),grain(*OAK,seed+2))
-    d=-polar(a,1); T.add('gilt',at(plate(crescent(.040,30),.008,.0025),o+V(0,1.187,0)+d*.082,aim(d,35)),'d9a548')
+    d=-polar(a,1); phase(T,o+V(0,1.187,0)+d*.0815,d,2 if seed%2 else -2,.046)
     for s in braces:
         on=lambda t,y:C+polar(a+s*t,RAIL,y); Q=[on(.9,2.02),on(1.7,2.16),on(3.6,2.355),on(6.4,2.505),on(9.4,2.575),on(10.6,2.590)]
         T.add('wood',sweep(Q,lambda t:boxy(.066+.016*math.sin(t*PI),.050,22,5),44,tuple(polar(a+s*5,1))),grain(*OAK,seed+6+s))
@@ -93,7 +106,7 @@ def shingles(T):
             T.put(mat,Piece(v,q.n@M.T,q.f,q.wear,X,'stone'),tint=t/np.maximum(alb(mat),.01))
         s-=.262; k+=1
 def cover():
-    T=Shape('balcony_cover'); T.reach=.10; boards(T); rafters(T); beam(T); shingles(T)
+    T=Shape('balcony_cover'); T.reach=.10; T.moons=Shape('balcony_moons'); T.moons.reach=.012; boards(T); rafters(T); beam(T); shingles(T)
     for i,(a,b) in enumerate(zip(POSTS,((1,),(-1,1),(-1,1),(-1,)))): post(T,a,60+i*11,b)
-    place('room/balcony','Cover/Roof','balcony_cover')
+    place('room/balcony','Cover/Roof','balcony_cover'); place('room/balcony','Cover/Moons','balcony_moons')
 run('cover',cover)

@@ -1,16 +1,18 @@
 [gd_scene format=4]
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_cover.res" id="made_balcony_cover"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_moons.res" id="made_balcony_moons"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_floor.res" id="made_balcony_floor"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_under.res" id="made_terrace_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lemon_tree.res" id="made_lemon_tree"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_a.res" id="made_planter_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_b.res" id="made_planter_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_a.res" id="made_fern_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_b.res" id="made_fern_b"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rug.res" id="made_balcony_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
@@ -195,6 +197,7 @@ size = Vector3(0.31, 1.06, 0.31)
 [node name="BalconyFloor" type="CSGCombiner3D" parent="." unique_id=357729380]
 use_collision = true
 collision_mask = 0
+layers = 0
 
 [node name="Slab" type="CSGCylinder3D" parent="BalconyFloor" unique_id=578852687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185, -5.9)
@@ -203,6 +206,10 @@ height = 0.35
 sides = 28
 smooth_faces = false
 material = ExtResource("1_mo33c")
+
+[node name="BalconyFloorStones" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("made_balcony_floor")
 
 [node name="BalconyUnder" type="MeshInstance3D" parent="."]
 cast_shadow = 0
@@ -315,6 +322,11 @@ mesh = ExtResource("made_balcony_rail")
 [node name="Roof" type="MeshInstance3D" parent="Cover" unique_id=1053746671]
 layers = 4
 mesh = ExtResource("made_balcony_cover")
+
+[node name="Moons" type="MeshInstance3D" parent="Cover"]
+layers = 4
+cast_shadow = 0
+mesh = ExtResource("made_balcony_moons")
 
 [node name="WindChime" type="Node3D" parent="Cover" unique_id=1168330477 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4237509, 2.6868117, -8.483686)

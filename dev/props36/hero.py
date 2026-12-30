@@ -5,7 +5,7 @@ from round import *
 MAT={}
 for f in os.listdir(os.path.join(D,'..','..','materials')):
     if f.endswith('.tres'):
-        t=open(os.path.join(D,'..','..','materials',f),encoding='utf8').read(); m=re.search(r'shader_parameter/stuff = (\d)',t); MAT[f[:-5]]=int(m[1]) if m else 0
+        t=open(os.path.join(D,'..','..','materials',f),encoding='utf8').read(); m=re.search(r'shader_parameter/stuff = (\d+)',t); MAT[f[:-5]]={10:1,11:2}.get(int(m[1]),int(m[1])) if m else 0       # bark is painted like wood, hewn stone like stone
 def V(*a): return np.array(a,float)
 def sm(a,b,x): t=np.clip((np.asarray(x,float)-a)/(b-a),0,1); return t*t*(3-2*t)
 def rot(x=0,y=0,z=0):
