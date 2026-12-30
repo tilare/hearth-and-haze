@@ -15,9 +15,15 @@ enum State {
 	NO_GIT,     ## Git, or its extension for large files, is missing.
 	BUSY,       ## The game or the editor is open.
 	FAILED,     ## An update did not work.
+	# Only of the public launcher, see builds.gd
+	MISSING,    ## The game is not here yet.
+	BROKEN,     ## Files of it are missing.
+	LOCKED,     ## Another launcher is updating.
 }
 
-enum Step { DOWNLOADING, PLACING, PREPARING }
+enum Step { DOWNLOADING, PLACING, PREPARING, CHECKING_FILES }
+
+const Notes: GDScript = preload("res://notes.gd")
 
 const MAIN: String = "main"
 const NEWEST: String = "origin/main"
@@ -42,10 +48,10 @@ func _init(folder: String) -> void:
 	OS.set_environment("GIT_TERMINAL_PROMPT", "0")
 
 
-## What is here and what is on GitHub. Keys: state, build, newest, behind, ahead, files, branch.
+## What is here and what is on GitHub. Keys: state, build, newest, version, newest_version, behind, ahead, files, branch.
 func look(ask_github: bool = true) -> Dictionary:
 	var found: Dictionary = {
-		state = State.CURRENT, build = 0, newest = 0, behind = 0, ahead = 0, files = PackedStringArray(), branch = "",
+		state = State.CURRENT, build = 0, newest = 0, version = "", newest_version = "", behind = 0, ahead = 0, files = PackedStringArray(), branch = "",
 	}
 	if _git(["--version"]).code != 0 or _git(["lfs", "version"]).code != 0:
 		found.state = State.NO_GIT
@@ -56,6 +62,8 @@ func look(ask_github: bool = true) -> Dictionary:
 	found.branch = _line(["rev-parse", "--abbrev-ref", "HEAD"])
 	found.build = _count("HEAD")
 	found.newest = _count(NEWEST)
+	found.version = version_of("HEAD")
+	found.newest_version = version_of(NEWEST)
 	found.behind = _count("HEAD.." + NEWEST)
 	found.ahead = _count(NEWEST + "..HEAD")
 	if trouble != State.CURRENT:
@@ -160,10 +168,35 @@ func is_open_in(command_lines: String) -> bool:
 
 ## Every change ever made, newest first, as notes.gd wants to read them.
 func history() -> String:
-	var ask: PackedStringArray = ["log", "--topo-order", "--format=%x1e%H%x1f%P%x1f%an%x1f%at%x1f%s%x1f%b", "HEAD"]
+	var ask: PackedStringArray = ["log", "--topo-order", "--format=%x1e%H%x1f%P%x1f%an%x1f%at%x1f%s%x1f%b%x1f%D", "HEAD"]
 	if _git(["rev-parse", "--verify", "--quiet", NEWEST]).code == 0:
 		ask.append(NEWEST)
 	return _git(ask).out
+
+
+func notes() -> Array[Dictionary]:
+	return Notes.read(history())
+
+
+func incoming() -> PackedStringArray:
+	return between("HEAD", NEWEST)
+
+
+func since(last: String) -> PackedStringArray:
+	return between(last, "HEAD")
+
+
+func start(editor: bool) -> bool:
+	var arguments: PackedStringArray = ["--path", root]
+	if editor:
+		arguments.append("--editor")
+	return OS.create_process(godot, arguments) != -1
+
+
+## How a point is called: "1.1.0", or "1.1.0 + 4" with four changes since that release.
+func version_of(point: String) -> String:
+	var parts: PackedStringArray = _line(["describe", "--tags", "--long", "--match", "v[0-9]*", point]).rsplit("-", true, 2)
+	return Notes.version_name(parts[0].trim_prefix("v"), parts[1].to_int()) if parts.size() == 3 else "build %d" % _count(point)
 
 
 ## The ids of the changes between two points.

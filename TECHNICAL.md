@@ -47,7 +47,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/36_painted_models.md` | Joint, tray, hourglass |
 | `technical/37_art_style.md` | **Before making or changing any model, always:** rules of the look, materials, how models are built |
 | `technical/38_hot_tub_and_terrace.md` | Hot tub, terrace, duck |
-| `technical/39_launcher_and_releases.md` | Launcher, patch notes, releases, pictures and rules of `README.md` |
+| `technical/39_launcher_and_releases.md` | Launcher, public launcher, patch notes, releases, exports, pictures and rules of `README.md` |
 | `technical/40_settings_keys_dlss.md` | Settings, keys and how texts name them, presets, DLSS, Reflex, Frame Generation |
 | `technical/41_company.md` | Several players. **Any new prop, creature or event, and whatever others should see** |
 | `technical/42_fireworks_and_chimneys.md` | Fireworks, chimney smoke |

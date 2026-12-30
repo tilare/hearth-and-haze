@@ -31,6 +31,7 @@ for p in oddcap living grove greattree eyes discord anew walls balcony moves pro
 # saving: three real launches on one save, the last with a damaged file
 for p in save1 save2 save3; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|WARNING: Progress" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done
 bash launcher.sh
+bash public.sh | grep -v "to download"
 node beat75.js
 bash pair.sh
 (cd .. && python dev/doc.py --check)

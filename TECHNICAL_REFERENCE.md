@@ -1337,17 +1337,27 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 ### `launcher/`
 
-**`launcher.gd`** (no class) < Control: The window: what is here, what is new, and one big button. The work itself is in repo.gd. Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>.
+**`builds.gd`** (no class) < RefCounted: What the public launcher does in place of Git (repo.gd): it fetches finished versions of the game. All of it blocks, so it is called on a thread. Answers in the same words as repo.gd. Every file is made of pieces, and a version's manifest says which (written by dev/blocks.py). Only pieces that are not here yet are downloaded. New files are put together beside the old ones and checked as a whole before any old one is touched. What is not in a manifest is never touched: NVIDIA's files in game/nvidia, for one.
+- Methods: `look() -> Dictionary`, `update() -> Dictionary`, `prepare() -> bool`, `start(_editor: bool) -> bool`, `version() -> String`, `head() -> String`, `notes() -> Array[Dictionary]`, `incoming() -> PackedStringArray`, `since(last: String) -> PackedStringArray`, `is_whole() -> bool`, `is_open() -> bool`, `stop() -> void`
+- State: `root: String`, `progressed: Callable`, `home: String`, `web: Web`
+- Tuning: `FORMAT = 1`, `LOAD = 16777216`, `GAP = 65536`, `TRIES = 3`, `SPARE_ROOM = 104857600`
+
+**`launcher.gd`** (no class) < Control: The window: what is here, what is new, and one big button. The work itself is in repo.gd, or, in the public launcher, which is a program of its own and knows no Git, in builds.gd. Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>, and for tests --public and --from <address on this computer> in place of GitHub.
 - Methods: `check() -> void`, `update() -> void`, `play(editor: bool = false) -> void`, `close() -> void`
-- State: `repo: RefCounted`, `known: Dictionary`, `working: bool`
+- State: `repo: RefCounted`, `is_public: bool`, `known: Dictionary`, `working: bool`
 - Tuning: `CHECK_EVERY = 300.0`, `CHECK_PAUSE_MSEC = 20000`, `MARGIN = 56.0`, `COLUMN = 600.0`
 
 **`notes.gd`** (no class) < RefCounted: Patch notes, read from the history of the project. The history is the archive. A change is a title and "- " lines saying what is different in the game, sorted under the headings "Added:", "Changed:", "Fixed:" and "Removed:". Lines without one count as changed. The line "Kind: technical" folds it away under "Behind the scenes".
-- Methods: `read(history: String) -> Array[Dictionary]`, `date(when: int) -> String`
+- Methods: `read(history: String) -> Array[Dictionary]`, `of_version(note: Dictionary) -> Dictionary`, `version_name(version: String, after: int) -> String`, `date(when: int) -> String`
 
 **`repo.gd`** (no class) < RefCounted: Everything the launcher does with Git. All of it blocks, so it is called on a thread. It only ever moves forward: no reset, no stash, no force. Whoever has edited something keeps it.
-- Methods: `look(ask_github: bool = true) -> Dictionary`, `collisions() -> PackedStringArray`, `update() -> Dictionary`, `head() -> String`, `is_prepared() -> bool`, `prepare() -> bool`, `is_open() -> bool`, `is_open_in(command_lines: String) -> bool`, `history() -> String`, `between(from: String, to: String) -> PackedStringArray`, `downloaded(diary: String) -> int`
+- Methods: `look(ask_github: bool = true) -> Dictionary`, `collisions() -> PackedStringArray`, `update() -> Dictionary`, `head() -> String`, `is_prepared() -> bool`, `prepare() -> bool`, `is_open() -> bool`, `is_open_in(command_lines: String) -> bool`, `history() -> String`, `notes() -> Array[Dictionary]`, `incoming() -> PackedStringArray`, `since(last: String) -> PackedStringArray`, `start(editor: bool) -> bool`, `version_of(point: String) -> String`, `between(from: String, to: String) -> PackedStringArray`, `downloaded(diary: String) -> int`
 - State: `root: String`, `godot: String`, `progressed: Callable`
+
+**`web.gd`** (no class) < RefCounted: Fetches files over the web. Blocks, so it is called on a thread. Follows the detours GitHub sends one on, and can ask for a part of a file only.
+- Methods: `fetch(address: String, from: int = 0, length: int = -1, arrived: Callable = Callable()`
+- State: `stopped: bool`
+- Tuning: `PATIENCE = 20.0`, `DETOURS = 5`
 
 ### `letters/`
 
@@ -2467,4 +2477,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-263 scripts, 166 scenes, 151 shaders, 115 interactables, 321 data files.
+265 scripts, 166 scenes, 151 shaders, 115 interactables, 321 data files.

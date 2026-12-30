@@ -1,9 +1,12 @@
 extends Control
-## The window: what is here, what is new, and one big button. The work itself is in repo.gd.
-## Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>.
+## The window: what is here, what is new, and one big button. The work itself is in repo.gd, or, in the
+## public launcher, which is a program of its own and knows no Git, in builds.gd.
+## Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>, and for tests
+## --public and --from <address on this computer> in place of GitHub.
 
 const Repo: GDScript = preload("res://repo.gd")
-const Notes: GDScript = preload("res://notes.gd")
+const Builds: GDScript = preload("res://builds.gd")
+const HERE: String = "http://127.0.0.1:"
 
 const CHECK_EVERY: float = 300.0
 ## Coming back to the window looks again, but not at every click.
@@ -41,6 +44,8 @@ const LINES: Array[String] = [
 ]
 
 var repo: RefCounted
+## The launcher everybody gets, instead of the one for working on the game.
+var is_public: bool = false
 ## What is known about the project, see Repo.look().
 var known: Dictionary = {state = Repo.State.CHECKING}
 ## An update or a start is under way.
@@ -77,7 +82,12 @@ var _close: Button
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
-	repo = Repo.new(_argument("--root", ProjectSettings.globalize_path("res://").path_join("..").simplify_path()))
+	is_public = OS.has_feature("template") or "--public" in OS.get_cmdline_user_args()
+	if is_public:
+		var from: String = _argument("--from", "")
+		repo = Builds.new(_argument("--root", OS.get_executable_path().get_base_dir()), from if from.begins_with(HERE) else "")
+	else:
+		repo = Repo.new(_argument("--root", ProjectSettings.globalize_path("res://").path_join("..").simplify_path()))
 	repo.progressed = func(step: int, done: int, all: int) -> void: _show_progress.call_deferred(step, done, all)
 	_memory.load(_memory_path())
 	_regular = _load_font("IMFellEnglish-Regular.ttf")
@@ -120,10 +130,10 @@ func check() -> void:
 	_run(func() -> void:
 		# What is here first: it is known at once, and it can be read meanwhile.
 		if _entries.is_empty():
-			_take_notes.call_deferred(repo.history(), PackedStringArray(), _since_read())
+			_take_notes.call_deferred(repo.notes(), PackedStringArray(), _since_read())
 		var found: Dictionary = repo.look()
-		var incoming: PackedStringArray = repo.between("HEAD", Repo.NEWEST)
-		var history: String = repo.history()
+		var incoming: PackedStringArray = repo.incoming()
+		var history: Array[Dictionary] = repo.notes()
 		var unread: PackedStringArray = _since_read()
 		_take_look.call_deferred(found, history, incoming, unread))
 
@@ -176,15 +186,15 @@ func _wait_for_task() -> void:
 		_task = -1
 
 
-func _take_look(found: Dictionary, history: String, incoming: PackedStringArray, unread: PackedStringArray) -> void:
+func _take_look(found: Dictionary, history: Array[Dictionary], incoming: PackedStringArray, unread: PackedStringArray) -> void:
 	_wait_for_task()
 	known = found
 	_show_state()
 	_take_notes(history, incoming, unread)
 
 
-func _take_notes(history: String, incoming: PackedStringArray, unread: PackedStringArray) -> void:
-	_entries = Notes.read(history)
+func _take_notes(history: Array[Dictionary], incoming: PackedStringArray, unread: PackedStringArray) -> void:
+	_entries = history
 	_incoming = incoming
 	_unread = unread
 	_write_notes()
@@ -220,13 +230,10 @@ func _start(ready_to_go: bool, editor: bool) -> void:
 	_placing = false
 	if not ready_to_go:
 		known.state = Repo.State.FAILED
-		known.trouble = "Godot could not prepare the files."
+		known.trouble = "Files of the game are missing." if is_public else "Godot could not prepare the files."
 		_show_state()
 		return
-	var arguments: PackedStringArray = ["--path", repo.root]
-	if editor:
-		arguments.append("--editor")
-	if OS.create_process(repo.godot, arguments) == -1:
+	if not repo.start(editor):
 		known.state = Repo.State.FAILED
 		known.trouble = "The game did not start."
 		_show_state()
@@ -240,7 +247,7 @@ func _show_state() -> void:
 	var state: int = known.state
 	var behind: int = known.get("behind", 0)
 	var ahead: int = known.get("ahead", 0)
-	var build: int = known.get("build", 0)
+	var version: String = known.get("version", "")
 	var color: Color = AMBER
 	var status: String = ""
 	var detail: String = ""
@@ -250,11 +257,26 @@ func _show_state() -> void:
 			color = QUIET
 		Repo.State.CURRENT:
 			status = "Up to date"
-			detail = "Build %d, the newest there is." % build
+			detail = "Version %s, the newest there is." % version
 			color = GREEN
 		Repo.State.BEHIND:
-			status = "%s behind" % _amount(behind, "update")
-			detail = "You have build %d. The newest is %d." % [build, known.newest]
+			status = "Version %s is here" % known.newest_version if is_public else "%s behind" % _amount(behind, "update")
+			detail = "You have %s. The newest is %s." % [version, known.newest_version]
+			if is_public:
+				detail = "You have %s. The update is a download of %s." % [version, _megabytes(known.size)]
+		Repo.State.MISSING:
+			status = "Not here yet"
+			detail = "The game is a download of %s." % _megabytes(known.size) if known.get("size", 0) > 0 \
+					else _first_line(known.trouble) if known.get("trouble", "") \
+					else "The game has to be downloaded, but GitHub cannot be reached right now."
+		Repo.State.BROKEN:
+			status = "Something is missing"
+			detail = "Files of the game are gone or damaged. Repairing downloads %s." % _megabytes(known.size)
+			color = ROSE
+		Repo.State.LOCKED:
+			status = "Already at it"
+			detail = "Another window of the launcher is updating the game."
+			color = QUIET
 		Repo.State.COLLIDING:
 			status = "Your changes are in the way"
 			detail = "%s waiting, but %s edited here too: %s. Commit your work, or ask Claude to join the two. Nothing was touched." % [
@@ -274,7 +296,7 @@ func _show_state() -> void:
 					if known.branch != "HEAD" else "Git is in the middle of something, so nothing is updated."
 		Repo.State.OFFLINE:
 			status = "GitHub cannot be reached"
-			detail = "Build %d is here and ready to play." % build
+			detail = "Version %s is here and ready to play." % version
 			color = QUIET
 		Repo.State.REFUSED:
 			status = "GitHub wants you to sign in"
@@ -286,24 +308,27 @@ func _show_state() -> void:
 			color = ROSE
 		Repo.State.BUSY:
 			status = "The game is still open"
-			detail = "Close the game and the Godot editor first, then update."
+			detail = "Close the game first, then update. If it is nowhere to be seen, end it in the Task Manager." if is_public else "Close the game and the Godot editor first, then update."
 		Repo.State.FAILED:
 			status = "That did not work"
-			detail = _first_line(known.get("trouble", "")) + " You can still play what is here."
+			detail = _first_line(known.get("trouble", "")) + ("" if is_public and version.is_empty() else " You can still play what is here.")
 			color = ROSE
 	_status.text = status
 	_detail.text = detail
 	_dot.self_modulate = color
 	_status.add_theme_color_override("font_color", color)
 	var offers_update: bool = state == Repo.State.BEHIND or state == Repo.State.BUSY
+	var has_no_game: bool = state in [Repo.State.MISSING, Repo.State.BROKEN] or is_public and version.is_empty()
 	_bar.hide()
 	_main_button.show()
-	_main_button.text = "Update" if offers_update else "Play"
-	_main_button.disabled = state == Repo.State.CHECKING
-	_skip.visible = offers_update
+	_main_button.text = "Repair" if state == Repo.State.BROKEN else "Install" if has_no_game else "Update" if offers_update else "Play"
+	_main_button.disabled = state == Repo.State.CHECKING or state == Repo.State.LOCKED \
+			or state == Repo.State.MISSING and known.get("size", 0) == 0
+	_skip.visible = offers_update and not has_no_game
 	_again.visible = state in [Repo.State.OFFLINE, Repo.State.REFUSED, Repo.State.FAILED, Repo.State.NO_GIT,
-			Repo.State.COLLIDING, Repo.State.SPLIT, Repo.State.BRANCH]
-	_editor.show()
+			Repo.State.COLLIDING, Repo.State.SPLIT, Repo.State.BRANCH, Repo.State.LOCKED] or _main_button.disabled and state != Repo.State.CHECKING
+	_editor.visible = not is_public
+	_again.position.x = MARGIN + (290 if is_public else 470)
 
 
 func _show_progress(step: int, done: int, all: int) -> void:
@@ -326,9 +351,11 @@ func _show_progress(step: int, done: int, all: int) -> void:
 			_bar.value = done
 		Repo.Step.PLACING:
 			_detail.text = "Putting everything in its place"
+		Repo.Step.CHECKING_FILES:
+			_detail.text = "Looking at what is here already"
 		Repo.Step.PREPARING:
 			_status.text = "Preparing"
-			_detail.text = "Godot is getting the new files ready. On a fresh copy this takes a few minutes."
+			_detail.text = "Opening the tower" if is_public else "Godot is getting the new files ready. On a fresh copy this takes a few minutes."
 		_:
 			_detail.text = "Asking GitHub"
 
@@ -383,7 +410,10 @@ func _write_entry(entry: Dictionary, color: Color, is_open: bool) -> void:
 	_notes.push_meta(entry.id, RichTextLabel.META_UNDERLINE_ON_HOVER)
 	_write(entry.title + "\n", _regular, 24, color)
 	_notes.pop()
-	_write("%s  \u00b7  build %d  \u00b7  %s\n" % [Notes.date(entry.when), entry.build, entry.who], _italic, 17, QUIET)
+	var facts: PackedStringArray = [entry.version, Repo.Notes.date(entry.when)]
+	if not str(entry.who).is_empty():
+		facts.append(entry.who)
+	_write("  \u00b7  ".join(facts) + "\n", _italic, 17, QUIET)
 	if is_open:
 		for kind: String in sections:
 			_write("\n", _regular, 6, color)
@@ -431,11 +461,11 @@ func _memory_path() -> String:
 ## Changes here that came after the launcher was last closed. Called on the thread.
 func _since_read() -> PackedStringArray:
 	var last: String = _memory.get_value("notes", repo.root, "")
-	return PackedStringArray() if last.is_empty() else repo.between(last, "HEAD")
+	return PackedStringArray() if last.is_empty() else repo.since(last)
 
 
 func _remember_read() -> void:
-	if _entries.is_empty():
+	if _entries.is_empty() or str(repo.head()).is_empty():
 		return
 	_memory.set_value("notes", repo.root, repo.head())
 	_memory.save(_memory_path())
@@ -452,8 +482,8 @@ func _fit_window() -> void:
 	get_window().position = screen.position + (screen.size - get_window().size) / 2
 	# Past the window node, which adds "(DEBUG)"
 	DisplayServer.window_set_title.call_deferred("Hearth & Haze")
-	var icon: Image = Image.load_from_file(ProjectSettings.globalize_path("res://icon.png"))
-	if icon:
+	var icon: Image = Image.new()
+	if icon.load_png_from_buffer(FileAccess.get_file_as_bytes("res://icon.png")) == OK:
 		DisplayServer.set_icon(icon)
 
 
@@ -468,8 +498,8 @@ func _build() -> void:
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	_backdrop.mouse_filter = MOUSE_FILTER_IGNORE
-	var picture: Image = Image.load_from_file(ProjectSettings.globalize_path("res://pictures/%s.jpg" % _time_of_day()))
-	if picture:
+	var picture: Image = Image.new()
+	if picture.load_jpg_from_buffer(FileAccess.get_file_as_bytes("res://pictures/%s.jpg" % _time_of_day())) == OK:
 		picture.generate_mipmaps()
 		_backdrop.texture = ImageTexture.create_from_image(picture)
 	_backdrop.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -517,10 +547,10 @@ func _build() -> void:
 	_main_button.add_theme_stylebox_override("pressed", _box(BRASS, AMBER, 2, 14))
 	_main_button.add_theme_stylebox_override("disabled", _box(Color(0.55, 0.45, 0.42), Color(0.62, 0.52, 0.5), 2, 14))
 	_main_button.pressed.connect(func() -> void:
-		if _main_button.text == "Update":
-			update()
+		if _main_button.text == "Play":
+			play()
 		else:
-			play())
+			update())
 	_bar = ProgressBar.new()
 	_bar.position = Vector2(MARGIN, 622)
 	_bar.size = Vector2(COLUMN - 40, 28)
@@ -630,7 +660,9 @@ func _material(path: String) -> ShaderMaterial:
 
 func _load_font(file: String) -> FontFile:
 	var font: FontFile = FontFile.new()
-	font.load_dynamic_font(ProjectSettings.globalize_path("res://").path_join("../assets/fonts/im_fell_english").simplify_path().path_join(file))
+	# The public launcher carries them along, see dev/publiclauncher.sh.
+	font.data = FileAccess.get_file_as_bytes("res://fonts/" + file if FileAccess.file_exists("res://fonts/" + file)
+			else ProjectSettings.globalize_path("res://").path_join("../assets/fonts/im_fell_english").simplify_path().path_join(file))
 	return font
 
 
@@ -642,7 +674,8 @@ func _time_of_day() -> String:
 
 
 func _own_arguments() -> PackedStringArray:
-	var arguments: PackedStringArray = ["--path", ProjectSettings.globalize_path("res://").trim_suffix("/")]
+	var arguments: PackedStringArray = [] if OS.has_feature("template") \
+			else ["--path", ProjectSettings.globalize_path("res://").trim_suffix("/")]
 	if not OS.get_cmdline_user_args().is_empty():
 		arguments.append("--")
 		arguments.append_array(OS.get_cmdline_user_args())
