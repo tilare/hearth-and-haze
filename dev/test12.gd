@@ -321,7 +321,7 @@ func t_slim() -> void:
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture, or somebody looks into the jar
 		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 10700000, "%.1f million triangles" % (tris/1e6))
+	ok(tris < 10700000, "%.2f million triangles" % (tris/1e6))
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
 	ok(club < 4600000, "%.2f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")
@@ -434,13 +434,17 @@ func t_notes() -> void:
 	var W = main.get_node("TripRoom/Ripples"); await secs(1.5); ok(W._age > 1.3, "no rings from the music"); E.note_played.emit(2, V3(1,1,1)); await secs(.1); ok(W._age < .5, "but from the lute"); W._age = 9.0; E.stepped.emit(V3(0,0,1)); await secs(.1); ok(W._age < .5, "and from steps")
 	R._deck.interact(); await secs(18.0); ok(M.count() == 0, "silence: the last one is gone, %d" % M.count()); T._finish(); await secs(1.0); ok(not M.visible, "over")
 func t_tower() -> void:
-	# every stone on the inside wall lies flat on its side of the wall and reaches into it
-	var stones := 0; var bad := 0; var data = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://dev/props36/in_walls.json")))
-	for key in data:
-		for i in range(0, data[key].size(), 12):
-			var r = data[key].slice(i, i+12); var o := V3(r[3],r[7],r[11]); var z := V3(r[2],r[6],r[10]); var side := floorf(atan2(o.x,-o.z)/deg_to_rad(15)); var g := (side+.5)*deg_to_rad(15); var n := V3(sin(g),0,-cos(g)); stones += 1
-			if absf(z.normalized().dot(n)) < .9995 or o.dot(n)+z.length()*.575 < 5.5*cos(deg_to_rad(7.5)): bad += 1; print("LOOSE ", key, " ", o)
-	ok(stones > 200 and bad == 0, "%d stones, %d loose" % [stones, bad])
+	# plaster and stones leave every opening free, reach no further into the room than what hangs there, and the runes lie on the arch
+	var room = main.get_node("TowerRoom"); var walls: Array = room.get_node("Plaster").get_children() + room.get_node("WallStones").get_children(); ok(walls.size() == 16, "walls in eighths"); walls += [room.get_node("WindowStones"), room.get_node("Structure/ArchStone")]
+	var least := 9.0; for w in walls.slice(0, 16): for i in w.mesh.get_surface_count(): for v in w.mesh.surface_get_arrays(i)[0]: least = minf(least, Vector2(v.x, v.z).length())
+	ok(least > 5.385, "the wall reaches in to %.3f" % least)
+	var solid := walls.map(func(w): return w.mesh.generate_triangle_mesh())
+	var free := func(a: Vector3, b: Vector3) -> bool: return solid.all(func(m): return m.intersect_segment(a, b).is_empty())
+	var at := func(deg: float, r: float, y: float) -> Vector3: return V3(sin(deg_to_rad(deg))*r, y, -cos(deg_to_rad(deg))*r)
+	for q in [[0.0,.1],[0.0,3.3],[9.0,1.5],[-9.0,1.5],[45.0,1.2],[45.0,2.7],[39.0,2.0],[315.0,.6],[315.0,2.7],[187.5,1.5],[277.5,.1],[90.0,.7],[273.83,.1],[281.17,.1],[207.8,3.02],[302.2,3.02],[77.21,1.68],[102.79,1.68]]: ok(free.call(at.call(q[0],5.0,q[1]), at.call(q[0],5.49,q[1])), "nothing in the opening at %s" % [q])
+	var stone = solid[17]; var ward = main.find_child("ArchWard",true,false); var off := 0
+	for r in ward.get_node("Runes").get_children(): var p: Vector3 = r.global_position; var h = stone.intersect_segment(p+V3(0,0,.1), p-V3(0,0,.1)); off += int(h.is_empty() or h.position.z > p.z-.004 or h.position.z < p.z-.05)
+	ok(off == 0, "every rune lies on its stone (%d do not)" % off)
 	var O = main.get_node("TowerRoom/Outside"); var seen := []
 	for p in [V3(0,.02,0), V3(0,.02,-7.4), V3(-4.7,.02,-5.6)]: pl.global_position = p; await secs(.3); seen.append(O.far.visible)
 	ok(seen == [false,true,true], "the outside is drawn only outside: %s" % [seen])

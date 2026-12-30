@@ -20,7 +20,8 @@ func globe42(_a) -> void:
 	for d in lib(): if d.kind == 2: for n in d.most: g._add(d, V(randf()*.3-.15,randf()*.3-.1,randf()*.3-.1))
 	await secs(7); await cam33(g.to_global(V(.55,1.25,1.15)),g.to_global(V(0,.98,0)),46,"d_globe1"); await cam33(g.to_global(V(1.1,1.5,1.7)),g.to_global(V(-.1,.95,0)),50,"d_globe2")
 func smoke42(_a) -> void:
-	await calm("night","clear"); var L = load("res://smoke/smoke_library.tres"); print("SHAPES ", L.shapes.map(func(s): return s.id))
+	await calm("sunset","clear"); var m = pl.get_node("Head/Camera/Mouth"); m.unlock_all(); C.speed = 0; var s = m.blow(m.library.find("ship"), 1.0, Color("e8dcc8"), Transform3D(Basis.looking_at(V(-1.2,.12,-3)), V(.9,1.5,1.4))); await secs(2.6)
+	var o: Vector3 = s.global_position; print("SHIP ", o); await cam33(o+V(.5,-.15,2.2), o+V(.1,.12,0), 60, "d_smoke1"); await cam33(o+V(-1.9,-.1,1.3), o+V(0,.1,0), 62, "d_smoke2"); await cam33(o+V(1.7,-.2,1.6), o+V(0,.12,0), 62, "d_smoke3")
 func banner42(_a) -> void:
 	await sky("sunset","clear"); await secs(.5); var o = main.get_node("Opening"); o.begin(); o.get_node("Ask").hide(); o.get_node("Line").text = o.FIRST_LINE; await secs(6); await snap("d_banner")
 func toad42(_a) -> void:

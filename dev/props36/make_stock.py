@@ -1,4 +1,4 @@
-# What used to be stock models, and the hearth and the horn.
+# What used to be stock models, and the horn. The hearth is in make_stonework.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def lay(p,R=None,at=(0,0,0)):
@@ -67,48 +67,6 @@ def dish(T,at,k=1.0,m='brass'):
 def candles():
     T=Hero('candle_tall'); dish(T,(0,.002,0)); T.put('brass',shell([(.0190,.004),(.0235,.005),(.0240,.012),(.0225,.022),(.0245,.026),(.0205,.026)],16,32)); T.put('brass',rope([(.043,.010,0),(.060,.018,0),(.062,.034,0),(.046,.036,0),(.040,.020,0)],.0028,16)); wax(T,(0,.006,0),.0195,.236,1); place('props/fireplace','Visual/Candle2','candle_tall',stay=True)
     T=Hero('candle_short'); dish(T,(0,.002,0)); T.put('brass',shell([(.0230,.004),(.0275,.005),(.0280,.012),(.0265,.018),(.0285,.022),(.0245,.022)],16,32)); T.put('brass',rope([(.043,.010,0),(.060,.018,0),(.062,.034,0),(.046,.036,0),(.040,.020,0)],.0028,16)); wax(T,(0,.006,0),.0235,.115,5); place('props/fireplace','Visual/Candle1','candle_short',stay=True)
-def hearth():
-    T=Hero('hearth',group='hearth'); rng=np.random.default_rng(5); mats=['stone','stone_dark','stone','stone_light']; sd=0
-    ys=[(0,.335),(.345,.683),(.693,1.030),(1.040,1.375)]
-    for sx in(-1,1):
-        for k,(a,b) in enumerate(ys):
-            W=.53 if k%2 else .49; D=.92 if k%2 else .87; x0=sx*1.0-W/2; cut=[.62,.40,.55,.45][k]*(1 if sx>0 else .9); parts=[(0,cut),(cut,1)] if k!=2 else [(0,1)]
-            for i,(u,w) in enumerate(parts): sd+=1; T.put(mats[(k+i+(sx>0))%4 if k<4 else 0],stone(((w-u)*W-.008,b-a-.006,D),sd,9,.34),(x0+(u+w)/2*W,(a+b)/2,-.45+(.005 if k%2 else 0)),tint=rng.uniform(.85,1.15))
-        T.put('soot',block((.36,1.36,.74),.2),(sx*1.0,.69,-.455))      # well inside the stones, whose faces are uneven
-    # the inside: bricks black with soot
-    for r in range(6):
-        for c in range(-1,6):
-            # from cheek to cheek and not into them
-            w=.27; x=-.765+c*w+(w/2 if r%2 else 0); L=min(x+w,.765)-max(x,-.765); x=max(x,-.765)
-            if L>.06: sd+=1; T.put('soot',stone((L-.012,.215,.10),sd,4,.45),(x+L/2,.19+r*.222,-.845),tint=1.5+.6*rng.uniform(-1,1))
-    T.put('ink',block((1.6,1.4,.06),.2),(0,.70,-.90))
-    # hearthstones underfoot, level on top
-    for i,(x,w) in enumerate([(-.80,.80),(0,.78),(.80,.80)]): sd+=1; q=stone((w-.012,.070,.52),sd,9,.55,.45); q.v[:,1]=np.minimum(q.v[:,1],.0335); T.put('stone_light',q,(x,.0262,.24),tint=[.95,1.06,.98][i])
-    T.put('stone_dark',block((1.5,.08,.75),.8),(0,.04,-.45))
-    # a mantel from one old beam, on two carved stones
-    def beam(q): return q
-    q=rounded(V(0,0,0),[V(1,0,0),V(0,1,0),V(0,0,1)],[2.70,.165,1.02],1.4); T.put('wood_dark',q,(0,1.4975,-.42),tint=lambda p:1+.12*wave(p,3)); T.put('wood',block((2.56,.040,.975),1.3),(0,1.400,-.425)); 
-    for i in range(9): x=-1.12+.28*i; T.put('wood_light',plate(star(.030,8,.45) if i%2==0 else crescent(.027),.006,.0014),(x,1.492,.0895))
-    for s in(-1,1): T.put('stone_light',lathe([(0,.0),(.050,.004),(.078,.05),(.070,.11),(.090,.16),(0,.16)],0,8) if False else stone((.30,.150,.16),70+s,9,.6),(s*1.0,1.315,.035))
-    # chimney breast: plaster between hewn corner stones, a cornice, and the narrower flue
-    T.put('stone',block((2.04,1.22,.70),.6),(0,2.18,-.505),tint=lambda p:1+.10*wave(p,2.6))
-    for s in(-1,1):
-        for k in range(5): sd+=1; h=.232; w=.30 if k%2 else .20; T.put(mats[(k*2+(s>0))%4],stone((w,h-.008,.30),sd,8,.36),(s*(1.055-w/2),1.70+k*.238,-.265),tint=rng.uniform(.88,1.12))
-    x=-1.10
-    for w in(.42,.52,.36,.50,.40): sd+=1; T.put('stone_light',stone((w-.008,.125,.84),sd,8,.42,.7),(x+w/2,2.835,-.49)); x+=w
-    T.put('stone_dark',block((1.66,1.62,.60),.8),(0,3.66,-.54),tint=lambda p:1+.12*wave(p,2.2))
-    for s in(-1,1):
-        for k in range(6): sd+=1; w=.27 if k%2 else .18; T.put(mats[(k+(s>0))%4],stone((w,.232,.25),sd,7,.36),(s*(.865-w/2),3.02+k*.24,-.345),tint=rng.uniform(.85,1.1))
-    # firewood on iron dogs
-    def log(c,L,r,yaw,pitch,seed):
-        R=rot(0,yaw,0)@rot(0,0,pitch)@rot(0,0,90); knots=np.random.default_rng(seed)
-        def bark(q,g): n=wave(np.stack([q[:,0]*30,q[:,1]*6,q[:,2]*30],1),1,seed); k=1+.05*n+.045*np.sin(g*11+3*np.sin(q[:,1]*9+seed)); return np.stack([q[:,0]*k+.012*np.sin(q[:,1]*5+seed),q[:,1],q[:,2]*k],1)
-        T.put('wood_dark',lathe([(r*.86,-L/2),(r,-L/2+.012)]+[(r*(1+.04*math.sin(i*1.7+seed)),-L/2+.012+(L-.024)*i/18) for i in range(1,18)]+[(r,L/2-.012),(r*.86,L/2)],0,44,bark),c,R,tint=lambda p:np.outer(1-.25*np.exp(-(p[:,1]/(L*.22))**2)+.25*wave(p,40),(1.05,1,.95)))
-        for s in(-1,1): T.put('wood_light',lathe([(0,.0035),(r*.18,.0040),(r*.22,.0028),(r*.42,.0040),(r*.46,.0028),(r*.64,.0040),(r*.68,.0028),(r*.84,.0036),(r*.88,0)],0,36),V(*c)+R@V(.012*math.sin(s*L/2*5+seed),s*L/2,0),R@(np.eye(3) if s>0 else rot(180,0,0)),tint=lambda p:np.outer(1-.35*(np.sin(np.hypot(p[:,0],p[:,2])/r*22)>.3),(1,.95,.85)))
-        T.put('wood_dark',lathe([(0,.03),(.016,.028),(.020,.0),(.022,-.02)],0,14),V(*c)+R@V(r*.85,L*.18,r*.3),R@rot(60,0,-70)) 
-    log((-.119,.165,-.330),.84,.078,8,0,1); log((.14,.165,-.510),.82,.078,-13,0,2); log((.004,.305,-.431),.76,.078,28,3,3)
-    for s in(-1,1): x=s*.36; T.put('iron',rope([(x,.098,-.70),(x,.105,-.40),(x,.100,-.150),(x,.150,-.120)],.013,14)); T.put('iron',rope([(x-.07,.082,-.115),(x-.03,.115,-.118),(x,.135,-.120),(x+.03,.115,-.118),(x+.07,.082,-.115)],.012,16)); T.put('iron',rope([(x,.12,-.12),(x,.33,-.118)],.012)); T.put('brass',lathe([(0,0),(.016,.004),(.012,.016),(.028,.036),(.030,.052),(.018,.072),(.007,.086),(0,.092)],28,24),(x,.325,-.118)); T.put('iron',hoop(.0135,.005,18),(x,.225,-.119))
-    place('props/fireplace','Visual/Part','hearth',['Visual/Part%d'%i for i in range(2,18)])
 # ---------------- the horn of the record player, open like a flower
 def horn():
     T=Hero('horn',group='horn'); P=spline([(-.04,.935,-.130),(-.04,1.02,-.135),(-.04,1.14,-.150),(-.04,1.26,-.165),(-.04,1.36,-.145),(-.04,1.43,-.085),(-.04,1.470,-.005),(-.04,1.493,.090),(-.04,1.507,.180),(-.04,1.513,.225)],54); n=len(P); seg=96; g=np.arange(seg)/seg*TAU; X=V(1,0,0)
@@ -132,5 +90,5 @@ def geode():
     for i in range(15):
         a=i*2.4; r=.027*math.sqrt(i/15); h=rng.uniform(.016,.030)*(1.25-r*18); w=rng.uniform(.0045,.0070); p=lathe([(w*.9,0),(w,.2*h),(w*.92,.62*h),(w*.35,.95*h),(0,h)],0,6); o=rot(-14,-18,0); T.put('teal_glow' if i%3 else 'lilac',p,V(.24,.070,.145)+o@V(math.sin(a)*r,math.cos(a)*r,-.012+r*.35),o@rot(90,0,0)@rot(math.cos(a)*-22*r/.027,0,math.sin(a)*22*r/.027),tint=rng.uniform(.7,1.2))
     place('props/trinket_shelf','Visual/Crystal','geode')
-for f in(geode,mug,papers,candles,hearth,horn): f()
+for f in(geode,mug,papers,candles,horn): f()
 finish('stock')

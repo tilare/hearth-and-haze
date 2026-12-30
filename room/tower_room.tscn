@@ -1,10 +1,27 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_0.res" id="made_wall_plaster_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_1.res" id="made_wall_plaster_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_2.res" id="made_wall_plaster_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_3.res" id="made_wall_plaster_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_4.res" id="made_wall_plaster_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_5.res" id="made_wall_plaster_5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_6.res" id="made_wall_plaster_6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_7.res" id="made_wall_plaster_7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_0.res" id="made_wall_stones_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_3.res" id="made_wall_stones_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_4.res" id="made_wall_stones_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_5.res" id="made_wall_stones_5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_6.res" id="made_wall_stones_6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_7.res" id="made_wall_stones_7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/arch_stones.res" id="made_arch_stones"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_stones.res" id="made_window_stones"]
+[ext_resource type="Material" path="res://materials/plaster.tres" id="plaster_98"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche_sky.res" id="made_orb_niche_sky"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche.res" id="made_orb_niche"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ceiling_boards.res" id="made_ceiling_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_inside.res" id="made_dormer_inside"]
@@ -22,27 +39,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/scroll_2.res" id="made_scroll_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/books_long.res" id="made_books_long"]
 [ext_resource type="PackedScene" path="res://props/hot_tub.tscn" id="hottub_39"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/060.res" id="round_060"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/061.res" id="round_061"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/062.res" id="round_062"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/063.res" id="round_063"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/064.res" id="round_064"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/065.res" id="round_065"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/066.res" id="round_066"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/067.res" id="round_067"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/068.res" id="round_068"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/069.res" id="round_069"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/070.res" id="round_070"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/071.res" id="round_071"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/072.res" id="round_072"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/073.res" id="round_073"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/074.res" id="round_074"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/075.res" id="round_075"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/076.res" id="round_076"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/077.res" id="round_077"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/078.res" id="round_078"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/079.res" id="round_079"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/080.res" id="round_080"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/095.res" id="round_095"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/108.res" id="round_108"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__tower_room/109.res" id="round_109"]
@@ -83,7 +79,6 @@
 [ext_resource type="Material" path="res://materials/plum_dark.tres" id="3_38gr4"]
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="4_qaqvu"]
 [ext_resource type="Material" path="res://materials/floor_wood.tres" id="5_4604h"]
-[ext_resource type="Material" path="res://materials/stone_dark.tres" id="6_jo22s"]
 [ext_resource type="Material" path="res://materials/glass.tres" id="8_qnil1"]
 [ext_resource type="Shader" path="res://materials/frost.gdshader" id="9_38gr4"]
 [ext_resource type="Script" path="res://room/window_frost.gd" id="10_qaqvu"]
@@ -186,19 +181,19 @@ radius = 5.5
 height = 4.4
 sides = 24
 smooth_faces = false
-material = ExtResource("1_564vm")
+material = ExtResource("plaster_98")
 
 [node name="ArchCut" type="CSGBox3D" parent="Shell" unique_id=999067981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -5.8)
 operation = 2
-size = Vector3(2.4, 2.2, 2)
+size = Vector3(2.44, 2.2, 2)
 material = ExtResource("2_pucur")
 
 [node name="ArchTop" type="CSGCylinder3D" parent="Shell" unique_id=2116279813]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.2, -5.8)
 operation = 2
-radius = 1.2
-sides = 16
+radius = 1.22
+sides = 40
 smooth_faces = false
 material = ExtResource("2_pucur")
 
@@ -610,109 +605,8 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 4.58, 0)
 mesh = ExtResource("made_beam_high")
 
 [node name="ArchStone" type="MeshInstance3D" parent="Structure" unique_id=812892557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 2.2, -5.36)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_060")
-
-[node name="ArchStone2" type="MeshInstance3D" parent="Structure" unique_id=1656817982]
-transform = Transform3D(0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0, 0, 1, 1.2564762, 2.7204494, -5.36)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_061")
-
-[node name="ArchStone3" type="MeshInstance3D" parent="Structure" unique_id=2089446572]
-transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.9616652, 3.1616652, -5.36)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_062")
-
-[node name="ArchStone4" type="MeshInstance3D" parent="Structure" unique_id=436484532]
-transform = Transform3D(0.38268343, -0.9238795, 0, 0.9238795, 0.38268343, 0, 0, 0, 1, 0.52044946, 3.4564762, -5.36)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_063")
-
-[node name="ArchStone5" type="MeshInstance3D" parent="Structure" unique_id=1006699590]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 8.327323e-17, 3.56, -5.36)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_064")
-
-[node name="ArchStone6" type="MeshInstance3D" parent="Structure" unique_id=147401661]
-transform = Transform3D(-0.3826834, -0.92387956, 0, 0.92387956, -0.3826834, 0, 0, 0, 1, -0.52044946, 3.4564762, -5.36)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_065")
-
-[node name="ArchStone7" type="MeshInstance3D" parent="Structure" unique_id=1570551676]
-transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, -0.9616652, 3.1616652, -5.36)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_066")
-
-[node name="ArchStone8" type="MeshInstance3D" parent="Structure" unique_id=1672048688]
-transform = Transform3D(-0.9238795, -0.3826835, 0, 0.3826835, -0.9238795, 0, 0, 0, 1, -1.2564762, 2.7204494, -5.36)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_067")
-
-[node name="ArchStone9" type="MeshInstance3D" parent="Structure" unique_id=1819759578]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.36, 2.2, -5.36)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_068")
-
-[node name="ArchStone10" type="MeshInstance3D" parent="Structure" unique_id=939486928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 0.18, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_069")
-
-[node name="ArchStone11" type="MeshInstance3D" parent="Structure" unique_id=793763856]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 0.54, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_070")
-
-[node name="ArchStone12" type="MeshInstance3D" parent="Structure" unique_id=780680544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 0.9, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_071")
-
-[node name="ArchStone13" type="MeshInstance3D" parent="Structure" unique_id=373972545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.26, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_072")
-
-[node name="ArchStone14" type="MeshInstance3D" parent="Structure" unique_id=530770050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.62, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_073")
-
-[node name="ArchStone15" type="MeshInstance3D" parent="Structure" unique_id=1424237906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 1.98, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_074")
-
-[node name="ArchStone16" type="MeshInstance3D" parent="Structure" unique_id=386404296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.18, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_075")
-
-[node name="ArchStone17" type="MeshInstance3D" parent="Structure" unique_id=86204903]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.54, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_076")
-
-[node name="ArchStone18" type="MeshInstance3D" parent="Structure" unique_id=1537263726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.9, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_077")
-
-[node name="ArchStone19" type="MeshInstance3D" parent="Structure" unique_id=957179172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.26, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_078")
-
-[node name="ArchStone20" type="MeshInstance3D" parent="Structure" unique_id=724137506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.62, -5.34)
-material_override = ExtResource("6_jo22s")
-mesh = ExtResource("round_079")
-
-[node name="ArchStone21" type="MeshInstance3D" parent="Structure" unique_id=259919762]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 1.98, -5.34)
-material_override = ExtResource("2_pucur")
-mesh = ExtResource("round_080")
+cast_shadow = 0
+mesh = ExtResource("made_arch_stones")
 
 [node name="Window" type="Node3D" parent="." unique_id=353568007]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.22850, 1.95, -4.22850)
@@ -782,11 +676,77 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_ymb8j")
 script = ExtResource("12_qnil1")
 
-[node name="WallStones1" type="MeshInstance3D" parent="." unique_id=1635486374]
+[node name="WallStones" type="Node3D" parent="."]
+
+[node name="S1" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_0")
+
+[node name="S2" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
 mesh = ExtResource("made_wall_stones_1")
 
-[node name="WallStones2" type="MeshInstance3D" parent="." unique_id=50004044]
+[node name="S3" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
 mesh = ExtResource("made_wall_stones_2")
+
+[node name="S4" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_3")
+
+[node name="S5" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_4")
+
+[node name="S6" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_5")
+
+[node name="S7" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_6")
+
+[node name="S8" type="MeshInstance3D" parent="WallStones"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_stones_7")
+
+[node name="Plaster" type="Node3D" parent="."]
+
+[node name="P1" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_0")
+
+[node name="P2" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_1")
+
+[node name="P3" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_2")
+
+[node name="P4" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_3")
+
+[node name="P5" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_4")
+
+[node name="P6" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_5")
+
+[node name="P7" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_6")
+
+[node name="P8" type="MeshInstance3D" parent="Plaster"]
+cast_shadow = 0
+mesh = ExtResource("made_wall_plaster_7")
+
+[node name="WindowStones" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("made_window_stones")
 
 [node name="Decor" type="Node3D" parent="." unique_id=2142020345]
 

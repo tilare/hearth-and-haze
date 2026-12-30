@@ -25,16 +25,6 @@ def floor():
                     if (x+u)**2+zz*zz<5.35**2: T.put('iron',lathe([(0,.0012),(.0042,.0009),(.0055,-.0010)],0,8),(x+u+rng.uniform(-.004,.004),.0030+lift+cup*.6,zz))
     T.put('ink',lathe([(0,-.014),(5.56,-.014),(5.56,-.018),(0,-.018)],0,48))
     place('room/tower_room','Structure/Seam','floor_boards',['Structure/Seam%d'%i for i in range(2,22)])
-def walls():
-    W=json.load(open(os.path.join(D,'in_walls.json')))
-    for key,mat in(('1','stone_dark'),('2','stone_light')):
-        T=Hero('wall_stones_'+key,group='walls'); a=np.array(W[key]).reshape(-1,12); rng=np.random.default_rng(int(key))
-        for i,m in enumerate(a):
-            B=m.reshape(3,4)[:,:3]; o=m.reshape(3,4)[:,3]; s=np.linalg.norm(B,axis=0); R=B/s
-            if np.linalg.det(R)<0: R[:,0]=-R[:,0]
-            if (R[:,2]*o)[[0,2]].sum()>0: R[:,2]=-R[:,2]; R[:,0]=-R[:,0]
-            q=stone((s[0]*.985,s[1]*.97,s[2]*1.15),i+int(key)*500,6,.62,.9,back=False); T.put(mat,q,o,R,tint=np.array([1,1,1])*rng.uniform(.84,1.18))
-        place('room/tower_room','WallStones'+key,'wall_stones_'+key)
 def rug():
     T=Hero('rug'); rs=[0]+list(np.linspace(.07,1.93,28))+[1.965,1.985,1.995]; hs=[.0]*29+[-.0005,-.003,-.007]; g=np.arange(120)/120*TAU; T.put('plum',grid([V(0,0,0)[None]]+[np.stack([np.sin(g)*r*(1+.0035*np.sin(g*7)),np.full(120,h),np.cos(g)*r*(1+.0035*np.sin(g*7))],1) for r,h in zip(rs[1:],hs[1:])],False,None,V(0,1,0)))
     place('room/tower_room','Decor/Rug','rug',keep=True,stay=True)
@@ -88,5 +78,5 @@ def hill():
     def w(q,g): r=np.hypot(q[:,0],q[:,2]); k=1+sm(28,40,r)*(.05*np.sin(g*3+1)+.035*np.sin(g*7+2)); return np.stack([q[:,0]*k,q[:,1]+sm(30,38,r)*.5*np.sin(g*5),q[:,2]*k],1)
     T.put('valley',lathe(P[::-1],40,72,w),tint=lambda p:1+.10*wave(p,.16)+.06*wave(p,.5)); place('room/environment','Landscape/Village/Hill','village_hill',stay=True)
 caps()
-for f in [x for x in (floor,walls,rug,mountains,trees,hill) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,rug,mountains,trees,hill) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')

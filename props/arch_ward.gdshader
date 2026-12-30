@@ -9,8 +9,8 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 const int RIPPLES = 12;
 const float HALF_WIDTH = 1.2;
 const float SPRING = 2.2;
-/// The arch is cut with straight sides, a little inside the full circle.
-const float CROWN = 1.185;
+/// The stones of the arch lean in a little between their joints.
+const float CROWN = 1.197;
 const float RIPPLE_SPEED = 0.85;
 const float RIPPLE_SECONDS = 2.6;
 const float ALL = 4.2;

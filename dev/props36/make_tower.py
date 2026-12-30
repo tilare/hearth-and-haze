@@ -3,6 +3,7 @@
 # Places along the wall: x in meters clockwise from north, y up, z out of the wall. bow() bends them around the tower.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sdf import *
+from masonry import *
 exec(open(os.path.join(D,'dye.py'),encoding='utf8').read())
 rng=np.random.default_rng(61); R=6.10; WIN=math.pi/4*R
 def polar(a,r,y=0): a=math.radians(a); return V(math.sin(a)*r,y,-math.cos(a)*r)
@@ -12,6 +13,10 @@ def bow(p,r=R,x0=0.):
     # clockwise seen from above and outward make a mirrored frame: the triangles turn around
     q=p.v; g=(q[:,0]+x0)/R; rr=(r(q[:,1]) if callable(r) else r)+q[:,2]; c,s=np.cos(g),np.sin(g); turn=lambda d:np.stack([d[:,0]*c+d[:,2]*s,d[:,1],d[:,0]*s-d[:,2]*c],1)
     ax=turn(np.tile(np.asarray(p.axis,float),(len(q),1)))[0]; return Piece(np.stack([s*rr,q[:,1],-c*rr],1),turn(p.n),p.f[:,::-1],p.wear,ax,p.kind)
+SEED=[0]
+def hue(m,k=1.,moss=0.):
+    # a stone's own color, see rock() in masonry.py
+    SEED[0]+=1; return by(m,rock(SEED[0]+4000,k*rng.uniform(.90,1.10)*(.88 if m=='stone_dark' else 1),moss))
 def tone(k=.12,c=(1,.98,.95)): return np.array(c)*(1+rng.uniform(-k,k))
 def holes(y0,y1):
     # what a course of stones leaves open, as (from, to) along the wall
@@ -27,7 +32,7 @@ def course(put,y0,y1,L,free,seed,wide=(.46,.92),n=4,deep=.17,z=.0):
         x=max(x,b)
     for a,b in edges:
         m=max(1,round((b-a)/rng.uniform(.60,.72))); w=rng.uniform(*wide,m); w*=(b-a)/w.sum(); u=a
-        for i in range(m): put(moved(stone((w[i]-.014,y1-y0-.013,deep),int(seed+i*7),n,.42,.75,back=False),(u+w[i]/2,(y0+y1)/2,z+rng.uniform(-.010,.018)))); u+=w[i]
+        for i in range(m): put(moved(hewn((w[i]-.014,y1-y0-.013,deep),int(seed+i*7),n,.32,.9,back=False),(u+w[i]/2,(y0+y1)/2,z+rng.uniform(-.010,.018)))); u+=w[i]
 MATS=['stone','stone','stone_light','stone_dark','stone','stone_light']
 QUARTER=['n','e','s','w']
 def wall():
@@ -35,28 +40,30 @@ def wall():
     while ys[-1]<3.55: ys.append(ys[-1]+rng.uniform(.28,.41))
     ys[-1]=3.70; L=math.pi*R
     def put(p):
-        x=p.v[:,0].mean()/R; k=int(round(x/(math.pi/2)))%4; y=p.v[:,1].mean(); warm=1+.10*math.sin(x*3+1)*math.sin(y*1.3); H[k].put(MATS[int(rng.integers(6))],bow(p),tint=np.outer(np.ones(len(p.v)),tone(.13))*warm*(1-.16*sm(.5,-.6,p.v[:,1]))[:,None])
+        x=p.v[:,0].mean()/R; k=int(round(x/(math.pi/2)))%4; y=p.v[:,1].mean(); m=MATS[int(rng.integers(6))]
+        # cool and even, a little darker toward the foot, moss only low down and where the sun does not come
+        H[k].put(m,bow(p),tint=hue(m,1-.14*float(sm(.5,-.6,y)),.75*float(sm(1.3,-.3,y+.9*math.sin(x*2.3+1)))))
     for i,(a,b) in enumerate(zip(ys[:-1],ys[1:])): course(put,a,b,L,holes(a,b),i*131)
     # above the balcony the wall goes on up to its roof
     w=1.20+.33
     for a,b in((3.70,3.98),): course(put,a,b,3.35,[],991)
     for q,h in zip(QUARTER,H): place('room/tower_outside','Far/Wall'+q.upper(),h.name)
 def frames():
-    T=Hero('tower_frames',group='frames'); bput=lambda m,p,x0=0.,t=None:T.put(m,bow(p,R,x0),tint=tone() if t is None else t)
+    T=Hero('tower_frames',group='frames'); bput=lambda m,p,x0=0.,t=None:T.put(m,bow(p,R,x0),tint=hue(m,1.03) if t is None else t)
     # around the arch: long and short stones by turns, then a ring of wedges with a star on the middle one
     ys=np.linspace(0.0,2.2,7)
     for s in(-1,1):
-        for i,(a,b) in enumerate(zip(ys[:-1],ys[1:])): w=.33 if i%2==0 else .25; bput(['stone_light','stone'][i%2],moved(stone((w,b-a-.012,.27),i*3+s+9,6,.40,.6),(s*(1.205+w/2),(a+b)/2,.005)))
+        for i,(a,b) in enumerate(zip(ys[:-1],ys[1:])): w=.33 if i%2==0 else .25; bput(['stone_light','stone'][i%2],moved(hewn((w,b-a-.012,.27),i*3+s+9,9,.28,.7),(s*(1.205+w/2),(a+b)/2,.005)))
     n=11
     for i in range(n):
-        a=(i+.5)/n*math.pi; key=i==n//2; h=.33+.07*key; p=stone((math.pi*(1.2+h/2)/n-.012,h,.27+.05*key),i+40,6,.40,.6); u=1+(p.v[:,1]/h)*(.26); p.v[:,0]*=u; bput('stone_light' if i%2==0 else 'stone',moved(p,(math.cos(a)*(1.205+h/2),2.2+math.sin(a)*(1.205+h/2),.005+.02*key),(0,0,math.degrees(a)-90)))
+        a=(i+.5)/n*math.pi; key=i==n//2; h=.33+.07*key; p=hewn((math.pi*(1.2+h/2)/n-.012,h,.27+.05*key),i+40,9,.28,.7); u=1+(p.v[:,1]/h)*(.26); p.v[:,0]*=u; bput('stone_light' if i%2==0 else 'stone',moved(p,(math.cos(a)*(1.205+h/2),2.2+math.sin(a)*(1.205+h/2),.005+.02*key),(0,0,math.degrees(a)-90)))
     for s in(-1,1):
         x0=s*WIN
         for t in(-1,1):
             q=np.linspace(1.10,2.80,6)
-            for i,(a,b) in enumerate(zip(q[:-1],q[1:])): w=.28 if i%2==0 else .20; bput(['stone_light','stone'][i%2],moved(stone((w,b-a-.012,.25),i*5+t+60,6,.40,.6),(t*(.755+w/2),(a+b)/2,.0)),x0)
-        for i in range(5): w=.415; p=stone((w-.012,.30+.05*(i==2),.27),i+80,6,.40,.6); p.v[:,0]+=p.v[:,1]*(i-2)*.16; bput('stone_light' if i%2==0 else 'stone',moved(p,((i-2)*w,2.965+.02*(i==2),.005)),x0)
-        bput('stone_light',moved(stone((2.02,.125,.42),90+s,9,.5,.4),(0,1.025,.05)),x0)
+            for i,(a,b) in enumerate(zip(q[:-1],q[1:])): w=.28 if i%2==0 else .20; bput(['stone_light','stone'][i%2],moved(hewn((w,b-a-.012,.25),i*5+t+60,8,.28,.7),(t*(.755+w/2),(a+b)/2,.0)),x0)
+        for i in range(5): w=.415; p=hewn((w-.012,.30+.05*(i==2),.27),i+80,8,.28,.7); p.v[:,0]+=p.v[:,1]*(i-2)*.16; bput('stone_light' if i%2==0 else 'stone',moved(p,((i-2)*w,2.982+.02*(i==2),.005)),x0)
+        bput('stone_light',moved(hewn((2.02,.125,.42),90+s,12,.40,.5),(0,1.025,.05)),x0)
         # shutters laid back against the wall, each with a moon cut into it
         for t in(-1,1):
             c=lin('54385e'); m='plum'; tn=c/np.maximum(alb(m),.01)
@@ -144,20 +151,20 @@ def base():
     # the room stands out over the shaft, on a ring of stone brackets
     n=44
     for i in range(n):
-        x=(i-n/2+.5)*TAU*R/n; T.put(['stone_light','stone'][i%2],bow(moved(stone((TAU*R/n-.012,.26,.52),i,5,.45,.6),(0,-.64,.0)),R,x),tint=tone())
+        x=(i-n/2+.5)*TAU*R/n; T.put(['stone_light','stone'][i%2],bow(moved(stone((TAU*R/n-.012,.26,.52),i,5,.45,.6),(0,-.64,.0)),R,x),tint=hue('stone',.97,.35))
         if i%2: 
-            for k,(d,y) in enumerate(((.42,-.90),(.27,-1.14),(.14,-1.36))): T.put('stone',bow(moved(stone((.42-.04*k,.225,.30+d),i*3+k,4,.5,.6),(0,y,-.23+d/2)),R,x),tint=tone())
+            for k,(d,y) in enumerate(((.42,-.90),(.27,-1.14),(.14,-1.36))): T.put('stone',bow(moved(stone((.42-.04*k,.225,.30+d),i*3+k,4,.5,.6),(0,y,-.23+d/2)),R,x),tint=hue('stone',.97,.35))
     # courses near the top, fewer and fewer stones further down
     y=-1.52; i=0
     while y>-60:
         h=rng.uniform(.36,.50)*(1 if y>-10 else 1.5); n=int(TAU*shaft_r(y)/(.85 if y>-10 else 1.3)); share=1 if y>-5.5 else .55 if y>-10 else .22
         for j in range(n):
             if rng.uniform()>share: continue
-            w=TAU*R/n; q=moved(stone((w*shaft_r(y)/R-.014,h-.014,.20),i,3,.42,.8,back=False),(0,y-h/2,-.01)); q.v[:,0]*=R/shaft_r(y); T.put(MATS[int(rng.integers(6))],bow(q,shaft_r,(j+.5*(i%2))*w),tint=tone(.13)); i+=1
+            w=TAU*R/n; q=moved(hewn((w*shaft_r(y)/R-.014,h-.014,.20),i,4 if y>-10 else 2,.34,.9 if y>-10 else .4,back=False),(0,y-h/2,-.01)); q.v[:,0]*=R/shaft_r(y); T.put(MATS[int(rng.integers(6))],bow(q,shaft_r,(j+.5*(i%2))*w),tint=hue('stone',.97,.5)); i+=1
         y-=h; i+=1
     for y in(-13.5,-31,-47):
         n=40
-        for j in range(n): q=moved(stone((TAU*R/n-.004,.55,.62),j+int(-y),4,.5,.6),(0,y,.0)); T.put('stone_light',bow(q,lambda yy:shaft_r(y),(j+.5)*TAU*R/n),tint=tone())
+        for j in range(n): q=moved(stone((TAU*R/n-.004,.55,.62),j+int(-y),4,.5,.6),(0,y,.0)); T.put('stone_light',bow(q,lambda yy:shaft_r(y),(j+.5)*TAU*R/n),tint=hue('stone',.97,.35))
     # windows up the stairs that nobody has ever found the door to
     for j in range(8):
         y=-5.0-5.4*j; x=(-.6+j*.62)*R*1.0; r=lambda yy,y=y:shaft_r(y)
