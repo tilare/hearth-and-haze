@@ -19,6 +19,7 @@ var _was_breathing: bool = false
 @onready var _fungus_lights: Node3D = %FungusLights
 @onready var _spores: GPUParticles3D = %Spores
 @onready var _stardust: GPUParticles3D = %Stardust
+@onready var _stardust_outside: GPUParticles3D = %StardustOutside
 @onready var _starlight: OmniLight3D = %Starlight
 
 
@@ -36,6 +37,7 @@ func _process(delta: float) -> void:
 	_breathe(Trips.amount(&"breathing"))
 	var dust: float = Trips.amount(&"stardust")
 	_show_amount(_stardust, dust)
+	_show_amount(_stardust_outside, dust)
 	_starlight.visible = dust > 0.01
 	_starlight.light_energy = dust * 1.5
 

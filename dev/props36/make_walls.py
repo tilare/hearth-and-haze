@@ -158,38 +158,6 @@ def pennants():
         tassel(0,-.619,z(0,-.62),1.25)
         for s in(-1,1): tassel(s*.207,-.424,z(s*.207,-.42),.9)
         place(F,node,name,at=hang(wall(a,3.05,5.37)))
-def planets():
-    T=Shape('planet_sun'); y=-.62; T.add('rope',cord([(0,.0,0),(.002,-.25,.001),(0,-.52,0)],.0055,30,10),twine('b5966a','7a5c3c')); T.add('rope',cord([(0,-.72,0),(0,-.94,0)],.0045,10,8),twine('b5966a','7a5c3c')); T.add('brass',lathe([(0,-.498),(.006,-.498),(.0085,-.505),(.0080,-.515),(.018,-.520),(.026,-.527),(0,-.530)],20,28),'dba844')
-    def boil(q,g): k=1+.030*(noise3(q*V(24,24,24),2)-.5)*2; return q*k[:,None]
-    T.add('amber',lathe([(math.sin(a)*.112,-math.cos(a)*.112) for a in np.linspace(0,PI,60)],0,90,boil),lambda p:mix(mix(flatc(p,'c4682a'),flatc(p,'f8c860'),sm(.30,.70,noise3(p*V(24,24,24)+3*np.stack([noise3(p*14,5),noise3(p*14,6),noise3(p*14,7)],1),2))),flatc(p,'fff0b0'),.6*sm(.62,.75,noise3(p*40,8))),(0,y,0))
-    for i in range(16):
-        g=i/16*TAU; L=.074 if i%2==0 else .048; d=V(math.cos(g),0,math.sin(g)); s=V(-math.sin(g),0,math.cos(g)); T.add('brass',sweep([V(0,y,0)+d*(.104+L*t)+s*(.0075*math.sin(t*TAU*(1 if i%2==0 else 0))) for t in np.linspace(0,1,16)],lambda t,i=i:boxy(max(.0005,.0250*(1-t)**.8),max(.0005,.0085*(1-.7*t)),12,2.4),0,(0,1,0)),'e0ab44')
-    T.add('brass',hoop(.1125,.0055,90),'c98f36',(0,y,0)); T.add('brass',lathe([(0,-.708),(.022,-.712),(.012,-.724),(.007,-.732),(0,-.733)],14,24),'dba844')
-    T.add('brass',ball(.0135,(1,1.2,1),18,12),'dba844',(0,-.945,0)); place(F,'Planets/Sun','planet_sun',stay=True)
-    def arm(T,r,y,by):
-        T.add('brass',lathe([(.0100,y-.011),(.0150,y-.011),(.0170,y-.006),(.0170,y+.006),(.0150,y+.011),(.0100,y+.011)],14,28),'c98f36'); T.add('brass',cord([(-r*.32,y,0),(-r*.15,y+.006,0),(0,y+.003,0),(r*.5,y+.012,0),(r*.9,y+.004,0),(r,y-.003,0),(r+.010,y+.006,0),(r+.004,y+.014,0)],lambda t:.0052-.0018*t,60,12),'dba844')
-        T.add('brass',at(plate(star(.026,5,.50),.010,.0035),(-r*.32-.004,y,-.005)),'e6b54e') if by%2 else T.add('brass',at(plate(crescent(.026,32),.010,.0035),(-r*.32,y,-.005)),'e6b54e')
-        T.add('rope',cord([(r,y-.002,0),(r,y-.128,0)],.0022,8,8),'b5966a'); T.add('brass',hoop(.0040,.0012,14),'c98f36',(r,y-.004,0))
-    for i,(r,y,s,name) in enumerate(((.27,-.40,.034,'planet_clay'),(.40,-.50,.054,'planet_sea'),(.56,-.74,.047,'planet_lilac'),(.72,-.60,.074,'planet_ringed'))):
-        T=Shape(name); arm(T,r,y,i); c=V(r,y-.13-s,0); T.add('brass',lathe([(0,s+.004),(.0045,s+.003),(.0070,s-.001),(s*.24,s*.975),(0,s*.96)],10,18),'c98f36',c); globe=[(math.sin(a)*s,-math.cos(a)*s) for a in np.linspace(0,PI,60)]
-        if i==0:
-            K=np.random.default_rng(5).normal(size=(16,3)); K/=np.linalg.norm(K,axis=1)[:,None]; w=np.random.default_rng(6).uniform(.16,.40,16)
-            def pit(q,g):
-                n=q/s; d=np.zeros(len(q)); 
-                for a,b in zip(K,w): t=np.linalg.norm(n-a,axis=1)/b; d+=b*.16*(np.where(t<1,-(1-t*t),0)+.5*np.exp(-((t-1.05)/.18)**2))
-                return q*(1+d)[:,None]
-            T.add('clay',lathe(globe,0,84,pit),lambda p:mix(flatc(p,'8a4a30'),flatc(p,'e09a68'),sm(.94,1.05,np.linalg.norm(p,axis=1)/s))*(.8+.4*noise3(p*90,4))[:,None],c)
-        elif i==1:
-            def look(p): q=p/s; n=noise3(q*1.9+.6*np.stack([noise3(q*4,1),noise3(q*4,2),noise3(q*4,3)],1),9); w=noise3(q*V(3,8,3)+2*noise3(q*3,4)[:,None],5); o=mix(mix(flatc(p,'1f5a66'),flatc(p,'4aa8a0'),sm(.40,.60,n)),flatc(p,'8fae5a'),sm(.565,.590,n)); return mix(o,flatc(p,'f4f0e0'),.85*np.maximum(sm(.60,.70,w),sm(.84,.90,np.abs(q[:,1]))))
-            look.own=1; T.add('cream',lathe(globe,0,84),look,c)
-        elif i==2:
-            def look(p): q=p/s; t=q[:,1]*7+.9*(noise3(q*V(2.4,5,2.4),3)-.5)*2; c=mix(flatc(p,'6a5490'),flatc(p,'c8a8e0'),.5+.5*np.sin(t*2.2)); c=mix(c,flatc(p,'e8c8d8'),.7*sm(.7,1.,np.sin(t*1.1+1))); return mix(c,flatc(p,'8a3f6a'),.85*sm(.30,.20,np.sqrt(((np.arctan2(q[:,2],q[:,0])-.9)*.9)**2+((q[:,1]+.25)*1.7)**2)))
-            look.own=1; T.add('cream',lathe(globe,0,84),look,c); T.add('brass',cord([c+V(s*.9,.006,0),c+V(.066,.014,0),c+V(.076,.020,0)],.0015,8,6),'c98f36'); T.add('cream',ball(.0145,seg=26,rings=18),lambda p:mix(flatc(p,'f0e0b8'),flatc(p,'a08868'),sm(.5,.65,noise3(p*150,2))),c+V(.080,.021,0))
-        else:
-            def look(p): q=p/s; t=q[:,1]*9+.5*(noise3(q*V(2,6,2),3)-.5); return mix(mix(flatc(p,'c98a4a'),flatc(p,'f4dcae'),.5+.5*np.sin(t*2)),flatc(p,'9a5a38'),.5*sm(.8,1.,np.sin(t*3.1+.5)))
-            look.own=1; T.add('cream',lathe(globe,0,90),look,c); R=rot(18,0,12)
-            for a,b,h in((1.30,1.52,'e8b04c'),(1.57,1.70,'a8703a'),(1.74,1.80,'f0cc80')): T.add('cream',at(lathe([(s*a,-.0010),(s*a+.001,.0010),(s*b-.001,.0010),(s*b,-.0010),(s*b-.001,-.0018),(s*a+.001,-.0018),(s*a,-.0010)],0,110),(0,0,0),R),lambda p,h=h:flatc(p,h)*(.72+.5*noise3(np.stack([np.linalg.norm(p-c,axis=1)*900,0*p[:,0],0*p[:,0]],1),3))[:,None],c)
-        place(F,'Planets/Orbits/Planet%s'%(i+1 if i else ''),name,stay=True)
 def windows():
     T=Shape('window_frame'); g=lambda k,h='4c3026',h2='7f563d':grain(h,h2,k)
     def bar(a,b,w,d,k,ax):
@@ -250,4 +218,4 @@ def beams():
     for i in range(1,13): place(R_,'Structure/RingBeam%s'%(i if i>1 else ''),'beam_ring',stay=True)
     T=Shape('beam_collar'); beam(T,'wood_dark',.134,.134,1.501,31,'4c3026','7f563d',24,.09,2)
     for i in range(1,13): place(R_,'Structure/CollarBeam%s'%(i if i>1 else ''),'beam_collar',stay=True)
-run('walls',portrait,clock,ladder,moons,pennants,planets,windows,beams)
+run('walls',portrait,clock,ladder,moons,pennants,windows,beams)

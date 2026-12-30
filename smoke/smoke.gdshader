@@ -7,6 +7,7 @@ render_mode blend_mix, cull_front, depth_draw_never, depth_test_disabled, diffus
 
 // Steps at full detail; Graphics takes fewer on weaker cards.
 const int STEPS = 38;
+#include "res://trips/nebula.gdshaderinc"
 global uniform float volume_detail;
 /// Distance at which the baked fields end.
 const float BAND = 0.05;
@@ -230,6 +231,14 @@ void fragment() {
 	NORMAL = normalize(mix(normalize(-in_view.xyz), normalize(outward + 1.0e-5), 0.45));
 	ALBEDO = tint * mix(0.30, 1.15, light);
 	EMISSION = tint * glow * mix(0.08, 1.15, light);
+	if (trip_cosmos > 0.0) {
+		vec3 q = (place - box_low) / box_size.x;
+		vec3 gas = nebula_gas(q * 2.0 + seed, light, tint, age);
+		float open = min(trip_cosmos / 0.8, 1.0);
+		float born = nebula_stars(q + seed, 24.0, age) + nebula_stars(q * 1.0 + seed + 3.0, 13.0, age);
+		ALBEDO *= 1.0 - 0.8 * open;
+		EMISSION = mix(EMISSION, gas * mix(0.16, 1.25, light) + vec3(1.0, 0.92, 0.85) * born * 2.6, open);
+	}
 	ROUGHNESS = 1.0;
 	ALPHA = clamp(seen * (1.0 - 0.35 * dissolve), 0.0, 1.0);
 }

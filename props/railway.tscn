@@ -612,13 +612,13 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("QuadMesh_30")
 
-[node name="End3" type="MeshInstance3D" parent="Way/Ends"]
+[node name="End3" type="MeshInstance3D" parent="Way/Ends" groups=["night_wall"]]
 transform = Transform3D(-0.277941, -0, -0.960598, 0, 1, -0, 0.960598, -0, -0.277941, -1.58036, 3.0575, 5.46597)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("QuadMesh_31")
 
-[node name="End4" type="MeshInstance3D" parent="Way/Ends"]
+[node name="End4" type="MeshInstance3D" parent="Way/Ends" groups=["night_wall"]]
 transform = Transform3D(0.934448, -0, -0.356099, 0, 1, -0, 0.356099, 0, 0.934448, -5.32687, 3.0575, -1.99999)
 cast_shadow = 0
 gi_mode = 0

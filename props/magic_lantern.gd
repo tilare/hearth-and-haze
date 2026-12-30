@@ -38,6 +38,14 @@ const TELL_SECONDS: float = 3.0
 ## The host takes over if nothing was heard for this long.
 const LEADERLESS_SECONDS: float = 12.0
 const MOST_HEADS: int = 4
+## Two clockwork moths carry the rail. How often their wings beat in a second, at rest and with the sheet
+## on its way, how far the wings swing back, and how much the whole thing bobs, in meters.
+const WING_BEATS: Vector2 = Vector2(0.42, 1.5)
+const WING_SWING: Vector2 = Vector2(-0.12, 0.85)
+const BOB: float = 0.007
+## The lid over the lens stands open while there is light behind it.
+const LID_OPEN: float = -2.25
+const LID_SECONDS: float = 0.45
 const BROKEN_LINE: String = "The lantern shows only dust. It cannot find the outside world from here."
 
 var running: bool = false
@@ -53,6 +61,9 @@ var _outside: float = 0.0
 var _waiting: bool = false
 ## The spark sitting in the lens, from 0 to 1.
 var _ember: float = 0.0
+var _lid: float = 0.0
+var _hurry: float = 0.0
+var _wing_time: float = 0.0
 var _motion: Tween
 var _leads: bool = true
 var _tell_in: float = 0.0
@@ -69,6 +80,10 @@ var _beam_material: ShaderMaterial
 @onready var _sheet: MeshInstance3D = %Sheet
 @onready var _bar: Node3D = %Bar
 @onready var _cord: Node3D = %Cord
+@onready var _hanging: Node3D = $Hanging
+@onready var _hanging_y: float = _hanging.position.y
+@onready var _moths: Array[Node3D] = [$Hanging/Moth1, $Hanging/Moth2]
+@onready var _cap: Node3D = $Visual/Cap/Model
 @onready var _beam: MeshInstance3D = %Beam
 @onready var _lens: Node3D = %Lens
 @onready var _leap: Node3D = %Leap
@@ -81,6 +96,8 @@ var _beam_material: ShaderMaterial
 @onready var _up_sound: AudioStreamPlayer3D = %UpSound
 @onready var _on_sound: AudioStreamPlayer3D = %OnSound
 @onready var _off_sound: AudioStreamPlayer3D = %OffSound
+@onready var _lens_material: ShaderMaterial = preload("res://props/lantern_lens.tres")
+@onready var _leak_material: ShaderMaterial = preload("res://props/lantern_leak.tres")
 ## Length of the cloth, and the size and middle of the picture on it, in meters.
 @onready var _length: float = _sheet.get_meta(&"length")
 @onready var _picture_size: Vector2 = _sheet.get_meta(&"picture_size")
@@ -108,6 +125,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# Not on the first bounce of the bar, but once the sheet hangs still.
 	var moving: bool = _motion != null and _motion.is_running()
+	_fly(delta, moving)
+	_move_lid(delta)
 	var lit: bool = running and _drop > 0.98 and not moving
 	# The bar shows whether the last bit of rolling up was drawn.
 	if not lit and _ember <= 0.0 and _lamp <= 0.0 and _drop <= 0.0 and is_zero_approx(_bar.position.y):
@@ -126,6 +145,27 @@ func _process(delta: float) -> void:
 	_show()
 	if running and Party.is_connected_up():
 		_keep_together(delta)
+
+
+## The moths beat their wings slowly, one a little after the other, and faster when there is work.
+func _fly(delta: float, moving: bool) -> void:
+	_hurry = move_toward(_hurry, 1.0 if moving else 0.0, delta * 1.6)
+	_wing_time += delta * lerpf(WING_BEATS.x, WING_BEATS.y, _hurry)
+	for index: int in _moths.size():
+		var beat: float = sin((_wing_time + index * 0.31) * TAU)
+		var angle: float = lerpf(WING_SWING.x, WING_SWING.y, 0.5 - 0.5 * beat)
+		(_moths[index].get_node("WingL") as Node3D).basis = Basis(Vector3.UP, angle)
+		(_moths[index].get_node("WingR") as Node3D).basis = Basis(Vector3.UP, -angle) * Basis.from_scale(Vector3(-1.0, 1.0, 1.0))
+	_hanging.position.y = _hanging_y + sin(_wing_time * TAU + 0.4) * BOB
+	_hanging.rotation.z = sin(_wing_time * TAU * 0.5) * BOB * 0.45
+
+
+func _move_lid(delta: float) -> void:
+	var goal: float = 1.0 if maxf(_ember, _lamp) > 0.0 else 0.0
+	if is_equal_approx(_lid, goal):
+		return
+	_lid = move_toward(_lid, goal, delta / LID_SECONDS)
+	_cap.rotation.x = LID_OPEN * smoothstep(0.0, 1.0, _lid)
 
 
 ## While leaning in, everything belongs to the page, except the ways back.
@@ -309,6 +349,9 @@ func _show() -> void:
 	_beam_material.set_shader_parameter("tint", _color.lerp(BLANK_COLOR, 0.22))
 	_beam_material.set_shader_parameter("strength", _lamp)
 	_glow.intensity = maxf(_lamp, _ember * EMBER_GLOW)
+	for glass: ShaderMaterial in [_lens_material, _leak_material]:
+		glass.set_shader_parameter("tint", _color.lerp(BLANK_COLOR, 0.22))
+		glass.set_shader_parameter("strength", _glow.intensity)
 	_room_light.visible = _beam.visible
 	_room_light.light_color = _color
 	_room_light.light_energy = ROOM_LIGHT * _lamp

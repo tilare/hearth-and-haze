@@ -97,7 +97,7 @@ cast_shadow = 0
 extra_cull_margin = 0.1
 mesh = SubResource("QuadMesh_rc6hs")
 
-[node name="Runes" type="Node3D" parent="." unique_id=1059679234]
+[node name="Runes" type="Node3D" parent="." unique_id=1059679234 groups=["night_wall"]]
 unique_name_in_owner = true
 
 [node name="Rune" type="MeshInstance3D" parent="Runes" unique_id=1307490823]

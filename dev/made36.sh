@@ -8,3 +8,5 @@ case " $* " in *" valley "*|*" room "*) land=sectors; python props36/sectors.py 
 timeout 300 "$G" --headless --path "${W%/dev}" -s "$W/build36.gd" -- made36 $* $land 2>&1 | grep -E "ERROR|rror:|DONE" -A2 | grep -v "^--"
 [ -n "$ONLY" ] || python props36/place.py $*
 [ -z "$land" ] || python props36/sectors.py put
+# and learns anew which island of Star Tincture everything is on
+[ -z "$land" ] || bash isles93.sh

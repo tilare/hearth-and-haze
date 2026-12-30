@@ -16,11 +16,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/moon_phases.res" id="made_moon_phases"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_sun.res" id="made_pennant_sun"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_moon.res" id="made_pennant_moon"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_sun.res" id="made_planet_sun"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_clay.res" id="made_planet_clay"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_sea.res" id="made_planet_sea"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_lilac.res" id="made_planet_lilac"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planet_ringed.res" id="made_planet_ringed"]
 [ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
@@ -35,7 +30,6 @@
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="32_ursiq"]
 [ext_resource type="Script" path="res://room/sway.gd" id="39_aavr1"]
-[ext_resource type="Script" path="res://room/slow_turn.gd" id="43_u72me"]
 [ext_resource type="Script" path="res://room/daylight.gd" id="45_4sdxl"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/curio_shelf.res" id="made_curio_shelf"]
 
@@ -265,32 +259,6 @@ lightness = 0.5
 
 [node name="Model" type="MeshInstance3D" parent="Hanging/Garlic" unique_id=398195861]
 mesh = ExtResource("made_garlic_braid")
-
-[node name="Planets" type="Node3D" parent="." unique_id=1997000373 groups=["overhead"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.47, -3.35)
-
-[node name="Sun" type="MeshInstance3D" parent="Planets" unique_id=533850488]
-mesh = ExtResource("made_planet_sun")
-
-[node name="Orbits" type="Node3D" parent="Planets" unique_id=44904631]
-script = ExtResource("43_u72me")
-periods = PackedFloat32Array(38, -67, 104, -160)
-
-[node name="Planet" type="MeshInstance3D" parent="Planets/Orbits" unique_id=17512504]
-transform = Transform3D(0.33495593, 0, -0.9422338, 0, 1, 0, 0.9422338, 0, 0.33495593, 0, 0, 0)
-mesh = ExtResource("made_planet_clay")
-
-[node name="Planet2" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1334090474]
-transform = Transform3D(-0.6493565, 0, 0.76048416, 0, 1, 0, -0.76048416, 0, -0.6493565, 0, 0, 0)
-mesh = ExtResource("made_planet_sea")
-
-[node name="Planet3" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1684787581]
-transform = Transform3D(-0.41589648, 0, -0.90941197, 0, 1, 0, 0.90941197, 0, -0.41589648, 0, 0, 0)
-mesh = ExtResource("made_planet_lilac")
-
-[node name="Planet4" type="MeshInstance3D" parent="Planets/Orbits" unique_id=1726641714]
-transform = Transform3D(0.31810814, 0, 0.94805443, 0, 1, 0, -0.94805443, 0, 0.31810814, 0, 0, 0)
-mesh = ExtResource("made_planet_ringed")
 
 [node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
 mesh = ExtResource("round_040")

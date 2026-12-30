@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" path="res://fishing/models/spare_sock.tscn" id="7_swbmh"]
 [ext_resource type="Resource" path="res://fishing/catches/weathervane.tres" id="8_4iupd"]
 [ext_resource type="PackedScene" path="res://fishing/models/weathervane.tscn" id="9_7l6q8"]
-[ext_resource type="Resource" path="res://fishing/catches/signpost.tres" id="10_vbk40"]
-[ext_resource type="PackedScene" path="res://fishing/models/signpost.tscn" id="11_me7xq"]
 [ext_resource type="Resource" path="res://fishing/catches/pub_sign.tres" id="12_svo0x"]
 [ext_resource type="PackedScene" path="res://fishing/models/pub_sign.tscn" id="13_7i3hq"]
 [ext_resource type="Resource" path="res://fishing/catches/bottled_message.tres" id="14_aeng4"]
@@ -48,14 +46,6 @@ script = ExtResource("1_i8i4s")
 data = ExtResource("8_4iupd")
 
 [node name="Thing" parent="Weathervane" unique_id=726626695 instance=ExtResource("9_7l6q8")]
-
-[node name="Signpost" type="Node3D" parent="." unique_id=683448763]
-transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, -3.81, 1.42, -8.703)
-script = ExtResource("1_i8i4s")
-data = ExtResource("10_vbk40")
-
-[node name="Thing" parent="Signpost" unique_id=731154606 instance=ExtResource("11_me7xq")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [node name="PubSign" type="Node3D" parent="." unique_id=1785900828 node_paths=PackedStringArray("fitting")]
 transform = Transform3D(0.034899496, 0, -0.99939084, 0, 1, 0, 0.99939084, 0, 0.034899496, 4.3301272, 2.72, 2.5)

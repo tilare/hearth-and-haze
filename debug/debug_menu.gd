@@ -89,6 +89,7 @@ func _build() -> void:
 	_add_section("Over the valley")
 	_add_button("Send the dragon", _call.bind(PassersBy.GROUP, &"send", [PassersBy.DRAGON]))
 	_add_button("Send the witch", _call.bind(PassersBy.GROUP, &"send", [PassersBy.WITCH]))
+	_add_button("Whale of stars (Star Tincture)", _call_whale)
 	_add_button("Fireworks over the village", _call.bind(Fireworks.GROUP, &"start"))
 
 	_add_section("In the tower")
@@ -300,3 +301,14 @@ func _screenshot() -> void:
 	_panel.show()
 	var text: String = ProjectSettings.globalize_path(path) if error == OK else error_string(error)
 	Events.remarked.emit("Screenshot: %s" % text)
+
+
+## Takes Star Tincture first if need be, for nobody else can see it.
+func _call_whale() -> void:
+	if not Trips.current or Trips.current.id != StarWhale.TINCTURE:
+		for trip: TripData in Trips.all:
+			if trip.id == StarWhale.TINCTURE:
+				Trips.begin(trip)
+	while Trips.stage == Trips.Stage.BUILD:
+		Trips.skip_stage()
+	_call(StarWhale.GROUP, &"call_now")

@@ -3,6 +3,8 @@ render_mode cull_disabled, depth_draw_never;
 // Chunky ice facets that grow inward from the edges of each window pane.
 
 uniform float frost : hint_range(0.0, 1.0) = 0.0;
+/// The window goes along with its wall on Star Tincture.
+global uniform float trip_cosmos;
 uniform vec2 size = vec2(1.5, 1.7);
 /// Heights of the crossbar, as a fraction from the top.
 uniform float bar = 0.382;
@@ -47,6 +49,7 @@ void fragment() {
 
 	ALBEDO = mix(vec3(0.62, 0.74, 0.90), vec3(0.93, 0.97, 1.0), max(random.y * 0.7, ridge));
 	ALPHA = grown * mix(0.45 + 0.35 * random.x, 0.92, ridge);
+	ALPHA *= 1.0 - smoothstep(0.3, 0.6, trip_cosmos);
 	ROUGHNESS = 0.35;
 	NORMAL = normalize(NORMAL + vec3((random - 0.5) * 0.7, 0.0));
 	EMISSION = vec3(0.35, 0.45, 0.65) * 0.12 * grown;

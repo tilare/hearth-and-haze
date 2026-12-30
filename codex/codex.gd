@@ -23,6 +23,7 @@ extends Node
 ##   caught_odd, caught_fish, caught:<id> (off the end of the line), fish_kept, globe_full,
 ##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
 ##   star_made (in the jar), sky_tapped, egg_wiggled, egg_glowed, egg_answered, egg_excited,
+##   star_whale (it passes over the tower once in every Star Tincture),
 ##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
 ##   drain_startled, mandrake_woken, teeth_answered, tuesday_again, storm_let_go, storm_fed

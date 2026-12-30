@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"star_whale"
+chapter = 2
+order = 10
+note_of = &"star_tincture"
+text = "Something very large went over the tower, singing. It looked down. We looked up. Nobody was in a hurry."
+trigger = &"star_whale"

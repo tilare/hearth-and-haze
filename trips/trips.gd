@@ -12,6 +12,11 @@ const SOBER_SECONDS: float = 2.0
 ## The peak comes in slow waves, so it never feels like a fixed filter.
 const WAVE_SECONDS: float = 45.0
 const WAVE_DEPTH: float = 0.18
+## Strength of `cosmos` at which there is no roof any more. Also in trips/reality.gdshaderinc.
+const WIDE_OPEN: float = 0.8
+## Between which shares of the peak the land breaks apart, and comes together again.
+const ISLANDS_COME: Vector2 = Vector2(0.10, 0.24)
+const ISLANDS_GO: Vector2 = Vector2(0.80, 0.92)
 const MOST_BEHIND: float = 0.15
 ## The parts of a wave (TripData.wave_rest) in which it rises and falls.
 const WAVE_RISE: float = 0.32
@@ -126,6 +131,26 @@ func amount(effect: StringName) -> float:
 		return 0.0
 	var peak: float = current.effects.get(effect, 0.0)
 	return peak * strength * Settings.trip_intensity
+
+
+## How far Star Tincture has opened roof and sky: all the way from a little below its full strength
+## on, so that nothing comes back while it only takes a breath.
+func opened() -> float:
+	return minf(amount(&"cosmos") / WIDE_OPEN, 1.0)
+
+
+## How far the land has broken into islands: only at the peak of Star Tincture, and whole again
+## before it ends. By the clock of the trip, so it is the same for everybody on it together.
+func islands() -> float:
+	if amount(&"cosmos") <= 0.0:
+		return 0.0
+	var along: float = peak_progress()
+	return smoothstep(ISLANDS_COME.x, ISLANDS_COME.y, along) * (1.0 - smoothstep(ISLANDS_GO.x, ISLANDS_GO.y, along)) * opened()
+
+
+## Whether this trip was begun together with others.
+func is_together() -> bool:
+	return _together_since != 0
 
 
 ## Whether the trip going on now takes no notice of the bell.
@@ -308,3 +333,4 @@ func _speak() -> void:
 func _update_shaders() -> void:
 	for effect: StringName in SHADER_EFFECTS:
 		RenderingServer.global_shader_parameter_set(StringName("trip_%s" % effect), amount(effect))
+	RenderingServer.global_shader_parameter_set(&"trip_islands", islands())

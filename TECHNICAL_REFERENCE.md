@@ -9,12 +9,12 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, star_whale.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orrery.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
-| `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
+| `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, orrery.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
 | `seat_requested(seat: Seat)` | seat.gd | player.gd |
 | `seated_changed(seat: Seat)` | player.gd | codex.gd, fishing_rod.gd, emotes.gd, interactor.gd, cat.gd, hud.gd |
@@ -44,7 +44,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `lean_described(text: String)` | aquarium.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, club_booth.gd, crystals.gd, hourglass.gd, jar_universe.gd, little_land.gd, magic_lantern.gd, orb_alcove.gd, record_crate.gd, specimens.gd, telescope.gd, trinket_shelf.gd, wardrobe.gd | hud.gd |
 | `lean_listed(rows: Array[LeanRow], chosen: int)` | hourglass.gd, record_crate.gd, wardrobe.gd | hud.gd |
 | `trip_started(trip: TripData)` | trips.gd | codex.gd, breakthrough.gd, trip_sound.gd |
-| `trip_peaked(trip: TripData)` | trips.gd | codex.gd |
+| `trip_peaked(trip: TripData)` | trips.gd | codex.gd, star_whale.gd |
 | `trip_ended(trip: TripData)` | trips.gd | codex.gd, railway.gd, breakthrough.gd, dose.gd |
 | `adrift_changed(adrift: bool)` | player.gd | talker.gd, interactor.gd, emote_wheel.gd, hud.gd |
 | `venom_given(from: Vector3)` | debug_menu.gd, toad.gd | apothecary_table.gd |
@@ -132,6 +132,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 | props/little_land.gd | `land_visits` |
 | props/moody_plant.gd | `plant_water`, `plant_growth`, `plant_fondness`, `plant_color` |
 | props/mysterious_egg.gd | `egg_warmth` |
+| props/orrery.gd | `orrery_lit` |
 | props/pipe_stand.gd | `pipe_weed` |
 | props/railway.gd | `train_buttons` |
 | props/raven_perch.gd | `raven_crumbs`, `raven_gifts`, `raven_parcel` |
@@ -222,6 +223,7 @@ Discoveries are ids in the list `progress/found`:
 | room/tower_outside.gd |  | `&"fire_lit"` |
 | trips/bliss_dose.gd | `&"bliss_again" if again else &"bliss_taken"` |  |
 | trips/breakthrough.gd | `CAME_BACK` |  |
+| trips/star_whale.gd | `&"star_whale"` |  |
 | trips/trips.gd | `&"trip_refused"`, `&"size_kept"` |  |
 
 ## Placement
@@ -261,7 +263,6 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Window | . | Node3D | -4.23, 1.95, -4.23 |
 | Window2 | . | Node3D | 3.96, 1.95, -3.96 |
 | Decor | . | Node3D |  |
-| ChandelierLight | Decor | OmniLight3D | 0.00, 3.55, 0.00 |
 | CeilingLight | Decor | OmniLight3D | 0.00, 6.40, 0.00 |
 | Props | . | Node3D |  |
 | Fireplace | Props | props/fireplace.tscn | 4.60, 0.00, -0.00 |
@@ -297,7 +298,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Candle9 | FloatingCandles | Node3D | 0.40, 2.50, 3.80 |
 | CatSpots | . | Node3D |  |
 | Hearth | CatSpots | Marker3D | 3.60, 0.03, -0.62 |
-| WindowSill | CatSpots | Marker3D | -3.41, 0.53, -4.09 |
+| WindowSill | CatSpots | Marker3D | -3.75, 0.53, -3.78 |
 | Stool | CatSpots | Marker3D | 1.60, 0.42, 3.00 |
 | Wardrobe | CatSpots | Marker3D | 0.88, 1.89, 4.97 |
 | Rug | CatSpots | Marker3D | -0.55, 0.04, -0.75 |
@@ -306,6 +307,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Globe | CatSpots | Marker3D | -2.05, 0.01, 0.42 |
 | Furnishings | . | room/furnishings.tscn |  |
 | RockingChair | Props | props/rocking_chair.tscn | 1.20, 0.00, -6.89 |
+| Orrery | Props | props/orrery.tscn | 0.00, 4.47, 0.00 |
 | TableLantern | Props | props/table_lantern.tscn | 1.95, 0.00, -6.43 |
 | Outside | . | room/tower_outside.tscn |  |
 | Balcony | . | room/balcony.tscn |  |
@@ -353,7 +355,6 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Herbs8 | Hanging | Node3D | 3.00, 4.24, 1.70 |
 | Herbs9 | Hanging | Node3D | 4.20, 4.24, 1.70 |
 | Garlic | Hanging | Node3D | 3.60, 4.24, 1.70 |
-| Planets | . | Node3D | 0.00, 4.47, -3.35 |
 | Text7 | . | Label3D | 0.00, 0.02, -4.79 |
 | Daylight | . | Node3D |  |
 
@@ -476,6 +477,7 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `moon_caps` | Eat a Moon Cap | props/apothecary_table.tscn | MoonCaps |
 | `mysterious_egg` | Knock on the egg | props/mysterious_egg.tscn | Interactable |
 | `orb` | Ponder the orb | props/orb_alcove.tscn | Interactable |
+| `orrery` | Put out the orrery | props/orrery.tscn | Interactable |
 | `pipeweed_emberleaf` | Pack the pipe with Emberleaf | props/pipe_stand.tscn | Jar3 |
 | `pipeweed_mossback` | Pack the pipe with Mossback | props/pipe_stand.tscn | Jar4 |
 | `pipeweed_old_tidewater` | Pack the pipe with Old Tidewater | props/pipe_stand.tscn | Jar1 |
@@ -541,16 +543,23 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `club_dj.tres` | title: DJ Whiskers; 38 lines; topics: asked, broken, chat, club_song, confetti, danced, fog, idle, podium |
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
-| `raven.tres` | title: Raven; 69 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 70 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 106 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, tuesday_again, ward_raised |
-| `skull.tres` | title: Skull; 146 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 108 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 147 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, nine, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, teeth_answered, train_called, train_ridden, trip:moon_caps, trip:prism_tabs, trip:star_tincture, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 109 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
 | File | Contents |
 |---|---|
 | `chronicle.tres` |  |
+
+### `climate/` (2)
+
+| File | Contents |
+|---|---|
+| `starlit.tres` | title: Starlit; daylight: 0.32; candles: 1.0; valley_mist: 0.0 |
+| `starlit_air.tres` | title: Between the stars; wind: 0.55; fog_density: 0.10 |
 
 ### `climate/times/` (4)
 
@@ -575,13 +584,13 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
 | `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
-### `codex/entries/` (104)
+### `codex/entries/` (105)
 
 | File | Contents |
 |---|---|
 | `beer.tres` | title: Beer; chapter: Brews; order: 0; trigger: beer_finished |
-| `bliss_again.tres` | chapter: Brews; note_of: bliss_bombs; order: 13; trigger: bliss_again |
-| `bliss_bombs.tres` | title: Bliss Bombs; chapter: Brews; order: 12; trigger: trip:bliss_bombs |
+| `bliss_again.tres` | chapter: Brews; note_of: bliss_bombs; order: 14; trigger: bliss_again |
+| `bliss_bombs.tres` | title: Bliss Bombs; chapter: Brews; order: 13; trigger: trip:bliss_bombs |
 | `bottle_ship.tres` | title: The S.S. Unlikely; chapter: Water; order: 9; trigger: ship_blown |
 | `bottle_whale.tres` | chapter: Water; note_of: bottle_ship; order: 10; trigger: bottle_whale |
 | `bouncer_passed.tres` | chapter: Music; note_of: squeakeasy; order: 13; trigger: bouncer_passed |
@@ -592,7 +601,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `cloud_released.tres` | chapter: Water; note_of: tub_dome; order: 4; trigger: cloud_released |
 | `club_danced.tres` | chapter: Music; note_of: squeakeasy; order: 14; trigger: club_danced |
 | `club_song.tres` | chapter: Music; note_of: squeakeasy; order: 15; trigger: club_song |
-| `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 18; trigger: vision:any; needs: fire_out |
+| `cold_ponder.tres` | chapter: Brews; note_of: orb; order: 19; trigger: vision:any; needs: fire_out |
 | `crystals.tres` | title: The Crystals; chapter: Music; order: 5; trigger: crystal_rung |
 | `danced.tres` | title: Dancing; chapter: Music; order: 10; trigger: danced |
 | `dawn_chair.tres` | chapter: Curiosities; note_of: polite_glass; order: 14; trigger: time:morning; needs: seated |
@@ -613,7 +622,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `grudging_eight.tres` | chapter: Creatures; note_of: skull; order: 6; trigger: skull_impressed |
 | `hearthroot.tres` | chapter: Brews; note_of: tea; order: 4; trigger: tea:hearthroot |
 | `hot_tub.tres` | title: The Hot Tub; chapter: Water; order: 0; trigger: tub_soaked |
-| `hugged.tres` | chapter: Brews; note_of: bliss_bombs; order: 14; trigger: hugged |
+| `hugged.tres` | chapter: Brews; note_of: bliss_bombs; order: 15; trigger: hugged |
 | `impossible_fish.tres` | chapter: Creatures; note_of: first_fish; order: 11; trigger: caught:impossible_fish |
 | `in_bloom.tres` | title: The Plant; chapter: Water; order: 11; trigger: plant_bloomed |
 | `jam.tres` | chapter: Music; note_of: records; order: 7; trigger: jam |
@@ -630,15 +639,15 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `moon_caps.tres` | title: Moon Caps; chapter: Brews; order: 8; trigger: trip:moon_caps |
 | `mossback.tres` | chapter: Smoke; note_of: pipe; order: 2; trigger: packed:mossback |
 | `moving_pictures.tres` | title: The Restless Bedsheet; chapter: Music; order: 9; trigger: picture |
-| `needless_bell.tres` | chapter: Brews; note_of: sobered; order: 16; trigger: sobered_for_nothing |
+| `needless_bell.tres` | chapter: Brews; note_of: sobered; order: 17; trigger: sobered_for_nothing |
 | `old_tidewater.tres` | chapter: Smoke; note_of: pipe; order: 1; trigger: packed:old_tidewater |
-| `orb.tres` | title: The Orb; chapter: Brews; order: 17; trigger: vision:any |
+| `orb.tres` | title: The Orb; chapter: Brews; order: 18; trigger: vision:any |
 | `own_constellation.tres` | title: One of One's Own; chapter: Sky; order: 5; trigger: constellation:own |
 | `pipe.tres` | title: The Pipe; chapter: Smoke; order: 0; trigger: used:long_pipe |
 | `plain_puff.tres` | title: The Plain Puff; chapter: Smoke; order: 6; trigger: puffed |
 | `polite_door.tres` | title: The Polite Door; chapter: Curiosities; order: 11; trigger: ward_raised |
 | `polite_glass.tres` | title: The Hourglass; chapter: Curiosities; order: 12; trigger: hourglass_agreed |
-| `prism_tabs.tres` | title: Prism Tabs; chapter: Brews; order: 10; trigger: trip:prism_tabs |
+| `prism_tabs.tres` | title: Prism Tabs; chapter: Brews; order: 11; trigger: trip:prism_tabs |
 | `ravens_complaint.tres` | title: The Raven's Complaint; chapter: Music; order: 1; trigger: melody:ravens_complaint |
 | `ravens_post.tres` | title: The Raven; chapter: Creatures; order: 7; trigger: letter |
 | `recital.tres` | chapter: Music; note_of: unfinished_nap; order: 4; trigger: recital |
@@ -654,9 +663,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `sky_tapped.tres` | chapter: Curiosities; note_of: jar_universe; order: 1; trigger: sky_tapped |
 | `small_door.tres` | title: The Neighbor; chapter: Creatures; order: 15; trigger: small_door |
 | `smaller_door.tres` | chapter: Creatures; note_of: small_door; order: 16; trigger: smaller_door |
-| `sobered.tres` | title: The Bell; chapter: Brews; order: 15; trigger: sobered |
+| `sobered.tres` | title: The Bell; chapter: Brews; order: 16; trigger: sobered |
 | `squeakeasy.tres` | title: The Squeakeasy; chapter: Music; order: 12; trigger: club_entered |
 | `star_tincture.tres` | title: Star Tincture; chapter: Brews; order: 9; trigger: trip:star_tincture |
+| `star_whale.tres` | chapter: Brews; note_of: star_tincture; order: 10; trigger: star_whale |
 | `starflower.tres` | chapter: Brews; note_of: tea; order: 5; trigger: tea:starflower |
 | `storm_fed.tres` | title: Bottled Lightning; chapter: Curiosities; order: 4; trigger: storm_fed |
 | `swimwear.tres` | chapter: Water; note_of: hot_tub; order: 2; trigger: swimwear_on |
@@ -671,7 +681,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `thrown_stars.tres` | title: Falling Stars; chapter: Sky; order: 6; trigger: weather:meteor_shower |
 | `thunderleaf.tres` | chapter: Brews; note_of: tea; order: 6; trigger: tea:thunderleaf |
 | `toad.tres` | title: The Toad; chapter: Creatures; order: 4; trigger: used:toad |
-| `toad_venom.tres` | title: Toad Venom; chapter: Brews; order: 11; trigger: trip:toad_venom |
+| `toad_venom.tres` | title: Toad Venom; chapter: Brews; order: 12; trigger: trip:toad_venom |
 | `toads_waltz.tres` | title: The Toad's Waltz; chapter: Music; order: 2; trigger: melody:toads_waltz |
 | `train_called.tres` | title: The Local Service; chapter: Curiosities; order: 5; trigger: train_called |
 | `train_ridden.tres` | chapter: Curiosities; note_of: train_called; order: 6; trigger: train_ridden |
@@ -684,7 +694,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `water_portal.tres` | title: A Hole with Water in It; chapter: Water; order: 5; trigger: portal_opened |
 | `widows_plum.tres` | chapter: Smoke; note_of: pipe; order: 4; trigger: packed:widows_plum |
 
-### `fishing/catches/` (40)
+### `fishing/catches/` (39)
 
 | File | Contents |
 |---|---|
@@ -714,7 +724,6 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `pufferfish.tres` | title: A pufferfish |
 | `river_robe.tres` | title: Somebody's robe |
 | `sewing_box.tres` | title: A sewing box |
-| `signpost.tres` | title: A signpost |
 | `small_cloud.tres` | title: A small cloud |
 | `spare_sock.tres` | title: A very small sock |
 | `star_sprat.tres` | title: A star sprat; any_of: weather:meteor_shower, weather:aurora |
@@ -1061,7 +1070,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
 - Methods: `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
-- State: `clock: float`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
+- State: `clock: float`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
 - Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`
 
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
@@ -1760,7 +1769,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
 - Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `running: bool`
-- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`
+- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `WING_BEATS = Vector2(0.42, 1.5)`, `WING_SWING = Vector2(-0.12, 0.85)`, `BOB = 0.007`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
 - State: `watched: bool`
@@ -1785,6 +1794,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `choose() -> VisionData`
 - State: `visions: Array[VisionData]`, `current: VisionData`
 - Tuning: `REVEAL_SECONDS = 1.5`, `CLOUD_SECONDS = 0.55`, `HUM_DB = -20.0`, `HUM_CLOSE_DB = -18.0`
+
+**`orrery.gd`** Orrery < Node3D: Hangs under the roof in place of a chandelier: a small sun, four planets and a moon in rings of brass, with candles on them. All of it goes around with the clock of the tower, so whoever turns the hourglass turns this. The wand lights and puts out sun and candles; the planets do not mind.
+- Methods: `perform(_action: StringName, args: Array, mine: bool) -> void`
+- State: `lit: bool`
+- Tuning: `LIGHT_SECONDS = 1.6`, `SNUFF_SECONDS = 0.8`, `FOLLOW = 3.0`, `DAY_GLOW = 0.72`, `GONE_FROM = 0.4`
 
 **`petting_hand.gd`** PettingHand < Node3D: The wizard's left hand and arm, for stroking things. Palm down, fingers along -Z, the origin where the palm touches. The arm always runs back to the shoulder, so its open end is never in view.
 - Methods: `depart(camera: Transform3D) -> void`, `rest_on(point: Vector3, normal: Vector3, camera: Transform3D) -> void`, `reach_for(along: float, point: Vector3, normal: Vector3, camera: Transform3D) -> void`, `withdraw(along: float, camera: Transform3D) -> void`
@@ -1928,9 +1942,6 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `joy_of(index: int) -> float`
 - Tuning: `SEEN_WITHIN = 6.0`, `TRAIN_WITHIN = 1.1`, `WIZARD_WITHIN = 0.75`, `HOPS_WITHIN = 0.42`, `HOP_HEIGHT = 0.011`, `HOPS_PER_SECOND = 2.6`, `TURN_SPEED = 4.0`
 
-**`slow_turn.gd`** SlowTurn < Node3D: Turns its children around Y, each at its own speed. Used by the planets under the roof.
-- Exports: `periods: PackedFloat32Array`
-
 **`sway.gd`** Sway < Node3D: Something that hangs. The origin is the nail; whatever hangs from it goes below. It swings in the air of the room, and further when pushed.
 - Exports: `length: float = 0.4`, `lightness: float = 1.0`, `damping: float = 0.9`
 - Methods: `nudge(velocity: Vector3) -> void`
@@ -1961,7 +1972,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Exports: `kind: Kind = Kind.RING`
 - Methods: `launch(from: Transform3D, charge: float) -> void`, `hoop_radius() -> float`, `is_fading() -> bool`, `swat(push: Vector3) -> void`
 - State: `data: SmokeShapeData`, `is_mine: bool`, `tint: Color`
-- Tuning: `DRAG = 0.55`, `SMOKE_LAYER = 5`, `HEARTH_REACH = 0.85`, `RING_RADIUS = 0.2`, `BODY_RADIUS = 0.24`, `GLOW_INSIDE = 0.26`, `GLOW_OUTSIDE = 0.6`, `DRAGON_PUFF_AGE = 4.2`, `FORM_SECONDS = 1.15`, `SPLAT_SECONDS = 1.1`, `SPLAT_WIDTH = 1.3`, `BECOMES_HAZE = 0.3`, `HAZE_OF_PUFF = 0.04`, `HAZE_OF_SHAPE = 0.08`
+- Tuning: `DRAG = 0.55`, `SMOKE_LAYER = 5`, `HEARTH_REACH = 0.85`, `RING_RADIUS = 0.2`, `BODY_RADIUS = 0.24`, `GLOW_INSIDE = 0.26`, `GLOW_OUTSIDE = 0.6`, `DRAGON_PUFF_AGE = 4.2`, `FORM_SECONDS = 1.15`, `SPLAT_SECONDS = 1.1`, `SPLAT_WIDTH = 1.3`, `BECOMES_HAZE = 0.3`, `HAZE_OF_PUFF = 0.04`, `HAZE_OF_SHAPE = 0.08`, `NEBULA_RISE = 0.30`, `NEBULA_LASTS = 1.2`
 
 **`smoke_shape_data.gd`** SmokeShapeData < Resource: One smoke trick. Add a new one here and in smoke_library.tres.
 - Exports: `id: StringName`, `title: String`, `scene: PackedScene`, `unlocked_at_start: bool = false`, `unlock_remark: String`, `lifetime: float = 11.0`, `sizes: Vector2 = Vector2(0.5, 1.3)`, `speeds: Vector2 = Vector2(1.9, 1.1)`
@@ -1984,7 +1995,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`star_dome.gd`** StarDome < Node3D: The stars that can be joined, and the lines between them, on a dome that follows the camera and turns with the night. What was drawn at the telescope stays in the sky.
 - Exports: `room_environment: RoomEnvironment`
 - Methods: `turned() -> Basis`, `direction_of(star: int) -> Vector3`, `moon_direction() -> Vector3`, `star_near(direction: Vector3, reach: float) -> int`, `refresh() -> void`, `celebrate(figure: int) -> void`, `reveal_all() -> void`, `forget_all() -> void`
-- State: `chart: StarChart`, `hovered: int`, `chosen: int`, `aim: Vector3`, `hinted: int`
+- State: `in_use: bool`, `chart: StarChart`, `hovered: int`, `chosen: int`, `aim: Vector3`, `hinted: int`
 - Tuning: `RADIUS = 1450.0`, `POLE_HEIGHT = 46.0`, `TURNS_PER_DAY = 0.5`, `DARKEST = 0.8`, `LINE_WIDTH = 0.0013`, `LINE_GAP = 0.013`, `STROKE_STEPS = 3`, `SETTLE_SECONDS = 7.0`
 
 **`watcher.gd`** Watcher < Node3D: Somebody in the village, who also has a telescope and also is not asleep. When the two telescopes meet at night, they wave and swing their lantern.
@@ -2020,6 +2031,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Methods: `hand_out(with: Array[Guest], for_player: bool, plan: Dictionary) -> void`, `take(plan: Dictionary = {}, together: bool = false) -> void`, `reaches(_eyes: Vector3) -> bool`, `why_nobody() -> String`
 - Tuning: `FLIGHT_SECONDS = 1.1`, `ARM = 2.4`, `BEFORE_EYES = 0.9`, `REGROW_SECONDS = 6.0`
 
+**`islands.gd`** Islands < Node3D: On Star Tincture the valley breaks into islands that float in space (`Trips.islands()`). The land itself does that in its shaders (trips/islands.gdshaderinc); here are the ground it needs then, which can break where the one large disc cannot, and the rock below.
+- Tuning: `DRIFT = 95.0`
+
 **`music_notes.gd`** MusicNotes < Node3D: Music one can see: while a trip has "ripples", colored notes float out of the horn of the record player, a few on every beat and single ones in between. They drift through the room on the air, bob in time, and dissolve.
 - Methods: `count() -> int`, `send() -> void`
 - State: `horn: Node3D`
@@ -2028,12 +2042,16 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`music_pulse.gd`** MusicPulse < Node: What the music is doing right now, whoever makes it: the club, a record, the lute or a film. Read by everything that swells with it on Bliss Bombs. Works only while such a trip is on.
 - Tuning: `LOW = Vector2(35.0, 180.0)`, `FULL = Vector2(35.0, 6000.0)`, `SILENCE = 0.0008`, `FORGETS = 0.12`, `RISES = 13.0`, `SINKS = 4.5`, `CALM_SECONDS = 6.5`, `CALM_DEPTH = 0.45`
 
-**`open_sky.gd`** OpenSky < Node: Star Tincture opens the roof. Everything solid shows the night where the night has come down to, but the haze in the room gave away whatever hangs in front of it: beams, chandelier, herbs. So what is in the group `overhead` (or below something in it) is really cut away, along the same edge and a little ahead of it. During the trip it wears a copy of its materials that can do that.
+**`open_sky.gd`** OpenSky < Node: Star Tincture opens the roof, and the sky above it as well. An edge comes down from the tip of the roof to a little over one's head; everything solid of the tower and its balcony that lies above it is really cut away, so that one sees the same sky, mountains and islands from everywhere, indoors and out. For that, the materials all things share wear a shader that can do it for as long as the trip lasts (`OPENING`). What is in the group `overhead` (or below something in it) hangs from the roof and would be left in the air by that edge, so it goes further down, a little ahead, with copies of its materials.
 - State: `lantern: MagicLantern`
-- Tuning: `EDGE_FROM = 11.6`, `EDGE_TO = 0.9`, `CEILING_EDGE_TO = 2.25`
+- Tuning: `EDGE_FROM = 11.6`, `EDGE_TO = 0.9`, `CEILING_EDGE_TO = 2.25`, `PANE_EDGE_TO = -2.5`
 
 **`ripples.gd`** TripRipples < Node: Makes sound visible: every footstep and every note of the lute sends out a ring of light, which shaders read as trip_ripple. What a record sends out are notes, see MusicNotes.
 - Tuning: `LIFE = 1.3`, `SPEED = 2.3`
+
+**`star_whale.gd`** StarWhale < Node3D: Once in every Star Tincture, while the land lies in pieces, a whale made of stars comes up between the islands, passes over the tower, and swims away. Everything about it follows from how far the trip is, so whoever takes the tincture together sees it together. Alone, one never knows when.
+- Methods: `along() -> float`, `call_now() -> void`
+- Tuning: `SECONDS = 54.0`, `WHEN = Vector2(0.30, 0.52)`, `WHEN_TOGETHER = 0.40`, `STROKE = 1.15`, `NOTICED = 0.8`
 
 **`tab_dose.gd`** TabDose < Dose: One of the Prism Tabs in the tin comes loose and leaves an empty place. The tin remembers how many are left. After the last one it is full again, and nobody has ever seen how.
 - Exports: `tabs: Node3D`
@@ -2070,9 +2088,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 - Tuning: `GROUP_SIZE = 8`, `HUE = 3.4`, `FADE = 2.1`, `FADE_SHORT = 3.6`
 
 **`trips.gd`** (no class) < Node: Runs one trip at a time: it builds up, peaks and fades into an afterglow. Everything that shows a trip reads Trips.amount() with the name of an effect. Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow, ripples, color_shift, warp, softness, sway, echo, warble, breakthrough, halo, swell, warmth.
-- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `takes_over(trip: TripData) -> bool`, `is_again(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `hurry_wave() -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
+- Methods: `is_active() -> bool`, `amount(effect: StringName) -> float`, `opened() -> float`, `islands() -> float`, `is_together() -> bool`, `outlasts_bell() -> bool`, `peak_progress() -> float`, `offer(trip: TripData) -> bool`, `takes_over(trip: TripData) -> bool`, `is_again(trip: TripData) -> bool`, `begin(trip: TripData, plan: Dictionary = {}, together: bool = false) -> void`, `hurry_wave() -> void`, `seconds_in() -> float`, `start_over() -> void`, `skip_stage() -> void`
 - State: `all: Array[TripData]`, `current: TripData`, `stage: Stage`, `strength: float`, `afterglow: float`, `wave: float`, `shared_plan: Dictionary`, `keep_small: bool`
-- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `MOST_BEHIND = 0.15`, `WAVE_RISE = 0.32`, `WAVE_FALL = 0.45`
+- Tuning: `SOBER_SECONDS = 2.0`, `WAVE_SECONDS = 45.0`, `WAVE_DEPTH = 0.18`, `WIDE_OPEN = 0.8`, `ISLANDS_COME = Vector2(0.10, 0.24)`, `ISLANDS_GO = Vector2(0.80, 0.92)`, `MOST_BEHIND = 0.15`, `WAVE_RISE = 0.32`, `WAVE_FALL = 0.45`
 
 **`venom_dose.gd`** VenomDose < Dose: The flask comes to the player. Its brass toad wakes up, climbs out with the dipper, draws a thread of venom that snaps, holds out the drop, and goes back to being a stopper.
 - Exports: `flask: Node3D`, `stopper: Node3D`, `eyes: MeshInstance3D`, `thread: MeshInstance3D`
@@ -2158,7 +2176,8 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `climate/firework.gdshader` | One firework: every spark is a ribbon that follows its own way through the air, head first. UV.x runs across a ribbon (-1 to 1), UV.y along it, from its head to where it was a moment ago. CUSTOM0: where the spark is thrown, and what it is (0 a spark, 1 the rocket on its way up). | seconds, climb, ground, spread, life, tail, drag, fall, wind, first, second, last, glitter, energy, thick |
 | `climate/flyer.gdshader` | Something large in the distance. It flies along -Z. Wings are whatever reaches out along X, a tail or cloth whatever trails along +Z. | tint, emission, own_light, flap, beat, shoulder, trail, trail_from, trail_length, see_through |
 | `climate/precipitation.gdshader` | Rain and snow. Nothing falls under the balcony roof or inside the tower: every point checks for itself, so no wind and no low frame rate can carry a drop through. | tint, fade_near, fade_far |
-| `climate/sky.gdshader` | Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame |
+| `climate/sky.gdshader` | Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. On Star Tincture the one behind the ceiling comes down over all of it. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame |
+| `climate/stardust.gdshader` | What falls on Star Tincture instead of rain: sparks of stars that take their time. On all sides of the tower, like any weather, but not under the dome over the tub. | fade_near, fade_far |
 | `fishing/crab.gdshader` | The hermit crab: legs that walk, feelers that feel, and a hasty retreat into the teacup. It faces -Z and stands on y 0, in meters on the hook. Colors are painted; COLOR.a above .5 is wet, like an eye. | albedo, hips, way_in, narrow |
 | `fishing/fin.gdshader` | Fins: rays with a thin skin between them. COLOR.a says how dense a place is. The globe shows only solid things (props/aquarium_glass.gdshader), so what is thin is left out pixel by pixel, in an even pattern, instead of being blended. | roughness, translucent, glow_energy |
 | `fishing/fish.gdshader` | The skin of a fish. Its colors are painted into the mesh; COLOR.a says more: .5 is plain skin, less shines by itself, more is wet and glossy like an eye. Scales are drawn here, since they are too fine to model. | roughness, sheen, sheen_strength, glow_energy, scale_size, scale_depth, scales_between |
@@ -2184,8 +2203,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `materials/candle_flame.gdshader` | A small flame on a wick: blue at its foot, clear around the wick, white and gold above, with a tip that wanders. Every flame is four points that all lie on the wick; this spreads them out toward whoever looks. UV is the corner (0 to 1), UV2 the width and height in meters. | white, gold, tip, foot, energy |
 | `materials/eyelid.gdshader` | The cat's eyelids: one furry shell around each eyeball, with an almond-shaped opening cut into it. To blink, its upper edge slides down to the lower one. |  |
 | `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
-| `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, size, bar |
+| `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, **trip_cosmos**, size, bar |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
+| `materials/open_smooth.gdshader` | smooth.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
+| `materials/open_tinted.gdshader` | tinted.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
+| `materials/open_wilting.gdshader` | wilting.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/overhead_smooth.gdshader` | smooth.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
 | `materials/overhead_tinted.gdshader` | tinted.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
 | `materials/prism_glass.gdshader` | A cut prism: its faces stay flat and crisp, because that is what a prism is. Every face shows other colors, and they wander as one walks past. |  |
@@ -2245,8 +2267,11 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/egg.gdshader` | The shell of the egg: scales in rows, and now and then a light behind them with something curled up in it. | shell_dark, shell_pale, speck, ember, glow, stir, tall |
 | `props/jar_universe.gdshader` | A jar with a universe in it. The mesh is only the glass: every pixel looks through it. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, window_glow, middle, reach |
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
+| `props/lantern_leak.gdshader` | Lamplight that comes out of the magic lantern where it should not: slits, hood and side windows. | tint, strength |
+| `props/lantern_lens.gdshader` | The glass the magic lantern shines through: thick and round, dark while it is out, and full of the light of the film while it runs. The lamp sits deep behind it. | tint, strength |
 | `props/lantern_sheet.gdshader` | An old bedsheet that unrolls, stirs in the draft, and carries the lantern's picture. UV runs from 0 to 1 across and down the whole cloth. | picture, cloth, cloth_size, picture_size, picture_top, drop, lamp, page, brightness, wind, cursor, heads |
 | `props/mirror.gdshader` | The glass of the mirror: the picture turned around, old silver, and what trips do to it. | picture, facets, rings, wobble, silver |
+| `props/orrery_sun.gdshader` | The small sun in the middle of the orrery: slow fire on a ball. Put out, it is dull amber glass. | glow, deep, gold, pale |
 | `props/railway/grotto_water.gdshader` | A lake nobody has measured, under the floor. Something in it glows a little. |  |
 | `props/railway/lamp_glow.gdshader` | Glass with a small flame behind it. | color, energy |
 | `props/railway/puff.gdshader` | A puff of steam from the engine: soft, uneven, and gone before it touches anything. | depth_texture |
@@ -2260,7 +2285,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/ward_rune.gdshader` | One sign cut into an arch stone: a stave with a few strokes, chosen by `sign_seed`. It is faintly there by day and glows while the ward stands. | glow_color |
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, noise |
 | `room/water.gdshader` | River and lake, seen from high above: sky on the surface and slow glitter. | deep, sky_color, sun_color, glitter, seconds, **snow_cover** |
-| `room/window_drops.gdshader` | Raindrops on the pane: some sit still, some run down and leave a trail. | amount, size |
+| `room/window_drops.gdshader` | Raindrops on the pane: some sit still, some run down and leave a trail. | amount, **trip_cosmos**, size |
 | `smoke/smoke.gdshader` | Smoke with real thickness. The mesh is only a box; every pixel walks through it and adds up the smoke on the way. Puffs and rings are formulas, the other shapes are distance fields baked by dev/smoke.js. Curls bend the space the shape is read from, so a shape grows out of a cloud and comes apart in wisps instead of fading. | **volume_detail**, volume, noise, depth_texture, box_low, box_size, volume_low, volume_size, tint, thickness, glow, dissolve, form, age, seed, bend, motion, curl, fray, softness, detail, cloud_radius, hoop_a, hoop_b |
 | `stars/eyepiece.gdshader` | The inside of a telescope: a round view with a brass rim, and a small mark in the middle. | radius, on_star, stargazing |
 | `stars/star.gdshader` | One star of the dome. INSTANCE_CUSTOM holds its size, twinkle, warmth and highlight. |  |
@@ -2268,6 +2293,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `trips/breakthrough.gdshader` | Where Toad Venom goes. The room tears open in the middle and gives way to places, each a function of its own: a flower made of light first, a warm light last, and between them some of these: a jeweled passage, the court of a very large toad, a net of jewels that hold each other, a deep sea with somebody in it, a procession of toads carrying towers, a garden. Everything moves slowly and nothing flashes. | cover, places, stay, palette, petals, quiet, look, lens, travel, wander, passage_steps |
 | `trips/music_note.gdshader` | A note that floats out of the record player's horn: colored glass with light in it. Its color runs slowly through the jewel tones of the trip; at the end it goes up in sparks. |  |
 | `trips/rug.gdshader` | The rug: woven bands, a star of eight petals in the middle, which can turn into water. | rim_color, color_1, color_2, color_3, color_4 |
+| `trips/star_whale.gdshader` | A whale made of stars and the dark between them. It swims without bones: the back half swings up and down, the long fins row slowly. The paint of the mesh says where light runs along it. | beat, gathered |
 | `trips/trip_lens.gdshader` | The eyes' share of a trip. Everything moves slowly, and nothing flashes. | screen, tint, softness, color_shift, warp, fold, warmth, swell, sway, pale, afterglow |
 | `trips/warmth.gdshader` | On Bliss Bombs whatever is in the hand is warm: light that comes from where the fingers are and runs along every edge. It lies over the thing itself, which stays as it is. See trips/warmth.gd. | strength, wave, touch, reach |
 | `ui/nap.gdshader` | Two eyelids, meeting a little below the middle. | closed |
@@ -2375,4 +2401,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-253 scripts, 163 scenes, 129 shaders, 113 interactables, 316 data files.
+255 scripts, 164 scenes, 137 shaders, 114 interactables, 318 data files.

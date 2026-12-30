@@ -52,8 +52,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var air: WeatherData = Climate.air
-	var look: TimePhase = Climate.look
+	var air: WeatherData = Climate.seen_air
+	var look: TimePhase = Climate.seen_look
 	_fall(_rain, air.rain, Vector3(air.wind * 1.1, -15.0, -air.wind * 0.25))
 	_show_amount(_drips, maxf(air.rain, Climate.wetness * 0.12))
 	var flurry: Vector3 = Vector3(air.wind * 1.5 - 0.6, -0.9 - air.wind * 0.35, -air.wind * 0.35)
@@ -78,6 +78,9 @@ func _process(delta: float) -> void:
 	# The sky is the same for all, so only the host decides when something happens in it.
 	if Party.is_visiting():
 		return
+	# For everybody, so by the sky as it is.
+	air = Climate.air
+	look = Climate.look
 	_strike_in -= delta * air.lightning
 	if _strike_in <= 0.0 and air.lightning > 0.5:
 		_strike_in = randf_range(STRIKE_GAP.x, STRIKE_GAP.y)

@@ -168,13 +168,17 @@ tint=long(('5d3a26','6b442b','54331f')[i%3],0,.45,i))
 
 def hang():
     # on the corner of the mirror away from the orb: post up to x .4675, ball at (.43, 2.085)
-    T=Hero('hat_and_cloak',group='hang'); X=.43; Y=2.085; C=V(X+.012,Y+.030,.012)
+    T=Hero('hat_and_cloak',group='hang'); X=.43; Y=2.085; C=V(X+.002,2.060,.002)      # the ball of the post is inside the crown, the brim lies on the rail
     # --- the hat: brim, crown that has fallen over, band, stars
     hue=lambda h,s=26,k=.30,sd=1:(lambda p:np.outer(1-k/2+k*noise3(p*s,sd),dye('lilac',h)))
-    tilt=rot(7,0,-9); wav=lambda q,g:q+np.stack([0*g,(.024*np.sin(2*g+.9)+.010*np.sin(3*g+2))*sm(.08,.215,np.hypot(q[:,0],q[:,2])),0*g],1)
-    brim=shell([(.088,.000),(.130,-.003),(.175,-.011),(.208,-.021),(.216,-.019),(.214,-.013),(.176,.000),(.130,.009),(.094,.014)],40,72,wav); T.put('lilac',brim,C,tilt,tint=hue('5b3185'))
-    rim=np.array([wav(np.array([[math.sin(a)*.2155,-.0175,math.cos(a)*.2155]]),np.array([a]))[0] for a in np.linspace(0,TAU,73)]); T.put('brass',rope(rim,.0036),C,tilt)
-    T.put('plum_dark',lathe([(0,.006),(.092,.006)],0,40),C,tilt,tint=.5)
+    tilt=rot(4,0,-13); wav=lambda q,g:q+np.stack([0*g,(.024*np.sin(2*g+.9)+.010*np.sin(3*g+2))*sm(.08,.215,np.hypot(q[:,0],q[:,2])),0*g],1)
+    # the top of the frame below the brim: the rail, and the carved crest further in
+    under=lambda x:np.interp(x,[.10,.16,.205,.25,.285,.33],[2.150,2.122,2.120,2.119,2.064,2.056])
+    def rests(p): w=(1-sm(.045,.125,np.abs(p[:,2])))*(1-sm(.40,.47,p[:,0])); q=p.copy(); q[:,1]=np.maximum(p[:,1],p[:,1]+(np.maximum(p[:,1],under(p[:,0])+.004)-p[:,1])*w); return q
+    def lies(s): v=rests(s.v@tilt.T+C); q=Piece(v,normals(v,s.f),s.f,s.wear,tilt@np.asarray(s.axis,float),s.kind); q.n*=np.sign(np.einsum('ij,ij->',q.n,s.n@tilt.T)); return q
+    brim=shell([(.088,.000),(.130,-.003),(.175,-.011),(.208,-.021),(.216,-.019),(.214,-.013),(.176,.000),(.130,.009),(.094,.014)],40,72,wav); T.put('lilac',lies(brim),tint=hue('5b3185'))
+    rim=np.array([wav(np.array([[math.sin(a)*.2155,-.0175,math.cos(a)*.2155]]),np.array([a]))[0] for a in np.linspace(0,TAU,73)]); T.put('brass',rope(rests(rim@tilt.T+C),.0036))
+    T.put('plum_dark',shell([(.090,.001),(.088,.030),(.082,.074),(.040,.082),(.001,.083),(.001,.084),(.040,.083),(.083,.075),(.089,.030),(.091,.001)],0,40,inward=True),C,tilt,tint=.5)
     pts=spline([(0,.004,0),(.002,.070,.002),(.010,.140,.004),(.030,.205,.010),(.072,.250,.022),(.126,.254,.040),(.170,.222,.056),(.190,.170,.062)],64); rad=np.interp(np.linspace(0,1,65),[0,.10,.30,.46,.60,.74,.88,1],[.104,.098,.080,.064,.050,.035,.019,.005])
     fold=lambda t,g:1+sm(.02,.12,t)*(.030*np.sin(g*3+t*9)+.035*np.sin(t*46+np.sin(g+1)*1.6)*sm(.1,.35,t)*(1-sm(.8,1,t)))
     crown,F=sweep(pts,rad,56,fold,up=(0,0,1)); T.put('lilac',crown,C,tilt,tint=hue('6a3b9a',24,.32,2))

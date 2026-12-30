@@ -11,11 +11,11 @@ var _amount: float = 0.0
 
 
 func _ready() -> void:
-	Events.slow_changes_skipped.connect(func() -> void: _amount = Climate.air.rain)
+	Events.slow_changes_skipped.connect(func() -> void: _amount = Climate.seen_air.rain)
 
 
 func _process(delta: float) -> void:
-	var target: float = Climate.air.rain
+	var target: float = Climate.seen_air.rain
 	_amount = move_toward(_amount, target, delta / (WET_SECONDS if target > _amount else DRY_SECONDS))
 	visible = _amount > 0.0
 	_material.set_shader_parameter("amount", _amount)

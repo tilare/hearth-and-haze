@@ -93,6 +93,7 @@ func _looking() -> Vector3:
 func _on_entered() -> void:
 	_dome = get_tree().get_first_node_in_group(StarDome.GROUP) as StarDome
 	_using = true
+	_dome.in_use = true
 	_drew = false
 	_sight = null
 	_turn_to(_aim)
@@ -108,6 +109,7 @@ func _on_entered() -> void:
 
 func _on_left() -> void:
 	_using = false
+	_dome.in_use = false
 	Party.room.tell(self, &"aim", [_aim])
 	_dome.hovered = -1
 	_dome.chosen = -1

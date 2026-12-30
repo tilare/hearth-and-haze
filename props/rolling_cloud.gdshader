@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled;
 
 const int STEPS = 34;
+#include "res://trips/nebula.gdshaderinc"
 global uniform float volume_detail;
 const int BALLS = 18;
 
@@ -110,6 +111,10 @@ void fragment() {
 		float taken = 1.0 - exp(-d * 2.6 / wide * stride * smoothstep(0.05, 0.5, distance(p, local_camera)));
 		float top = clamp(high * 0.9 + (billow - 0.5) * 1.1 + 0.1, 0.0, 1.0);
 		vec3 lit = tint * (sky * mix(0.30, 1.0, top) * (0.45 + 0.35 * min(daylight, 1.3)) * (0.55 + 0.6 * billow) + tint * mix(0.08, 0.95, smoothstep(0.30, 0.75, billow) * (0.4 + 0.6 * top)));
+		if (trip_cosmos > 0.0) {
+			float thick = smoothstep(0.30, 0.75, billow) * (0.4 + 0.6 * top);
+			lit = mix(lit, nebula_gas(p * 0.5, thick, tint, TIME) * mix(0.10, 1.0, thick) + vec3(1.0, 0.92, 0.85) * nebula_stars(p, 3.0, TIME) * 3.0, min(trip_cosmos / 0.8, 1.0));
+		}
 		light += clear * taken * lit;
 		clear *= 1.0 - taken;
 		if (clear < 0.02) {

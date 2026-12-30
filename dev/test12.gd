@@ -13,9 +13,9 @@ func face(yaw: float, pitch := -.1) -> void: pl.get_node("Head").rotation = Vect
 func hold(seconds: float) -> void: Input.action_press("use_item"); await secs(seconds); Input.action_release("use_item"); await secs(.1)
 func t_rod() -> void:
 	C = root.get_node("Climate"); C.speed = 0; var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var r = rod(); var S = N("FishingSpot"); var landed := []; E.catch_landed.connect(func(d, _f): landed.append(str(d.id)))
-	ok(Lib.all().size() == 40 and Lib.of_kind(2).size() == 12 and Lib.of_kind(1).size() == 8, "40 things may bite"); var ids := {}
+	ok(Lib.all().size() == 39 and Lib.of_kind(2).size() == 12 and Lib.of_kind(1).size() == 7, "39 things may bite"); var ids := {}
 	for d in Lib.all(): ids[d.id] = 1; if not d.scene or not d.title or not d.text: ok(false, "incomplete %s" % d.id)
-	ok(ids.size() == 40, "ids are unique")
+	ok(ids.size() == 39, "ids are unique")
 	pl.global_position = V3(0,.02,1.0); S.get_node("Interactable").interact(); await secs(2.0); ok(r.held, "in hand"); await hold(1.0); ok(r.stage == 0 and said[-1] in r.INDOOR_LINES, "no casting indoors: " + said[-1])
 	pl.global_position = V3(1.0,.02,-7.4); face(PI); await secs(.4); await hold(1.0); ok(r.stage == 0 and said[-1] == r.WALL_LINE, "nor at the tower"); face(-.3); await hold(.1); ok(r.stage == 0, "a twitch is not a cast"); await hold(.9); ok(r.stage == 2 and K.holds(&"line_out"), "cast"); await secs(1.0); ok(r.out > .1, "the line runs out"); var far: Vector3 = r._hook; ok(far.z < -9.5 and r.portal.is_open, "beyond the railing %s" % far)
 	await secs(4.0); ok(r.stage == 3 and r.out == 1.0 and r._hook.distance_to(r.portal.global_position) < .3 and r.portal.amount == 1.0, "in the portal"); ok(r._bite_in > 18 and r._bite_in <= 80, "a wait of %.0f s" % r._bite_in)
@@ -43,11 +43,11 @@ func t_catches() -> void:
 	for n in 3: Pr.add_to_count("fish/goldfish")
 	h = got.call(); ok(not Lib.find(&"goldfish").is_wanted() and h.get("goldfish",0) < 30, "three goldfish are enough")
 func t_keepsakes() -> void:
-	var seen := []; root.get_node("Codex").moment_passed.connect(func(m): seen.append(str(m))); var all := get_nodes_in_group("keepsakes"); ok(all.size() == 8 and all.all(func(n): return not n.visible), "eight places, nothing there yet")
+	var seen := []; root.get_node("Codex").moment_passed.connect(func(m): seen.append(str(m))); var all := get_nodes_in_group("keepsakes"); ok(all.size() == 7 and all.all(func(n): return not n.visible), "seven places, nothing there yet")
 	for n in all: E.catch_landed.emit(n.data, V3(2.5,1.5,-9))
 	await process_frame; ok(all.all(func(n): return n.visible and Pr.has(n.data.progress_id())), "on their way, and remembered at once"); var rests := {}; await secs(1.7); ok(all.any(func(n): return n.global_position.distance_to(V3(0,1.9,-5.6)) < 1.6), "through the arch"); await secs(2.2)
 	var made = load("res://fishing/keepsakes.tscn").instantiate(); for n in all: ok(n.transform.is_equal_approx(made.get_node(str(n.name)).transform) and not n.top_level, "%s is in its place" % n.name)
-	ok("keepsakes_all" in seen and seen.count("keepsake") == 8, "all eight"); for n in all: root.get_node("Progress").forget(n.data.progress_id()); n.hide()
+	ok("keepsakes_all" in seen and seen.count("keepsake") == 7, "all seven"); for n in all: root.get_node("Progress").forget(n.data.progress_id()); n.hide()
 	main.get_node("DebugMenu").press("Add all fishing collectibles"); await secs(.3); ok(all.all(func(n): return n.visible and not n.data.is_wanted() and (not n.fitting or n.fitting.visible)), "F1 adds all of them"); var many: int = seen.count("keepsake")
 	E.catch_landed.emit(all[0].data, Vector3.ZERO); await secs(.3); ok(seen.count("keepsake") == many, "no second one"); var v = main.find_children("*","Weathervane",true,false)[0]; C = root.get_node("Climate"); await at_time("day","blizzard"); await secs(8); var w = root.get_node("Wind").at(v.global_position); var at: Vector3 = -v.turning.global_basis.z; ok(Vector2(at.x,at.z).normalized().dot(-Vector2(w.x,w.z).normalized()) > .5, "the vane faces the wind")
 	again_visible()
@@ -319,9 +319,9 @@ func t_slim() -> void:
 	# clothes that are not worn are never drawn
 	var in_closet := func(m) -> bool: return not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
-		# hidden, and measured apart, until somebody small goes there: the club and what leads to it
-		if m.mesh and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 9300000, "%.1f million triangles" % (tris/1e6))
+		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture
+		if m.mesh and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
+	ok(tris < 9400000, "%.1f million triangles" % (tris/1e6))
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
 	ok(club < 4600000, "%.2f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")

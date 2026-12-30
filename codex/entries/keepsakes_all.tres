@@ -8,5 +8,5 @@ id = &"keepsakes_all"
 chapter = 4
 order = 8
 note_of = &"keepsake"
-text = "Eight of them now. The water has written. It is underlined twice."
+text = "Seven of them now. The water has written. It is underlined twice."
 trigger = &"keepsakes_all"

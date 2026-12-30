@@ -22,6 +22,8 @@ uniform float mouth = 0.20;
 uniform float widest = 2.6;
 uniform float rise = 1.25;
 
+#include "res://trips/islands.gdshaderinc"
+
 varying float age;
 varying float strength;
 varying vec4 chance;
@@ -38,6 +40,11 @@ void vertex() {
 	float t = age * life;
 	strength = smoothstep(fond - 0.08, fond + 0.08, busy);
 	vec3 place = MODEL_MATRIX[3].xyz;
+	if (trip_islands > 0.0) {
+		vec3 isle = isle_find(place.xz);
+		strength *= step(2.0 * ISLE_MARGIN, isle.z);
+		place += isle_shift(isle.x, place.xz, TIME);
+	}
 	// Warm smoke climbs quickly and slows down; the wind takes hold of it little by little.
 	float up = rise * 5.0 * (1.0 - exp(-t / 5.0)) + 0.32 * t;
 	float along = t - 2.2 * (1.0 - exp(-t / 2.2));

@@ -346,7 +346,7 @@ func _watch_crossing(eye: Vector3, inside: bool) -> void:
 
 
 func _weather_touches(delta: float) -> void:
-	var air: WeatherData = Climate.air
+	var air: WeatherData = Climate.seen_air
 	if randf() < (air.rain * RAIN_RATE + air.snow * SNOW_RATE) * delta:
 		var turn: float = randf() * TAU
 		var slope: float = sqrt(randf()) * 0.95
@@ -365,14 +365,14 @@ func _shut_out(standing: float) -> void:
 
 func _show() -> void:
 	_film.visible = _spread > 0.0 and _burst < 1.0
-	var light: float = Climate.look.daylight
-	var sky: Color = Climate.look.horizon_color.lerp(Climate.look.top_color, 0.4)
+	var light: float = Climate.seen_look.daylight
+	var sky: Color = Climate.seen_look.horizon_color.lerp(Climate.seen_look.top_color, 0.4)
 	if _film.visible:
 		_film_look.set_shader_parameter("spread", _spread)
 		_film_look.set_shader_parameter("burst", _burst)
 		_film_look.set_shader_parameter("touches", _touches)
 		_film_look.set_shader_parameter("strengths", _strengths)
-		_film_look.set_shader_parameter("rain", Climate.air.rain)
+		_film_look.set_shader_parameter("rain", Climate.seen_air.rain)
 		_film_look.set_shader_parameter("sky", sky)
 	_haze.visible = _shown > 0.002
 	if _haze.visible:

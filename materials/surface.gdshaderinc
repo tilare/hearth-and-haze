@@ -19,6 +19,8 @@ const vec2 SHELTER = vec2(2.5, 3.45);
 const float SHELTER_HEIGHT = 2.7;
 /// The club of the mice, far below: how far it reaches, and its height.
 const vec2 CLUB = vec2(2.5, -12.0);
+/// How far the tower reaches with its balcony and terrace.
+const float OPEN_RADIUS = 10.5;
 const vec3 SNOW = vec3(0.80, 0.84, 0.94);
 
 #ifdef TINTED
@@ -97,7 +99,33 @@ instance uniform float outer = 1.0;
 const float EYE = 0.0185;
 #endif
 
+#ifdef OPEN
+#include "res://trips/islands.gdshaderinc"
+/// Which island this is on (-1 for whatever never moves), and how far from the next one.
+varying flat float isle_here;
+varying float isle_near;
+varying float isle_edge;
+#endif
+
 void vertex() {
+#ifdef OPEN
+	isle_here = -1.0;
+	isle_near = -1.0;
+	isle_edge = 9999.0;
+	if (trip_islands > 0.0) {
+		// Trees stand where they are, everything merged into one mesh carries its anchor along.
+		vec3 stands = MODEL_MATRIX[3].xyz;
+		vec2 at = length(stands.xz) > 30.0 && stands.y < -40.0 ? stands.xz : UV2;
+		if (dot(at, at) > 0.0) {
+			vec3 isle = isle_find(at);
+			vec3 rest = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+			isle_here = isle.x;
+			isle_near = isle.x;
+			isle_edge = isle.z;
+			VERTEX += inverse(mat3(MODEL_MATRIX)) * isle_shift(isle.x, rest.xz, TIME);
+		}
+	}
+#endif
 #ifdef WILTS
 	{
 		// Follows the middle of the leaf from the foot, turning a little at every step.
@@ -245,18 +273,48 @@ void fragment() {
 		if (trip_ripples > 0.0) {
 			EMISSION += trip_rings(place) * trip_ripples * indoors * 0.42;
 		}
+#ifdef OPEN
+		if (trip_islands > 0.0 && isle_here >= 0.0) {
+			// Cracks open, and what reached over them is gone.
+			float lost = 2.0 * ISLE_MARGIN * isle_amount(max(isle_here, 1.0));
+			if (isle_edge < lost || abs(isle_near - isle_here) > 0.001) {
+				discard;
+			}
+			// Only the ground glows there, not what stands on it (which is all at one distance).
+			float brink = (1.0 - smoothstep(0.0, 9.0, isle_edge - lost)) * step(0.0001, fwidth(isle_edge));
+			EMISSION += vec3(0.42, 0.26, 1.0) * brink * brink * 0.9 * trip_islands;
+		}
+#endif
 		if (trip_cosmos > 0.0) {
 #ifdef OVERHEAD
 			// Goes away instead, a little ahead of the ceiling behind it: see trips/open_sky.gd.
-			float cut = mix(11.6, 0.9, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
+			float cut = mix(11.6, 0.9, TRIP_OPENED) + (trip_noise(vec3(place.x, TIME * 0.04, place.z) * 1.6) - 0.5) * 1.5;
 			if (place.y > cut) {
 				discard;
 			}
 			float seam = smoothstep(cut - 0.22, cut, place.y);
 			EMISSION += vec3(0.45, 0.35, 1.0) * seam * seam * 0.5;
+#elif defined(OPEN)
+			// Everything of the tower and its balcony goes away, seen from inside and outside. What
+			// lives there stays, and whatever is before one's nose.
+			float cut = mix(11.6, 2.25, TRIP_OPENED) + (trip_noise(vec3(place.x, TIME * 0.04, place.z) * 1.6) - 0.5) * 1.5;
+			// Outside it stays below the eaves, or scraps of them would hang in the air.
+			cut = mix(cut, min(cut, mix(11.6, 2.3, TRIP_OPENED)), smoothstep(6.0, 6.3, radius));
+			// In the hand is whatever is close and not up there, unless the eyes are up there too.
+			float held = step(length(VERTEX), 0.8) * max(step(place.y, 2.1), step(1.95, CAMERA_POSITION_WORLD.y));
+			float there = step(radius, OPEN_RADIUS) * (1.0 - held);
+#ifdef TINTED
+			// The cat may lie on the wardrobe; the mice on the high shelf go with it.
+			there *= stuff == 8 || (stuff == 7 && place.y < 2.85) ? 0.0 : 1.0;
+#endif
+			if (place.y > cut && there > 0.0) {
+				discard;
+			}
+			float seam = smoothstep(cut - 0.22, cut, place.y) * there;
+			EMISSION += vec3(0.45, 0.35, 1.0) * seam * seam * 0.5;
 #else
 			// The edge of the night comes down from the tip of the roof.
-			float edge = mix(11.6, 2.25, trip_cosmos) + (trip_noise(place * 1.6 + TIME * 0.05) - 0.5) * 1.5;
+			float edge = mix(11.6, 2.25, TRIP_OPENED) + (trip_noise(vec3(place.x, TIME * 0.04, place.z) * 1.6) - 0.5) * 1.5;
 			float gone = smoothstep(edge, edge + 0.12, place.y) * indoors;
 			float rim = smoothstep(edge - 0.22, edge, place.y) * (1.0 - gone) * indoors;
 			if (gone > 0.0) {

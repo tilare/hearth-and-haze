@@ -779,4 +779,15 @@ jobs.bliss = () => {
   out('hug_glow', 4.6, .30, b => { [[45, .7], [57, 1], [64, .8], [69, .55], [73, .5], [76, .28]].forEach(([m, g], i) => { for (const s of [-1, 1]) { const f = hz(m) * (1 + s * .0022); mix(b, mono(4.3, t => (Math.sin(TAU * f * t) + .22 * Math.sin(2 * TAU * f * t) + .08 * Math.sin(3 * TAU * f * t)) * hump(t, 0, .9 + .12 * i, 4.3) ** 1.4 * g), .02 * i, .3, s * (.2 + .1 * i)); } });
     mix(b, air(3.2, t => hump(t, 0, .8, 3.2), t => 700 + 500 * hump(t, 0, 1, 3.2), .8), 0, .10); });
 };
+// The whale of Star Tincture: two long calls that bend, an octave below them somebody larger, far echoes, stars like fine dust.
+jobs.cosmos = () => {
+  const { hump, air, out } = kit27();
+  out('whale_song', 13, .5, b => {
+    const call = (d, f, bright) => { let p = 0; const x = mono(d, t => { const u = t / d; p += f(u) * (1 + .006 * Math.sin(TAU * 4.6 * t) * u) / SR; return (Math.sin(TAU * p) + bright * .42 * Math.sin(2 * TAU * p + .4) + bright * .2 * Math.sin(3 * TAU * p) + .3 * Math.sin(TAU * p / 2)) * hump(t, 0, d * .38, d); }); return lp(x, 1500); };
+    const one = call(3.8, u => 172 + 96 * Math.sin(Math.PI * Math.min(1, u * 1.15)) - 48 * u * u, .9), two = call(4.4, u => 236 - 118 * u + 46 * Math.sin(Math.PI * 2 * u), .8), three = call(2.0, u => 330 + 170 * u * u, .5);
+    for (const [x, t, g, pan] of [[one, .1, 1, -.1], [three, 4.0, .34, .3], [two, 5.6, .95, .15]]) { mix(b, x, t, g, pan); mix(b, lp(Float32Array.from(x), 620), t + .85, g * .36, .6); mix(b, lp(Float32Array.from(x), 380), t + 1.75, g * .22, -.6); }
+    mix(b, call(8, u => 58 + 9 * Math.sin(Math.PI * u), .5), 1.2, .55);
+    mix(b, air(10, t => .4 * hump(t, 0, 4, 10), t => 2600 + 900 * Math.sin(t * .9), 4), .4, .10);
+  }, .5, 1.5);
+};
 jobs[job]();

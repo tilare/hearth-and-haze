@@ -436,7 +436,7 @@ func _show(delta: float) -> void:
 	_steam_look.set_shader_parameter("strength", smoothstep(0.05, 0.8, heat) * cold * (1.0 - 0.85 * _dome.smoke_here()))
 	var sky: Color = Climate.look.horizon_color.lerp(Color.WHITE, 0.6) * lerpf(0.72, 1.0, day)
 	_steam_look.set_shader_parameter("tint", sky + Color(0.10, 0.055, 0.02) * heat * (1.0 - day))
-	_smoke.emitting = _flare > 0.3
+	_smoke.emitting = _flare > 0.3 and Trips.opened() < 0.2
 	# Under the dome the outdoors is hushed, but not what is in there.
 	var bus: StringName = &"Effects" if _dome.has_eyes_inside() else SoapFilm.OUTSIDE_BUS
 	if _bubbles.bus != bus and _bubbles.bus != ClubEars.ELSEWHERE:

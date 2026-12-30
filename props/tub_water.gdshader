@@ -201,4 +201,15 @@ void fragment() {
 	EMISSION = glow * (1.0 - foam * 0.5);
 	ROUGHNESS = mix(0.05, 0.60, clamp(froth_seen, 0.0, 1.0));
 	SPECULAR = 0.6;
+	if (trip_cosmos > 0.0) {
+		// Still enough of a mirror for a galaxy.
+		vec3 ahead = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
+		vec3 back = reflect(ahead, normalize(vec3(-slope.x * 0.35, 1.0, -slope.y * 0.35)));
+		back.y = abs(back.y);
+		float mirror = TRIP_OPENED * mix(0.62, 0.95, pow(1.0 - clamp(-ahead.y, 0.0, 1.0), 2.0)) * (1.0 - clamp(froth_seen, 0.0, 1.0) * 0.8);
+		ALBEDO *= 1.0 - mirror;
+		EMISSION = EMISSION * (1.0 - mirror * 0.8) + trip_cosmos_light(back, TIME) * mirror * 1.25;
+		SPECULAR = 0.3 * (1.0 - mirror);
+		ROUGHNESS = max(ROUGHNESS, 0.55 * TRIP_OPENED);
+	}
 }

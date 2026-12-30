@@ -102,11 +102,11 @@ func _move() -> void:
 	_look.set_shader_parameter("turns", _turns)
 	_look.set_shader_parameter("age", _time)
 	_look.set_shader_parameter("strength", _strength * smoothstep(0.0, 0.5, _time) * (1.0 - smoothstep(SECONDS * 0.55, SECONDS, _time)))
-	_look.set_shader_parameter("sky", Climate.look.horizon_color.lerp(Climate.look.top_color, 0.4))
-	_look.set_shader_parameter("daylight", Climate.look.daylight)
+	_look.set_shader_parameter("sky", Climate.seen_look.horizon_color.lerp(Climate.seen_look.top_color, 0.4))
+	_look.set_shader_parameter("daylight", Climate.seen_look.daylight)
 	_light.position = (middle - position) / scale
 	_light.omni_range = clampf(3.0 + _time * 0.8, 3.0, 26.0)
-	_light.light_energy = LAMP * _strength * (1.0 - smoothstep(8.0, 26.0, _time)) / (1.0 + Climate.look.daylight) * clampf(_time * 0.5, 1.0, 6.0)
+	_light.light_energy = LAMP * _strength * (1.0 - smoothstep(8.0, 26.0, _time)) / (1.0 + Climate.seen_look.daylight) * clampf(_time * 0.5, 1.0, 6.0)
 
 
 ## Where one ball is now, and its radius.

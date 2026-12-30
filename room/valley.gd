@@ -28,8 +28,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	var look: TimePhase = Climate.look
-	var air: WeatherData = Climate.air
+	var look: TimePhase = Climate.seen_look
+	var air: WeatherData = Climate.seen_air
 	mill.rotate_object_local(Vector3.BACK, delta * MILL_SPEED * clampf(air.wind, 0.2, 4.0))
 	_fly(delta, look, air)
 	mist.set_shader_parameter("amount", maxf(look.valley_mist * (1.0 - air.overcast * 0.6), air.fog_on_sky * 0.5))
@@ -59,8 +59,8 @@ func _fly(delta: float, look: TimePhase, air: WeatherData) -> void:
 
 ## How high the balloon would like to be, from 0 to 1.
 func _wanted() -> float:
-	var air: WeatherData = Climate.air
-	return 1.0 if air.wind < 1.6 and air.overcast < 0.5 and Climate.look.stars < 0.6 else 0.0
+	var air: WeatherData = Climate.seen_air
+	return 1.0 if air.wind < 1.6 and air.overcast < 0.5 and Climate.seen_look.stars < 0.6 else 0.0
 
 
 func _settle() -> void:

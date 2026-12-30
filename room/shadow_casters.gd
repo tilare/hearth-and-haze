@@ -55,7 +55,7 @@ func _sort(thing: GeometryInstance3D) -> void:
 func _can_move(thing: Node) -> bool:
 	var node: Node = thing
 	while node != get_parent():
-		if node is Sway or node is SlowTurn or node is FloatingCandle or node is HeldItem or node is Cat \
+		if node is Sway or node is Orrery or node is FloatingCandle or node is HeldItem or node is Cat \
 				or node is Raven or node is Player:
 			return true
 		node = node.get_parent()

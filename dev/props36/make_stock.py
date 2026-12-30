@@ -1,4 +1,4 @@
-# What used to be stock models, and the hearth, the horn and the chandelier.
+# What used to be stock models, and the hearth and the horn.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def lay(p,R=None,at=(0,0,0)):
@@ -84,32 +84,6 @@ def dish(T,at,k=1.0,m='brass'):
 def candles():
     T=Hero('candle_tall'); dish(T,(0,.002,0)); T.put('brass',shell([(.0190,.004),(.0235,.005),(.0240,.012),(.0225,.022),(.0245,.026),(.0205,.026)],16,32)); T.put('brass',rope([(.043,.010,0),(.060,.018,0),(.062,.034,0),(.046,.036,0),(.040,.020,0)],.0028,16)); wax(T,(0,.006,0),.0195,.236,1); place('props/fireplace','Visual/Candle2','candle_tall',stay=True)
     T=Hero('candle_short'); dish(T,(0,.002,0)); T.put('brass',shell([(.0230,.004),(.0275,.005),(.0280,.012),(.0265,.018),(.0285,.022),(.0245,.022)],16,32)); T.put('brass',rope([(.043,.010,0),(.060,.018,0),(.062,.034,0),(.046,.036,0),(.040,.020,0)],.0028,16)); wax(T,(0,.006,0),.0235,.115,5); place('props/fireplace','Visual/Candle1','candle_short',stay=True)
-def chandelier():
-    T=Hero('chandelier',group='chan'); r=.512; Y=-1.115
-    def link(c,R,k=1.0,m='iron'):
-        P=[(math.cos(a)*.017,math.sin(a)*.017+(.030 if math.sin(a)>0 else -.030),0) for a in np.arange(20)/20*TAU]; T.put(m,rope(P,.0062,0,True),c,R,k)
-    for i in range(9): link((0,-.030-.070*i+.0,0),rot(0,90*(i%2),0),1.05)
-    T.put('iron',lathe([(0,0),(.012,-.002),(.034,-.014),(.050,-.028),(.046,-.044),(.024,-.058),(.014,-.078),(.020,-.092),(.012,-.108),(0,-.114)],36,32),(0,-.585,0)); T.put('brass',hoop(.0505,.0050,36),(0,-.6165,0))
-    for k in range(4):
-        d=rot(0,90*k,0); a=V(.050,-.625,0); b=V(r,Y+.030,0); n=8; u=(b-a)/n; ang=math.degrees(math.atan2(u[1],u[0]))
-        for i in range(n): link(d@(a+u*(i+.5)),d@rot(0,0,ang-90)@rot(0,90*(i%2),0),.96)
-        T.put('iron',hoop(.018,.0062,20),d@(b+V(0,-.006,0)),d@rot(90,0,0))
-    # a wheel of bent wood, with iron bands and eight brass arms
-    T.put('wood',shell([(r-.024,Y-.030),(r+.018,Y-.030),(r+.026,Y-.022),(r+.027,Y+.014),(r+.020,Y+.022),(r-.020,Y+.022),(r-.027,Y+.014),(r-.027,Y-.022),(r-.024,Y-.030)],0,120) if False else tube([(math.sin(a)*r,Y-.004,math.cos(a)*r) for a in np.arange(120)/120*TAU],[.031]*120,True,14)); 
-    q=T.parts['wood'][-1]; q.axis=V(1,0,0)
-    ys=[-.910,-.910,-.945,-.971,-.910,-.910,-.945,-.971]  # under the flames, counted from +X toward +Z
-    order={0:-.910,45:-.971,90:-.945,135:-.910,180:-.910,225:-.971,270:-.945,315:-.910}
-    for deg,top in order.items():
-        a=math.radians(deg); d=V(math.cos(a),0,math.sin(a)); R=rot(0,-deg,0); T.put('iron',tube([d*r+R@V(0,math.sin(b)*.0335,0)+d*math.cos(b)*.0335+V(0,Y-.004,0) for b in np.arange(24)/24*TAU],[.0060]*24,True,8)); 
-        p=lambda x,y:d*x+V(0,y,0); T.put('brass',rope([p(r+.028,Y-.010),p(r+.060,Y-.040),p(r+.082,Y-.018),p(r+.070,Y+.012)],lambda t:.0085-.0015*t,16)); c=p(.580,Y+.012)
-        T.put('brass',lathe([(0,-.012),(.012,-.008),(.030,.004),(.040,.018),(.041,.024),(.034,.022),(.022,.012),(0,.010)],24,32),c); T.put('brass',ball(.0105,seg=12,rings=8),p(r+.062,Y-.052)); h=top-(c[1]+.012)-.008; wax(T,c+V(0,.012,0),.0165,h,deg+1)
-        # moons and stars between the arms
-        b=a+math.pi/8; e=V(math.cos(b),0,math.sin(b)); T.put('brass',plate(star(.022,8,.45) if deg%90 else crescent(.022),.004,.001),e*(r+.0295)+V(0,Y-.004,0),(0,90-math.degrees(b),0)) 
-    # spokes and what hangs in the middle
-    for k in range(2): T.put('wood_dark',rope([rot(0,45+90*k,0)@V(x,Y-.004-.0,0) for x in(-r,0,r)],.016,10))
-    T.put('brass',lathe([(0,.030),(.018,.026),(.034,.008),(.034,-.012),(.018,-.030),(.010,-.052),(.022,-.074),(.022,-.092),(.008,-.112),(0,-.138)],44,32),(0,Y-.004,0))
-    place('room/tower_room','Decor/Chandelier','chandelier',stay=True)
-# ---------------- the hearth
 def hearth():
     T=Hero('hearth',group='hearth'); rng=np.random.default_rng(5); mats=['stone','stone_dark','stone','stone_light']; sd=0
     ys=[(0,.335),(.345,.683),(.693,1.030),(1.040,1.375)]
@@ -175,5 +149,5 @@ def geode():
     for i in range(15):
         a=i*2.4; r=.027*math.sqrt(i/15); h=rng.uniform(.016,.030)*(1.25-r*18); w=rng.uniform(.0045,.0070); p=lathe([(w*.9,0),(w,.2*h),(w*.92,.62*h),(w*.35,.95*h),(0,h)],0,6); o=rot(-14,-18,0); T.put('teal_glow' if i%3 else 'lilac',p,V(.24,.070,.145)+o@V(math.sin(a)*r,math.cos(a)*r,-.012+r*.35),o@rot(90,0,0)@rot(math.cos(a)*-22*r/.027,0,math.sin(a)*22*r/.027),tint=rng.uniform(.7,1.2))
     place('props/trinket_shelf','Visual/Crystal','geode')
-for f in(geode,mug,bottles,papers,candles,chandelier,hearth,horn): f()
+for f in(geode,mug,bottles,papers,candles,hearth,horn): f()
 finish('stock')

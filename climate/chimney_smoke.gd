@@ -58,8 +58,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_seconds += delta
-	var look: TimePhase = Climate.look
-	var air: WeatherData = Climate.air
+	var look: TimePhase = Climate.seen_look
+	var air: WeatherData = Climate.seen_air
 	visible = strength > 0.01
 	_air.set_shader_parameter("seconds", _seconds)
 	_air.set_shader_parameter("wind", Vector3(0.42, 0.0, -0.12) * air.wind * DRIFT * 2.0)

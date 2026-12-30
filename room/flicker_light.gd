@@ -33,4 +33,4 @@ func _process(delta: float) -> void:
 
 
 func _share() -> float:
-	return lerpf(Climate.look.candles, 1.0, Climate.air.overcast * 0.45) if follows_time else 1.0
+	return lerpf(Climate.seen_look.candles, 1.0, Climate.seen_air.overcast * 0.45) if follows_time else 1.0

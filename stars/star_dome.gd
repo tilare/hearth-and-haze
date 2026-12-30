@@ -30,6 +30,8 @@ const NEW_COLOR: Color = Color(1.0, 0.84, 0.5, 1.0)
 
 @export var room_environment: RoomEnvironment
 
+## Somebody looks through the telescope: then these stars show even before the galaxy of Star Tincture.
+var in_use: bool = false
 var chart: StarChart = StarChart.new()
 
 ## Star under the crosshair, and the star the next line starts from. -1 for none.
@@ -69,7 +71,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	var sky: ShaderMaterial = room_environment.sky
-	var shown: float = Climate.look.stars * (1.0 - Climate.air.overcast)
+	var shown: float = Climate.seen_look.stars * (1.0 - Climate.seen_air.overcast)
+	if not in_use:
+		shown *= 1.0 - Trips.opened()
 	visible = shown > 0.01
 	if not visible:
 		return

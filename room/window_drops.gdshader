@@ -3,6 +3,8 @@ render_mode cull_disabled, depth_draw_never, shadows_disabled;
 // Raindrops on the pane: some sit still, some run down and leave a trail.
 
 uniform float amount : hint_range(0.0, 1.0) = 0.0;
+/// The window goes along with its wall on Star Tincture.
+global uniform float trip_cosmos;
 uniform vec2 size = vec2(1.5, 1.7);
 
 vec2 hash2(vec2 p) {
@@ -37,4 +39,5 @@ void fragment() {
 	EMISSION = vec3(0.7, 0.8, 0.95) * glint * 0.5;
 	ROUGHNESS = 0.05;
 	ALPHA = clamp(wet * 0.34 + glint * 0.6, 0.0, 0.85) * smoothstep(0.0, 0.1, amount);
+	ALPHA *= 1.0 - smoothstep(0.3, 0.6, trip_cosmos);
 }

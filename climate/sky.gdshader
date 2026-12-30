@@ -1,5 +1,7 @@
 shader_type sky;
-// Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow.
+// Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. On Star Tincture
+// the one behind the ceiling comes down over all of it.
+#include "res://trips/reality.gdshaderinc"
 
 uniform vec3 top_color : source_color;
 uniform vec3 horizon_color : source_color;
@@ -219,5 +221,14 @@ void sky() {
 
 	float near_bolt = exp(-acos(clamp(dot(dir, normalize(flash_direction)), -1.0, 1.0)) * 2.4);
 	color += vec3(0.72, 0.76, 1.0) * flash * (near_bolt * 1.1 + 0.12);
+	if (trip_cosmos > 0.0) {
+		// From straight above down to below the horizon, a little behind the roof.
+		float edge = mix(1.3, -1.4, smoothstep(0.1, 1.0, TRIP_OPENED)) + (trip_noise(dir * 5.0 + TIME * 0.05) - 0.5) * 0.35;
+		float gone = smoothstep(edge, edge + 0.05, dir.y);
+		if (gone > 0.0) {
+			color = mix(color, trip_cosmos_light(dir, TIME), gone);
+		}
+		color += vec3(0.45, 0.35, 1.0) * smoothstep(edge - 0.10, edge, dir.y) * (1.0 - gone) * 0.8;
+	}
 	COLOR = color;
 }

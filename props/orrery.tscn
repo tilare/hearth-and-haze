@@ -1,0 +1,153 @@
+[gd_scene format=4]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_sun.res" id="made_orrery_sun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_clay.res" id="made_orrery_clay"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_sea.res" id="made_orrery_sea"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_lilac.res" id="made_orrery_lilac"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_ringed.res" id="made_orrery_ringed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_frame.res" id="made_orrery_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_moon_arm.res" id="made_orrery_moon_arm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_moon.res" id="made_orrery_moon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orrery_hand.res" id="made_orrery_hand"]
+[ext_resource type="Script" path="res://props/orrery.gd" id="1"]
+[ext_resource type="Script" path="res://room/flicker_light.gd" id="2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="candle_flame"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wick_light.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/wick_out.wav" id="6"]
+
+[sub_resource type="CylinderShape3D" id="reach"]
+height = 0.8
+radius = 0.95
+
+[node name="Orrery" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Visual" type="Node3D" parent="." groups=["overhead"]]
+
+[node name="Frame" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("made_orrery_frame")
+
+[node name="Works" type="Node3D" parent="Visual"]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, -0.64, 0)
+
+[node name="Sun" type="MeshInstance3D" parent="Visual/Works"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_sun")
+
+[node name="Planet1" type="MeshInstance3D" parent="Visual/Works"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_clay")
+
+[node name="Planet2" type="MeshInstance3D" parent="Visual/Works"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_sea")
+
+[node name="Planet3" type="MeshInstance3D" parent="Visual/Works"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_lilac")
+
+[node name="Planet4" type="MeshInstance3D" parent="Visual/Works"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_ringed")
+
+[node name="MoonArm" type="MeshInstance3D" parent="Visual/Works/Planet2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.684, 0)
+mesh = ExtResource("made_orrery_moon_arm")
+
+[node name="Moon" type="MeshInstance3D" parent="Visual/Works/Planet2/MoonArm"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.098, 0, 0)
+mesh = ExtResource("made_orrery_moon")
+
+[node name="Hand" type="MeshInstance3D" parent="Visual"]
+unique_name_in_owner = true
+mesh = ExtResource("made_orrery_hand")
+
+[node name="Flames" type="Node3D" parent="Visual"]
+unique_name_in_owner = true
+
+[node name="Flame1" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90200, -1.03450, 0.00000)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame2" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63781, -1.07750, 0.63781)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame3" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00000, -1.05150, 0.90200)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame4" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63781, -1.01450, 0.63781)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame5" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.90200, -1.06950, 0.00000)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame6" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63781, -1.02950, -0.63781)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame7" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00000, -1.08350, -0.90200)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame8" type="MeshInstance3D" parent="Visual/Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63781, -1.04450, -0.63781)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="OrreryLight" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.287, 0)
+light_color = Color(1, 0.74509805, 0.47843137, 1)
+light_energy = 1.3
+shadow_bias = 0.04
+omni_range = 5.5
+omni_attenuation = 1.2
+script = ExtResource("2")
+amount = 0.1
+follows_time = true
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.167, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+id = &"orrery"
+prompt = "Put out the orrery"
+reach = 3.2
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="LightSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.167, 0)
+stream = ExtResource("5")
+volume_db = -2.0
+unit_size = 4.0
+max_db = 0.0
+pitch_scale = 1.1
+bus = &"Effects"
+
+[node name="SnuffSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.167, 0)
+stream = ExtResource("6")
+volume_db = -3.0
+unit_size = 4.0
+max_db = 0.0
+pitch_scale = 1.1
+bus = &"Effects"

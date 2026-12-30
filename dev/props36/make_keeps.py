@@ -102,19 +102,6 @@ def weathervane():
     S+=[mirror(chain([(.0055,.092,-.062),(.0090,.115,-.060)],[.0110,.0030],8))]; c=join(.008,*S); c=push(c,lambda p:-.0005*np.abs(np.sin(p[:,2]*230+np.sin(p[:,1]*150))*np.sin(p[:,1]*220+1)))
     c=cut(.0012,c,mirror(lambda p:np.maximum(np.hypot(p[:,1]-.081,p[:,2]+.074)-.0040,.0088-p[:,0]))); A.add('copper',skin(c,(-.03,-.034,-.115),(.03,.122,.118),.0019),ver)
 def leafline(L,W): return [(L*t,W/2*math.sin(PI*t**.8)) for t in np.linspace(0,1,12)]+[(L*t,-W/2*math.sin(PI*t**.8)) for t in np.linspace(1,0,12)[1:-1]]
-def signpost():
-    T=keep('signpost'); bark=lambda p:mix(mix(flatc(p,'5d4232'),flatc(p,'8a6b50'),sm(.3,.7,noise3(p*V(90,9,90),2))),flatc(p,'6f8248'),sm(.55,.72,noise3(p*24,7))*sm(-.60,-.92,p[:,1]))
-    po=chain([(.010,-.952,0),(.006,-.700,.004),(-.003,-.420,-.002),(.002,-.150,.002),(0,-.012,0)],[.034,.0265,.0245,.0240,.0235],60); po=push(po,lambda p:-.0030*np.abs(np.sin(np.arctan2(p[:,2],p[:,0])*3.5+p[:,1]*5))*1-.0018*noise3(p*V(120,20,120))); po=join(.008,po,ell((.020,-.545,.010),(.012,.016,.012)),ell((-.020,-.800,.012),(.014,.012,.012))); po=cut(.003,po,lambda p:-(p[:,1]+.016)); po=cut(.003,po,lambda p:p[:,1]+.9495)
-    T.add('wood_dark',skin(po,(-.055,-.965,-.055),(.060,0,.055),.0034),bark); T.add('wood',lathe([(0,-.018),(.036,-.018),(.039,-.013),(.034,-.004),(.016,.0075),(0,.010)],20,28),'8a6040',g=.5,sc=50)
-    for j,(y,a,s,h1,h2) in enumerate(((-.13,14,1,'a98156','c79c6a'),(-.27,-22,-1,'8a6040','a87b50'),(-.41,48,1,'b08a5c','cfa874'))):
-        rng=np.random.default_rng(j); jag=[(-.100+rng.uniform(-.010,.006)+(.014 if i%2 else 0),-.044+.088*i/7) for i in range(8)]                                    # the back end is broken off
-        o=[(.196,-.047),(.274,.001),(.196,.047)]; ed=[(x,-.045+.0016*math.sin(x*60+j)) for x in np.linspace(-.085,.190,16)]; eu=[(x,.045+.0016*math.sin(x*50+j*2)) for x in np.linspace(.190,-.085,16)]; P=ed+o+eu+jag[::-1][1:-1]; P=[(x*s,q) for x,q in P]; R=rot(0,a,0)
-        def wood(p,R=R,y=y,h1=h1,h2=h2,j=j): q=(p-V(0,y,0))@R; n=noise3(q*V(9,150,40)+j*7,1); c=mix(flatc(p,h1),flatc(p,h2),sm(.25,.75,n)); k=np.abs(np.hypot((q[:,0]-(-.045 if j!=1 else .06)*1),(q[:,1]+.018)*1.4)); c=c*(1-.45*np.exp(-(k/.0055)**2))[:,None]; return mix(c,flatc(p,'8a8f86'),.35*sm(.5,.8,noise3(q*V(30,30,30),5)))
-        T.add('wood_light',at(plate(P,.0165,.0035),R@V(0,0,.0245)+V(0,y,0),R),wood)
-        for x in(-.012,.012): T.add('iron',at(turnz(lathe([(0,.0030),(.0036,.0024),(.0050,0)],8,14)),R@V(x*1.0,(.028 if x>0 else -.030),.0408)+V(0,y,0),R),'5a515a')
-        T.add('rope',cord([R@V(x,yy,z)+V(0,y,0) for x,yy,z in((-.026,.050,.012),(-.0275,.0505,.034),(-.014,.052,.0435),(.0,.0528,.0436)) ],.0035,16),'c6a36c') if False else None
-    # what it brought along
-    for i in range(4): g=i*1.7; T.add('weed_green',leafy(.17+.03*i,.020,.5,.1,.25,4,16,lambda v:max(.15,1-v)**.6),veins('4c6a3c','7f9a4c',.02,.18,4,i),(math.sin(g)*.024,-.485-.03*i,math.cos(g)*.024),rot(0,math.degrees(g),0)@rot(78,0,0))
 def bottled_message():
     T=keep('bottled_message',rem=['Glass'])
     T.put(GL,lathe([(0,-.2790),(.018,-.2800),(.030,-.2885),(.0445,-.2900),(.0500,-.2830),(.0505,-.2700),(.0500,-.1650),(.0470,-.1400),(.0330,-.1130),(.0200,-.0960),(.0172,-.0820),(.0172,-.0560),(.0180,-.0535),(.0225,-.0510),(.0230,-.0430),(.0205,-.0395),(.0160,-.0390)],90,56,lambda q,g:q*np.stack([1+.010*np.sin(g*2+q[:,1]*20),np.ones_like(g),1+.010*np.sin(g*3+q[:,1]*30)],1)),tint=lambda p:mix(flatc(p,'a9d8b4'),flatc(p,'6fae8c'),sm(-.22,-.29,p[:,1]))/.6)
@@ -131,4 +118,4 @@ def bottled_message():
 def small_cloud():
     # only a box: fishing/small_cloud.gdshader draws what is in it
     T=Shape('keep_cloud'); place('fishing/models/small_cloud','Puffs/Model','keep_cloud'); T.put('res://fishing/small_cloud.tres',block((.46,.27,.34),.02),(0,-.105,0))
-run('keeps',gnome,pub_sign,weathervane,signpost,bottled_message,small_cloud)
+run('keeps',gnome,pub_sign,weathervane,bottled_message,small_cloud)

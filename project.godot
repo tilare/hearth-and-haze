@@ -459,6 +459,10 @@ trip_cosmos={
 "type": "float",
 "value": 0.0
 }
+trip_islands={
+"type": "float",
+"value": 0.0
+}
 trip_breathing={
 "type": "float",
 "value": 0.0

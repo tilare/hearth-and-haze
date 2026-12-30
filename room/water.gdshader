@@ -8,6 +8,8 @@ uniform vec3 sun_color : source_color = vec3(1.0);
 uniform float glitter = 1.0;
 uniform float seconds = 0.0;
 global uniform float snow_cover;
+#include "res://trips/reality.gdshaderinc"
+#include "res://trips/islands.gdshaderinc"
 
 varying vec3 place;
 
@@ -17,6 +19,12 @@ float cell(vec2 p) {
 
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (trip_islands > 0.0) {
+		// The river does not break: it flows on through space from one island to the next.
+		vec3 isle = isle_find(place.xz);
+		float mine = 0.5 + 0.5 * smoothstep(0.0, 34.0, isle.z);
+		VERTEX += mix(isle_shift(isle.y, place.xz, TIME), isle_shift(isle.x, place.xz, TIME), mine);
+	}
 }
 
 void fragment() {
@@ -34,4 +42,9 @@ void fragment() {
 	ALBEDO = color * 0.35;
 	EMISSION = color * 0.42 * (0.35 + 0.65 * dot(sky_color, vec3(0.33)));
 	ROUGHNESS = 0.6;
+	if (trip_cosmos > 0.0) {
+		// On Star Tincture it is the Milky Way.
+		ALBEDO *= 1.0 - TRIP_OPENED;
+		EMISSION = mix(EMISSION, trip_milky_way(place, TIME), TRIP_OPENED);
+	}
 }

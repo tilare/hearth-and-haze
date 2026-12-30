@@ -17,7 +17,7 @@ const CEILING: float = 4.3
 
 
 func _process(delta: float) -> void:
-	smoke.strength = move_toward(smoke.strength, 1.0 if Codex.holds(&"fire_lit") else 0.0, delta / SMOKE_SECONDS)
+	smoke.strength = move_toward(smoke.strength, 1.0 if Codex.holds(&"fire_lit") and Trips.opened() < 0.2 else 0.0, delta / SMOKE_SECONDS)
 	var eyes: Camera3D = get_viewport().get_camera_3d()
 	if eyes == null:
 		return

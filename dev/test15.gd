@@ -224,7 +224,7 @@ func t_shelf() -> void:
 	ok(glad.size() == 7, "all but the sleeper hop: %s" % [glad.keys()]); ok(far < .02, "on the spot, %.3f" % far); cam.queue_free()
 # Star Tincture opens the roof: what hangs from the beams is cut away, and all of it comes back.
 func t_sky() -> void:
-	var T = root.get_node("Trips"); var room = main.get_node("TowerRoom"); var beams = get_nodes_in_group("overhead"); ok(beams.size() == 57, "%d things hang or hold" % beams.size())
+	var T = root.get_node("Trips"); var room = main.get_node("TowerRoom"); var beams = get_nodes_in_group("overhead"); ok(beams.size() == 51, "%d things hang or hold" % beams.size())
 	var worn := func() -> Array:
 		var o := []
 		for b in beams:
@@ -236,9 +236,10 @@ func t_sky() -> void:
 		for m in [b] + b.find_children("*","MeshInstance3D",true,false):
 			if not (m is MeshInstance3D and m.is_visible_in_tree() and m.mesh): continue
 			for i in m.mesh.get_surface_count(): var q = m.get_active_material(i); if not (q is ShaderMaterial and "overhead_" in q.shader.resource_path): left.append(m.name)
-	ok(left.is_empty(), "nothing stays behind %s" % [left]); ok(room.find_child("Roof").visible, "but the roof does: the night is on it")
+	ok(left.is_empty(), "nothing stays behind %s" % [left]); var cut = func(x): return "open_" in x.shader.resource_path
+	ok(room.find_child("Roof").visible and cut.call(load("res://materials/wood_dark.tres")) and cut.call(load("res://materials/stone.tres")), "and tower and balcony can be cut"); ok(not room.get_node("Window/Glass").visible, "no panes in the air")
 	var L = N("MagicLantern"); L.running = true; await secs(.2); ok(not "overhead_" in L.get_node("Visual/Model").get_active_material(0).shader.resource_path, "a lantern in use can be seen"); L.running = false; await secs(.2)
-	E.sober_requested.emit(); await secs(4); ok(worn.call() == before, "everything is back as it was")
+	E.sober_requested.emit(); await secs(4); ok(worn.call() == before, "everything is back as it was"); ok(not cut.call(load("res://materials/wood_dark.tres")) and not cut.call(load("res://materials/stone.tres")) and room.get_node("Window/Glass").visible, "and so is the tower")
 func t_dome() -> void:
 	var t = N("HotTub"); var d = t.get_node("Dome"); var cx = root.get_node("Codex"); var W = root.get_node("Wind"); var P = root.get_node("Progress"); var C = root.get_node("Climate"); C.speed = 0; var seen := []; cx.moment_passed.connect(func(m): seen.append(str(m)))
 	var bus := AudioServer.get_bus_index("Outside"); var use_it = d.get_node("Interactable"); var tricks = pl.get_node("Head/Camera/Mouth")

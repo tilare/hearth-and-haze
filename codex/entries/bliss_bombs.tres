@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"bliss_bombs"
 chapter = 2
-order = 12
+order = 13
 title = "Bliss Bombs"
 riddle = "A glass of water, waiting for something with a shape to jump into it. You will not find it on the table."
 text = "It fizzed. The Wizard drank it, went very quiet, and then told a tankard how warm it was. The tankard was warm."

@@ -28,6 +28,9 @@ const SPLAT_WIDTH: float = 1.3
 const BECOMES_HAZE: float = 0.3
 const HAZE_OF_PUFF: float = 0.04
 const HAZE_OF_SHAPE: float = 0.08
+## On Star Tincture smoke is a nebula: it goes up to the others, and takes its time.
+const NEBULA_RISE: float = 0.30
+const NEBULA_LASTS: float = 1.2
 const HOOPS: Array[StringName] = [&"hoop_a", &"hoop_b"]
 
 @export var kind: Kind = Kind.RING
@@ -126,7 +129,7 @@ func _move(delta: float) -> void:
 	if _film:
 		_flatten(delta)
 		return
-	var own: Vector3 = Vector3.UP * 0.03
+	var own: Vector3 = Vector3.UP * (0.03 + NEBULA_RISE * Trips.opened() * smoothstep(1.0, 4.0, _age))
 	match kind:
 		Kind.SHIP:
 			own += -global_basis.z.normalized() * 0.16 * smoothstep(0.5, 2.5, _age)
@@ -203,7 +206,8 @@ func _check_surroundings(delta: float) -> void:
 	var travel: Vector3 = _velocity + _drift
 	var reach: Vector3 = travel.normalized() * (0.12 * _size + travel.length() * delta)
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(global_position, global_position + reach, 1)
-	if get_world_3d().direct_space_state.intersect_ray(query):
+	var wall: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if wall and (wall["position"] as Vector3).y < lerpf(OpenSky.EDGE_FROM, OpenSky.CEILING_EDGE_TO, Trips.opened()):
 		# Smoke flattens against a surface and comes apart.
 		_velocity *= exp(-8.0 * delta)
 		_decay += delta * 0.7
@@ -246,7 +250,8 @@ func _check_hoops() -> void:
 
 
 func _dissolve() -> float:
-	return smoothstep(data.lifetime * 0.5, data.lifetime, _age) + _decay
+	var lasts: float = data.lifetime * (1.0 + NEBULA_LASTS * Trips.opened())
+	return smoothstep(lasts * 0.5, lasts, _age) + _decay
 
 
 func _update_look() -> void:

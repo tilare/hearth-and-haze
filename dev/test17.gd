@@ -1,0 +1,51 @@
+extends "test16.gd"
+# The orrery, the moths of the sheet, and what Star Tincture does outside.
+func tinct() -> void: T.begin(by74("star_tincture")); T.skip_stage(); T._process(.01)
+func shader_in(p: String) -> String: return load(p).shader.resource_path.get_file()
+func t_orrery() -> void:
+	var o = N("Orrery"); var C = root.get_node("Climate"); C.speed = 0; var use_it = o.get_node("Interactable"); await secs(1)
+	ok(o.lit and use_it.prompt == "Put out the orrery", "lit from the start"); use_it.interact(); await secs(3); ok(not o.lit and o._light.intensity < .01 and use_it.prompt == "Light the orrery", "put out by the wand")
+	root.get_node("Progress").saving.emit(); ok(root.get_node("Progress").recall("orrery_lit", true) == false, "remembered"); use_it.interact(); await secs(4); ok(o.lit and o._light.intensity > .99, "and lit again")
+	var was: float = o._planets[0].rotation.y; C.clock = fposmod(C.clock + .05, 1.0); await secs(3); ok(absf(wrapf(o._planets[0].rotation.y - was, -PI, PI) - wrapf(TAU*.05*13, -PI, PI)) < .06, "planets follow the clock")
+	C.clock = .995; await secs(4); C.clock = .005; var far := 0.0; var last: float = o._hand.rotation.y
+	for i in 60: await process_frame; far = maxf(far, absf(wrapf(o._hand.rotation.y - last, -PI, PI))); last = o._hand.rotation.y
+	ok(far < .05, "no jump at midnight, %.3f" % far)
+	tinct(); await secs(.3); ok(not use_it.enabled, "nothing to light while the roof is gone"); E.sober_requested.emit(); await secs(4); ok(use_it.enabled, "but afterwards")
+func t_moths() -> void:
+	var L = N("MagicLantern"); var a: Node3D = L.find_child("Moth1", true, false); var b: Node3D = L.find_child("Moth2", true, false); ok(a != null and b != null, "two moths")
+	var w: Node3D = a.get_node("WingL"); var turns := {}
+	for i in 40: await process_frame; turns[snappedf(w.basis.x.x, .001)] = 1
+	ok(turns.size() > 5, "their wings beat"); ok(L._cap.rotation.x == 0, "the cap is shut"); L.perform(&"set", [true, false], false); await secs(6); ok(absf(L._cap.rotation.x) > .1, "and opens for the film"); ok(L._lid > .99, "all the way")
+	L.perform(&"set", [false, false], false); await secs(5); ok(absf(L._cap.rotation.x) < .01, "and shuts")
+func t_galaxy() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; ok(C.seen_look == C.look and C.seen_air == C.air, "one sees what there is"); var sun: float = C.look.sun_energy; tinct(); await secs(.5)
+	ok(T.opened() == 1.0 and C.seen_look.stars > .99 and absf(C.look.sun_energy - sun) < .01, "stars for the eyes, day for the rest"); ok(C.seen_air.wind < .7, "and it is calm")
+	var open_least := 1.0
+	for i in 40: T._elapsed += 1.0; T._process(.001); open_least = minf(open_least, T.opened())
+	ok(open_least == 1.0, "nothing comes back while it breathes"); ok(main.get_node("TripRoom/StardustOutside").emitting, "stardust falls")
+	var m = pl.get_node("Head/Camera/Mouth"); pl.global_position = V3(0,.02,1); await secs(.3); var s = m.blow(m.puff, .8, Color.WHITE, Transform3D(Basis(), V3(0,1.6,1))); await secs(7); ok(is_instance_valid(s) and s.global_position.y > 2.6, "smoke rises through the roof, %s" % (s.global_position if is_instance_valid(s) else "gone"))
+	E.sober_requested.emit(); await secs(4); ok(C.seen_look == C.look and Wind_().strength == C.air.wind and T.opened() == 0, "the weather is back")
+func Wind_(): return root.get_node("Wind")
+func t_isles() -> void:
+	var i = main.get_node("TripRoom/Islands"); var disc = main.get_node("RoomEnvironment/Landscape/Valley"); ok(not i.visible and disc.visible and T.islands() == 0, "the land is whole"); tinct(); await secs(.3); ok(not i.visible, "at first")
+	T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(T.islands() == 1.0 and i.visible and not disc.visible, "then it is in pieces"); ok(shader_in("res://materials/valley.tres") == "open_tinted.gdshader", "with the shader for it")
+	T._elapsed = .95*T.current.peak_seconds; await secs(.3); ok(T.islands() == 0 and not i.visible and disc.visible, "whole again before the end")
+	T._elapsed = .5*T.current.peak_seconds; await secs(.2); E.sober_requested.emit(); await secs(4); ok(not i.visible and disc.visible and shader_in("res://materials/valley.tres") == "tinted.gdshader", "and after the bell")
+	# every part of the land has its anchor: nothing with a place far out may stay behind
+	var none := []
+	for r in ["Land", "SouthLand", "SouthMountains", "Shore", "Water"]:
+		for m in [main.get_node("ValleyLife/"+r)] + main.get_node("ValleyLife/"+r).get_children():
+			for k in m.mesh.get_surface_count(): if not m.mesh.surface_get_arrays(k)[5]: none.append(m.name)
+	ok(none.is_empty(), "all of the land knows its island %s (bash dev/isles93.sh)" % [none])
+func t_whale() -> void:
+	var w = main.get_node("TripRoom/StarWhale"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var cam := Camera3D.new(); root.add_child(cam)
+	for turn in 2:
+		tinct(); var times := 0; var was := false; var near := 999.0; ok(w._begins >= .3 and w._begins <= .52, "some time at the peak, %.2f" % w._begins)
+		while T.stage == T.Stage.PEAK:
+			T._elapsed += .5; await process_frame; await process_frame
+			if w.visible and not was: times += 1
+			was = w.visible
+			if was: near = minf(near, w.global_position.distance_to(V3(0,1.6,-6))); cam.global_position = V3(0,1.6,-6); cam.look_at(w.global_position); cam.make_current(); w._notice(.05, w.global_position)
+		ok(times == 1, "once per trip, %d" % times); ok(near > 14 and near < 24, "close, but not too close: %.1f m" % near); E.sober_requested.emit(); await secs(4)
+	ok("star_whale" in seen, "seen"); ok(not w.visible, "gone")
+	T.begin(by74("star_tincture"), {}, true); T.skip_stage(); T._process(.01); ok(true if not T.is_together() else w._begins == w.WHEN_TOGETHER, "the same for all who take it together"); cam.queue_free()

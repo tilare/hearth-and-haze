@@ -94,7 +94,7 @@ func doses37(a) -> void:
 func flames37(a) -> void:
 	main.get_node("Hud").hide(); await sky(a[0],"clear"); at(V(0,.02,.6), 0, 0); await secs(1.0); pl.get_node("Head/Camera/Hands").hide(); var R = main.get_node("TowerRoom")
 	var c: Vector3 = R.get_node("FloatingCandles/Candle").global_position; R.get_node("FloatingCandles/Candle").set_process(false); await cam33(c+V(.3,.12,.35), c+V(0,.08,0), 32, "fl_float_"+a[0]); await snap("fl_float2_"+a[0]); await cam33(c+V(.1,.5,.1), c+V(0,.08,0), 32, "fl_above_"+a[0]); await cam33(V(0,1.65,2.6), V(-1.0,2.9,0), 60, "fl_room_"+a[0])
-	var f = N("Fireplace"); await cam33(f.to_global(V(.86,1.86,.6)), f.to_global(V(.86,1.76,0)), 34, "fl_mantel_"+a[0]); var h: Vector3 = R.get_node("Decor/ChandelierFlame3").global_position; await cam33(h+V(.1,-.35,-.9), h, 40, "fl_chan_"+a[0])
+	var f = N("Fireplace"); await cam33(f.to_global(V(.86,1.86,.6)), f.to_global(V(.86,1.76,0)), 34, "fl_mantel_"+a[0]); var h: Vector3 = R.get_node("Props/Orrery").get_node("%Flames").get_child(2).global_position; await cam33(h+V(.1,-.35,-.9), h, 40, "fl_chan_"+a[0])
 	var k = N("Kitchen"); await cam33(k.to_global(V(.14,1.12,.28)), k.to_global(V(.14,1.0,-.27)), 34, "fl_kitchen_"+a[0]); await cam33(V(-4.6,3.2,.4), V(-5.3,3.05,-.13), 40, "fl_shelf_"+a[0])
 	var l = main.find_child("TableLantern",true,false); if l: l._toggle() if not l.lit else null; await secs(1.0); var q: Vector3 = l.get_node("%LanternFlame").global_position; await cam33(q+V(-.3,.12,.35), q, 40, "fl_lantern_"+a[0])
 

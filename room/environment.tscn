@@ -249,10 +249,10 @@ visibility_aabb = AABB(-6, -3, -6, 12, 8, 12)
 process_material = SubResource("ParticleProcessMaterial_mf7ch")
 draw_pass_1 = SubResource("QuadMesh_453il")
 
-[node name="Landscape" type="Node3D" parent="." unique_id=1832604296]
+[node name="Landscape" type="Node3D" parent="." unique_id=1832604296 groups=["land"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70, 0)
 
-[node name="Valley" type="MeshInstance3D" parent="Landscape" unique_id=1446990081]
+[node name="Valley" type="MeshInstance3D" parent="Landscape" unique_id=1446990081 groups=["land_disc"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 material_override = ExtResource("2_6wm7n")
 cast_shadow = 0

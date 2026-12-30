@@ -10,6 +10,8 @@ const SWEEP_SECONDS: float = 5.0
 const WEATHER_SECONDS: float = 6.0
 const SETTLE_SECONDS: float = 80.0
 const MELT_SECONDS: float = 50.0
+const STARLIT: TimePhase = preload("res://climate/starlit.tres")
+const STARLIT_AIR: WeatherData = preload("res://climate/starlit_air.tres")
 const NIGHT: StringName = &"night"
 ## For SharedRoom.
 const ACTIONS: Dictionary = {&"skip": [TYPE_FLOAT]}
@@ -25,6 +27,10 @@ var weather: WeatherData
 ## Blended values for this moment. Read these; do not change them.
 var look: TimePhase = TimePhase.new()
 var air: WeatherData = WeatherData.new()
+## The same as they look to whoever drew the sky away with Star Tincture: dim, calm and violet.
+## Whatever is only drawn or heard reads these; what happens in the tower goes by the two above.
+var seen_look: TimePhase = look
+var seen_air: WeatherData = air
 ## What the weather leaves behind, from 0 to 1.
 var snow_cover: float = 0.0
 var wetness: float = 0.0
@@ -39,6 +45,8 @@ var weathers: Array[WeatherData] = []
 
 ## In somebody else's tower time passes as fast as it does for them.
 var _host_pace: float = 1.0
+var _starry_look: TimePhase = TimePhase.new()
+var _starry_air: WeatherData = WeatherData.new()
 var _sweep: Tween
 var _sweeps_to: TimePhase
 var _air_from: WeatherData = WeatherData.new()
@@ -70,8 +78,21 @@ func _process(delta: float) -> void:
 	if _air_mix < 1.0:
 		_air_mix = minf(_air_mix + delta / WEATHER_SECONDS, 1.0)
 		_blend(_air_from, weather, air, _air_fields, smoothstep(0.0, 1.0, _air_mix))
-	Wind.strength = air.wind
+	_see_stars(Trips.opened())
+	Wind.strength = seen_air.wind
 	_settle(delta)
+
+
+## By how much the sky has given way to the one behind it.
+func _see_stars(amount: float) -> void:
+	seen_look = look
+	seen_air = air
+	if amount <= 0.0:
+		return
+	_blend(look, STARLIT, _starry_look, _phase_fields, amount)
+	_blend(air, STARLIT_AIR, _starry_air, _air_fields, amount)
+	seen_look = _starry_look
+	seen_air = _starry_air
 
 
 ## Another room begins, with a sky of its own in Progress.

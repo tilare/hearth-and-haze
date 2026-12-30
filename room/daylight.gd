@@ -13,8 +13,8 @@ const SOOTHING: float = 0.25
 
 
 func _process(_delta: float) -> void:
-	var look: TimePhase = Climate.look
-	var air: WeatherData = Climate.air
+	var look: TimePhase = Climate.seen_look
+	var air: WeatherData = Climate.seen_air
 	var sky: Color = look.horizon_color.lerp(look.top_color, 0.45)
 	# Clouds take the color out before they take the light.
 	sky = sky.lerp(Color.WHITE * sky.get_luminance(), air.overcast * 0.6)

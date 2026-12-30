@@ -309,7 +309,7 @@ mesh = ExtResource("made_balcony_rail")
 layers = 4
 mesh = ExtResource("round_001")
 
-[node name="WindChime" type="Node3D" parent="Cover" unique_id=1168330477]
+[node name="WindChime" type="Node3D" parent="Cover" unique_id=1168330477 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4237509, 2.6868117, -8.483686)
 script = ExtResource("8_ep4ik")
 length = 0.45
@@ -319,7 +319,7 @@ lightness = 1.4
 layers = 4
 mesh = ExtResource("round_002")
 
-[node name="HangingFern" type="Node3D" parent="Cover" unique_id=42181180]
+[node name="HangingFern" type="Node3D" parent="Cover" unique_id=42181180 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1567179, 2.6868117, -8.613762)
 script = ExtResource("8_ep4ik")
 length = 0.5
@@ -329,7 +329,7 @@ lightness = 0.35
 layers = 4
 mesh = ExtResource("made_fern_a")
 
-[node name="HangingFern2" type="Node3D" parent="Cover" unique_id=858367847]
+[node name="HangingFern2" type="Node3D" parent="Cover" unique_id=858367847 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8846147, 2.6868117, -6.517656)
 script = ExtResource("8_ep4ik")
 length = 0.5

@@ -53,21 +53,21 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_seconds += delta
-	_cloud_drift += delta * CLOUD_SPEED * Climate.air.wind
+	_cloud_drift += delta * CLOUD_SPEED * Climate.seen_air.wind
 	_update_lights()
 	_update_sky()
 	_update_air()
-	village_windows.set_shader_parameter("emission_energy", WINDOW_GLOW * Climate.look.village_lights)
+	village_windows.set_shader_parameter("emission_energy", WINDOW_GLOW * Climate.seen_look.village_lights)
 
 
 func _update_lights() -> void:
-	var clear: float = Climate.air.sunlight
+	var clear: float = Climate.seen_air.sunlight
 	var sun_at: Vector2 = _along(SUN_PATH)
-	_sun.light_color = Climate.look.sun_color
-	_sun.light_energy = Climate.look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y)
+	_sun.light_color = Climate.seen_look.sun_color
+	_sun.light_energy = Climate.seen_look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y)
 	_aim(_sun, sun_at)
 	var moon_at: Vector2 = _along(MOON_PATH)
-	_moon.light_energy = MOON_ENERGY * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.look.stars
+	_moon.light_energy = MOON_ENERGY * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
 	_aim(_moon, moon_at)
 
 
@@ -77,8 +77,8 @@ func _aim(light: DirectionalLight3D, at: Vector2) -> void:
 
 
 func _update_sky() -> void:
-	var look: TimePhase = Climate.look
-	var air: WeatherData = Climate.air
+	var look: TimePhase = Climate.seen_look
+	var air: WeatherData = Climate.seen_air
 	var gray: float = air.overcast * 0.75
 	var cloud: Color = _gloomy(look.cloud_color)
 	_tint("top_color", look.top_color, cloud, gray)
@@ -103,8 +103,8 @@ func _update_sky() -> void:
 
 
 func _update_air() -> void:
-	var look: TimePhase = Climate.look
-	var air: WeatherData = Climate.air
+	var look: TimePhase = Climate.seen_look
+	var air: WeatherData = Climate.seen_air
 	_environment.ambient_light_color = look.ambient_color
 	_environment.ambient_light_energy = look.ambient_energy * air.ambient
 	_environment.fog_light_color = _gloomy(look.fog_color)
@@ -122,7 +122,7 @@ func _tint(parameter: String, color: Color, cloud: Color, gray: float) -> void:
 
 
 func _gloomy(color: Color) -> Color:
-	var dim: float = 1.0 - GLOOM * Climate.air.overcast
+	var dim: float = 1.0 - GLOOM * Climate.seen_air.overcast
 	return Color(color.r * dim, color.g * dim, color.b * dim)
 
 

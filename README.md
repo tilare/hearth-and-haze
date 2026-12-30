@@ -47,7 +47,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   <tr>
     <td width="50%">
       <h3>Potions, mushrooms and stranger things</h3>
-      Star Tincture opens the ceiling to a night sky. Moon Caps shrink you to the size of a mouse.
+      Star Tincture takes the roof away and lets the valley drift apart among the stars. Moon Caps shrink you to the size of a mouse.
     </td>
     <td width="50%"><img src="docs/trip_stars.jpg" alt="The ceiling has opened to a night sky with a ringed planet"></td>
   </tr>

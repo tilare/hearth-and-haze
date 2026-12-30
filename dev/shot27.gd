@@ -13,7 +13,7 @@ func fishing(_a) -> void:
 	at(V(1.2,0,-7.6),-20,-6); await secs(.3); N("FishingSpot").get_node("Interactable").interact(); await secs(1.6); await snap("rod_hand"); Input.mouse_mode = 2; pl.set_process(false); Input.action_press("use_item"); await secs(1.0); await snap("rod_back"); Input.action_release("use_item"); await secs(.7); await snap("rod_cast"); await secs(1.6); await snap("rod_out"); await secs(3); await snap("rod_wait"); r.bite(); await secs(.55); await snap("rod_bite")
 	r.caught = load("res://fishing/catch_library.gd").find(&"left_boot"); Input.action_press("use_item"); await secs(4.7); await snap("rod_reel"); await secs(2.8); Input.action_release("use_item"); await secs(.7); await snap("rod_show")
 	Input.action_press("use_item"); await secs(.35); Input.action_release("use_item"); await snap("rod_throw"); await secs(.8)
-	for id in ["goldfish","signpost"]:
+	for id in ["goldfish","gnome"]:
 		if r.stage == 6: r._let_go()
 		r.caught = load("res://fishing/catch_library.gd").find(StringName(id)); r._model = r.caught.scene.instantiate(); r.add_child(r._model); r._model.top_level = true; r._show_catch(); await secs(1.4); await snap("rod_"+id)
 func keeps(_a) -> void:

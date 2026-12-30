@@ -2,10 +2,15 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/magic_lantern.res" id="made_magic_lantern"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lantern_moth.res" id="made_lantern_moth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sheet_rail.res" id="made_sheet_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sheet_bar.res" id="made_sheet_bar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sheet_cord.res" id="made_sheet_cord"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sheet_moth.res" id="made_sheet_moth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sheet_moth_wing.res" id="made_sheet_moth_wing"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lantern_lens.res" id="made_lantern_lens"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lantern_leaks.res" id="made_lantern_leaks"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lantern_cap.res" id="made_lantern_cap"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__magic_lantern/005.res" id="round_005"]
 [ext_resource type="Script" path="res://props/magic_lantern.gd" id="1_pwvjl"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="9_dgp58"]
 [ext_resource type="Shader" path="res://props/lantern_sheet.gdshader" id="11_3b623"]
@@ -20,6 +25,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/light_leap.wav" id="24_663vm"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/bump_metal.wav" id="snd_bump_metal"]
+
+[ext_resource type="Material" path="res://props/lantern_leak.tres" id="leak"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ahip"]
 render_priority = 0
@@ -96,12 +103,28 @@ script = ExtResource("1_pwvjl")
 mesh = ExtResource("made_magic_lantern")
 
 [node name="Panes" type="MeshInstance3D" parent="Visual" unique_id=1360332826]
+material_override = ExtResource("leak")
 cast_shadow = 0
 mesh = ExtResource("round_001")
 
 [node name="Moth" type="MeshInstance3D" parent="Visual" unique_id=765605359]
 cast_shadow = 0
 mesh = ExtResource("made_lantern_moth")
+
+[node name="Glass" type="MeshInstance3D" parent="Visual"]
+cast_shadow = 0
+mesh = ExtResource("made_lantern_lens")
+
+[node name="Leaks" type="MeshInstance3D" parent="Visual"]
+cast_shadow = 0
+mesh = ExtResource("made_lantern_leaks")
+
+[node name="Cap" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.997767, 0.066796, 0, -0.066796, 0.997767, 0, 2.124601, 0.299015)
+
+[node name="Model" type="MeshInstance3D" parent="Visual/Cap"]
+cast_shadow = 0
+mesh = ExtResource("made_lantern_cap")
 
 [node name="Lens" type="Marker3D" parent="Visual" unique_id=1031532059]
 unique_name_in_owner = true
@@ -120,7 +143,7 @@ amount = 0.08
 transform = Transform3D(-0.9867283, 0, -0.16227707, 0, 1, 0, 0.16227707, 0, -0.9867283, 2.3841858e-07, 3.1, 4.4774003)
 
 [node name="Roller" type="MeshInstance3D" parent="Hanging" unique_id=1753642625]
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_sheet_rail")
 
 [node name="Sheet" type="MeshInstance3D" parent="Hanging" unique_id=1937132012]
 unique_name_in_owner = true
@@ -137,14 +160,48 @@ metadata/picture_top = 0.05
 unique_name_in_owner = true
 
 [node name="Model" type="MeshInstance3D" parent="Hanging/Bar" unique_id=1191602838]
-mesh = ExtResource("round_004")
+mesh = ExtResource("made_sheet_bar")
 
 [node name="Cord" type="Node3D" parent="Hanging" unique_id=655917866]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0, 0.02)
 
 [node name="Model" type="MeshInstance3D" parent="Hanging/Cord" unique_id=1485209142]
-mesh = ExtResource("round_005")
+mesh = ExtResource("made_sheet_cord")
+
+[node name="Moth1" type="Node3D" parent="Hanging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.285, 0.074, 0.012)
+
+[node name="Body" type="MeshInstance3D" parent="Hanging/Moth1"]
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth")
+
+[node name="WingL" type="MeshInstance3D" parent="Hanging/Moth1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.142, -0.012)
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth_wing")
+
+[node name="WingR" type="MeshInstance3D" parent="Hanging/Moth1"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.142, -0.012)
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth_wing")
+
+[node name="Moth2" type="Node3D" parent="Hanging"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.285, 0.074, 0.012)
+
+[node name="Body" type="MeshInstance3D" parent="Hanging/Moth2"]
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth")
+
+[node name="WingL" type="MeshInstance3D" parent="Hanging/Moth2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.142, -0.012)
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth_wing")
+
+[node name="WingR" type="MeshInstance3D" parent="Hanging/Moth2"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.142, -0.012)
+cast_shadow = 0
+mesh = ExtResource("made_sheet_moth_wing")
 
 [node name="Beam" type="MeshInstance3D" parent="." unique_id=1510059145]
 unique_name_in_owner = true

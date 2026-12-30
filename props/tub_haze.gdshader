@@ -5,6 +5,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled;
 
 const int STEPS = 26;
+#include "res://trips/nebula.gdshaderinc"
 global uniform float volume_detail;
 const int ARRIVALS = 6;
 const float ARRIVAL_SECONDS = 9.0;
@@ -101,6 +102,11 @@ void fragment() {
 		// Lit by the sky from above, and by itself in the thick folds.
 		float high = clamp((p.y - WATER) / (TOP - WATER), 0.0, 1.0);
 		vec3 lit = own * (sky * (0.35 + 0.65 * high) * (0.45 + 0.35 * min(daylight, 1.3)) * (0.55 + 0.6 * billow) + own * mix(0.06, 0.95, smoothstep(0.30, 0.78, billow)));
+		if (trip_cosmos > 0.0) {
+			float thick = smoothstep(0.30, 0.78, billow);
+			vec3 gas = nebula_gas(p * 1.3, thick, own, TIME) * mix(0.05, 0.62, thick);
+			lit = mix(lit, gas + vec3(1.0, 0.92, 0.85) * nebula_stars(p, 7.0, TIME) * 3.0, min(trip_cosmos / 0.8, 1.0));
+		}
 		light += clear * taken * lit;
 		clear *= 1.0 - taken;
 		if (clear < 0.02) {

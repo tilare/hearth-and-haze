@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/star_whale.res" id="made_star_whale"]
+[ext_resource type="Script" path="res://trips/star_whale.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/whale_song.wav" id="2"]
+
+[sub_resource type="Gradient" id="wake_colors"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.6, 0.85, 1, 0, 0.75, 0.9, 1, 1, 0.5, 0.4, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="wake_ramp"]
+gradient = SubResource("wake_colors")
+
+[sub_resource type="ParticleProcessMaterial" id="wake_way"]
+emission_shape = 3
+emission_box_extents = Vector3(1.6, 1.2, 8)
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.7
+gravity = Vector3(0, -0.12, 0)
+scale_min = 0.35
+scale_max = 1.3
+color_ramp = SubResource("wake_ramp")
+
+[sub_resource type="StandardMaterial3D" id="wake_look"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_fog = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="SphereMesh" id="wake_point"]
+material = SubResource("wake_look")
+radius = 0.07
+height = 0.14
+radial_segments = 8
+rings = 4
+
+[node name="StarWhale" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+extra_cull_margin = 6.0
+gi_mode = 0
+mesh = ExtResource("made_star_whale")
+
+[node name="Wake" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 420
+lifetime = 7.0
+visibility_aabb = AABB(-40, -30, -30, 80, 60, 120)
+process_material = SubResource("wake_way")
+draw_pass_1 = SubResource("wake_point")
+
+[node name="Song" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2")
+unit_size = 30.0
+volume_db = -5.0
+max_db = -5.0
+max_distance = 400.0
+bus = &"Outside"

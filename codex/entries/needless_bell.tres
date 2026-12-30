@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"needless_bell"
 chapter = 2
-order = 16
+order = 17
 note_of = &"sobered"
 text = "Rung once while perfectly sober. The bell checked twice."
 trigger = &"sobered_for_nothing"
