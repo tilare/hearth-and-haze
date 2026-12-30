@@ -1,6 +1,6 @@
 # makerelease.sh [out folder]: everything of a public release, from a fresh export, into "../Hearth & Haze Builds/releases/<version>/":
-#   app/       what an installer puts on the disk: the launcher, game/, update/installed.json
-#   upload/    what goes to GitHub: latest.json, manifest.json, blocks.bin
+#   app/       what players have on their disk in the end: the launcher, game/, update/installed.json
+#   upload/    what goes to GitHub: latest.json, manifest.json, blocks.bin, and the installer
 # The version is in project.godot, its notes in releases/<version>.md. It builds upon the newest release already in that folder,
 # so keep those (their upload/manifest.json at least). Publishes nothing.
 cd "$(dirname "$0")" || exit 1; . ./where.sh; W=$(pwd -W); HERE=$(cd .. && pwd)
@@ -20,5 +20,6 @@ grep -E "SCRIPT ERROR|Parse Error|^ERROR" launcherexport.txt; [ -f "$N" ] || { e
 for f in pictures/night.jpg fonts/IMFellEnglish-Italic.ttf icon.png builds.gd; do grep -q "Storing File: res://${f%.gd}" launcherexport.txt || { echo "$f is not in the launcher"; exit 1; }; done
 rm -rf $L
 python blocks.py "$R/app" ../releases "$V" "$R/upload" ${before:+"$ALL/$before/upload/manifest.json"} || exit 1
+bash installer.sh "$R/app" "$V" "$R/upload" || exit 1
 mkdir -p "$R/app/update"; cp "$R/upload/manifest.json" "$R/app/update/installed.json"
 echo "Built $V${before:+ upon $before} in $R. Nothing was published."

@@ -16,7 +16,7 @@ R="$ALL/$V"; [ -f "$R/built_from" ] && [ "$(cat "$R/built_from")" = "$(git rev-p
 [ -n "$DRY" ] && { echo "Ready: $V${B:+ upon $B}. Nothing went online."; exit 0; }
 sed 1,3d "$N" | sed 's/^\(Added\|Changed\|Fixed\|Removed\):$/### \1/' > "$R/notes.md"
 # As a draft first: nobody sees it before every file is there.
-gh release create "v$V" -R $REPO --draft --target "$(git rev-parse HEAD)" --title "Hearth & Haze $V: $(head -1 "$N")" --notes-file "$R/notes.md" "$R/upload/blocks.bin" "$R/upload/manifest.json" "$R/upload/latest.json" || stop "the upload failed; a draft may be left on GitHub"
+gh release create "v$V" -R $REPO --draft --target "$(git rev-parse HEAD)" --title "Hearth & Haze $V: $(head -1 "$N")" --notes-file "$R/notes.md" "$R/upload/blocks.bin" "$R/upload/manifest.json" "$R/upload/latest.json" "$R/upload/Hearth-and-Haze-Setup.exe" || stop "the upload failed; a draft may be left on GitHub"
 gh release edit "v$V" -R $REPO --draft=false --latest || stop "it is uploaded, but still a draft"
 git fetch -q --tags origin; sleep 3
 curl -sL "https://github.com/$REPO/releases/latest/download/latest.json" | grep -q "\"$V\"" && echo "Published $V. Launchers offer it from now on." || echo "Published $V, but GitHub does not show it as the newest yet. Look again in a minute."

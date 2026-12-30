@@ -23,7 +23,7 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** steps 1 and 2 of the public release 1.1 (2026-12-30): a real export with DLSS, and the public launcher (39); next the installer and making this repository public, at the word of the user; then `dev/publish.sh` after each push gives players the update. Before it Moon Caps became Wisecaps, a whole new trip, waiting for feedback, and the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
+**Latest:** the public release 1.1 (2026-12-30): export with DLSS, public launcher and installer are built (39); next making this repository public and publishing, at the word of the user; then `dev/publish.sh` after each push gives players the update. Before it Moon Caps became Wisecaps, a whole new trip, waiting for feedback, and the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 
@@ -43,7 +43,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 - *Website:* smoke that follows the mouse, a lute, a picture book
 - *Addons:* looked into on 2026-12-27, none needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat)
 
-**The club of the mice, the odd cap and the great tree are secrets,** in patch notes, on the website and everywhere else; the whale is hinted at most. The user plays on Max Beauty.
+**The club of the mice, the odd cap and the great tree are secrets,** in patch notes, on the website and everywhere players look (only the repository itself may tell); the whale is hinted at most. The user plays on Max Beauty.
 
 ## Commands
 Engine: `F:\Godot\Godot_v4.8-stable_win64_console.exe`, or whatever `dev/local.sh` says on this computer

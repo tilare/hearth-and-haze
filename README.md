@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="../../releases/latest/download/Hearth-and-Haze-Setup.exe"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#things-to-do">Things to do</a> &nbsp;·&nbsp;
   <a href="#playing-with-friends">Playing with friends</a> &nbsp;·&nbsp;
   <a href="#getting-in">Getting in</a> &nbsp;·&nbsp;
@@ -122,11 +122,11 @@ You all share the host's room. To take a trip together, hold the key on a potion
 
 For 64-bit Windows 10 or 11.
 
-1. Download the zip from the [latest release](../../releases/latest).
-2. Unpack it wherever you keep your games.
-3. Double-click **`Play.bat`**.
+1. Download the [installer](../../releases/latest/download/Hearth-and-Haze-Setup.exe) and open it.
+2. Choose a folder, and whether you want an icon on the desktop.
+3. The launcher opens. Press **Install**, and later **Play**.
 
-The first time, GitHub asks you to sign in, because the project is private. After that, the launcher keeps the game up to date.
+The launcher keeps the game up to date and downloads only what changed.
 
 ![The launcher](docs/launcher.jpg)
 <p align="center"><sub>The launcher, with notes made up for the picture</sub></p>

@@ -1,12 +1,9 @@
 # Working on Hearth & Haze together
 
-## The short way
-Download the zip from the latest release, unpack it and double-click `Play.bat`. Godot and Git are inside, and the launcher keeps everything up to date. That is enough for playing.
+**Only want to play?** Use the [installer](../../releases/latest/download/Hearth-and-Haze-Setup.exe); nothing below is needed. The public game and this copy keep separate saves and can stand on one computer, but cannot meet in company.
 
-It is a full copy of the project, so one can work in it too. For that, install Git as in step 2 below and do step 4; everything else is there.
-
-## Once, on a new computer (Windows), without the release
-1. Accept the invitation to the repository on GitHub.
+## Once, on a new computer (Windows)
+1. Accept the invitation to the repository on GitHub, so that you can share changes.
 2. Install [Git for Windows](https://git-scm.com/download/win) with its default options. It includes Git LFS, which fetches models and sounds.
 3. Download [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/) (Windows x86_64, the standard version, not .NET) and unpack both files somewhere permanent.
 4. Tell Git who you are. GitHub shows a private `noreply` address under Settings > Emails; use that one, because the address appears in every commit.
