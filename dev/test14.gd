@@ -206,7 +206,7 @@ func t_together() -> void:
 	E.put_away_requested.emit(); await secs(1.2); var L = N("TableLantern"); if not host: L._cast()
 	if host: ok(await until(func(): return g.hands.wand != null and g.hands.wand._grip.visible), "their wand comes out"); ok(not me().get_node("Head/Camera/Wand")._grip.visible, "mine does not")
 	await both("lit by them", func(): return L.lit); var bump = N("HotTub").get_node("Bump"); var rack = N("PipeStand").find_children("Bump", "", true, false)
-	bump = N("SelfTurningBook").get_node("Bump"); var hits: Array = []; bump.bumped.connect(func(_p, _s): hits.append(1)); var steps: int = Pr.count("bumped:toad")
+	bump = N("SelfTurningBook").get_node("Bump"); var hits: Array = []; bump.bumped.connect(func(_p, _s): hits.append(1)); var steps: int = Pr.count("bumped:toad"); await step("listening")
 	if host: E.bumped.emit(bump.body, Vector3(1, 1, 1), Vector3(2, 0, 0)); E.bumped.emit(N("Toad").get_node("Bump").body, Vector3(1, .3, 1), Vector3(2, 0, 0))
 	await both("it rocks for both", func(): return hits.size() == 1); await secs(.3); ok(Pr.count("bumped:toad") == steps + (1 if host else 0), "their own fault")
 	var ham = N("Hammock"); if host: ham.get_node("Interactable").interact(); await secs(1.5); ham._angle = .3; ham._speed = 0.0
