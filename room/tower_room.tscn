@@ -159,6 +159,21 @@ shader_parameter/color_2 = Color(0.2627451, 0.13725491, 0.2627451, 1)
 shader_parameter/color_3 = Color(0.8509804, 0.5803922, 0.24705882, 1)
 shader_parameter/color_4 = Color(0.41960785, 0.20784314, 0.3764706, 1)
 
+[sub_resource type="BoxShape3D" id="foot99_0"]
+size = Vector3(0.6403, 0.782, 0.18)
+
+[sub_resource type="BoxShape3D" id="foot99_90"]
+size = Vector3(0.6505, 0.782, 0.18)
+
+[sub_resource type="BoxShape3D" id="foot99_187"]
+size = Vector3(0.7041, 0.782, 0.18)
+
+[sub_resource type="BoxShape3D" id="foot99_277"]
+size = Vector3(0.7033, 0.782, 0.18)
+
+[sub_resource type="BoxShape3D" id="foot99_315"]
+size = Vector3(0.6243, 0.782, 0.18)
+
 [node name="TowerRoom" type="Node3D" unique_id=346103529]
 physics_interpolation_mode = 2
 
@@ -709,6 +724,153 @@ mesh = ExtResource("made_wall_stones_6")
 [node name="S8" type="MeshInstance3D" parent="WallStones"]
 cast_shadow = 0
 mesh = ExtResource("made_wall_stones_7")
+
+[node name="WallFoot" type="StaticBody3D" parent="." groups=["foot99"]]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.942026, 0, -0.335539, 0, 1, 0, 0.335539, 0, 0.942026, 1.8371, 0.091, -5.1576)
+shape = SubResource("foot99_0")
+
+[node name="Shape2" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.895539, 0, -0.444983, 0, 1, 0, 0.444983, 0, 0.895539, 2.4363, 0.091, -4.9031)
+shape = SubResource("foot99_0")
+
+[node name="Shape3" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.836390, 0, -0.548135, 0, 1, 0, 0.548135, 0, 0.836390, 3.0010, 0.091, -4.5792)
+shape = SubResource("foot99_0")
+
+[node name="Shape4" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.765416, 0, -0.643536, 0, 1, 0, 0.643536, 0, 0.765416, 3.5234, 0.091, -4.1906)
+shape = SubResource("foot99_0")
+
+[node name="Shape5" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.683619, 0, -0.729839, 0, 1, 0, 0.729839, 0, 0.683619, 3.9959, 0.091, -3.7428)
+shape = SubResource("foot99_0")
+
+[node name="Shape6" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.592156, 0, -0.805823, 0, 1, 0, 0.805823, 0, 0.592156, 4.4119, 0.091, -3.2421)
+shape = SubResource("foot99_0")
+
+[node name="Shape7" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.492321, 0, -0.870414, 0, 1, 0, 0.870414, 0, 0.492321, 4.7655, 0.091, -2.6955)
+shape = SubResource("foot99_0")
+
+[node name="Shape8" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.385526, 0, -0.922697, 0, 1, 0, 0.922697, 0, 0.385526, 5.0518, 0.091, -2.1108)
+shape = SubResource("foot99_0")
+
+[node name="Shape9" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.273279, 0, -0.961935, 0, 1, 0, 0.961935, 0, 0.273279, 5.2666, 0.091, -1.4962)
+shape = SubResource("foot99_0")
+
+[node name="Shape10" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.274194, 0, -0.961674, 0, 1, 0, 0.961674, 0, -0.274194, 5.2652, 0.091, 1.5012)
+shape = SubResource("foot99_90")
+
+[node name="Shape11" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.388158, 0, -0.921593, 0, 1, 0, 0.921593, 0, -0.388158, 5.0457, 0.091, 2.1252)
+shape = SubResource("foot99_90")
+
+[node name="Shape12" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.496458, 0, -0.868061, 0, 1, 0, 0.868061, 0, -0.496458, 4.7526, 0.091, 2.7181)
+shape = SubResource("foot99_90")
+
+[node name="Shape13" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.597511, 0, -0.801860, 0, 1, 0, 0.801860, 0, -0.597511, 4.3902, 0.091, 3.2714)
+shape = SubResource("foot99_90")
+
+[node name="Shape14" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.689845, 0, -0.723957, 0, 1, 0, 0.723957, 0, -0.689845, 3.9637, 0.091, 3.7769)
+shape = SubResource("foot99_90")
+
+[node name="Shape15" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.772111, 0, -0.635488, 0, 1, 0, 0.635488, 0, -0.772111, 3.4793, 0.091, 4.2273)
+shape = SubResource("foot99_90")
+
+[node name="Shape16" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.843108, 0, -0.537745, 0, 1, 0, 0.537745, 0, -0.843108, 2.9442, 0.091, 4.6160)
+shape = SubResource("foot99_90")
+
+[node name="Shape17" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.901800, 0, -0.432153, 0, 1, 0, 0.432153, 0, -0.901800, 2.3660, 0.091, 4.9374)
+shape = SubResource("foot99_90")
+
+[node name="Shape18" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.947331, 0, -0.320255, 0, 1, 0, 0.320255, 0, -0.947331, 1.7534, 0.091, 5.1866)
+shape = SubResource("foot99_90")
+
+[node name="Shape19" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.979037, 0, -0.203682, 0, 1, 0, 0.203682, 0, -0.979037, 1.1152, 0.091, 5.3602)
+shape = SubResource("foot99_90")
+
+[node name="Shape20" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.996454, 0, -0.084137, 0, 1, 0, 0.084137, 0, -0.996454, 0.4607, 0.091, 5.4556)
+shape = SubResource("foot99_90")
+
+[node name="Shape21" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.939024, 0, 0.343850, 0, 1, 0, -0.343850, 0, -0.939024, -1.8826, 0.091, 5.1412)
+shape = SubResource("foot99_187")
+
+[node name="Shape22" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.886139, 0, 0.463420, 0, 1, 0, -0.463420, 0, -0.886139, -2.5372, 0.091, 4.8516)
+shape = SubResource("foot99_187")
+
+[node name="Shape23" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.818106, 0, 0.575068, 0, 1, 0, -0.575068, 0, -0.818106, -3.1485, 0.091, 4.4791)
+shape = SubResource("foot99_187")
+
+[node name="Shape24" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.736088, 0, 0.676886, 0, 1, 0, -0.676886, 0, -0.736088, -3.7060, 0.091, 4.0301)
+shape = SubResource("foot99_187")
+
+[node name="Shape25" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.641488, 0, 0.767133, 0, 1, 0, -0.767133, 0, -0.641488, -4.2001, 0.091, 3.5121)
+shape = SubResource("foot99_187")
+
+[node name="Shape26" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.535922, 0, 0.844267, 0, 1, 0, -0.844267, 0, -0.535922, -4.6224, 0.091, 2.9342)
+shape = SubResource("foot99_187")
+
+[node name="Shape27" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.421195, 0, 0.906970, 0, 1, 0, -0.906970, 0, -0.421195, -4.9657, 0.091, 2.3060)
+shape = SubResource("foot99_187")
+
+[node name="Shape28" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.299269, 0, 0.954169, 0, 1, 0, -0.954169, 0, -0.299269, -5.2241, 0.091, 1.6385)
+shape = SubResource("foot99_187")
+
+[node name="Shape29" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.172227, 0, 0.985057, 0, 1, 0, -0.985057, 0, -0.172227, -5.3932, 0.091, 0.9429)
+shape = SubResource("foot99_187")
+
+[node name="Shape30" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(-0.042241, 0, 0.999107, 0, 1, 0, -0.999107, 0, -0.042241, -5.4701, 0.091, 0.2313)
+shape = SubResource("foot99_187")
+
+[node name="Shape31" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.299319, 0, 0.954153, 0, 1, 0, -0.954153, 0, 0.299319, -5.2240, 0.091, -1.6388)
+shape = SubResource("foot99_277")
+
+[node name="Shape32" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.421110, 0, 0.907010, 0, 1, 0, -0.907010, 0, 0.421110, -4.9659, 0.091, -2.3056)
+shape = SubResource("foot99_277")
+
+[node name="Shape33" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.535718, 0, 0.844397, 0, 1, 0, -0.844397, 0, 0.535718, -4.6231, 0.091, -2.9331)
+shape = SubResource("foot99_277")
+
+[node name="Shape34" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.840441, 0, 0.541903, 0, 1, 0, -0.541903, 0, 0.840441, -2.9669, 0.091, -4.6014)
+shape = SubResource("foot99_315")
+
+[node name="Shape35" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.897515, 0, 0.440985, 0, 1, 0, -0.440985, 0, 0.897515, -2.4144, 0.091, -4.9139)
+shape = SubResource("foot99_315")
+
+[node name="Shape36" type="CollisionShape3D" parent="WallFoot" groups=["foot99"]]
+transform = Transform3D(0.942524, 0, 0.334138, 0, 1, 0, -0.334138, 0, 0.942524, -1.8294, 0.091, -5.1603)
+shape = SubResource("foot99_315")
 
 [node name="Plaster" type="Node3D" parent="."]
 

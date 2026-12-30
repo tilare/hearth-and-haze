@@ -1,8 +1,8 @@
 # Walls are made in eighths, so that only what is in view is drawn, and what is far away more simply.
-# The stonework inside the tower: walls of plaster that open here and there onto the stones behind it, the arch to the
+# The stonework inside the tower: whole walls of plaster with a painted border, on a foot of stone, the arch to the
 # balcony with its passage, the stones around the second window, and the hearth. Kept with care: soft edges, no cracks.
 # In the frame of room/tower_room.tscn. The wall that is bumped into stays the CSG Shell there, with 24 flat sides;
-# the plaster lies over it and makes it round. Openings here (HOLES, THIN) repeat the cuts in the Shell: change both.
+# the plaster lies over it and makes it round. Openings here (HOLES, THIN, FREE) repeat the cuts in the Shell: change both.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from masonry import *
 R=5.43; FLAT=5.5*math.cos(math.radians(7.5)); LOW,HIGH=-.02,4.22; ROUND=TAU*R
@@ -13,8 +13,10 @@ def flat(x): a=np.degrees(x/R); return FLAT/np.cos(np.radians((a%15)-7.5))
 HOLES=[(0,1.36,-9,2.2,True),(315,.80,.40,2.86,False),(45,.80,1.0,2.86,False),(187.5,.665,.0,1.84,True)]+[(a,.108,y,y+.166,True) for a,y in((273.83,.017),(281.17,.017),(207.8,2.9375),(302.2,2.9375),(77.21,1.597),(102.79,1.597))]+[(277.5,.19,-9,.272,False),(90,.80,-9,1.40,False)]
 # where it stays thin, because something lies flat against the wall there: middle, half width, from, to
 THIN=[(0,1.70,-9,9)]+[(a,.17,y-.1,y+.36) for a,y in((273.83,.017),(281.17,.017),(207.8,2.9375),(302.2,2.9375),(77.21,1.597),(102.79,1.597))]+[(277.5,.42,-9,.75)]
-# where the stones show: middle in degrees, height, half width, half height
-OPEN=[(30.5,2.35,.36,.72),(29,1.75,.42,.30),(51,3.52,1.05,.36),(58,3.30,.45,.42),(63,.62,.80,.40),(70,.35,.55,.28),(114,3.34,.85,.56),(122,3.02,.45,.40),(105,.75,.30,.55),(148,.42,.85,.34),(163,3.22,.95,.50),(155,3.0,.5,.32),(199,2.86,.62,.42),(194,3.2,.6,.4),(232,3.72,1.15,.30),(224,3.6,.5,.34),(240,1.72,.50,.62),(256,1.25,.95,.40),(285,3.70,1.10,.30),(294,2.05,.52,.62),(298,1.45,.42,.42),(301,.55,.40,.42),(331,1.75,.42,.62),(327,1.2,.40,.40),(320,3.60,.95,.30),(329,3.38,.42,.34)]
+# The foot of the wall: neat rows of stone and a rounded ledge, closed off where something else stands: middle, half width in meters
+FREE=[(0,1.535),(90,1.18),(187.5,.84),(277.5,.585),(315,.84)]; ROWS=(-.02,.205,.418); LEDGE=.482; FOOT=.034; OUT=.066
+# The painted border under the ring beam: from, to, moons all the way around (eight phases, four times)
+BAND=(3.800,4.064); MOONS=32
 def box(x,y,c,w,a,b,top=False):
     # how far outside an opening a point is, negative inside
     u=np.abs(near_way(x,c)); d=np.maximum(u-w,np.maximum(a-y,y-b)); d=np.where((u>w)&((y<a)|(y>b)),np.hypot(np.maximum(u-w,0),np.maximum(np.maximum(a-y,y-b),0)),d)
@@ -22,13 +24,8 @@ def box(x,y,c,w,a,b,top=False):
 def closed(x,y): return np.min([box(x,y,*h) for h in HOLES],0)
 def thin(x,y): return np.min([box(x,y,*h) for h in THIN],0)
 def rim(x,y):
-    # the edge of the plaster: negative where stones show
-    a=x/R; o=np.stack([np.sin(a)*R,y,-np.cos(a)*R],1); d=np.full(len(x),9.)
-    for c,h,w,t in OPEN:
-        u=near_way(x,c)/w; v=(y-h)/t; q=np.hypot(u,v); e=(q-1)*min(w,t)*1.0; k=.16; m=np.clip(.5+.5*(d-e)/k,0,1); d=d*(1-m)+e*m-k*m*(1-m)
-    d=d+.20*(noise3(o*2.3,3)-.5)+.085*(noise3(o*7,4)-.5)
-    d=np.minimum(d,y-(.20+.05*noise3(o*1.7,6)))            # a row of stones along the floor
-    return np.maximum(d,np.maximum(.10-thin(x,y),.055-closed(x,y)))
+    # the lower edge of the plaster, behind the ledge: negative where the stones of the foot stand
+    return np.maximum(y-(LEDGE-.03),np.max([w-np.abs(near_way(x,c)) for c,w in FREE],0))
 def face(x,y):
     # how far from the middle of the tower the plaster is
     a=x/R; o=np.stack([np.sin(a)*R,y,-np.cos(a)*R],1); w=sm(.0,.42,thin(x,y)); r=R+.007*(noise3(o*1.6,1)-.5)+.0045*(noise3(o*5.5,2)-.5)
@@ -57,31 +54,51 @@ def plaster():
         use,ix=np.unique(f_,return_inverse=True); ix=ix.reshape(-1,3); v=p[use]; w=np.cross(v[ix[:,1]]-v[ix[:,0]],v[ix[:,2]]-v[ix[:,0]]); q=v[ix].mean(1); ix=np.where(((w*q)[:,[0,2]].sum(1)>0)[:,None],ix[:,::-1],ix); w=np.cross(v[ix[:,1]]-v[ix[:,0]],v[ix[:,2]]-v[ix[:,0]]); N=np.zeros_like(v)
         for i in range(3): np.add.at(N,ix[:,i],w)
         P=Piece(v,unit(N),ix[:,::-1],np.zeros(len(v)),(0,1,0),'skin'); S[k//3].reach=.05; z=S[k//3].put('plaster',P); z.tint=np.minimum(lum(c[use],'plaster'),1.97)
+    border(S)
     for i in range(8): place('room/tower_room','Plaster/P%d'%(i+1),'wall_plaster_%d'%i)
+def border(S):
+    # a border painted on the plaster, in plain colors that take their light from the room: each color a flat piece of its
+    # own, a hair in front of the last, since painted edges would be smeared when the walls are thinned out
+    lo,hi=BAND; mid=(lo+hi)/2; pitch=ROUND/MOONS; worn_=lambda h,k=.16:(lambda p:flatc(p,h)*(1-k/2+k*noise3(p*9,31))[:,None]*(.94+.12*noise3(p*40,32))[:,None])
+    def put(P,x,y,layer,h,step=.06): S[int((x%ROUND)/ROUND*8+1e-6)%8].add('plaster',onto(tile(np.array(P,float),lambda v,d,l:0*d+.0030+.0014*layer,step,(),drop=.0012),x,y),worn_(h))
+    flat_=lambda a,b,c,d:dense([(a,c),(b,c),(b,d),(a,d)],.07)
+    for i in range(8):
+        w=ROUND/8; put(flat_(0,w,lo,hi),i*w,0,0,'6d5a7a',.07)
+        for y,t,h in((lo,.007,'a07c45'),(lo+.024,.0035,'c89e56'),(hi-.024,.0035,'c89e56'),(hi,.007,'a07c45')): put(flat_(0,w,y-t,y+t),i*w,0,1,h)
+    def leaf(q,g,L,W): t=np.linspace(0,1,9); u=np.sin(PI*t**.8)*W/2; a=np.concatenate([np.stack([t*L,u],1),np.stack([t*L,-u],1)[-2:0:-1]]); return turned_(a,g,q)
+    r=.066
+    for i in range(MOONS):
+        x=i*pitch; put(circle(r+.007,36),x,mid,1,'c89e56'); put(circle(r,36),x,mid,2,'3b3152'); p=(i%8)/8; g=np.linspace(PI/2,-PI/2,19); c=math.cos(TAU*p); side=1 if p<=.5 else -1
+        if i%8: put(np.concatenate([np.stack([np.cos(g)*side,np.sin(g)],1),np.stack([np.cos(g)*side*c,np.sin(g)],1)[::-1][1:-1]])*(r-.004),x,mid,3,'ecdcab')
+        # a vine from moon to moon, once above the middle and once below, with a star in each bend
+        t=np.linspace(0,1,41); a,b=r+.050,pitch-r-.050; X=a+(b-a)*t; Y=.050*np.sin(TAU*t); T=unit(np.stack([np.gradient(X),np.gradient(Y)],1)); N=np.stack([-T[:,1],T[:,0]],1); C=np.stack([X,Y],1); w=(.0012+.0032*np.sin(PI*t)**.6)[:,None]
+        put(np.concatenate([C+N*w,(C-N*w)[::-1]]),x,mid,1,'a9b48c',.1)
+        for k,j in enumerate(range(3,39,4)):
+            s=1 if k%2 else -1; g=math.degrees(math.atan2(T[j,1],T[j,0]))
+            if (Y[j]>0)==(s<0) and abs(Y[j])>.035: L=.034       # small ones where the star stands
+            else: L=.052
+            put(leaf(C[j],g+s*48,L,L*.42),x,mid,2,('b4bf94','95a682')[k%2],.1)
+        for e,g in((0,180),(40,0)): put(leaf(C[e]-(.004,0) if e==0 else C[e],g,.034,.015),x,mid,2,'b4bf94',.1)
+        for u,s in((.25,-1),(.75,1)): put(star(.027,5,.45),x+a+(b-a)*u,mid+s*.047,2,'ecdcab')
 def patches():
-    # rows that go all the way around, so that every opening shows the same wall. Only what is seen is made
-    rng=np.random.default_rng(303); H=[Shape('wall_stones_%d'%i) for i in range(8)]; ys=[-.02,.205]
-    for h in H: h.reach=.05
-    while ys[-1]<HIGH: ys.append(ys[-1]+rng.uniform(.165,.255))
-    k=0; count=0
-    for i,(a,b) in enumerate(zip(ys[:-1],ys[1:])):
-        L=[]; 
-        while sum(L)<ROUND: L.append(rng.uniform(.26,.56) if i else rng.uniform(.40,.62))
-        L=np.array(L)*ROUND/sum(L); u=rng.uniform(0,.5)
-        for w in L:
-            k+=1; c=u+w/2; u+=w; g=np.stack(np.meshgrid(np.linspace(-.5,.5,7)*w*.96+c,np.linspace(a,b,5)*.98+.01*(a+b)/2,indexing='ij'),-1).reshape(-1,2); d=rim(g[:,0],g[:,1])
-            if (d<-.006).sum()<3: continue
-            # drawn in where an opening of the wall cuts through it
-            h=closed(g[:,0],g[:,1]); cut=[0.,0.]
-            if h.min()<.03: 
-                o=g[h>.05]
-                if len(o)<8: continue
-                lo,hi=o[:,0].min(),o[:,0].max(); c,w=(lo+hi)/2,hi-lo
-                if w<.12 or closed(np.linspace(lo,hi,9),np.full(9,(a+b)/2)).min()<.03: continue
-            seen=(d<0).mean(); p=hewn((w-.017,b-a-.017,.060),k,7 if seen>.3 else 5,.40,.8,back=False); out=-.004+rng.uniform(-.004,.005)
-            p.v[:,2]=np.maximum(p.v[:,2]-.030+out,-.05); p.v[:,2]=np.minimum(p.v[:,2],-.0035); p.v[:,2]-=.022*sm(.002,.016,rim(c+p.v[:,0],(a+b)/2+p.v[:,1])); s=rng.uniform(.86,1.16)*(1.0 if i else .92); m=['stone','stone','stone_light','stone_dark'][int(rng.integers(4))]
-            q=onto(p,c,(a+b)/2); f=rock(k,s*(1. if m!='stone_dark' else .86)); z=H[int(c/ROUND*8)%8].add(m,q,f); count+=1
-    print('STONES',count)
+    # the foot of the wall, all the way around: two rows of fitted stones, joints never above each other, under a ledge
+    rng=np.random.default_rng(303); H=[Shape('wall_stones_%d'%i) for i in range(8)]; k=0
+    for h in H: h.reach=.06
+    def lay_(p,x0,y0,seed,s,m):
+        q=p.v; x=x0+q[:,0]; a=x/R; r=R-q[:,2]; sn,c=np.sin(a),np.cos(a); n=p.n; g=x0/R
+        H[int((x0%ROUND)/ROUND*8)%8].add(m,Piece(np.stack([sn*r,y0+q[:,1],-c*r],1),np.stack([n[:,0]*c-n[:,2]*sn,n[:,1],n[:,0]*sn+n[:,2]*c],1),p.f,p.wear,V(math.cos(g),0,math.sin(g)),p.kind),rock(seed,s))
+    for (a,wa),(b,wb) in zip(FREE,FREE[1:]+FREE[:1]):
+        x0=way(a)+wa; L=(way(b)-wb-x0)%ROUND
+        for row,(y0,y1,size) in enumerate(((ROWS[0],ROWS[1],.47),(ROWS[1],ROWS[2],.40),(ROWS[2],LEDGE,.74))):
+            n=max(2,round(L/size)); w=1+rng.uniform(-.20,.20,n)*(.5 if row==2 else 1)
+            if row==1: w[0]*=.55
+            e=np.concatenate([[0],np.cumsum(w)/w.sum()*L])
+            for u,v in zip(e[:-1],e[1:]):
+                k+=1; W=v-u; c=x0+(u+v)/2; h=y1-y0; s=rng.uniform(.90,1.10)
+                if row<2: d=.11; p=hewn((W-.009,h-.009,d),k,9,.24,.35,back=False); p.v[:,2]+=FOOT-d/2+rng.uniform(-.002,.002); m=['stone','stone','stone_light','stone_dark'][int(rng.integers(4))]; s*=.90 if m=='stone_dark' else 1.
+                else: d=.13; p=hewn((W-.006,h,d),k,11,.80,.25,back=False); p.v[:,2]+=OUT-d/2; m='stone_light'; s*=.97
+                lay_(p,c,(y0+y1)/2,k,s,m)
+    print('STONES',k)
     for i in range(8): place('room/tower_room','WallStones/S%d'%(i+1),'wall_stones_%d'%i)
 def bent(p,R0,a0):
     # from flat to its place in the arch: x becomes the angle, y the way outward

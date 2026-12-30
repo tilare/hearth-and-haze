@@ -63,12 +63,13 @@ A later autoload may use an earlier one in `_ready`, not the other way round.
 
 **On the floor:** the aquarium at (-3.1, 0, 0.65), where a trapdoor used to be. Keep the way around it free.
 
-**The walls inside** are `dev/props36/make_stonework.py` (group `stonework`), by request of the user: plaster over real courses of stone, which show in large soft-edged openings and in a row along the floor. **Cared for, never crumbling, no moss inside.**
-- *Plaster* (`Plaster/P1` to `P8`, `materials/plaster.tres`) makes the wall round: the CSG Shell behind it, which one bumps into, still has 24 flat sides (they look along 7.5° + 15° · n). `OPEN` says where stones show, `HOLES` what it leaves free, `THIN` where something lies flat on the wall. **A new cut in the Shell needs a line in `HOLES`**, or plaster closes it (test `tower`).
-- *Stones* (`WallStones/S1` to `S8`) lie in rows that go all the way around; only those that are seen are made. Walls come in eighths, so that only what is in view is drawn: as one mesh they cost 1 ms more.
-- Plaster and stones reach in to a radius of about 5.40, so whatever hangs at 5.37 is clear of them. None of it throws shadows; the Shell does.
+**The walls inside** are `dev/props36/make_stonework.py` (group `stonework`), by request of the user: whole plaster on a foot of fitted stone, with a painted border under the roof. Plaster that opened here and there onto stones looked broken to the user, however soft its edges: **stone shows only where a mason would put it.** No cracks, no moss inside.
+- *Plaster* (`Plaster/P1` to `P8`, `materials/plaster.tres`) makes the wall round: the CSG Shell behind it, which one bumps into, still has 24 flat sides (they look along 7.5° + 15° · n). `HOLES` says what it leaves free, `THIN` where something lies flat on the wall. **A new cut in the Shell needs a line in `HOLES`**, or plaster closes it (test `tower`).
+- *Border* (`border()`, part of the same meshes): the phases of the moon, a vine and stars between y 3.80 and 4.06. Flat pieces of plain color a hair in front of each other, since painted edges would be smeared by the thinning. It does not glow.
+- *Foot* (`WallStones/S1` to `S8`): two rows and a rounded ledge, .48 high, which reaches in to 5.36. `FREE` says where it stops: arch, hearth, niche of the orb, small house with its station, window seat. Its body `WallFoot` keeps the tiny out of the stones and is written by `python dev/foot99.py`: **run it after changing `FREE`, `LEDGE` or `OUT`.**
+- Walls come in eighths, so that only what is in view is drawn. Above the foot they reach in to a radius of about 5.40, so whatever hangs at 5.37 is clear of them. None of it throws shadows; the Shell does.
 - *Arch* (`Structure/ArchStone`, one mesh) with the stones of the passage. The runes and the touchstone of the ward (28) lie on its faces: **pitch and front stay as they are** (test `tower`). *Window stones* (`WindowStones`) frame `Window2`. The hearth is built there too, in its old measures.
-- Cost of all new stone against the old (`dev/perf98.gd`, 2026-12-30, 2560x1440): at most .6 ms on Max Beauty and .4 on High, toward the arch; next to nothing outside.
+- Cost of the new stone against the old, measured with the openings that were there before the foot (`dev/perf98.gd`, 2026-12-30, 2560x1440): at most .6 ms on Max Beauty and .4 on High, toward the arch; next to nothing outside.
 
 The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under it is invisible (`layers = 0`) and only there to be walked on.
 

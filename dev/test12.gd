@@ -436,12 +436,24 @@ func t_notes() -> void:
 func t_tower() -> void:
 	# plaster and stones leave every opening free, reach no further into the room than what hangs there, and the runes lie on the arch
 	var room = main.get_node("TowerRoom"); var walls: Array = room.get_node("Plaster").get_children() + room.get_node("WallStones").get_children(); ok(walls.size() == 16, "walls in eighths"); walls += [room.get_node("WindowStones"), room.get_node("Structure/ArchStone")]
-	var least := 9.0; for w in walls.slice(0, 16): for i in w.mesh.get_surface_count(): for v in w.mesh.surface_get_arrays(i)[0]: least = minf(least, Vector2(v.x, v.z).length())
+	var least := 9.0; for w in walls.slice(0, 8): for i in w.mesh.get_surface_count(): for v in w.mesh.surface_get_arrays(i)[0]: least = minf(least, Vector2(v.x, v.z).length())
 	ok(least > 5.385, "the wall reaches in to %.3f" % least)
+	# stones only at its foot, with something solid behind them, and plaster without a hole everywhere above
+	var top := 0.0; var nose := 9.0; for w in walls.slice(8, 16): for i in w.mesh.get_surface_count(): for v in w.mesh.surface_get_arrays(i)[0]: top = maxf(top, v.y); nose = minf(nose, Vector2(v.x, v.z).length())
+	ok(top < .50 and nose > 5.35, "the foot is %.2f high and reaches in to %.3f" % [top, nose])
 	var solid := walls.map(func(w): return w.mesh.generate_triangle_mesh())
 	var free := func(a: Vector3, b: Vector3) -> bool: return solid.all(func(m): return m.intersect_segment(a, b).is_empty())
 	var at := func(deg: float, r: float, y: float) -> Vector3: return V3(sin(deg_to_rad(deg))*r, y, -cos(deg_to_rad(deg))*r)
 	for q in [[0.0,.1],[0.0,3.3],[9.0,1.5],[-9.0,1.5],[45.0,1.2],[45.0,2.7],[39.0,2.0],[315.0,.6],[315.0,2.7],[187.5,1.5],[277.5,.1],[90.0,.7],[273.83,.1],[281.17,.1],[207.8,3.02],[302.2,3.02],[77.21,1.68],[102.79,1.68]]: ok(free.call(at.call(q[0],5.0,q[1]), at.call(q[0],5.49,q[1])), "nothing in the opening at %s" % [q])
+	var open_ := []; var soft := []; var space = main.get_world_3d().direct_space_state
+	for i in 120:
+		var d: float = i*3 + .37
+		for y in [.7, 1.0, 1.9, 2.95, 3.3, 3.93]:
+			var in_hole: bool = absf(wrapf(d, -180, 180)) < 21 or absf(d-315) < 11 or absf(d-45) < 11 or absf(d-187.5) < 9 or absf(d-90) < 14 or absf(d-207.8) < 4 or absf(d-302.2) < 4
+			if not in_hole and free.call(at.call(d,5.2,y), at.call(d,5.51,y)): open_.append([d, y])
+		if absf(wrapf(d, -180, 180)) > 17 and not free.call(at.call(d,5.2,.3), at.call(d,5.42,.3)):
+			var h = space.intersect_ray(PhysicsRayQueryParameters3D.create(at.call(d,5.2,.3), at.call(d,5.44,.3), 1)); if h.is_empty() or Vector2(h.position.x, h.position.z).length() > 5.41: soft.append(d)
+	ok(open_.is_empty(), "whole plaster %s" % [open_]); ok(soft.is_empty(), "the foot is solid %s" % [soft])
 	var stone = solid[17]; var ward = main.find_child("ArchWard",true,false); var off := 0
 	for r in ward.get_node("Runes").get_children(): var p: Vector3 = r.global_position; var h = stone.intersect_segment(p+V3(0,0,.1), p-V3(0,0,.1)); off += int(h.is_empty() or h.position.z > p.z-.004 or h.position.z < p.z-.05)
 	ok(off == 0, "every rune lies on its stone (%d do not)" % off)

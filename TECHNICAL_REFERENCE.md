@@ -263,6 +263,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Window | . | Node3D | -4.23, 1.95, -4.23 |
 | Window2 | . | Node3D | 3.96, 1.95, -3.96 |
 | WallStones | . | Node3D |  |
+| WallFoot | . | StaticBody3D |  |
 | Plaster | . | Node3D |  |
 | Decor | . | Node3D |  |
 | CeilingLight | Decor | OmniLight3D | 0.00, 6.40, 0.00 |
