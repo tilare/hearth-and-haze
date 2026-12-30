@@ -5,7 +5,7 @@ func Club() -> Node3D: return N("MouseClub")
 func by74(id: String): return T.all.filter(func(x): return str(x.id) == id)[0]
 # The small are slow by now, and tests have no time: the same ways at the pace of a tall one's child
 func brisk() -> void: pl.get_node("%TeaMood").set_process(false) if pl.has_node("%TeaMood") else main.find_child("TeaMood", true, false).set_process(false); pl.haste = 3.3
-func small74() -> void: T.begin(by74("moon_caps")); T.skip_stage(); await secs(2.4)
+func small74() -> void: T.begin(by74("wisecaps")); T.make_small(); T.skip_stage(); await secs(2.4)
 func turn74(goal: Vector3) -> void:
 	var h = pl.get_node("Head"); var d: Vector3 = goal - h.global_position; h.rotation.y = atan2(-d.x,-d.z) - pl.global_rotation.y; h.rotation.x = 0
 # walks to a place given in the frame of a node; false if it did not get there
@@ -37,7 +37,7 @@ func t_clubway() -> void:
 	ok(await walk74(h, Vector3(-.18,.262,-.100)) and await walk74(h, Vector3(-.10,.262,-.095)), "past the rope"); var down := UP74.duplicate(); down.reverse()
 	var all := true
 	for p in down: all = all and await walk74(h, p)
-	ok(all, "down the stairs"); ok(await walk74(h, Vector3(-.04,.01,.22), 4) and await walk74(h, Vector3(-.04,.01,.45), 5), "out of the door"); await secs(3.0); ok(pl.size > .98 and not T.keep_small and by74("moon_caps").end_line in said, "and grown (%.2f)" % pl.size); await secs(8.0); ok(not h._is_open and h._door.rotation.y > -.01, "the door closes")
+	ok(all, "down the stairs"); ok(await walk74(h, Vector3(-.04,.01,.22), 4) and await walk74(h, Vector3(-.04,.01,.45), 5), "out of the door"); await secs(3.0); ok(pl.size > .98 and not T.keep_small and by74("wisecaps").end_line in said, "and grown (%.2f)" % pl.size); await secs(8.0); ok(not h._is_open and h._door.rotation.y > -.01, "the door closes")
 func below74() -> Node3D: var c = Club(); c.bring(pl); await until74(func(): return K.holds("in_club"), 6); await secs(.4); return c
 func until74(test: Callable, most: float) -> bool:
 	var t := 0.0
@@ -143,13 +143,13 @@ func t_clubsongs() -> void:
 	for i in 15: q.add(A, "Song %d" % i)
 	ok(q.songs.size() == 12 and q.is_full(), "twelve at most"); pretend(p, A, 0.0); await secs(1.5); pl.respawn(); await secs(.3); ok(not q.sounding, "silent upstairs"); q.started = P.shared_seconds() - 210.0; await secs(1.5); ok(q.songs.size() == 11 and not q.begun, "the list goes on without anybody"); var state = q.shared_state(); q.songs.clear(); q.take_state(state); ok(q.songs.size() == 11 and q.current().title == "Song 1", "whoever comes later gets the list")
 	ok(q.can_remove(q.current(), 1) and not q.can_remove(q._make(99, A, "x", 7), 8) and not q.may(&"add", [A, "x", 7], 8) and not q.may(&"skip", [12345], 1), "nobody takes away what is not theirs")
-# Bliss Bombs: it takes over from Moon Caps, comes in waves, and may be taken again once it wears off
+# Bliss Bombs: it takes over from Wisecaps, comes in waves, and may be taken again once it wears off
 func bliss() -> Object: return by74("bliss_bombs")
 func t_blisstrip() -> void:
 	var ended := []; E.trip_ended.connect(func(t): ended.append(str(t.id))); var begun := []; E.trip_started.connect(func(t): begun.append(str(t.id)))
 	var B = bliss(); T.begin(by74("star_tincture")); await secs(.3); ok(not T.offer(B), "refused on another trip"); T.start_over(); await secs(.2)
-	await below74(); ok(T.offer(B), "but not on Moon Caps"); T.begin(B); ok(ended == ["moon_caps"] and str(T.current.id) == "bliss_bombs" and K.holds("tripping"), "it takes over"); await secs(1); ok(pl.size < .1, "still small")
-	pl.global_position = V3(0,.1,1.5); await secs(3); ok(pl.size > .98 and T.is_active() and by74("moon_caps").end_line in said, "grown outside, the trip goes on")
+	await below74(); ok(T.offer(B), "but not on Wisecaps"); T.begin(B); ok(ended == ["wisecaps"] and str(T.current.id) == "bliss_bombs" and K.holds("tripping"), "it takes over"); await secs(1); ok(pl.size < .1, "still small")
+	pl.global_position = V3(0,.1,1.5); await secs(3); ok(pl.size > .98 and T.is_active() and by74("wisecaps").end_line in said, "grown outside, the trip goes on")
 	ok(not T.offer(B), "no second one while it comes up"); T.skip_stage(); await secs(.2); ok(T.stage == 2 and T.strength > .97, "opens in one swell (%.2f)" % T.strength); ok(not T.offer(B), "nor during the high")
 	T._elapsed = 24.0; await secs(.2); ok(absf(T.strength - .55) < .01, "then rests (%.2f)" % T.strength); var low := 9.0; var starts := []; var was := 0.0; var t0: float = T._elapsed
 	T.hurry_wave(); ok(T._wave_due - T._wave_to > 29.9, "never sooner than 30 s after the last"); Engine.time_scale = 8.0; var f := 0
@@ -160,7 +160,7 @@ func t_blisstrip() -> void:
 	Engine.time_scale = 1.0; ok(starts.size() >= 3 and starts.size() <= 4 and low > .54, "waves at %s, never below %.2f" % [str(starts), low]); var gaps := true
 	for i in starts.size()-1: gaps = gaps and starts[i+1]-starts[i] > 49
 	ok(gaps, "well apart"); ok(T.stage == 3, "wears off"); T._elapsed = 20.0; await secs(.2); var s0: float = T.strength; ok(T.offer(B), "now another is welcome"); T.begin(B); await secs(.1); ok(T.stage == 1 and T.strength > s0 - .03, "from where one is (%.2f, %.2f)" % [s0, T.strength]); await secs(15.2); ok(T.stage == 2 and T.strength > .9, "back up within 15 s")
-	ok(ended == ["moon_caps"], "without an end in between"); T.skip_stage(); await secs(.2); T._elapsed = 58.0; await secs(.1); T.begin(B); await secs(15.3); ok(T.stage == 2, "as often as one likes")
+	ok(ended == ["wisecaps"], "without an end in between"); T.skip_stage(); await secs(.2); T._elapsed = 58.0; await secs(.1); T.begin(B); await secs(15.3); ok(T.stage == 2, "as often as one likes")
 	T._elapsed = 60.0; T._wave_to = 0.0; T._wave_due = 999.0; T.hurry_wave(); await secs(.3); ok(T._wave_from > 59, "something nice brings the next at once"); var env: Environment = main.get_node("RoomEnvironment")._environment; ok(env.glow_intensity > 1.0, "lights bloom (%.2f)" % env.glow_intensity)
 	var mu := AudioServer.get_bus_index("Music"); var on: Callable = func(kind): return range(AudioServer.get_bus_effect_count(mu)).any(func(i): return is_instance_of(AudioServer.get_bus_effect(mu, i), kind) and AudioServer.is_bus_effect_enabled(mu, i))
 	ok(on.call(AudioEffectLowShelfFilter), "deeper bass")
@@ -174,7 +174,7 @@ func t_blissbar() -> void:
 	var c = await below74(); var d = c._bar._bliss; var g = d._glass; var hn = pl.get_node("Head/Camera/Hands"); pl.global_position = c.to_global(V3(1.17,.004,.15)); await secs(.3)
 	ok(d.interactable.prompt == d.DROP and g.fill == 1.0 and not g.shape, "water and a bowl"); c._bar._bliss_home.request(); await secs(1.2); ok(g.held, "one may hold the water"); g.use(); g.stop_using(); ok(g.fill == 1.0 and g.WATER_LINE in said, "and be told"); await act("put_away"); await secs(1.5)
 	d.interactable.interact(); await secs(.3); ok(d.morsel.visible and not d.interactable.enabled, "one hops"); ok(await until74(func(): return g.held, 7) and g.shape and g.mixed > .99, "mixed, and in the hand (%s)" % g.shape); await secs(1.0)
-	Input.action_press("use_item"); await secs(1.7); Input.action_release("use_item"); ok(g.fill < .8 and g.fill > .2 and str(T.current.id) == "moon_caps", "some of it does nothing (%.2f)" % g.fill); await act("put_away"); await secs(1.6)
+	Input.action_press("use_item"); await secs(1.7); Input.action_release("use_item"); ok(g.fill < .8 and g.fill > .2 and str(T.current.id) == "wisecaps", "some of it does nothing (%.2f)" % g.fill); await act("put_away"); await secs(1.6)
 	ok(d.interactable.enabled and d.interactable.prompt == d.TAKE and not g.held, "it waits"); var left: float = g.fill; d.interactable.interact(); ok(await until74(func(): return g.held, 4) and absf(g.fill - left) < .01, "and is taken up again"); await secs(1.0)
 	Input.action_press("use_item"); await secs(5.0); Input.action_release("use_item"); ok(str(T.current.id) == "bliss_bombs" and "bliss_taken" in moments, "the last gulp begins it"); ok(await until74(func(): return g.fill > .99 and not g.held and d.interactable.enabled, 6) and d.interactable.prompt == d.DROP and not g.shape, "fresh water")
 	await secs(.4); d.interactable.interact(); await secs(.5); ok(not d.morsel.visible and not g.shape and T.stage == 1, "no second one yet"); T.skip_stage(); await secs(.2); T.skip_stage(); await secs(.4); ok(T.stage == 3, "wearing off")

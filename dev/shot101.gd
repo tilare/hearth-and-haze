@@ -11,5 +11,5 @@ func bar101(_a) -> void:
 	await c74(V(1.12,.20,.20), V(1.30,.11,.075), 50, "b1_keg"); await c74(V(1.40,.16,.02), V(1.285,.105,.09), 60, "b1_kegback"); await c74(V(1.32,.22,-.06), V(1.50,.20,-.12), 50, "b1_bottles"); await c74(V(1.36,.31,.30), V(1.50,.29,.32), 60, "b1_bottles2"); await c74(V(1.10,.24,.42), V(1.50,.22,-.30), 45, "b1_along"); await c74(V(1.10,.24,-.45), V(1.50,.22,.25), 45, "b1_along2")
 # The README's picture among the mushrooms
 func tiny101(_a) -> void:
-	await ready86("night"); main.get_node("Hud").hide(); pl.get_node("Head/Camera/Hands").hide(); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "moon_caps")[0]); T._elapsed = 60.0; await secs(6.0)
+	await ready86("night"); main.get_node("Hud").hide(); pl.get_node("Head/Camera/Hands").hide(); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "wisecaps")[0]); T.make_small(); T._elapsed = 60.0; await secs(6.0)
 	await cam33(V(.3,.28,1.0), V(3.2,.75,.0), 74, "m1_a"); await cam33(V(.2,.28,-1.2), V(3.0,.75,.9), 74, "m1_b"); await cam33(V(.9,.25,2.6), V(2.6,.7,-.6), 74, "m1_c"); await cam33(V(3.4,.28,-1.6), V(1.8,.7,1.6), 74, "m1_d")

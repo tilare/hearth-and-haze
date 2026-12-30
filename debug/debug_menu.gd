@@ -89,10 +89,12 @@ func _build() -> void:
 	_add_section("Over the valley")
 	_add_button("Send the dragon", _call.bind(PassersBy.GROUP, &"send", [PassersBy.DRAGON]))
 	_add_button("Send the witch", _call.bind(PassersBy.GROUP, &"send", [PassersBy.WITCH]))
-	_add_button("Whale of stars (Star Tincture)", _call_whale)
+	_add_button("Whale of stars (Star Tincture)", _call_on.bind(StarWhale.TINCTURE, StarWhale.GROUP, &"call_now"))
 	_add_button("Fireworks over the village", _call.bind(Fireworks.GROUP, &"start"))
 
 	_add_section("In the tower")
+	_add_button("The great tree (Wisecaps)", _call_on.bind(Trips.SHRINKING, GreatTree.GROUP, &"call_now"))
+	_add_button("Small, or large again (Wisecaps)", _change_size)
 	_add_button("Call the raven", _call.bind(RavenPerch.GROUP, &"call_raven"))
 	_add_button("Send the train", _call.bind(Railway.GROUP, &"send"))
 	_add_button("Stir the egg", _call.bind(MysteriousEgg.GROUP, &"stir"))
@@ -304,11 +306,22 @@ func _screenshot() -> void:
 
 
 ## Takes Star Tincture first if need be, for nobody else can see it.
-func _call_whale() -> void:
-	if not Trips.current or Trips.current.id != StarWhale.TINCTURE:
+## Begins a trip if it is not on, and calls what belongs to its peak.
+func _call_on(id: StringName, group: StringName, method: StringName) -> void:
+	_begin_peak(id)
+	_call(group, method)
+
+
+func _begin_peak(id: StringName) -> void:
+	if not Trips.current or Trips.current.id != id:
 		for trip: TripData in Trips.all:
-			if trip.id == StarWhale.TINCTURE:
+			if trip.id == id:
 				Trips.begin(trip)
 	while Trips.stage == Trips.Stage.BUILD:
 		Trips.skip_stage()
-	_call(StarWhale.GROUP, &"call_now")
+
+
+func _change_size() -> void:
+	if not Trips.small:
+		_begin_peak(Trips.SHRINKING)
+	Trips.small = not Trips.small

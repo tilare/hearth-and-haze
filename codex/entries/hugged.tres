@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"hugged"
 chapter = 2
-order = 15
+order = 18
 note_of = &"bliss_bombs"
 text = "Hugged somebody, with both arms and all of the hat."
 trigger = &"hugged"

@@ -13,7 +13,7 @@ func run() -> void:
 
 func t_course() -> void:
 	ok(T.all.size() == 5 and not T.is_active(), "five trips, none running")
-	var known := ["shrink","fungi","cosmos","stardust","breathing","faces","humming","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough","halo","swell","warmth"]; var bad := []
+	var known := ["alive","vivid","depth","grove","cosmos","stardust","breathing","faces","humming","geometry","trails","flow","ripples","color_shift","warp","softness","sway","echo","warble","breakthrough","halo","swell","warmth"]; var bad := []
 	for t in T.all:
 		for k in t.effects: if not str(k) in known: bad.append(k)
 		if (t.lines.is_empty() and not t.effects.has(&"breakthrough")) or t.refusals.size() < 2 or t.sound == null or t.sound.loop_end <= t.sound.loop_begin: bad.append(t.id)
@@ -31,7 +31,7 @@ func t_course() -> void:
 
 func t_doses() -> void:
 	use("ApothecaryTable", "PrismTabs"); await secs(2.2); ok(T.is_active(), "tab"); var before: int = said.size()
-	for n in ["PrismTabs","MoonCaps","StarTincture"]: use("ApothecaryTable", n); await secs(.1)
+	for n in ["PrismTabs","Wisecaps","StarTincture"]: use("ApothecaryTable", n); await secs(.1)
 	await secs(1.5); ok(said.size() == before + 3 and said[-1] in by("star_tincture").refusals and str(T.current.id) == "prism_tabs", "others refused with a joke")
 	T.skip_stage(); await secs(.2); ok(T.stage == 2 and T.amount(&"geometry") > .95, "skip to peak"); var ST = root.get_node("Settings"); ST._loading = true; ST.trip_intensity = .5; ok(absf(T.amount(&"geometry") - .5) < .03, "intensity halves it"); ST.trip_intensity = 1.0; ok(T.amount(&"nonsense") == 0.0, "unknown effect is nothing")
 	E.buzz_added.emit(&"joint", .5); use("BrassBell"); await secs(1.0); ok(T.strength > .2 and T.strength < .8, "half sober after 1 s"); await secs(1.3); ok(not T.is_active() and T.afterglow == 0.0, "clear within 2 s, no afterglow"); ok("sobered" in notes, "clear note"); await secs(2); ok(pl.get_node("Buzz").levels[&"joint"] == 0, "buzz gone too")
@@ -40,11 +40,11 @@ func t_doses() -> void:
 	T.begin(by("star_tincture")); T.skip_stage(); await secs(.1); T.skip_stage(); await secs(.1); T._elapsed = 35.0; await secs(.1); ok(T.afterglow > .5, "glowing"); use("BrassBell"); await secs(2.2); ok(not T.is_active(), "bell ends an afterglow")
 	T.begin(by("star_tincture")); await secs(1); use("BrassBell"); await secs(2.2); ok(not T.is_active(), "bell ends a beginning")
 	# two at once: both in flight
-	use("ApothecaryTable", "MoonCaps"); await secs(.3); use("ApothecaryTable", "StarTincture"); await secs(2); ok(str(T.current.id) == "moon_caps", "first one swallowed wins"); var d = main.get_node(P+"ApothecaryTable/MoonCapsDose"); ok(not d.morsel.visible, "eaten cap is gone"); use("BrassBell"); await secs(9); ok(d.morsel.visible and absf(d.morsel.scale.x - 1) < .02, "and grows back")
-	use("ApothecaryTable", "MoonCaps"); await secs(1.5); ok(T.is_active(), "can be eaten again")
+	use("ApothecaryTable", "Wisecaps"); await secs(1.6); use("ApothecaryTable", "StarTincture"); await secs(2); ok(str(T.current.id) == "wisecaps", "first one swallowed wins"); var d = main.get_node(P+"ApothecaryTable/WisecapsDose"); ok(not d.morsel.visible, "eaten cap is gone"); use("BrassBell"); await secs(9); ok(d.morsel.visible and absf(d.morsel.scale.x - 1) < .02, "and grows back")
+	use("ApothecaryTable", "Wisecaps"); await secs(2.8); ok(T.is_active(), "can be eaten again")
 
 func t_tiny() -> void:
-	var cap = pl.get_node("Collider").shape; T.begin(by("moon_caps")); T.skip_stage(); await secs(1.5); ok(absf(pl.get_node("Head").position.y - .144) < .02, "eyes at %.2f m" % pl.get_node("Head").position.y); ok(absf(cap.height - 1.7*pl.TINY_SIZE) < .002 and pl.is_on_floor(), "small body on the floor"); ok(main.get_node("TripRoom/Fungi").visible, "fungi")
+	var cap = pl.get_node("Collider").shape; T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); await secs(1.5); ok(absf(pl.get_node("Head").position.y - .144) < .02, "eyes at %.2f m" % pl.get_node("Head").position.y); ok(absf(cap.height - 1.7*pl.TINY_SIZE) < .002 and pl.is_on_floor(), "small body on the floor"); ok(main.get_node("TripRoom/Fungi").visible, "fungi")
 	pl.global_position = Vector3(0,.05,0); await secs(.3); Input.action_press("jump"); await secs(.05); Input.action_release("jump"); var top := 0.0
 	for i in 150: await physics_frame; top = maxf(top, pl.position.y)
 	ok(top > .03 and top < .16, "a jump as small as oneself %.2f m" % top); ok(pl.is_on_floor(), "and lands")
@@ -53,17 +53,17 @@ func t_tiny() -> void:
 	var b := StaticBody3D.new(); var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = Vector3(2,.2,2); cs.shape = bx; b.add_child(cs); main.add_child(b); pl.global_position = Vector3(0,.03,0); b.position = Vector3(0,1.0,0); await secs(.3)
 	E.sober_requested.emit(); await secs(3); ok(not T.is_active() and cap.height < .95 and pl.global_position.y < .2, "stays low under a ceiling (%.2f)" % cap.height); ok(pl.get_node("Head").position.y < .85, "eyes below it %.2f" % pl.get_node("Head").position.y); b.position = Vector3(50,0,0); await secs(1.5); ok(absf(cap.height - 1.7) < .001 and pl.get_node("Head").position.y > 1.55, "stands once clear"); b.queue_free()
 	# reach the table from the floor when tiny
-	T.begin(by("moon_caps")); T.skip_stage(); await secs(1); pl.set_physics_process(false); var ray = pl.get_node("Head/Camera/Interactor"); var hit := []
+	T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); await secs(1); pl.set_physics_process(false); var ray = pl.get_node("Head/Camera/Interactor"); var hit := []
 	for n in ["Tray","StarTincture","PrismTabs","Keg"]:
 		var tb: Node3D = main.get_node(P+"ApothecaryTable"); var t: Vector3 = tb.get_node(n+"/Shape").global_position; pl.global_position = Vector3(t.x,.03,t.z) + tb.global_basis.z*1.0; var h = pl.get_node("Head"); h.position = Vector3(0,.144,0); h.look_at(t); await physics_frame; await physics_frame; await physics_frame
 		if ray.focused: hit.append(str(ray.focused.id))
 	ok(hit.size() == 4, "reaches the table top: %s" % str(hit)); pl.set_physics_process(true)
 	# sitting down and leaning in while tiny
 	pl.global_position = Vector3(0,.05,0); use("Armchair"); await secs(1.5); ok(pl.state == 2, "sits"); E.sober_requested.emit(); await secs(2.4); pl.get_up(); await secs(2.4); ok(pl.state == 0 and pl.get_node("Head").position.y > 1.5, "grew in the chair, gets up full size")
-	T.begin(by("moon_caps")); T.skip_stage(); await secs(1); use("OrbAlcove"); await secs(.8); ok(pl.state == 5, "leans in"); pl.stop_leaning(); await secs(1); ok(pl.state == 0 and absf(pl.get_node("Head").position.y - .144) < .04, "back to tiny eyes %.2f" % pl.get_node("Head").position.y)
+	T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); await secs(1); use("OrbAlcove"); await secs(.8); ok(pl.state == 5, "leans in"); pl.stop_leaning(); await secs(1); ok(pl.state == 0 and absf(pl.get_node("Head").position.y - .144) < .04, "back to tiny eyes %.2f" % pl.get_node("Head").position.y)
 
 func t_edge() -> void:
-	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(1); Input.action_press("move_forward"); Input.action_press("hurry"); var worst := 0.0; var fell := false
+	T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(1); Input.action_press("move_forward"); Input.action_press("hurry"); var worst := 0.0; var fell := false
 	for d in range(-100, 101, 10):
 		pl.global_position = Vector3(0,.05,-6.6); pl.velocity = Vector3.ZERO; pl.rotation.y = deg_to_rad(d); Input.action_press("jump"); await secs(4); Input.action_release("jump"); worst = maxf(worst, minf(Vector2(pl.position.x, pl.position.z+5.9).length(), Vector2(pl.position.x+4.73, pl.position.z+7.123).length()+.95) if pl.position.z < -5.9 else 0.0); fell = fell or pl.position.y < -.3
 	ok(worst < 3.05 and not fell, "floating jumps stay on the balcony, %.2f" % worst)

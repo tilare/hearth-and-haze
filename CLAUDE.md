@@ -23,12 +23,12 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** a new armchair, an oak sill in the doorway to the balcony, bottles and keg of the club's bar put right (2026-12-30), waiting for feedback; before it the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
+**Latest:** Moon Caps became Wisecaps, a whole new trip (2026-12-30), waiting for feedback; before it the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 
 **Open (offered, undecided; do not build without a word):**
-- wand for the hourglass's final turn, the floating candles and the record player's needle · foods for the kitchen cabinet ("forget about foods for now") · Moon Caps in the main room (ideas given)
+- wand for the hourglass's final turn, the floating candles and the record player's needle · foods for the kitchen cabinet ("forget about foods for now")
 - plainer mirror picture, render scale setting, cheaper indirect light
 - a gentle buzz from sitting in the full dome · seeing oneself from outside while dancing · a soft stone echo with Godot's own reverb
 - website: a domain, whether the game is free, the least graphics card, an installer
@@ -43,7 +43,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 - *Website:* smoke that follows the mouse, a lute, a picture book
 - *Addons:* looked into on 2026-12-27, none needed (Debug Draw 3D, Phantom Camera, Terrain3D, Steam Audio, voice chat)
 
-**The club of the mice is a secret,** in patch notes, on the website and everywhere else; the whale is hinted at most. The user plays on Max Beauty.
+**The club of the mice, the odd cap and the great tree are secrets,** in patch notes, on the website and everywhere else; the whale is hinted at most. The user plays on Max Beauty.
 
 ## Commands
 Engine: `F:\Godot\Godot_v4.8-stable_win64_console.exe`, or whatever `dev/local.sh` says on this computer
@@ -120,7 +120,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Hot tub | On an open round terrace west of the balcony, wood-fired, warm from the start; one walks around in it and sits only in marked places; no feet shown; stove by wand; pipe, beer and rod work in it |
 | Aquarium | Glass globe on a brass stand where the trapdoor was; fish pretty and natural with a hint of personality, never funny characters with expressive faces |
 | Club | A secret of the mice, reached only while small; the bouncer refuses nobody; beer, joints and pipe at its bar; no strobe |
-| Mirror | Standing by the orb with hat and cloak; always as large as the player, also on Moon Caps; E gives a line, no menus; dry insults, one line in four |
+| Mirror | Standing by the orb with hat and cloak; always as large as the player, also when small; E gives a line, no menus; dry insults, one line in four |
 | Wizard's body | Slim, long face, huge amber eyes, full white beard, thin limbs; four robes (never checkered); smooth, not faceted; touches whatever he sits on |
 | Mirror's cost | Only subtle losses; nothing drawn while it cannot be seen |
 | Newer models | Smooth and rounded, painted; hourglass in celestial brass with sun and moon |
@@ -132,7 +132,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | Train | On the high shelf and the mantel, through a book and real holes in the wall, station at the small house; small wizards ride it, large ones only give the signal |
 | Dome | Soap film over the tub; keeps all smoke as glowing haze in its colors; popped, it rolls into the valley |
 | High shelf | A town of mice along the railway, funny book titles |
-| Moon Caps | As small as whoever lives behind the small door |
+| Wisecaps | This game's psilocybin, at normal size: surfaces live, the room goes back to forest and answers; no giggles, no big thoughts, no faces; small only by the odd cap beside the neighbor's house, a secret like the great tree |
 | Passers-by | Dragon by day, far away; witch by night, of normal size and closer; every 3 to 8 minutes |
 | Skull voice | `hollow` |
 | Chessboard | Played only in company, by two on the cushions; getting up interrupts it; gone when the host is alone; hold the click on the king to give up; no clock, score or offered draws |

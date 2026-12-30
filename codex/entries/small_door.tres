@@ -8,6 +8,6 @@ id = &"small_door"
 chapter = 1
 order = 15
 title = "The Neighbor"
-riddle = "Under the shelf there is a door for somebody. Become somebody."
+riddle = "Under the shelf there is a door for somebody small. What grows beside it is not always there."
 text = "Very small, very polite, and has been keeping a list. The Wizard has promised to stomp less."
 trigger = &"small_door"

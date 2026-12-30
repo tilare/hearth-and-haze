@@ -2,8 +2,9 @@ extends Node
 ## Runs one trip at a time: it builds up, peaks and fades into an afterglow.
 ## Everything that shows a trip reads Trips.amount() with the name of an effect.
 ##
-## Effects: shrink, fungi, cosmos, stardust, breathing, faces, humming, geometry, trails, flow,
+## Effects: alive (surfaces drift and grow patterns), vivid, depth, grove (the room goes back to forest), cosmos, stardust, breathing, faces, humming, geometry, trails, flow,
 ##   ripples, color_shift, warp, softness, sway, echo, warble, breakthrough, halo, swell, warmth.
+## `shrink` belongs to no trip: it follows `small`, whatever the trip and however weak it is set.
 
 enum Stage { NONE, BUILD, PEAK, AFTERGLOW, SOBERING }
 
@@ -21,7 +22,12 @@ const MOST_BEHIND: float = 0.15
 ## The parts of a wave (TripData.wave_rest) in which it rises and falls.
 const WAVE_RISE: float = 0.32
 const WAVE_FALL: float = 0.45
-const KEPT_LINE: String = "The Moon Caps are done. Your size is being kept for you at the door."
+## How long the bite of the odd mushroom takes, and when in the afterglow it stops working.
+const SHRINK_SECONDS: float = 3.0
+const GROWS_AT: float = 0.4
+## The trip on which one can become small.
+const SHRINKING: StringName = &"wisecaps"
+const KEPT_LINE: String = "The Wisecaps are done. Your size is being kept for you at the door."
 ## Effects that shaders read as global uniforms called trip_<name>.
 const SHADER_EFFECTS: Array[StringName] = [&"cosmos", &"breathing", &"geometry", &"flow", &"ripples"]
 
@@ -35,6 +41,13 @@ var afterglow: float = 0.0
 var wave: float = 0.0
 ## Where a trip taken together leads, as Breakthrough.make_plan() has it. Empty when alone.
 var shared_plan: Dictionary = {}
+## The player ate the odd mushroom (trips/odd_cap.gd) and is small until eating of it again, or
+## until the trip wears off.
+var small: bool = false:
+	set(value):
+		if small != value:
+			small = value
+			Codex.set_state(&"small", value)
 ## Somebody small is where they have to stay small, whatever happens to the trip: in the small
 ## house and the club. Set by props/mouse_club.gd.
 var keep_small: bool = false:
@@ -55,6 +68,7 @@ var _wave_to: float = 0.0
 var _wave_due: float = INF
 var _fade_from: float = 0.0
 var _glow_from: float = 0.0
+var _shrunk: float = 0.0
 var _lines_said: int = 0
 var _peak_reached: float = 0.0
 ## When a trip that several share began, in milliseconds, or 0. A computer that hangs for a
@@ -81,6 +95,7 @@ func _process(delta: float) -> void:
 	if stage == Stage.NONE:
 		return
 	_elapsed += delta
+	_shrunk = move_toward(_shrunk, 1.0 if small else 0.0, delta / SHRINK_SECONDS)
 	_keep_together()
 	match stage:
 		Stage.BUILD:
@@ -104,6 +119,8 @@ func _process(delta: float) -> void:
 			var along: float = _elapsed / current.afterglow_seconds
 			strength = _fade_from * (1.0 - smoothstep(0.0, 0.7, along))
 			wave = minf(wave, strength)
+			if is_growing_back():
+				small = false
 			afterglow = smoothstep(0.0, 0.4, along) * (1.0 - smoothstep(0.75, 1.0, along))
 			if along >= 1.0:
 				_finish()
@@ -125,8 +142,8 @@ func is_active() -> bool:
 
 ## Strength of one effect right now, from 0 to 1, including the player's setting.
 func amount(effect: StringName) -> float:
-	if keep_small and effect == &"shrink":
-		return 1.0
+	if effect == &"shrink":
+		return 1.0 if keep_small else _shrunk
 	if not current:
 		return 0.0
 	var peak: float = current.effects.get(effect, 0.0)
@@ -146,6 +163,25 @@ func islands() -> float:
 		return 0.0
 	var along: float = peak_progress()
 	return smoothstep(ISLANDS_COME.x, ISLANDS_COME.y, along) * (1.0 - smoothstep(ISLANDS_GO.x, ISLANDS_GO.y, along)) * opened()
+
+
+## How far the room has gone back to forest. It grows once and stays, however the waves go.
+func grown() -> float:
+	if not current or not current.effects.has(&"grove"):
+		return 0.0
+	var full: float = current.wave_rest if current.wave_rest > 0.0 else 1.0
+	return minf(strength / full, 1.0) * minf(Settings.trip_intensity, 1.0)
+
+
+## So late in the trip that nobody can be small any more.
+func is_growing_back() -> bool:
+	return stage == Stage.AFTERGLOW and _elapsed >= current.afterglow_seconds * GROWS_AT
+
+
+## Debug and F1: small at once, on a trip that allows it.
+func make_small() -> void:
+	small = true
+	_shrunk = 1.0
 
 
 ## Whether this trip was begun together with others.
@@ -218,8 +254,9 @@ func _replace() -> void:
 	strength = 0.0
 	current = null
 	Events.trip_ended.emit(ended)
-	if keep_small and ended.effects.has(&"shrink"):
+	if keep_small and ended.id == SHRINKING:
 		_held_line = ended.end_line
+	_grow_back()
 
 
 ## Something nice happened: the next wave comes now, or as soon as the last one is long enough ago.
@@ -274,7 +311,14 @@ func start_over() -> void:
 	current = null
 	_held_line = ""
 	keep_small = false
+	_grow_back()
 	_update_shaders()
+
+
+## The size follows by itself, at the pace of player/player.gd.
+func _grow_back() -> void:
+	small = false
+	_shrunk = 0.0
 
 
 ## Debug: jumps to the end of the current stage.
@@ -299,6 +343,7 @@ func _on_sober_requested() -> void:
 	if stage == Stage.NONE or stage == Stage.SOBERING or outlasts_bell():
 		return
 	_glow_from = afterglow
+	small = false
 	_enter(Stage.SOBERING)
 
 
@@ -312,7 +357,8 @@ func _finish() -> void:
 	current = null
 	_update_shaders()
 	Events.trip_ended.emit(ended)
-	if keep_small and ended.effects.has(&"shrink"):
+	_grow_back()
+	if keep_small and ended.id == SHRINKING:
 		_held_line = ended.end_line
 		Events.remarked.emit(KEPT_LINE)
 		Events.happened.emit(&"size_kept")

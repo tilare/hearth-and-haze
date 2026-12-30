@@ -175,7 +175,7 @@ func t_train() -> void:
 	# somebody on the rails
 	t.perform(&"leave", [], false); t.stretch = 0; t.along = t.holes[0].x - .1; t.speed = .3; var on: Vector3 = RailCarAt(t, 0, t.holes[0].x + .45); pl.global_position = V3(on.x, .02, on.z); await secs(3); ok(t.speed < .01 and said.slice(-4).any(func(x): return "watch" in x or "line" in x), "it stops for you: " + said[-1]); var stood: float = t.along; await secs(1); ok(absf(t.along-stood) < .001, "and stands"); pl.global_position = V3(0,.02,1); await secs(2); ok(t.speed > .1, "and goes on")
 	# tiny: aboard, once around, and off
-	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); ok(pl.size < .1, "tiny"); t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t.speed = 0; t._pause = 50; await secs(.2)
+	T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); ok(pl.size < .1, "tiny"); t.stage = 0; t.stretch = 0; t.along = t._stop_at(); t.speed = 0; t._pause = 50; await secs(.2)
 	ok(t.seats.all(func(s): return s.interactable.enabled), "four seats"); t.seats[1].interactable.interact(); await secs(2); ok(pl.state == 2 and t.is_aboard() and &"train_boarded" in seen, "aboard"); ok(t.stage == 0 and t._pause < 5.0, "it will leave soon"); await secs(4.5); ok(t.stage == 1, "off we go")
 	var off := 0.0; var jump := 0.0; var y0: float = pl._head.global_rotation.y; var cellars := 0
 	while t.stage == 1 and off < 200.0:
@@ -196,7 +196,7 @@ func by(id: String): return T.all.filter(func(x): return str(x.id) == id)[0]
 func RailCarAt(t, k: int, a: float) -> Vector3: return t.stretches[k][int(a*100)]
 # Nobody slips through a gap when tiny: walks from the middle of balcony, terrace and room in every direction.
 func t_slip() -> void:
-	T.begin(by("moon_caps")); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); main.find_child("TeaMood", true, false).set_process(false); pl.haste = 3.3; Input.action_press("move_forward"); Input.action_press("hurry"); Engine.time_scale = 1.0
+	T.begin(by("wisecaps")); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.5); main.find_child("TeaMood", true, false).set_process(false); pl.haste = 3.3; Input.action_press("move_forward"); Input.action_press("hurry"); Engine.time_scale = 1.0
 	for s in [["balcony", V3(0,.05,-7.4)], ["east", V3(1.9,.05,-7.6)], ["terrace", V3(-4.7,.05,-5.7)], ["steps", V3(-3.2,.05,-7.4)], ["room", V3(0,.05,0)], ["south", V3(-.5,.05,3.0)], ["west", V3(-3.6,.05,-.6)]]:
 		var bad := []
 		for d in range(0, 360, 20):
@@ -397,14 +397,14 @@ func t_house() -> void:
 func t_smaller() -> void:
 	var seen := []; root.get_node("Codex").moment_passed.connect(func(m): seen.append(str(m))); var words := []; E.remarked.connect(func(w): words.append(w))
 	var d = N("SmallDoor"); var s = d._home.get_node("SmallerDoor"); await secs(.3); ok(not s._interactable.enabled, "not from the tower")
-	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); d.perform(&"open", [], false); await secs(1.2); pl.global_position = d.to_global(V3(.045,.012,-.36)); await secs(.6)
+	T.begin(T.all.filter(func(x): return str(x.id) == "wisecaps")[0]); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); d.perform(&"open", [], false); await secs(1.2); pl.global_position = d.to_global(V3(.045,.012,-.36)); await secs(.6)
 	ok(d.is_mine_inside() and s._interactable.enabled and not s._wizard.visible, "in front of an even smaller door"); s._interactable.interact(); await secs(.3); ok(not s._interactable.enabled, "one knock at a time"); await secs(2.6)
 	ok(s._is_open and s._wizard.visible and words[-1] in s.KNOCKS and "smaller_door" in seen, "somebody answers"); ok(s._wizard.position.distance_to(s.OUTSIDE) < .01, "out on the step %s" % s._wizard.position); ok(s._motion.look.y < -.2, "looks up %s" % s._motion.look)
 	s._interactable.interact(); await secs(.2); ok(words[-1] in s.TALKS, "and has opinions"); await secs(s.PATIENCE + 3.0); ok(not s._is_open and not s._wizard.visible and absf(s._door.rotation.y) < .01, "in again, door shut")
 	s.take_state({"open": true}); await secs(.2); ok(s._wizard.visible and s._interactable.prompt == s.PROMPT_OPEN, "open for whoever comes late")
 # Tiny and close: the small door, large furniture one stands inside the shape of, and other tiny wizards.
 func t_closeby() -> void:
-	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); ok(pl.size < .1, "small"); var X = pl.get_node("Head/Camera/Interactor"); var h = pl.get_node("Head"); pl.set_physics_process(false)
+	T.begin(T.all.filter(func(x): return str(x.id) == "wisecaps")[0]); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.4); ok(pl.size < .1, "small"); var X = pl.get_node("Head/Camera/Interactor"); var h = pl.get_node("Head"); pl.set_physics_process(false)
 	var face := func(at: Vector3, to: Vector3) -> void: pl.global_position = at; pl.reset_physics_interpolation(); h.look_at(Vector3(to.x, h.global_position.y, to.z)); await secs(.2)
 	var name_of := func() -> String: return str(X.focused.id) if X.focused else "nothing"
 	var d = N("SmallDoor")

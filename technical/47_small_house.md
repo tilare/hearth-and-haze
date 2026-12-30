@@ -11,7 +11,7 @@
 - **The even smaller door** under the stairs (`props/smaller_door.gd`, `SmallerDoor`, id `smaller_door`): a knock, and a wizard at .19 of the neighbor's size steps out, talks, and goes in again after 9 s without a word. Usable only from inside the house (`SmallDoor.is_mine_inside()`), shared (`call`), moment `smaller_door`.
 - **Who lives there** is a `WizardFigure` at .09 with a `WizardMotion`, in the coat, red, with a red beard (`CLOTHES`). They look at whoever is nearest, greet on the doorstep, step aside for whoever comes in (`WAITS`, `GREETS`, `ASIDE`) and complain about the noise when spoken to (id `small_neighbor`).
 - Everything behind the door, light included, is hidden and stands still while it is shut, so it costs nothing.
-- With enough Moon Caps the door opens (moment `small_door`) and stays open while anybody small is about, to everybody else only by a crack. It is shared (41), or visitors would walk through a shut door.
+- To whoever is small (the odd cap beside the house, 9) the door opens (moment `small_door`) and stays open while anybody small is about, to everybody else only by a crack. It is shared (41), or visitors would walk through a shut door.
 - Upstairs is drawn only while somebody is in there: a landing, the bouncer, and a curtain. What comes behind it: 51.
 - Tests: `house` and `smaller` in `dev/test15.gd`. Pictures: `bash dev/sn78.sh [time] [home78 near78 tiny78]` into `dev/a.jpg` (rooms), `dev/b.jpg` (close up) and `dev/c.jpg` (the even smaller door); with `SHOT=shot62` `house62 <time>`.
 - Cost inside (`dev/perf78.gd`, 2026-12-28, 2560x1440): at most 14.1 ms a frame on Max Beauty and 9.2 on High, against 13.6 and 9.1 across the room.

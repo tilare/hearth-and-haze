@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"eyes_closed"
+chapter = 2
+order = 11
+note_of = &"wisecaps"
+text = "Shut both eyes to rest them. It was busier in there than out here."
+trigger = &"eyes_closed"

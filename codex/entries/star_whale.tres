@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"star_whale"
 chapter = 2
-order = 10
+order = 13
 note_of = &"star_tincture"
 text = "Something very large went over the tower, singing. It looked down. We looked up. Nobody was in a hurry."
 trigger = &"star_whale"

@@ -9,7 +9,9 @@
 | Smoke ring | Unlocks by place and target, skull's score, the cat's hunt, codex |
 | Music | Colored notes out of the horn during a trip, a cat spot, codex |
 | Melody | Fire, candles, raven, toad, cat or time, see 13 |
-| Moon Caps | Player tiny, small door opens (and with it the way to a club, see 51), reach through edges, seats on the train, see 44 |
+| Wisecaps | Walls, floor and things swell and grow patterns, more where one stares; moss, ferns, mushrooms, glowing threads; air slows down; the great tree; eyes close when sitting still |
+| Steps, lute, crystals, records on Wisecaps | Waves of light through threads and plants, notes come back, all of it sways |
+| Odd cap (only on Wisecaps) | Player tiny or large again; while tiny the small door opens (and with it the way to a club, see 51), reach through edges, seats on the train, see 44 |
 | The signal at the small house | The train leaves, or hurries home, see 44 |
 | Star Tincture | One sky everywhere, tower and balcony cut open, river and tub full of stars, stardust falls, smoke is a nebula, the land breaks into islands, a whale; only in one's own eyes, see 9 |
 | Time | The orrery turns, see 4 |

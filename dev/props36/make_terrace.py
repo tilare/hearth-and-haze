@@ -99,22 +99,6 @@ def duck():
     for s in(-1,1): D.put('ink',ball(.0058,(1,1.15,.8),14,10),(s*.0150,.097,-.0575)); D.put('cream',ball(.0017),(s*.0150+.002,.0995,-.0620))
     D.put('plum',lathe([(0,.0),(.044,.0),(.047,.003),(.043,.006),(.028,.008),(.025,.020),(.018,.040),(.010,.058),(.003,.072),(0,.074)],30,30,lambda q,g:q+np.stack([.012*sm(.03,.075,q[:,1]),0*g,.010*sm(.03,.075,q[:,1])],1)),(0,.113,-.026),(-6,0,4)); D.put('amber',hoop(.0275,.0032,28,1.3),(0,.123,-.026),(-6,0,4)); 
     place('props/hot_tub','Visual/Duck/Model','tub_duck')
-def fungi():
-    # one mushroom of height 1 per color and shape; dev/fungi39.py says where they stand
-    forms={'a':(.34,.24,.050,.02),'b':(.27,.34,.042,-.04),'c':(.40,.17,.060,.03)}
-    for k,(w,h,st,lean) in forms.items():
-        stem=[(st*1.5,0),(st*1.35,.05),(st*1.0,.18),(st*.86,.45),(st*.80,.72),(st*.95,.82)]; bow=lambda q,g,l=lean:q+np.stack([l*np.sin(q[:,1]*3.1)*1.6,0*g,l*.6*np.sin(q[:,1]*4.5)],1)
-        cap=[(0,.80+h*.10),(w*.5,.80+h*.03),(w*.90,.785),(w*1.0,.80),(w*.97,.80+h*.18),(w*.80,.80+h*.55),(w*.48,.80+h*.86),(w*.18,.80+h*.98),(0,.80+h)]
-        def wob(q,g,s=len(k)+ord(k)): return q*np.stack([1+.035*np.sin(g*3+s),1+0*g,1+.035*np.sin(g*2+s)],1)+np.stack([0*g,.012*np.sin(g*3+s)*np.hypot(q[:,0],q[:,2])/w,0*g],1)
-        for m in('teal','violet','rose'):
-            F=Hero('fungus_%s_%s'%(k,m),group='f_'+k+m,seen=False); F.put('bone',lathe(stem,22,16,bow),tint=lambda p:np.outer(.72+.34*sm(0,.5,p[:,1]),(1,.98,.94)))
-            F.put('bone',lathe([(st*.9,.655),(st*1.9,.640),(st*2.0,.632),(st*1.7,.628),(st*.85,.645)],10,20,wob),tint=(1.05,1,.95))
-            def gill(p,w=w): g=np.arctan2(p[:,0],p[:,2]); r=np.hypot(p[:,0],p[:,2])/w; low=sm(.835,.80,p[:,1])*(r<.97); return np.outer((.72+.55*sm(.2,1.0,r)*0+.38*sm(.80,.80+h,p[:,1])),(1,1,1))*(1-low[:,None]*(.18+.22*np.sin(g*34)[:,None]))
-            F.put('fungus_'+m,lathe(cap,34,34,wob),tint=gill)
-            rr=np.random.default_rng(ord(k)); 
-            for i in range(9):
-                a=i*2.4+rr.uniform(0,.5); u=rr.uniform(.22,.86); x=u*w; prof=spline([(q[0],q[1]) for q in cap[3:]][::-1],40); j=int(np.argmin(np.abs(prof[:,0]-x))); y=prof[j,1]; s=rr.uniform(.030,.055)*(1.2-.5*u); d=prof[min(j+2,40)]-prof[max(j-2,0)]; tilt=math.degrees(math.atan2(-d[1],d[0]))
-                F.put('cream',ball(s,(1,.42,1),14,8),(math.sin(a)*x,y,math.cos(a)*x),rot(0,math.degrees(a),0)@rot(tilt,0,0))
 def bubble_ring():
     # a ring on a curly stem, in a dish of suds, on the rim of the tub; the film in it is in props/tub_dome.tscn
     T=Hero('bubble_ring'); T.put('brass',lathe([(0,0),(.058,0),(.066,.004),(.070,.012),(.066,.021),(.058,.020),(.052,.012),(0,.010)],30,44),tint=tone(.05))
@@ -126,5 +110,5 @@ def bubble_ring():
     # a moon on top, two leaves where the stem meets the ring
     T.put('brass',plate(crescent(.017),.005,.0014),(-.002,.266,-.0025),(0,0,-20)); T.put('brass',ball(.0062,(1,1,1),14,10),(0,.250,0))
     for s in(-1,1): T.put('brass',rope([(0,.094,0),(s*.022,.090,0),(s*.040,.099,0),(s*.047,.113,0)],lambda t:.0050*(1-t)+.0012,16))
-tub(); duck(); fungi(); bubble_ring()
+tub(); duck(); bubble_ring()
 finish('terrace')

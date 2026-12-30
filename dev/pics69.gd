@@ -9,7 +9,7 @@ const T := {
 	"cat_petted": ["props/cat.tscn", "Visual", 25, 14, "", ""], "toad": ["props/toad.tscn", "Visual", 20, 10, "", ""], "skull": ["props/skull.tscn", "Visual/Head", -20, 8, "", ""], "ravens_post": ["props/raven_perch.tscn", "Raven/Model", 35, 8, "", ""],
 	"egg": ["props/mysterious_egg.tscn", "Visual", 20, 22, "", ""], "first_fish": ["fishing/models/goldfish.tscn", ".", 60, 5, "", ""], "saw_dragon": ["climate/passers_by.tscn", "Dragon", 205, 38, "", ""], "saw_witch": ["climate/passers_by.tscn", "Witch", 250, 5, "", ""],
 	"small_door": ["props/small_door.tscn", "Visual/SmallWizard", 15, 5, "", ""],
-	"beer": ["items/tankard.tscn", ".", 40, 24, "Hand", "beer"], "tea": ["items/teacup.tscn", ".", 35, 28, "Hand", "tea"], "moon_caps": ["props/apothecary_table.tscn", "Visual/MoonCaps", 15, 20, "", ""], "star_tincture": ["props/star_tincture.tscn", ".", 10, 8, "", ""],
+	"beer": ["items/tankard.tscn", ".", 40, 24, "Hand", "beer"], "tea": ["items/teacup.tscn", ".", 35, 28, "Hand", "tea"], "wisecaps": ["props/apothecary_table.tscn", "Visual/Wisecaps", 15, 20, "", ""], "star_tincture": ["props/star_tincture.tscn", ".", 10, 8, "", ""],
 	"prism_tabs": ["props/apothecary_table.tscn", "Visual/TabTin", 25, 35, "", ""], "toad_venom": ["props/apothecary_table.tscn", "Visual/VenomVial", 20, 10, "", ""], "sobered": ["props/brass_bell.tscn", "Visual", 30, 5, "", ""],
 	"orb": ["props/orb_alcove.tscn", "Visual/Part,Visual/Orb", 0, 6, "", ""], "in_bloom": ["props/moody_plant.tscn", "Visual", 20, 14, "", "bloom"],
 	"watcher": ["stars/watcher.tscn", ".", 12, 6, "", "", 7.2, 5.6],

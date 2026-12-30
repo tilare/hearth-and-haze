@@ -40,7 +40,7 @@ const PAUSE_LEAST: float = 9.0
 ## A small wizard this close to the station is waited for.
 const WAITS_WITHIN: float = 1.4
 const WAITS_AT_MOST: float = 60.0
-## From here on somebody counts as small enough: how much of the caps, and how tall the eyes.
+## From here on somebody counts as small enough: how much has shrunk, and how tall the eyes.
 const SMALL_ENOUGH: float = 0.75
 const SMALL_EYES: float = 0.45
 ## Whoever stands on the rails this far ahead stops the train.
@@ -66,7 +66,7 @@ const LINES_BLOCKED: Array[String] = [
 ]
 const TOO_LARGE: String = "This would end badly for the coach. Perhaps somebody the size of a mouse."
 const NOT_NOW: String = "The driver shakes a very small head. Nobody gets off before the station."
-const NOT_WHILE_GROWN: String = "The caps are wearing off. On the train this has to wait: there are rules. You will grow at the station."
+const NOT_WHILE_GROWN: String = "The Wisecaps are wearing off. On the train this has to wait: there are rules. You will grow at the station."
 const END_OF_LINE: String = "End of the line for passengers of that size."
 
 ## One row of points for every stretch, a centimeter apart.

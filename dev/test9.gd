@@ -73,7 +73,7 @@ func t_stars() -> void:
 func t_door() -> void:
 	var d = N("SmallDoor"); await look(Vector3(-4.0,0,-.7), d.global_position + Vector3.UP*.15); await secs(.2); ok(pl.get_node("Head/Camera/Interactor").focused == d.get_node("Interactable"), "door in reach")
 	for i in 3: use("SmallDoor"); await secs(4)
-	ok("reasonable size" in said[-1] and not "small_door" in notes, "third knock tells: " + said[-1]); T.begin(by("moon_caps")); T._elapsed = 49.5; await secs(4); T._elapsed = 60.0; ok(T.amount(&"shrink") > .45, "tiny"); use("SmallDoor"); await secs(3.6); ok("small_door" in notes and absf(d._door.rotation.y) > 1.5 and d._wizard.visible, "received: " + said[-1]); await secs(11); ok(absf(d._door.rotation.y) < .02 and d.get_node("Interactable").enabled, "closes again"); E.sober_requested.emit(); await secs(3)
+	ok("reasonable size" in said[-1] and not "small_door" in notes, "third knock tells: " + said[-1]); T.begin(by("wisecaps")); T.make_small(); T._elapsed = 49.5; await secs(4); T._elapsed = 60.0; ok(T.amount(&"shrink") > .45, "tiny"); use("SmallDoor"); await secs(3.6); ok("small_door" in notes and absf(d._door.rotation.y) > 1.5 and d._wizard.visible, "received: " + said[-1]); await secs(11); ok(absf(d._door.rotation.y) < .02 and d.get_node("Interactable").enabled, "closes again"); E.sober_requested.emit(); await secs(3)
 
 func t_skeep1() -> void:
 	var d = main.get_node("StarDome"); Pr.discover("sky/the_idle_king"); d.chart.toggle(40, 45); d.chart.toggle(45, 50); N("Telescope")._turn_to(Vector2(.5,.6)); N("SmallDoor")._visits = 2; await secs(.2); Pr.save(); ok(FileAccess.file_exists("user://progress.cfg"), "saved")

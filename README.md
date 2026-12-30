@@ -47,7 +47,7 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   <tr>
     <td width="50%">
       <h3>Potions, mushrooms and stranger things</h3>
-      Star Tincture takes the roof away and lets the valley drift apart among the stars. Moon Caps shrink you to the size of a mouse.
+      Star Tincture takes the roof away and lets the valley drift apart among the stars. Wisecaps wake the forest your floorboards came from, and everything you look at for long enough begins to move.
     </td>
     <td width="50%"><img src="docs/trip_stars.jpg" alt="The ceiling has opened to a night sky with a ringed planet"></td>
   </tr>
@@ -101,12 +101,12 @@ You are The Wizard. You live high above a valley, in a round room with a fire, a
   <tr>
     <td width="33%"><img src="docs/toad.jpg" alt="The toad on its hat, watched by the skull"></td>
     <td width="33%"><img src="docs/jar.jpg" alt="A small world with a tower, inside a jar"></td>
-    <td width="33%"><img src="docs/trip_mushrooms.jpg" alt="The room seen by somebody very small, among glowing mushrooms"></td>
+    <td width="33%"><img src="docs/trip_mushrooms.jpg" alt="The room gone back to forest, with moss, ferns and mushrooms"></td>
   </tr>
   <tr>
     <td align="center"><sub>The toad. Do not ask about its past</sub></td>
     <td align="center"><sub>Somebody in there taps back</sub></td>
-    <td align="center"><sub>The armchair, after a few Moon Caps</sub></td>
+    <td align="center"><sub>The room, after a few Wisecaps</sub></td>
   </tr>
 </table>
 

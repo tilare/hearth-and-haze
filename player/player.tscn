@@ -39,6 +39,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/clap_6.wav" id="clap_68_6"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/clap_7.wav" id="clap_68_7"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/clap_8.wav" id="clap_68_8"]
+[ext_resource type="Script" path="res://trips/closed_eyes.gd" id="eyes_102"]
+[ext_resource type="Shader" path="res://trips/closed_eyes.gdshader" id="eyes_102s"]
 
 [sub_resource type="AudioStreamRandomizer" id="claps_67"]
 random_pitch = 1.04
@@ -190,6 +192,9 @@ radius = 0.007
 height = 0.014
 radial_segments = 16
 rings = 9
+
+[sub_resource type="ShaderMaterial" id="eyes_102m"]
+shader = ExtResource("eyes_102s")
 
 [node name="Player" type="CharacterBody3D" unique_id=1086011426]
 collision_layer = 4
@@ -347,6 +352,17 @@ text = "Nothing is separate. This explains the socks."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="ClosedEyes" type="ColorRect" parent="Elsewhere" node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+visible = false
+material = SubResource("eyes_102m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("eyes_102")
+player = NodePath("../..")
 
 [node name="TeaMood" type="CanvasLayer" parent="." unique_id=846725592 node_paths=PackedStringArray("player")]
 layer = 0

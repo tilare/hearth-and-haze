@@ -159,7 +159,7 @@ func portal39(a) -> void:
 	await secs(.1); await snap("po_out"+n); await secs(3.0); Input.action_release("use_item"); await secs(.6); await snap("po_show"+n); Input.action_press("use_item"); await secs(.4); Input.action_release("use_item"); await snap("po_throw"+n); await secs(.8); await snap("po_gone"+n); await secs(1.6); await snap("po_shut"+n)
 	cam33(V(.3,1.62,-2.5),V(1.2,1.2,-9),70); r._cast() if r.has_method("_cast") else null; await secs(2.5); await snap("po_room"+n)
 func fungi39(_a) -> void:
-	await sky("day","clear"); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "moon_caps")[0]); T._elapsed = 60.0; await secs(4.0)
+	await sky("day","clear"); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "wisecaps")[0]); T.make_small(); T._elapsed = 60.0; await secs(4.0)
 	for q in [["room1",V(0,1.7,-1.5),V(4,.4,3)],["room2",V(0,1.7,1.5),V(-4,.3,-3)],["room3",V(-.5,1.7,-.5),V(4.5,.5,-3)],["room4",V(.5,1.7,-.5),V(-3,.3,4.2)],["beams",V(0,1.6,1.0),V(-3,4.4,-4)],["mantel",V(3.0,1.8,.2),V(5,1.6,.3)],["hourglass",V(-1.2,1.62,-3.0),V(-1.9,.8,-4.5)],["kitchen",V(-3.3,1.62,1.6),V(-5.2,.9,1.0)],["jar",V(1.2,1.62,-3.2),V(2.35,.9,-4.4)],["mirror",V(-1.2,1.62,2.7),V(-2.1,1.0,4.5)],["doorout",V(-5.0,.16,-.66),V(0,.35,-.1)],["doorin",V(-2.6,.5,-.5),V(-5.4,.25,-.7)],["plant",V(-2.9,1.5,-1.4),V(-4.5,.4,-2.4)],["wardrobe",V(.4,1.62,2.6),V(.9,.8,5)]]:
 		cam33(q[1],q[2],70); await secs(.35); await snap("fu_"+q[0])
 # menuview41 <time>: the main menu's view without its words, for the launcher (launcher/pictures/). SIZE=1920x1080

@@ -43,7 +43,7 @@ func mirtalk(_a) -> void:
 	eye(V(.6,1.65,1.2),V(-2.1,1.0,4.4)); await secs(.4); await snap("mir_room"); eye(V(-1.6,1.65,1.6),V(.9,.5,4.8)); await secs(.4); await snap("mir_crate"); eye(V(-.8,1.65,1.4),V(-2.9,.9,3.8)); await secs(.4); await snap("mir_book2")
 func mirtrip(a) -> void:
 	await sky("sunset","clear"); await secs(.6); stand(V(0,1.6,1.5)); await begin27(a[0], float(a[1])); 
-	if a[0] == "moon_caps": pl.size = .34; stand(V(0,.54,1.2),V(0,1.15,0)); await secs(1.0)
+	if a[0] == "wisecaps": pl.size = .34; stand(V(0,.54,1.2),V(0,1.15,0)); await secs(1.0)
 	await snap("mir_"+a[0]); stand(V(0,1.6*pl.size,.8),V(0,1.6,0)); await secs(.8); await snap("mir_%s2" % a[0])
 func mirbuzz(_a) -> void:
 	await sky("night","clear"); await secs(.6); stand(V(0,1.6,1.1)); pl.get_node("Buzz").levels[&"joint"] = .8; pl.get_node("Buzz").levels[&"beer"] = .6; await secs(3); await snap("mir_buzz")

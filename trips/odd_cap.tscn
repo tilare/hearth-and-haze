@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://trips/odd_cap.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/odd_cap.res" id="2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/odd_bite.wav" id="4"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.075
+
+[node name="OddCap" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("2")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3")
+id = &"odd_cap"
+prompt = "Take a small bite"
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("shape")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4")
+volume_db = -12.0
+max_db = -9.0
+bus = &"Effects"

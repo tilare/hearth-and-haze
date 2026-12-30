@@ -28,8 +28,8 @@ func act(n: String) -> void: var e := InputEventAction.new(); e.action = n; e.pr
 func trip61(a) -> void:
 	await calm("day", "clear"); main.get_node("Hud").hide(); before61(1.0); await secs(.5); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == a[0])[0])
 	for i in int(a[1]): await secs(.3); T.skip_stage()
-	pl.set_physics_process(true); pl.set_process(true); pl.process_mode = Node.PROCESS_MODE_ALWAYS; await secs(9.0 if a[0] == "moon_caps" else (25.0 if a[0] == "toad_venom" else 2.5)); before61(.3 if a[0] == "moon_caps" else 1.0)
-	if a[0] == "moon_caps": pl._head.look_at(V61(V(0,.12,0))); print("SIZE ", pl.size if "size" in pl else pl.scale)
+	pl.set_physics_process(true); pl.set_process(true); pl.process_mode = Node.PROCESS_MODE_ALWAYS; await secs(9.0 if a[0] == "wisecaps" else (25.0 if a[0] == "toad_venom" else 2.5)); before61(.3 if a[0] == "wisecaps" else 1.0)
+	if a[0] == "wisecaps": pl._head.look_at(V61(V(0,.12,0))); print("SIZE ", pl.size if "size" in pl else pl.scale)
 	for i in 3: await secs(.5); await snap("t_%s_%d" % [a[0], i])
 func red61(_a) -> void:
 	await calm("night", "clear"); main.get_node("Hud").hide(); before61(1.0); for i in 5: root.get_node("Events").buzz_added.emit(&"joint", .5)

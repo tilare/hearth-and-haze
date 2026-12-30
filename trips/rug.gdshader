@@ -2,6 +2,7 @@ shader_type spatial;
 // The rug: woven bands, a star of eight petals in the middle, which can turn into water.
 
 #include "res://trips/reality.gdshaderinc"
+#include "res://trips/living.gdshaderinc"
 
 const float RUG_RADIUS = 2.0;
 /// Outer radius of the bands within the rim. The last two have eight petals.
@@ -13,6 +14,7 @@ uniform vec3 color_3 : source_color;
 uniform vec3 color_4 : source_color;
 
 varying vec3 rest;
+varying vec3 still_place;
 
 float swell(vec2 p, float seconds) {
 	return sin(p.x * 3.1 + seconds * 1.1) * 0.4 + sin(p.y * 3.9 - seconds * 0.9 + p.x) * 0.35 + sin((p.x + p.y) * 6.1 + seconds * 1.7) * 0.25;
@@ -29,6 +31,11 @@ float petals(vec2 p, float count, float deep) {
 
 void vertex() {
 	rest = VERTEX;
+	still_place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (trip_alive > 0.0) {
+		// As the floor below it does.
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(living_swell(still_place, TIME) * trip_alive, 0.0)).xyz;
+	}
 	if (trip_flow > 0.0) {
 		vec2 place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 		float inner = 1.0 - smoothstep(RUG_RADIUS * 0.72, RUG_RADIUS * 0.95, length(VERTEX.xz));
@@ -47,6 +54,9 @@ void fragment() {
 	if (trip_flow > 0.0) {
 		// The pattern swims, and comes home when the water does.
 		p += trip_flow * 0.13 * vec2(swell(p * 1.3, TIME * 0.8), swell(p.yx * 1.3 + 3.0, TIME * 0.7));
+	}
+	if (trip_alive > 0.0) {
+		p += trip_alive * 0.05 * vec2(swell(p * 1.7, TIME * 0.5), swell(p.yx * 1.7 + 3.0, TIME * 0.45));
 	}
 	float reach = length(p);
 	float middle = petals(p, 8.0, 0.075);
@@ -77,4 +87,12 @@ void fragment() {
 		ALBEDO = mix(color, deep * 0.55 + color * 0.3, trip_flow * 0.6);
 		EMISSION = deep * trip_flow * (0.05 + 0.16 * crest) + trip_rings(vec3(place.x, 0.1, place.y)) * trip_ripples * 0.42;
 	}
+	if (trip_grove > 0.0) {
+		float height = 0.0;
+		vec3 moss = living_moss_color(still_place, height);
+		// It comes in from the rim and leaves the star free.
+		float mossy = living_moss(still_place, 1.0) * smoothstep(0.75, 1.5, length(rest.xz) + 0.3 * trip_noise(still_place * 3.0));
+		ALBEDO = mix(ALBEDO, moss, mossy);
+	}
+	living_paint(still_place, CAMERA_POSITION_WORLD, 1.0, TIME, ALBEDO, EMISSION);
 }

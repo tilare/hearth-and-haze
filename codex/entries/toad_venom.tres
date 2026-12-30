@@ -6,7 +6,7 @@
 script = ExtResource("1_entry")
 id = &"toad_venom"
 chapter = 2
-order = 12
+order = 15
 title = "Toad Venom"
 riddle = "Earn the regard of the fat philosopher. Accept what is offered. Sit down before it is offered twice."
 text = "The room opened like an eye and I went through it. I was told everything. I wrote it down. The page says: soup."

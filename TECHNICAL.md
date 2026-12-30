@@ -19,7 +19,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/06_player.md` | Walking, being tiny, stairs, wading, keys |
 | `technical/07_held_items.md` | Pipe, joint, tankard, beer, letters, can; anything held |
 | `technical/08_smoke.md` | Smoke shapes, how they are drawn and unlocked |
-| `technical/09_buzz_and_trips.md` | Buzz, all five trips, mushrooms, islands, whale, Toad Venom, Bliss Bombs, the bell |
+| `technical/09_buzz_and_trips.md` | Buzz, all five trips, Wisecaps with forest, odd cap and great tree, islands, whale, Toad Venom, Bliss Bombs, the bell |
 | `technical/10_time_weather_light.md` | Clock, weather, hourglass, sky, rain and snow, candles, fire, frost, haze |
 | `technical/11_balcony.md` | Balcony, its roof, stone and furniture |
 | `technical/12_characters.md` | Speech, skull, toad, raven and its post, cat and petting, plant, watcher |
@@ -44,7 +44,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/33_wardrobe.md` | Clothes, bathing suit |
 | `technical/34_jar_and_egg.md` | Universe in a jar, mysterious egg |
 | `technical/35_passers_by.md` | Dragon and witch |
-| `technical/36_painted_models.md` | Joint, tray, hourglass, Moon Caps |
+| `technical/36_painted_models.md` | Joint, tray, hourglass |
 | `technical/37_art_style.md` | **Before making or changing any model, always:** rules of the look, materials, how models are built |
 | `technical/38_hot_tub_and_terrace.md` | Hot tub, terrace, duck |
 | `technical/39_launcher_and_releases.md` | Launcher, patch notes, releases, pictures and rules of `README.md` |
@@ -72,7 +72,7 @@ Easy to break without having read the right file. The number says where the whol
 - Every prop is personal, shared, or one of each (41). Listeners that ask the shared room for something return if `Party.shown.is_echo`. Whoever polls `Input` asks `Party.in_menu`. Dice are rolled by the host only.
 - A new camera leaves out visual layer 6, and layer 7 if it shows the room to somebody else (5).
 - A new cut in the Shell needs a line in `HOLES` of the plaster (4). What hangs from the roof belongs in the group `overhead` (9).
-- Anything new or moved in the room: compute the places of the mushrooms again (9), test `slip` (6), keep off the rails (44).
+- Anything new or moved in the room: compute the places of the plants of Wisecaps again (9), test `slip` (6), keep off the rails (44).
 - A seat whose shape or `eye` changed is measured again (32); a held thing whose shape or pose changed gets its grip fitted again (32).
 - A new remembered value belongs to the room unless named in `Progress.OWN_KEYS` (17, 41). Slow changes jump to their end on `Events.slow_changes_skipped` (10).
 - No text names a key (40). A new control needs a row in `ui/controls_page.gd` (17).
@@ -125,7 +125,7 @@ A later autoload may use an earlier one in `_ready`, not the other way round.
 - **Held item:** extend `HeldItem`, rest the scene in an `ItemHome`, tune poses in the item's scene.
 - **Remembered value:** see 17; if it belongs to the wizard and not to the room, name it in `Progress.OWN_KEYS` (41). **Slow change:** also listen to `slow_changes_skipped`.
 - **Only a file, no code:** trip mixing old effects (plus a `Dose`), weather, time, record, codex entry, spoken line, letter, trinket (within 8), vision, constellation (plus its codex entry with a picture, 16), sight, catch that goes back or a fish (plus its model), color of clothes (see 33), tea leaf that mixes old effects (plus a tin, see 22).
-- **Anything new or moved in the room:** compute the places of the mushrooms again (9).
+- **Anything new or moved in the room:** compute the places of the plants of Wisecaps again (9).
 - **New page of the Grimoire:** a line in `dev/book69.py`, as a note unless its chapter has fewer than nine pictures; a picture also needs a line in `dev/pics69.gd` (16).
 - **New line for the self-turning book:** a row in `dev/chronicle70.py` (50).
 - **New fish:** a function in `make_fish.py`, a row in `fish_looks.py` and `fish64.py`, a habit if it has one (30).

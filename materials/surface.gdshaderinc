@@ -10,6 +10,12 @@ uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
 global uniform float snow_cover;
 global uniform float wetness;
 #include "res://trips/reality.gdshaderinc"
+#ifdef ALIVE
+#include "res://trips/living.gdshaderinc"
+/// Where it is without the swelling, so that patterns and moss stay with it.
+varying vec3 still_place;
+varying float takes_part;
+#endif
 
 /// Radius of the tower wall. Everything beyond it is outdoors.
 const float TOWER_RADIUS = 5.75;
@@ -160,6 +166,13 @@ void vertex() {
 	// Painted meshes say which way their grain runs; bare ones have it along X.
 	grain = COLOR.a < 0.9 ? TANGENT : vec3(1.0, 0.0, 0.0);
 #endif
+#ifdef ALIVE
+	still_place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	takes_part = living_here(still_place, CAMERA_POSITION_WORLD);
+	if (trip_alive * takes_part > 0.0) {
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(living_swell(still_place, TIME) * trip_alive * takes_part, 0.0)).xyz;
+	}
+#endif
 	if (trip_breathing > 0.0) {
 		vec3 shift = trip_breath((MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz, TIME);
 		VERTEX += (inverse(MODEL_MATRIX) * vec4(shift, 0.0)).xyz;
@@ -195,31 +208,36 @@ void fragment() {
 	vec3 tint = COLOR.a < 0.9 ? max(COLOR.rgb, vec3(0.0)) / MIDDLE : vec3(1.0);
 	float shine = 0.0;
 	float near = 1.0 - smoothstep(MARKS_END * 0.5, MARKS_END, length(VERTEX) / copied);
+#ifdef ALIVE
+	vec3 flowing = living_drift(own_place, trip_alive * takes_part * (stuff == 7 || stuff == 8 ? 0.0 : 1.0), TIME);
+#else
+	vec3 flowing = own_place;
+#endif
 	if (stuff > 0 && (near > 0.0 || stuff == 6 || stuff == 8)) {
 		float mark = 0.0;
 		if (stuff == 1) {
-			mark = wood_marks(own_place, normalize(grain)) * near;
+			mark = wood_marks(flowing, normalize(grain)) * near;
 			shine = -mark * 0.35;
 		} else if (stuff == 2) {
-			mark = blotches(own_place, 9.0) * 0.55 * near;
+			mark = blotches(flowing, 9.0) * 0.55 * near;
 		} else if (stuff == 3) {
-			mark = blotches(own_place, 26.0) * 0.40 * near;
+			mark = blotches(flowing, 26.0) * 0.40 * near;
 			shine = mark * 0.45;
 		} else if (stuff == 4) {
-			mark = blotches(own_place, 34.0) * 0.28 * near;
+			mark = blotches(flowing, 34.0) * 0.28 * near;
 		} else if (stuff == 5) {
-			mark = blotches(own_place, 42.0) * 0.30 * near;
+			mark = blotches(flowing, 42.0) * 0.30 * near;
 		} else if (stuff == 6) {
-			mark = blotches(own_place, 0.06) * 0.40;
+			mark = blotches(flowing, 0.06) * 0.40;
 		} else if (stuff == 11) {
 			// Soft unevenness, a fine grain, and here and there a few small pits.
-			float soft = trip_noise(own_place * 9.0) - 0.5;
-			float rough = trip_noise(own_place * 41.0 + 5.0) - 0.5;
+			float soft = trip_noise(flowing * 9.0) - 0.5;
+			float rough = trip_noise(flowing * 41.0 + 5.0) - 0.5;
 			mark = (soft * 0.27 + rough * 0.18) * near;
 			float close = 1.0 - smoothstep(2.5, 6.0, length(VERTEX) / copied);
 			if (close > 0.0) {
-				float pits = smoothstep(0.66, 0.80, trip_noise(own_place * 71.0 + 11.0)) * smoothstep(-0.05, 0.15, soft);
-				float height = rough * 0.42 + trip_noise(own_place * 160.0) * 0.14 - pits * 0.30;
+				float pits = smoothstep(0.66, 0.80, trip_noise(flowing * 71.0 + 11.0)) * smoothstep(-0.05, 0.15, soft);
+				float height = rough * 0.42 + trip_noise(flowing * 160.0) * 0.14 - pits * 0.30;
 				mark += height * 0.42 * close;
 				NORMAL = roughened(NORMAL, VERTEX, height, 0.0021 * marks * close * copied);
 			}
@@ -227,7 +245,7 @@ void fragment() {
 			vec3 lay = normalize(grain);
 			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX) / copied);
 			float fine = stuff == 9 ? 210.0 : (stuff == 8 ? 420.0 : 300.0);
-			float height = stuff == 10 ? bark(own_place, lay) : (stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine));
+			float height = stuff == 10 ? bark(flowing, lay) : (stuff == 9 ? trip_noise(flowing * fine) : hair(flowing, lay, fine));
 			mark = (height - 0.5) * (stuff == 10 ? 1.05 : (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22))) * close;
 			if (close > 0.0) {
 				// The same strokes catch the light.
@@ -240,7 +258,7 @@ void fragment() {
 				mark += edge * 0.7;
 			} else if (stuff == 8) {
 				// Black feathers are blue and violet seen from the side.
-				vec3 glance = mix(vec3(0.10, 0.16, 0.42), vec3(0.24, 0.10, 0.40), trip_noise(own_place * 22.0));
+				vec3 glance = mix(vec3(0.10, 0.16, 0.42), vec3(0.24, 0.10, 0.40), trip_noise(flowing * 22.0));
 				tint += glance * (0.12 + 0.9 * edge) * marks;
 			}
 			shine = stuff == 9 ? -mark * 0.8 : -mark * 0.3;
@@ -270,6 +288,31 @@ void fragment() {
 	EMISSION = emission * emission_energy;
 #ifdef PAINTED
 	EMISSION *= paint * max(COLOR.a, 0.0);
+#endif
+#ifdef ALIVE
+	if (takes_part > 0.0) {
+		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+		float much = takes_part;
+		float mossy = living_moss(still_place, up) * takes_part;
+#ifdef TINTED
+		// Fur, feathers and skin only shimmer, and nothing grows on whoever is alive.
+		bool living = stuff == 7 || stuff == 8 || stuff == 9;
+		much *= living ? 0.3 : 1.0;
+		mossy *= living ? 0.0 : (stuff == 3 ? 0.55 : 1.0);
+#endif
+		if (mossy > 0.0) {
+			float height = 0.0;
+			vec3 moss = living_moss_color(still_place, height);
+			ALBEDO = mix(ALBEDO, moss, mossy);
+			ROUGHNESS = mix(ROUGHNESS, 1.0, mossy);
+			METALLIC *= 1.0 - mossy;
+			EMISSION *= 1.0 - mossy * 0.8;
+#ifdef TINTED
+			NORMAL = roughened(NORMAL, VERTEX, height * mossy, 0.0065 * (1.0 - smoothstep(3.0, 7.0, length(VERTEX))));
+#endif
+		}
+		living_paint(still_place, CAMERA_POSITION_WORLD, much, TIME, ALBEDO, EMISSION);
+	}
 #endif
 	if (snow_cover + wetness > 0.0) {
 		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

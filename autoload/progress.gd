@@ -44,8 +44,12 @@ func _ready() -> void:
 		if not _read(BACKUP_PATH):
 			_file.clear()
 	for id: String in _file.get_value("progress", "found", PackedStringArray()):
-		# The toad's gift was nectar once.
-		_found[id.replace("toad_nectar", "toad_venom")] = true
+		_found[_renamed(id)] = true
+	if _file.has_section(COUNTS):
+		for key: String in _file.get_section_keys(COUNTS):
+			if _renamed(key) != key:
+				_file.set_value(COUNTS, _renamed(key), _file.get_value(COUNTS, key))
+				_file.erase_section_key(COUNTS, key)
 	var timer: Timer = Timer.new()
 	timer.timeout.connect(save)
 	add_child(timer)
@@ -55,6 +59,11 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PAUSED:
 		save()
+
+
+## What had another name once: the toad's gift was nectar, Wisecaps were Moon Caps.
+func _renamed(id: String) -> String:
+	return id.replace("toad_nectar", "toad_venom").replace("moon_caps", "wisecaps")
 
 
 func has(id: String) -> bool:

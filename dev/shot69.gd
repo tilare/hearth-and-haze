@@ -15,9 +15,9 @@ func fresh69(a) -> void:
 	var Ev = root.get_node("Events")
 	Ev.happened.emit(&"saw:witch"); await secs(1.5); await snap("f69_note"); bk = pl.get_node("Head/Camera/Grimoire"); bk.open()
 	for k in 5: await secs([1.0,.5,.8,1.5,6.0][k]); await snap("f69_%d" % k)
-func odd69(a) -> void:          # odd69 <sit|tiny|mirror>: the book in a seat, on Moon Caps, before the mirror
+func odd69(a) -> void:          # odd69 <sit|tiny|mirror>: the book in a seat, on Wisecaps, before the mirror
 	with_hud = true; await sky("night", "clear"); fill69(1.0)
 	if a[0] == "sit": use("Armchair","Interactable"); await secs(2.5)
-	if a[0] == "tiny": at(V(0,0,1.5), 0, -5); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "moon_caps")[0]); T.skip_stage(); await secs(8.0)
+	if a[0] == "tiny": at(V(0,0,1.5), 0, -5); var T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "wisecaps")[0]); T.make_small(); T.skip_stage(); await secs(8.0)
 	if a[0] == "mirror": N("Mirror"); eye(V(0,1.6,0), V(0,1.6,-1)); stand(V(-1.0,1.6,2.0), N("Mirror").global_position + V(0,1.2,0)); await secs(1)
 	await show69(a, 2); await secs(1.0); await snap("o69_" + a[0])

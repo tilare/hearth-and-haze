@@ -228,16 +228,16 @@ func share(name: String, text: String) -> String: mark(role + name, text); await
 func act(action: String) -> void: var e := InputEventAction.new(); e.action = action; e.pressed = true; root.push_input(e); await process_frame
 func t_trip() -> void:
 	var T = root.get_node("Trips"); var host := role == "host"; var C = P.circle; var remarks: Array = []; root.get_node("Events").remarked.connect(func(x): remarks.append(x))
-	if host: ok(dose(&"moon_caps").interactable.held_prompt == "", "alone there is nobody to offer it to"); await open_up(); await until(func(): return P.members.size() == 2, 25.0); await process_frame
+	if host: ok(dose(&"wisecaps").interactable.held_prompt == "", "alone there is nobody to offer it to"); await open_up(); await until(func(): return P.members.size() == 2, 25.0); await process_frame
 	else: ok(await go_in(), "came in")
-	me().global_position = Vector3(1.2, .02, 3.6) if host else Vector3(-2, .02, -1); await secs(.4); var moon = dose(&"moon_caps"); ok(moon.interactable.held_prompt != "", "may be offered"); var hud = me().owner.get_node("Hud"); await step("in")
+	me().global_position = Vector3(1.2, .02, 3.6) if host else Vector3(-2, .02, -1); await secs(.4); var moon = dose(&"wisecaps"); ok(moon.interactable.held_prompt != "", "may be offered"); var hud = me().owner.get_node("Hud"); await step("in")
 	if host: moon.interactable.hold()
-	await both("offered", func(): return C.trip != null and C.trip.id == &"moon_caps"); ok(("Waiting" in hud._offer.text) if host else ("Hilda offers Moon Caps" in hud._offer.text and "[F]" in hud._offer.text and "[X]" in hud._offer.text), hud._offer.text); await step("read")
+	await both("offered", func(): return C.trip != null and C.trip.id == &"wisecaps"); ok(("Waiting" in hud._offer.text) if host else ("Hilda offers Wisecaps" in hud._offer.text and "[F]" in hud._offer.text and "[X]" in hud._offer.text), hud._offer.text); await step("read")
 	if not host: await act("not_now")
 	await both("declined, nobody takes any", func(): return C.trip == null and hud._offer.text == ""); await secs(1.5); ok(not T.is_active() and (not host or C.NOBODY in remarks), "back where it was"); await step("none")
 	if not host: C.offer(moon.trip)
 	await until(func(): return C.trip != null); await secs(.3); if host: ok(C.answer == 0, "asked"); await act("join_in")
-	await both("both on it", func(): return T.is_active() and T.current.id == &"moon_caps"); await secs(1.0); ok(T.shared_plan.is_empty() and T._together_since > 0, "together")
+	await both("both on it", func(): return T.is_active() and T.current.id == &"wisecaps"); await secs(1.0); ok(T.shared_plan.is_empty() and T._together_since > 0, "together")
 	var other := float(await share("at", str(T.seconds_in() - Time.get_unix_time_from_system()))); ok(absf(other - (T.seconds_in() - Time.get_unix_time_from_system())) < .35, "at the same point, %.2f s apart" % absf(other - (T.seconds_in() - Time.get_unix_time_from_system())))
 	if not host: OS.delay_msec(1500)
 	await secs(.5); other = float(await share("again", str(T.seconds_in() - Time.get_unix_time_from_system()))); ok(absf(other - (T.seconds_in() - Time.get_unix_time_from_system())) < .35, "also after one hung for a moment")
@@ -257,7 +257,7 @@ func t_trip() -> void:
 	T.start_over(); C._left = 1.0; await step("over"); if not host: C.offer(moon.trip)
 	await until(func(): return C.trip != null); await secs(.3); if host: C._left = .5
 	await both("no answer is a no", func(): return C.trip == null); await secs(1.3); ok(not T.is_active(), "nobody was given anything")
-	if not host: C.offer(moon.trip); await secs(.4); ok(C.trip != null, "one more"); mark("offered"); P.leave(); ok(await alone(), "home"); ok(C.trip == null and dose(&"moon_caps").interactable.held_prompt == "", "all as ever"); return
+	if not host: C.offer(moon.trip); await secs(.4); ok(C.trip != null, "one more"); mark("offered"); P.leave(); ok(await alone(), "home"); ok(C.trip == null and dose(&"wisecaps").interactable.held_prompt == "", "all as ever"); return
 	await marked("offered"); ok(await until(func(): return P.members.size() == 1 and C.trip == null), "called off when they left"); await secs(.3); ok(not T.is_active() and moon.interactable.held_prompt == "", "nothing happened")
 # What lives here, the rod, the tub and the magic lantern: the host decides, both see the same.
 # Without a window the mouse is never caught, and the hands would let go at once.
@@ -367,7 +367,7 @@ func t_train() -> void:
 	mark(role + "at", "%d %f" % [t.stretch, t.along]); await marked("hostat"); await marked("v1at"); await secs(.1); var q := FileAccess.get_file_as_string(board + ("v1at" if host else "hostat")).split(" "); ok(int(q[0]) == t.stretch and absf(float(q[1]) - t.along) < .35, "at the same place %s, %d %.2f" % [q, t.stretch, t.along])
 	if host: t.stretch = 5; t.along = 5.9; t.speed = .4
 	await both("it comes home", func(): return t.stage == 0, 40.0); if host: t._pause = 900.0
-	T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); await step("small"); if host: t._pause = 900.0
+	T.begin(T.all.filter(func(x): return str(x.id) == "wisecaps")[0]); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); await step("small"); if host: t._pause = 900.0
 	t.seats[0 if host else 1].interactable.interact(); await both("both aboard", func(): return t.seats.filter(func(s): return s.is_busy()).size() == 2 and t.is_aboard()); await both("off together", func(): return t.stage == 1, 14.0); await secs(5.0)
 	var g = P._guests.values()[0]; var s = t.seats[1 if host else 0]; ok(g.body.state.seat == s, "the other one sits there"); ok(g.body.state.eyes.distance_to(s.eye.global_position) < .01, "right in the seat"); ok(g.body.state.size < .1, "as small")
 	if host: t.stretch = 1; t.along = 6.3
@@ -382,7 +382,7 @@ func t_train() -> void:
 func t_club() -> void:
 	var T = root.get_node("Trips"); var host := role == "host"; if host: await open_up(); await until(func(): return P.members.size() == 2, 25.0)
 	else: ok(await go_in(), "came in")
-	var d = N("SmallDoor"); var c = N("MouseClub"); var g = P._guests.values()[0]; await step("there"); T.begin(T.all.filter(func(x): return str(x.id) == "moon_caps")[0]); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); me().global_position = d.to_global(Vector3(-.09 if host else .01,.012,.24)); await step("small")
+	var d = N("SmallDoor"); var c = N("MouseClub"); var g = P._guests.values()[0]; await step("there"); T.begin(T.all.filter(func(x): return str(x.id) == "wisecaps")[0]); T.make_small(); T.skip_stage(); T.current.peak_seconds = 9999.0; await secs(2.6); me().global_position = d.to_global(Vector3(-.09 if host else .01,.012,.24)); await step("small")
 	if host: d._interactable.interact()
 	await both("the door is open for both", func(): return d._is_open and d._door.rotation.y < -1.5, 14.0); me().global_position = d.to_global(Vector3(.02 if host else .10,.266,-.25)); await both("both upstairs", func(): return d.is_upstairs(me().global_position) and d.is_upstairs(g.body.state.eyes) and d._upstairs.visible); ok(T.keep_small, "kept small")
 	if not host: d._bouncer._interactable.interact()

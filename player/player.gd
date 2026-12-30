@@ -46,7 +46,7 @@ const GROUP: StringName = &"player"
 const STAND_HEIGHT: float = 1.7
 const CROUCH_HEIGHT: float = 1.0
 const EYE_DROP: float = 0.1
-## How small Moon Caps make the player, and how lightly the small fall.
+## How small the odd mushroom of Wisecaps makes the player, and how lightly the small fall.
 ## As small as whoever lives behind the small door.
 const TINY_SIZE: float = 0.09
 ## Everything they do is as small as they are: steps, speed and jumps. Things fall a little faster
@@ -58,8 +58,9 @@ const TINY_JUMP: float = 0.116
 const TINY_STEP_DB: float = -20.0
 const USUAL_STEP_DB: float = -6.0
 const TINY_FOV: float = 13.0
-## This much of the caps is enough to be as small as possible, so that their slow waves do not
-## make anybody grow and shrink.
+## On Wisecaps the view widens by so many degrees, and that comes and goes by so many.
+const DEPTH_FOV: Vector2 = Vector2(6.0, 6.5)
+## This much of `shrink` is enough to be as small as possible.
 const TINY_FROM: float = 0.75
 ## The size changes no faster than this many times over in a second.
 const SHRINK_RATE: float = 2.6
@@ -69,6 +70,9 @@ const TINY_RADIUS: float = 0.05
 const SLIM_RADIUS: float = 0.028
 ## How far growing may push somebody aside, in one frame.
 const SHOVES: Array[float] = [0.015, 0.04]
+## How fast somebody is brought out who has no room to grow at all, and where that is done: in the tower.
+const EDGE_SPEED: float = 0.9
+const TOWER_RADIUS: float = 5.5
 const CROUCH_RATE: float = 9.0
 ## Eyes of somebody who had to sit down on the floor, and how slowly that happens.
 const ADRIFT_HEIGHT: float = 0.95
@@ -557,6 +561,8 @@ func _update_fov(delta: float) -> void:
 	var wide: float = TINY_FOV * Trips.amount(&"shrink")
 	# What the player prefers, compared to the usual view.
 	wide += Settings.field_of_view - NORMAL_FOV
+	# The far side of the room comes and goes.
+	wide += Trips.amount(&"depth") * Settings.head_sway * (DEPTH_FOV.x + DEPTH_FOV.y * sin(Time.get_ticks_msec() * 0.00023))
 	var fov: float = NORMAL_FOV + wide
 	var rate: float = 0.5
 	if state == State.SEATED:
@@ -688,6 +694,7 @@ func _update_height() -> void:
 	if height > _capsule.height and not _has_room(height) and not _is_shoved_aside(height):
 		size = minf(size, _size_of_body(stature))
 		height = _capsule.height
+		_edge_out()
 	else:
 		_capsule.radius = _radius_for(size)
 	_capsule.height = height
@@ -704,6 +711,13 @@ func _is_shoved_aside(height: float) -> bool:
 				return true
 	global_position = here
 	return false
+
+
+## Between a cupboard and a wall no push is far enough: they are walked out toward the middle of the room.
+func _edge_out() -> void:
+	var flat: Vector3 = Vector3(global_position.x, 0.0, global_position.z)
+	if flat.length() < TOWER_RADIUS and size < 1.0:
+		move_and_collide(-flat.normalized() * EDGE_SPEED * get_physics_process_delta_time())
 
 
 ## The size that fits the body as it is.

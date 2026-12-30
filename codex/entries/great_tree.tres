@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3]
+
+[ext_resource type="Script" path="res://codex/codex_entry.gd" id="1_entry"]
+
+[resource]
+script = ExtResource("1_entry")
+id = &"great_tree"
+chapter = 2
+order = 10
+note_of = &"wisecaps"
+text = "There was a tree in the middle of the room. It had been there the whole time. It was very nice about it."
+trigger = &"great_tree"

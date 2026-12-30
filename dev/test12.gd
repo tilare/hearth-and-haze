@@ -144,7 +144,7 @@ func t_reflect() -> void:
 	Input.action_press("crouch"); await secs(1); ok(up.call("eye.l") < 1.35 and absf(up.call("foot.l")-sk.get_bone_global_rest(sk.find_bone("foot.l")).origin.y) < .05, "crouches with its feet on the floor %.2f %.2f" % [up.call("eye.l"), up.call("foot.l")]); Input.action_release("crouch"); await secs(1)
 	N("Armchair").get_node("Interactable").interact(); await secs(2.4); ok(mo.posture == 1 and where_.call("hips").distance_to(N("Armchair").to_global(V3(0,.5,.12))) < .2, "sits %s" % N("Armchair").to_local(where_.call("hips"))); await act("jump"); await secs(1.4); ok(mo.posture == 0, "stands"); N("Hammock").get_node("Interactable").interact(); await secs(2.6); ok(mo.posture == 3 and where_.call("foot.l").y > .6 and where_.call("hips").y > .5, "lies in the hammock %.2f %.2f" % [where_.call("hips").y, where_.call("foot.l").y]); await act("jump"); await secs(1.6)
 	var by := func(id: String, s: float) -> void: T.begin(T.all.filter(func(t): return str(t.id) == id)[0]); T._elapsed = s; await secs(2.0)
-	await by.call("moon_caps", 60.0); await secs(4.0); ok(pl.size < .1 and absf(up.call("eye.l") - pl._head.position.y) < .012, "as small as the player: %.2f, eyes at %.3f and %.3f" % [pl.size, up.call("eye.l"), pl._head.position.y]); pl._head.rotation.x = .3; await secs(.4); ok(absf(r._pitch - .3) < .05 and mo.look.y < -.2, "and looks where the player looks"); pl._head.rotation.x = 0.0
+	await by.call("wisecaps", 60.0); T.make_small(); await secs(4.0); ok(pl.size < .1 and absf(up.call("eye.l") - pl._head.position.y) < .012, "as small as the player: %.2f, eyes at %.3f and %.3f" % [pl.size, up.call("eye.l"), pl._head.position.y]); pl._head.rotation.x = .3; await secs(.4); ok(absf(r._pitch - .3) < .05 and mo.look.y < -.2, "and looks where the player looks"); pl._head.rotation.x = 0.0
 	N("Armchair").get_node("Interactable").interact(); await secs(2.8); ok(mo.posture == 2 and N("Armchair").to_local(where_.call("hips")).y > .4 and N("Armchair").to_local(where_.call("hips")).y < .62, "tiny on the cushion of the armchair %s" % N("Armchair").to_local(where_.call("hips"))); await act("jump"); await secs(1.6); E.sober_requested.emit(); await secs(4)
 	await by.call("star_tincture", 80.0); ok(float(f.eyes.get_shader_parameter("glow")) > .5, "a night sky"); E.sober_requested.emit(); await secs(4)
 	await by.call("toad_venom", 14.0); ok(f.third_eye > .02 and mo.cheer > .1 and f.cloth.get_shader_parameter("toad") > .1, "something else comes through"); T._finish(); await secs(1.5); ok(f.third_eye < .01 and mo.cheer < .01 and f.cloth.get_shader_parameter("toad") < .01, "and is gone"); m.set_process(true)
@@ -310,6 +310,9 @@ func t_weed() -> void:
 	var cup = N("Kitchen")._cup; ok(cup._slosh != null, "tea can swing");
 	var p = N("MoodyPlant"); p.water = 0.0; p.growth = 1.0; p._droop = 1.0; await secs(.3); var leaf = p.get_node("%Leaves").get_child(0); ok(leaf.get_node("Blade/Surface").get_instance_shader_parameter("wilt") > .9, "dry leaves hang"); ok(leaf.get_node("Blade").rotation.x < 1.35, "bent by the shader, not pushed into the pot")
 
+# What Wisecaps bring, hidden until somebody eats them
+func _of_forest(m) -> bool: return ["Fungi","Vines","Grove","OddCap","GreatTree"].any(func(q): return "TripRoom/%s/" % q in str(m.get_path()))
+
 # What was made cheaper, the cat's single lid, eyes that show the weed
 func t_slim() -> void:
 	var sun: Light3D = main.get_node("RoomEnvironment/Sun"); ok(sun.shadow_caster_mask & 1 == 0 and sun.shadow_caster_mask & (1<<10) != 0, "the sun only asks for large things")
@@ -320,8 +323,13 @@ func t_slim() -> void:
 	var in_closet := func(m) -> bool: return not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture, or somebody looks into the jar
-		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
+		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not _of_forest(m) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
 	ok(tris < 10900000, "%.2f million triangles" % (tris/1e6))
+	var forest := 0; var shown := 0
+	for m in main.find_children("*","MeshInstance3D",true,false):
+		if m.mesh is ArrayMesh and _of_forest(m):
+			shown += int(m.is_visible_in_tree()); for i in m.mesh.get_surface_count(): forest += m.mesh.surface_get_array_index_len(i)/3
+	ok(forest > 0 and forest < 1900000, "%.2f million triangles in the forest of Wisecaps" % (forest/1e6)); ok(shown == 0, "none of it is drawn without them")
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
 	ok(club < 4800000, "%.2f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")
@@ -374,7 +382,7 @@ func t_tub() -> void:
 	for i in 40: t._duck_speed += Vector2(randf()-.5, randf()-.5)*2.0; await secs(.05); worst = maxf(worst, t._duck_at.length())
 	ok(worst < 1.0, "it stays in the tub %.2f" % worst)
 	# tiny in deep water
-	T.begin(T.all.filter(func(x): return x.id == &"moon_caps")[0]); T._elapsed = 60.0; await secs(5.0); ok(pl.size < .5 and pl._camera.global_position.y > t.get_node("%Water").global_position.y, "the small ones float, eyes at %.2f" % pl._camera.global_position.y); E.sober_requested.emit(); await secs(4.0); ok(pl.is_wading() and pl.size > .95, "and stand again")
+	T.begin(T.all.filter(func(x): return x.id == &"wisecaps")[0]); T.make_small(); T._elapsed = 60.0; await secs(5.0); ok(pl.size < .5 and pl._camera.global_position.y > t.get_node("%Water").global_position.y, "the small ones float, eyes at %.2f" % pl._camera.global_position.y); E.sober_requested.emit(); await secs(4.0); ok(pl.is_wading() and pl.size > .95, "and stand again")
 	pl.global_position = p; t.get_node("StoveUse").interact(); await secs(2.5); ok(not t.lit, "stove out"); E.slow_changes_skipped.emit(); await secs(2.0); ok(t.heat == 0.0 and not K.holds(&"tub_warm") and not t.get_node("%Steam").emitting, "cold"); pl.global_position = t.to_global(V3(0,.2,0)); await secs(.6); ok(said[-1] in t.COOL_LINES, said[-1]); pl.global_position = p; await secs(.3)
 	Pr.saving.emit(); ok(Pr.recall("tub_lit", true) == false, "remembered"); t.get_node("StoveUse").interact(); await secs(3.0); ok(t.lit and t.heat > 0.0, "and lit again")
 	# all along the railing
@@ -408,14 +416,15 @@ func t_portal() -> void:
 func t_fungi() -> void:
 	var R = main.get_node("TripRoom"); var fs = R.get_node("%Fungi").get_children(); ok(fs.size() >= 78, "%d mushrooms" % fs.size()); var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state; var hit := 0; var before := 0; var mirror := 0; var door = N("SmallDoor"); var mir = N("Mirror")
 	for f in fs:
+		if f.is_in_group("grove_fern"): continue
 		var g = f.get_child(0); var h: float = g.scale.x; var q := PhysicsShapeQueryParameters3D.new(); var s := SphereShape3D.new(); s.radius = h*.17; q.shape = s; q.transform.origin = f.global_position + V3(0,h*.88+.03,0); q.collision_mask = 1
 		for o in space.intersect_shape(q): if not "Floor" in str(o.collider.get_path()) and not "ApothecaryTable" in str(o.collider.get_path()) and not "Lute" in str(o.collider.get_path()): hit += 1; print("HIT ", f.global_position, o.collider.get_path())
 		var l: Vector3 = door.to_local(f.global_position); if f.global_position.y < 1 and l.z > -.2 and l.z < 2.5 and absf(l.x) < .5+.35*maxf(l.z,0): before += 1
 		l = mir.to_local(f.global_position); if f.global_position.y < 1 and l.z > 0 and l.z < 1.8 and absf(l.x) < .6: mirror += 1
 	ok(hit == 0, "in nothing (%d)" % hit); ok(before == 0, "none before the small door"); ok(mirror == 0, "none before the mirror")
-	T.begin(T.all.filter(func(t): return t.id == &"moon_caps")[0]); T._elapsed = 60.0; await secs(6.0); ok(fs.all(func(f): return f.visible and f.scale.x > .9), "all grown"); var m = R.fungus_materials; ok(m.size() == 3 and fs[0].get_child(0).mesh.get_surface_count() >= 3, "colors"); var used := {}
-	for f in fs: for i in f.get_child(0).mesh.get_surface_count(): used[f.get_child(0).mesh.surface_get_material(i)] = 1
-	ok(m.all(func(x): return x in used), "they glow with the trip"); T._finish(); await secs(2.0); ok(not R.get_node("%Fungi").visible, "gone")
+	T.begin(T.all.filter(func(t): return t.id == &"wisecaps")[0]); T._elapsed = 60.0; await secs(6.0); ok(fs.all(func(f): return f.visible and f.scale.x > .9), "all grown"); var m = R.get_node("%Grove").plant_materials; var used := {}; ok(pl.size > .98, "and nobody shrinks")
+	for f in fs + R.get_node("%Vines").get_children(): used[f.get_child(0).material_override] = 1
+	ok(m.all(func(x): return x in used), "in all their colors"); T._finish(); await secs(2.0); ok(not R.get_node("%Fungi").visible, "gone")
 func t_chess() -> void:
 	var B = N("Chessboard"); var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state
 	for s in [["White","Black","CushionA"],["Black","White","CushionB"]]:

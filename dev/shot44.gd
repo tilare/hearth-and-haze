@@ -38,7 +38,7 @@ func text44(a) -> void:
 func look44(a) -> void:
 	var S = root.get_node("Settings"); S.quality = int(a[0]); for one in a.slice(2): S.put(StringName(one.get_slice("=", 0)), str_to_var(one.get_slice("=", 1)))
 	await calm(a[1], "clear"); var n := "_%s%d" % [a[0], a.size()]; await cam33(V(-1.0,1.7,-4.6),V(.9,1.2,2.2),74,"l_room"+n); await cam33(V(3.0,1.0,.3),V(4.8,.6,0),50,"l_fire"+n); await cam33(V(-.6,1.65,-5.0),V(.2,1.35,-10),72,"l_porch"+n)
-# move44 <0 off, 1 FSR 2, 2 DLSS> <snow|smoke|star_tincture|prism_tabs|toad_venom|moon_caps|venomdeep>: pictures taken while the view turns
+# move44 <0 off, 1 FSR 2, 2 DLSS> <snow|smoke|star_tincture|prism_tabs|toad_venom|wisecaps|venomdeep>: pictures taken while the view turns
 func move44(a) -> void:
 	print("WINDOW ", root.size, root.mode, " ", root.position); 	var S = root.get_node("Settings"); S.quality = 1; S.put(&"upscaler", int(a[0])); var T = root.get_node("Trips"); var what: String = a[1]
 	await calm("day" if what == "snow" else "sunset", "blizzard" if what == "snow" else "clear"); var c := Camera3D.new(); root.add_child(c); c.cull_mask = pl.get_node("Head/Camera").cull_mask; c.fov = 70; c.make_current()

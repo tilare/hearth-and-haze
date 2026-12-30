@@ -455,6 +455,30 @@ tub_dome={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+trip_alive={
+"type": "float",
+"value": 0.0
+}
+trip_grove={
+"type": "float",
+"value": 0.0
+}
+trip_union={
+"type": "float",
+"value": 0.0
+}
+trip_pulse={
+"type": "float",
+"value": 0.0
+}
+trip_stare={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+trip_walker={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 1)
+}
 trip_cosmos={
 "type": "float",
 "value": 0.0

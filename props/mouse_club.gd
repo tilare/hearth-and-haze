@@ -4,7 +4,7 @@ extends Node3D
 ## stairs, but it would never fit into the wall: it lies far below the tower, and whoever walks
 ## through the dark passage is moved to a passage just like it, down here.
 ##
-## Nobody grows back while they are in the house or the club, whatever the Moon Caps do.
+## Nobody grows back while they are in the house or the club, whatever becomes of the trip.
 
 const GROUP: StringName = &"mouse_club"
 const STATE: StringName = &"in_club"
@@ -384,9 +384,10 @@ func bring(player: Player) -> void:
 		return
 	if player.size > Interactor.TINY_ENOUGH:
 		for trip: TripData in Trips.all:
-			if trip.effects.has(&"shrink"):
+			if trip.id == Trips.SHRINKING and not Trips.current == trip:
 				Trips.begin(trip)
 				Trips.skip_stage()
+		Trips.make_small()
 		while player.size > Player.TINY_SIZE * 1.02 and Trips.is_active():
 			await get_tree().physics_frame
 	player.shift(_passage.to_global(Vector3(0.0, 0.004, -0.155)) - player.global_position)

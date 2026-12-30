@@ -1,4 +1,4 @@
-# Where the mushrooms of Moon Caps stand: only where a whole one fits without touching anything, and out of the way.
+# Where the mushrooms and ferns of Wisecaps stand: only where a whole one fits without touching anything, and out of the way.
 # First `bash build39.sh dump39` (all surfaces of the room), then this, then `bash build39.sh fungi39`.
 import json,sys,os,math
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -40,33 +40,32 @@ while air.sum()!=last:
             f=np.moveaxis(free,ax,0)[::sgn]; a=np.moveaxis(air,ax,0)[::sgn]; run=np.zeros(f.shape[1:],bool)
             for k in range(len(f)): run=(run|a[k])&f[k]; a[k]|=run
 print('air',round(air.sum()*C**3,1),'m3')
-FORMS={'a':(.34,.24,.075,.02),'b':(.27,.34,.063,-.04),'c':(.40,.17,.090,.03)}
-def body(f,h,ry,rx,rz):
-    # the whole mushroom as points: foot, stem, cap
-    w,ch,st,lean=FORMS[f]; P=[]
-    for y in np.arange(.02,.80,min(.05,.018/h)):
-        r=st*(1 if y<.15 else .75)+.012/h
-        for g in np.arange(0,TAU,TAU/max(8,int(TAU*r*h/.018))): P.append((lean*math.sin(y*3.1)*1.6+r*math.sin(g),y,lean*.6*math.sin(y*4.5)+r*math.cos(g)))
-    n=max(4,int(w*h/.018)); m=max(3,int(ch*h/.018))
-    for u in np.linspace(-1.05,1.05,2*n+1):
-        for v in np.linspace(-1.05,1.05,2*n+1):
-            r=math.hypot(u,v)
-            if r<1.08:
-                for y in np.linspace(.76,.80+ch*max(.12,math.sqrt(max(0,1.12-r*r))),m): P.append((u*w,y,v*w))
-    return np.array(P)*h@rot(ry,rx,rz).T
+# the plants themselves, as made by props36/make_grove.py: one point for every bit of them
+def shapes():
+    H=json.load(open('props36/out_slim/hero_grove.json')); raw=open('props36/out_slim/hero_grove.bin','rb').read(); o=0; S={}
+    for name,surfs,*_ in H:
+        P=[]
+        for s in surfs:
+            c,k=int(s[1]),int(s[2]); v=np.frombuffer(raw,'<f4',c*3,o).reshape(-1,3); f=np.frombuffer(raw,'<u4',k,o+c*52).reshape(-1,3); o+=c*52+k*4; t=v[f]; P+=[v,t.mean(1),(t[:,0]+t[:,1])/2,(t[:,1]+t[:,2])/2,(t[:,2]+t[:,0])/2]
+        P=np.concatenate(P); g=np.unique((P/.018).round().astype(int),axis=0)*.018; S[name[6:]]=g
+    return S
+SHAPES=shapes(); KINDS=('honey','violet','pale'); NAMES={f:['%s_%s'%(f,k) for k in KINDS] for f in 'abc'}|{'d':['fern_1'],'e':['fern_2']}
+FORMS={f:(float(np.percentile(np.hypot(*SHAPES[n[0]][:,[0,2]].T),97)),0) for f,n in NAMES.items()}; print(FORMS,{k:v.max(0).round(2).tolist() for k,v in SHAPES.items()})
+def body(n,h,ry,rx,rz): return SHAPES[n]*h@rot(ry,rx,rz).T
 TAU=2*math.pi
 def rot(y,x,z):
     c,s=math.cos,math.sin; return np.array([[c(y),0,s(y)],[0,1,0],[-s(y),0,c(y)]])@np.array([[1,0,0],[0,c(x),-s(x)],[0,s(x),c(x)]])@np.array([[c(z),-s(z),0],[s(z),c(z),0],[0,0,1]])
 def seg(p,a,b): a,b=np.array(a),np.array(b); t=np.clip(np.dot(p-a,b-a)/max(1e-9,np.dot(b-a,b-a)),0,1); return float(np.linalg.norm(p-a-(b-a)*t))
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'props36')); import rail
 LINE=np.concatenate([rail.WAY[k][::3] for k in(0,2,4)])                                # where the train runs in the room
-def allowed(x,y,z,h,w):
+def allowed(x,y,z,h,w,fern=False):
     """Out of the way of eyes, hands, feet, doors and the cat. w is the radius of the cap."""
-    p2=np.array([x,z]); p3=np.array([x,y+h*.9,z]); top=y+h
+    h*=.62 if fern else 1; p2=np.array([x,z]); p3=np.array([x,y+h*.9,z]); top=y+h
     near=LINE[np.hypot(LINE[:,0]-x,LINE[:,2]-z)<.085+w]
     if len(near) and np.any((near[:,1]+.20>y)&(near[:,1]-.05<top)): return False         # the train has to get past
     if y<.1 and abs(x)<1.15+w and z<-3.4: return False                              # the way out
     if y>4.2 and math.hypot(x,z)+h*.35>5.22: return False                                  # no head room where the roof comes down
+    if y<.3 and math.hypot(x+5.358,z+.1)<.24+w: return False                       # the odd cap (trips/odd_cap.tscn)
     for v in views:
         k,n,px,py,pz,dx,dy,dz=v[:8]; q=np.array([px,pz])
         if k=='door':
@@ -90,12 +89,12 @@ def allowed(x,y,z,h,w):
         if y<.1 and -.6<a<deep+w and b<half+w: return False
     return True
 out=[]; taken=[]
-def fits(x,y,z,h,f,e):
-    P=body(f,h,*e)+(x,y,z); P=P[P[:,1]>y+.03]; g=((P-LO)/C).astype(int)
+def fits(x,y,z,h,n,e):
+    P=body(n,h,*e)+(x,y,z); P=P[P[:,1]>y+.03]; g=((P-LO)/C).astype(int)
     if ((g<1)|(g>=N-1)).any(): return False
     if full[g[:,0],g[:,1],g[:,2]].any(): return False
-    if ((solid-(x,y+h*.88+.03,z))**2).sum(1).min()<(h*.17+.03)**2: return False        # its cap touches no body either, as the test asks
-    c=P[P[:,1]>y+.6*h]; g=((c-LO)/C).astype(int); return air[g[:,0],g[:,1],g[:,2]].mean()>.55
+    if n[0]!='f' and ((solid-(x,y+h*.88+.03,z))**2).sum(1).min()<(h*.17+.03)**2: return False        # its cap touches no body either, as the test asks
+    c=P[P[:,1]>y+.6*(P[:,1].max()-y)]; g=((c-LO)/C).astype(int); return air[g[:,0],g[:,1],g[:,2]].mean()>.55
 near=np.zeros(N[[0,2]],bool); near=full[:,8:60].any(1)
 def put(count,sizes,place,forms='abbcc',tries=26000,gap=.02):
     got=0
@@ -103,11 +102,11 @@ def put(count,sizes,place,forms='abbcc',tries=26000,gap=.02):
         if got>=count: return got
         f=forms[R.integers(len(forms))]; h=float(R.uniform(*sizes)); w=FORMS[f][0]*h; at=place(w)
         if at is None: continue
-        x,y,z=at; big=.10 if h>.3 else .17; e=(float(R.uniform(0,TAU)),float(R.uniform(-big,big)),float(R.uniform(-big,big)))
+        x,y,z=at; big=(.10 if h>.3 else .17)*(f not in 'de'); names=NAMES[f]; n=names[len(out)%len(names)]; e=(float(R.uniform(0,TAU)),float(R.uniform(-big,big)),float(R.uniform(-big,big)))
         if any(math.hypot(x-a,z-c)<(w+q)*(.93 if abs(h-k)<.25*max(h,k) else .60)+gap and abs(y-b)<1 for a,b,c,q,k in taken): continue
         if any(abs(y-b)<1 and math.hypot(x-a,z-c)<max(w,q)+.05 and abs(h-k)<.24*(max(w,q)/.3) for a,b,c,q,k in taken): continue
-        if not allowed(x,y,z,h,w) or not fits(x,y,z,h,f,e): continue
-        taken.append((x,y,z,w,h)); out.append(dict(x=round(x,4),y=round(y,4),z=round(z,4),rx=round(e[1],3),ry=round(e[0],3),rz=round(e[2],3),h=round(h,3),form=f,color=('teal','violet','rose')[len(out)%3])); got+=1
+        if not allowed(x,y,z,h,w,f in 'de') or not fits(x,y,z,h,n,e): continue
+        taken.append((x,y,z,w,h)); out.append(dict(x=round(x,4),y=round(y,4),z=round(z,4),rx=round(e[1],3),ry=round(e[0],3),rz=round(e[2],3),h=round(h,3),mesh=n)); got+=1
     return got
 def ground(r0,r1):
     def g(w):
@@ -128,7 +127,7 @@ def on_top(r0,r1,lo,hi,a0=0,a1=TAU):
         if t.max()-t.min()>1: return None
         return x,LO[1]+(j0+t.min())*C-.006,z
     return g
-print('large',put(13,(.60,1.10),ground(3.6,5.2)),'middle',put(12,(.32,.58),beside),put(10,(.28,.55),ground(2.9,5.2)),'small',put(20,(.10,.26),beside),put(24,(.07,.22),ground(1.9,5.2)))
-print('mantel',put(5,(.09,.20),on_top(4.7,5.4,1.3,1.75,1.25,1.9)),'beams',put(13,(.20,.60),on_top(4.6,5.3,3.95,4.45),tries=60000))
+print('large',put(9,(.58,1.05),ground(3.6,5.2)),'ferns',put(10,(.75,1.35),ground(3.2,5.2),'de'),put(12,(.40,.72),ground(2.5,5.2),'de'),'middle',put(12,(.30,.55),beside),put(9,(.28,.52),ground(2.9,5.2)),'small',put(20,(.10,.26),beside),put(24,(.07,.22),ground(1.9,5.2)),'small ferns',put(12,(.18,.36),ground(2.2,5.2),'de'))
+print('mantel',put(5,(.09,.20),on_top(4.7,5.4,1.3,1.75,1.25,1.9)),'beams',put(12,(.20,.52),on_top(4.6,5.3,3.95,4.45),tries=60000))
 # they sprout in no order
-o=[out[i] for i in R.permutation(len(out))]; json.dump(o,open('fungi39.json','w'),indent=0); print(len(o),'mushrooms')
+o=[out[i] for i in R.permutation(len(out))]; json.dump(o,open('fungi39.json','w'),indent=0); print(len(o),'plants')

@@ -7,7 +7,7 @@ extends Node3D
 ## lies behind the curtain upstairs is another matter, see props/mouse_club.gd.
 
 const VISITS_KEY: String = "small_door_visits"
-## How much of the Moon Caps it takes to be let in.
+## How small one has to be to be let in.
 const SMALL_ENOUGH: float = 0.45
 const ANSWER_SECONDS: float = 1.1
 const VISIT_SECONDS: float = 7.0

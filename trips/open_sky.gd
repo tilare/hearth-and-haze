@@ -80,49 +80,20 @@ func _open() -> void:
 	for root: Node in get_tree().get_nodes_in_group(GROUP):
 		if lantern.is_ancestor_of(root) and lantern.running:
 			continue
-		for thing: GeometryInstance3D in _all_in(root):
+		for thing: GeometryInstance3D in RoomMaterials.all_in(root):
 			_change(thing)
 	for words: Node in lantern.get_parent().find_children("*", "Label3D", true, false):
 		if (words as Label3D).visible:
 			_at_wall.append(words as Label3D)
 	for root: Node in get_tree().get_nodes_in_group(WALL_GROUP):
-		for thing: GeometryInstance3D in _all_in(root):
+		for thing: GeometryInstance3D in RoomMaterials.all_in(root):
 			if thing.visible and not _can_be_cut(thing as MeshInstance3D):
 				_at_wall.append(thing)
 	for root: Node in get_tree().get_nodes_in_group(PANE_GROUP):
-		for thing: GeometryInstance3D in _all_in(root):
+		for thing: GeometryInstance3D in RoomMaterials.all_in(root):
 			if thing.visible and not _can_be_cut(thing as MeshInstance3D):
 				_panes.append(thing)
-	for thing: GeometryInstance3D in _all_in(owner.get_parent()):
-		for material: Material in _materials_of(thing):
-			var shared: ShaderMaterial = material as ShaderMaterial
-			if shared and shared.shader and OPENING.has(shared.shader):
-				_opened[shared] = shared.shader
-	for material: ShaderMaterial in _opened:
-		material.shader = OPENING[_opened[material]]
-
-
-func _all_in(root: Node) -> Array[GeometryInstance3D]:
-	var things: Array[GeometryInstance3D] = []
-	things.assign(root.find_children("*", "GeometryInstance3D", true, false))
-	if root is GeometryInstance3D:
-		things.append(root as GeometryInstance3D)
-	return things
-
-
-func _materials_of(thing: GeometryInstance3D) -> Array[Material]:
-	var found: Array[Material] = [thing.material_override]
-	var mesh: MeshInstance3D = thing as MeshInstance3D
-	var many: MultiMeshInstance3D = thing as MultiMeshInstance3D
-	if mesh and mesh.mesh:
-		for surface: int in mesh.mesh.get_surface_count():
-			found.append(mesh.get_active_material(surface))
-	elif many and many.multimesh and many.multimesh.mesh:
-		for surface: int in many.multimesh.mesh.get_surface_count():
-			found.append(many.multimesh.mesh.surface_get_material(surface))
-	elif thing is CSGShape3D and &"material" in thing:
-		found.append(thing.get(&"material") as Material)
-	return found
+	_opened = RoomMaterials.wear(owner.get_parent(), OPENING)
 
 
 func _can_be_cut(mesh: MeshInstance3D) -> bool:
@@ -174,8 +145,7 @@ func _copy_of(material: Material) -> ShaderMaterial:
 
 func _close() -> void:
 	_is_open = false
-	for material: ShaderMaterial in _opened:
-		material.shader = _opened[material]
+	RoomMaterials.take_off(_opened)
 	for one: Array in _worn:
 		if not is_instance_valid(one[0]):
 			continue

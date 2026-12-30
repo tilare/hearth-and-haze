@@ -8,7 +8,7 @@ func look52(a) -> void:
 	await cam33(P52(281,3.3,.8), P52(281,5.4,.35), 75, "sf_door"); await cam33(P52(275,4.5,.25), P52(278,5.4,.17), 60, "sf_door2"); await cam33(P52(285,4.3,.9), P52(300,5.4,.35), 75, "sf_side")
 	await cam33(P52(300,1.0,1.7), P52(300,5.4,2.2), 85, "sf_nw"); await cam33(P52(90,-2.0,1.7), P52(90,5.4,2.0), 85, "sf_east")
 # the player's own view when tiny: tiny52 <time>
-func shrunk() -> void: T.begin(by52("moon_caps")); T.skip_stage(); T._process(.01); pl.set_physics_process(true); pl.set_process(true); pl.process_mode = 0; pl.get_node("Head/Camera/Hands").show(); await secs(2.0); T._together_since = 0
+func shrunk() -> void: T.begin(by52("wisecaps")); T.make_small(); T.skip_stage(); T._process(.01); pl.set_physics_process(true); pl.set_process(true); pl.process_mode = 0; pl.get_node("Head/Camera/Hands").show(); await secs(2.0); T._together_since = 0
 func by52(id: String): return T.all.filter(func(x): return str(x.id) == id)[0]
 func eyes52(place: Vector3, goal: Vector3, name_: String, wait := .6) -> void:
 	pl.global_position = place; pl.velocity = V(0,0,0); await secs(.2); var h = pl.get_node("Head"); var d: Vector3 = goal - h.global_position; h.rotation.y = atan2(-d.x, -d.z) - pl.global_rotation.y; h.rotation.x = atan2(d.y, Vector2(d.x, d.z).length()); await secs(wait); pl.get_viewport_camera().make_current(); await snap(name_)

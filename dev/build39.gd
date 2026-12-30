@@ -1,5 +1,5 @@
 extends "build31.gd"
-# The hot tub, the portal the line goes into, their words, and the mushrooms of Moon Caps where nothing else stands.
+# The hot tub, the portal the line goes into, their words, and the plants of Wisecaps where nothing else stands.
 func _initialize() -> void:
 	for f in DirAccess.get_files_at("res://materials"):
 		if f.ends_with(".tres"): M[f.get_basename()] = load("res://materials/" + f)
@@ -140,12 +140,22 @@ func dump39() -> void:
 		elif w == "cat": views.append(["cat", str(n.name), n.global_position.x,n.global_position.y,n.global_position.z,0,0,0])
 	var sd: Node3D = m.get_node("TowerRoom/Props/SmallDoor"); var f := sd.global_transform; views.append(["door","SmallDoor",f.origin.x,f.origin.y,f.origin.z,f.basis.z.x,f.basis.z.y,f.basis.z.z])
 	FileAccess.open("res://dev/isolated/room39.json", FileAccess.WRITE).store_string(JSON.stringify([names, views])); print("DUMP ", names.size(), " meshes ", count/3, " triangles")
-## Puts the mushrooms where fungi39.py found room for them.
+## Puts mushrooms and ferns where fungi39.py found room for them, and vines on the beams (not where the sheet of the
+## magic lantern hangs or its lamp stands). Beams lie along their own Z; the vines are made for one meter of it.
 func fungi39() -> void:
-	var r := edit("trips/trip_room.tscn"); var fs: Node = r.get_node("Fungi")
-	for c in fs.get_children(): fs.remove_child(c); c.free()
+	var r := edit("trips/trip_room.tscn"); var fs: Node = r.get_node("Fungi"); var vs: Node = r.get_node("Vines")
+	for c in fs.get_children() + vs.get_children(): c.get_parent().remove_child(c); c.free()
 	var spots: Array = JSON.parse_string(FileAccess.get_file_as_string("res://dev/fungi39.json"))
 	for s in spots:
-		var n := Node3D.new(); add(fs, n, "Fungus", V(s.x,s.y,s.z)); n.basis = Basis.from_euler(V(s.rx,s.ry,s.rz))
-		var g := MeshInstance3D.new(); g.mesh = load("res://assets/models/wizard_props/fungus_%s_%s.res" % [s.form, s.color]); add(n, g, "Model"); g.scale = V(s.h,s.h,s.h); g.cast_shadow = 0
-	save(r, "trips/trip_room.tscn")
+		var fern: bool = "fern" in s.mesh; var n := Node3D.new(); add(fs, n, "Fern" if fern else "Fungus", V(s.x,s.y,s.z)); n.basis = Basis.from_euler(V(s.rx,s.ry,s.rz)); if fern: n.add_to_group("grove_fern", true)
+		var g := MeshInstance3D.new(); g.mesh = load("res://assets/models/wizard_props/grove_%s.res" % s.mesh); add(n, g, "Model"); g.scale = V(s.h,s.h,s.h); g.cast_shadow = 0
+		g.material_override = load("res://materials/grove%s.tres" % ("_leaf" if fern else {"honey":"","violet":"_violet","pale":"_pale"}[s.mesh.get_slice("_",1)]))
+	var beams := []; var dice := RandomNumberGenerator.new(); dice.seed = 39
+	for k in 12: var a := TAU*(k+1)/12.0; beams.append([V(5.196681*sin(a),4.2,-5.196681*cos(a)), -a, [-.66,.62], .132]) # the ring
+	for z in [-1.7,1.7]: beams.append([V(0,4.35,z), PI/2, [-3.9,-2.8,-1.75,-.7,.55,1.7,2.75,3.8], .1325])
+	var i := 0
+	for b in beams: for along in b[2]:
+		i += 1; var n := Node3D.new(); n.basis = Basis(Vector3.UP, b[1]); var at: Vector3 = b[0] + n.basis*V(0,b[3]-.008,along+dice.randf_range(-.12,.12))
+		if i % 4 == 0 or (absf(at.z+1.7) < .1 and at.x > 1.3) or (absf(at.z-1.7) < .1 and absf(at.x-1.95) < .9): n.free(); continue
+		add(vs, n, "Vine", at); var g := MeshInstance3D.new(); g.mesh = load("res://assets/models/wizard_props/grove_vine_%d.res" % (i%2)); add(n, g, "Model"); g.cast_shadow = 0; g.material_override = load("res://materials/grove_vine.tres"); if i % 3 == 0: g.rotation.y = PI
+	print("VINES ", vs.get_child_count()); save(r, "trips/trip_room.tscn")

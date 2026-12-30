@@ -147,7 +147,7 @@ jobs.stage6 = () => {
   const drop = (f0, f1, d) => mono(d, t => { const u = t / d; return Math.sin(TAU * (f0 * t + (f1 - f0) * t * u / 2)) * Math.exp(-u * 5) * Math.min(1, t * 400); });
   const fx = (n, s, peak, fn, rv = .3) => { const b = buf(s); fn(b); save('effects/' + n, reverb(b, .9, .7, rv), peak); };
   // Moon Caps: a cave. Deep slow notes, far drips.
-  loop('ambience/trip_moon_caps', 24, .6, 1.6, 2200, b => { pads(b, 24, [[38, 45, 50, 57], [34, 46, 53, 58], [36, 43, 52, 55]], 1); for (let k = 0; k < 17; k++) { const f = hz([74, 77, 81, 84, 86][rnd() * 5 | 0]); mix(b, drop(f, f * 1.5, .22), rnd() * 24, .10 + rnd() * .1, rnd() * 1.6 - .8); } });
+  loop('ambience/trip_wisecaps', 24, .6, 1.6, 2200, b => { pads(b, 24, [[38, 45, 50, 57], [34, 46, 53, 58], [36, 43, 52, 55]], 1); for (let k = 0; k < 17; k++) { const f = hz([74, 77, 81, 84, 86][rnd() * 5 | 0]); mix(b, drop(f, f * 1.5, .22), rnd() * 24, .10 + rnd() * .1, rnd() * 1.6 - .8); } });
   // Star Tincture: glassy and high, with a slow choir under it.
   loop('ambience/trip_star_tincture', 28, .55, 1.8, 4200, b => { pads(b, 28, [[50, 57, 64, 69], [55, 62, 66, 71], [52, 59, 62, 69], [57, 61, 64, 71]], 1); for (let k = 0; k < 40; k++) mix(b, bell([81, 83, 86, 88, 90, 93, 95, 98][rnd() * 8 | 0], 4), rnd() * 28, .025 + rnd() * .05, rnd() * 1.8 - .9); });
   // Toad Nectar, replaced by the job venom; drawn here only so that later sounds keep their random numbers. Delete the files it writes.
@@ -160,7 +160,7 @@ jobs.stage6 = () => {
   // The orb: a finger on the rim of a glass.
   { const L = 8, b = buf(L); for (let c = 0; c < 2; c++) for (const [m, g, w] of [[45, .8, 1], [57, .6, 2], [64, .3, 3], [76, .12, 5]]) { const f = Math.round(hz(m) * L) / L; for (const df of [0, 1 / L * w]) for (let i = 0; i < b[c].length; i++) { const t = i / SR; b[c][i] += g * .5 * Math.sin(TAU * (f + df) * t + c * w); } } save('ambience/orb_hum', b, .5, true); }
   fx('vision_shift', 3.4, .5, b => { mix(b, hp(wh(1.8, t => Math.sin(Math.PI * t / 1.8) ** 2, t => 400 + 2600 * Math.sin(Math.PI * t / 1.8)), 300), 0, 1.6); [69, 76, 81, 88].forEach((m, i) => mix(b, bell(m, 2.4), .3 + i * .19, .16, i * .4 - .6)); }, .8);
-  fx('trip_moon_caps', 1.8, .5, b => { for (const t of [.02, .3, .55, .78]) { mix(b, noiseHit(.09, 40, 300, 2600), t + rnd() * .02, 1); for (let k = 0; k < 5; k++) mix(b, noiseHit(.02, 180, 900, 5000), t + rnd() * .1, .5); } mix(b, drop(170, 110, .25), 1.1, .8); });
+  fx('trip_wisecaps', 1.8, .5, b => { for (const t of [.02, .3, .55, .78]) { mix(b, noiseHit(.09, 40, 300, 2600), t + rnd() * .02, 1); for (let k = 0; k < 5; k++) mix(b, noiseHit(.02, 180, 900, 5000), t + rnd() * .1, .5); } mix(b, drop(170, 110, .25), 1.1, .8); });
   fx('trip_star_tincture', 2.6, .5, b => { [0, .24, .5].forEach((t, i) => { mix(b, drop(700 + i * 160, 1500 + i * 260, .13), t, .7); mix(b, bell(86 + i * 5, 1.8), t + .03, .3, i * .5 - .5); }); mix(b, drop(180, 120, .2), .95, .6); }, .7);
   fx('trip_toad_nectar', 2.2, .5, b => { for (const [t, f] of [[.02, 150], [.3, 128], [.62, 100]]) mix(b, mono(.24, u => Math.sin(TAU * (f + 2200 * u * u) * u) * Math.sin(Math.PI * u / .24) ** 2), t, 1); mix(b, lp(mono(.5, u => Math.sin(TAU * 96 * u) * (.5 + .5 * Math.sin(TAU * 27 * u)) * Math.sin(Math.PI * u / .5) ** 1.5), 700), 1.15, .9); });
   fx('trip_prism_tabs', 2.6, .5, b => { mix(b, noiseHit(.02, 260, 1500, 9000), .02, .8); mix(b, hp(wh(1.4, t => Math.min(1, t * 5) * Math.exp(-t * 2.2), t => 2500 + 4500 * t), 1500), .1, .9); [76, 79, 83, 88, 91, 95].forEach((m, i) => mix(b, bell(m, 1.7), .25 + i * .09, .16, i * .34 - .85)); }, .7);
@@ -795,5 +795,30 @@ jobs.jars = () => {
     // a soft brush on wet paper, five strokes, and one small dot for the eye
     [[3.5, .55], [4.15, .40], [4.62, .62], [5.35, .34], [5.78, .30]].forEach(([t, d], i) => mix(b, air(d, u => hump(u, 0, .35 * d, d) * (.75 + .25 * nz()), u => 1500 + 900 * Math.sin(Math.PI * u / d) + 160 * i, .9), t, .42, (i % 2 ? .3 : -.3))); mix(b, bubble(620, .07), 6.3, .32); }, .3, .8);
   out('moonflower', 4, .22, b => { mix(b, air(2.0, t => hump(t, 0, .5, 2.0), t => 520 + 380 * hump(t, 0, .6, 2.0), .9), 0, .55); [74, 81, 86, 78, 88, 93].forEach((m, i) => mix(b, sum(2.2, [[hz(m), 1, 1.6], [hz(m) * 2.003, .22, 2.6]], 1.2).map((x, k) => x * Math.min(1, k / SR * 9)), .25 + i * .17, .16 - .012 * i, i % 2 ? .45 : -.45)); }, .5, 1.1);
+};
+// Wisecaps: a wood that hums to itself, the glass bell, the odd cap, chimes of the mushrooms and the great tree.
+jobs.grove = () => {
+  const { hump, air, out, bubble } = kit27(), L = 32;
+  const sum = (d, S, k) => mono(d, t => S.reduce((a, [f, g, q]) => a + g * Math.sin(TAU * f * t) * Math.exp(-t * (q || k)), 0) * Math.min(1, t * 400));
+  { const b = buf(L + 10), warm = p => Math.sin(p) + .22 * Math.sin(2 * p) + .07 * Math.sin(3 * p);
+    // only notes the lute has: one slow breath each
+    [[38, 45, 50, 57, 64], [36, 43, 52, 55, 62], [33, 45, 52, 57, 60], [43, 50, 55, 57, 62]].forEach((c, i) => c.forEach((n, k) => { for (const d of [-.05, .06]) mix(b, tone(n + d, 13, 5, 5, warm), i * 8, .20 / (1 + k * .22), (k % 3 - 1) * .45); }));
+    // leaves, moved by a breath of air that comes and goes
+    for (let i = 0; i < 8; i++) mix(b, air(7, t => hump(t, 0, 3, 7), t => 1500 + 700 * Math.sin(t * .8 + i), .8), i * 4, .035 + .02 * rnd(), rnd() - .5);
+    // wood that stretches, and drops off a leaf
+    for (let i = 0; i < 6; i++) { const f = 70 + 40 * rnd(); mix(b, lp(mono(1.6, t => Math.sin(TAU * f * (t + .05 * t * t)) * (.6 + .4 * Math.sin(TAU * 13 * t)) * hump(t, 0, .5, 1.6)), 500), rnd() * L, .10, rnd() * 1.4 - .7); }
+    for (let i = 0; i < 12; i++) mix(b, bubble(hz([72, 74, 76, 79, 81][rnd() * 5 | 0]), .16), rnd() * L, .05 + .05 * rnd(), rnd() * 1.6 - .8);
+    const r = wrap(reverb(b, 1.7, .88, 1.3, 2400), L); r.forEach(x => hp(x, 34)); save('ambience/trip_wisecaps', r, .6, true); }
+  out('bell_glass', 2.2, .24, b => { mix(b, sum(2, [[1180, 1, 3.2], [1187, .5, 3], [2890, .3, 6], [4730, .10, 11]], 4), .01, .8); mix(b, noiseHit(.02, 260, 900, 5000), 0, .25); }, .2, .7);
+  // struck at D, and pitched by whoever plays it
+  out('cap_chime', 2.6, .30, b => { const f = hz(74); mix(b, mono(2.4, t => (Math.sin(TAU * f * t) + .30 * Math.sin(TAU * f * 2.0 * t) * Math.exp(-t * 3) + .12 * Math.sin(TAU * f * 3.01 * t) * Math.exp(-t * 7)) * Math.min(1, t * 60) * Math.exp(-t * 2.2)), 0, .8); mix(b, bubble(300, .07), 0, .22); }, .35, .9);
+  out('odd_bite', 2.4, .36, b => { for (let k = 0; k < 4; k++) mix(b, noiseHit(.09, 45, 300, 2600), .02 + k * .13 + rnd() * .02, .5 - .07 * k); mix(b, mono(1.5, t => Math.sin(TAU * (330 * t + 190 * t * t)) * (1 + .3 * Math.sin(TAU * 7 * t)) * hump(t, 0, .3, 1.5)), .55, .30); mix(b, sum(1.2, [[hz(86), 1, 4], [hz(93), .5, 5]], 4), 1.4, .25); }, .2, .8);
+  // roots first, then wood, then a crown full of voices
+  out('great_tree', 16, .42, b => {
+    mix(b, lp(mono(12, t => (Math.sin(TAU * 36.7 * t) + .5 * Math.sin(TAU * 73.4 * t)) * (.8 + .2 * Math.sin(TAU * .7 * t)) * hump(t, 0, 5, 12)), 260), 0, .8);
+    for (let i = 0; i < 9; i++) mix(b, lp(mono(2, t => Math.sin(TAU * (55 + 9 * i) * (t + .08 * t * t)) * (.5 + .5 * Math.sin(TAU * (9 + i) * t)) * hump(t, 0, .6, 2)), 600), .3 + i * .55, .22, rnd() - .5);
+    [50, 57, 62, 64, 69, 74, 76, 81].forEach((n, i) => { for (const d of [-.05, .06]) mix(b, tone(n + d, 11 - i * .5, 3, 4.5, p => Math.sin(p) + .15 * Math.sin(2 * p)), 2 + i * .55, .15, (i % 3 - 1) * .5); });
+    mix(b, air(13, t => hump(t, 0, 6, 13), t => 1700 + 900 * hump(t, 0, 7, 13), .8), 1, .12);
+  }, .5, 1.6);
 };
 jobs[job]();

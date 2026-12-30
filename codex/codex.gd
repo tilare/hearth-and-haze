@@ -24,6 +24,7 @@ extends Node
 ##   keepsake (one found its place), keepsakes_all, glass_tapped, mirror_insult, bumped:mirror,
 ##   star_made (in the jar), sky_tapped, egg_wiggled, egg_glowed, egg_answered, egg_excited,
 ##   star_whale (it passes over the tower once in every Star Tincture),
+##   odd_cap (it made somebody small), great_tree, eyes_closed (all three: Wisecaps),
 ##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
 ##   drain_startled, mandrake_woken, koi_undone, moonflower_breathed, moonflower_sulked, storm_let_go, storm_fed
@@ -32,11 +33,11 @@ extends Node
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,
 ##   chess_draw (a match on the chessboard, for whoever did it),
 ##   bouncer_passed, club_entered, club_danced, club_song (one's own, on the DJ's list), club_fog, club_podium,
-##   club_confetti, size_kept (the Moon Caps ended
+##   club_confetti, size_kept (the Wisecaps ended
 ##   in there; all five: the club of the mice),
 ##   bliss_taken, bliss_again (a Bliss Bomb, down to the last gulp), hugged (somebody who took one as well).
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
-##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, plant_in_bloom, raven_coming (on its way in), raven_here,
+##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, small (by the odd mushroom of Wisecaps), plant_in_bloom, raven_coming (on its way in), raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, club_song (somebody's, heard in there), found:<progress id>. Props set their own states with set_state().
 

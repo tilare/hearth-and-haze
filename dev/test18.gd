@@ -1,0 +1,40 @@
+extends "test17.gd"
+# Wisecaps: size, the odd cap, surfaces, forest, tree, closed eyes.
+func at(p: Vector3, yaw: float, pitch: float) -> void: pl.global_position = p; pl.velocity = Vector3.ZERO; pl.rotation.y = yaw; pl.get_node("Head").rotation = Vector3(pitch, 0, 0)
+func why() -> String: var r = pl.get_node("Head/Camera/Interactor"); return "%s %s %s" % [r.get_collider().get_path() if r.get_collider() else "nothing", r.get_collision_point(), r.global_position]
+func wise() -> void: T.begin(by74("wisecaps")); T.skip_stage(); T.current.peak_seconds = 190.0; await secs(.1)
+func t_oddcap() -> void:
+	var o = main.find_child("OddCap", true, false); var use_it = o.get_node("Interactable"); ok(not o.visible and not use_it.enabled, "nothing there without the trip"); var St = root.get_node("Settings")
+	T.begin(by74("wisecaps")); await secs(8); ok(not use_it.enabled and pl.size > .98, "nor at once"); await secs(10); ok(o.visible and use_it.enabled, "then it stands there"); ok(pl.size > .98 and not T.small, "at full size")
+	await look(V3(-3.9,0,-.45), use_it.global_position); await secs(.3); ok(pl.get_node("Head/Camera/Interactor").focused == use_it, "in reach (%s)" % why())
+	use_it.interact(); await secs(5); ok(pl.size < .1 and K.holds("small") and "odd_cap" in notes, "a bite makes small (%.2f)" % pl.size); pl.global_position = V3(-5.0,.05,-.2); await secs(.5); await look(V3(-5.15,.02,-.13), use_it.global_position); await secs(.3); ok(pl.get_node("Head/Camera/Interactor").focused == use_it, "small ones reach it too (%s)" % why())
+	use_it.interact(); await secs(5); ok(pl.size > .98 and not K.holds("small"), "another one large (%.2f)" % pl.size)
+	St._loading = true; St.trip_intensity = .25; use_it.interact(); await secs(5); ok(pl.size < .1, "however weak the trip is set (%.2f)" % pl.size); E.sober_requested.emit(); await secs(6); ok(pl.size > .98 and not T.small and not o.visible, "the bell ends that"); St.trip_intensity = 1.0
+	await wise(); T.make_small(); await secs(3); T.skip_stage(); await secs(.3); ok(T.small, "small into the afterglow"); T._elapsed = T.current.afterglow_seconds*T.GROWS_AT; await secs(5); ok(pl.size > .98 and not T.small and T.is_active(), "and large before it is over (%.2f %s %s)" % [pl.size, T.small, pl.global_position]); T._finish()
+	await wise(); T.make_small(); T.begin(by74("prism_tabs")); await secs(4); ok(pl.size > .98, "no other trip leaves one small"); T._finish()
+	var Pr = root.get_node("Progress"); Pr._found["codex/moon_caps"] = true; Pr._write(); Pr._found.clear(); Pr._ready(); ok(Pr.has("codex/wisecaps"), "an old save keeps its page")
+func t_living() -> void:
+	var L = main.find_child("LivingRoom", true, false); var tinted = load("res://materials/tinted.gdshader"); var wood = load("res://materials/wood_dark.tres"); ok(wood.shader == tinted, "own shader")
+	var air := []; for p in main.find_children("*","GPUParticles3D",true,false): if not main.get_node("TripRoom").is_ancestor_of(p): air.append([p, p.speed_scale])
+	var brief := GPUParticles3D.new(); main.add_child(brief); main.move_child(brief, 0)
+	await wise(); T.strength = 1.0; await secs(1.5); ok(wood.shader == load("res://materials/alive_tinted.gdshader") and L._worn.size() > 40, "%d materials come alive" % L._worn.size()); ok(air.any(func(q): return q[0].speed_scale < q[1]*.8), "what hangs in the air slows down")
+	at(V3(0,.05,1), 0, 0); await secs(12); ok(L.stare > .9, "a gaze that rests is answered (%.2f)" % L.stare); pl.get_node("Head").rotation.y += .8; await secs(1.6); ok(L.stare < .1, "looking away settles it (%.2f)" % L.stare)
+	T._elapsed = T.current.peak_seconds*.55; await secs(.3); ok(L.union() > .4, "in the middle everything is one"); T._elapsed = T.current.peak_seconds*.9; await secs(.3); ok(L.union() < .01, "and comes apart again")
+	ok(L._floating.keys()[0] == brief.get_instance_id(), "a brief one is slowed as well"); brief.free(); await secs(.2)
+	T._finish(); await secs(.5); ok(wood.shader == tinted and L._worn.is_empty(), "own shaders again"); ok(air.all(func(q): return not is_instance_valid(q[0]) or is_equal_approx(q[0].speed_scale, q[1])), "own pace again")
+	T.begin(by74("star_tincture")); T.skip_stage(); await secs(.5); ok(wood.shader == load("res://materials/open_tinted.gdshader"), "the tincture still opens the roof"); await wise(); await secs(.3); ok(wood.shader == load("res://materials/alive_tinted.gdshader"), "one after the other"); T._finish(); await secs(.5); ok(wood.shader == tinted, "clean at the end")
+func t_grove() -> void:
+	var G = main.get_node("TripRoom/%Grove"); await wise(); await secs(2); T._elapsed = 5.0; G._rest.clear(); var rung := [0]; var m = G._mushrooms.filter(func(x): return x.global_position.y < .1)[0]
+	pl.set_physics_process(false); pl.global_position = m.global_position + V3(.2,0,.2); await secs(1); ok(not G._rest.is_empty() and not G._lit.is_empty(), "a mushroom answers whoever comes near"); var n: int = G._rest.size(); await secs(4); ok(G._rest.size() >= n and G._rest.size() < 14, "not all at once (%d)" % G._rest.size())
+	var low: int = 0; var high: int = 0; for x in G._mushrooms: low = mini(low, G._own_note(x)); high = maxi(high, G._own_note(x)); 
+	ok(low <= -10 and high >= 10, "large ones low, small ones high (%d to %d)" % [low, high])
+	E.note_played.emit(3, V3(1.4,1,-4.6)); E.note_played.emit(5, V3(1.4,1,-4.6)); await process_frame; ok(G._heard == [3,5] and G._strengths.count(1.0) >= 1, "it listens"); await secs(3.2); ok(G._heard.is_empty(), "and plays it back")
+	var th = G.get_node("Threads"); ok(th.mesh.get_surface_count() == 1 and th.get_aabb().size.x > 7, "threads through the whole room"); T._finish(); await secs(1); ok(not G.get_node("%Fungi").is_visible_in_tree() and not G.get_node("%Vines").is_visible_in_tree() and not G.is_visible_in_tree(), "all gone")
+func t_greattree() -> void:
+	var t = main.find_child("GreatTree", true, false); at(V3(-2,.05,2), 0, 0); ok(not t.visible, "no tree"); await wise(); ok(t._begins >= t.WHEN.x and t._begins <= t.WHEN.y, "it will come"); T._elapsed = T.current.peak_seconds*t._begins - 1; await secs(.5); ok(not t.visible, "not yet"); await secs(2); ok(t.visible and t._sound.playing, "there it is")
+	T._elapsed += t.SECONDS*.45; await secs(1); ok(notes.count("great_tree") == 1 and t._light.light_energy > .5 and t.grove.called > .5, "all threads run to it"); T._elapsed += t.SECONDS*.6; await secs(1); ok(not t.visible and t.grove.called == 0.0, "gone"); T._elapsed = T.current.peak_seconds - 3; await secs(1); ok(not t.visible, "and only once"); T._finish()
+	T.begin(by74("prism_tabs")); T.skip_stage(); await secs(.3); ok(t._begins < 0, "on no other trip"); T._finish()
+func t_eyes() -> void:
+	var y = main.find_child("ClosedEyes", true, false); await wise(); T.current.peak_seconds = 9999.0; at(V3(0,.05,1), 0, 0); await secs(16); ok(y.closed == 0.0, "never while standing"); N("Armchair").get_node("Seat").interactable.interact(); await secs(9); ok(y.closed == 0.0, "nor at once"); await secs(9); ok(y.closed == 1.0 and y.visible and "eyes_closed" in notes, "but after sitting still")
+	var e := InputEventMouseMotion.new(); e.relative = Vector2(1,0); e.screen_relative = e.relative; root.push_input(e); await secs(.3); ok(y.closed == 1.0, "a trembling mouse is no movement"); e = InputEventMouseMotion.new(); e.relative = Vector2(12,0); e.screen_relative = e.relative; root.push_input(e); await secs(1); ok(y.closed == 0.0 and not y.visible, "a glance opens them")
+	await secs(16.5); ok(y.closed > .9, "they close again"); E.sober_requested.emit(); await secs(1.2); ok(y.closed == 0.0, "sober eyes are open"); await secs(20); ok(y.closed == 0.0, "and stay open"); T.current = null
