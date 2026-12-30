@@ -23,7 +23,7 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** Moon Caps became Wisecaps, a whole new trip (2026-12-30), waiting for feedback; before it the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
+**Latest:** step 1 of the public release 1.1 (2026-12-30): a real export with DLSS (39); next the public launcher, then the installer, each at the word of the user. Before it Moon Caps became Wisecaps, a whole new trip, waiting for feedback, and the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 
@@ -31,7 +31,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 - wand for the hourglass's final turn, the floating candles and the record player's needle · foods for the kitchen cabinet ("forget about foods for now")
 - plainer mirror picture, render scale setting, cheaper indirect light
 - a gentle buzz from sitting in the full dome · seeing oneself from outside while dancing · a soft stone echo with Godot's own reverb
-- website: a domain, whether the game is free, the least graphics card, an installer
+- website: a domain, whether the game is free, the least graphics card
 
 **Declined or removed by the user, do not build or bring back:**
 - *Sound:* room sounds, replacing weak sounds, more records, records that set the beat of dances

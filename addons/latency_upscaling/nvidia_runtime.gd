@@ -120,7 +120,7 @@ static func licence_text_problem(text: PackedByteArray, lic: Dictionary, pinned:
 
 ## An installed file moved aside while its replacement goes in.
 const OLD_SUFFIX := ".old"
-const LOCKED_HINT := "close running games and restart the editor, then try again"
+const LOCKED_HINT := "restart the game, then try again"
 
 
 ## Deletes the *.old files an earlier install left in `target_abs` (a DLL that was still loaded

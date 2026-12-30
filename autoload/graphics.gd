@@ -40,6 +40,8 @@ const RENDER_SCALE: Array[float] = [1.0, 0.667, 0.588, 0.5]
 const FRAMES: int = 2
 const DLSS: StringName = &"LatencyUpscaling"
 const DLSS_DIALOG: String = "res://addons/latency_upscaling/nvidia_runtime_dialog.gd"
+## Where the add-on looks for NVIDIA's files in an exported game: beside its own library.
+const DLSS_FOLDER: String = "nvidia"
 
 ## NVIDIA's files arrived since the start; they are used from the next one on.
 static var is_installed: bool = false
@@ -154,11 +156,16 @@ static func has_dlss() -> bool:
 
 ## Whether everything is there for DLSS except NVIDIA's own files.
 static func can_install_dlss() -> bool:
-	if has_dlss() or _add_on() == null or OS.has_feature("template"):
+	if has_dlss() or _add_on() == null:
 		return false
 	var dlss: Dictionary = _dlss_status()
 	return (RenderingServer.get_video_adapter_vendor() == "NVIDIA" and bool(dlss.get("tensor_core_hint", false))
 			and not (dlss.get("runtime_missing", []) as Array).is_empty())
+
+
+## The folder NVIDIA's files go into in an exported game, or nothing for the add-on's usual one.
+static func dlss_target() -> String:
+	return OS.get_executable_path().get_base_dir().path_join(DLSS_FOLDER) if OS.has_feature("template") else ""
 
 
 ## Why DLSS cannot be chosen, or nothing if it can.

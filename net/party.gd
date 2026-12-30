@@ -317,6 +317,9 @@ func _checked(about: Dictionary) -> Dictionary:
 func version() -> String:
 	if version_override:
 		return version_override
+	# An exported game has no history to ask, but a number.
+	if OS.has_feature("template"):
+		return "%d %s" % [PROTOCOL, ProjectSettings.get_setting("application/config/version")]
 	var commit: String = ""
 	for path: String in COMMIT_FILES:
 		if commit.is_empty() and FileAccess.file_exists(path):

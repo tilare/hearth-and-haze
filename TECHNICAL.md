@@ -99,7 +99,7 @@ Folders: `autoload/` shared services · `interaction/` components · `player/` b
 
 **Shared through GitHub:** `Play.bat` opens the launcher (39), which only ever moves forward to the latest `main`, imports when the version changed (`.godot/imported_version`) and starts the game. Models, sounds, pictures and the browser of the magic lantern are in Git LFS (`.gitattributes`); caches, output of the dev tools and `dev/local.sh` stay out (`.gitignore`). `dev/props36/in/` is shared because its originals no longer exist.
 
-Outside the project: exported games in `F:/Hearth & Haze Builds/`, backups in `F:/Hearth & Haze Archive/`. An export into the project folder would put about 650 MB of loose files beside the sources.
+Outside the project: exported games in `F:/Hearth & Haze Builds/` (39), backups in `F:/Hearth & Haze Archive/`. An export into the project folder would put about 650 MB of loose files beside the sources.
 
 ## 3. Autoloads, in load order
 

@@ -463,6 +463,7 @@ func _take_key(event: InputEvent) -> void:
 ## accepted there.
 func _open_installer() -> void:
 	var dialog: ConfirmationDialog = (load(Graphics.DLSS_DIALOG) as GDScript).new()
+	dialog.set(&"target_override", Graphics.dlss_target())
 	# Two long licenses have to fit.
 	dialog.theme = preload("res://ui/theme.tres").duplicate()
 	dialog.theme.default_font_size = 17

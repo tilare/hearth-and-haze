@@ -460,7 +460,7 @@ func t_emotes() -> void:
 # The self-turning book: what it writes about and when, its habits, and that every line can be true and fits its page.
 func t_chronicle() -> void:
 	var b = N("SelfTurningBook"); var c = b._chronicler; var K = root.get_node("Codex"); var Pr = root.get_node("Progress"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var lines: Array = c.chronicle.lines; b._timer.stop()
-	var source := ""; for f in ["res://codex/codex.gd"]: source += FileAccess.get_file_as_string(f)
+	var source := ""; source = FileAccess.get_file_as_string("res://codex/codex.gd" if FileAccess.file_exists("res://codex/codex.gd") else OS.get_environment("SOURCE").path_join("codex/codex.gd")) # an export has no sources
 	var ids := {}; for i in main.find_children("*","Area3D",true,false): if "id" in i: ids["used:%s" % i.id] = 1
 	var wrong := []; for l in lines:
 		var names: Array = l.needs.duplicate(); if l.foretells: names.append(l.foretells)
