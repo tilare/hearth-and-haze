@@ -1,0 +1,20 @@
+# 38. Hot tub and terrace
+
+By request of the user, who wanted to sit in a hot tub on a cold night. A round terrace west of the balcony, open to the sky, so snow and rain fall on it.
+
+- **Terrace,** part of `room/balcony.tscn`: middle (-4.73, 0, -7.123), railing at radius 2.15 and 0.8 high, so that one sees over it from the water. Nodes `TerraceRailing`, `TerraceFloor`, `TerraceUnder` (models from `dev/props36/make_masonry.py`), `BalconyFloor/TerraceSlab` to walk on, and the shapes `Terrace*` in `BalconyLimit` and `RailBody`. `python dev/terrace39.py` opened the railing, added all this and moved the washing line; it does nothing if the terrace is there. The old step `balcony10` would take it away again.
+- **Tub:** `props/hot_tub.gd` in `props/hot_tub.tscn` (step `tub39` in `dev/build39.gd`, then `bash dev/made36.sh terrace`, then `python dev/bumps.py`). Not a seat: by request of the user one walks up the steps, over the edge and around in the water, and no feet are shown. Outside radius 1.25, inside 1.12, floor at 0.18, water at 0.80, rim at 0.95. Bodies: `Rim` and `Steps` (group `steps`), `Entry` (the rim above the steps, also `way_out`), `Body`, `BenchBody`; how walking works there is in 6. Coming down fast makes a splash (moment `tub_splash`).
+- **Places to sit,** all with a view all around: three in the water, marked by pillows on the rim (ids `tub_seat_1` to `tub_seat_3`), one on the edge, marked by a folded towel (`tub_edge`), and a bench with firewood by the wall (`terrace_bench`). While one is taken the others do not call. Their directions stand in `make_terrace.py` (`PILLOWS`, `EDGE`) and in `build39.gd`. Things in hand stay there: pipe, beer and the rod work in the water.
+- **Stool with towels** (id `tub_towels`), by request of the user: changes into the bathing suit and back (33). Meanwhile robe, belt and boots lie there (`%Clothes`, dyed like the robe). In the water a bathing suit looks different from a robe (`looks` in the water's shader).
+- **Stove** (id `tub_stove`): lit and put out with the wand; lit from the start. `heat` rises in about a minute and falls slowly, saved as `tub_lit` and `tub_heat`. It drives steam, bubbles, light in the water and the state `tub_warm`. `tub_soaked` follows after 10 s in warm water, sitting or not.
+- `props/tub_water.gdshader`: rings (`rings`), packed froth over the nozzles and a soft web of light on the floor (both `crowd()`), color that deepens with the way through the water, foam at the edge, bubbles, rain, a bench along the wall and the floor below, and whoever is in it (`bodies`, `looks`). `props/tub_steam.gdshader`: puffs that fade before they touch water, wood or the eyes. More steam in the cold.
+- **Duck** (id `tub_duck`): drifts with bubbles and wind, keeps off body and rim, squeaks.
+- Sounds: job `tub` in `dev/audio.js`; loudness `dev/meter39.gd`. Bubbles are on the bus Outside and end after 9 m, so the room does not hear them.
+- Cost at 2560x1440 on Max Beauty (`dev/perf39.gd`, 2026-12-23): 5.3 ms a frame in the tub, 5.7 on the terrace, 0.3 ms for the open portal; the room is unchanged.
+- Pictures: `tub39 <time> [weather]`, `portal39 <time>`, `fungi39` and `round40 <time> <weather>` (weather in every direction) in `dev/shot36.gd`. Tests: `tub`, `around` (weather), `portal`, `fungi` in `dev/test12.gd`.
+
+- **Dome** over it: see 45. The step `tub39` would drop its node from `props/hot_tub.tscn`.
+
+## Tools
+
+- `bash dev/build39.sh <steps>` (tub39 portal39 words39 dump39 fungi39) builds hot tub, portal and the places of the mushrooms (`dump39`, then `bash dev/np.sh fungi39.py`, then `fungi39`; again whenever something in the room moves); `words39` must not run twice. Models: group `terrace` of `made36.sh`. Pictures `tub39 night snowfall x`, `portal39 night`, `fungi39` through `snap.sh`; `perf39`, `meter39`. `dev/portal39.py` and `dev/terrace39.py` ran once. `round40 day rain` shows the weather in every direction, `WX=snowfall bash run.sh perf39 1` its cost. `dev/around40.py` ran once. `F:/Hearth & Haze Archive/dev/backup39/` and `F:/Hearth & Haze Archive/dev/backup40/` hold the files from before

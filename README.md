@@ -154,7 +154,7 @@ Made with [Godot 4.8](https://godotengine.org) in GDScript, with models built by
 | Read | for |
 |---|---|
 | [`GETTING_STARTED.md`](GETTING_STARTED.md) | Setting up, sharing changes, writing patch notes |
-| [`TECHNICAL.md`](TECHNICAL.md) | How it all works, and why |
+| [`TECHNICAL.md`](TECHNICAL.md) | How it all works, and why; details by topic in [`technical/`](technical/) |
 | [`TECHNICAL_REFERENCE.md`](TECHNICAL_REFERENCE.md) | Every signal, id and file, generated |
 | [`CLAUDE.md`](CLAUDE.md) | The rules Claude Code works by here |
 | [`ASSETS.md`](ASSETS.md) | Where sounds, fonts and libraries come from, with licenses |

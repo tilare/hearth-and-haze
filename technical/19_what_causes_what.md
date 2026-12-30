@@ -1,0 +1,45 @@
+# 19. What causes what
+
+| Cause | Effects |
+|---|---|
+| Fire snuffed | Both windows frost, the cat loses its favorite spot, no dragon unlock, characters remark |
+| Sitting down | The cat may take the lap, prop reacts, codex state |
+| Weather | Sky, wind (smoke, hanging things, rocking chair), frost, drops, snow and wet outside, leaves, wildlife, candles brighten under clouds, cat's choices, character lines |
+| Time | Sky, sun, moon, stars, daylight in the room, candles, mist, balloon, village lights, fireflies |
+| Smoke ring | Unlocks by place and target, skull's score, the cat's hunt, codex |
+| Music | Colored notes out of the horn during a trip, a cat spot, codex |
+| Melody | Fire, candles, raven, toad, cat or time, see 13 |
+| Moon Caps | Player tiny, small door opens (and with it the way to a club, see 51), reach through edges, seats on the train, see 44 |
+| The signal at the small house | The train leaves, or hurries home, see 44 |
+| Star Tincture | One sky everywhere, tower and balcony cut open, river and tub full of stars, stardust falls, smoke is a nebula, the land breaks into islands, a whale; only in one's own eyes, see 9 |
+| Time | The orrery turns, see 4 |
+| Bell | Buzz, trip and their states end in 2 s, except Toad Venom, which must be waited out |
+| Crumbs | Raven → letter or trinket → rack or shelf |
+| Three toad visits | Venom on the table → fourth trip |
+| Tea finished or sipped | Its mood: candles and cat, frost, lights, or quick feet, see 22 |
+| Walking into things, landing | Rocking, rattling, noise, prop reactions, lines, see 23 |
+| Lighting or snuffing the fire, a lantern or the stove | The wand comes out, a held item dips out of view, a spark or a gust flies to it |
+| Ward raised | Outdoors hushed, draft and leaves stay out, smoke spreads on it, runes glow, characters remark, see 28 |
+| Lantern | Light on the balcony until put out, remembered |
+| Video on the magic lantern | The record stops, candles dim, room and smoke take its color, the cat may come to the rug, characters remark |
+| Casting the rod | A portal of water opens off the balcony and stays while the line is in it, characters remark, see 29 |
+| Dome over the tub | Keeps rain, wind, noise and smoke apart; every breath in it becomes haze; popped, the haze rolls into the valley, see 45 |
+| Dancing | The floating candles nod along, characters remark, others see it, see 49 |
+| Train passing on the high shelf | Its residents turn to it and hop, see 46 |
+| Hot tub | Steam (more in the cold), chimney smoke, a stove to light and put out, a duck, characters remark, see 38 |
+| Something caught | A fish moves into the aquarium, a keepsake to its place, the rest goes back; remarks, characters, codex, see 29 |
+| Fish in the aquarium | The cat likes to sit before it, the lute gathers them, a tap or a bump scatters them |
+| Trip or buzz at the mirror | The reflection changes in its own way, see 31 |
+| Clothes worn from the wardrobe | Reflection and own sleeves change together, characters remark, see 33 |
+| A tap on the jar | A new star in it, for good; on its smallest world somebody taps back, see 34 |
+| Two wizards on the cushions of the chessboard | The pieces float to their places and a match begins, characters remark, see 25 |
+| Fire lit | Smoke out of the tower's own chimney, seen from outside, see 42 |
+| Clear night | Sooner or later fireworks over the village, characters remark, see 42 |
+| Lightning outside | The flask on the shelf fills up, see 43 |
+| Lute | Crystals of the same tones ring along, see 43 |
+| A touch on a crystal | Counts as a note: candles, jar, egg and fish answer |
+| Wind and rain outside | Waves and rain in the bottle with the ship |
+| Dragon, witch, raven, fireworks or a bite about to come | The self-turning book rustles ahead and writes about it, see 50 |
+| Dragon crossing the valley | The egg wiggles and glows, characters remark, see 35 |
+| Fire out for long | The egg cools, stirs less and does not answer |
+| Meteor shower | Streaks, now and then a large one that lights the valley, character lines, codex |

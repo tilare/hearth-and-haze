@@ -1,0 +1,17 @@
+# 49. Gestures and dances
+
+By request of the user. Hold Q (action `emote`), move the mouse, let go; or tap Q and click. Gestures are on the left half of the wheel, dances on the right. A tap while dancing stops it, and so does walking, jumping, crouching, sitting down or getting up, reading and leaning in. Sitting wizards can do all of it too, with their upper half.
+
+- `player/emotes.gd` (`Emotes`, in the player) holds the lists `GESTURES` and `DANCES`, what is going on (`current`, `turn`, which tells two bows in a row apart) and when it ends. Others are sent the number of its place in the lists (`number_of()`, in `WizardState` as `emote` and `emote_turn`, 63 at most), so **a new one changes what is sent: everybody needs the same patch, which `Party` checks.** The view stays in one's own eyes and moves a little along, by `Settings.head_bob`.
+- `ui/emote_wheel.gd` (`EmoteWheel`, in the HUD): in the middle the player's own wizard, in their own clothes, shows what is chosen, and stays in the corner while it lasts, since nobody sees themselves dance. It is a SubViewport of its own, drawn only then, with `ui/portrait.gdshader`. Hints wait while the wheel lies over them.
+- **Gestures** are those of `WizardMotion.GESTURES`. `ON_THE_WAY` may be made while walking. If the right hand holds something, the left one makes the gesture (`_swaps`). Resting hands of a seat (`_laps`) lie beneath whatever else an arm does.
+- **Dances:** `player/wizard/wizard_dance.gd` (`WizardDance`), one function per dance, which says for every beat where hips, chest, head, feet and hands are; `WizardMotion._do_dance()` applies it. All of it must be continuous in the beat, also where sides change: Midsummer Fever once threw a hand 60 cm in one frame. A new dance needs its function, a name in `DANCES`.
+- **The beat:** `player/wizard/dance_beat.gd` (`DanceBeat`), always 104 a minute, by the clock all players share (`Party.shared_seconds()`), so they stay together. Records do not change it: they once did, and the user had that removed.
+- `player/emote_sound.gd` (`EmoteSound`): claps, and the steps of the jig, for oneself and from visitors (`net/guest.gd`). Job `emotes` in `dev/audio.js`; loudness `dev/meter68.gd`; one's own are so close that only `max_db` decides (`CLOSE_DB`).
+- **Applause:** by request of the user real hands: eight single claps cut out of a CC0 recording of one person (`dev/clap_src/`), never the same twice in a row. The palms meet at every whole `CLAPS` (`WizardMotion.apart()`), and that is when the sound comes; **change both together.** `CLAP_AT` was fitted on the mesh, because the bones lie 5 cm apart when the palms touch, and `FLAT_HAND` is the curl that makes fingers flat (at rest they are bent). With something in one hand the other pats the thigh or knee, softer; with the lute there is no clap. Measured by `meet68`, pictures `clap68 <robe> <front|side|top|whole|left|seat> [item]` with `SHOT=shot68`.
+- State `dancing`; moments `emote:<id>`, `danced` (after 4 s), `every_dance`. Which dances were danced belongs to the wizard (`dance/<id>`). `dev/words67.py` ran once.
+- Tests: `emotes` and `ride` in `dev/test15.gd`, `room` in `dev/pair.sh`. Pictures: `bash dev/dn.sh <robe> <dances>` (`BEATS`, `FROM`), `ACT=<front|back|side> bash dev/dn.sh <robe> <gestures>`, `seat67 <dance> <robe>` with `SHOT=shot67`, the wheel `wheel67 <time> [text size]` with `SHOT=shot66`.
+
+## Tools
+
+- `bash dev/dn.sh <robe> <dances>` strips of dances into `dev/a.jpg`, with `ACT=back` or `front` gestures (49 in `TECHNICAL.md`)

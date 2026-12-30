@@ -1,0 +1,13 @@
+# 45. The dome over the tub
+
+By request of the user: a film of soap over the hot tub that keeps every breath inside, until it is popped and all of it rolls into the valley. `props/tub_dome.gd` in `props/tub_dome.tscn`, the child `Dome` of `props/hot_tub.tscn`; a `SoapFilm` (28).
+
+- **Use** (id `tub_dome`): a brass ring with a film in it stands on the rim (`bubble_ring` in `dev/props36/make_terrace.py`, drawn by `props/bubble_ring.gdshader`). The wand pokes it: raised, or popped. Within reach from the water and from outside.
+- **Shape:** a ball around `MIDDLE` with `RADIUS`, cut at the rim. `props/tub_dome.gdshader` draws the film, which grows out of the ring and bursts from there. Wizards pass through it as through the ward.
+- **Haze:** every breath dissolves within a second under it and adds to `haze` (0 to 1; about nine full breaths fill it, moment `dome_full`) in its own color; colors mix over some seconds (`_mean_color()`). `props/tub_haze.gdshader` walks through the ball. It stays until the dome is popped, also saved: `tub_dome`, `tub_haze`, `tub_haze_color`. It hides the view on purpose; steam steps back for it. **It is drawn at `render_priority` -1, before everything else that is transparent,** so what is transparent and outside has to be at -2, or it lies on top of the haze as if nothing were in between, as the user saw with the smoke of the village: chimneys, mist, fireworks, stars, the portal, and rain and snow while one's eyes are under the dome (`_sort_fall()` in `climate/weather_effects.gd`). Pictures: `hot85 <time> <weather>` with `SHOT=shot85`.
+- **Inside it is quiet and dry:** the outdoors is hushed, no rain or snow falls (global `tub_dome`), no wind blows (`Wind.calm`), rings on the water from rain stop; the bubbles of the tub move from the bus Outside to Effects meanwhile.
+- **The cloud** (`props/rolling_cloud.gd`, `props/rolling_cloud.gdshader`): eighteen balls of smoke that sink onto rim and terrace, spill over the railing toward `OUT`, fall and drift away in 44 s. All of their way is computed from the time, so it is the same for everybody. Moment `cloud_released`, only if there was enough haze.
+- **Company:** shared, like the ward (`set`); everybody works out the haze from the same smoke, and the host's amount corrects it every 2 s.
+- F1 "Fill the dome over the tub". Sounds: job `dome` in `dev/audio.js`. Words: `dev/words53.py` ran once.
+- Tests: `dome` in `dev/test15.gd`, `living` in `dev/pair.sh`. Pictures with `SHOT=shot53`: `dome53 <time> [weather] [r,g,b]`, `cloud53 <time>`.
+- Cost (`dev/perf53.gd`, 2026-12-25, 2560x1440, on Max Beauty and High): sitting in the full dome 1.3 and 1.7 ms, the cloud around one's eyes 2.8 and 2.0, in frames of at most 7.8 and 5.3 ms.
