@@ -6,6 +6,9 @@ render_mode cull_back, depth_draw_never;
 #include "res://trips/reality.gdshaderinc"
 #include "res://props/aquarium_water.gdshaderinc"
 
+/// Above this there is no glass: the neck is open.
+uniform float open_above = 100.0;
+
 varying vec3 local;
 varying vec3 local_eye;
 
@@ -15,6 +18,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (local.y > open_above) {
+		discard;
+	}
 	vec3 into = normalize(local - local_eye);
 	vec3 outward = normalize(local);
 	float facing = clamp(-dot(into, outward), 0.0, 1.0);

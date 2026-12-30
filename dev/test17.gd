@@ -14,8 +14,11 @@ func t_orrery() -> void:
 func t_moths() -> void:
 	var L = N("MagicLantern"); var a: Node3D = L.find_child("Moth1", true, false); var b: Node3D = L.find_child("Moth2", true, false); ok(a != null and b != null, "two moths")
 	var w: Node3D = a.get_node("WingL"); var turns := {}
-	for i in 40: await process_frame; turns[snappedf(w.basis.x.x, .001)] = 1
-	ok(turns.size() > 5, "their wings beat"); ok(L._cap.rotation.x == 0, "the cap is shut"); L.perform(&"set", [true, false], false); await secs(6); ok(absf(L._cap.rotation.x) > .1, "and opens for the film"); ok(L._lid > .99, "all the way")
+	L._stretch_in = 30.0; var least := 9.0; var most := -9.0; var h: float = L._hanging.position.y
+	for i in 40: await process_frame; least = minf(least, w.basis.x.x); most = maxf(most, w.basis.x.x)
+	ok(most - least < .06 and most < .5, "they doze with folded wings"); ok(is_equal_approx(h, L._hanging.position.y), "and the rail hangs still"); ok(L._cap.rotation.x == 0, "the cap is shut"); L.perform(&"set", [true, false], false)
+	for i in 60: await process_frame; turns[snappedf(w.basis.x.x, .01)] = 1
+	ok(turns.size() > 8, "they flutter when there is work"); await secs(6); ok(w.basis.x.x < .5, "and doze off again"); ok(absf(L._cap.rotation.x) > .1, "and opens for the film"); ok(L._lid > .99, "all the way")
 	L.perform(&"set", [false, false], false); await secs(5); ok(absf(L._cap.rotation.x) < .01, "and shuts")
 func t_galaxy() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; ok(C.seen_look == C.look and C.seen_air == C.air, "one sees what there is"); var sun: float = C.look.sun_energy; tinct(); await secs(.5)
@@ -23,6 +26,7 @@ func t_galaxy() -> void:
 	var open_least := 1.0
 	for i in 40: T._elapsed += 1.0; T._process(.001); open_least = minf(open_least, T.opened())
 	ok(open_least == 1.0, "nothing comes back while it breathes"); ok(main.get_node("TripRoom/StardustOutside").emitting, "stardust falls")
+	ok(not ("INSTANCE_CUSTOM.y" in load("res://climate/stardust.gdshader").code), "and every grain on a course of its own, which its age must not change")
 	var m = pl.get_node("Head/Camera/Mouth"); pl.global_position = V3(0,.02,1); await secs(.3); var s = m.blow(m.puff, .8, Color.WHITE, Transform3D(Basis(), V3(0,1.6,1))); await secs(7); ok(is_instance_valid(s) and s.global_position.y > 2.6, "smoke rises through the roof, %s" % (s.global_position if is_instance_valid(s) else "gone"))
 	E.sober_requested.emit(); await secs(4); ok(C.seen_look == C.look and Wind_().strength == C.air.wind and T.opened() == 0, "the weather is back")
 func Wind_(): return root.get_node("Wind")
@@ -49,3 +53,8 @@ func t_whale() -> void:
 		ok(times == 1, "once per trip, %d" % times); ok(near > 14 and near < 24, "close, but not too close: %.1f m" % near); E.sober_requested.emit(); await secs(4)
 	ok("star_whale" in seen, "seen"); ok(not w.visible, "gone")
 	T.begin(by74("star_tincture"), {}, true); T.skip_stage(); T._process(.01); ok(true if not T.is_together() else w._begins == w.WHEN_TOGETHER, "the same for all who take it together"); cam.queue_free()
+func t_openings() -> void:
+	var g := main.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.mesh and m.get_active_material(0) is ShaderMaterial and m.get_active_material(0).shader.resource_path.ends_with("aquarium_glass.gdshader")); ok(g.size() > 0 and float(g[0].get_active_material(0).get_shader_parameter("open_above")) < .5, "the aquarium is open at the top")
+	var rod: MeshInstance3D = N("FishingSpot").find_child("Rod", true, false); var all := true
+	for i in rod.mesh.get_surface_count(): all = all and rod.get_surface_override_material(i) is ShaderMaterial and rod.get_surface_override_material(i).shader.resource_path.ends_with("rod.gdshader")
+	ok(all, "every surface of the rod bends")

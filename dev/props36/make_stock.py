@@ -15,23 +15,6 @@ def mug():
     P=spline([(.0560,.0365,-.0016),(.0700,.0400,-.0016),(.0860,.0500,-.0016),(.0950,.0650,-.0016),(.0985,.0880,-.0016),(.0995,.1120,-.0016),(.0975,.1310,-.0016),(.0885,.1420,-.0016),(.0720,.1450,-.0016),(.0560,.1440,-.0016)],44)
     q=tube(P,[.0090+.0012*abs(2*i/44-1)**4 for i in range(45)],False,14); q.v=(q.v-V(0,0,-.0016))*V(1,1,1.16)+V(0,0,-.0016); T.put('wood_dark',q); T.put('brass',ball(.0070,(1.1,.8,1.1),16,10),(.0945,.1435,-.0016))
     place('items/tankard','Mug','mug')
-def bottle(T,at,prof,mat,cork=True,label=None,seg=40,k=1.0,cap='wood_light'):
-    r1,y1=prof[-1]; T.put(mat,lathe([(r*k,y*k) for r,y in prof],56,seg),at)
-    T.put(mat,hoop(r1*k+.0010,.0030*k+.0008,28),V(*at)+V(0,(y1-.006)*k,0))
-    if cork: T.put(cap,lathe([(0,y1+.018),(r1*.80,y1+.0175),(r1*.92,y1+.014),(r1*.78,y1-.004),(0,y1-.004)],0,20),at,None,(k,k,k))
-    if label:
-        m,y,h,w,r=label; T.put(m,sheet(12,3,lambda u,v:V(math.sin((u-.5)*w/r)*r*k,(y+h*v)*k,math.cos((u-.5)*w/r)*r*k)),at); 
-        for i in range(3): T.put('ink',rope([V(*at)+V(math.sin(a)*(r+.0006)*k,(y+h*(.70-.2*i))*k,math.cos(a)*(r+.0006)*k) for a in np.linspace(-.30,.30-(i==2)*.2,8)*w/r],.0007))
-def bottles():
-    T=Hero('small_bottles'); bottle(T,(-.080,0,.002),[(0,0),(.022,.0005),(.026,.004),(.0265,.030),(.0262,.056),(.021,.070),(.0115,.078),(.0095,.090),(.0098,.098)],'teal_glow' if False else 'sage',label=('cream',.016,.030,.034,.0270))
-    bottle(T,(-.004,0,-.002),[(0,0),(.018,.0005),(.0265,.010),(.0285,.026),(.024,.042),(.0125,.056),(.0082,.070),(.0080,.112),(.0092,.122)],'plum'); T.put('rope',hoop(.0092,.0022,20),(-.004,.066,-.002))
-    bottle(T,(.074,0,.004),[(0,0),(.024,.0005),(.0280,.005),(.0280,.020),(.0265,.040),(.0280,.060),(.0225,.072),(.0135,.080),(.0135,.088)],'amber',label=('cream',.020,.026,.030,.0278))
-    place('props/apothecary_table','Visual/SmallBottles1','small_bottles',stay=True)
-    T=Hero('wine_bottle'); bottle(T,(0,0,0),[(0,.004),(.030,.003),(.046,0),(.0540,.006),(.0555,.040),(.0550,.150),(.0535,.185),(.0440,.215),(.0270,.236),(.0185,.255),(.0165,.300),(.0168,.342)],'pine',label=('cream',.060,.085,.095,.0562)); T.put('red_cap',lathe([(0,.366),(.0155,.3655),(.0185,.360),(.0205,.335),(.0200,.312),(.0212,.300),(.0190,.300)],22,28,lambda q,g:np.stack([q[:,0],q[:,1]-.010*sm(.32,.30,q[:,1])*(1+np.sin(g*4)),q[:,2]],1)))
-    T.put('amber',plate(star(.016,6,.5),.0012,.0004),(0,.152,.0555)); place('props/apothecary_table','Visual/Bottle1','wine_bottle',stay=True)
-    T=Hero('potion_flask'); bottle(T,(0,0,0),[(0,.003),(.036,.002),(.055,.014),(.0630,.045),(.0620,.075),(.0500,.110),(.0300,.138),(.0170,.156),(.0150,.180),(.0155,.215),(.0190,.224)],'lilac',seg=48); T.put('brass',hoop(.0172,.0034,26),(0,.160,0)); T.put('brass',plate(crescent(.020),.0024,.0007),(.004,.062,.0625),(4,0,-25))
-    for i in range(5): a=i*TAU/5+.63; T.put('brass',plate(star(.0065,4,.36),.0016,.0004),(math.sin(a)*.0580,.030,math.cos(a)*.0580),(14,math.degrees(a),0)) if False else None
-    place('props/apothecary_table','Visual/Potion2','potion_flask',stay=True)
 def book(T,mat,w,h,d,at,R=None,stamp=None,seed=0,trim='amber'):
     # lying flat: w along X with the spine at -X, h high, d along Z
     R=np.eye(3) if R is None else R; at=V(*at); c=.0045+h*.05
@@ -149,5 +132,5 @@ def geode():
     for i in range(15):
         a=i*2.4; r=.027*math.sqrt(i/15); h=rng.uniform(.016,.030)*(1.25-r*18); w=rng.uniform(.0045,.0070); p=lathe([(w*.9,0),(w,.2*h),(w*.92,.62*h),(w*.35,.95*h),(0,h)],0,6); o=rot(-14,-18,0); T.put('teal_glow' if i%3 else 'lilac',p,V(.24,.070,.145)+o@V(math.sin(a)*r,math.cos(a)*r,-.012+r*.35),o@rot(90,0,0)@rot(math.cos(a)*-22*r/.027,0,math.sin(a)*22*r/.027),tint=rng.uniform(.7,1.2))
     place('props/trinket_shelf','Visual/Crystal','geode')
-for f in(geode,mug,bottles,papers,candles,hearth,horn): f()
+for f in(geode,mug,papers,candles,hearth,horn): f()
 finish('stock')

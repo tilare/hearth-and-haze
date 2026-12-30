@@ -8,6 +8,6 @@ python props36/slim.py $N | tail -1
 timeout 300 "$G" --headless --path "${W%/dev}" -s "$W/build36.gd" -- round36 $N 2>&1 | grep -E "ERROR|rror:|DONE" -A2 | grep -v "^--"
 python props36/patch.py $N
 # models made by hand win over the rounded ones
-[ -f props36/out/place_four.json ] && { python props36/place.py four stock room moving alive wardrobe valley tea brew plant; python props36/multi.py; python props36/sectors.py put; } | grep -v "PLACED\|MULTI\|SECTORS"
+[ -f props36/out/place_four.json ] && { python props36/place.py four stock room alive wardrobe valley tea brew plant kitchen; python props36/multi.py; python props36/sectors.py put; } | grep -v "PLACED\|MULTI\|SECTORS"
 # and the cones of its candles become flames
 timeout 200 "$G" --headless --path "${W%/dev}" -s "$W/flames37.gd" 2>&1 | grep -E "rror"

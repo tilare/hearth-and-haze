@@ -11,7 +11,8 @@ varying float faint;
 varying float number;
 
 void vertex() {
-	number = fract(INSTANCE_CUSTOM.y * 7.31 + float(INSTANCE_ID) * 0.618034);
+	// Only what never changes: the age (y of the custom data) does, and sway, color and twinkle all follow this.
+	number = fract(float(INSTANCE_ID) * 0.618034);
 	float edge;
 	mat4 model = beside_eyes(MODEL_MATRIX, CAMERA_POSITION_WORLD, edge);
 	vec3 middle = model[3].xyz;

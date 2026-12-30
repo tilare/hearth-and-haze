@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/armchair_cords.res" id="made_armchair_cords"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_cords.res" id="made_cushion_cords"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/000.res" id="round_000"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__armchair/002.res" id="round_002"]
@@ -39,6 +41,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.05)
 [node name="Model" type="MeshInstance3D" parent="Visual/Cushion" unique_id=421677391]
 mesh = ExtResource("round_000")
 
+[node name="Cords" type="MeshInstance3D" parent="Visual/Cushion"]
+mesh = ExtResource("made_cushion_cords")
+
 [node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("6_6c6r1")]
 transform = Transform3D(1.7, 0, 0, 0, 1.6834557, 0.23659429, 0, -0.23659429, 1.6834557, 0, 0.93, -0.262)
 part = 1
@@ -46,6 +51,9 @@ wakes_at = 0.15
 
 [node name="Frame" type="MeshInstance3D" parent="Visual" unique_id=332338721]
 mesh = ExtResource("round_001")
+
+[node name="Cords" type="MeshInstance3D" parent="Visual"]
+mesh = ExtResource("made_armchair_cords")
 
 [node name="Comforts" type="MeshInstance3D" parent="Visual" unique_id=57462685]
 mesh = ExtResource("round_002")

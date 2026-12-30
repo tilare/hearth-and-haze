@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rod_holder.res" id="made_rod_holder"]
 [ext_resource type="Script" path="res://props/fishing_spot.gd" id="1_46uuo"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="5_bhxd4"]
 [ext_resource type="Script" path="res://fishing/portal.gd" id="6_6oe4l"]
@@ -10,8 +11,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/portal_open.wav" id="9_cl4wo"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/portal_close.wav" id="10_25udh"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/portal_splash.wav" id="11_6lu4n"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__fishing_spot/000.res" id="round_000"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_xijgl"]
 size = Vector3(0.42, 1.15, 0.66)
 
@@ -114,7 +113,7 @@ script = ExtResource("1_46uuo")
 
 [node name="Holder" type="MeshInstance3D" parent="Visual" unique_id=620141261]
 layers = 4
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_rod_holder")
 
 [node name="Interactable" type="Area3D" parent="." unique_id=1669569978]
 collision_layer = 2

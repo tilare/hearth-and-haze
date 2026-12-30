@@ -1,12 +1,12 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rug.res" id="made_balcony_rug"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lemon_tree.res" id="made_lemon_tree"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_a.res" id="made_planter_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_b.res" id="made_planter_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_a.res" id="made_fern_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fern_b.res" id="made_fern_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_under.res" id="made_balcony_under"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rug.res" id="made_balcony_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_small.res" id="made_sock_small"]
@@ -377,11 +377,11 @@ mesh = ExtResource("made_planter_a")
 mesh = ExtResource("made_planter_b")
 
 [node name="LemonTree" type="MeshInstance3D" parent="." unique_id=1404612232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0, 0.38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0.2)
 mesh = ExtResource("made_lemon_tree")
 
 [node name="LemonTreeBody" type="StaticBody3D" parent="." unique_id=839607181]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.82, 0.18, -5.72)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.18, -5.9)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="LemonTreeBody" unique_id=2048554461]

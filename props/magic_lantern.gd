@@ -38,11 +38,18 @@ const TELL_SECONDS: float = 3.0
 ## The host takes over if nothing was heard for this long.
 const LEADERLESS_SECONDS: float = 12.0
 const MOST_HEADS: int = 4
-## Two clockwork moths carry the rail. How often their wings beat in a second, at rest and with the sheet
-## on its way, how far the wings swing back, and how much the whole thing bobs, in meters.
-const WING_BEATS: Vector2 = Vector2(0.42, 1.5)
-const WING_SWING: Vector2 = Vector2(-0.12, 0.85)
-const BOB: float = 0.007
+## Two clockwork moths sit on the rail, wings folded, and only work while the sheet is on its way:
+## how often their wings then beat in a second, and how far they swing back.
+const WING_BEATS: float = 5.5
+const WING_SWING: Vector2 = Vector2(-0.15, 0.95)
+## Folded wings, how much they stir with every breath, and how long a moth takes to stretch them.
+const WING_FOLDED: float = 1.22
+const WING_BREATH: float = 0.025
+const STRETCH_SECONDS: float = 0.9
+const STRETCH_GAP: Vector2 = Vector2(16.0, 45.0)
+## How far they lift the rail when they work, and how much it trembles then, in meters.
+const LIFT: float = 0.022
+const BOB: float = 0.004
 ## The lid over the lens stands open while there is light behind it.
 const LID_OPEN: float = -2.25
 const LID_SECONDS: float = 0.45
@@ -64,6 +71,9 @@ var _ember: float = 0.0
 var _lid: float = 0.0
 var _hurry: float = 0.0
 var _wing_time: float = 0.0
+## Seconds until one of them stretches its wings, and which one.
+var _stretch_in: float = 12.0
+var _stretching: int = 0
 var _motion: Tween
 var _leads: bool = true
 var _tell_in: float = 0.0
@@ -147,17 +157,25 @@ func _process(delta: float) -> void:
 		_keep_together(delta)
 
 
-## The moths beat their wings slowly, one a little after the other, and faster when there is work.
+## The moths doze on the rail. With work to do they wake up, spread their wings and pull.
 func _fly(delta: float, moving: bool) -> void:
-	_hurry = move_toward(_hurry, 1.0 if moving else 0.0, delta * 1.6)
-	_wing_time += delta * lerpf(WING_BEATS.x, WING_BEATS.y, _hurry)
+	_hurry = move_toward(_hurry, 1.0 if moving else 0.0, delta * (4.0 if moving else 1.4))
+	_wing_time += delta
+	_stretch_in -= delta
+	if _stretch_in < -STRETCH_SECONDS:
+		_stretch_in = randf_range(STRETCH_GAP.x, STRETCH_GAP.y)
+		_stretching = 1 - _stretching
+	var effort: float = smoothstep(0.0, 1.0, _hurry)
 	for index: int in _moths.size():
-		var beat: float = sin((_wing_time + index * 0.31) * TAU)
-		var angle: float = lerpf(WING_SWING.x, WING_SWING.y, 0.5 - 0.5 * beat)
+		var beat: float = sin((_wing_time * WING_BEATS + index * 0.31) * TAU)
+		var folded: float = WING_FOLDED + sin(_wing_time * 1.3 + index * 2.0) * WING_BREATH
+		if index == _stretching and _stretch_in < 0.0:
+			folded -= 0.75 * sin(-_stretch_in / STRETCH_SECONDS * PI)
+		var angle: float = lerpf(folded, lerpf(WING_SWING.x, WING_SWING.y, 0.5 - 0.5 * beat), effort)
 		(_moths[index].get_node("WingL") as Node3D).basis = Basis(Vector3.UP, angle)
 		(_moths[index].get_node("WingR") as Node3D).basis = Basis(Vector3.UP, -angle) * Basis.from_scale(Vector3(-1.0, 1.0, 1.0))
-	_hanging.position.y = _hanging_y + sin(_wing_time * TAU + 0.4) * BOB
-	_hanging.rotation.z = sin(_wing_time * TAU * 0.5) * BOB * 0.45
+	_hanging.position.y = _hanging_y + (LIFT + sin(_wing_time * WING_BEATS * TAU) * BOB) * effort
+	_hanging.rotation.z = sin(_wing_time * 7.0) * BOB * effort
 
 
 func _move_lid(delta: float) -> void:

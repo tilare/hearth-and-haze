@@ -170,7 +170,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 0, 0.02)
 mesh = ExtResource("made_sheet_cord")
 
 [node name="Moth1" type="Node3D" parent="Hanging"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.285, 0.074, 0.012)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -1.285, 0.074, 0.012)
 
 [node name="Body" type="MeshInstance3D" parent="Hanging/Moth1"]
 cast_shadow = 0
@@ -187,7 +187,7 @@ cast_shadow = 0
 mesh = ExtResource("made_sheet_moth_wing")
 
 [node name="Moth2" type="Node3D" parent="Hanging"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.285, 0.074, 0.012)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 1.285, 0.074, 0.012)
 
 [node name="Body" type="MeshInstance3D" parent="Hanging/Moth2"]
 cast_shadow = 0

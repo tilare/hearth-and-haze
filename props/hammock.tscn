@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__hammock/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__hammock/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hammock_stand.res" id="made_hammock_stand"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hammock_sling.res" id="made_hammock_sling"]
 [ext_resource type="Script" path="res://props/hammock.gd" id="1_a4y37"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="7_vgi0k"]
 [ext_resource type="Script" path="res://interaction/seat.gd" id="8_13cov"]
@@ -33,10 +33,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, -0.26, 0)
 
 [node name="Model" type="MeshInstance3D" parent="Visual/Sling" unique_id=1226214114]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_hammock_sling")
 
 [node name="Stand" type="MeshInstance3D" parent="Visual" unique_id=1943426760]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_hammock_stand")
 
 [node name="Body" type="StaticBody3D" parent="." unique_id=804767712]
 collision_mask = 0

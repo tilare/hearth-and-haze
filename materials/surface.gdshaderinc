@@ -25,7 +25,7 @@ const vec3 SNOW = vec3(0.80, 0.84, 0.94);
 
 #ifdef TINTED
 /// What it is made of: 0 plain, 1 wood, 2 stone, 3 metal, 4 cloth, 5 soft things such as leaves,
-/// fur and wax, 6 bark and rock, larger and rougher, 7 fur, 8 feathers, 9 damp hide.
+/// fur and wax, 6 bark and rock, larger and rougher, 7 fur, 8 feathers, 9 damp hide, 10 bark from close by.
 uniform int stuff = 0;
 /// How strongly that shows.
 uniform float marks : hint_range(0.0, 2.0) = 1.0;
@@ -67,6 +67,15 @@ float hair(vec3 p, vec3 along, float fine) {
 		height += share.z * trip_noise(q * vec3(1.0, 1.0, 0.10) + 9.0);
 	}
 	return height;
+}
+
+/// Plates of bark with furrows between them, 0 in the depth of a furrow.
+float bark(vec3 p, vec3 along) {
+	float far = dot(p, along);
+	vec3 q = (p - along * far) * 58.0 + along * far * 10.0 + (trip_noise(p * 16.0) - 0.5) * 2.6;
+	float plates = smoothstep(0.02, 0.42, abs(trip_noise(q) - 0.5) * 2.0);
+	float cracks = smoothstep(0.0, 0.34, abs(trip_noise(q * vec3(2.7, 2.7, 2.7) + 7.0) - 0.5) * 2.0);
+	return plates * 0.62 + cracks * 0.24 + trip_noise(p * 420.0) * 0.14;
 }
 
 float blotches(vec3 p, float size) {
@@ -192,8 +201,8 @@ void fragment() {
 			vec3 lay = normalize(grain);
 			float close = 1.0 - smoothstep(2.0, 6.0, length(VERTEX) / copied);
 			float fine = stuff == 9 ? 210.0 : (stuff == 8 ? 420.0 : 300.0);
-			float height = stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine);
-			mark = (height - 0.5) * (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22)) * close;
+			float height = stuff == 10 ? bark(own_place, lay) : (stuff == 9 ? trip_noise(own_place * fine) : hair(own_place, lay, fine));
+			mark = (height - 0.5) * (stuff == 10 ? 1.05 : (stuff == 7 ? 0.62 : (stuff == 8 ? 0.55 : 0.22))) * close;
 			if (close > 0.0) {
 				// The same strokes catch the light: tilts the normal by how the height changes on the screen.
 				vec3 dx = dFdx(VERTEX);
@@ -201,7 +210,7 @@ void fragment() {
 				vec3 r1 = cross(dy, NORMAL);
 				vec3 r2 = cross(NORMAL, dx);
 				float det = dot(dx, r1);
-				float deep = (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009)) * marks * close * copied;
+				float deep = (stuff == 10 ? 0.0035 : (stuff == 7 ? 0.0006 : (stuff == 8 ? 0.0006 : 0.0009))) * marks * close * copied;
 				vec3 slope = (r1 * dFdx(height) + r2 * dFdy(height)) * sign(det) * deep;
 				NORMAL = normalize(max(abs(det), 1e-12) * NORMAL - slope);
 			}

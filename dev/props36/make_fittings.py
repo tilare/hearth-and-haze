@@ -19,10 +19,12 @@ def perch():
     f=join(.030,f,chain(bar,[.0085,.018,.0265,.0280,.0280,.0265,.0195,.0100],60))
     for c,d,r,e in(((.010,.40,.030),(.052,.455,.052),.017,.012),((-.024,.70,-.028),(-.075,.765,-.055),.017,.0085),((.02,1.16,-.02),(.085,1.235,-.055),.013,.0050),((-.295,1.462,0),(-.325,1.41,.028),.012,.0055)): f=join(.018,f,cap(c,d,r,e))
     for c,r in(((.030,.62,.016),.022),((-.030,.95,.012),.020),((.012,.18,.036),.024)): f=join(.016,f,ell(c,(r,r*1.25,r)))
-    f=push(f,lambda p:.0062*(noise3(p*V(95,11,95),3)-.45)*(1-.80*np.exp(-((p[:,0])/.12)**2)*sm(1.40,1.43,p[:,1])))
+    run_=lambda p:np.where((p[:,1]>1.42)[:,None],p*V(9,78,78),p*V(78,9,78)); f=push(f,lambda p:.0066*(noise3(run_(p),3)-.45)*(1-.80*np.exp(-((p[:,0])/.12)**2)*sm(1.40,1.43,p[:,1])))
     claw=lambda p:sm(.55,.95,np.sin(p[:,0]*330+np.sin(p[:,2]*60)*1.4))*sm(1.448,1.463,p[:,1])*sm(.35,.55,noise3(p*V(28,1,28),9))*sm(.27,.20,np.abs(p[:,0]))
-    base=bark('43322c','8a6a50',None,1,lambda p:sm(.50,.05,p[:,1])*.9+.55*sm(.002,-.03,p[:,2])*sm(1.2,.4,p[:,1]))
-    T.add('wood',skin(f,(-.42,.0,-.12),(.37,1.55,.10),.0045),lambda p:mix(base(p),flatc(p,'d2a878'),np.maximum(claw(p)*.95,.75*sm(1.468,1.476,p[:,1])*sm(.16,.06,np.abs(p[:,0])))))
+    base=lambda p,b=bark('43322c','8a6a50',None,1,lambda p:sm(.50,.05,p[:,1])*.9+.55*sm(.002,-.03,p[:,2])*sm(1.2,.4,p[:,1])):b(np.where((p[:,1]>1.42)[:,None],p[:,[1,0,2]]+V(0,0,3),p))
+    # the bark itself is drawn by the material; the grain runs up the trunk and along the bar
+    along=lambda p,n:np.where((sm(1.40,1.45,p[:,1])>.5)[:,None],V(1,0,0),V(0,1,0))
+    T.add('bark',skin(f,(-.42,.0,-.12),(.37,1.55,.10),.0032,2,along),lambda p:mix(base(p),flatc(p,'d2a878'),np.maximum(claw(p)*.95,.75*sm(1.468,1.476,p[:,1])*sm(.16,.06,np.abs(p[:,0])))))
     for c,d,r in(((.052,.455,.052),(.6,.72,.35),.0118),((-.075,.765,-.055),(-.55,.75,-.33),.0083)): T.add('wood_light',at(lathe([(0,-.002),(r,-.002),(r*.98,.0006),(0,.0010)],0,20),c,stand(d)),lambda p,c=c,r=r:mix(flatc(p,'c9996a'),flatc(p,'8a5c3a'),.5+.5*np.sin(np.linalg.norm(p-V(*c),axis=1)*2600)))
     # a last green twig
     tw=[(.085,1.235,-.055),(.115,1.285,-.070),(.125,1.335,-.068)]; T.add('wood',cord(tw,lambda t:.0045-.003*t,10,8),'5b463a')

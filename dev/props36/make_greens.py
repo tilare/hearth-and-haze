@@ -35,21 +35,27 @@ def blossom(T,p,d,r,h,mid,n=5,cup=.35,mat='cream'):
     R=face(d); shape=lambda v:math.sin(PI*min(1,v*.92+.06))**.6
     for i in range(n): T.add(mat,at(leafy(r,r*(5.2/n if n<8 else .42),-cup,.10,.05,3,4,shape),(0,0,0),rot(-90,0,0)@rot(0,360*i/n,0)),h,p,R,g=.25,sc=300)
     T.add('amber',ball(r*.26,(1,1,.6),10,8),mid,p+R@V(0,0,r*.12),R)
-def planter(angle,name,node,seed):
-    global rng; rng=np.random.default_rng(seed); T=Shape(name); place('room/balcony',node,name); a=math.radians(angle); out=V(math.sin(a),0,-math.cos(a)); M=np.stack([np.cross(V(0,1,0),out),V(0,1,0),out],1); O=V(0,.84,-5.9)+out*3.42
-    A=lambda m,p,h,q=(0,0,0),r=None,**k:T.add(m,p,h,O+M@V(*q),M@(np.eye(3) if r is None else r if isinstance(r,np.ndarray) else rot(*r)),**k); W=.78
+def planter(angle,name,node,seed,scene='room/balcony',O=None,W=.78,spots=None,trails=None,along=0.):
+    # with O it hangs on irons on the wall behind it, otherwise over the railing
+    global rng; rng=np.random.default_rng(seed); T=Shape(name); wall=O is not None; place(scene,node,name); a=math.radians(angle); out=V(math.sin(a),0,-math.cos(a)); M=np.stack([np.cross(V(0,1,0),out),V(0,1,0),out],1); O=out*O[2]+V(0,O[1],0)+np.cross(V(0,1,0),out)*along if wall else V(0,.84,-5.9)+out*3.42
+    A=lambda m,p,h,q=(0,0,0),r=None,**k:T.add(m,p,h,O+M@V(*q),M@(np.eye(3) if r is None else r if isinstance(r,np.ndarray) else rot(*r)),**k)
     wo=lambda k:(lambda p:mix(flatc(p,'6f4a30'),flatc(p,'9c6e46'),noise3((p-O)@M*V(8,60,60)+k))*(.8+.36*noise3((p-O)@M*V(20,240,240)))[:,None])
     for y,k in((-.066,1),(.000,2),(.066,3)):
         for s in(-1,1): A('wood',block((W,.062,.022),1.),wo(k*s),(0,y,s*(.099+.012*(y+.066))))
         for s in(-1,1): A('wood',block((.022,.062,.178),1.),wo(k+s*7),(s*(W/2-.012),y,0))
     for s in(-1,1): 
         A('wood_dark',block((W+.040,.022,.034),1.),'5b3b2a',(0,.104,s*.106)); A('wood_dark',block((.036,.022,.20),1.),'5b3b2a',(s*(W/2),.104,0))
-        for x in(-.355,.355): A('wood_dark',block((.034,.200,.014),1.),'5b3b2a',(x,-.002,s*.113)); [A('iron',ball(.0060,(1,1,.6),10,8),'8a7a74',(x,y,s*.121)) for y in(-.07,.06)]
-    A('wood_dark',block((W,.018,.19),1.),'4c3026',(0,-.098,0)); A('ink',sheet(30,8,lambda u,v:((u-.5)*.74,.080+.008*math.sin(u*40)*math.sin(v*9+u*20),(v-.5)*.176),(0,1,0)),'4a3428',g=.6,sc=60)
-    for x in(-.28,.28): A('iron',sweep([(x,-.060,-.122),(x,.120,-.126),(x,.225,-.150),(x,.243,-.240),(x,.232,-.380),(x,.190,-.398)],lambda t:boxy(.026,.0085,14),40,(1,0,0)),'5a4b50',g=.5,sc=60); A('iron',sweep([(x,-.060,-.118),(x,-.112,-.060),(x,-.118,.040),(x,-.100,.112),(x,-.060,.124)],lambda t:boxy(.022,.0065,14),30,(1,0,0)),'5a4b50',g=.5,sc=60)
+        for x in((-W/2+.035,0,W/2-.035) if wall else (-.355,.355)): A('wood_dark',block((.034,.200,.014),1.),'5b3b2a',(x,-.002,s*.113)); [A('iron',ball(.0060,(1,1,.6),10,8),'8a7a74',(x,y,s*.121)) for y in(-.07,.06)]
+    A('wood_dark',block((W,.018,.19),1.),'4c3026',(0,-.098,0)); A('ink',sheet(30,8,lambda u,v:((u-.5)*(W-.04),.080+.008*math.sin(u*40)*math.sin(v*9+u*20),(v-.5)*.176),(0,1,0)),'4a3428',g=.6,sc=60)
+    if wall:
+        for x in(-W*.31,W*.31):
+            A('iron',sweep([(x,.085,.126),(x,-.060,.124),(x,-.112,.100),(x,-.120,0),(x,-.120,-.120),(x,-.118,-.300)],lambda t:boxy(.026,.0085,14),40,(1,0,0)),'5a4b50',g=.5,sc=60); A('iron',sweep([(x,.040,-.318),(x,-.120,-.320),(x,-.420,-.318)],lambda t:boxy(.034,.010,14),20,(1,0,0)),'5a4b50',g=.5,sc=60)
+            A('iron',cord([(x,-.400,-.310),(x,-.330,-.220),(x,-.230,-.110),(x,-.140,.030)],lambda t:.0095-.002*math.sin(t*PI),28,12),'5a4b50',g=.5,sc=60); A('iron',cord([(x,-.225+math.cos(t)*.034*(1-t/8.5),-.215+math.sin(t)*.034*(1-t/8.5)) for t in np.linspace(.2,6.8,30)],lambda t:.0058-.002*t,0,10),'5a4b50',g=.5,sc=60); [A('iron',ball(.0085,(1,1,.6),12,8),'8a7a74',(x,y,-.310)) for y in(.015,-.375)]
+    else:
+        for x in(-.28,.28): A('iron',sweep([(x,-.060,-.122),(x,.120,-.126),(x,.225,-.150),(x,.243,-.240),(x,.232,-.380),(x,.190,-.398)],lambda t:boxy(.026,.0085,14),40,(1,0,0)),'5a4b50',g=.5,sc=60); A('iron',sweep([(x,-.060,-.118),(x,-.112,-.060),(x,-.118,.040),(x,-.100,.112),(x,-.060,.124)],lambda t:boxy(.022,.0065,14),30,(1,0,0)),'5a4b50',g=.5,sc=60)
     P=lambda x,y,z:O+M@V(x,y,z); D=lambda x,y,z:M@V(x,y,z)
     # lavender in the middle and at one end, geraniums, daisies, and ivy that hangs over
-    spots=[(-.30,'lav'),(-.20,'ger'),(-.09,'dai'),(.03,'lav'),(.14,'ger'),(.25,'dai'),(.33,'lav')]; 
+    spots=spots or [(-.30,'lav'),(-.20,'ger'),(-.09,'dai'),(.03,'lav'),(.14,'ger'),(.25,'dai'),(.33,'lav')]; 
     if seed%2: spots=[(-x,k) for x,k in spots]
     for x0,kind in spots:
         if kind=='lav':
@@ -66,7 +72,7 @@ def planter(angle,name,node,seed):
         else:
             for i in range(24): d=V(rng.normal()*.8,rng.uniform(.4,1),rng.normal()*.8); put_leaf(T,P(x0+rng.normal()*.024,.082,rng.normal()*.034),M@d,rng.uniform(.045,.070),.014,vary('5f8a40'),'a4c070',.7,'leaf',3,5,n=4)
             for i in range(7): e=V(x0+rng.normal()*.040,rng.uniform(.140,.190),rng.normal()*.045); T.add('leaf',cord([P(x0+(e[0]-x0)*.3,.085,e[2]*.3),P(*e)],.0013,5,5),'7a9a50'); blossom(T,P(*e),M@V(rng.normal()*.35,1,.35+rng.normal()*.35),.0165,'f6f0e2','e8ac34',12,.10)
-    for k,(x,L) in enumerate(((-.25,.30),(-.21,.20),(.18,.36),(.22,.24),(.02,.16))):
+    for k,(x,L) in enumerate(trails or ((-.25,.30),(-.21,.20),(.18,.36),(.22,.24),(.02,.16))):
         Q=spline([(x,.085,.07),(x+.004,.118,.118),(x+.010,.080,.148),(x-.014,-.04-L*.1,.146),(x+.016,-.02-L*.55,.143),(x,.02-L,.140)],40); T.add('leaf',cord([P(*q) for q in Q],lambda t:.0022*(1-.6*t),0,6),'5f7a40')
         for j in range(5,40,2): s=1 if j%4==1 else -1; ivy_leaf(T,P(*(Q[j]+V(s*.006,0,.005))),M@V(s*.8,-.55,.35),M@V(0,.25,1),.030*(1-.35*j/40))
 def round_leaf(T,p,d,r):

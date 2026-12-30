@@ -1,10 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="Shader" path="res://fishing/rod.gdshader" id="rod_shader"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fishing_rod_rod.res" id="made_fishing_rod_rod"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__fishing_rod/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__fishing_rod/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fishing_rod_crank.res" id="made_fishing_rod_crank"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/fishing_rod_lure.res" id="made_fishing_rod_lure"]
 [ext_resource type="Script" path="res://items/fishing_rod.gd" id="1_13f4y"]
-[ext_resource type="Shader" path="res://fishing/rod.gdshader" id="8_yk7uj"]
 [ext_resource type="Shader" path="res://fishing/line.gdshader" id="9_ys14n"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/rod_cast.wav" id="14_8f6kh"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/rod_reel.wav" id="15_xck2c"]
@@ -13,55 +13,46 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/catch_thrown.wav" id="18_j2wqa"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2f0sh"]
+[sub_resource type="ShaderMaterial" id="rod_0"]
 render_priority = 0
-shader = ExtResource("8_yk7uj")
+shader = ExtResource("rod_shader")
 shader_parameter/albedo = Color(0.65882355, 0.4627451, 0.2901961, 1)
 shader_parameter/roughness = 0.9
 shader_parameter/metallic = 0.0
 shader_parameter/rod_length = 1.9
 shader_parameter/bend = Vector3(0, 0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_na2jw"]
+[sub_resource type="ShaderMaterial" id="rod_1"]
 render_priority = 0
-shader = ExtResource("8_yk7uj")
+shader = ExtResource("rod_shader")
+shader_parameter/albedo = Color(0.7882353, 0.6039216, 0.27058825, 1)
+shader_parameter/roughness = 0.35
+shader_parameter/metallic = 0.55
+shader_parameter/rod_length = 1.9
+shader_parameter/bend = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="rod_2"]
+render_priority = 0
+shader = ExtResource("rod_shader")
+shader_parameter/albedo = Color(0.91764706, 0.8509804, 0.72156864, 1)
+shader_parameter/roughness = 0.9
+shader_parameter/metallic = 0.0
+shader_parameter/rod_length = 1.9
+shader_parameter/bend = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="rod_3"]
+render_priority = 0
+shader = ExtResource("rod_shader")
 shader_parameter/albedo = Color(0.2901961, 0.1882353, 0.16078432, 1)
 shader_parameter/roughness = 0.9
 shader_parameter/metallic = 0.0
 shader_parameter/rod_length = 1.9
 shader_parameter/bend = Vector3(0, 0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ydse7"]
+[sub_resource type="ShaderMaterial" id="rod_4"]
 render_priority = 0
-shader = ExtResource("8_yk7uj")
-shader_parameter/albedo = Color(0.7882353, 0.6039216, 0.27058825, 1)
-shader_parameter/roughness = 0.35
-shader_parameter/metallic = 0.8
-shader_parameter/rod_length = 1.9
-shader_parameter/bend = Vector3(0, 0, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c3fdw"]
-render_priority = 0
-shader = ExtResource("8_yk7uj")
-shader_parameter/albedo = Color(0.49019608, 0.32156864, 0.21176471, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/rod_length = 1.9
-shader_parameter/bend = Vector3(0, 0, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dqtu"]
-render_priority = 0
-shader = ExtResource("8_yk7uj")
-shader_parameter/albedo = Color(0.7137255, 0.2509804, 0.23529412, 1)
-shader_parameter/roughness = 0.9
-shader_parameter/metallic = 0.0
-shader_parameter/rod_length = 1.9
-shader_parameter/bend = Vector3(0, 0, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qfaja"]
-render_priority = 0
-shader = ExtResource("8_yk7uj")
-shader_parameter/albedo = Color(0.91764706, 0.8509804, 0.72156864, 1)
+shader = ExtResource("rod_shader")
+shader_parameter/albedo = Color(0.41960785, 0.20784314, 0.3764706, 1)
 shader_parameter/roughness = 0.9
 shader_parameter/metallic = 0.0
 shader_parameter/rod_length = 1.9
@@ -116,12 +107,11 @@ unique_name_in_owner = true
 layers = 4
 custom_aabb = AABB(-0.6, -0.1, -0.6, 1.2, 2.1, 1.2)
 mesh = ExtResource("made_fishing_rod_rod")
-surface_material_override/0 = SubResource("ShaderMaterial_2f0sh")
-surface_material_override/1 = SubResource("ShaderMaterial_na2jw")
-surface_material_override/2 = SubResource("ShaderMaterial_ydse7")
-surface_material_override/3 = SubResource("ShaderMaterial_c3fdw")
-surface_material_override/4 = SubResource("ShaderMaterial_8dqtu")
-surface_material_override/5 = SubResource("ShaderMaterial_qfaja")
+surface_material_override/0 = SubResource("rod_0")
+surface_material_override/1 = SubResource("rod_1")
+surface_material_override/2 = SubResource("rod_2")
+surface_material_override/3 = SubResource("rod_3")
+surface_material_override/4 = SubResource("rod_4")
 
 [node name="Crank" type="Node3D" parent="." unique_id=1190697683]
 unique_name_in_owner = true
@@ -129,7 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.43, 0.05)
 
 [node name="Handle" type="MeshInstance3D" parent="Crank" unique_id=1141819452]
 layers = 4
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_fishing_rod_crank")
 
 [node name="Line" type="MeshInstance3D" parent="." unique_id=395914061]
 unique_name_in_owner = true
@@ -146,7 +136,7 @@ unique_name_in_owner = true
 [node name="Float" type="MeshInstance3D" parent="Lure" unique_id=604198167]
 layers = 4
 cast_shadow = 0
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_fishing_rod_lure")
 
 [node name="Bead" type="MeshInstance3D" parent="Lure" unique_id=1056101447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)

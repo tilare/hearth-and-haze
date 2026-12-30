@@ -1,5 +1,11 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_stove.res" id="made_kitchen_stove"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_counter.res" id="made_kitchen_counter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_cabinet.res" id="made_kitchen_cabinet"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_door_left.res" id="made_kitchen_door_left"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kitchen_door_right.res" id="made_kitchen_door_right"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/candle_flame.res" id="made_candle_flame"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle.res" id="made_kettle"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/kettle_lid.res" id="made_kettle_lid"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_1.res" id="made_tea_jar_1"]
@@ -11,11 +17,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_jar_4.res" id="made_tea_jar_4"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tea_lid_4.res" id="made_tea_lid_4"]
 [ext_resource type="Shader" path="res://props/beer_stream.gdshader" id="pour_shader"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/004.res" id="round_004"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__kitchen/015.res" id="round_015"]
 [ext_resource type="Script" path="res://props/kitchen.gd" id="1_uv3ej"]
 [ext_resource type="Script" path="res://tea/tea_data.gd" id="2_vdq2r"]
@@ -188,10 +189,16 @@ teas = Array[ExtResource("2_vdq2r")]([ExtResource("3_f6k7m"), ExtResource("4_o2d
 [node name="Visual" type="Node3D" parent="." unique_id=749644079]
 
 [node name="Stove" type="MeshInstance3D" parent="Visual" unique_id=115547056]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_kitchen_stove")
 
 [node name="Counter" type="MeshInstance3D" parent="Visual" unique_id=683302481]
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_kitchen_counter")
+
+[node name="CounterFlame" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12875, 1.0182, -0.26827)
+cast_shadow = 0
+extra_cull_margin = 0.1
+mesh = ExtResource("made_candle_flame")
 
 [node name="CounterLight" type="OmniLight3D" parent="Visual" unique_id=1780470422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16474032, 1.12, -0.08197415)
@@ -210,7 +217,7 @@ omni_range = 2.6
 script = ExtResource("20_gd3un")
 
 [node name="Cabinet" type="MeshInstance3D" parent="Visual" unique_id=1860781838]
-mesh = ExtResource("round_002")
+mesh = ExtResource("made_kitchen_cabinet")
 
 [node name="LeftHinge" type="Node3D" parent="Visual" unique_id=270402393]
 transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 0.0962556, 1.88, -0.13637863)
@@ -219,7 +226,7 @@ transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.9914
 unique_name_in_owner = true
 
 [node name="Panel" type="MeshInstance3D" parent="Visual/LeftHinge/LeftDoor" unique_id=235177044]
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_kitchen_door_left")
 
 [node name="RightHinge" type="Node3D" parent="Visual" unique_id=2020797567]
 transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.991445, 1.2364173, 1.88, 0.013726532)
@@ -228,7 +235,7 @@ transform = Transform3D(0.991445, 0, -0.13052623, 0, 1, 0, 0.13052623, 0, 0.9914
 unique_name_in_owner = true
 
 [node name="Panel" type="MeshInstance3D" parent="Visual/RightHinge/RightDoor" unique_id=1398775171]
-mesh = ExtResource("round_004")
+mesh = ExtResource("made_kitchen_door_right")
 
 [node name="Tins" type="Node3D" parent="Visual" unique_id=428820174]
 unique_name_in_owner = true

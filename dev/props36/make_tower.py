@@ -57,16 +57,6 @@ def frames():
             for i,(a,b) in enumerate(zip(q[:-1],q[1:])): w=.28 if i%2==0 else .20; bput(['stone_light','stone'][i%2],moved(stone((w,b-a-.012,.25),i*5+t+60,6,.40,.6),(t*(.755+w/2),(a+b)/2,.0)),x0)
         for i in range(5): w=.415; p=stone((w-.012,.30+.05*(i==2),.27),i+80,6,.40,.6); p.v[:,0]+=p.v[:,1]*(i-2)*.16; bput('stone_light' if i%2==0 else 'stone',moved(p,((i-2)*w,2.965+.02*(i==2),.005)),x0)
         bput('stone_light',moved(stone((2.02,.125,.42),90+s,9,.5,.4),(0,1.025,.05)),x0)
-        # a box of flowers on two irons
-        bput('wood',moved(stone((1.42,.19,.24),93+s,8,.35,.4),(0,.80,.235)),x0,tone(.05,(1.0,.92,.86))); bput('wood_dark',moved(stone((1.48,.045,.28),95+s,8,.6,.4),(0,.895,.235)),x0)
-        for x in(-.45,.45): bput('iron',rope([(x,.98,.12),(x,.93,.37),(x,.70,.37),(x,.66,.25),(x,.60,.10)],.012,18),x0,1.0)
-        for i in range(40):
-            x=rng.uniform(-.66,.66); z=.235+rng.uniform(-.09,.12); y=.93+rng.uniform(0,.07); bput(['leaf','sage','plant_leaf'][i%3],moved(ball(rng.uniform(.040,.065),(1,.55,1),8,6),(x,y,z),(rng.uniform(-30,30),0,rng.uniform(-30,30))),x0,tone(.2,(1,1,1)))
-        for i in range(30):
-            x=rng.uniform(-.66,.66); z=.24+rng.uniform(-.08,.15); y=.99+rng.uniform(0,.08); c=['lavender','red_cap','amber','cream'][int(x*3+9)%4]
-            for k in range(5): a=k*TAU/5; bput(c,moved(ball(.015,(1.1,.5,1),6,4),(x+math.cos(a)*.017,y,z+math.sin(a)*.017)),x0,tone(.12,(1,1,1)))
-            bput('leaf_gold',moved(ball(.010,(1,.8,1),6,4),(x,y+.005,z)),x0,1.0)
-        for i in range(7): x=-.6+.2*i; bput('leaf',rope([(x,.93,.36),(x+.03,.85,.41),(x+rng.uniform(-.05,.05),.70+rng.uniform(-.1,.06),.39)],lambda t:.012-.007*t,10),x0,tone(.2,(1,1,1)))
         # shutters laid back against the wall, each with a moon cut into it
         for t in(-1,1):
             c=lin('54385e'); m='plum'; tn=c/np.maximum(alb(m),.01)
@@ -75,26 +65,6 @@ def frames():
             for y in(1.32,2.58): bput(m,moved(stone((.30 if near else .47,.085,.035),int(y*9)+t+20,7,.5,.35),(t*(1.345+o),y,.195),(0,t*4,0)),x0,tn*.8); bput('iron',moved(stone((.22 if near else .30,.030,.014),7,5,.5,.2),(t*(1.24+o*.5),y+.0,.218),(0,t*4,0)),x0,1.0)
             bput('brass',moved(plate(crescent(.085),.012,.003),(t*(1.345+o),2.02,.196),(0,t*4,20*t)),x0,1.0)
     place('room/tower_outside','Frames','tower_frames')
-def leaf_shape():
-    # five points, slightly folded along the middle
-    xy=[(0,-.42),(.10,-.40),(.40,-.46),(.44,-.12),(.62,.12),(.30,.18),(.18,.42),(0,.66),(-.18,.42),(-.30,.18),(-.62,.12),(-.44,-.12),(-.40,-.46),(-.10,-.40)]; v=[(0,0,.10)]+[(x,y,.16*abs(x)*-1+.02) for x,y in xy]; n=len(xy); f=np.array([[0,1+i,1+(i+1)%n] for i in range(n)]); v=np.array(v,float); nn=normals(v,f)
-    if nn[:,2].sum()<0: nn=-nn
-    nn=unit(nn*V(1,1,1)+V(0,0,.6)); c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])[:,2]; f=np.where(c[:,None]>0,f[:,::-1],f); return Piece(v,nn,f,None,(0,1,0),'sheet')
-LEAF=leaf_shape()
-def ivy(T,x0,y0,h,wide,seed,r=R):
-    g=np.random.default_rng(seed)
-    for s in range(5):
-        x,y=x0+g.uniform(-.25,.25),y0; P=[(x,y,.10)]; top=y0+h*g.uniform(.55,1.0); lean=(s-2)*wide*.5
-        while y<top: y+=.16; f=(y-y0)/h; x=x0+(P[0][0]-x0)+lean*f**1.2+.13*math.sin(y*2.1+s*2+seed); P.append((x,y,.105+.02*math.sin(y*5+s)))
-        if len(P)<3: continue
-        T.put('wood_dark',bow(rope(P,lambda t:.022-.014*t,len(P)*2),r),tint=.9)
-        for i,(a,b,c) in enumerate(P[1:]):
-            for k in range(5):
-                d=g.uniform(.05,.26)*(1-.5*i/len(P)); w=g.uniform(0,TAU); q=moved(LEAF,(0,0,0)); q.v=q.v*g.uniform(.085,.135); q=moved(q,(a+math.cos(w)*d,b+math.sin(w)*d*.8,c+g.uniform(.02,.075)),(g.uniform(-35,5),g.uniform(-30,30),g.uniform(130,230)))
-                T.put(['leaf','sage','plant_leaf','leaf'][int(g.integers(4))],bow(q,r),tint=np.outer(np.ones(len(q.v)),(1,1,1))*g.uniform(.55,1.05))
-def vines():
-    T=Hero('tower_ivy',group='ivy'); ivy(T,-6.95,-.55,4.0,.55,3); ivy(T,-2.35,-.02,3.1,.30,4); ivy(T,6.75,-.55,3.7,.50,5); ivy(T,2.05,-.02,1.5,.22,6); ivy(T,14.5,-.55,3.9,.7,7); ivy(T,-13.0,-.55,3.2,.7,8)
-    place('room/tower_outside','Far/Ivy','tower_ivy')
 def eaves():
     T=Hero('tower_eaves',group='eaves'); n=24
     for i in range(n):
@@ -267,6 +237,6 @@ def watcher():
     place('stars/watcher','Wizard','watcher_wizard',['Wizard/Part']+['Wizard/Part%d'%i for i in range(2,9)]+['Wizard/Arm','Wizard/Arm2'],at=(-.10,9.19,.30))
     A=Hero('watcher_arm'); A.put('leaf',lathe([(0,.05),(.085,.03),(.105,-.06),(.115,-.30),(.150,-.58),(.205,-.80),(.195,-.82),(.12,-.74),(0,-.70)][::-1],36,26,lambda q,g:q*np.stack([1+.05*np.sin(g*5),1+0*g,1+.05*np.sin(g*5)],1)),tint=robe); A.put('amber',hoop(.200,.020,26,1.2,8),(0,-.80,0)); A.put('skin',skin(join(.03,ell((0,-.93,0),(.085,.095,.055)),cap((0,-.70,0),(0,-.90,0),.055),*[chain([(x*.7,-.97,.0),(x*1.35,-1.09+abs(x)*.35,.01)],.027) for x in(-.075,-.025,.025,.075)],chain([(-.06,-.90,.02),(-.135,-.95,.05)],.027)),(-.2,-1.18,-.10),(.2,-.62,.14),.012)); place('stars/watcher','Arm/Sleeve','watcher_arm',['Arm/Hand'])
     G=Hero('watcher_glass',seen=False); G.put('window_light',lathe([(0,-.26),(.20,-.26),(.245,-.1),(.255,.08),(.21,.33),(0,.34)],16,20)); place('stars/watcher','Lantern','watcher_glass',keep=True,at=(-2.1,10.98,.9))
-for f in(wall,frames,vines,eaves,roof,base,under,watcher):
+for f in(wall,frames,eaves,roof,base,under,watcher):
     if not os.environ.get('WHO') or f.__name__ in os.environ['WHO'].split(','): f()
 finish('tower')

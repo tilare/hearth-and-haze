@@ -20,6 +20,7 @@ render_priority = 0
 shader = ExtResource("20_ggw3c")
 shader_parameter/water = Color(0.16, 0.5, 0.52, 1)
 shader_parameter/globe_radius = 0.5
+shader_parameter/open_above = 0.442
 shader_parameter/level = 0.3
 shader_parameter/slosh = 0.0
 shader_parameter/slosh_way = Vector2(1, 0)

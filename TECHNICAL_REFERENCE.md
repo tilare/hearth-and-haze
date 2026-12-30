@@ -1769,7 +1769,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`magic_lantern.gd`** MagicLantern < Node3D: A brass projector hanging behind the armchair and a bedsheet on a roller above the hammock. A flick of the wand at the cord or the lantern starts and ends the show; leaning in to the sheet, also from the armchair, is for choosing a video. The picture lights the room and the smoke.
 - Methods: `perform(action: StringName, args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(now: Dictionary) -> void`
 - State: `running: bool`
-- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `WING_BEATS = Vector2(0.42, 1.5)`, `WING_SWING = Vector2(-0.12, 0.85)`, `BOB = 0.007`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
+- Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `WING_BEATS = 5.5`, `WING_SWING = Vector2(-0.15, 0.95)`, `WING_FOLDED = 1.22`, `WING_BREATH = 0.025`, `STRETCH_SECONDS = 0.9`, `STRETCH_GAP = Vector2(16.0, 45.0)`, `LIFT = 0.022`, `BOB = 0.004`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
 - State: `watched: bool`
@@ -2191,7 +2191,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `grimoire/page.gdshader` | A sheet of paper hinged at the spine. The mesh runs from x = 0 (spine) to 1 (edge); `turn` swings it from the right half (0) to the left half (1). | front_ink, back_ink, paper, aged, page_size, turn, curl, bulge, lift, glow |
 | `grimoire/plate.gdshader` | A picture in the Grimoire. What is not found is only its outline, in thin ink; while it is being written down, color spreads through it from below. | found, ink, shade, falls |
 | `items/beer.gdshader` | The top of the beer: dark amber with bubbles, and a head of foam that is thick at first and then breaks up. The mesh is a disc that this bends into place. | deep, amber, cream, foam |
-| `items/beer_lace.gdshader` | Lace: what the foam leaves on the wood when the beer goes down. | cream, mark, sticks |
+| `items/beer_lace.gdshader` | Lace: what the foam leaves on the wood when the beer goes down. A net of foam whose holes grow, a thick collar where the head stood, and a thinner ring for every gulp. | cream, mark, sticks |
 | `items/bliss.gdshader` | What is in the glass on the bar of the club: water, until a tablet falls in. Then color climbs through it, in three layers that never quite mix. The mesh is a column one meter wide and high; this pours it into the glass, level with the world however that is held. How the glass is shaped repeats wide() in dev/props36/make_bliss.py. | low, middle, high, dyed, fizz, level, slosh, stir |
 | `items/joint_ember.gdshader` | The burning end: gray ash with the fire in its cracks, brighter with every draw. | emission_energy |
 | `items/joint_paper.gdshader` | Rolled paper that burns from the tip. Everything beyond `front` (along -Z) is gone; before it the paper glows, then is black, then brown. | front, heat, lit |
@@ -2223,7 +2223,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow, stars, wide |
 | `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad, folded, lap, tucks |
-| `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. |  |
+| `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. | open_above |
 | `props/aquarium_surface.gdshader` | The water of the aquarium as seen through the opening at the top, where no glass is in front of it. |  |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |
 | `props/beer_stream.gdshader` | Falling beer: a thin wobbling column with lighter glints running down it. | beer, glint |
@@ -2316,6 +2316,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `ash` | #8f8a90 | stone |
 | `balloon_cream` | #e2cfa4 | cloth |
 | `balloon_glow` | #b5483f | cloth |
+| `bark` | #7d5236 | wood |
 | `beer` | #d98a1f | plain |
 | `blanket` | #7d3f4e | cloth |
 | `bone` | #ddd2b6 | stone |
@@ -2353,6 +2354,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `leaf_red` | #b0432e | soft (leaf, fur, wax) |
 | `leather` | #7a3f2b | cloth |
 | `lilac` | #a57ba8 | cloth |
+| `liquid` | #999999 | plain |
 | `meadow` | #56705a | rock and land |
 | `moonlight` | #cfd8ff | plain |
 | `mountain` | #67668d | rock and land |
@@ -2364,6 +2366,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `pine_light` | #3f5d57 | soft (leaf, fur, wax) |
 | `plum` | #6b3560 | cloth |
 | `plum_dark` | #432343 | cloth |
+| `potion` | #999999 | plain |
 | `raven` | #25242f | soft (leaf, fur, wax) |
 | `raven_sheen` | #3a3550 | soft (leaf, fur, wax) |
 | `red_cap` | #b6403c | cloth |
@@ -2397,7 +2400,7 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 

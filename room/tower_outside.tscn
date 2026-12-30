@@ -1,11 +1,13 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ivy_out.res" id="made_ivy_out"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_box_a.res" id="made_window_box_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_box_b.res" id="made_window_box_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_n.res" id="made_tower_wall_n"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_e.res" id="made_tower_wall_e"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_s.res" id="made_tower_wall_s"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_wall_w.res" id="made_tower_wall_w"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_frames.res" id="made_tower_frames"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_ivy.res" id="made_tower_ivy"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_eaves.res" id="made_tower_eaves"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_roof.res" id="made_tower_roof"]
 [ext_resource type="Script" path="res://climate/chimney_smoke.gd" id="smoke_50"]
@@ -51,12 +53,22 @@ mesh = ExtResource("made_tower_roof")
 [node name="Ivy" type="MeshInstance3D" parent="Far"]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("made_tower_ivy")
+mesh = ExtResource("made_ivy_out")
 
 [node name="Frames" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_tower_frames")
+
+[node name="Box1" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_window_box_a")
+
+[node name="Box2" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_window_box_b")
 
 [node name="Smoke" type="MultiMeshInstance3D" parent="Far"]
 script = ExtResource("smoke_50")

@@ -46,9 +46,9 @@ func _initialize() -> void:
 	# the hearth, a little more than half as large as the one next door
 	take("props/fireplace", ["Visual/Part","Visual/Embers","Visual/Books","Visual/Candle1","Visual/Candle2","Visual/MantelFlame","Visual/MantelFlame2","Visual/Flames"], "Hearth", -90, .6, {"x":1.93,"y":0.0,"z":-1.45}, 0, true)
 	# the kitchen, whose two halves follow a round wall in the tower and stand straight in here
-	take("props/kitchen", ["Visual/Counter","Visual/Cabinet","Visual/LeftHinge","Visual/RightHinge","Visual/Tins"], "Counter", -90, .92, {"x>":2.47,"y<":0.0,"z=":-3.18}, 7.5)
+	take("props/kitchen", ["Visual/Counter","Visual/CounterFlame","Visual/Cabinet","Visual/LeftHinge","Visual/RightHinge","Visual/Tins"], "Counter", -90, .92, {"x>":2.47,"y<":0.0,"z=":-3.18}, 7.5)
 	take("props/kitchen", ["Visual/Stove","Visual/Kettle/Model","Visual/Kettle/KettleLid"], "Stove", -90, .92, {"x>":2.45,"y<":0.0,"z=":-4.40}, -7.5)
-	take("props/armchair", ["Visual/Cushion","Visual/Frame","Visual/Comforts"], "Armchair", 74, .88, {"x=":.66,"y<":0.0,"z=":-1.72})
+	take("props/armchair", ["Visual/Cushion","Visual/Frame","Visual/Comforts","Visual/Cords"], "Armchair", 74, .88, {"x=":.66,"y<":0.0,"z=":-1.72})
 	take("props/table_lantern", ["Visual/Model","Visual/LanternFlame"], "Lantern", 40, .80, {"x=":.52,"y<":0.0,"z=":-2.58})
 	take("props/stool", ["Visual/Stool"], "Stool", 25, .95, {"x=":.70,"y<":0.0,"z=":.02})
 	take("room/furnishings", ["Boots"], "Boots", 68, .9, {"x<":-1.72,"y<":0.0,"z=":.42}, 0)
