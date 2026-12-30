@@ -205,7 +205,7 @@ func moments() -> Array: var seen := []; K.moment_passed.connect(func(m): seen.a
 func t_jar() -> void:
 	var seen := moments(); var j = N("JarUniverse"); var texts := []; E.lean_described.connect(func(t): texts.append(t)); ok(j.stars == 0 and j.level == 0, "a universe nobody has touched"); pl.global_position = V3(2.4,.02,2.0); await secs(.3)
 	j.get_node("Interactable").interact(); await secs(1.5); ok(j._lean.active and texts[-1] == j.TEXTS[0], "leaning in"); j.tap(); ok(j.stars == 1 and "star_made" in seen and texts[-1] in j.STAR_LINES, "a tap makes a star"); await secs(.2); ok(j._glass.get_shader_parameter("born") == 1, "which can be seen")
-	j._go(1); await secs(3); ok(absf(j._depth - 1) < .02 and texts[-1] == j.TEXTS[1], "down to a sun"); j.tap(); ok(j.stars == 1 and texts[-1] == j.SUN_LINE, "planets wobble"); j._go(1); j._go(1); await secs(4); ok(j.level == 2 and absf(j._depth - 2) < .02, "and to a world, no further"); j.tap(); ok(j._window < .1 and not "sky_tapped" in seen, "the window goes dark"); await secs(2.8); ok("sky_tapped" in seen and j.REPLY_LINE in said, "somebody answers"); ok("sky_tapped" in notes and "jar_universe" in notes, "both in the Grimoire")
+	ok(not j._system.visible and not j._world.visible, "only a galaxy"); j._go(1); await secs(3); ok(j._system.visible and not j._world.visible and j._system.get_child_count() == j.ORBITS.size() + 2, "a sun with its planets"); ok(absf(j._depth - 1) < .02 and texts[-1] == j.TEXTS[1], "down to a sun"); j.tap(); ok(j.stars == 1 and texts[-1] == j.SUN_LINE, "planets wobble"); j._go(1); j._go(1); await secs(4); ok(j.level == 2 and absf(j._depth - 2) < .02 and j._world.visible and not j._system.visible, "and to a world, no further"); j.tap(); ok(j._window < .1 and not "sky_tapped" in seen, "the window goes dark"); await secs(2.8); ok("sky_tapped" in seen and j.REPLY_LINE in said, "somebody answers"); ok("sky_tapped" in notes and "jar_universe" in notes, "both in the Grimoire")
 	E.lean_ended.emit(); await secs(3); ok(j.level == 0 and j._depth < .05, "stepping back shows the galaxy again"); for n in 40: j._add_star(true)
 	ok(j.stars == j.MOST_STARS and texts[-1] == j.FULL_LINE, "it is full at %d" % j.stars); Pr.save(); ok(int(Pr.recall("jar_stars", 0)) == j.MOST_STARS, "remembered")
 	var t: float = j._turn; await secs(1); var slow: float = j._turn - t; E.bumped.emit(N("ApothecaryTable"), N("ApothecaryTable").global_position, Vector3.RIGHT * 3); t = j._turn; await secs(1); ok(j._turn - t > slow * 5, "a bump against the table stirs it")
@@ -319,9 +319,9 @@ func t_slim() -> void:
 	# clothes that are not worn are never drawn
 	var in_closet := func(m) -> bool: return not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
-		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture
-		if m.mesh and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 9900000, "%.1f million triangles" % (tris/1e6))
+		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture, or somebody looks into the jar
+		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
+	ok(tris < 10700000, "%.1f million triangles" % (tris/1e6))
 	var club := 0; for m in main.get_node("TowerRoom/Props/MouseClub").find_children("*","MeshInstance3D",true,false) + main.get_node("TowerRoom/Props/SmallDoor").find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and not in_closet.call(m): for i in m.mesh.get_surface_count(): club += m.mesh.surface_get_array_index_len(i)/3
 	ok(club < 4600000, "%.2f million triangles in club and small house" % (club/1e6)); ok(not main.get_node("TowerRoom/Props/MouseClub/Hall").is_visible_in_tree(), "the hall is not drawn from the room")
@@ -446,3 +446,9 @@ func t_tower() -> void:
 	ok(seen == [false,true,true], "the outside is drawn only outside: %s" % [seen])
 	var tris := 0; for m in O.find_children("*","MeshInstance3D",true,false): for s in m.mesh.get_surface_count(): tris += m.mesh.surface_get_array_index_len(s)/3
 	print("TRIANGLES outside ", tris); ok(O.find_children("*","MeshInstance3D",true,false).all(func(m): return m.cast_shadow == 0), "and throws no shadows")
+# the stone niche behind the orb: it reaches into the wall, nothing of the wall stands in it, the orb is before it
+func t_niche() -> void:
+	var o = N("OrbAlcove"); var q = main.get_node("TowerRoom/Structure/OrbNiche"); ok(q.get_node("Sky").mesh and q.get_node("Stone").mesh, "niche and sky"); ok(main.get_node_or_null("TowerRoom/Shell/NicheCut2") != null, "a real hole"); ok(o.find_child("Drape", true, false) == null, "no curtain any more")
+	var out: Vector3 = Vector3(q.global_position.x, 0, q.global_position.z).normalized(); var far := 0.0
+	for v in q.get_node("Sky").mesh.surface_get_arrays(0)[0]: var w: Vector3 = q.get_node("Sky").global_transform * v; far = maxf(far, Vector3(w.x, 0, w.z).dot(out))
+	ok(far > 5.5 and far < 6.1, "deep in the wall, and not through it (%.2f)" % far); var orb: Vector3 = o.global_position; ok(Vector2(orb.x, orb.z).normalized().dot(Vector2(out.x, out.z)) > .9995, "the orb stands before its middle"); ok(q.get_children().filter(func(c): return c is OmniLight3D).size() == 2, "candlelight")

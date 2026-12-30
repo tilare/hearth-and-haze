@@ -175,7 +175,7 @@ def venom():
     for n,m,rm,k in(('Glass','venom_glass',['Visual/VenomVial/Shoulder'],False),('Venom','venom_liquid',[],False),('Cork','venom_fittings',['Visual/VenomVial/Label'],False),('Stopper','venom_stopper',[],False),('Stopper/Eyes','venom_eyes',[],True),('Thread','venom_thread',[],True)): place('props/apothecary_table','Visual/VenomVial/'+n,m,rm,k,stay=n=='Stopper')
     d=Hero('drop'); d.put('venom',lathe([(0,-.0150),(.0075,-.0132),(.0128,-.0072),(.0138,-.0005),(.0108,.0072),(.0058,.0145),(.0020,.0215),(0,.0265)],30,24))
     place('props/apothecary_table','ToadVenomDose/Morsel/Drop','drop',keep=True); place('props/apothecary_table','StarTinctureDose/Morsel/Drop','drop',keep=True)
-# ---------------- the pondering orb: column, claws, curtains with folds, a scalloped valance
+# ---------------- the pondering orb: column and claws (the niche behind it: make_niche.py)
 def orb():
     T=Hero('orb_pedestal',group='orb')
     def flute(q,g): y=q[:,1]; w=sm(.20,.25,y)*(1-sm(.70,.75,y)); k=1-w*.050*(.5+.5*np.cos(g*12)); return np.stack([q[:,0]*k,y,q[:,2]*k],1)
@@ -193,38 +193,6 @@ def orb():
         T.put('brass',rope([q(.205,.892),q(.205,.930),q(.178,.972),q(.160,1.010),q(.163,1.045)],lambda t:.0150-.0080*t,24)); T.put('brass',ball(.017,seg=18,rings=12),q(.205,.896)); T.put('brass',ball(.0125,seg=16,rings=10),q(.176,.976)); T.put('brass',ball(.0100,seg=14,rings=10),q(.160,1.012))
         T.put('ink',rope([q(.163,1.044),q(.1605,1.062),q(.1535,1.078)],lambda t:.0066-.0056*t,8))
     place('props/orb_alcove','Visual/Part','orb_pedestal',['Visual/Part2','Visual/Part3','Visual/Part4'])
-    # curtains
-    C=Hero('orb_curtains',group='orb'); y0,y1=.05,2.60
-    def back(u,v):
-        x=(u-.5)*1.80; y=y0+(y1-y0)*v; ph=u*TAU*11; am=.036*(1-.35*v)+.006; k=ph+.45*math.sin(v*3+u*7); return V(x+.010*math.sin(k*2),y+(.012*math.cos(k) if v<.02 else 0),-.400+.10*(2*abs(u-.5))**2*.9+am*math.sin(k))
-    N=264; b=sheet(N,22,back,(0,0,1)); 
-    # stripes of two colors, sewn together
-    strip=((np.arange(len(b.f))%(N*22))//22*22//N+0)%2 if False else (((np.arange(len(b.f))%(N*22))//22)//24)%2
-    for m,s in(('plum',0),('plum_dark',1)): C.put(m,Piece(b.v,b.n,b.f[strip==s],None,(0,1,0)),tint=lambda p:np.outer(.92+4.2*(p[:,2]+.400-.09*(np.abs(p[:,0])/.9)**2),(1,1,1.03)))
-    C.put('amber',sheet(N,2,lambda u,v:back(u,.003+v*.012)+V(0,0,.0025)))
-    for s in(-1,1):
-        # side curtains, drawn together by a cord at 1.2 m
-        def side(q,g):
-            y=q[:,1]; t=(y-.03)/2.6; w=np.exp(-((y-1.2)/.26)**2); a=.125*(1-.52*w)*(1+.10*(1-t)); d=.125*(1-.42*w); f_=1+(.15-.03*w)*np.sin(g*9+1.5*np.sin(y*1.4)+s); return np.stack([s*(.895+.035*w)+np.sin(g)*a*f_,y,-.15+np.cos(g)*d*f_],1)
-        C.put('plum',lathe([(.1,y) for y in np.linspace(.03,2.62,30)],0,108,side),tint=lambda p:np.outer(1+.08*wave(p,6),(1.06,1,1.06)))
-        C.put('amber',rope([(s*.93+math.sin(a)*.078,1.2+.020*math.cos(a),-.15+math.cos(a)*.088) for a in np.arange(28)/28*TAU],.0105,0,True)); C.put('amber',rope([(s*.93+math.sin(a)*.077,1.178+.020*math.cos(a),-.15+math.cos(a)*.087) for a in np.arange(28)/28*TAU],.0085,0,True))
-        c=(s*.90,1.17,-.052); C.put('amber',ball(.021,seg=18,rings=12),c); C.put('amber',lathe([(0,1.165),(.012,1.160),(.019,1.140),(.015,1.122),(.020,1.100),(.027,1.040),(.030,.985),(0,.980)],26,30,lambda q,g:np.stack([q[:,0]*(1+.10*np.sin(g*10)*sm(1.12,1.05,q[:,1]))+c[0],q[:,1],q[:,2]*(1+.10*np.sin(g*10)*sm(1.12,1.05,q[:,1]))+c[2]],1)))
-        C.put('brass',hoop(.0175,.0030,20),(c[0],1.121,c[2]))
-    place('props/orb_alcove','Visual/Drape','orb_curtains',['Visual/Drape%d'%i for i in range(2,8)]+['Visual/Part5','Visual/Part7'])
-    # valance: a carved board, a rod with ends like the orb, cloth in swags with fringe
-    H=Hero('orb_valance',group='orb'); H.put('wood_dark',block((2.10,.10,.56),1.2),(0,2.785,-.20)); H.put('wood',block((2.16,.035,.62),1.3),(0,2.845,-.20)); H.put('brass',rope([(-1.09,2.735,.095),(1.09,2.735,.095)],.0135))
-    for s in(-1,1): H.put('brass',lathe([(0,0),(.018,.002),(.024,.012),(.016,.024),(.020,.032),(.034,.052),(.034,.072),(.020,.092),(.006,.106),(0,.110)],34,26),(s*1.085,2.735,.095),(0,0,-90*s))
-    sw=5
-    def swag(u,v):
-        k=u*sw; i=min(int(k),sw-1); t=k-i; depth=.21+.17*math.sin(t*math.pi)**.8; x=-1.045+2.09*u; fold=.016*math.sin(v*17+3*math.sin(t*math.pi))*math.sin(t*math.pi); return V(x,2.735-depth*v,.098+.020*math.sin(t*math.pi)+fold+.004*math.sin(v*3))
-    b=sheet(140,22,swag,(0,0,1),True); f=b.v[b.f].mean(1); k=np.floor((f[:,0]+1.045)/2.09*sw).astype(int)%2
-    for m,s in(('plum_dark',0),('plum',1)): H.put(m,Piece(b.v,b.n,b.f[k==s],None,(0,1,0)),tint=lambda p:np.outer(.92+7*(p[:,2]-.108),(1,1,1)))
-    E=[swag(u,1.0)+V(0,0,.001) for u in np.linspace(0,1,101)]; H.put('amber',rope(E,.0075))
-    for u in np.linspace(.004,.996,120): e=swag(u,1.0); H.put('amber',rope([e,e+V(.001*math.sin(u*90),-.020,.001),e+V(.002*math.sin(u*70),-.040,0)],.0034))
-    for i in range(sw+1): x=-1.045+2.09*i/sw; H.put('amber',ball(.024,(1,1,.7),18,12),(x,2.725,.112)); H.put('brass',plate(star(.017,8,.45),.004,.0010),(x,2.725,.128))
-    # the sides of the valance
-    for s in(-1,1): H.put('plum_dark',sheet(10,6,lambda u,v:V(s*1.045,2.735-.21*v,.098-.52*u+.0),(s,0,0),True)); H.put('amber',rope([(s*1.045,2.525,.098-.52*t) for t in(0,.5,1)],.0070))
-    place('props/orb_alcove','Visual/Part9','orb_valance',['Visual/Part10','Visual/Part6','Visual/Part8'])
 # ---------------- kettle, lid, teacup
 def kettle():
     T=Hero('kettle',group='kettle')

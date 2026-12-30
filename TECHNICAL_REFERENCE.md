@@ -273,7 +273,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | ApothecaryTable | Props | props/apothecary_table.tscn | 2.89, 0.00, 3.45 |
 | Skull | Props | props/skull.tscn | 2.24, 0.82, 3.99 |
 | Toad | Props | props/toad.tscn | 1.66, 0.00, 4.61 |
-| OrbAlcove | Props | props/orb_alcove.tscn | -0.58, 0.00, 4.71 |
+| OrbAlcove | Props | props/orb_alcove.tscn | -0.66, 0.00, 4.99 |
 | SelfTurningBook | Props | props/self_turning_book.tscn | -2.68, 0.00, 3.62 |
 | RecordPlayer | Props | props/record_player.tscn | -3.95, 0.00, 2.98 |
 | ArchWard | Props | props/arch_ward.tscn | 0.00, 0.00, -5.75 |
@@ -1748,7 +1748,7 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 **`jar_universe.gd`** JarUniverse < Node3D: A jar with a universe in it, on a stand of its own. Lean in and the wheel goes from its galaxy down to one small world. A tap on the glass is not without consequences.
 - Methods: `tap() -> void`, `perform(_action: StringName, args: Array, mine: bool) -> void`
 - State: `stars: int`, `level: Depth`
-- Tuning: `MOST_STARS = 24`, `SINKING = 2.6`, `TURN_SPEED = 0.05`, `MOUSE_TURN = 0.004`, `SWIRL_FADE = 0.9`, `LIGHT = 0.22`, `SHAKEN_WITHIN = 2.4`, `REPLY_SECONDS = 2.4`
+- Tuning: `MOST_STARS = 24`, `SINKING = 2.6`, `TURN_SPEED = 0.05`, `MOUSE_TURN = 0.004`, `SWIRL_FADE = 0.9`, `LIGHT = 0.22`, `SHAKEN_WITHIN = 2.4`, `REPLY_SECONDS = 2.4`, `WORLD_SIZE = 1.15`, `MOON_ORBIT = 0.122`, `GROWS = 2.4`, `TILT = 0.34`
 
 **`kitchen.gd`** Kitchen < Node3D: The kitchen on the southwest wall. A tin floats over and pours leaf into the kettle, a spark from the wand lights the stove, the kettle takes its time and sings, and then it pours. The cabinet waits for food.
 - Exports: `teas: Array[TeaData] = []`
@@ -2252,7 +2252,10 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/club/club_wax.gdshader` | Wax of the little candles: the flame above shines down through it, so it glows from within. | glows, flame |
 | `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
 | `props/curiosities/crystal.gdshader` | A crystal one can almost look into: cloudy at the foot, clear at the tip, with a light of its own that swells when it rings. Each has its color per instance. |  |
-| `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. |  |
+| `props/curiosities/eye.gdshader` | An eye without anybody around it. It looks along its own +Z. The iris lies behind the clear bulge in front of it: each pixel there looks through to it. The same measures as in dev/props36/make_specimens.py. |  |
+| `props/curiosities/flesh.gdshader` | Wet, soft things in jars: painted, with a little light coming through where they are thin. | wetness |
+| `props/curiosities/jar_glass.gdshader` | The near side of the jar with the universe: a pale edge, and a window reflected in it. |  |
+| `props/curiosities/jar_things.gdshader` | What is in the jar besides the galaxy: a sun with its planets, and one small world. All of it is painted, and lit by a sun of its own. Alpha of the paint below one half glows by itself. | jar, jar_size, brightness |
 | `props/curiosities/little_cloud.gdshader` | A cloud for the little land, soft at the edge. `there` lets it gather and dissolve. |  |
 | `props/curiosities/little_land.gdshader` | The little land and everybody in it, in the light of its own sun. The room's light only just reaches it. White paint takes the color of a coat. |  |
 | `props/curiosities/little_pond.gdshader` | The pond of the little land: sky in it, rings from the rain, ice when it snows. |  |
@@ -2263,9 +2266,9 @@ Adding one of these needs no code unless `TECHNICAL.md` says so.
 | `props/curiosities/specimen.gdshader` | Soft things in jars, which have not been told that they are specimens. Whatever hangs low sways. |  |
 | `props/curiosities/specimen_liquid.gdshader` | Whatever they are kept in. Darker where one looks through more of it. |  |
 | `props/curiosities/storm.gdshader` | Lightning in a flask. One quad that faces the eyes; every bolt runs from the knob in the middle to the glass, and most of them prefer the finger on the other side of it. | charge, finger, touched, burst, clock |
-| `props/curiosities/tuesday.gdshader` | Last Tuesday, as far as it could be saved: a gray afternoon with a little rain, turning slowly. One quad that faces the eyes, cut to the shape of the jar. |  |
+| `props/curiosities/tuesday.gdshader` | Last Tuesday, as far as it could be saved: the gray afternoon behind the models. The rain is little_rain.tres. One quad that faces the eyes, cut to the shape of the jar. |  |
 | `props/egg.gdshader` | The shell of the egg: scales in rows, and now and then a light behind them with something curled up in it. | shell_dark, shell_pale, speck, ember, glow, stir, tall |
-| `props/jar_universe.gdshader` | A jar with a universe in it. The mesh is only the glass: every pixel looks through it. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, window_glow, middle, reach |
+| `props/jar_universe.gdshader` | A jar with a universe in it. This is drawn on the far side of the glass, behind the models of sun, planets and world (jar_things.gdshader); what shines on the near side is props/curiosities/jar_glass.gdshader. There are three sizes of things in there, one inside the other: a galaxy, one of its suns, and one of that sun's worlds. `depth` goes from the first to the last. | depth, spun, brightness, born, newest, middle, reach |
 | `props/lantern_beam.gdshader` | The light between the lantern and the sheet, with dust turning in it. UV.x runs from the lens (0) to the sheet (1), UV.y around the edge. | tint, strength, density |
 | `props/lantern_leak.gdshader` | Lamplight that comes out of the magic lantern where it should not: slits, hood and side windows. | tint, strength |
 | `props/lantern_lens.gdshader` | The glass the magic lantern shines through: thick and round, dark while it is out, and full of the light of the film while it runs. The lamp sits deep behind it. | tint, strength |
@@ -2404,4 +2407,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-255 scripts, 164 scenes, 137 shaders, 114 interactables, 318 data files.
+255 scripts, 164 scenes, 140 shaders, 114 interactables, 318 data files.

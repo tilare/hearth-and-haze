@@ -247,7 +247,7 @@ def jar():
     S='props/jar_universe'; T=Shape('jar_foot'); T.add('wood_dark',lathe([(0,.0),(.112,.0),(.119,.004),(.116,.010),(.106,.013),(.109,.018),(.104,.024),(.092,.0265),(.088,.0230),(0,.0230)],50,90),grain('4c3026','85593f',4))
     for i in range(12):
         a=i/12*TAU; d=V(math.sin(a),0,math.cos(a)); T.add('brass',at(plate([(x if i%4<2 else -x,y) for x,y in crescent(.0055,20)][::1 if i%4<2 else -1] if i%2 else star(.0052,5,.45),.0016,.0005),d*.1165+V(0,.0070,0),(0,math.degrees(a),0)),'e0ac45')
-    T.add('brass',hoop(.0905,.0026,80),'c98f36',(0,.0262,0))
+    T.add('brass',hoop(.0905,.0026,80),'c98f36',(0,.0232,0))
     C=Shape('jar_cork'); C.add('brass',hoop(.0945,.0085,60),'c98f36',(0,.402,0)); C.add('wood_light',lathe([(0,.398),(.083,.398),(.086,.42),(.090,.452),(.084,.463),(0,.464)],40,48),lambda p:mix(flatc(p,'8a6038'),flatc(p,'d8ac74'),noise3(p*V(110,110,110),3)))
     def drip(q,a): y=q[:,1]; r=np.hypot(q[:,0],q[:,2]); l=.013*np.maximum(np.sin(a*4+.5),-.4)+.010*np.sin(a*7+2); return np.stack([q[:,0]*(1+.03*np.sin(a*9)),y-l*sm(.458,.440,y)*(r>.07),q[:,2]*(1+.03*np.sin(a*9))],1)
     C.add('red_cap',lathe([(0,.480),(.050,.481),(.076,.478),(.0915,.468),(.0960,.455),(.0955,.440),(.0925,.434),(.0895,.440),(.088,.455),(0,.460)][::-1],70,96,drip),lambda p:mix(flatc(p,'7a1f22'),flatc(p,'c84a40'),noise3(p*V(40,40,40),6))); C.add('red_cap',at(lathe([(0,.0),(.030,.0),(.033,.004),(.028,.007),(.024,.0045),(0,.0045)],24,40),(0,.4795,0)),'a8352f'); C.add('red_cap',at(plate(star(.018,6,.5),.003,.001),(0,.4835,0),(-90,0,0)),'c84a40')

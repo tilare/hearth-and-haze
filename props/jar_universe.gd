@@ -15,6 +15,17 @@ const LIGHT: float = 0.22
 const SHAKEN_WITHIN: float = 2.4
 ## From a tap on the small world until somebody taps on this one.
 const REPLY_SECONDS: float = 2.4
+## How far each planet is from its sun, in the jar. The same as ORBITS in dev/props36/make_jar.py.
+const ORBITS: Array[float] = [0.036, 0.052, 0.073, 0.106, 0.133, 0.148]
+## The small world hangs a little low, so that there is room for the tower.
+const WORLD_AT: Vector3 = Vector3(0.0, -0.045, 0.0)
+const WORLD_SIZE: float = 1.15
+## The planets are larger than their models; the one with the rings has no room for that.
+const SIZES: Array[float] = [1.35, 1.35, 1.2, 1.0, 1.2, 1.25]
+const MOON_ORBIT: float = 0.122
+## How much larger everything is one level further in, as in the shader of the glass.
+const GROWS: float = 2.4
+const TILT: float = 0.34
 const TEXTS: Array[String] = [
 	"A galaxy, one previous owner. The label says not to open it.\nIt does not say who wrote the label.",
 	"One of its suns. Six worlds go around it, unsupervised.",
@@ -40,9 +51,17 @@ var _pulse: float = 0.0
 ## Counts down to the answer; below zero nobody is going to.
 var _reply_in: float = -1.0
 var _window: float = 1.0
+var _seconds: float = 0.0
 
 @onready var _lean: LeanIn = $LeanIn
 @onready var _glass: ShaderMaterial = (%Glass as MeshInstance3D).material_override
+@onready var _things: Node3D = %Things
+@onready var _system: Node3D = %System
+@onready var _world: Node3D = %World
+@onready var _globe: Node3D = %World/Globe
+@onready var _clouds: Node3D = %World/Clouds
+@onready var _moon: Node3D = %World/Moon
+@onready var _paint: ShaderMaterial = preload("res://props/curiosities/jar_things.tres")
 @onready var _light: OmniLight3D = %JarLight
 @onready var _tap: AudioStreamPlayer3D = %TapSound
 @onready var _star_sound: AudioStreamPlayer3D = %StarSound
@@ -80,8 +99,47 @@ func _process(delta: float) -> void:
 	_glass.set_shader_parameter("born", stars)
 	_glass.set_shader_parameter("newest", _newest)
 	_glass.set_shader_parameter("brightness", bright)
-	_glass.set_shader_parameter("window_glow", _window)
+	_move_things(bright)
 	_light.light_energy = LIGHT * (bright + 1.6 * exp(-_newest * 1.8))
+
+
+## Sun, planets and the small world are models inside the glass. They grow and fade with the depth.
+func _move_things(bright: float) -> void:
+	_seconds = fmod(_seconds + get_process_delta_time(), 36000.0)
+	var sun_share: float = smoothstep(0.0, 1.0, 1.0 - absf(_depth - 1.0))
+	var world_share: float = smoothstep(0.0, 1.0, 1.0 - absf(_depth - 2.0))
+	_system.visible = sun_share > 0.01
+	_world.visible = world_share > 0.01
+	if not _system.visible and not _world.visible:
+		return
+	_paint.set_shader_parameter("jar", _things.global_position)
+	_paint.set_shader_parameter("jar_size", _things.global_basis.get_scale().x)
+	_paint.set_shader_parameter("brightness", bright)
+	if _system.visible:
+		_system.basis = (Basis(Vector3.RIGHT, TILT) * Basis(Vector3.UP, _turn * 0.4)).scaled(Vector3.ONE * pow(2.0, (_depth - 1.0) * GROWS))
+		for part: Node in _system.get_children():
+			(part as MeshInstance3D).set_instance_shader_parameter(&"share", sun_share)
+			(part as MeshInstance3D).set_instance_shader_parameter(&"lamp", _system.global_position)
+		for index: int in ORBITS.size():
+			var planet: Node3D = _system.get_node("Planet%d" % (index + 1)) as Node3D
+			var angle: float = index * 2.1 + _seconds * 0.32 / (0.4 + index * 0.55)
+			planet.position = Vector3(cos(angle), 0.0, sin(angle)) * ORBITS[index]
+			planet.scale = Vector3.ONE * SIZES[index]
+			planet.rotation = Vector3(0.0, _seconds * (0.5 - 0.05 * index), 0.0) if index == 2 else Vector3(0.3 + 0.1 * index, _seconds * (0.5 - 0.05 * index), 0.0)
+	if _world.visible:
+		var size: float = pow(2.0, (_depth - 2.0) * GROWS)
+		_world.transform = Transform3D(Basis(Vector3.RIGHT, 0.12).scaled(Vector3.ONE * size * WORLD_SIZE), WORLD_AT * size)
+		_globe.rotation.y = _turn * 0.5
+		_clouds.rotation.y = _turn * 0.5 + _seconds * 0.03
+		var round_it: float = _seconds * 0.11 + 0.6
+		_moon.position = Vector3(cos(round_it), 0.42 * sin(round_it + 0.5), sin(round_it)) * MOON_ORBIT
+		_moon.rotation.y = -round_it
+		var lamp: Vector3 = _things.to_global(Vector3(3.5, 3.0, 4.0))
+		for part: MeshInstance3D in [_globe, _globe.get_node(^"Lights"), _clouds, _moon]:
+			part.set_instance_shader_parameter(&"share", world_share)
+			part.set_instance_shader_parameter(&"lamp", lamp)
+		(_globe as MeshInstance3D).set_instance_shader_parameter(&"air", Vector3(0.22, 0.46, 0.95))
+		(_globe.get_node(^"Lights") as MeshInstance3D).set_instance_shader_parameter(&"glow", _window)
 
 
 ## A click on the glass: what happens depends on how closely one was looking.

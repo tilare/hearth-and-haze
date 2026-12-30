@@ -63,6 +63,7 @@ var _since_visit: float = 1000.0
 var _places: PackedFloat32Array = []
 var _spots: PackedVector3Array = []
 var _seconds: float = 0.0
+var _sailed: float = 0.0
 var _has_waved: bool = false
 var _materials: Array[ShaderMaterial] = [
 	preload("res://props/curiosities/little_land.tres"), preload("res://props/curiosities/little_sky.tres"),
@@ -78,6 +79,8 @@ var _materials: Array[ShaderMaterial] = [
 @onready var _statue: Array[Node] = %Statue.get_children()
 @onready var _folk: Array[Node] = %Folk.get_children()
 @onready var _sheep: Array[Node] = %Sheep.get_children()
+@onready var _sails: Node3D = %Sails
+@onready var _sails_at: Basis = _sails.basis
 @onready var _drops: GPUParticles3D = %Drops
 @onready var _flakes: GPUParticles3D = %Flakes
 @onready var _hello: AudioStreamPlayer3D = %Hello
@@ -229,11 +232,14 @@ func _show_light() -> void:
 		cloud.visible = index == 0 or _gray > 0.01
 		cloud.position.x = 0.050 * sin(_seconds * 0.05 + index * 1.7)
 		cloud.position.z = -0.012 + 0.040 * cos(_seconds * 0.037 + index * 2.3)
+	# The mill turns faster in bad weather, and never quite stops.
+	_sailed = fposmod(_sailed + get_process_delta_time() * (0.35 + 0.5 * _gray + 0.5 * _rain), TAU)
+	_sails.basis = _sails_at * Basis(Vector3.BACK, _sailed)
 	_drops.emitting = _rain > 0.3
 	_flakes.emitting = _snowing > 0.3
 
 
-## The path of the inhabitants, once around for `place` from 0 to 1. The same as walk() in make_curios.py.
+## The path of the inhabitants, once around for `place` from 0 to 1. The same as walk() in dev/props36/make_land.py.
 static func path(place: float) -> Vector3:
 	var angle: float = place * TAU
 	var reach: float = 0.078 + 0.012 * sin(angle * 2.0 + 0.6)
@@ -245,7 +251,7 @@ static func path(place: float) -> Vector3:
 	return Vector3(x, ground(x, z), z)
 
 
-## The height of the land. The same as ground() in make_curios.py, without what lies beyond the paths.
+## The height of the land. The same as ground() in dev/props36/make_land.py, without what lies beyond the paths.
 static func ground(x: float, z: float) -> float:
 	return 0.060 + 0.052 * exp(-(pow(x + 0.055, 2.0) + pow(z + 0.052, 2.0)) / 0.0022) \
 			+ 0.024 * exp(-(pow(x - 0.070, 2.0) + pow(z + 0.062, 2.0)) / 0.0016) \

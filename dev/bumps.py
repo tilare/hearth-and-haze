@@ -6,7 +6,7 @@ S='res://assets/audio/effects/'
 P={
  'armchair':(1.3,'bump_soft',-13,''),'apothecary_table':(.6,'bump_glass',-15,'one:SmallBottles1,Bottle1,Potion2,StarTincture'),
  'pipe_stand':(1.3,'bump_glass',-17,'Jars'),'record_player':(.7,'bump_wood',-14,''),'record_crate':(1.5,'bump_wood',-16,''),
- 'self_turning_book':(1.8,'bump_wood',-17,''),'hourglass':(1.2,'bump_wood',-16,''),'orb_alcove':(.4,'bump_soft',-15,'one:Drape'),
+ 'self_turning_book':(1.8,'bump_wood',-17,''),'hourglass':(1.2,'bump_wood',-16,''),'orb_alcove':(.4,'bump_soft',-15,''),
  'moody_plant':(2.2,'bump_clay',-14,''),'hammock':(0,'',-14,''),'rocking_chair':(0,'',-14,''),'raven_perch':(2.0,'bump_wood',-18,'','bumped:perch'),
  'table_lantern':(1.6,'bump_glass',-20,''),'telescope':(1.0,'bump_metal',-17,''),'lute':(2.2,'bump_lute',-16,''),
  'cat':(0,'',-14,''),'toad':(1.6,'bump_soft',-15,'','bumped:toad'),'kitchen':(0,'bump_metal',-14,'Tins'),'fireplace':(0,'bump_soft',-16,'','bumped:hearth'),

@@ -9,20 +9,20 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_glass.res" id="7_specimen_1_g"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_lid.res" id="8_specimen_1_l"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_label.res" id="9_specimen_1_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_liquid.res" id="10_specimen_1_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_glass.res" id="11_specimen_2_g"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_lid.res" id="12_specimen_2_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_label.res" id="13_specimen_2_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_liquid.res" id="14_specimen_2_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_glass.res" id="15_specimen_3_g"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_lid.res" id="16_specimen_3_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_label.res" id="17_specimen_3_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_liquid.res" id="18_specimen_3_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_glass.res" id="19_specimen_4_g"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_lid.res" id="20_specimen_4_l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_label.res" id="21_specimen_4_l"]
-[ext_resource type="Material" path="res://props/curiosities/wet_flesh.tres" id="22_wet_flesh"]
-[ext_resource type="Material" path="res://props/curiosities/eye.tres" id="23_eye"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_floor.res" id="10_specimen_1_f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_1_liquid.res" id="11_specimen_1_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_glass.res" id="12_specimen_2_g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_lid.res" id="13_specimen_2_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_label.res" id="14_specimen_2_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_floor.res" id="15_specimen_2_f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_2_liquid.res" id="16_specimen_2_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_glass.res" id="17_specimen_3_g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_lid.res" id="18_specimen_3_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_label.res" id="19_specimen_3_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_3_liquid.res" id="20_specimen_3_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_glass.res" id="21_specimen_4_g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_lid.res" id="22_specimen_4_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/specimen_4_label.res" id="23_specimen_4_l"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_eye.res" id="24_spec_eye"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_squid.res" id="25_spec_squid"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_mandrake.res" id="26_spec_mandrak"]
@@ -30,22 +30,36 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_teeth_up.res" id="28_spec_teeth_u"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_teeth_low.res" id="29_spec_teeth_l"]
 [ext_resource type="Material" path="res://props/curiosities/tuesday.tres" id="30_tuesday"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_hands.res" id="31_spec_hands"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_hand2.res" id="32_spec_hand2"]
-[ext_resource type="Script" path="res://interaction/interactable.gd" id="33_interactable"]
-[ext_resource type="Script" path="res://interaction/lean_in.gd" id="34_lean_in"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/glass_tap.wav" id="35_glass_tap"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/eye_roll.wav" id="36_eye_roll"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/drain_fright.wav" id="37_drain_fright"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/mandrake.wav" id="38_mandrake"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/teeth_chatter.wav" id="39_teeth_chatte"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/tuesday.wav" id="40_tuesday"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_tuesday.res" id="31_spec_tuesday"]
+[ext_resource type="Material" path="res://props/curiosities/little_rain.tres" id="32_little_rain"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_hands.res" id="33_spec_hands"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/spec_hand2.res" id="34_spec_hand2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="35_interactable"]
+[ext_resource type="Script" path="res://interaction/lean_in.gd" id="36_lean_in"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/glass_tap.wav" id="37_glass_tap"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/eye_roll.wav" id="38_eye_roll"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/drain_fright.wav" id="39_drain_fright"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/mandrake.wav" id="40_mandrake"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/teeth_chatter.wav" id="41_teeth_chatte"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/tuesday.wav" id="42_tuesday"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_1"]
 material = ExtResource("30_tuesday")
 size = Vector2(0.12, 0.144)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2"]
+emission_shape = 3
+emission_box_extents = Vector3(0.026, 0.002, 0.012)
+direction = Vector3(0.04, -1, 0)
+spread = 1.0
+initial_velocity_min = 0.17
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+material = ExtResource("32_little_rain")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(1.06, 0.3, 0.18)
 
 [node name="Specimens" type="Node3D"]
@@ -73,8 +87,8 @@ mesh = ExtResource("4_specimen_0_l")
 cast_shadow = 0
 
 [node name="Words" type="Label3D" parent="Visual/Jars/EyeJar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0574)
-pixel_size = 0.00023
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0576)
+pixel_size = 0.0002
 shaded = true
 modulate = Color(0.2, 0.14, 0.16, 1)
 text = "Eye,\nunclaimed"
@@ -105,8 +119,8 @@ mesh = ExtResource("9_specimen_1_l")
 cast_shadow = 0
 
 [node name="Words" type="Label3D" parent="Visual/Jars/DrainJar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0634)
-pixel_size = 0.00023
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0636)
+pixel_size = 0.0002
 shaded = true
 modulate = Color(0.2, 0.14, 0.16, 1)
 text = "From\nthe drain"
@@ -115,9 +129,13 @@ font_size = 44
 outline_size = 0
 line_spacing = -6.0
 
+[node name="Floor" type="MeshInstance3D" parent="Visual/Jars/DrainJar"]
+mesh = ExtResource("10_specimen_1_f")
+gi_mode = 0
+
 [node name="Ink" type="MeshInstance3D" parent="Visual/Jars/DrainJar"]
 unique_name_in_owner = true
-mesh = ExtResource("10_specimen_1_l")
+mesh = ExtResource("11_specimen_1_l")
 cast_shadow = 0
 gi_mode = 0
 instance_shader_parameters/hue = Color(0.22, 0.46, 0.4, 1)
@@ -126,20 +144,20 @@ instance_shader_parameters/hue = Color(0.22, 0.46, 0.4, 1)
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.015, 0, 0.008)
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
-mesh = ExtResource("11_specimen_2_g")
+mesh = ExtResource("12_specimen_2_g")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Lid" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
-mesh = ExtResource("12_specimen_2_l")
+mesh = ExtResource("13_specimen_2_l")
 
 [node name="Label" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
-mesh = ExtResource("13_specimen_2_l")
+mesh = ExtResource("14_specimen_2_l")
 cast_shadow = 0
 
 [node name="Words" type="Label3D" parent="Visual/Jars/MandrakeJar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0504)
-pixel_size = 0.00023
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0506)
+pixel_size = 0.0002
 shaded = true
 modulate = Color(0.2, 0.14, 0.16, 1)
 text = "Do not\nwake"
@@ -148,8 +166,12 @@ font_size = 44
 outline_size = 0
 line_spacing = -6.0
 
+[node name="Floor" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
+mesh = ExtResource("15_specimen_2_f")
+gi_mode = 0
+
 [node name="Liquid" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
-mesh = ExtResource("14_specimen_2_l")
+mesh = ExtResource("16_specimen_2_l")
 cast_shadow = 0
 gi_mode = 0
 instance_shader_parameters/hue = Color(0.62, 0.4, 0.16, 1)
@@ -158,20 +180,20 @@ instance_shader_parameters/hue = Color(0.62, 0.4, 0.16, 1)
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.165, 0, 0.004)
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/TeethJar"]
-mesh = ExtResource("15_specimen_3_g")
+mesh = ExtResource("17_specimen_3_g")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Lid" type="MeshInstance3D" parent="Visual/Jars/TeethJar"]
-mesh = ExtResource("16_specimen_3_l")
+mesh = ExtResource("18_specimen_3_l")
 
 [node name="Label" type="MeshInstance3D" parent="Visual/Jars/TeethJar"]
-mesh = ExtResource("17_specimen_3_l")
+mesh = ExtResource("19_specimen_3_l")
 cast_shadow = 0
 
 [node name="Words" type="Label3D" parent="Visual/Jars/TeethJar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0642)
-pixel_size = 0.00023
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0644)
+pixel_size = 0.000165
 shaded = true
 modulate = Color(0.2, 0.14, 0.16, 1)
 text = "Teeth,\nprev. tenant"
@@ -181,7 +203,7 @@ outline_size = 0
 line_spacing = -6.0
 
 [node name="Liquid" type="MeshInstance3D" parent="Visual/Jars/TeethJar"]
-mesh = ExtResource("18_specimen_3_l")
+mesh = ExtResource("20_specimen_3_l")
 cast_shadow = 0
 gi_mode = 0
 instance_shader_parameters/hue = Color(0.5, 0.56, 0.62, 1)
@@ -190,20 +212,20 @@ instance_shader_parameters/hue = Color(0.5, 0.56, 0.62, 1)
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.345, 0, -0.006)
 
 [node name="Glass" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar"]
-mesh = ExtResource("19_specimen_4_g")
+mesh = ExtResource("21_specimen_4_g")
 cast_shadow = 0
 gi_mode = 0
 
 [node name="Lid" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar"]
-mesh = ExtResource("20_specimen_4_l")
+mesh = ExtResource("22_specimen_4_l")
 
 [node name="Label" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar"]
-mesh = ExtResource("21_specimen_4_l")
+mesh = ExtResource("23_specimen_4_l")
 cast_shadow = 0
 
 [node name="Words" type="Label3D" parent="Visual/Jars/TuesdayJar"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0574)
-pixel_size = 0.00023
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.026, 0.0576)
+pixel_size = 0.0002
 shaded = true
 modulate = Color(0.2, 0.14, 0.16, 1)
 text = "Last\nTuesday"
@@ -216,30 +238,40 @@ line_spacing = -6.0
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.08, 0)
 mesh = ExtResource("24_spec_eye")
-material_override = ExtResource("23_eye")
 gi_mode = 0
+
+[node name="Ticket" type="Label3D" parent="Visual/Jars/EyeJar"]
+transform = Transform3D(0.913545, 0.028373, 0.405746, 0, 0.997564, -0.069756, -0.406737, 0.063726, 0.91132, 0.0266, 0.109, 0.0553)
+pixel_size = 0.00013
+shaded = true
+modulate = Color(0.2, 0.14, 0.16, 1)
+text = "1 of 2"
+font = ExtResource("5_IMFellEnglis")
+font_size = 40
+outline_size = 0
+line_spacing = -6.0
 
 [node name="Squid" type="MeshInstance3D" parent="Visual/Jars/DrainJar"]
 unique_name_in_owner = true
-transform = Transform3D(0.93, 0, 0, 0, 0.93, -0, -0, 0, 0.93, 0, 0.006, 0)
+transform = Transform3D(0.93, 0, 0, 0, 0.93, -0, -0, 0, 0.93, 0, 0.01, 0)
 mesh = ExtResource("25_spec_squid")
 gi_mode = 0
 
 [node name="Asleep" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.012, 0)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.017, 0)
 mesh = ExtResource("26_spec_mandrak")
 gi_mode = 0
 
 [node name="Awake" type="MeshInstance3D" parent="Visual/Jars/MandrakeJar"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.012, 0)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.017, 0)
 mesh = ExtResource("27_spec_mandrak")
 visible = false
 gi_mode = 0
 
 [node name="Bite" type="Node3D" parent="Visual/Jars/TeethJar"]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, -0, -0, 0, 1.1, 0, 0.061, -0.022)
+transform = Transform3D(1.02, 0, 0, 0, 1.02, -0, -0, 0, 1.02, 0, 0.06, -0.019)
 
 [node name="Upper" type="Node3D" parent="Visual/Jars/TeethJar/Bite"]
 unique_name_in_owner = true
@@ -247,7 +279,6 @@ unique_name_in_owner = true
 [node name="Row" type="MeshInstance3D" parent="Visual/Jars/TeethJar/Bite/Upper"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0, 0.016)
 mesh = ExtResource("28_spec_teeth_u")
-material_override = ExtResource("22_wet_flesh")
 gi_mode = 0
 
 [node name="Lower" type="Node3D" parent="Visual/Jars/TeethJar/Bite"]
@@ -256,50 +287,74 @@ unique_name_in_owner = true
 [node name="Row" type="MeshInstance3D" parent="Visual/Jars/TeethJar/Bite/Lower"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0, 0.016)
 mesh = ExtResource("29_spec_teeth_l")
-material_override = ExtResource("22_wet_flesh")
 gi_mode = 0
 
 [node name="Mist" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.072, 0)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.072, -0.004)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("QuadMesh_1")
 
 [node name="Hands" type="Node3D" parent="Visual/Jars/TuesdayJar"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.066, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.0155, 0.0765, 0.001)
+
+[node name="Street" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar"]
+mesh = ExtResource("31_spec_tuesday")
+gi_mode = 0
+
+[node name="Page" type="Label3D" parent="Visual/Jars/TuesdayJar"]
+transform = Transform3D(0.961262, -0.047864, -0.27145, 0, 0.984808, -0.173648, 0.275637, 0.166921, 0.946658, 0.0221, 0.0676, 0.0024)
+pixel_size = 0.00026
+shaded = true
+modulate = Color(0.2, 0.14, 0.16, 1)
+text = "Tue"
+font = ExtResource("5_IMFellEnglis")
+font_size = 40
+outline_size = 0
+line_spacing = -6.0
+
+[node name="Rain" type="GPUParticles3D" parent="Visual/Jars/TuesdayJar"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0, 0.0975, 0.002)
+cast_shadow = 0
+amount = 46
+lifetime = 0.42
+local_coords = true
+visibility_aabb = AABB(-0.05, -0.1, -0.05, 0.1, 0.12, 0.1)
+process_material = SubResource("ParticleProcessMaterial_2")
+draw_pass_1 = SubResource("QuadMesh_3")
 
 [node name="Hour" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar/Hands"]
-mesh = ExtResource("31_spec_hands")
+mesh = ExtResource("33_spec_hands")
 gi_mode = 0
 
 [node name="Minute" type="MeshInstance3D" parent="Visual/Jars/TuesdayJar/Hands"]
-mesh = ExtResource("32_spec_hand2")
+mesh = ExtResource("34_spec_hand2")
 gi_mode = 0
 
 [node name="Interactable" type="Area3D" parent="."]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-script = ExtResource("33_interactable")
+script = ExtResource("35_interactable")
 id = &"specimens"
 prompt = "Look at the jars"
 
 [node name="Shape" type="CollisionShape3D" parent="Interactable"]
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.02, 0.14, 0)
-shape = SubResource("BoxShape3D_2")
+shape = SubResource("BoxShape3D_4")
 
 [node name="LeanIn" type="Node3D" parent="." node_paths=PackedStringArray("interactable")]
 transform = Transform3D(1, -0, 0, 0, 0.996195, 0.087156, -0, -0.087156, 0.996195, 0, 0.125, 0.44)
-script = ExtResource("34_lean_in")
+script = ExtResource("36_lean_in")
 interactable = NodePath("../Interactable")
 hint = "[Wheel]  Another jar        [{use_item}]  Tap the glass        [{put_away}]  Step back"
 fov = 40.0
 
 [node name="Tap" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("35_glass_tap")
+stream = ExtResource("37_glass_tap")
 volume_db = -9.0
 unit_size = 2.0
 max_db = 0.0
@@ -308,7 +363,7 @@ bus = &"Effects"
 [node name="EyeSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.46875, 0.09, 0.03)
-stream = ExtResource("36_eye_roll")
+stream = ExtResource("38_eye_roll")
 volume_db = -12.0
 unit_size = 2.0
 max_db = 0.0
@@ -317,7 +372,7 @@ bus = &"Effects"
 [node name="DrainSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.25, 0.09, 0.03)
-stream = ExtResource("37_drain_fright")
+stream = ExtResource("39_drain_fright")
 volume_db = -10.0
 unit_size = 2.0
 max_db = 0.0
@@ -326,7 +381,7 @@ bus = &"Effects"
 [node name="MandrakeSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, -0.01875, 0.09, 0.03)
-stream = ExtResource("38_mandrake")
+stream = ExtResource("40_mandrake")
 volume_db = -12.0
 unit_size = 2.0
 max_db = 0.0
@@ -335,7 +390,7 @@ bus = &"Effects"
 [node name="TeethSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.20625, 0.09, 0.03)
-stream = ExtResource("39_teeth_chatte")
+stream = ExtResource("41_teeth_chatte")
 volume_db = -14.0
 unit_size = 2.0
 max_db = 0.0
@@ -344,7 +399,7 @@ bus = &"Effects"
 [node name="TuesdaySound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 0.43125, 0.09, 0.03)
-stream = ExtResource("40_tuesday")
+stream = ExtResource("42_tuesday")
 volume_db = -12.0
 unit_size = 2.0
 max_db = 0.0

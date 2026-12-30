@@ -1,14 +1,16 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche_sky.res" id="made_orb_niche_sky"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche.res" id="made_orb_niche"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ceiling_boards.res" id="made_ceiling_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_inside.res" id="made_dormer_inside"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_1.res" id="made_dormer_things_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_2.res" id="made_dormer_things_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_3.res" id="made_dormer_things_3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_1.res" id="made_wall_stones_1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_stones_2.res" id="made_wall_stones_2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_frame.res" id="made_window_frame"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/window_sill.res" id="made_window_sill"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/beam_tie.res" id="made_beam_tie"]
@@ -272,6 +274,13 @@ operation = 2
 size = Vector3(1.5, 1.7, 2)
 material = ExtResource("2_pucur")
 
+[node name="NicheCut2" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(-0.991445, 0.000000, 0.130526, 0.000000, 1.000000, 0.000000, -0.130526, 0.000000, -0.991445, -0.705226, 0.000000, 5.356724)
+operation = 2
+polygon = PackedVector2Array(-0.6040, 0.4400, 0.6040, 0.4400, 0.6040, 1.8400, 0.5988, 1.9188, 0.5834, 1.9963, 0.5580, 2.0711, 0.5231, 2.1420, 0.4792, 2.2077, 0.4271, 2.2671, 0.3677, 2.3192, 0.3020, 2.3631, 0.2311, 2.3980, 0.1563, 2.4234, 0.0788, 2.4388, 0.0000, 2.4440, -0.0788, 2.4388, -0.1563, 2.4234, -0.2311, 2.3980, -0.3020, 2.3631, -0.3677, 2.3192, -0.4271, 2.2671, -0.4792, 2.2077, -0.5231, 2.1420, -0.5580, 2.0711, -0.5834, 1.9963, -0.5988, 1.9188, -0.6040, 1.8400)
+depth = 0.34
+material = ExtResource("2_pucur")
+
 [node name="Roof" type="CSGCombiner3D" parent="." unique_id=1692881371]
 use_collision = true
 collision_mask = 0
@@ -339,6 +348,65 @@ mesh = ExtResource("made_floor_boards")
 layers = 8192
 cast_shadow = 0
 mesh = ExtResource("made_ceiling_boards")
+
+[node name="OrbNiche" type="Node3D" parent="Structure"]
+transform = Transform3D(-0.991445, 0.000000, 0.130526, 0.000000, 1.000000, 0.000000, -0.130526, 0.000000, -0.991445, -0.711752, 0.000000, 5.406296)
+
+[node name="Stone" type="MeshInstance3D" parent="Structure/OrbNiche"]
+mesh = ExtResource("made_orb_niche")
+
+[node name="Sky" type="MeshInstance3D" parent="Structure/OrbNiche"]
+cast_shadow = 0
+mesh = ExtResource("made_orb_niche_sky")
+
+[node name="Flame1" type="MeshInstance3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.505, 0.748, 0.075)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame2" type="MeshInstance3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -0.415, 0.683, 0.11)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame3" type="MeshInstance3D" parent="Structure/OrbNiche"]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -0.425, 0.813, 0.005)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame4" type="MeshInstance3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.44, 0.778, 0.02)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="Flame5" type="MeshInstance3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.51, 0.698, 0.09)
+cast_shadow = 0
+mesh = ExtResource("candle_flame")
+
+[node name="CandleLight1" type="OmniLight3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.93, 0.13)
+light_color = Color(1, 0.68, 0.36, 1)
+light_energy = 0.55
+light_specular = 0.2
+omni_range = 1.5
+omni_attenuation = 1.1
+script = ExtResource("37_yrjju")
+amount = 0.16
+sway = 0.008
+follows_time = true
+
+[node name="CandleLight2" type="OmniLight3D" parent="Structure/OrbNiche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.9, 0.13)
+light_color = Color(1, 0.68, 0.36, 1)
+light_energy = 0.55
+light_specular = 0.2
+omni_range = 1.5
+omni_attenuation = 1.1
+script = ExtResource("37_yrjju")
+amount = 0.16
+sway = 0.008
+follows_time = true
 
 [node name="Dormer1" type="MeshInstance3D" parent="Structure"]
 transform = Transform3D(-0.5000000, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.5000000, -0.00000, 0, -0.00000)
@@ -775,7 +843,7 @@ transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8
 transform = Transform3D(-0.940881, 0, -0.338738, 0, 1, 0, 0.338738, 0, -0.940881, 1.6598, 0, 4.6103)
 
 [node name="OrbAlcove" parent="Props" unique_id=1816047572 instance=ExtResource("23_6wgph")]
-transform = Transform3D(-0.99254614, 0, 0.121869214, 0, 1, 0, -0.121869214, 0, -0.99254614, -0.57887936, 0, 4.7145944)
+transform = Transform3D(-0.991445, 0.000000, 0.130526, 0.000000, 1.000000, 0.000000, -0.130526, 0.000000, -0.991445, -0.656547, 0.000000, 4.986968)
 
 [node name="SelfTurningBook" parent="Props" unique_id=2019811051 instance=ExtResource("24_lujxd")]
 transform = Transform3D(-0.833886, 0, 0.551937, 0, 1, 0, -0.551937, 0, -0.833886, -2.6767, 0, 3.61736)

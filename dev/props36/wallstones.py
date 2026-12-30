@@ -7,7 +7,7 @@ import numpy as np
 D=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(D,'in_walls.json'); HOW_MANY=265
 SIDE=math.radians(15); FLAT=5.5*math.cos(SIDE/2); HALF=5.5*math.sin(SIDE/2)       # the wall has 24 flat sides, the first one beside the middle of the arch
 ROOM=.022; CORNER=.035; DEEP=.575       # joints between stones, to the corner, and how far a stone reaches from its middle (walls() in make_room.py makes them 1.15 as thick)
-HOLES=[(0,1.75,-1,3.95),(-3,1.15,.75,3.15),(3,1.15,.75,3.15)]       # arch and windows: side they are centered before, half width, from, to
+HOLES=[(0,1.75,-1,3.95),(-3,1.15,.75,3.15),(3,1.15,.75,3.15),(12.5,.93,0,2.86)]       # arch, windows and the niche of the orb: side they are centered before, half width, from, to
 SKIP=('Shell','WallStones','Structure/Seam','Floor','Cobweb','/Arm/','Arm_','Skeleton','CatchModel','Flames','/Beam','/Wave','/Thread','Mirror/Glass','Portal')
 def out(s): g=(s+.5)*SIDE; return np.array([math.sin(g),0,-math.cos(g)]),np.array([math.cos(g),0,math.sin(g)])      # away from the middle of the room, and clockwise
 class Stone:

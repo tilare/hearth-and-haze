@@ -1,5 +1,17 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_sun.res" id="made_jar_sun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_0.res" id="made_jar_planet_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_1.res" id="made_jar_planet_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_2.res" id="made_jar_planet_2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_3.res" id="made_jar_planet_3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_4.res" id="made_jar_planet_4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_planet_5.res" id="made_jar_planet_5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_moon.res" id="made_jar_moon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_orbits.res" id="made_jar_orbits"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_world.res" id="made_jar_world"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_world_lights.res" id="made_jar_world_lights"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_clouds.res" id="made_jar_clouds"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_foot.res" id="made_jar_foot"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_cork.res" id="made_jar_cork"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/jar_tag.res" id="made_jar_tag"]
@@ -11,6 +23,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/jar_tap.wav" id="13_bgqhx"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/jar_star.wav" id="14_13l6s"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/sky_tap.wav" id="15_htplu"]
+[ext_resource type="Material" path="res://props/curiosities/jar_glass.tres" id="jar_shine"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a4an8"]
 render_priority = 0
@@ -20,7 +33,6 @@ shader_parameter/spun = 0.0
 shader_parameter/brightness = 1.0
 shader_parameter/born = 0
 shader_parameter/newest = 100.0
-shader_parameter/window_glow = 1.0
 shader_parameter/middle = Vector3(0, 0.19, 0)
 shader_parameter/reach = 0.165
 
@@ -56,6 +68,84 @@ unique_name_in_owner = true
 material_override = SubResource("ShaderMaterial_a4an8")
 gi_mode = 0
 mesh = SubResource("ArrayMesh_uxw5o")
+
+[node name="Shine" type="MeshInstance3D" parent="Visual/Jar"]
+material_override = ExtResource("jar_shine")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ArrayMesh_uxw5o")
+
+[node name="Things" type="Node3D" parent="Visual/Jar"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+
+[node name="System" type="Node3D" parent="Visual/Jar/Things"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Orbits" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_orbits")
+
+[node name="Sun" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_sun")
+
+[node name="Planet1" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_0")
+
+[node name="Planet2" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_1")
+
+[node name="Planet3" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_2")
+
+[node name="Planet4" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_3")
+
+[node name="Planet5" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_4")
+
+[node name="Planet6" type="MeshInstance3D" parent="Visual/Jar/Things/System"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_planet_5")
+
+[node name="World" type="Node3D" parent="Visual/Jar/Things"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Globe" type="MeshInstance3D" parent="Visual/Jar/Things/World"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_world")
+
+[node name="Lights" type="MeshInstance3D" parent="Visual/Jar/Things/World/Globe"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_world_lights")
+
+[node name="Clouds" type="MeshInstance3D" parent="Visual/Jar/Things/World"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_clouds")
+
+[node name="Moon" type="MeshInstance3D" parent="Visual/Jar/Things/World"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_jar_moon")
 
 [node name="Cork" type="MeshInstance3D" parent="Visual/Jar" unique_id=254808394]
 mesh = ExtResource("made_jar_cork")

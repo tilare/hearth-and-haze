@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/blown_glass.gdshader" id="1"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/tint = Color(0.72, 0.84, 0.88, 1)
+shader_parameter/body = 0.006
+shader_parameter/edge = 0.34
+shader_parameter/shine = 0.07

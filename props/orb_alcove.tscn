@@ -1,8 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_pedestal.res" id="made_orb_pedestal"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_curtains.res" id="made_orb_curtains"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_valance.res" id="made_orb_valance"]
 [ext_resource type="Script" path="res://props/orb_alcove.gd" id="1_tdgp5"]
 [ext_resource type="Shader" path="res://visions/orb.gdshader" id="5_xca5e"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="8_a6jk7"]
@@ -45,17 +43,11 @@ material_override = SubResource("ShaderMaterial_tdgp5")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_xca5e")
 
-[node name="Drape" type="MeshInstance3D" parent="Visual" unique_id=72958043]
-mesh = ExtResource("made_orb_curtains")
-
-[node name="Part9" type="MeshInstance3D" parent="Visual" unique_id=715053072]
-mesh = ExtResource("made_orb_valance")
-
 [node name="OrbLight" type="OmniLight3D" parent="Visual" unique_id=1934063416]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.35)
 light_color = Color(0.5411765, 0.47058824, 1, 1)
-light_energy = 0.9
+light_energy = 0.55
 shadow_bias = 0.04
 omni_range = 2.8
 omni_attenuation = 1.2
@@ -123,9 +115,8 @@ max_db = -3.0
 unit_size = 4.0
 bus = &"Effects"
 
-[node name="Bump" type="Node3D" parent="." node_paths=PackedStringArray("rattles")]
+[node name="Bump" type="Node3D" parent="."]
 script = ExtResource("bump_script")
 tilt = 0.4
-rattles = [NodePath("../Visual/Drape")]
 sound = ExtResource("snd_bump_soft")
 volume_db = -15.0

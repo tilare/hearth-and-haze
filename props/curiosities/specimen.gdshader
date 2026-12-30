@@ -19,7 +19,10 @@ void vertex() {
 
 void fragment() {
 	vec3 paint = COLOR.a < 0.9 ? max(COLOR.rgb, vec3(0.0)) * 2.0 : vec3(1.0);
+	paint = pow(paint, vec3(1.25)) * 0.66;
 	ALBEDO = paint;
-	ROUGHNESS = 0.38;
-	EMISSION = paint * 0.05;
+	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
+	ROUGHNESS = 0.28;
+	SPECULAR = 0.6;
+	EMISSION = paint * (0.05 + 0.16 * edge);
 }

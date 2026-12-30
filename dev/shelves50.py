@@ -41,13 +41,13 @@ s.node('Whale','Node3D','Visual',T(0,.08,.052),True); s.mesh('Body','bottle_whal
 s.words('Plaque','S.S. Unlikely','Visual',T(-.022,.0342,.0963,1,-8),40,.00036,'Color(0.16, 0.09, 0.05, 1)')
 s.use('bottle_ship','Look at the ship in the bottle',(.56,.30,.25),T(.03,.14,.01),T(.02,.175,.47,1,-5),'[{use_item}]  Blow into the sails',38.0)
 s.sound('Waves','bottle_sea',-20.0,T(0,.12,.05),.55,True,max_distance=3.0); s.sound('Breath','ship_breath',-9.0,T(0,.12,.05)); s.sound('WhaleSound','whale_small',-9.0,T(0,.12,.05),1.0); s.write()
-# ---- land
+# ---- land (models: made36.sh land)
 s=Scene('little_land','LittleLand','res://props/little_land.gd'); K='Visual/Land'; s.node('Land','Node3D','Visual',T(0,0,0,.80))
 for n,m in(('Base','land_base'),('Sky','land_sky'),('Ground','land_ground'),('Pond','land_pond'),('Windows','land_windows'),('Knob','land_knob')): s.mesh(n,m,K,**({} if n in('Base','Knob') else {**NO,'cast_shadow':0}))
 s.mesh('Sun','land_sun',K,None,True,cast_shadow=0,**NO); s.mesh('Moon','land_moon',K,None,True,cast_shadow=0,**NO); s.node('Clouds','Node3D',K,T(0,.250,0),True)
 for i in range(4): s.mesh(f'Cloud{i+1}','land_cloud',f'{K}/Clouds',T((0,-.03,.035,.0)[i],(.022,0,.008,.004)[i],(-.05,.02,-.02,.05)[i],(.8,1.25,1.3,1.15)[i],0,i*70),cast_shadow=0,**NO)
-s.node('Statue','Node3D',K,T(0,.0622,.030),True)
-STATUE_Y=None
+s.mesh('Sails','land_sails',K,T(.0656,.1261,-.0498,.0235,0,-20),True,**NO,cast_shadow=0)
+s.node('Statue','Node3D',K,T(0,.0594,.030),True)
 for i in range(4): s.mesh(f'Part{i+1}',f'land_statue_{i}',f'{K}/Statue',None,cast_shadow=0,**NO)
 s.node('Folk','Node3D',K,None,True); s.node('Sheep','Node3D',K,None,True)
 for i in range(7): s.mesh(f'Somebody{i+1}','land_folk',f'{K}/Folk',None,cast_shadow=0,**NO)
@@ -55,20 +55,21 @@ for i in range(4): s.mesh(f'Sheep{i+1}','land_sheep',f'{K}/Sheep',None,cast_shad
 for n,mat,num,life,v in(('Drops','little_rain',170,.42,.45),('Flakes','little_snow',300,3.4,.055)):
     p=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.098, 0.004, 0.098)',direction='Vector3(0.06, -1, 0)',spread=2.0 if n=='Drops' else 14.0,initial_velocity_min=v*.9,initial_velocity_max=v*1.1,gravity='Vector3(0, 0, 0)'); q=s.subr('QuadMesh',material=s.res('Material',C%mat))
     s.node(n,'GPUParticles3D',K,T(0,.243,0),True,cast_shadow=0,emitting='false',amount=num,lifetime=life,local_coords='true',visibility_aabb='AABB(-0.15, -0.2, -0.15, 0.3, 0.24, 0.3)',process_material=p,draw_pass_1=q)
-s.mesh('Glass','land_glass',K,cast_shadow=0,**NO); s.light('LandLight',K,T(0,.27,.07),'1, 0.92, 0.78',.1,.45)
-s.use('little_land','Look into the little land',(.30,.36,.28),T(0,.17,0),T(0,.235,.47,1,-13),'[Wheel]  Hurry their day        [{use_item}]  Other weather',40.0)
+s.mesh('Glass','land_glass',K,cast_shadow=0,material_override=s.res('Material',C%'dome_glass'),**NO); s.light('LandLight',K,T(0,.27,.07),'1, 0.92, 0.78',.1,.45)
+s.use('little_land','Look into the little land',(.30,.36,.28),T(0,.17,0),T(0,.200,.47,1,-11.5),'[Wheel]  Hurry their day        [{use_item}]  Other weather',35.0)
 s.sound('Hello','land_hello',-8.0,T(0,.1,.1),1.0); s.sound('Tap','glass_tap',-12.0,T(0,.2,.1)); s.write()
 # ---- specimens
 s=Scene('specimens','Specimens','res://props/specimens.gd'); s.node('Jars','Node3D','Visual',T(0,0,0,1.25),True)
 X=[-.375,-.200,-.015,.165,.345]; NAMES=['Eye','Drain','Mandrake','Teeth','Tuesday']; R=[.0560,.0620,.0490,.0628,.0560]; WORDS=['Eye,\nunclaimed','From\nthe drain','Do not\nwake','Teeth,\nprev. tenant','Last\nTuesday']; LIQ=['0.72, 0.62, 0.32','0.22, 0.46, 0.4','0.62, 0.4, 0.16','0.5, 0.56, 0.62']
 for i,n in enumerate(NAMES):
-    J=f'Visual/Jars/{n}Jar'; s.node(f'{n}Jar','Node3D','Visual/Jars',T(X[i],0,(0,-.012,.008,.004,-.006)[i])); s.mesh('Glass',f'specimen_{i}_glass',J,cast_shadow=0,**NO); s.mesh('Lid',f'specimen_{i}_lid',J); s.mesh('Label',f'specimen_{i}_label',J,cast_shadow=0); s.words('Words',WORDS[i],J,T(0,.026,R[i]+.0014),44,.00023)
+    J=f'Visual/Jars/{n}Jar'; s.node(f'{n}Jar','Node3D','Visual/Jars',T(X[i],0,(0,-.012,.008,.004,-.006)[i])); s.mesh('Glass',f'specimen_{i}_glass',J,cast_shadow=0,**NO); s.mesh('Lid',f'specimen_{i}_lid',J); s.mesh('Label',f'specimen_{i}_label',J,cast_shadow=0); s.words('Words',WORDS[i],J,T(0,.0260,R[i]+.0016),44,(.0002,.0002,.0002,.000165,.0002)[i])
+    if i in(1,2): s.mesh('Floor',f'specimen_{i}_floor',J,**NO)
     if i<4: s.mesh('Ink' if i==1 else 'Liquid',f'specimen_{i}_liquid',J,None,i==1,cast_shadow=0,**NO,instance_shader_parameters__hue=f'Color({LIQ[i]}, 1)')
-W=s.res('Material',C%'wet_flesh')
-s.mesh('Eye','spec_eye','Visual/Jars/EyeJar',T(0,.080,0),True,material_override=s.res('Material',C%'eye'),**NO); s.mesh('Squid','spec_squid','Visual/Jars/DrainJar',T(0,.006,0,.93),True,**NO); s.mesh('Asleep','spec_mandrake','Visual/Jars/MandrakeJar',T(0,.012,0),True,**NO); s.mesh('Awake','spec_mandrake_awake','Visual/Jars/MandrakeJar',T(0,.012,0),True,visible='false',**NO)
-s.node('Bite','Node3D','Visual/Jars/TeethJar',T(0,.061,-.022,1.10))
-for n,m in(('Upper','spec_teeth_up'),('Lower','spec_teeth_low')): s.node(n,'Node3D','Visual/Jars/TeethJar/Bite',None,True); s.mesh('Row',m,f'Visual/Jars/TeethJar/Bite/{n}',T(0,0,.016),material_override=W,**NO)
-s.node('Mist','MeshInstance3D','Visual/Jars/TuesdayJar',T(0,.072,0),True,cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',material=s.res('Material',C%'tuesday'),size='Vector2(0.12, 0.144)')); s.node('Hands','Node3D','Visual/Jars/TuesdayJar',T(0,.066,.030),True); s.mesh('Hour','spec_hands','Visual/Jars/TuesdayJar/Hands',**NO); s.mesh('Minute','spec_hand2','Visual/Jars/TuesdayJar/Hands',**NO)
+s.mesh('Eye','spec_eye','Visual/Jars/EyeJar',T(0,.080,0),True,**NO); s.words('Ticket','1 of 2','Visual/Jars/EyeJar',T(.0266,.1090,.0553,1,4,24),40,.00013); s.mesh('Squid','spec_squid','Visual/Jars/DrainJar',T(0,.010,0,.93),True,**NO); s.mesh('Asleep','spec_mandrake','Visual/Jars/MandrakeJar',T(0,.0170,0),True,**NO); s.mesh('Awake','spec_mandrake_awake','Visual/Jars/MandrakeJar',T(0,.0170,0),True,visible='false',**NO)
+s.node('Bite','Node3D','Visual/Jars/TeethJar',T(0,.0600,-.0190,1.02))
+for n,m in(('Upper','spec_teeth_up'),('Lower','spec_teeth_low')): s.node(n,'Node3D','Visual/Jars/TeethJar/Bite',None,True); s.mesh('Row',m,f'Visual/Jars/TeethJar/Bite/{n}',T(0,0,.016),**NO)
+s.node('Mist','MeshInstance3D','Visual/Jars/TuesdayJar',T(0,.072,-.004),True,cast_shadow=0,gi_mode=0,mesh=s.subr('QuadMesh',material=s.res('Material',C%'tuesday'),size='Vector2(0.12, 0.144)')); s.node('Hands','Node3D','Visual/Jars/TuesdayJar',T(-.0155,.0765,.0010),True); s.mesh('Street','spec_tuesday','Visual/Jars/TuesdayJar',**NO); s.words('Page','Tue','Visual/Jars/TuesdayJar',T(.0221,.0676,.0024,1,10,-16),40,.00026)
+p=s.subr('ParticleProcessMaterial',emission_shape=3,emission_box_extents='Vector3(0.026, 0.002, 0.012)',direction='Vector3(0.04, -1, 0)',spread=1.0,initial_velocity_min=.17,initial_velocity_max=.20,gravity='Vector3(0, 0, 0)'); s.node('Rain','GPUParticles3D','Visual/Jars/TuesdayJar',T(0,.0975,.002),cast_shadow=0,amount=46,lifetime=.42,local_coords='true',visibility_aabb='AABB(-0.05, -0.1, -0.05, 0.1, 0.12, 0.1)',process_material=p,draw_pass_1=s.subr('QuadMesh',material=s.res('Material',C%'little_rain'))); s.mesh('Hour','spec_hands','Visual/Jars/TuesdayJar/Hands',**NO); s.mesh('Minute','spec_hand2','Visual/Jars/TuesdayJar/Hands',**NO)
 s.use('specimens','Look at the jars',(1.06,.30,.18),T(-.02,.14,0),T(0,.125,.44,1,-5),'[Wheel]  Another jar        [{use_item}]  Tap the glass',40.0)
 s.sound('Tap','glass_tap',-9.0); 
 for n,w,db,i in(('EyeSound','eye_roll',-12.0,0),('DrainSound','drain_fright',-10.0,1),('MandrakeSound','mandrake',-12.0,2),('TeethSound','teeth_chatter',-14.0,3),('TuesdaySound','tuesday',-12.0,4)): s.sound(n,w,db,T(X[i]*1.25,.09,.03))
