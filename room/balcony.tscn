@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_cover.res" id="made_balcony_cover"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_under.res" id="made_terrace_under"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/lemon_tree.res" id="made_lemon_tree"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_a.res" id="made_planter_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/planter_b.res" id="made_planter_b"]
@@ -10,11 +15,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_small.res" id="made_sock_small"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_rail.res" id="made_terrace_rail"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_floor.res" id="made_terrace_floor"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/terrace_under.res" id="made_terrace_under"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/001.res" id="round_001"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/002.res" id="round_002"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/005.res" id="round_005"]
 [ext_resource type="Material" path="res://materials/stone.tres" id="1_mo33c"]
@@ -187,6 +187,9 @@ size = Vector3(0.8864, 5, 0.2)
 [sub_resource type="BoxShape3D" id="terrace_31"]
 size = Vector3(0.8064, 0.82, 0.2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(0.31, 1.06, 0.31)
+
 [node name="Balcony" type="Node3D" unique_id=796816319]
 
 [node name="BalconyFloor" type="CSGCombiner3D" parent="." unique_id=357729380]
@@ -300,6 +303,10 @@ shape = SubResource("BoxShape3D_pthsi")
 transform = Transform3D(-0.06602504, 0, -0.997818, 0, 1, 0, 0.997818, 0, -0.06602504, 3.068748, 0.53, -5.6969423)
 shape = SubResource("BoxShape3D_7o83b")
 
+[node name="Pier" type="CollisionShape3D" parent="RailBody"]
+transform = Transform3D(0.534205, 0, 0.845355, 0, 1, 0, -0.845355, 0, 0.534205, -2.62060, 0.53, -7.55603)
+shape = SubResource("BoxShape3D_pier")
+
 [node name="Railing" type="MeshInstance3D" parent="." unique_id=1971950845]
 mesh = ExtResource("made_balcony_rail")
 
@@ -307,7 +314,7 @@ mesh = ExtResource("made_balcony_rail")
 
 [node name="Roof" type="MeshInstance3D" parent="Cover" unique_id=1053746671]
 layers = 4
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_balcony_cover")
 
 [node name="WindChime" type="Node3D" parent="Cover" unique_id=1168330477 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4237509, 2.6868117, -8.483686)

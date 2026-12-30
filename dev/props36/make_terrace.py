@@ -27,9 +27,12 @@ def rail(H,mid,r,a0,a1,top,big):
 def newel(H,p,a,h):
     H.put('stone',stone((.27,h,.27),int(a*3)%97,7,.30,.5),p+V(0,h/2-.02,0),(0,-a,0),tint=tone()); H.put('stone_light',stone((.33,.09,.33),5,6,.45,.4),p+V(0,h+.02,0),(0,-a,0),tint=tone())
     H.put('stone_light',ball(.095,(1,.95,1),24,14),p+V(0,h+.145,0),tint=tone())
+def pier(H,p,a):
+    H.put('stone',stone((.25,1.0,.25),23,8,.30,.4),p+V(0,.47,0),(0,-a,0),tint=tone()); H.put('stone',stone((.31,.12,.31),24,7,.40,.4),p+V(0,.05,0),(0,-a,0),tint=tone()); H.put('stone_light',stone((.31,.105,.31),25,7,.45,.4),p+V(0,1.005,0),(0,-a,0),tint=tone())
 def terrace():
     M=Hero('balcony_rail',group='rail'); rail(M,C,R,-101,-94.9,1.06,.5); rail(M,C,R,-56.2,101,1.06,.78)
     for a in(-93.2,): newel(M,C+polar(a,R),a,1.06)
+    pier(M,C+polar(-57.71,R),-57.71)      # carries a post of the roof (make_cover.py)
     S=Hero('terrace_rail',group='rail'); e=75.5+.0; e=math.degrees(math.atan2((C-T)[0],-(C-T)[2]))
     rail(S,T,RT,e+29.5,e+360-29.5,.80,.80)
     # paving: rings of flat stones around a middle one, wider joints than the balcony's floor
