@@ -125,7 +125,7 @@ def models():
     for lod,seg in((0,9),(1,6),(2,4)):
         stem(T,lod,[(-.62,.10,.02),(-.60,.10,.02),(-.1,.105,-.02),(.45,.08,.02),(.62,.06,.05)],[.01,.085,.075,.05,.008],seg,(.6,.8)); stem(T,lod,[(-.95,-.05,.0),(-.95,.03,0),(-.95,.13,0),(-.95,.135,0)],[.14,.095,.085,.005],seg,(.5,.95))
         if lod<2: stem(T,lod,[(.05,.13,0),(.10,.27,.10)],[.028,.012],4); stem(T,lod,[(.25,.10,0),(.34,.20,-.12)],[.022,.008],4)
-def write():
+def write(name='trees'):
     head=[]; out=[]
     for T in Tree.all:
         v=[];n=[];c=[];F=[];o=0
@@ -133,8 +133,8 @@ def write():
             fs=[]
             for a,b,e,f in L: v.append(a);n.append(b);c.append(e);fs.append(f+o);o+=len(a)
             F.append(np.concatenate(fs) if fs else np.zeros((0,3),int))
-        v,n,c=map(np.concatenate,(v,n,c)); lods=[[e,len(f)*3] for e,f in zip(EDGES,F[1:]) if len(f)]
+        v,n,c=map(np.concatenate,(v,n,c)); lods=[[e,len(f)*3] for e,f in zip(getattr(T,'edges',EDGES),F[1:]) if len(f)]
         head.append([T.name,'res://materials/foliage_%s.tres'%T.mat,len(v),len(F[0])*3,lods]); out+=[v.astype('f4').tobytes(),n.astype('f4').tobytes(),np.concatenate([np.clip(c,0,1.2)/1.2,np.full((len(v),1),.5)],1).astype('f4').tobytes()]+[f.astype('u4').tobytes() for f in F if len(f)]
         print('TREE %-12s'%T.name,'triangles',[len(f) for f in F],'%.2f m wide'%(np.hypot(v[:,0],v[:,2]).max()*2),'%.2f tall'%v[:,1].max())
-    json.dump(head,open(os.path.join(O,'trees.json'),'w')); open(os.path.join(O,'trees.bin'),'wb').write(b''.join(out))
+    json.dump(head,open(os.path.join(O,name+'.json'),'w')); open(os.path.join(O,name+'.bin'),'wb').write(b''.join(out))
 if __name__=='__main__': models(); write()

@@ -119,6 +119,15 @@ func t_forest() -> void:
 		var l: Array = RenderingServer.mesh_get_surface(t.get_rid(), 0).get("lods", []); if l.size() < 2 or l[-1].index_data.size() > t.surface_get_array_index_len(0): drawn += 1
 	ok(drawn == 0, "every kind has plainer versions for far away"); ok(shader_in("res://materials/foliage_broad.tres") == "foliage.gdshader", "leaves have their shader")
 	var before: Vector2 = v._blown; await secs(.4); ok(v._blown.distance_to(before) > .5, "the wind runs over the woods")
+# What grows on the fields: planted, on the ground, and plainer from afar
+func t_crops() -> void:
+	var F = main.get_node("ValleyLife/Crops"); var L = main.get_node("RoomEnvironment/LandShadow"); ok(F.count() > 8000 and F.count() < 14000, "%d plants" % F.count()); var fields := {}; var off := 0; var worst := 0.0
+	for g in F.plan.kinds.size():
+		fields[F.plan.slices[g]] = true; var p: PackedFloat32Array = F.plan.places[g]
+		for i in range(0, p.size(), 16): var over: float = p[i+7] - 70.0 - L.ground_at(V3(p[i+3], p[i+7]-70.0, p[i+11])); off += int(absf(over) > .8); worst = maxf(worst, absf(over))
+	ok(fields.size() == 20, "on %d fields" % fields.size()); ok(off == 0, "they stand on the soil, %.2f m at most" % worst); var plain := 0
+	for t: ArrayMesh in F.plan.trees: plain += int(RenderingServer.mesh_get_surface(t.get_rid(), 0).get("lods", []).size() >= 2 and t.surface_get_material(0) != null)
+	ok(plain == 15, "all have their colors and are plainer from afar"); tinct(); T._elapsed = .5*T.current.peak_seconds; await secs(.5); ok(shader_in("res://materials/foliage_wheat.tres") == "open_foliage.gdshader", "they drift with the islands"); E.sober_requested.emit(); await secs(4); ok(shader_in("res://materials/foliage_wheat.tres") == "foliage.gdshader", "and come back")
 # The moon changes every night, at dawn, whether the clock walks there or is turned
 func t_moon() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; var sky: ShaderMaterial = main.get_node("RoomEnvironment").sky; C.nights = C.FIRST_NIGHT; await secs(.2); ok(absf(C.moon_age() - .5) < .001 and absf(float(sky.get_shader_parameter("moon_age")) - .5) < .001, "full on the first night")

@@ -13,6 +13,10 @@ uniform vec3 bark_marks : source_color = vec3(0.17, 0.13, 0.11);
 uniform vec3 fruit_color : source_color = vec3(0.72, 0.16, 0.10);
 /// How far it gives way to the wind, 1 for a birch.
 uniform float supple = 0.5;
+/// How strongly short waves run through it, one after another, as they do in a field of wheat.
+uniform float waves = 0.0;
+/// How much of that one sees as light.
+uniform float sheen = 0.07;
 /// How much light comes through the leaves.
 uniform float through = 0.35;
 
@@ -24,7 +28,12 @@ float foliage_gust(vec2 place) {
 	vec2 p = place - land_wind.xy;
 	float front = sin(p.x * 0.052 + p.y * 0.017 + 1.7 * sin(p.y * 0.021)) * 0.5 + 0.5;
 	float small = sin(p.x * 0.139 - p.y * 0.083 + 2.0 * sin(p.x * 0.031)) * 0.5 + 0.5;
-	return front * front * (0.65 + 0.35 * small);
+	float gust = front * front * (0.65 + 0.35 * small);
+	if (waves > 0.0) {
+		float wave = sin(p.x * 0.62 + p.y * 0.21 + 1.5 * sin(p.y * 0.23) + 0.9 * sin(p.x * 0.11)) * 0.5 + 0.5;
+		gust = mix(gust, wave * wave * (0.45 + 0.55 * front), waves);
+	}
+	return gust;
 }
 
 /// How far a point moves, in meters of the land. `high` is its height above the foot of the tree.
@@ -46,12 +55,12 @@ vec3 foliage_color(vec3 p, vec3 paint, vec4 lot, float high, float gust, float p
 	float patches = trip_noise(p * 0.55 + lot.z * 20.0);
 	float lit = light + (dabs - 0.5) * 0.34 + (patches - 0.5) * 0.24 + (lot.w - 0.5) * 0.16;
 	vec3 color = mix(leaf_deep, leaf, smoothstep(0.12, 0.72, lit));
-	color = mix(color, leaf_light, smoothstep(0.62, 1.12, lit + paint.b * 0.10 + gust * land_wind.z * 0.07) * 0.72);
+	color = mix(color, leaf_light, smoothstep(0.62, 1.12, lit + paint.b * 0.10 + gust * land_wind.z * sheen) * 0.72);
 	// Some have begun to turn, from the outside in.
 	float turned = smoothstep(0.25, 0.85, lot.y * 1.25 + (patches - 0.5) * 0.5 + paint.b * 0.12 - 0.10);
 	color = mix(color, leaf_gold * (0.42 + 0.68 * light), turned * step(0.02, lot.y) * 0.85);
 	color *= mix(vec3(0.90, 0.99, 1.08), vec3(1.12, 1.02, 0.82), lot.x);
 	vec3 wood = mix(bark_color, bark_marks, smoothstep(0.52, 0.72, trip_noise(vec3(p.x * 2.0, high * 3.1, p.z * 2.0)))) * (0.45 + 0.75 * light);
-	vec3 other = mix(wood, fruit_color * light * 1.2, step(0.3, paint.g));
+	vec3 other = mix(wood, fruit_color * light * (1.02 + 0.36 * lot.w + gust * land_wind.z * (sheen - 0.07)), step(0.3, paint.g));
 	return mix(other, color, is_leaf);
 }

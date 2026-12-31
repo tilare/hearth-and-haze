@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/foliage.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 0.95
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/stuff = 0
+shader_parameter/leaf_deep = Color(0.12, 0.05, 0.13, 1)
+shader_parameter/leaf = Color(0.31, 0.13, 0.29, 1)
+shader_parameter/leaf_light = Color(0.56, 0.36, 0.52, 1)
+shader_parameter/leaf_gold = Color(0.76, 0.56, 0.17, 1)
+shader_parameter/bark_color = Color(0.34, 0.26, 0.2, 1)
+shader_parameter/bark_marks = Color(0.18, 0.135, 0.11, 1)
+shader_parameter/fruit_color = Color(0.72, 0.16, 0.1, 1)
+shader_parameter/supple = 2.0
+shader_parameter/through = 0.25

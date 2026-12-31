@@ -1,6 +1,5 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://village/villagers.tscn" id="valley_folk"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s0.res" id="made_valley_land_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s1.res" id="made_valley_land_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s2.res" id="made_valley_land_s2"]
@@ -14,9 +13,11 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_boat.res" id="made_valley_boat"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_none.res" id="made_valley_none"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balloon.res" id="made_balloon"]
+[ext_resource type="PackedScene" path="res://village/villagers.tscn" id="valley_folk"]
 [ext_resource type="Script" path="res://room/village_lights.gd" id="vlights"]
 [ext_resource type="Script" path="res://room/forest.gd" id="forest"]
 [ext_resource type="Resource" path="res://assets/land/forest.res" id="forest_plan"]
+[ext_resource type="Resource" path="res://assets/land/crops.res" id="crop_plan"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_falls.res" id="valley_falls"]
 [ext_resource type="Material" path="res://materials/valley_falls.tres" id="falls"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_scarves.res" id="valley_scarves"]
@@ -257,6 +258,10 @@ mesh = ExtResource("valley_scarves")
 [node name="Forest" type="Node3D" parent="."]
 script = ExtResource("forest")
 plan = ExtResource("forest_plan")
+
+[node name="Crops" type="Node3D" parent="."]
+script = ExtResource("forest")
+plan = ExtResource("crop_plan")
 
 [node name="SouthLand" type="MeshInstance3D" parent="."]
 cast_shadow = 0

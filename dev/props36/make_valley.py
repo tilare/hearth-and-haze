@@ -154,47 +154,14 @@ def archwindow(e,x,y,w,h,who,louvres=False):
     else: p=plate(o,.06,.01); p.extra=who*.85; e('village_window',p,(x,y,-.02)); e('iron',rope([(x,y-h/2,.06),(x,y+h/2,.06)],.025)); [e('iron',rope([(x-w/2,y+k*h,.06),(x+w/2,y+k*h,.06)],.02)) for k in(-.25,0,.2)]
     P=o[2:]; [e('stone_light',stone((.24,.30,.22),i+int(y*9),2,.4),(x+a*1.16,y+b+(.05 if b>h/2-w/2 else 0),.07),(0,0,math.degrees(math.atan2(b-(h/2-w/2),a)))) for i,(a,b) in enumerate(P[::1 if w>.7 else 2])]; [e('stone_light',stone((.20,.42,.22),i,2,.4),(x+s*(w/2+.09),y-h/2+.21+.42*i,.06)) for s in(-1,1) for i in range(int((h-w/2)/.42))]; e('stone_light',stone((w+.45,.18,.32),7,3,.4),(x,y-h/2-.08,.10))
 # ---- fields
-def bed(q,w,d,m,color,seed,h=.16): q(m,sheet(24,18,lambda u,v:V((u-.5)*(w+1.5)*(1+.03*math.sin(v*9+seed)),h-1.0*max(abs(u-.5)*2,abs(v-.5)*2)**14,(v-.5)*(d+1.5)*(1+.03*math.sin(u*8+seed))),(0,1,0)),tint=lambda p:hue(m,color)*(.76+.42*noise3(p*.7,seed))[:,None])
-def rowsof(w,d,gx,gz,g,jit=.08):
-    x=np.arange(-w/2+1.1,w/2-1.0,gx); z=np.arange(-d/2+1.0,d/2-.9,gz); X,Z=np.meshgrid(x,z); X,Z=X.ravel(),Z.ravel(); return X+g.normal(0,jit,len(X)),Z+g.normal(0,jit*.6,len(Z))
-def tilted(p,by,way,out=.42):
-    # leans inward from a ring around the middle
-    R=rot(0,math.degrees(way),0)@rot(-by,0,0); return Piece(p.v@R.T+V(math.sin(way),0,math.cos(way))*out,p.n@R.T,p.f,p.wear,R@p.axis,p.kind)
+SOIL=dict(wheat=('field_wheat','7d6638',.60,.03),stubble=('field_wheat','a58c56',.78,.035),cabbage=('field_soil','5f4636',1.08,.08),pumpkin=('field_soil','5f4636',1.6,.05),lavender=('field_soil','6b5342',1.30,.07),beans=('field_soil','5f4636',1.65,.07),sunflower=('field_soil','5f4636',1.12,.06))
+def bed(q,w,d,kind,seed,h=.14):
+    # plowed along the rows that crops.py plants: gap between rows, how high the furrows are
+    m,color,gap,up=SOIL[kind]; n=min(110,int(d/gap*4)); ro=lambda z:.5+.5*math.cos(z/gap*TAU+(math.pi if int((d-2.4)/gap)%2 else 0))
+    q(m,sheet(20,n,lambda u,v:V((u-.5)*(w+1.5)*(1+.03*math.sin(v*9+seed)),h+up*(ro((v-.5)*(d+1.5))-1)*(1-(abs(u-.5)*2)**4)-1.0*max(abs(u-.5)*2,abs(v-.5)*2)**14,(v-.5)*(d+1.5)*(1+.0*u)),(0,1,0)),tint=lambda p:hue(m,color)*((.66+.40*noise3(p*.7,seed))*(.86+.26*np.array([ro(z) for z in p[:,2]])))[:,None])
 def field(T,x,z,w,d,yaw,kind,seed):
-    q=At(T,(x,0,z),yaw); g=dice(seed); n_=lambda X,Z,s=.35:noise3(np.stack([X*s,0*X+seed,Z*s],1),3); soil='5f4636'
-    def sow(m,p,P,color,lo=0.,hi=1.,dark=.6,spread=.18): o=many(p,P); t=g.uniform(1-spread,1+spread,len(P)); q(m,o,tint=np.outer(t[o.who]*(dark+(1.12-dark)*sm(lo,hi,o.own[:,1])),hue(m,color)))
-    if kind=='wheat':
-        bed(q,w,d,'field_wheat','8a7446',seed); L=w-2.0; n=round((d-2)/.62); zs=np.linspace(-d/2+1.1,d/2-1.1,n); track=(round(n*.3),round(n*.3)+2,round(n*.72),round(n*.72)+2); nu=int(L/.36)
-        for i,zz in enumerate(zs):
-            if i in track: continue
-            H=.98+.34*g.uniform(-.5,.5,nu+1)+.22*(n_(np.linspace(-L/2,L/2,nu+1),np.full(nu+1,zz),.18)-.5); off=g.normal(0,.05,nu+1); prof=((0.,-.36),(.62,-.25),(1.,-.02),(.66,.24),(0.,.36))
-            q('field_wheat',sheet(nu,4,lambda u,v,zz=zz,H=H,off=off:(lambda k,j:V((u-.5)*L,.12+H[k]*prof[j][0]*min(1,5*u+.3,5*(1-u)+.3),zz+prof[j][1]+off[k]))(round(u*nu),round(v*4)),(0,1,0)),tint=lambda p:mix(np.tile(hue('field_wheat','8c7a42'),(len(p),1)),np.tile(hue('field_wheat','ecbc4e'),(len(p),1)),sm(.25,1.05,p[:,1]))*(.84+.34*noise3(p*V(.5,.3,.5),seed))[:,None])
-    elif kind=='stubble':
-        bed(q,w,d,'field_wheat','a58c56',seed); X,Z=rowsof(w,d,.62,.80,g,.06); sow('field_wheat',spun([(.12,0),(.20,.24),(0,.27)],5),[(a,.12,b,g.uniform(0,6),1,g.uniform(.7,1.2)) for a,b in zip(X,Z)],'cdb06a',0,.25,.55)
-        sheaf=spun([(.24,0),(.15,.48),(.17,.62),(.34,1.0),(.20,1.22),(0,1.25)],9); X,Z=rowsof(w,d,4.4,4.3,g,.35)
-        for a,b in zip(X+.8,Z+1.0):
-            if abs(a)>w/2-1.3 or abs(b)>d/2-1.3: continue
-            for k in range(5): t=k/5*TAU+a; q('field_wheat',sheaf,(a+math.sin(t)*.36,.10,b+math.cos(t)*.36),(-15*math.cos(t),0,15*math.sin(t)),g.uniform(.95,1.15),tint=lambda p:hue('field_wheat','d6b264')*(.68+.44*sm(0,1.2,p[:,1])+.2*(noise3(p*V(9,1,9),k)-.5))[:,None])
-    elif kind=='cabbage':
-        bed(q,w,d,'field_soil',soil,seed); X,Z=rowsof(w,d,1.02,1.12,g); s=g.uniform(.75,1.15,len(X))*(.75+.5*n_(X,Z)); P=[(a,.22,b,g.uniform(0,6),k,k) for a,b,k in zip(X,Z,s)]; red=np.abs(((Z+d/2)/1.12+.5).astype(int)%7-3)<1
-        rosette=spun([(.05,-.12),(.52,.02),(.60,.14),(.42,.10),(.30,.16),(.27,.36),(0,.46)],9,lambda v,a:v*(1+.13*np.sin(a*4.5))[:,None])
-        for m,c,k in(('field_green','8fae78',~red),('lavender','7d5a7c',red)):
-            R=[p for p,o in zip(P,k) if o]
-            if R: sow(m,rosette,R,c,-.05,.40,.52)
-    elif kind=='pumpkin':
-        bed(q,w,d,'field_soil',soil,seed); X,Z=rowsof(w,d,1.25,1.5,g,.32); sow('field_green',ball(.55,(1,.34,1),7,4,lambda v:v*(1+.2*np.sin(np.arctan2(v[:,0],v[:,2])*5))[:,None]),[(a,.22,b,g.uniform(0,6),g.uniform(.7,1.4),g.uniform(.7,1.3)) for a,b in zip(X,Z)],'6f8a48',-.1,.2,.55)
-        k=g.uniform(size=len(X))<.42; r=g.uniform(.32,.68,k.sum()); C=('cf7a2c','d8913c','c4642a','d9b26a'); w_=g.integers(0,4,k.sum()); u=ball(1.,(1,.72,1),14,7,lambda v:v*(1-.13*np.abs(np.cos(np.arctan2(v[:,0],v[:,2])*4)))[:,None])
-        for c in range(4): R=[(a+.35,.18+e*.55,b+.3,g.uniform(0,6),e,e) for a,b,e,j in zip(X[k],Z[k],r,w_) if j==c]; R and sow('clay',u,R,C[c],-.8,.4,.62,.1); R and sow('wood',rope([(0,.6,0),(.03,.85,0),(.12,.98,.02)],.07),R,'7a7a4a')
-    elif kind=='lavender':
-        bed(q,w,d,'field_soil','6b5342',seed); X,Z=rowsof(w,d,.66,1.35,g,.05); P=[(a,.14,b,g.uniform(0,6),g.uniform(.9,1.2),g.uniform(.85,1.2)) for a,b in zip(X,Z)]; sow('field_green',ball(.45,(1,.8,.95),8,4),P,'7f8f6a',-.3,.3,.55); bush=ball(.46,(1,1.05,1),11,6,lambda v:v*(1+.24*np.sin(np.arange(len(v))*2.4+v[:,1]*9))[:,None]); sow('lavender',bush,[(a,y+.26,b,t,k,h) for a,y,b,t,k,h in P],'9b62b0',-.30,.45,.42)
-    elif kind=='beans':
-        bed(q,w,d,'field_soil',soil,seed); X,Z=rowsof(w,d,1.25,1.7,g,.05); P=[(a,.15,b,g.uniform(0,6),g.uniform(.85,1.15),g.uniform(.85,1.12)) for a,b in zip(X,Z)]; [sow('wood',tilted(spun([(.035,0),(.025,2.2),(0,2.22)],4),12.3,t),P,'9a7a54') for t in(0,2.1,4.2)]
-        sow('field_green',spun([(.10,.02),(.44,.25),(.40,.7),(.34,1.1),(.22,1.55),(0,1.9)],8,lambda v,a:v*(1+.20*np.sin(a*3+v[:,1]*6))[:,None]*V(1,0,1)+v*V(0,1,0)),P,'9ab864',0,1.8,.62); sow('red_cap',ball(.075,seg=6,rings=4),[(a+.38*k*math.sin(j*2.1+a),.5+.34*j,b+.38*k*math.cos(j*2.1+a),0,1,1) for a,_,b,_,k,_ in P for j in range(3)],'b8483a')
-    elif kind=='sunflower':
-        bed(q,w,d,'field_soil',soil,seed); X,Z=rowsof(w,d,1.0,1.25,g,.10); P=[(a,.14,b,math.radians(-yaw)+.55+g.normal(0,.22),g.uniform(.9,1.15),g.uniform(.82,1.12)*(.88+.24*n)) for a,b,n in zip(X,Z,n_(X,Z))]; sow('field_green',spun([(.05,0),(.035,1.95),(0,1.97)],4),P,'7a9450')
-        sow('field_green',ball(.40,(1.2,.32,.7),7,4),[(a,y+.75*h,b,t+j*1.7,k,1) for a,y,b,t,k,h in P for j in(0,1)],'6f9048',-.1,.1,.6); R=rot(-68,0,0) if False else rot(62,0,0)
-        petals=spun([(0,.0),(.20,.02),(.50,.05),(.22,-.05),(0,-.05)],16,lambda v,a:v*np.stack([1-.24*(np.arange(len(a))%2),np.ones(len(a)),1-.24*(np.arange(len(a))%2)],1)); eye=ball(.21,(1,.40,1),9,4,lambda v:v+V(0,.04,0)); tip=lambda p:Piece(p.v@R.T,p.n@R.T,p.f,p.wear,R@p.axis,p.kind); heads=[(a+.03*math.sin(t),y+2.0*h,b+.03*math.cos(t),t,k,1) for a,y,b,t,k,h in P]
-        sow('amber',tip(petals),heads,'e3aa32',-.5,.3,.85,.1); sow('wood',tip(eye),heads,'5a3b26',-.3,.3,.8)
+    # soil and fence; what grows there is planted by crops.py
+    q=At(T,(x,0,z),yaw); bed(q,w,d,kind,seed)
     c=[q.o+q.R@V(*v) for v in((-w/2,0,d/2+1.4),(w/2+1.4,0,d/2+1.4),(w/2+1.4,0,-d/2))]; fence(T,c,seed,'wood')
 def stack(T,x,z,r,seed): T.put('field_wheat',lathe([(r*.92,0),(r*1.06,r*.3),(r*1.0,r*.9),(r*.72,r*1.5),(r*.3,r*2.0),(.05,r*2.25)],18,16,lambda q,g:q*(1+.05*np.sin(g*7+q[:,1]*3+seed))[:,None]),(x,0,z),tint=lambda p:hue('field_wheat','c8a65c')*(.70+.55*noise3(p*V(4,.9,4),seed))[:,None]); T.put('wood_dark',rope([(x,r*2.1,z),(x+.05,r*2.6,z)],.07)); T.put('rope',hoop(r*.98,.05,18,1,6),(x,r*.98,z))
 # ---- farms
