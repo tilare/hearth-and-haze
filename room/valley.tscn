@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://village/villagers.tscn" id="valley_folk"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s0.res" id="made_valley_land_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s1.res" id="made_valley_land_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s2.res" id="made_valley_land_s2"]
@@ -85,6 +86,8 @@ pots = PackedVector3Array(-62.223, 25.320, -189.554, -61.605, 22.680, -177.851, 
 script = ExtResource("vlights")
 lamps = PackedVector3Array(-46.600, 18.050, -179.400, -36.400, 18.050, -181.600, -55.400, 18.050, -187.800, -37.600, 18.056, -196.600, -48.400, 18.190, -199.000, -40.800, 17.573, -169.500, -55.800, 18.027, -174.400, -59.400, 19.955, -208.600, -37.100, 19.691, -207.500, -26.400, 18.049, -184.000, -39.800, 22.680, -221.000, -102.648, 10.442, -137.334, -29.071, 6.228, -109.834, 79.980, 12.145, 116.806, -74.297, 15.167, 112.640, 23.180, 15.758, 169.998, 140.380, 9.503, 80.262, -52.363, 17.560, -197.940)
 forge = Vector3(-30.184, 17.000, -191.313)
+
+[node name="ValleyFolk" parent="." instance=ExtResource("valley_folk")]
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 cast_shadow = 0

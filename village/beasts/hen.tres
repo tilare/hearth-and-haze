@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://village/beast.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/neck = Vector3(0, 0.28, 0.07)
+shader_parameter/reach_down = 2.0
+shader_parameter/hip = 0.15
+shader_parameter/legs = Vector2(0, 0)
+shader_parameter/swing = 0.7
+shader_parameter/pecks = 9.0

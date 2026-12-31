@@ -9,5 +9,8 @@ one(){ local bad=0; s=$1; shift; d="isolated/pair_$s"; rm -rf "$d"; mkdir -p "$d
 	wait $w; [ -n "$LAG" ] && kill $road
 	JUDGE_ALSO="^ERROR"; JUDGE_NOT="resources still|resource.cpp|is not allowed on node /root/Party|_process_rpc"
 	for r in "$@"; do judged "$s $r" t_pair_${s}_$r.txt ${LINES_SHOWN:-14} || bad=1; done; return $bad; }
+bad=0; n=0
 for s in ${*:-visit four refused vanish drop nonsense room together trip living crowd train looks chess club bliss}; do
-	case $s in crowd|chess|bliss) one $s host v1 v2;; four) one $s host v1 v2 v3 v4;; *) one $s host v1;; esac & all="$all $!"; port=$((port+10)); done; bad=0; for a in $all; do wait $a || bad=1; done; exit $bad
+	case $s in crowd|chess|bliss) one $s host v1 v2;; four) one $s host v1 v2 v3 v4;; *) one $s host v1;; esac & all="$all $!"; port=$((port+10)); n=$((n+1))
+	# In waves: with all at once a visitor may load for longer than the host waits for a sign of life.
+	if [ $((n % 8)) = 0 ]; then for a in $all; do wait $a || bad=1; done; all=""; fi; done; for a in $all; do wait $a || bad=1; done; exit $bad

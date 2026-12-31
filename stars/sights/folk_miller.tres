@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"folk_miller"
+text = "The miller, carrying one sack out and one sack in. You watch for a while. It might be the same sack."
+place = Vector3(0, -5000, 0)
+reach = 0.6

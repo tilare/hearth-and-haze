@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"folk_snowman"
+text = "A snowman with a pointed hat and a beard. You feel it could have been a little taller."
+place = Vector3(0, -5000, 0)
+reach = 0.6

@@ -29,7 +29,7 @@ func run() -> void:
 	Engine.max_fps = 60
 	var a := OS.get_cmdline_user_args(); what = a[0]; role = a[1]; board = a[3] + "/"
 	P = root.get_node("Party"); Pr = root.get_node("Progress"); K = root.get_node("Codex")
-	P.told.connect(func(x): said.append(x))
+	P.told.connect(func(x): said.append(x); print("SAID %.1f s %s" % [Time.get_ticks_msec() * .001, x])); P.changed.connect(func(): print("THERE %.1f s stage %d, %d of us" % [Time.get_ticks_msec() * .001, P.stage, P.members.size()]))
 	var link = load("res://net/local_link.gd").new(); link.port = int(a[2]); link.player_name = {"host": "Hilda", "v1": "Vera", "v2": "Vito", "v3": "Vic", "v4": "Vim"}[role]; P.link = link; P.add_child(link); P.listen_to_link()
 	root.get_node("Climate").speed = 0
 	main = load("res://main.tscn").instantiate(); root.add_child(main); await secs(.5)

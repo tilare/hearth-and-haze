@@ -62,6 +62,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/51_club.md` | The secret club of the mice |
 | `technical/52_website.md` | The website, a public repository of its own |
 | `technical/54_valley.md` | Shape, color, shadows and water of the land outside, where roads and farms run. **Anything placed in the valley** |
+| `technical/55_villagers.md` | People and animals of the valley, their days and ways. **After moving anything in the village** |
 | `technical/53_dev_tools.md` | Dev tools that serve several topics, all old build steps |
 
 ## Rules that reach across everything
@@ -96,7 +97,7 @@ Godot 4.8, Forward+, GDScript with static types. Four ideas carry the project:
 
 The path of nearly everything: player input → `Interactor` finds an `Interactable` → its prop acts → `Events` → `Codex`, characters, room and HUD react → `Progress` remembers.
 
-Folders: `autoload/` shared services · `interaction/` components · `player/` body, hands, eyes · `items/` things held · `props/` one scene per interactable · `room/` shell, decoration, light, valley · `climate/` time and weather · `smoke/`, `trips/`, `stars/`, `lute/`, `records/`, `visions/`, `codex/`, `grimoire/`, `chronicle/` (what the self-turning book writes, 50), `characters/`, `letters/`, `trinkets/`, `pipeweed/`, `tea/`, `fishing/` systems with their data · `ui/` · `net/` several players (41) · `launcher/` a project of its own (39) · `debug/` · `materials/` · `assets/` · `addons/godot_cef/` the browser behind the magic lantern, `addons/latency_upscaling/` DLSS, `addons/godotsteam/` Steam (all third party, do not edit) · `dev/` tools and tests (Godot ignores it).
+Folders: `autoload/` shared services · `interaction/` components · `player/` body, hands, eyes · `items/` things held · `props/` one scene per interactable · `room/` shell, decoration, light, valley · `climate/` time and weather · `smoke/`, `trips/`, `stars/`, `lute/`, `records/`, `visions/`, `codex/`, `grimoire/`, `chronicle/` (what the self-turning book writes, 50), `characters/`, `letters/`, `trinkets/`, `pipeweed/`, `tea/`, `fishing/`, `village/` systems with their data · `ui/` · `net/` several players (41) · `launcher/` a project of its own (39) · `debug/` · `materials/` · `assets/` · `addons/godot_cef/` the browser behind the magic lantern, `addons/latency_upscaling/` DLSS, `addons/godotsteam/` Steam (all third party, do not edit) · `dev/` tools and tests (Godot ignores it).
 
 **Shared through GitHub:** `Play.bat` opens the launcher (39), which only ever moves forward to the latest `main`, imports when the version changed (`.godot/imported_version`) and starts the game. Models, sounds, pictures and the browser of the magic lantern are in Git LFS (`.gitattributes`); caches, output of the dev tools and `dev/local.sh` stay out (`.gitignore`). `dev/props36/in/` is shared because its originals no longer exist.
 

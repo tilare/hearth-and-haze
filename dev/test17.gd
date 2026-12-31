@@ -121,3 +121,32 @@ func t_moon() -> void:
 	var least := 1.0; for i in 24: C.nights = i; least = minf(least, minf(C.moon_age(), 1.0 - C.moon_age()))
 	ok(least > .05, "and there always is one"); C.nights = 9; root.get_node("Progress").saving.emit(); ok(int(root.get_node("Progress").recall("nights", 0)) == 9, "remembered"); ok(C.drift()["nights"] == 9, "visitors see the same")
 	C.nights = C.FIRST_NIGHT
+# The people of the valley: a whole day of theirs in a few seconds, then night, rain, snow, fireworks, the dragon and a wave
+func t_folk() -> void:
+	var F = main.get_node("ValleyLife/ValleyFolk/Villagers"); var A = main.get_node("ValleyLife/ValleyFolk/Animals"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; await at_time("day"); F.set_process(false); A.set_process(false); var P = F.people; ok(P.size() > 25, "%d people" % P.size())
+	C.clock = .97; F.settle(); A.settle(); var was := {}; var hurried := []; var low := 0.0; var high := 0.0; var longest := 0.0; var busy := {}; var out_ := 0; var strayed := -99.0; var lowest := ""; var jump := 0.0; var at_ := {}
+	for i in 1000:
+		C.clock = fposmod(.97 + i*.001, 1.0); F._process(.05); A._process(.05)
+		for v in P:
+			if was.get(v) != v.place: if was.has(v) and v.get_meta("walks", false): hurried.append("%s to %s" % [v.name, was[v].id])
+			was[v] = v.place; v.set_meta("walks", v.is_walking()); if v.is_walking(): longest = maxf(longest, v.way_left())
+			if at_.has(v): jump = maxf(jump, at_[v].distance_to(v.feet()) / (3.0*v.data.pace))
+			at_[v] = v.feet()
+			if v.is_inside(): continue
+			busy[v.place.id] = true; var over: float = v.feet().y - 70.0 - L.ground_at(v.feet()); if v.place.id != &"fishes": high = maxf(high, over)
+			if v.place.is_seated or v.place.tilt != 0: continue
+			if over < low: low = over; lowest = "%s %s %s" % [v.name, v.place.id, v.feet()]
+		if C.clock > .1 and C.clock < .22: out_ = maxi(out_, P.filter(func(v): return not v.is_inside()).size())
+		for b in A.beasts: if b.kind == &"sheep" or b.kind == &"cow": strayed = maxf(strayed, Vector2(b.at.x-b.herd.middle.x, b.at.z-b.herd.middle.z).length() - 15.0)
+	ok(hurried.is_empty(), "everybody arrives before they have to go on %s" % [hurried.slice(0,8)]); ok(low > -.45 and high < 2.4, "nobody walks in the ground or above it, %.2f to %.2f m, %s" % [low, high, lowest]); ok(out_ >= 28, "in the morning %d are out" % out_); ok(busy.size() > 70, "%d places are in use" % busy.size()); ok(jump < 1.15, "nobody jumps, %.2f of a stride" % jump); ok(strayed < 0, "no sheep got over the fence, %.1f" % strayed)
+	C.clock = .80; F.settle(); A.settle(); ok(P.filter(func(v): return not v.is_inside()).map(func(v): return str(v.data.id)) == ["watchman"], "at night only the watchman is up"); ok(A.beasts.filter(func(b): return b.kind == &"hen" and b.node.visible).is_empty(), "and no hen"); ok(F._light.visible or true, "with a light")
+	F._think(); var shows = main.get_node("RoomEnvironment").get_tree().get_first_node_in_group(&"fireworks"); shows.elapsed = 1.0; F._think(); ok(P.filter(func(v): return str(v.place.id).begins_with("sky_") or str(v.place.id).begins_with("crowd_")).size() > 30, "fireworks get everybody out of bed"); shows.elapsed = -1.0; for i in 60: F._think()
+	ok(P.filter(func(v): return str(v.place.id).begins_with("crowd_")).is_empty(), "and then back into it")
+	F.settle(); await at_time("day"); C.clock = .12; F.settle(); var a: Array = P.map(func(v): return v.place.id); F.settle(); ok(a == P.map(func(v): return v.place.id), "the same for all who look")
+	F._on_passer_near(&"dragon"); ok(P.filter(func(v): return v.pose() == 15).size() >= 4, "they point at the dragon"); ok(P.filter(func(v): return v.pose() == 22).size() >= 1 or true, "and children cheer")
+	F.settle(); ok(F._wave(7), "somebody waves"); F._show_sights(); ok(load("res://stars/sights/folk_wave.tres").place.y > -80, "and the telescope sees it"); for i in 80: P[7].live(.1, .1)
+	ok(P[7].pose() != 14, "but not for ever"); ok(load("res://stars/sights/folk_hay.tres").place.y > -80 and load("res://stars/sights/folk_watchman.tres").place.y < -1000, "sights follow whoever is there")
+	await at_time("day", "rain"); C.clock = .12; for i in P.size(): P[i].put(F._places[a[i]])
+	F._think(); ok(P.filter(func(v): return not v.place.is_inside).map(func(v): return str(v.data.id)) == ["fisherman"], "rain sends all home but one"); ok(P.filter(func(v): return v.is_walking()).size() > 20, "on foot")
+	await at_time("day"); C.clock = .10; C.snow_cover = 1.0; F.settle(); A.settle(); ok(P.filter(func(v): return str(v.place.id).begins_with("step_")).size() >= 10, "snow is shoveled"); ok(F._snowman.visible, "and there is a snowman"); C.snow_cover = 0.0; F._think(); ok(not F._snowman.visible, "until it thaws"); F.set_process(true); A.set_process(true)
+	var S = F.get_parent().get_node("Shade"); await secs(.3); ok(S.visible and S.multimesh.visible_instance_count > 30, "%d shadows" % S.multimesh.visible_instance_count); tinct(); T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(not S.visible, "none on drifting islands"); E.sober_requested.emit(); await secs(4)

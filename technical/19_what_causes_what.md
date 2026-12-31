@@ -36,7 +36,9 @@
 | A tap on the jar | A new star in it, for good; on its smallest world somebody taps back, see 34 |
 | Two wizards on the cushions of the chessboard | The pieces float to their places and a match begins, characters remark, see 25 |
 | Fire lit | Smoke out of the tower's own chimney, seen from outside, see 42 |
-| Clear night | Sooner or later fireworks over the village, characters remark, see 42 |
+| Clear night | Sooner or later fireworks over the village, characters remark, the villagers meet on the square, see 42 and 55 |
+| Time, rain, snow, darkness, dragon | What the villagers and their animals do, see 55 |
+| Looking at a villager through the telescope | Sometimes they wave, see 55 |
 | Lightning outside | The flask on the shelf fills up, see 43 |
 | Lute | Crystals of the same tones ring along, see 43 |
 | A touch on a crystal | Counts as a note: candles, jar, egg and fish answer |

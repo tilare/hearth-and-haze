@@ -9,7 +9,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, closed_eyes.gd, great_tree.gd, odd_cap.gd, star_whale.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, closed_eyes.gd, great_tree.gd, odd_cap.gd, star_whale.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd, villagers.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
 | `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orrery.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, odd_cap.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
@@ -21,7 +21,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
-| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, specimens.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd |
+| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, specimens.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd, animals.gd, villagers.gd |
 | `item_requested(home: ItemHome)` | item_home.gd, bliss_dose.gd | hands.gd |
 | `put_away_requested` | fishing_rod.gd, joint.gd, closeness.gd, player.gd, apothecary_table.gd, club_bar.gd, kitchen.gd, mouse_club.gd, bliss_dose.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
@@ -69,7 +69,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `line_cast` | fishing_rod.gd | **nobody** |
 | `line_bitten` | fishing_rod.gd | **nobody** |
 | `catch_landed(data: CatchData, from: Vector3)` | fishing_rod.gd, fishing_spot.gd | keepsake.gd, aquarium.gd |
-| `passer_near(kind: StringName)` | passers_by.gd | mysterious_egg.gd |
+| `passer_near(kind: StringName)` | passers_by.gd | mysterious_egg.gd, villagers.gd |
 | `club_changed(inside: bool)` | mouse_club.gd | record_player.gd, room_environment.gd |
 
 ## Other signals
@@ -372,6 +372,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 |---|---|---|---|
 | ChimneySmoke | . | MultiMeshInstance3D |  |
 | VillageLights | . | Node3D |  |
+| ValleyFolk | . | village/villagers.tscn |  |
 | Mill | . | Node3D | -92.00, 24.22, -163.80 |
 | Balloon | . | Node3D | 0.00, 90.00, -270.00 |
 | Forest | . | Node3D |  |
@@ -892,12 +893,40 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `the_tipped_tankard.tres` | title: The Tipped Tankard |
 | `the_unmoved_cat.tres` | title: The Unmoved Cat |
 
-### `stars/sights/` (12)
+### `stars/sights/` (40)
 
 | File | Contents |
 |---|---|
 | `dragon.tres` | needs: passer:dragon; place: Vector3(0, -500, 0; reach: 4.0 |
 | `fireworks.tres` | needs: fireworks; place: Vector3(0, -500, 0; reach: 9.0 |
+| `folk_baker.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_children.tres` | place: Vector3(0, -5000, 0; reach: 0.55 |
+| `folk_chopper.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_cows.tres` | place: Vector3(0, -5000, 0; reach: 1.2 |
+| `folk_deer.tres` | place: Vector3(0, -5000, 0; reach: 1.0 |
+| `folk_dog.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_ducks.tres` | place: Vector3(0, -5000, 0; reach: 1.0 |
+| `folk_fisher.tres` | place: Vector3(0, -5000, 0; reach: 0.6 |
+| `folk_gossip.tres` | place: Vector3(0, -5000, 0; reach: 0.45 |
+| `folk_hay.tres` | place: Vector3(0, -5000, 0; reach: 0.55 |
+| `folk_hens.tres` | place: Vector3(0, -5000, 0; reach: 0.7 |
+| `folk_hives.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_knitter.tres` | place: Vector3(0, -5000, 0; reach: 0.45 |
+| `folk_miller.tres` | place: Vector3(0, -5000, 0; reach: 0.6 |
+| `folk_nap.tres` | place: Vector3(0, -5000, 0; reach: 0.45 |
+| `folk_old_man.tres` | place: Vector3(0, -5000, 0; reach: 0.45 |
+| `folk_painter.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_sheep.tres` | place: Vector3(0, -5000, 0; reach: 1.1 |
+| `folk_shepherd.tres` | place: Vector3(0, -5000, 0; reach: 0.6 |
+| `folk_shovel.tres` | place: Vector3(0, -5000, 0; reach: 0.55 |
+| `folk_smith.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_snowman.tres` | place: Vector3(0, -5000, 0; reach: 0.6 |
+| `folk_stall.tres` | place: Vector3(0, -5000, 0; reach: 0.45 |
+| `folk_sweeper.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_tables.tres` | place: Vector3(0, -5000, 0; reach: 0.7 |
+| `folk_washing.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
+| `folk_watchman.tres` | place: Vector3(0, -5000, 0; reach: 0.8 |
+| `folk_wave.tres` | place: Vector3(0, -5000, 0; reach: 0.9 |
 | `moon.tres` | needs: time:night, weather:clear; reach: 3.2; is_moon: true |
 | `mountain.tres` | place: Vector3(-114, 225, -815; reach: 4.0 |
 | `mountain_winter.tres` | needs: weather:snowfall; place: Vector3(-114, 225, -815; reach: 4.0 |
@@ -959,6 +988,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `net.tres` |  |
 | `passage.tres` |  |
 | `procession.tres` |  |
+
+### `village/` (1)
+
+| File | Contents |
+|---|---|
+| `plan.tres` |  |
 
 ### `visions/data/` (14)
 
@@ -1092,7 +1127,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `FIRST = Vector2(120.0, 420.0)`, `GAP = Vector2(900.0, 1500.0)`, `POOL = 14`, `MEADOW_SIZE = Vector2(46.0, 7.0)`, `HEIGHT = Vector2(76.0, 112.0)`, `SPEED_OF_SOUND = 343.0`, `SEEN_SECONDS = 1.0`
 
 **`passers_by.gd`** PassersBy < Node3D: Now and then somebody crosses the valley: a dragon by day, a witch on a broom by night. They are on their way somewhere else. Whether anybody was looking is up to the player.
-- Methods: `send(kind: StringName) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
+- Methods: `send(kind: StringName) -> void`, `whereabouts() -> Vector3`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 - State: `who: StringName`
 - Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`
 
@@ -1964,6 +1999,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`land_shadow.gd`** LandShadow < Node: Shadows of hills, trees and houses on the whole valley, for next to nothing: a map of how high every place is shaded, drawn anew only when sun or moon have moved on. Materials read it through room/land.gdshaderinc. What stands where comes from assets/land/, written by dev/land.sh.
 - Exports: `tops: Image`, `paint: Image`, `range_tops: Image`
 - Methods: `cast(toward: Vector3, amount: float, color: Color, clouds: Vector3) -> void`, `ground_at(place: Vector3) -> float`
+- State: `light_from: Vector3`, `strength: float`
 - Tuning: `SIZE = 1024`, `SMALL = 512`, `HALF = 420.0`, `RANGE_HALF = 1320.0`, `RANGE_SIZE = 1024`, `TALLEST = 330.0`, `STEP = 0.12`, `LEAST_CLIMB = 0.09`
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
@@ -2225,6 +2261,41 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`text_backing.gd`** TextBacking < Panel: A dark plate behind a label, just as large as its words. For whoever switched it on in the settings. Fades with the label, being its child.
 
+### `village/`
+
+**`animals.gd`** ValleyAnimals < Node3D: Sheep, cows, hens, ducks, deer and two dogs. A herd wanders over its own piece of land; where each of them goes next follows from the time, so everybody who looks sees the same. village/plan.tres says who lives where.
+- Exports: `villagers: Villagers`
+- Methods: `settle() -> void`
+- State: `beasts: Array[Beast]`, `dogs: Array[Beast]`
+- Tuning: `NIGHT = Vector2(0.575, 0.985)`, `DOG_PACE = 3.4`, `DOG_ROOM = 1.35`, `DOG_SIZE = 1.2`
+
+**`folk_shade.gd`** FolkShade < MultiMeshInstance3D: Shadows of everybody down in the valley, people and animals, as soft patches on the ground. Without them they would seem to float. One patch each: from the feet away from sun or moon.
+- Exports: `villagers: Villagers`, `animals: ValleyAnimals`
+- Tuning: `LONGEST = 3.2`, `ABOVE = 0.10`
+
+**`herd_data.gd`** HerdData < Resource: Animals that belong together, and the piece of land they keep to. Written by dev/props36/folk.py.
+- Exports: `kind: StringName`, `models: Array[String]`, `size: float = 1.1`, `middle: Vector3`, `yaw: float`, `half: Vector2`, `beds: PackedVector3Array`, `shuns: PackedVector3Array`, `pace: float = 0.5`, `rest: Vector2`, `hides: bool = false`
+
+**`village_place.gd`** VillagePlace < Resource: Somewhere in the valley where people do something. Written by dev/props36/folk.py. Heights are above its floor.
+- Exports: `id: StringName`, `spots: PackedVector3Array`, `yaws: PackedFloat32Array`, `pose: Villager.Pose`, `tool: StringName`, `dwell: float = 9.0`, `way: PackedVector3Array`, `node: int`, `is_fair_weather: bool = false`, `is_inside: bool = false`, `is_seated: bool = false`, `tilt: float = 0.0`
+
+**`village_plan.gd`** VillagePlan < Resource: The life of the valley as dev/props36/folk.py wrote it down: paths, places, people and animals.
+- Exports: `points: PackedVector3Array`, `joins: PackedInt32Array`, `places: Array[VillagePlace]`, `people: Array[VillagerData]`, `herds: Array[HerdData]`, `dogs: Dictionary[StringName, String]`, `easel: Transform3D`, `block: Transform3D`, `snowman: Transform3D`
+
+**`villager.gd`** Villager < MeshInstance3D: One of the people in the valley. The shader moves arms and legs, this walks them about and says what they do. Where they go, and when, is up to Villagers.
+- Methods: `set_up(who: VillagerData, number: float) -> void`, `put(where: VillagePlace) -> void`, `go(where: VillagePlace, net: AStar3D) -> void`, `is_walking() -> bool`, `is_inside() -> bool`, `is_asleep() -> bool`, `pose() -> Pose`, `middle() -> Vector3`, `feet() -> Vector3`, `way_left() -> float`, `react(with: Pose, toward: Vector3, seconds: float) -> bool`, `calm_down() -> void`, `see_dark(is_dark: bool) -> void`, `live(passed: float, delta: float) -> void`
+- State: `data: VillagerData`, `place: VillagePlace`, `lot: float`
+- Tuning: `CHANGE_SECONDS = 0.6`, `TURN_RATE = 5.0`, `STEPS = 11.0`, `ASIDE = 0.42`
+
+**`villager_data.gd`** VillagerData < Resource: Somebody who lives in the valley: who they are, and how their day goes. Written by dev/props36/folk.py.
+- Exports: `id: StringName`, `mesh: String`, `home: StringName`, `size: float = 1.95`, `pace: float = 1.3`, `hours: PackedFloat32Array`, `places: Array[StringName]`, `is_child: bool = false`, `shovels: bool = false`, `minds_rain: bool = true`, `in_snow: StringName`
+- Methods: `place_at(clock: float) -> StringName`
+
+**`villagers.gd`** Villagers < Node3D: The people of the valley. Where everybody is follows from clock, weather and what lies on the ground, so it is the same for all who look, without a word being sent. village/plan.tres says who lives where and does what when.
+- Methods: `settle() -> void`, `person(id: StringName) -> Villager`, `perform(action: StringName, args: Array, _mine: bool) -> void`
+- State: `people: Array[Villager]`
+- Tuning: `THINK = 0.5`, `TARDY = 0.010`, `WET = 0.22`, `SNOWED_IN = 0.75`, `STORM = 2.9`, `SNOW = 0.42`, `DARK = 0.30`, `WAVE_EVERY = 170.0`, `WAVE_SECONDS = 6.0`, `NOTICES = 3`, `POINT_SECONDS = 9.0`, `LINGER_SECONDS = 25.0`
+
 ### `visions/`
 
 **`vision_copy.gd`** VisionCopy < Node3D: Something from the tower inside a vision: takes the model out of its own scene, so a vision always shows the cat, the toad or the lute as they really look. Only the model comes along; whatever has a script stays behind, and nothing of it ever runs.
@@ -2401,6 +2472,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `ui/opening.gdshader` | Letters that gather out of smoke, and go back to it. | shown, gone |
 | `ui/pause_blur.gdshader` | The room behind the menu, out of focus and a little darker toward the edges. | screen, blur, tint |
 | `ui/portrait.gdshader` | A small round picture of the wizard: a plum evening behind them, light from below, a brass rim. | low, high, rim |
+| `village/beast.gdshader` | Animals of the valley, seen from far above: sheep, cows, hens, ducks, dogs, deer. As with the villagers, the fourth number of the paint tells which part a point belongs to. Every kind has a material of its own that says where its joints are, written by dev/props36/make_beasts.py. They are life size and look along +Z. | neck, reach_down, stretch, hip, legs, swing, pecks, floats |
+| `village/folk_shade.gdshader` | The shadow of somebody down in the valley: dark at the feet, longer and softer where the sun stands low. They are too far away for real ones. village/folk_shade.gd lays them down. |  |
+| `village/villager.gdshader` | Somebody in the valley, seen from far above. There are no bones: the fourth number of the paint tells which part a point belongs to and what it is made of. A pose says where hands and feet are, elbows and knees follow from that. Parts and joints repeat dev/props36/folkkit.py. They are about 1 high and look along +Z. |  |
 | `visions/jelly.gdshader` | A jellyfish of light: the bell pulses, everything below it trails along. The mesh hangs from y = 0. | glow, strength |
 | `visions/orb.gdshader` | A glass ball full of slow mist, which parts to show a scene. | scene, clarity, mist_dark, mist_light |
 | `visions/smoke_ship.gdshader` | A ship made of smoke: solid enough to sail, frayed where the wind gets at it. | pale, dusk, grain |
@@ -2507,4 +2581,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-270 scripts, 166 scenes, 162 shaders, 116 interactables, 323 data files.
+278 scripts, 167 scenes, 165 shaders, 116 interactables, 352 data files.

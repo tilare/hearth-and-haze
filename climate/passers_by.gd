@@ -118,6 +118,11 @@ func _course() -> Array:
 	return [String(who), _along, _from, _over, _to]
 
 
+## Where they are now, for whoever looks up.
+func whereabouts() -> Vector3:
+	return _flyers[who].global_position if who else _over
+
+
 func perform(_action: StringName, args: Array, _mine: bool) -> void:
 	var kind: StringName = StringName(args[0] as String)
 	if kind not in _flyers:
