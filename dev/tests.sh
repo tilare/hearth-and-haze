@@ -28,14 +28,14 @@ each test3 items unlock dragon
 each test2 fire seats records settings
 each test walls balcony moves props
 wait
-JUDGE_ALSO="user dir"; for p in "${ran[@]}"; do judged $p t_$p.txt || bad+=($p); done
+JUDGE_ALSO="user dir"; judged_all "${ran[@]}"
 
 # saving: three real launches on one save, the last with a damaged file
-JUDGE_ALSO="WARNING: Progress"; for p in save1 save2 save3; do judged $p t_$p.txt || bad+=($p); done; JUDGE_ALSO=
-bash launcher.sh || bad+=(launcher)
-bash public.sh | grep -v "to download"; [ ${PIPESTATUS[0]} = 0 ] || bad+=(public)
+JUDGE_ALSO="WARNING: Progress"; judged_all save1 save2 save3; JUDGE_ALSO=
+# These three mostly wait, so they run side by side; what they say is shown in turn.
+bash launcher.sh > t_said_launcher.txt 2>&1 & launcher=$!; bash public.sh > t_said_public.txt 2>&1 & public=$!; bash pair.sh > t_said_pair.txt 2>&1 & pair=$!
+wait $launcher || bad+=(launcher); cat t_said_launcher.txt; wait $public || bad+=(public); grep -v "to download" t_said_public.txt; wait $pair || bad+=(pair); cat t_said_pair.txt
 node beat75.js > t_beat.txt; b=$?; cat t_beat.txt; [ $b = 0 ] && grep -q "^FAILS 0" t_beat.txt || bad+=(beat)
-bash pair.sh || bad+=(pair)
 (cd .. && python dev/doc.py --check) || bad+=(documents)
 if [ ${#bad[@]} -gt 0 ]; then echo "THE SUITE FAILED: ${bad[*]}"; exit 1; fi
 echo "EVERYTHING PASSED"
