@@ -78,7 +78,7 @@ func live(delta: float) -> void:
 	if before < IS_DONE and _share >= IS_DONE:
 		_toss = 0.0
 	_share = fposmod(_share, 1.0)
-	_mouse.roll(_share)
+	_mouse.work(_share)
 	if _share < HAS_PAPER or _share >= IS_DONE:
 		_mouse.hold(null, false)
 	else:

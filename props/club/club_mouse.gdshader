@@ -2,13 +2,14 @@ shader_type spatial;
 render_mode cull_disabled, shadows_disabled;
 // A mouse of the club, dancing. There are no bones: the fourth number of the paint tells which part
 // a point belongs to and what it is made of, and every part turns about its joint, as the beat has
-// it. Parts and joints repeat dev/props36/make_clubmice.py.
+// it. Parts and joints repeat dev/props36/mousekit.py.
 #include "res://props/club/club_light.gdshaderinc"
 
 /// Which dance: 0 bounce, 1 two-step, 2 hands up, 3 twist, 4 slow nod, 5 at rest, 6 at the decks,
 /// 7 a cheer, 8 hands folded, waiting for trouble, 9 walking, 10 in a conga line, 11 holding somebody up,
 /// 12 being held up, 13 talking, 14 sitting and talking, 15 sitting asleep, 16 clapping, 17 scratching a record,
-/// 18 an ear on the headphones, 19 hands up before it all comes back, 20 rolling a joint, as far as `walked` says. ClubMouse.Dance has the same list.
+/// 18 an ear on the headphones, 19 hands up before it all comes back, 20 rolling a joint, 21 mixing a fizzing drink, both as far as `walked` says,
+/// 22 polishing a glass. ClubMouse.Dance has the same list.
 instance uniform float dance = 0.0;
 instance uniform float next_dance = 0.0;
 instance uniform float changing = 0.0;
@@ -203,6 +204,46 @@ Pose strike(float which, float b, float zest) {
 		p.head = vec3(-0.30, 0.16 + 0.14 * down, 0.10);
 		p.left = vec3(0.10, 2.30, 1.25);
 		p.right = vec3(0.35, 0.85 + 0.08 * sway, 0.70);
+	} else if (which > 21.5) {
+		// Round and round, then held up to see whether it shines.
+		float round_ = fract(b / 18.0);
+		float looks = smoothstep(0.62, 0.68, round_) * (1.0 - smoothstep(0.86, 0.94, round_));
+		float rub = sin(b * PI) * (1.0 - looks);
+		p.hips = vec2(0.012 * sway, -0.010 * down);
+		p.lean = vec3(0.03 * slow, 0.08 - 0.10 * looks, 0.05 * slow);
+		p.head = vec3(0.05 * slow + 0.12 * looks, 0.20 - 0.40 * looks, 0.05 * sway * (1.0 - looks));
+		p.left = vec3(-0.46, 0.92 + 0.42 * looks + 0.03 * rub, 0.62);
+		p.right = vec3(-0.44 + 0.05 * rub, 0.94 + 0.44 * looks - 0.06 * rub, 0.60);
+	} else if (which > 20.5) {
+		// `walked` goes once from the jar to the guest: reach over, dip in, hold it up to the light, over the glass,
+		// let go, pull the lever, push the glass across. ClubFizzer has the same times, dev/reach110.py finds the arms.
+		float u = walked / TAU;
+		float over = smoothstep(0.00, 0.10, u) * (1.0 - smoothstep(0.18, 0.26, u));
+		float dips = smoothstep(0.10, 0.14, u) * (1.0 - smoothstep(0.16, 0.20, u));
+		float light = smoothstep(0.18, 0.27, u) * (1.0 - smoothstep(0.38, 0.46, u));
+		float above = smoothstep(0.38, 0.46, u) * (1.0 - smoothstep(0.51, 0.57, u));
+		float grabs = smoothstep(0.50, 0.57, u) * (1.0 - smoothstep(0.84, 0.90, u));
+		float pulls = smoothstep(0.57, 0.61, u) * (1.0 - smoothstep(0.80, 0.84, u));
+		float gives = smoothstep(0.88, 0.92, u) * (1.0 - smoothstep(0.96, 1.0, u));
+		p.hips = vec2(0.006 * slow, -0.006 * down);
+		p.lean = vec3(0.0, 0.12, 0.0);
+		p.head = vec3(0.02 * slow, 0.18, 0.0);
+		p.right = vec3(0.00, 1.05, 0.24);
+		p.left = vec3(-0.12, 0.98, 0.07);
+		p.lean = mix(p.lean, vec3(-0.10, 0.22 + 0.08 * dips, -0.34), over);
+		p.head = mix(p.head, vec3(0.0, 0.16, -0.30), over);
+		p.right = mix(p.right, mix(vec3(0.0, 2.06, 0.0), vec3(0.0, 1.36, 0.89), dips), over);
+		p.lean = mix(p.lean, vec3(0.0, -0.04, -0.10), light);
+		p.head = mix(p.head, vec3(0.06, -0.12, -0.24), light);
+		p.right = mix(p.right, vec3(0.10, 2.20, 0.0), light);
+		p.lean = mix(p.lean, vec3(0.0, 0.16, 0.05), above);
+		p.head = mix(p.head, vec3(0.0, 0.30, 0.0), above);
+		p.right = mix(p.right, vec3(-0.20, 1.32, 0.39), above);
+		p.left = mix(p.left, mix(vec3(0.0, 1.66, 0.58), vec3(0.0, 1.00, 1.19), pulls), grabs);
+		p.head = mix(p.head, vec3(-0.06, 0.26 + 0.05 * down, 0.12), grabs);
+		p.lean = mix(p.lean, vec3(0.0, 0.34, 0.12), gives);
+		p.right = mix(p.right, vec3(-0.40, 1.06, 0.36), gives);
+		p.head = mix(p.head, vec3(0.08, -0.16, 0.0), gives);
 	} else if (which > 19.5) {
 		// `walked` goes once around for each joint: sprinkle, roll, lick, twist, lay it down, look up. ClubRoller has the same times.
 		float u = walked / TAU;

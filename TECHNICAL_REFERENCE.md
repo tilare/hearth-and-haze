@@ -99,6 +99,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | props/club/club_booth.gd | `picked(film: String, title: String)` |
 | props/club/club_crowd.gd | `dropped` |
 | props/club/club_desk.gd | `closed` |
+| props/club/club_fizzer.gd | `asked` |
 | props/club/club_fog.gd | `pressed(mine: bool)` |
 | props/club/club_page.gd | `picked(film: String, title: String)` |
 | props/club/club_podium.gd | `conquered` |
@@ -433,11 +434,12 @@ What the player can use, with the id the codex sees as `used:<id>`.
 | `chessboard` | Consider the position | props/chessboard.tscn | Interactable |
 | `club_barkeep` | Ask for a beer | props/mouse_club.tscn | Interactable |
 | `club_barrel` | Pour yourself a beer | props/mouse_club.tscn | Barrel |
-| `club_bliss` | Drop a Bliss Bomb into the water | props/mouse_club.tscn | Use |
+| `club_bliss` | Ask for a Bliss Bomb | props/mouse_club.tscn | Use |
 | `club_booth` | Choose a song | props/mouse_club.tscn | Use |
 | `club_bouncer` | Ask to be let in | props/small_door.tscn | Interactable |
 | `club_cloak` | Hand in your coat | props/mouse_club.tscn | Interactable |
 | `club_dj` | Talk to the DJ | props/mouse_club.tscn | DjUse |
+| `club_fizzer` | Ask for a Bliss Bomb | props/mouse_club.tscn | Interactable |
 | `club_fog` | Press the button | props/mouse_club.tscn | Use |
 | `club_joints` | Take a joint | props/mouse_club.tscn | Cap |
 | `club_mug` | Take the mug | props/mouse_club.tscn | MugSpot |
@@ -541,14 +543,15 @@ What the player can use, with the id the codex sees as `used:<id>`.
 
 Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
-### `characters/data/` (10)
+### `characters/data/` (11)
 
 | File | Contents |
 |---|---|
-| `club_barkeep.tres` | title: The Barkeep; 23 lines; topics: beer, bliss, chat, full, idle, pipe |
+| `club_barkeep.tres` | title: The Barkeep; 19 lines; topics: beer, chat, full, idle, pipe |
 | `club_bouncer.tres` | title: The Bouncer; 22 lines; topics: chat, enter, greeting, idle |
 | `club_cloak.tres` | title: The Cloakroom; 9 lines; topics: chat, idle |
 | `club_dj.tres` | title: DJ Whiskers; 38 lines; topics: asked, broken, chat, club_song, confetti, danced, fog, idle, podium |
+| `club_fizzer.tres` | title: Fizzwick; 20 lines; topics: bliss, chat, idle |
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
 | `raven.tres` | title: Raven; 70 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
@@ -1278,8 +1281,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`bliss_glass.gd`** BlissGlass < HeldItem: A glass of water that somebody dropped a Bliss Bomb into. Hold to drink; the last gulp is the one that counts. BlissDose drops the tablet and begins the trip.
 - Methods: `level() -> float`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `amount() -> float`, `variety() -> String`, `imitate(shown: float, kind: String) -> void`, `splash() -> void`, `refill() -> void`
-- State: `fill: float`, `shape: StringName`, `mixed: float`, `fizz: float`
-- Tuning: `GULPS = 4.0`, `GULP_SECONDS = 0.8`, `EMPTY_Y = 0.0135`, `FULL_Y = 0.098`, `SWING = 15.0`, `SWING_DAMPING = 3.0`, `FIZZ_SECONDS = 7.0`, `FIZZ_LEFT = 0.22`
+- State: `fill: float`, `shape: StringName`, `mixed: float`, `fizz: float`, `has_straw: bool`
+- Tuning: `GULPS = 4.0`, `GULP_SECONDS = 0.8`, `EMPTY_Y = 0.0135`, `FULL_Y = 0.098`, `SWING = 15.0`, `SWING_DAMPING = 3.0`, `WAITING = 0.35`, `FIZZ_SECONDS = 7.0`, `FIZZ_LEFT = 0.22`
 
 **`fishing_rod.gd`** FishingRod < HeldItem: Hold to swing back, release to cast, wait, and hold to reel in. The cast opens a portal to a world of water, where everything is that ever fell into some. The line stays out when the rod rests in its holder, and whatever took the hook waits: nothing escapes.
 - Exports: `show_position: Vector3 = Vector3(0.2, -0.38, -0.42)`, `show_degrees: Vector3 = Vector3(-42.0, 0.0, 0.0)`
@@ -1634,7 +1637,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `is_open: bool`
 - Tuning: `ROPE_SECONDS = 0.9`, `OPENS_AFTER = 1.1`, `CLOSES_AFTER = 6.0`, `GREETS_WITHIN = 0.24`, `GREETS_AGAIN = 90.0`
 
-**`club_bar.gd`** ClubBar < Node3D: The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, and a pipe. All of it is here for whoever comes with empty hands, and stays here when they leave. Everybody has their own, as upstairs.
+**`club_bar.gd`** ClubBar < Node3D: The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, a soda fountain, and a pipe. All of it is here for whoever comes with empty hands, and stays here when they leave. Everybody has their own, as upstairs.
 - Methods: `live(delta: float) -> void`, `owns(home: ItemHome) -> bool`
 - Tuning: `POUR_SECONDS = 1.7`, `MOVE_SECONDS = 0.4`
 
@@ -1672,6 +1675,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `inside: bool`
 - Tuning: `LOOK_AFTER = 0.15`
 
+**`club_fizzer.gd`** ClubFizzer < Node3D: Whoever mixes the Bliss Bombs, and her soda fountain. Asked for one, she takes a tablet out of the jar, holds it up to the light, drops it into the glass, fills that with soda and pushes it across. In between she polishes. Origin on the counter, with the mouse at +X. Everybody has a fountain of their own, like the drink.
+- Exports: `polishing: Mesh`, `tongs: Mesh`
+- Methods: `say(topic: StringName) -> void`, `is_busy() -> bool`, `serve(glass: BlissGlass, shape: StringName, drop: Callable) -> void`, `live(delta: float) -> void`
+- Tuning: `SECONDS = 4.8`, `HAS_TABLET = 0.15`, `LETS_GO = 0.49`, `UNDER_SPOUT = Vector2(0.52, 0.58)`, `PULLS = Vector2(0.57, 0.61)`, `POURS = Vector2(0.60, 0.82)`, `RELEASES = Vector2(0.80, 0.85)`, `GETS_STRAW = 0.88`, `PUSHES = Vector2(0.91, 1.0)`, `SLAB = Vector2(-0.046, -0.038)`, `LEVER_DOWN = deg_to_rad(-48.0)`, `BREAKS_OFF = 0.03`, `NOTICES = 0.45`
+
 **`club_fog.gd`** ClubFog < Node3D: The fog machine of the Squeakeasy: a tin of pea soup on cotton reels, with candles below, a funnel for a mouth and one large red button. A press, and it breathes fog over the floor, which stays for a while and in which every beam of light can be seen. Shared by everybody.
 - Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`, `shared_state() -> Dictionary`, `take_state(state: Dictionary) -> void`, `live(delta: float, podium: float) -> void`
 - State: `amount: float`
@@ -1690,7 +1698,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`club_mouse.gd`** ClubMouse < MeshInstance3D: One mouse of the Squeakeasy. The shader does the dancing, this decides which dance, where the head turns, that nobody gets walked through, and how it gets from one place to another.
 - Exports: `dance: Dance = Dance.REST`, `zeal: float = 1.0`, `late: float = 0.0`, `notices: float = 0.4`, `stands_firm: bool = false`
-- Methods: `turn_to(new_dance: Dance) -> void`, `go(way: PackedVector3Array, then: float) -> void`, `put(place: Vector3, then: float) -> void`, `carry(place: Vector3, turned: float, delta: float) -> void`, `is_walking() -> bool`, `home() -> Vector3`, `face(turned: float) -> void`, `roll(share: float) -> void`, `hold(drink: Mesh, sips: bool = true) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3Array = []) -> void`, `around_podium(place: Vector3, room: float) -> Vector3`, `lie(middle: Vector3, turned: float, share: float, rolled: float = 0.0) -> void`, `lift(there: Vector3, share: float) -> void`, `stand_up(turned: float) -> void`
+- Methods: `turn_to(new_dance: Dance) -> void`, `go(way: PackedVector3Array, then: float) -> void`, `put(place: Vector3, then: float) -> void`, `carry(place: Vector3, turned: float, delta: float) -> void`, `is_walking() -> bool`, `home() -> Vector3`, `face(turned: float) -> void`, `work(share: float) -> void`, `hold(drink: Mesh, sips: bool = true) -> void`, `live(eyes: Vector3, delta: float, talk: float = 0.0, others: PackedVector3Array = []) -> void`, `around_podium(place: Vector3, room: float) -> Vector3`, `lie(middle: Vector3, turned: float, share: float, rolled: float = 0.0) -> void`, `lift(there: Vector3, share: float) -> void`, `stand_up(turned: float) -> void`
 - State: `yaw: float`, `size: float`, `is_quick: bool`, `climbs_ahead: bool`
 - Tuning: `CHANGE_SECONDS = 0.7`, `CHANGE_FAST = 0.22`, `ELBOW_ROOM = 0.085`, `STEP_RATE = 6.0`, `NECK = Vector2(1.1, 0.5)`, `LOOK_RATE = 5.0`, `HEAD = 0.75`, `MIDDLE = 0.45`, `BAR = 1.165`, `LOUNGE = 1.0`, `PACE = 0.150`, `STEPS = 9.0`, `TURN_RATE = 7.0`, `ARRIVED = 0.004`, `HOP = 0.03`, `PODIUM = Vector2(0.46, 0.02)`, `PODIUM_ROOM = 0.205`, `PODIUM_EDGE = 0.192`, `STAGE = -0.785`
 
@@ -2036,10 +2044,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 ### `trips/`
 
-**`bliss_dose.gd`** BlissDose < Dose: The bowl of Bliss Bombs on the bar of the club. A tablet hops into the glass beside it, and whoever wants the trip has to drink all of it: it begins with the last gulp.
-- Exports: `glass_home: ItemHome`
+**`bliss_dose.gd`** BlissDose < Dose: The jar of Bliss Bombs on the bar of the club. Whoever asks gets one dropped into a glass by ClubFizzer, and has to drink all of it: the trip begins with the last gulp.
+- Exports: `glass_home: ItemHome`, `fizzer: ClubFizzer`
 - Methods: `hand_out(_with: Array[Guest], for_player: bool, _plan: Dictionary) -> void`, `reaches(eyes: Vector3) -> bool`, `why_nobody() -> String`, `take(_plan: Dictionary = {}, _together: bool = false) -> void`
-- Tuning: `HOP_SECONDS = 0.62`, `HOP = 0.10`, `MIX_SECONDS = 2.0`, `DISSOLVES = 1.5`, `PAUSE = 0.9`, `FILLS_AFTER = 0.7`
+- Tuning: `FALL_SECONDS = 0.16`, `MIX_SECONDS = 1.8`, `DISSOLVES = 1.5`, `PAUSE = 0.9`, `FILLS_AFTER = 0.7`
 
 **`breakthrough.gd`** Breakthrough < ColorRect: The far side of Toad Venom. When the effect "breakthrough" is strong enough the room gives way, and the wizard travels through five places without moving a foot: the flower first, the warm light last, and between them three of the others. Those not seen for the longest come first, and nothing that is understood there is understood twice until all of it has been. There is no way out but through; it is short enough to wait for.
 - Exports: `player: Player`
@@ -2303,11 +2311,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `props/club/club_laser.gdshader` | One thread of light, along -Y. |  |
 | `props/club/club_liquor.gdshader` | Bottles of the bar: colored glass with a light behind and below, without paying for real glass. |  |
 | `props/club/club_mirror.gdshader` | The little mirrors of the ball. Each shows one point of the hall, and the hall is mostly lights. |  |
-| `props/club/club_mouse.gdshader` | A mouse of the club, dancing. There are no bones: the fourth number of the paint tells which part a point belongs to and what it is made of, and every part turns about its joint, as the beat has it. Parts and joints repeat dev/props36/make_clubmice.py. |  |
+| `props/club/club_mouse.gdshader` | A mouse of the club, dancing. There are no bones: the fourth number of the paint tells which part a point belongs to and what it is made of, and every part turns about its joint, as the beat has it. Parts and joints repeat dev/props36/mousekit.py. |  |
 | `props/club/club_passage.gdshader` | The passage exists twice, in the small house and at the club, and in its middle one is moved from the one to the other. So nothing around it may light it: the two would not look the same. Instead it lights itself, by three lamps that are not there. |  |
 | `props/club/club_scraps.gdshader` | Confetti out of the cannon: flies, tumbles, sails down and lies there. |  |
 | `props/club/club_specks.gdshader` | What the ball of mirrors throws around the hall. Drawn on a box around everything: for each pixel it looks up what is really there, and in which direction from the ball that lies. | depth_texture, ball, turned, energy |
 | `props/club/club_streamer.gdshader` | Paper streamers: each follows its own head out of the cannon, curls up as it slows, and sinks as a spiral. |  |
+| `props/club/club_sweets.gdshader` | The jar of Bliss Bombs on the bar. A lamp lies under it, so the lowest glow most, and all of them a little more with the bass. | fades, glow |
 | `props/club/club_tiles.gdshader` | The wall behind the DJ: 32 by 13 sequins, each a single point of a picture. The pictures are made up here, one after another, and are only as bright as the music is loud. | film, film_share |
 | `props/club/club_wax.gdshader` | Wax of the little candles: the flame above shines down through it, so it glows from within. | glows, flame |
 | `props/curiosities/bottle_sea.gdshader` | The sea in the bottle. props/bottle_ship.gd repeats height(), so that the ship rides on it. | phase, rough, rain, day |
@@ -2477,4 +2486,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-265 scripts, 166 scenes, 151 shaders, 115 interactables, 321 data files.
+266 scripts, 166 scenes, 152 shaders, 116 interactables, 322 data files.

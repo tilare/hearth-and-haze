@@ -10,7 +10,7 @@ extends Node3D
 enum Event { NONE, CONGA, WAVE, SURF, CIRCLE }
 
 const MESH: String = "res://assets/models/wizard_props/mouse_%s.res"
-const CUPS: Array[String] = ["acorn", "thimble", "coupe"]
+const CUPS: Array[String] = ["acorn", "thimble", "coupe", "soda"]
 const CUP: String = "res://assets/models/wizard_props/mousecup_%s.res"
 const SLEEPER: String = "sleeper"
 ## Places on the floor, in meters of the hall: across, along, and the size of the mouse.

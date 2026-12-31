@@ -93,7 +93,7 @@ func t_plant() -> void:
 	ok(p.petal_color.g > c0.g and not p.petal_color.is_equal_approx(c0), "petals take the smoke's color")
 
 func t_voices() -> void:
-	var ts := get_nodes_in_group("talkers"); ok(ts.size() == 10, "ten speakers, six of them mice, found %d" % ts.size()); var bad := []; var moments := {}
+	var ts := get_nodes_in_group("talkers"); ok(ts.size() == 11, "eleven speakers, seven of them mice, found %d" % ts.size()); var bad := []; var moments := {}
 	for t in ts:
 		for l in t.character.lines:
 			moments[str(l.topic)] = 1

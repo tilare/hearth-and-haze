@@ -760,6 +760,16 @@ jobs.chess = () => {
   out('chess_taken', .45, .36, b => { mix(b, knock(290, 34, .8), 0, 1); mix(b, felt(.9), 0, .8); mix(b, knock(335, 50, .4), .07, .8, .1); });
   out('chess_king_falls', 1.0, .42, b => { mix(b, knock(330, 30, .9), 0, 1); mix(b, felt(.6), 0, .8); [.13, .22, .285, .33, .365].forEach((t, i) => mix(b, knock(300 + i * 14, 46, .55 * .72 ** i), t, .9, .1 - .05 * i)); });
 };
+// The soda fountain of the club: a lever, a hiss that climbs as the glass fills, and a glass pushed over a counter.
+jobs.fizz = () => {
+  const { hump, air, out, bubble } = kit27();
+  out('fizz_soda', 1.7, .26, b => { mix(b, noiseHit(.012, 300, 700, 3600), .0, .5); mix(b, bubble(420, .05), .02, .4);
+    mix(b, air(1.15, t => Math.min(1, t / .05) * hump(t, 0, .12, 1.15) ** .5 * (.86 + .14 * Math.sin(TAU * 23 * t)), t => 3300 + 1900 * t, .8), .03, .7); mix(b, air(1.1, t => hump(t, 0, .1, 1.1) ** .6, t => 820 + 700 * t, 1.4), .05, .4);
+    for (let i = 0; i < 260; i++) { const t = .1 + 1.35 * rnd(); mix(b, bubble(1200 + 3200 * rnd() ** 1.4, .012 + .02 * rnd()), t, .22 * rnd() * (1 - t / 1.8), rnd() - .5); }
+    mix(b, noiseHit(.012, 320, 600, 3000), 1.1, .3); }, .08, .5);
+  out('fizz_slide', .7, .26, b => { const ring = (f, d, g) => mono(.4, t => (Math.sin(TAU * f * t) + .4 * Math.sin(TAU * f * 2.71 * t) * Math.exp(-t * 20)) * Math.exp(-t * d) * Math.min(1, t * 1500) * g);
+    mix(b, air(.36, t => hump(t, 0, .05, .36) ** 1.3, t => 1500 - 1500 * t, 1.1), .0, .6); mix(b, ring(1720, 22, .3), .02, .5); mix(b, ring(2240, 26, .5), .36, .6); mix(b, noiseHit(.01, 300, 500, 2600), .36, .3); }, .06, .5);
+};
 // Bliss Bombs: a tablet in water, swallows from a small glass, a heart while nothing else plays, and two wizards who mean it.
 jobs.bliss = () => {
   const { hump, air, out, bubble } = kit27();

@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/spoken_line.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_data.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_1.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_2.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_3.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_4.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_5.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/raven_6.wav" id="v6"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "One fizzer. I choose. You would only dither."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "Hold still. Not you. The tablet."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "Eyes on the glass, please. This is the good part."
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "The toad ones are not made of toad. The barkeep asked."
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "The shape does nothing. The arguments about the shape have been terrible."
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "One glass, one fizzer, one straw. That is the whole science."
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "To the last drop. It starts at the bottom."
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("1")
+topic = &"bliss"
+text = "Sip it. Then go and stand near something warm."
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The straw is not optional. I have standards."
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("1")
+topic = &"chat"
+text = "I sorted them by shape this morning. Then somebody danced."
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("1")
+topic = &"chat"
+text = "It is only soda until it is not."
+
+[sub_resource type="Resource" id="l12"]
+script = ExtResource("1")
+topic = &"chat"
+text = "That sign took me a week. I had to stop at two."
+
+[sub_resource type="Resource" id="l13"]
+script = ExtResource("1")
+topic = &"chat"
+text = "Two pulls is a plain soda. One and a half is a mistake."
+
+[sub_resource type="Resource" id="l14"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The hat is folded from a love letter. Not one of mine."
+
+[sub_resource type="Resource" id="l15"]
+script = ExtResource("1")
+topic = &"chat"
+text = "The fountain was a perfume bottle once. Tuesdays still smell of violets."
+
+[sub_resource type="Resource" id="l16"]
+script = ExtResource("1")
+topic = &"chat"
+text = "You have one in you already. I can see it from here."
+
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Star, moon, heart, cat. Star, moon. Bother."
+
+[sub_resource type="Resource" id="l18"]
+script = ExtResource("1")
+topic = &"idle"
+text = "There is a smudge on this. There is always a smudge."
+
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Plain soda for the sailor! He knows what he did."
+
+[sub_resource type="Resource" id="l20"]
+script = ExtResource("1")
+topic = &"idle"
+text = "Somebody has been at the straws."
+
+[sub_resource type="AudioStreamRandomizer" id="mumbles"]
+playback_mode = 0
+streams_count = 6
+stream_0/stream = ExtResource("v1")
+stream_1/stream = ExtResource("v2")
+stream_2/stream = ExtResource("v3")
+stream_3/stream = ExtResource("v4")
+stream_4/stream = ExtResource("v5")
+stream_5/stream = ExtResource("v6")
+
+[resource]
+script = ExtResource("2")
+title = "Fizzwick"
+color = Color(1, 0.72, 0.80, 1)
+mumbles = SubResource("mumbles")
+pitch = 1.85
+volume_db = -10
+pace = 6.6
+chattiness = 0
+lines = Array[ExtResource("1")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20")])

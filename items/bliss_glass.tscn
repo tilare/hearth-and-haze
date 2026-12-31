@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://items/bliss_glass.gd" id="1_glass"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_glass.res" id="2_glass"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_drink.res" id="3_drink"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_glass_rims.res" id="6_rims"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/bliss_straw.res" id="7_straw"]
 [ext_resource type="Shader" path="res://items/bliss.gdshader" id="4_drink"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="5_gulp"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
@@ -30,6 +32,16 @@ mesh = ExtResource("3_drink")
 [node name="Glass" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 mesh = ExtResource("2_glass")
+
+[node name="Rims" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("6_rims")
+
+[node name="Straw" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+cast_shadow = 0
+mesh = ExtResource("7_straw")
 
 [node name="GulpSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true

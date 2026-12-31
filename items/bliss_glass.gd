@@ -12,10 +12,12 @@ const EMPTY_Y: float = 0.0135
 const FULL_Y: float = 0.098
 const SWING: float = 15.0
 const SWING_DAMPING: float = 3.0
+## How much water waits for a tablet. The rest is soda.
+const WAITING: float = 0.35
 ## How long the bubbles take to calm down, and what is left of them.
 const FIZZ_SECONDS: float = 7.0
 const FIZZ_LEFT: float = 0.22
-const WATER_LINE: String = "Water. Sensible, but there is a bowl right next to it."
+const WATER_LINE: String = "Water. Sensible, but there is a mouse with a pair of tongs right there."
 ## From the bottom up, for every shape there is. They look different, and that is all.
 const COLORS: Dictionary[StringName, Array] = {
 	&"star": [Color("ff2f7c"), Color("7a3cf0"), Color("22d0cc")],
@@ -41,12 +43,19 @@ var shape: StringName = &"":
 ## From water to the finished drink, and how much it bubbles.
 var mixed: float = 0.0
 var fizz: float = 0.0
+## Whether the straw is in it. Every finished drink has one.
+var has_straw: bool = false:
+	set(value):
+		has_straw = value
+		if is_node_ready():
+			_straw.visible = value
 
 var _gulp_in: float = 0.0
 var _slosh: Slosh
 
 @onready var _drink: MeshInstance3D = %Drink
 @onready var _liquid: ShaderMaterial = _drink.material_override
+@onready var _straw: MeshInstance3D = %Straw
 @onready var _gulp_sound: AudioStreamPlayer3D = %GulpSound
 
 
@@ -125,6 +134,7 @@ func imitate(shown: float, kind: String) -> void:
 	if StringName(kind) != shape:
 		shape = StringName(kind)
 		mixed = 1.0 if shape else 0.0
+		has_straw = shape != &""
 	if shown < fill - 0.02 and raised and not _gulp_sound.playing:
 		_gulp()
 	if not is_equal_approx(shown, fill):
@@ -136,12 +146,13 @@ func splash() -> void:
 	_slosh.stir = 1.0
 
 
-## Clear water again, up to the usual mark.
+## Clear water again, as much as waits for a tablet.
 func refill() -> void:
 	shape = &""
+	has_straw = false
 	mixed = 0.0
 	fizz = 0.0
-	create_tween().tween_property(self, "fill", 1.0, 1.4).from(0.0).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_property(self, "fill", WAITING, 0.9).from(0.0).set_trans(Tween.TRANS_SINE)
 
 
 func _show_drink() -> void:

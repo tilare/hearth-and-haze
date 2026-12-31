@@ -7,7 +7,7 @@ extends MeshInstance3D
 enum Dance {
 	BOUNCE, STEP, HANDS_UP, TWIST, NOD, REST, DECKS, CHEER, FOLDED,
 	WALK, CONGA, CARRY, SURF, CHAT, SIT, SLEEP, CLAP, SCRATCH, HEADPHONE, BUILD,
-	ROLL,
+	ROLL, FIZZ, POLISH,
 }
 
 const CHANGE_SECONDS: float = 0.7
@@ -130,8 +130,8 @@ func face(turned: float) -> void:
 	_turn()
 
 
-## How far whoever rolls is with this joint, from 0 to 1.
-func roll(share: float) -> void:
+## How far whoever works at the bar is with this joint or this drink, from 0 to 1.
+func work(share: float) -> void:
 	_walked = share * TAU
 	_tell(&"walked", _walked)
 

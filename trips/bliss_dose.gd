@@ -1,23 +1,22 @@
 class_name BlissDose
 extends Dose
-## The bowl of Bliss Bombs on the bar of the club. A tablet hops into the glass beside it, and
-## whoever wants the trip has to drink all of it: it begins with the last gulp.
+## The jar of Bliss Bombs on the bar of the club. Whoever asks gets one dropped into a glass by
+## ClubFizzer, and has to drink all of it: the trip begins with the last gulp.
 
 const SHAPES: Array[StringName] = [&"star", &"moon", &"heart", &"mushroom", &"toad", &"cat"]
 const MODEL: String = "res://assets/models/wizard_props/bliss_%s.res"
-const DROP: String = "Drop a Bliss Bomb into the water"
+const ASK: String = "Ask for a Bliss Bomb"
 const TAKE: String = "Take the glass"
 const NOBODY_HERE: String = "It is only passed around among those who are down here. There is nobody else."
-const HOP_SECONDS: float = 0.62
-## How high it hops, compared to the glass.
-const HOP: float = 0.10
-const MIX_SECONDS: float = 2.0
+const FALL_SECONDS: float = 0.16
+const MIX_SECONDS: float = 1.8
 const DISSOLVES: float = 1.5
 ## Time to put down an empty glass.
 const PAUSE: float = 0.9
 const FILLS_AFTER: float = 0.7
 
 @export var glass_home: ItemHome
+@export var fizzer: ClubFizzer
 
 var _next: int = 0
 
@@ -29,9 +28,10 @@ var _next: int = 0
 func _ready() -> void:
 	super()
 	_next = randi() % SHAPES.size()
+	_glass.fill = BlissGlass.WAITING
 	_glass.emptied.connect(_on_emptied)
 	glass_home.returned.connect(_on_returned)
-	interactable.prompt = DROP
+	interactable.prompt = ASK
 
 
 ## Everybody drinks at their own pace, so nothing about it has to be shared but the offer.
@@ -68,15 +68,18 @@ func _drop() -> void:
 	var shape: StringName = SHAPES[_next]
 	_next = (_next + 1 + randi() % (SHAPES.size() - 1)) % SHAPES.size()
 	_model.mesh = load(MODEL % shape) as Mesh
+	await fizzer.serve(_glass, shape, _fall.bind(shape))
+
+
+## Out of the tongs, which are at `from`, and into the glass.
+func _fall(from: Vector3, shape: StringName) -> void:
 	morsel.transform = _home
+	morsel.global_position = from
 	morsel.show()
-	var from: Vector3 = morsel.global_position
-	var hop: Tween = create_tween()
-	hop.tween_method(func(along: float) -> void:
-		var to: Vector3 = _glass.to_global(Vector3.UP * _glass.level())
-		morsel.global_position = from.lerp(to, along) + global_basis.y * HOP * 4.0 * along * (1.0 - along)
-		morsel.rotation = _home.basis.get_euler() + Vector3(along * TAU, 0.0, along * 1.1), 0.0, 1.0, HOP_SECONDS)
-	await hop.finished
+	var fall: Tween = create_tween()
+	fall.tween_property(morsel, "global_position", _glass.to_global(Vector3.UP * _glass.level()), FALL_SECONDS) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await fall.finished
 	_sound.play()
 	_fizz.play()
 	_glass.splash()
@@ -86,6 +89,9 @@ func _drop() -> void:
 	mix.tween_property(_glass, "mixed", 1.0, MIX_SECONDS)
 	mix.tween_property(morsel, "scale", Vector3.ONE * 0.05, DISSOLVES).set_trans(Tween.TRANS_SINE)
 	mix.tween_property(morsel, "rotation:y", morsel.rotation.y + PI, DISSOLVES)
+	# It goes along with the glass, which is pushed under the spout meanwhile.
+	mix.tween_method(func(share: float) -> void:
+		morsel.global_position = _glass.to_global(Vector3.UP * lerpf(BlissGlass.EMPTY_Y + 0.012, BlissGlass.EMPTY_Y, share)), 0.0, 1.0, DISSOLVES)
 	await mix.finished
 	morsel.hide()
 
@@ -105,5 +111,5 @@ func _on_returned() -> void:
 	if _glass.fill < 0.02:
 		await get_tree().create_timer(FILLS_AFTER).timeout
 		_glass.refill()
-	interactable.prompt = TAKE if _glass.shape else DROP
+	interactable.prompt = TAKE if _glass.shape else ASK
 	interactable.enabled = true

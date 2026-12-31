@@ -1,6 +1,6 @@
 class_name ClubBar
 extends Node3D
-## The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, and a pipe. All of
+## The bar of the Squeakeasy: beer from an acorn, joints that somebody keeps rolling, a soda fountain, and a pipe. All of
 ## it is here for whoever comes with empty hands, and stays here when they leave. Everybody has
 ## their own, as upstairs.
 
@@ -24,6 +24,7 @@ var _busy: bool = false
 @onready var _pour_spot: Node3D = %PourSpot
 @onready var _tap: BeerTap = %Tap
 @onready var _roller: ClubRoller = $Roller
+@onready var _fizzer: ClubFizzer = $Fizzer
 
 
 func _ready() -> void:
@@ -33,12 +34,13 @@ func _ready() -> void:
 	_joint_home.taken.connect(_hand_over_joint)
 	_joint_home.returned.connect(_put_out_joint)
 	_pipe_home.taken.connect(func() -> void: _talker.say_about(&"pipe"))
-	_bliss.interactable.interacted.connect(_talker.say_about.bind(&"bliss"))
+	_fizzer.asked.connect(_ask_for_bliss)
 	_put_out_joint()
 
 
 func live(delta: float) -> void:
 	_roller.live(delta)
+	_fizzer.live(delta)
 	_keeper.live(Party.nearest_eyes(_keeper.global_position), delta, _talker.mouth)
 
 
@@ -75,6 +77,15 @@ func _pour() -> void:
 	await _tap.pour(_mug, POUR_SECONDS)
 	_mug_home.request()
 	_set_busy(false)
+
+
+## She mixes one for whoever may have one, and talks to everybody else.
+func _ask_for_bliss() -> void:
+	var has_enough: bool = Trips.current == _bliss.trip and not Trips.is_again(_bliss.trip)
+	if has_enough or not _bliss.interactable.enabled:
+		_fizzer.say(&"chat")
+	else:
+		_bliss.take()
 
 
 func _take_joint() -> void:

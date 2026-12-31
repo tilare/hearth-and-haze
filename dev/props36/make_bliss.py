@@ -1,4 +1,5 @@
-# Bliss Bombs: the glass, what is in it, six tablets, and the coat button they lie in. Meters of a wizard of full size; on the bar all of it stands at .09.
+# Bliss Bombs: the glass, what is in it, its straw and six tablets, in meters of a wizard of full size; and the soda fountain
+# of the club they come from, in meters of the counter (props/club/club_fizzer.gd).
 # Measures of the glass (H, wide) are repeated in items/bliss.gdshader and items/bliss_glass.gd
 import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(HERE,'make_house.py'),encoding='utf8').read().split('STONES=')[0].replace('__file__','os.path.join(HERE,"x")'))
 rng=np.random.default_rng(76); H=.118
@@ -53,20 +54,25 @@ def drink():
     for k in range(len(rows)-1): 
         for i in range(n): f+=[(g(k,i),g(k,i+1),g(k+1,i+1)),(g(k,i),g(k+1,i+1),g(k+1,i))]
     f+=[(0,g(0,i+1),g(0,i)) for i in range(n)]+[(len(v)-1,g(len(rows)-1,i),g(len(rows)-1,i+1)) for i in range(n)]; T.put(P,soft(np.array(v,float),np.array(f),80))
-def bowl():
-    # a coat button lying on its back, with a saucer's rim, and one of everything in it, twice
-    T=Hero('bliss_bowl'); T.reach=.03; w=.112
-    T.put(P,lathe([(0,.012),(.070,.0125),(.085,.018),(.097,.030),(.106,.034),(.112,.030),(.111,.022),(.098,.008),(.080,.001),(.060,0),(0,0)],60,90),tint=lambda p:np.outer(.75+.5*noise3(p*V(30,30,30),2)+.25*sm(.028,.034,p[:,1]),col('2f6f78')))
-    for i in range(4): a=i*TAU/4+.5; T.put(P,lathe([(0,.0004),(.0085,.0006),(.0105,0)],0,24),(math.sin(a)*.022,.0128,math.cos(a)*.022),tint=flat('10262a'))
+def rims():
+    # so that one sees it on a pale counter: gilt where one drinks and around the foot
+    T=Hero('bliss_glass_rims'); T.put('brass',hoop(wide(H)-.0004,.0017,72,1,12),(0,H-.0002,0)); T.put('brass',lathe([(wide(.006)-.0010,.0024),(wide(.003)+.0008,.0026),(wide(.006)+.0013,.0060),(wide(.010)+.0008,.0094),(wide(.010)-.0010,.0096)],0,72))
+    for i in range(10): a=i/10*TAU; r=wide(.040); T.put('brass',plate(star(.0052,5,.45),.0008,.0003),(math.sin(a)*(r-.0001),.040+.004*(i%2),math.cos(a)*(r-.0001)),(0,math.degrees(a),0))
+STRIPE=lambda p:np.where((np.sin(p[:,1]*330+np.arctan2(p[:,0],p[:,2]))>0)[:,None],col('d8385e'),col('f6eee0'))
+def straw():
+    # of paper, bent at the top, leaning away from whoever drinks
+    T=Hero('bliss_straw'); T.reach=.004; P_=[(.010,.016,.010),(.002,.075,-.006),(-.006,.132,-.022),(-.013,.146,-.030),(-.026,.153,-.040)]; q=rope(P_,.0042,60); T.put(P,q,tint=lambda p:np.where((np.sin(p[:,1]*420+p[:,0]*160)>0)[:,None],col('d8385e'),col('f6eee0')))
 names=('star','moon','heart','mushroom','toad','cat')
-tablets(); glass(); drink(); bowl()
-# the pile in the button is made of the tablets themselves, laid where they find room
-pile=Hero('bliss_pile'); pile.reach=.02; made={h.name:h for h in Hero.all}
-spots=[(0,.0,0)]+[(math.sin(a)*.043,0,math.cos(a)*.043) for a in np.arange(6)/6*TAU+.2]+[(math.sin(a)*.076,.008,math.cos(a)*.076) for a in np.arange(11)/11*TAU]+[(math.sin(a)*.024,.0115,math.cos(a)*.024) for a in np.arange(3)/3*TAU+.9]+[(math.sin(a)*.060,.0125,math.cos(a)*.060) for a in np.arange(6)/6*TAU+.6]+[(0,.022,.002)]
-for i,(x,y,z) in enumerate(spots):
-    src=made['bliss_'+names[(i*5+i//6)%6]]; tilt=-90+rng.uniform(-9,9)+(14 if .07<math.hypot(x,z) else 0); at=math.degrees(math.atan2(x,z)); M=rot(0,at,0)@rot(tilt,0,0)@rot(0,0,rng.uniform(0,360))
-    for m,ps in src.parts.items():
-        pile.parts.setdefault(m,[]); 
-        import copy
-        for p in ps: q=copy.deepcopy(p); q.v=q.v@M.T+V(x,y+.0178,z); q.n=q.n@M.T if hasattr(q,'n') else None; pile.parts[m].append(q)
+tablets(); glass(); rims(); drink(); straw()
+made={h.name:h for h in Hero.all}; import copy
+def lay(T,name,at,M,k,mat,extra=None,out=None):
+    # a tablet once more, somewhere else, k times as large; out: only what looks that way
+    for ps in made['bliss_'+name].parts.values():
+        for p in ps:
+            q=copy.deepcopy(p); q.v=(q.v*k)@M.T+V(*at); q.n=q.n@M.T; q.axis=M@q.axis
+            if out is not None: q.f=q.f[(q.n[q.f].mean(1)@out)>-.15]
+            if len(q.f)==0: continue
+            if extra is not None: q.extra=np.full(len(q.v),extra)
+            T.parts.setdefault(mat,[]).append(q)
+exec(open(os.path.join(HERE,'make_fizz.py'),encoding='utf8').read())
 finish('bliss')

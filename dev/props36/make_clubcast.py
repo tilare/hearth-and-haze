@@ -222,10 +222,27 @@ def roll_sheet(q): # half rolled: a gutter of paper with what is in it. The righ
     q(sheet(18,14,lambda u,v:(lambda a:V(.045+(u-.5)*.125,.016-math.cos(a)*.017,.026+math.sin(a)*.017))((v-.42)*4.4),(0,1,0),True),c=cloth('f4ecd8',2,60)); k=np.random.default_rng(5)
     for i in range(46): q(ball(k.uniform(.0040,.0075),(1.4,.8,1),7,5),(.045+k.uniform(-.046,.046),.008+k.uniform(0,.008),.026+k.uniform(-.007,.007)),(0,k.uniform(0,360),0),c=('7fb040','6f47a0','5a8a3a','a07ac8')[i%4])
 def roll_joint(q): q(lathe([(0,-.058),(.0062,-.058),(.0070,-.028),(.0098,.036),(.0080,.044),(.0040,.049),(.0050,.055),(0,.060)],0,18),(.045,.012,.030),(0,0,-90),c=lambda p:np.where((p[:,1]<-.029)[:,None],col('c99a5a'),col('f4ecd8')))
-cast=(astronaut,pirate,bee,disco,punk,grandpa,painter,unicorn,cowboy,ballerina,bathrobe,knight,sailor,hippie,aerobics,fan,swimmer,diva,rocker,shark,detective,flapper,gentleman,cheesehead,strawberry,ghost,robot,sunflower,gardener,sleeper,roller)
+def fizzer():
+    # mixes at the soda fountain (props/club/club_fizzer.gd): a folded paper hat, a bow tie, a striped apron with a bib, a pencil
+    m=mouse('mouse_fizzer','ead6bc','fbf6ec',stout=.96,trousers='2f6f70',belly='fff6ea',arms=.175,feet='a8324e',ear=1.06); berry='b8385a'
+    # the stripes are strips laid onto the cloth, since painted ones come out ragged
+    full=join(.05,ell((0,.255,-.005),(.160,.180,.152)),cap((0,.10,0),(0,.26,0),.150,.152)); f=lambda p:np.maximum.reduce([full(p),.090-p[:,1],p[:,1]-.300,-p[:,2]+.030]); m.put('body',skin(f,(-.21,.05,-.02),(.21,.34,.21),.0110),tint=cloth('fbf4e8'))
+    bib=bod(.014,.96); g=lambda p:np.maximum.reduce([bib(p),.290-p[:,1],p[:,1]-.478,np.abs(p[:,0])-.074,-p[:,2]]); m.put('body',skin(g,(-.12,.26,-.02),(.12,.51,.20),.0105),tint=cloth('fbf4e8'))
+    for q_,y0,y1,ks in((full,.100,.292,range(-12,13,3)),(bib,.310,.468,range(-3,4,3))):
+        Y_=np.linspace(y0,y1,12); L_=[lies(q_,y) for y in Y_]
+        for k in ks: m.put('body',rope([l[k%60] for l in L_],.0078,22),tint=flat(berry))
+    both=lambda p:np.minimum(np.maximum(full(p),-p[:,2]+.030),bod(.004,.96)(p)); m.put('body',rope(list(lies(both,.298)),.0105,0,True),tint=flat(berry)); [m.put('body',ball(.030,(1.25,.75,.45),16,10),(s*.034,.300,-.146),(0,0,s*-18),tint=flat(berry)) for s in(-1,1)]; bow(m,.548,.094,'2f8f8a',.95); cuffs(m,'fbf6ec',.176,.0405,.0100)
+    # the hat: two sheets of paper that meet in a crease along the top, with a stripe around it
+    H_=lambda p:np.maximum.reduce([(np.abs(p[:,0])-(.088-.70*np.clip(p[:,1]-.865,0,1)))*.8,np.hypot(p[:,2]/.150,np.clip(p[:,1]-.865,0,1)/.34)*.150-.150,.862-p[:,1],p[:,1]-(.955+.16*np.abs(p[:,2])*2*.5)]); q=skin(H_,(-.12,.84,-.18),(.12,1.02,.18),.0085); c,s_=math.cos(math.radians(-9)),math.sin(math.radians(-9)); m.put('head',q,(-.050,.028,-.012),(-3,0,-9),tint=lambda p:np.where(((p[:,1]>.880)&(p[:,1]<.902))[:,None],col(berry),col('fdf9f0'))*(.92+.12*noise3(p*30,2))[:,None])
+    lashes(m,'2a1a20'); [m.put('head',ball(.026,(1,.72,.35),16,10),(s*.112,.728,.098),(0,s*48,0),tint=flat('f0a09c')) for s in(-1,1)]
+    m.put('head',lathe([(0,-.062),(.0075,-.060),(.0082,.040),(.0030,.060),(0,.064)],0,12),(.160,.835,.022),(74,8,0),tint=lambda p:np.where((p[:,1]>.040)[:,None],col('e8c89a'),np.where((p[:,1]<-.046)[:,None],col('d8707a'),col('e0a030'))))
+    m.put('body',ball(.020,(1,1,.4),16,10),(.046,.425,.128),(-14,18,0),tint=flat('e2b45c'),shiny=1); m.put('body',plate(star(.012,5,.45),.004,.001),(.048,.427,.134),(-14,18,0),tint=flat(berry))
+def soda(q): # plain, from the fountain, for the guests
+    q(shell([(0,-.055),(.030,-.055),(.034,-.048),(.046,.048),(.049,.052),(.043,.052),(.031,-.040),(0,-.044)],0,36),c='cfe4e8',s=1); q(lathe([(0,.036),(.042,.036),(.030,-.044),(0,-.044)],0,30),c='ff9ab8',s=2,k=.42); q(ball(.040,(1,.42,1),20,10),(0,.040,0),c=cloth('fff4ea',2,60)); q(rope([(.010,-.010,0),(-.016,.085,.006),(-.036,.104,.010)],.0060,16),c=lambda p:np.where((np.sin(p[:,1]*260)>0)[:,None],col('d8385e'),col('f6eee0')))
+cast=(astronaut,pirate,bee,disco,punk,grandpa,painter,unicorn,cowboy,ballerina,bathrobe,knight,sailor,hippie,aerobics,fan,swimmer,diva,rocker,shark,detective,flapper,gentleman,cheesehead,strawberry,ghost,robot,sunflower,gardener,sleeper,roller,fizzer)
 want=os.environ.get('WHO','').split(',') if os.environ.get('WHO') else None
 for f in cast:
     if not want or f.__name__ in want: f()
-for f in(acorn,thimble,coupe,roll_sheet,roll_joint):
+for f in(acorn,thimble,coupe,soda,roll_sheet,roll_joint):
     if not want or f.__name__ in want: cup('mousecup_'+f.__name__,f)
 finish('clubcast')

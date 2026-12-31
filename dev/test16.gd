@@ -103,7 +103,7 @@ func t_clubmusic() -> void:
 # Everything in house and club can be looked at and used by somebody of that size.
 func t_clubreach() -> void:
 	var c = await below74(); T.current.peak_seconds = 9999.0; var X = pl.get_node("Head/Camera/Interactor"); var from := {"club_dj": [c,V3(.10,.154,-1.20)], "club_booth": [c,V3(.352,.154,-1.13)], "club_barkeep": [c,V3(1.19,.004,-.02)], "club_barrel": [c,V3(1.19,.004,.12)], "club_mug": [c,V3(1.19,.004,.0)], "club_joints": [c,V3(1.19,.004,-.215)], "club_pipe": [c,V3(1.19,.004,.37)], "club_roller": [c,V3(1.19,.004,-.17)], "small_neighbor": [H(),V3(.0,.012,-.1)], "smaller_door": [H(),V3(.045,.012,-.36)], "club_bouncer": [H(),V3(-.0,.266,-.19)]}
-	from["club_cloak"] = [c,V3(-1.14,.004,.99)]; from["club_stall"] = [c,V3(-1.92,.004,.31)]; from["club_fog"] = [c,V3(-.98,.004,-.60)]; from["club_popper"] = [c,V3(.93,.004,-.60)]
+	from["club_bliss"] = [c,V3(1.19,.004,.17)]; from["club_fizzer"] = [c,V3(1.19,.004,.17)]; from["club_cloak"] = [c,V3(-1.14,.004,.99)]; from["club_stall"] = [c,V3(-1.92,.004,.31)]; from["club_fog"] = [c,V3(-.98,.004,-.60)]; from["club_popper"] = [c,V3(.93,.004,-.60)]
 	for i in 13: from["club_seat_%d" % (i+1)] = [c, c.to_local(c.get_node("Seat%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	for i in 5: from["club_stool_%d" % (i+1)] = [c, c.to_local(c.get_node("Stool%d/Exit" % (i+1)).global_position)+V3(0,.004,0)]
 	H().perform(&"open", [], false)
@@ -168,18 +168,18 @@ func t_blisstrip() -> void:
 	var se = root.get_node("Settings"); T.begin(B); T.skip_stage(); await secs(.4); var full: float = env.glow_intensity; se.trip_intensity = .2; await secs(.3); ok(env.glow_intensity < .7 + (full - .7) * .5, "weaker at a low intensity (%.2f, %.2f)" % [full, env.glow_intensity]); se.trip_intensity = 1.0
 	pl.get_node("Emotes").perform(&"sway"); T._elapsed = 60.0; T._wave_to = 0.0; T._wave_due = 999.0; await secs(3.0); ok(T._wave_from < 59, "not at once"); await secs(1.6); ok(T._wave_from > 59, "dancing brings the next")
 
-# The bowl on the bar: a tablet hops into the glass, and the trip begins with the last gulp.
+# The soda fountain: Fizzwick drops a tablet into the glass and fills it up, and the trip begins with the last gulp.
 func t_blissbar() -> void:
 	brisk(); var moments := []; K.moment_passed.connect(func(m): moments.append(str(m)))
 	var c = await below74(); var d = c._bar._bliss; var g = d._glass; var hn = pl.get_node("Head/Camera/Hands"); pl.global_position = c.to_global(V3(1.17,.004,.15)); await secs(.3)
-	ok(d.interactable.prompt == d.DROP and g.fill == 1.0 and not g.shape, "water and a bowl"); c._bar._bliss_home.request(); await secs(1.2); ok(g.held, "one may hold the water"); g.use(); g.stop_using(); ok(g.fill == 1.0 and g.WATER_LINE in said, "and be told"); await act("put_away"); await secs(1.5)
-	d.interactable.interact(); await secs(.3); ok(d.morsel.visible and not d.interactable.enabled, "one hops"); ok(await until74(func(): return g.held, 7) and g.shape and g.mixed > .99, "mixed, and in the hand (%s)" % g.shape); await secs(1.0)
+	ok(d.interactable.prompt == d.ASK and absf(g.fill - g.WAITING) < .01 and not g.shape and not g._straw.visible, "a little water"); c._bar._bliss_home.request(); await secs(1.2); ok(g.held, "one may hold the water"); g.use(); g.stop_using(); ok(absf(g.fill - g.WAITING) < .01 and g.WATER_LINE in said, "and be told"); await act("put_away"); await secs(1.5)
+	var z = c._bar._fizzer; z._use.interact(); await secs(.3); ok(z.is_busy() and not d.interactable.enabled and z._mouse._next == ClubMouse.Dance.FIZZ, "she takes one out"); z._use.interact(); await secs(.2); ok(z.is_busy(), "asking twice changes nothing"); ok(await until74(func(): return d.morsel.visible, 4), "it falls"); ok(await until74(func(): return z._stream.visible, 3) and z._lever.rotation.z < -.3, "soda"); ok(await until74(func(): return g.held, 7) and g.shape and g.mixed > .99 and g.fill > .99 and g._straw.visible, "mixed, full, and in the hand (%s, %.2f)" % [g.shape, g.fill]); ok(not z.is_busy() and not z._stream.visible and absf(z._lever.rotation.z) < .01 and z._mouse._next == ClubMouse.Dance.POLISH, "she polishes again"); ok(d._home.basis.get_scale().y > .9 and not d.morsel.visible, "the tablet is gone"); await secs(1.0)
 	Input.action_press("use_item"); await secs(1.7); Input.action_release("use_item"); ok(g.fill < .8 and g.fill > .2 and str(T.current.id) == "wisecaps", "some of it does nothing (%.2f)" % g.fill); await act("put_away"); await secs(1.6)
 	ok(d.interactable.enabled and d.interactable.prompt == d.TAKE and not g.held, "it waits"); var left: float = g.fill; d.interactable.interact(); ok(await until74(func(): return g.held, 4) and absf(g.fill - left) < .01, "and is taken up again"); await secs(1.0)
-	Input.action_press("use_item"); await secs(5.0); Input.action_release("use_item"); ok(str(T.current.id) == "bliss_bombs" and "bliss_taken" in moments, "the last gulp begins it"); ok(await until74(func(): return g.fill > .99 and not g.held and d.interactable.enabled, 6) and d.interactable.prompt == d.DROP and not g.shape, "fresh water")
+	Input.action_press("use_item"); await secs(5.0); Input.action_release("use_item"); ok(str(T.current.id) == "bliss_bombs" and "bliss_taken" in moments, "the last gulp begins it"); ok(await until74(func(): return absf(g.fill - g.WAITING) < .01 and not g.held and d.interactable.enabled, 6) and d.interactable.prompt == d.ASK and not g.shape and not g._straw.visible, "fresh water")
 	await secs(.4); d.interactable.interact(); await secs(.5); ok(not d.morsel.visible and not g.shape and T.stage == 1, "no second one yet"); T.skip_stage(); await secs(.2); T.skip_stage(); await secs(.4); ok(T.stage == 3, "wearing off")
-	d.interactable.interact(); ok(await until74(func(): return g.held, 7), "another one"); await secs(1.0); Input.action_press("use_item"); await secs(4.5); Input.action_release("use_item"); ok(T.stage == 1 and "bliss_again" in moments, "taken again")
-	ok(await until74(func(): return d.interactable.enabled and g.fill > .99, 6), "ready"); T.skip_stage(); await secs(.1); T.skip_stage(); await secs(.2); d.interactable.interact(); await secs(.5); pl.respawn(); await secs(4.5); ok(not g.held and d.interactable.enabled and T.is_active(), "it does not follow anybody upstairs"); await secs(2); ok(pl.size > .98, "grown")
+	d.interactable.interact(); ok(await until74(func(): return g.held, 9), "another one"); await secs(1.0); Input.action_press("use_item"); await secs(4.5); Input.action_release("use_item"); ok(T.stage == 1 and "bliss_again" in moments, "taken again")
+	ok(await until74(func(): return d.interactable.enabled and absf(g.fill - g.WAITING) < .01, 6), "ready"); T.skip_stage(); await secs(.1); T.skip_stage(); await secs(.2); d.interactable.interact(); await secs(.5); pl.respawn(); await secs(7.0); ok(not g.held and d.interactable.enabled and T.is_active(), "it does not follow anybody upstairs"); await secs(2); ok(pl.size > .98, "grown")
 	# what is in the hand glows, only as long as it should
 	E.item_requested.emit(N("PipeStand").get_node("%PipeHome")); await secs(2.0); var w = main.find_children("*", "", true, false).filter(func(x): return x.get_script() and x.get_script().get_global_name() == &"Warmth")[0]; ok(w._lit.size() > 1, "warm hands (%d)" % w._lit.size()); var lit: Array = w._lit.duplicate()
 	E.sober_requested.emit(); await secs(2.5); ok(w._lit.is_empty() and lit.all(func(m): return m.material_overlay == null), "and as before")
@@ -210,7 +210,7 @@ func t_clubcrowd() -> void:
 	for m in c.find_children("*", "MeshInstance3D", true, false) + [H()._bouncer.find_children("*", "MeshInstance3D", true, false).filter(func(x): return x is ClubMouse)[0]]:
 		if m is ClubMouse: if looks.has(m.mesh): twice.append(m.mesh.resource_path) 
 		if m is ClubMouse: looks[m.mesh] = true
-	ok(twice.is_empty() and looks.size() == 41, "forty-one mice, no two alike (%d) %s" % [looks.size(), twice])
+	ok(twice.is_empty() and looks.size() == 42, "forty-two mice, no two alike (%d) %s" % [looks.size(), twice])
 	var space: PhysicsDirectSpaceState3D = c.get_world_3d().direct_space_state; var ball := SphereShape3D.new(); ball.radius = .008; var q := PhysicsShapeQueryParameters3D.new(); q.shape = ball; q.collision_mask = 1
 	var bad := {}; var served := {}; var sat := {}; var seen := {}; var jumps := 0.0; var last := {}; var idle := 0
 	var go := func(seconds: float):
