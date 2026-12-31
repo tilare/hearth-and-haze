@@ -33,6 +33,8 @@ const LOW_SUN: float = 0.62
 ## Where the outdoor fog is as thick as it gets, in meters, and the curve toward that.
 const CLEAR_FOG: Vector2 = Vector2(1150.0, 0.95)
 const THICK_FOG: Vector2 = Vector2(230.0, 0.55)
+const LULL: Vector2 = Vector2(520.0, 0.8)
+const WHITEOUT: Vector2 = Vector2(95.0, 0.6)
 ## How far the shadows of clouds drift, in meters, for each unit the clouds in the sky do.
 const CLOUD_METERS: float = 420.0
 ## The light on the highest summits while the sun comes up and goes down.
@@ -175,6 +177,12 @@ func _update_air() -> void:
 	_environment.fog_depth_end = lerpf(CLEAR_FOG.x, THICK_FOG.x, thick)
 	_environment.fog_depth_curve = lerpf(CLEAR_FOG.y, THICK_FOG.y, thick)
 	_environment.fog_sky_affect = air.fog_on_sky
+	# A blizzard closes the view with every gust, up to the edge of the balcony, and opens it in between.
+	var white: float = air.whiteout * smoothstep(0.30, 0.95, Climate.gust)
+	_environment.fog_depth_end = lerpf(lerpf(_environment.fog_depth_end, LULL.x, air.whiteout), WHITEOUT.x, white)
+	_environment.fog_depth_curve = lerpf(lerpf(_environment.fog_depth_curve, LULL.y, air.whiteout), WHITEOUT.y, white)
+	_environment.fog_light_color = _environment.fog_light_color.lerp(look.cloud_color, 0.40 * air.whiteout)
+	_environment.fog_sky_affect = lerpf(_environment.fog_sky_affect, 1.0, white)
 	_haze.density = look.haze
 	# Snow by day is one large lamp already.
 	var eyes: Camera3D = get_viewport().get_camera_3d()
@@ -191,14 +199,23 @@ func _gloomy(color: Color) -> Color:
 	return Color(color.r * dim, color.g * dim, color.b * dim)
 
 
+## Toward whichever of the two gives the light: the sun, or by night the moon.
+static func light_direction() -> Vector3:
+	return _direction(_along(MOON_PATH) if Climate.seen_look.stars > 0.5 else _along(SUN_PATH))
+
+
+static func sun_compass() -> float:
+	return _along(SUN_PATH).x
+
+
 ## Turns a compass angle and a height into a direction.
-func _direction(at: Vector2) -> Vector3:
+static func _direction(at: Vector2) -> Vector3:
 	var compass: float = deg_to_rad(at.x)
 	var height: float = deg_to_rad(at.y)
 	return Vector3(sin(compass) * cos(height), sin(height), -cos(compass) * cos(height))
 
 
-func _along(path: Array[Vector3]) -> Vector2:
+static func _along(path: Array[Vector3]) -> Vector2:
 	var next: int = 1
 	while path[next].x < Climate.clock:
 		next += 1

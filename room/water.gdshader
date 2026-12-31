@@ -14,6 +14,8 @@ global uniform float snow_cover;
 #include "res://trips/reality.gdshaderinc"
 #include "res://trips/islands.gdshaderinc"
 #include "res://room/land.gdshaderinc"
+#include "res://climate/rain_rings.gdshaderinc"
+global uniform float rain_now;
 
 varying vec3 place;
 
@@ -64,6 +66,13 @@ void fragment() {
 	vec2 inside = (fract(grid) - 0.5) * 2.0;
 	float ripple = smoothstep(1.0, 0.15, length(inside * vec2(1.0, 1.5 + inside.x * inside.x)));
 	float spark = ripple * pow(max(sin(seconds * (0.5 + cell(grid) * 0.9) + cell(grid + 17.0) * TAU), 0.0), 14.0);
+	if (rain_now > 0.0) {
+		// Rain takes the shine off the water and covers it with rings, wider than real ones for the same reason.
+		float pixel = length(fwidth(place.xz));
+		float rings = rain_rings(place.xz * 0.42, TIME * 0.8, rain_now).z * smoothstep(1.0, 0.3, pixel);
+		color = mix(color, sky_color * 0.78, rain_now * 0.30);
+		color += sky_color * rings * 0.34;
+	}
 	vec3 light = land_light(place);
 	color *= mix(vec3(1.0), light, 0.35);
 	color += sun_color * spark * glitter * 0.30 * light.g;

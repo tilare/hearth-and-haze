@@ -289,7 +289,7 @@ def dock(T):
     for a_,b_ in zip(P[:-1],P[1:]):
         f=lambda u,v:V(a_[0]+(b_[0]-a_[0])*u,(gy(*a_)*(1-u)+gy(*b_)*u)+1.95-.25*math.sin(u*math.pi)-1.35*v,a_[1]+(b_[1]-a_[1])*u+.10*math.sin(v*4)); [T.put('rope',rope([f(u,v) for v in np.linspace(0,1,5)],.012)) for u in np.linspace(0,1,9)]; [T.put('rope',rope([f(u,v) for u in np.linspace(0,1,9)],.012 if v else .025)) for v in np.linspace(0,1,6)]
 def ruin(T):
-    # a round tower that lost its top long ago, a wall with the arch of a window, and one light that is still on
+    # a round tower that lost its top long ago, and a wall with the arch of a window. Nobody lives there, so no light (the user)
     q=At(T,(RUIN[0],0,RUIN[1])); g=dice(4); R=5.1; y0=12.4; H=lambda a:13.2+17.5*(.62+.38*np.cos(a-2.6))+1.9*np.sin(a*3+1)+1.2*np.sin(a*7)+.8*np.sin(a*13+2); rad=lambda b:R-.5*sm(0,14,b)+.35*sm(3,0,b); win=((-.25,12.2,1.0,2.4),(1.5,7.,.7,1.6),(2.9,16.,.8,1.8),(-1.6,5.,.7,1.6),(4.,10.,.7,1.7))
     for inside in(0,1):
         r0=R-(1.0 if inside else 0); C=[]; h=.62
@@ -307,7 +307,6 @@ def ruin(T):
         a=(i+.5)/n*TAU; h=float(H(a)); k=rad(h-y0)-.5; [q('stone',stone((.78,.62*g.uniform(.6,1.2),1.25),i*3+j,3,.42,1.3),(-3+math.sin(a)*k,h-.25-.55*j,math.cos(a)*k),(g.uniform(-7,7),math.degrees(a)+g.uniform(-9,9),g.uniform(-9,9)),tint=hue('stone',STONES[(i+j)%5],g.uniform(.85,1.15))) for j in(0,1)]
     for c,b,w,h in win:
         k=rad(b)+.02; e=q.sub((-3+math.sin(c)*k,y0+b,math.cos(c)*k),math.degrees(c)); m=9; [e('stone_light',stone((.34,.42,.6),i,3,.4),(math.cos(t)*(w*.80),h-.3+math.sin(t)*w*.85,-.1),(0,0,math.degrees(t))) for i,t in enumerate(np.linspace(0,math.pi,m))]; e('stone_light',stone((w*2.1,.3,.8),4,3,.4),(0,-.1,0))
-        if b==12.2: p=plate([(-w*.72,0),(w*.72,0)]+[(w*.72*math.cos(t),h-.55+w*.72*math.sin(t)) for t in np.linspace(0,math.pi,10)],.08,.01); p.extra=.85; e('village_window',p,(0,.05,-.55)); [e('iron',rope([(s,0,-.42),(s,h-.1,-.42)],.03)) for s in(-.25,.25)]
     # what is left of a hall: a wall that steps down, with the tracery of a window
     w=q.sub((1.4,12.6,2.0),0); hh=lambda a:7.6-1.05*np.maximum(a-3.5,0)-.5*np.sin(a*2.3)-.6*np.sin(a*5+1)*.6; C=[]
     for j in range(14):

@@ -9,8 +9,13 @@ uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
 /// Set by Climate; only affects surfaces outside the tower.
 global uniform float snow_cover;
 global uniform float wetness;
+global uniform float rain_now;
 #include "res://trips/reality.gdshaderinc"
 #include "res://room/land.gdshaderinc"
+#if !defined(MOUNTAIN) && !defined(FOLIAGE) && !defined(WINDOW)
+#define PUDDLES
+#include "res://climate/rain_rings.gdshaderinc"
+#endif
 #ifdef GROUND
 #include "res://room/ground.gdshaderinc"
 #endif
@@ -58,6 +63,8 @@ const float OPEN_RADIUS = 10.5;
 /// How far roofs reach over the walls below them out in the valley, and a little more.
 const float EAVES = 1.7;
 const vec3 SNOW = vec3(0.80, 0.84, 0.94);
+/// Puddles stand around the tower only, no further than this.
+const float PUDDLE_RADIUS = 11.0;
 
 #ifdef TINTED
 /// What it is made of: 0 plain, 1 wood, 2 stone, 3 metal, 4 cloth, 5 soft things such as leaves,
@@ -397,6 +404,28 @@ void fragment() {
 		float wet = wetness * outside * (1.0 - snow_cover);
 		ALBEDO *= 1.0 - 0.35 * wet;
 		ROUGHNESS = mix(ROUGHNESS, 0.5, wet * step(0.3, facing_up));
+#ifdef GROUND
+		// The ruts of the roads fill up.
+		float rut = wet * ground_puddles(land_place) * smoothstep(0.90, 0.97, facing_up);
+		ALBEDO *= 1.0 - 0.45 * rut;
+		ROUGHNESS = mix(ROUGHNESS, 0.10, rut);
+#elif defined(PUDDLES)
+		if (wet > 0.01 && on_land < 0.5 && facing_up > 0.4 && length(place.xz) < PUDDLE_RADIUS) {
+			// On the floor they lie flat over joints and all, on a railing only where it is level.
+			float level = place.y < 0.05 ? 1.0 : smoothstep(0.975, 0.995, facing_up) * 0.7;
+			float pool = wet * level * smoothstep(0.62 - 0.18 * wet, 0.66 - 0.16 * wet, trip_noise(vec3(place.xz * 1.9, 2.0)) * 0.75 + trip_noise(vec3(place.xz * 6.5, 8.0)) * 0.25);
+			if (pool > 0.0) {
+				vec3 rings = rain_rings(place.xz * 7.0, TIME, rain_now) * (1.0 - smoothstep(4.0, 9.0, length(VERTEX)));
+				vec3 flat_up = (VIEW_MATRIX * vec4(normalize(vec3(-rings.x * 0.30, 1.0, -rings.y * 0.30)), 0.0)).xyz;
+				NORMAL = normalize(mix(NORMAL, flat_up, pool));
+				ALBEDO *= 1.0 - 0.62 * pool;
+				ROUGHNESS = mix(ROUGHNESS, 0.04, pool);
+				// Painted a little more like a mirror than water is.
+				ALBEDO = mix(ALBEDO, vec3(0.50, 0.55, 0.62), pool * 0.6);
+				METALLIC = mix(METALLIC, 0.62, pool);
+			}
+		}
+#endif
 		// Flat tops turn white first, then gentler slopes.
 		float snow = outside * smoothstep(1.0 - snow_cover * 0.6, 1.05 - snow_cover * 0.55, facing_up);
 #ifdef MOUNTAIN

@@ -20,3 +20,6 @@ shader_parameter/bark_marks = Color(0.18, 0.135, 0.11, 1)
 shader_parameter/fruit_color = Color(0.72, 0.16, 0.1, 1)
 shader_parameter/supple = 0.5
 shader_parameter/through = 0.38
+shader_parameter/turns = 1.0
+shader_parameter/autumn_one = Color(0.88, 0.44, 0.09, 1)
+shader_parameter/autumn_two = Color(0.70, 0.17, 0.07, 1)

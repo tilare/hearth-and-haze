@@ -9,6 +9,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tub_bench.res" id="made_tub_bench"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/sheet_down.wav" id="cloth_62"]
 [ext_resource type="PackedScene" path="res://props/tub_dome.tscn" id="dome_53"]
+[ext_resource type="Script" path="res://props/tub_leaves.gd" id="tub_leaves"]
 [ext_resource type="Script" path="res://props/hot_tub.gd" id="1_tk5ip"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="2_1teen"]
 [ext_resource type="Shader" path="res://props/tub_water.gdshader" id="3_3rgwd"]
@@ -342,6 +343,10 @@ material_override = SubResource("ShaderMaterial_jogwy")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_ntnkn")
+
+[node name="Leaves" type="Node3D" parent="Visual"]
+unique_name_in_owner = true
+script = ExtResource("tub_leaves")
 
 [node name="Duck" type="Node3D" parent="Visual" unique_id=1822781010]
 unique_name_in_owner = true

@@ -10,6 +10,19 @@ const SWEEP_SECONDS: float = 5.0
 const WEATHER_SECONDS: float = 6.0
 const SETTLE_SECONDS: float = 80.0
 const MELT_SECONDS: float = 50.0
+## Snow goes slowly enough to see it drip.
+const THAW_SECONDS: float = 100.0
+## Icicles come after the snow and outlast it.
+const ICE_SECONDS: float = 60.0
+const DRIP_SECONDS: float = 150.0
+## The woods turn, and grow green again.
+const TURN_SECONDS: float = 40.0
+const GREEN_SECONDS: float = 90.0
+## A rainbow stands in one of so many cases when the rain ends by day, and for how long.
+const RAINBOW_CHANCE: float = 0.6
+const RAINBOW_SECONDS: float = 110.0
+const RAINBOW_FADES: float = 14.0
+const RAINBOW: StringName = &"rainbow"
 const STARLIT: TimePhase = preload("res://climate/starlit.tres")
 const STARLIT_AIR: WeatherData = preload("res://climate/starlit_air.tres")
 const NIGHT: StringName = &"night"
@@ -43,6 +56,14 @@ var seen_air: WeatherData = air
 var snow_cover: float = 0.0
 var wetness: float = 0.0
 var leaf_litter: float = 0.0
+var ice: float = 0.0
+## How far the woods of the valley have turned.
+var autumn: float = 0.0
+## The bow after the rain, from 0 to 1, and how long it will still stand.
+var rainbow: float = 0.0
+var rainbow_left: float = 0.0
+## The breath of the weather, from 0 to 1: rain comes in waves, a blizzard opens and closes. The same for everybody here.
+var gust: float = 0.5
 ## The same for the leaves that found their way into the room.
 var indoor_litter: float = 0.0
 ## Debug: multiplies the passing of time.
@@ -88,6 +109,8 @@ func _process(delta: float) -> void:
 		_blend(_air_from, weather, air, _air_fields, smoothstep(0.0, 1.0, _air_mix))
 	_see_stars(Trips.opened())
 	Wind.strength = seen_air.wind
+	gust = gust_at(Party.shared_seconds())
+	_bend_light(delta)
 	_settle(delta)
 
 
@@ -101,6 +124,21 @@ func _see_stars(amount: float) -> void:
 	_blend(air, STARLIT_AIR, _starry_air, _air_fields, amount)
 	seen_look = _starry_look
 	seen_air = _starry_air
+
+
+## Two slow waves that never quite meet.
+static func gust_at(seconds: float) -> float:
+	var wave: float = 0.5 + 0.30 * sin(seconds * 0.23 + 1.4 * sin(seconds * 0.061)) + 0.24 * sin(seconds * 0.117 + 2.0)
+	return smoothstep(0.08, 0.92, wave)
+
+
+## Stands for a while after the rain, as long as the sun is up and no new rain comes.
+func _bend_light(delta: float) -> void:
+	rainbow_left = maxf(rainbow_left - delta, 0.0)
+	var wanted: bool = rainbow_left > 0.0 and air.rain < 0.12 and air.overcast < 0.6 and look.daylight > 0.7 and look.stars < 0.05
+	rainbow = move_toward(rainbow, 1.0 if wanted else 0.0, delta / RAINBOW_FADES)
+	if Codex.holds(RAINBOW) != (rainbow > 0.4):
+		Codex.set_state(RAINBOW, rainbow > 0.4)
 
 
 ## Another room begins, with a sky of its own in Progress.
@@ -142,7 +180,8 @@ func moon_age() -> float:
 ## What visitors follow.
 func drift() -> Dictionary:
 	return {"clock": clock, "nights": nights, "sweeps_to": String(_sweeps_to.id) if is_sweeping() else "", "weather": String(weather.id),
-			"pace": _pace(), "snow": snow_cover, "wet": wetness, "leaves": leaf_litter, "indoors": indoor_litter}
+			"pace": _pace(), "snow": snow_cover, "wet": wetness, "leaves": leaf_litter, "indoors": indoor_litter,
+			"ice": ice, "autumn": autumn, "rainbow": rainbow_left}
 
 
 func follow(state: Dictionary) -> void:
@@ -152,6 +191,9 @@ func follow(state: Dictionary) -> void:
 	wetness = state["wet"]
 	leaf_litter = state["leaves"]
 	indoor_litter = state["indoors"]
+	ice = state.get("ice", ice)
+	autumn = state.get("autumn", autumn)
+	rainbow_left = state.get("rainbow", rainbow_left)
 	for entry: WeatherData in weathers:
 		if entry.id == state["weather"]:
 			set_weather(entry)
@@ -177,6 +219,10 @@ func _recall() -> void:
 	wetness = float(Progress.recall("wetness", 0.0))
 	leaf_litter = float(Progress.recall("leaf_litter", 0.0))
 	indoor_litter = float(Progress.recall("indoor_litter", leaf_litter))
+	ice = float(Progress.recall("ice", 0.0))
+	autumn = float(Progress.recall("autumn", 0.0))
+	rainbow_left = 0.0
+	rainbow = 0.0
 
 
 func _remember() -> void:
@@ -187,6 +233,8 @@ func _remember() -> void:
 	Progress.remember("wetness", wetness)
 	Progress.remember("leaf_litter", leaf_litter)
 	Progress.remember("indoor_litter", indoor_litter)
+	Progress.remember("ice", ice)
+	Progress.remember("autumn", autumn)
 
 
 ## Lets part of a day slip by at once.
@@ -229,6 +277,8 @@ func set_weather(target: WeatherData) -> void:
 		return
 	_blend(air, air, _air_from, _air_fields, 1.0)
 	_air_mix = 0.0
+	if weather.rain > 0.2 and target.rain < 0.1 and wetness > 0.4 and not Party.is_visiting() and randf() < RAINBOW_CHANCE:
+		rainbow_left = RAINBOW_SECONDS
 	weather = target
 	Events.weather_changed.emit(weather)
 
@@ -263,16 +313,20 @@ func _update_phase() -> void:
 
 ## Snow, puddles and leaves build up and go away slowly.
 func _settle(delta: float) -> void:
-	snow_cover = _drift(snow_cover, air.snow > 0.2, delta, SETTLE_SECONDS / maxf(air.snow, 0.2))
+	snow_cover = _drift(snow_cover, air.snow > 0.2, delta, SETTLE_SECONDS / maxf(air.snow, 0.2), THAW_SECONDS)
+	ice = _drift(ice, air.snow > 0.2 and snow_cover > 0.35, delta, ICE_SECONDS, DRIP_SECONDS)
+	autumn = _drift(autumn, air.leaves > 0.2, delta, TURN_SECONDS, GREEN_SECONDS)
 	wetness = _drift(wetness, air.rain > 0.2, delta, SETTLE_SECONDS * 0.2)
 	leaf_litter = _drift(leaf_litter, air.leaves > 0.2, delta, SETTLE_SECONDS)
 	indoor_litter = _drift(indoor_litter, air.leaves > 0.2 and Wind.sealed < 0.5, delta, SETTLE_SECONDS)
 	RenderingServer.global_shader_parameter_set(&"snow_cover", snow_cover)
 	RenderingServer.global_shader_parameter_set(&"wetness", wetness)
+	RenderingServer.global_shader_parameter_set(&"autumn", autumn)
+	RenderingServer.global_shader_parameter_set(&"rain_now", minf(seen_air.rain * lerpf(0.7, 1.15, gust), 1.0))
 
 
-func _drift(value: float, building: bool, delta: float, build_seconds: float) -> float:
-	return move_toward(value, 1.0 if building else 0.0, delta / (build_seconds if building else MELT_SECONDS))
+func _drift(value: float, building: bool, delta: float, build_seconds: float, fade_seconds: float = MELT_SECONDS) -> float:
+	return move_toward(value, 1.0 if building else 0.0, delta / (build_seconds if building else fade_seconds))
 
 
 ## Names of a resource's numbers and colors, which are the parts that can blend.

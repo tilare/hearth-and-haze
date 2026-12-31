@@ -2,6 +2,8 @@
 /// Red: meters from the edge of whatever is trodden, green: from the water's edge, blue: woods, alpha: bare earth.
 /// Written by dev/props36/ground.py.
 global uniform sampler2D land_paint : filter_linear, repeat_disable;
+/// How far the woods have turned, set by Climate.
+global uniform float autumn;
 uniform vec3 grass : source_color = vec3(0.25, 0.38, 0.17);
 uniform vec3 grass_light : source_color = vec3(0.41, 0.50, 0.20);
 uniform vec3 grass_dry : source_color = vec3(0.60, 0.52, 0.25);
@@ -18,6 +20,12 @@ float ground_dots(vec2 p) {
 	vec3 lot = vec3(trip_hash(vec3(at, 1.0)), trip_hash(vec3(at, 2.0)), trip_hash(vec3(at, 3.0)));
 	float size = 0.13 + 0.14 * lot.z;
 	return smoothstep(size, size * 0.6, distance(fract(p), 0.3 + 0.4 * lot.xy)) * step(0.35, lot.z);
+}
+
+/// Where water stands in the ruts of the roads.
+float ground_puddles(vec3 p) {
+	float edge = texture(land_paint, land_uv(p)).r * 10.0 - 2.0 + (trip_noise(vec3(p.xz * 0.33, 3.0)) - 0.5) * 1.1;
+	return smoothstep(0.75, 0.25, abs(edge + 0.85)) * smoothstep(0.46, 0.60, trip_noise(vec3(p.xz * 0.27, 21.0)));
 }
 
 /// How much of the snow stays lying: less where people walk.
@@ -55,6 +63,11 @@ vec3 ground_color(vec3 p, float up, float pixel) {
 	// Under the trees it is dark, with needles.
 	float wood = smoothstep(0.18, 0.85, map.b + (tufts - 0.5) * 0.35);
 	color = mix(color, mix(moss, needles, smoothstep(0.35, 0.65, patches * 0.6 + tufts * 0.4)) * (0.80 + 0.40 * fine), wood * 0.85);
+	if (autumn > 0.0) {
+		// Fallen leaves, most of them under the trees.
+		float fallen = smoothstep(0.42, 0.66, fine * 0.5 + tufts * 0.5) * (wood * 0.75 + 0.16 * smoothstep(0.5, 0.75, patches));
+		color = mix(color, mix(vec3(0.52, 0.20, 0.06), vec3(0.62, 0.38, 0.09), blades), fallen * autumn * 0.80);
+	}
 	// Steep banks show the earth.
 	color = mix(color, earth * (0.75 + 0.5 * strokes), smoothstep(0.80, 0.66, up + (tufts - 0.5) * 0.10));
 

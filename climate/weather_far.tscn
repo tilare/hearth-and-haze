@@ -1,0 +1,141 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://climate/weather_far.gd" id="script"]
+[ext_resource type="Shader" path="res://climate/veil.gdshader" id="veil"]
+[ext_resource type="Shader" path="res://climate/fog_sea.gdshader" id="sea"]
+[ext_resource type="Shader" path="res://climate/rainbow.gdshader" id="bow"]
+[ext_resource type="Shader" path="res://climate/valley_leaves.gdshader" id="torn"]
+[ext_resource type="Texture2D" path="res://climate/weather_noise.tres" id="noise"]
+
+[sub_resource type="ShaderMaterial" id="veil_look"]
+render_priority = -1
+shader = ExtResource("veil")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="CylinderMesh" id="ring_1"]
+top_radius = 62.0
+bottom_radius = 62.0
+height = 200.0
+radial_segments = 64
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="ring_2"]
+top_radius = 130.0
+bottom_radius = 130.0
+height = 200.0
+radial_segments = 64
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="ring_3"]
+top_radius = 260.0
+bottom_radius = 260.0
+height = 200.0
+radial_segments = 64
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="sea_look"]
+render_priority = -3
+shader = ExtResource("sea")
+shader_parameter/noise = ExtResource("noise")
+
+[sub_resource type="PlaneMesh" id="sea_mesh"]
+size = Vector2(2400, 2400)
+subdivide_width = 180
+subdivide_depth = 180
+
+[sub_resource type="ShaderMaterial" id="bow_look"]
+render_priority = -2
+shader = ExtResource("bow")
+
+[sub_resource type="QuadMesh" id="bow_mesh"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="torn_look"]
+shader = ExtResource("torn")
+
+[sub_resource type="QuadMesh" id="torn_mesh"]
+size = Vector2(1, 1)
+
+[sub_resource type="Curve" id="torn_curve"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="torn_fade"]
+curve = SubResource("torn_curve")
+
+[sub_resource type="ParticleProcessMaterial" id="torn_flight"]
+emission_shape = 4
+direction = Vector3(0.92, 0.32, -0.26)
+spread = 16.0
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -0.55, 0)
+alpha_curve = SubResource("torn_fade")
+turbulence_enabled = true
+turbulence_noise_strength = 3.0
+turbulence_noise_scale = 6.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.10
+
+[node name="WeatherFar" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Veils" type="Node3D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Veil1" type="MeshInstance3D" parent="Veils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+material_override = SubResource("veil_look")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ring_1")
+
+[node name="Veil2" type="MeshInstance3D" parent="Veils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+material_override = SubResource("veil_look")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ring_2")
+
+[node name="Veil3" type="MeshInstance3D" parent="Veils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+material_override = SubResource("veil_look")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("ring_3")
+
+[node name="FogSea" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48.5, 0)
+visible = false
+material_override = SubResource("sea_look")
+cast_shadow = 0
+gi_mode = 0
+extra_cull_margin = 20.0
+mesh = SubResource("sea_mesh")
+
+[node name="Rainbow" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("bow_look")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("bow_mesh")
+
+[node name="ValleyLeaves" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("torn_look")
+cast_shadow = 0
+emitting = false
+amount = 1500
+lifetime = 8.0
+visibility_aabb = AABB(-400, -80, -400, 800, 160, 800)
+process_material = SubResource("torn_flight")
+draw_pass_1 = SubResource("torn_mesh")

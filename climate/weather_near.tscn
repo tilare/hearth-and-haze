@@ -1,0 +1,95 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://climate/weather_near.gd" id="script"]
+[ext_resource type="Shader" path="res://climate/splash.gdshader" id="splash"]
+[ext_resource type="Shader" path="res://climate/snow_cushion.gdshader" id="cushion"]
+[ext_resource type="Shader" path="res://climate/icicle.gdshader" id="icicle"]
+[ext_resource type="Shader" path="res://climate/glitter.gdshader" id="glitter"]
+[ext_resource type="Texture2D" path="res://assets/weather/splash_points.res" id="points"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/snow_rails.res" id="rails"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/snow_roof.res" id="roof"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/icicles.res" id="icicles"]
+
+[sub_resource type="ShaderMaterial" id="splash_look"]
+shader = ExtResource("splash")
+
+[sub_resource type="ParticleProcessMaterial" id="splash_flight"]
+emission_shape = 4
+emission_point_texture = ExtResource("points")
+emission_point_count = 2048
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="rail_look"]
+shader = ExtResource("cushion")
+
+[sub_resource type="ShaderMaterial" id="roof_look"]
+shader = ExtResource("cushion")
+
+[sub_resource type="ShaderMaterial" id="icicle_look"]
+shader = ExtResource("icicle")
+
+[sub_resource type="ShaderMaterial" id="glitter_look"]
+shader = ExtResource("glitter")
+shader_parameter/around = Vector3(18, 8, 18)
+
+[sub_resource type="ParticleProcessMaterial" id="glitter_flight"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 4, 9)
+direction = Vector3(0.3, -1, 0)
+spread = 25.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.14
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="glitter_mesh"]
+size = Vector2(1, 1)
+
+[node name="WeatherNear" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Splashes" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("splash_look")
+cast_shadow = 0
+emitting = false
+amount = 900
+lifetime = 0.42
+visibility_aabb = AABB(-8, -0.5, -11, 16, 3, 9)
+process_material = SubResource("splash_flight")
+
+[node name="SnowRails" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("rail_look")
+cast_shadow = 0
+mesh = ExtResource("rails")
+
+[node name="SnowRoof" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+layers = 4
+material_override = SubResource("roof_look")
+cast_shadow = 0
+mesh = ExtResource("roof")
+
+[node name="Icicles" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+layers = 4
+material_override = SubResource("icicle_look")
+cast_shadow = 0
+mesh = ExtResource("icicles")
+
+[node name="DiamondDust" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("glitter_look")
+cast_shadow = 0
+emitting = false
+amount = 1400
+lifetime = 9.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("glitter_flight")
+draw_pass_1 = SubResource("glitter_mesh")

@@ -63,6 +63,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/52_website.md` | The website, a public repository of its own |
 | `technical/54_valley.md` | Shape, color, shadows and water of the land outside, where roads and farms run. **Anything placed in the valley** |
 | `technical/55_villagers.md` | People and animals of the valley, their days and ways. **After moving anything in the village** |
+| `technical/56_weather_outside.md` | How rain, snow, autumn wind and mist look; rainbow, icicles, whirl of leaves. **After changing the shape of balcony, terrace or their roof** |
 | `technical/53_dev_tools.md` | Dev tools that serve several topics, all old build steps |
 
 ## Rules that reach across everything

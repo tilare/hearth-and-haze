@@ -39,6 +39,7 @@ extends Node
 ## States: fire_lit, fire_out, seated, seated:<seat>, music, record:<file>, time:<id>,
 ##   weather:<id>, buzz:beer, buzz:joint, tripping, tripping:<id>, small (by the odd mushroom of Wisecaps), plant_in_bloom, raven_coming (on its way in), raven_here,
 ##   tea:<leaf>, kettle_on, lantern (magic lantern lit), picture (video playing), ward (across the arch), tub_dome, swimwear,
+##   rainbow (one stands over the valley, see 56 in TECHNICAL.md),
 ##   moon:harvest, moon:eclipse, moon:blue, moon:thin (it is up and looks like that, see climate/moon.gd),
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, club_song (somebody's, heard in there), found:<progress id>. Props set their own states with set_state().
 

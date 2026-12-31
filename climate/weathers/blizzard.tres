@@ -16,6 +16,7 @@ fog_density = 0.97
 fog_on_sky = 0.85
 wind = 5.0
 snow = 1.0
+whiteout = 1.0
 cold = 1.0
 wind_sound = 1.0
 wildlife = 0.0

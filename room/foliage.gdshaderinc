@@ -2,8 +2,14 @@
 // Paint of the mesh (dev/props36/trees.py): red how light it is, green what it is (0 bark, .5 fruit, 1 leaf), blue
 // how near the tip. What makes each one different (dev/props36/forest.py): x warm or cool, y how golden, z its own
 // moment in the wind, w light or dark.
-/// How far the wind has traveled (x, y), and how strong it is. Set by room/valley.gd.
+/// How far the wind has traveled (x, y), how strong it is, and how brightly its gusts show. Set by room/valley.gd.
 global uniform vec4 land_wind;
+/// How far the woods have turned, set by Climate.
+global uniform float autumn;
+/// Whether this kind loses its green, and for which two colors.
+uniform float turns = 0.0;
+uniform vec3 autumn_one : source_color = vec3(0.86, 0.50, 0.12);
+uniform vec3 autumn_two : source_color = vec3(0.74, 0.24, 0.10);
 uniform vec3 leaf_deep : source_color = vec3(0.10, 0.20, 0.14);
 uniform vec3 leaf : source_color = vec3(0.22, 0.36, 0.17);
 uniform vec3 leaf_light : source_color = vec3(0.50, 0.58, 0.24);
@@ -60,6 +66,13 @@ vec3 foliage_color(vec3 p, vec3 paint, vec4 lot, float high, float gust, float p
 	float turned = smoothstep(0.25, 0.85, lot.y * 1.25 + (patches - 0.5) * 0.5 + paint.b * 0.12 - 0.10);
 	color = mix(color, leaf_gold * (0.42 + 0.68 * light), turned * step(0.02, lot.y) * 0.85);
 	color *= mix(vec3(0.90, 0.99, 1.08), vec3(1.12, 1.02, 0.82), lot.x);
+	if (autumn * turns > 0.0) {
+		// One tree after another, each from its tips inward.
+		float mine = smoothstep(lot.z * 0.55, lot.z * 0.55 + 0.45, autumn + (patches - 0.5) * 0.25 * (1.0 - autumn) + paint.b * 0.10 * autumn);
+		vec3 dress = mix(autumn_one, autumn_two, smoothstep(0.30, 0.70, fract(lot.z * 7.3 + lot.x * 3.1) * 0.8 + patches * 0.2));
+		color = mix(color, dress * (0.34 + 0.86 * clamp(lit, 0.0, 1.2)), mine * turns * 0.94);
+	}
+	color *= 1.0 + gust * land_wind.w * 0.42;
 	vec3 wood = mix(bark_color, bark_marks, smoothstep(0.52, 0.72, trip_noise(vec3(p.x * 2.0, high * 3.1, p.z * 2.0)))) * (0.45 + 0.75 * light);
 	vec3 other = mix(wood, fruit_color * light * (1.02 + 0.36 * lot.w + gust * land_wind.z * (sheen - 0.07)), step(0.3, paint.g));
 	return mix(other, color, is_leaf);

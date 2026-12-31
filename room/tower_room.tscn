@@ -83,6 +83,8 @@
 [ext_resource type="Material" path="res://materials/glass.tres" id="8_qnil1"]
 [ext_resource type="Shader" path="res://materials/frost.gdshader" id="9_38gr4"]
 [ext_resource type="Script" path="res://room/window_frost.gd" id="10_qaqvu"]
+[ext_resource type="Texture2D" path="res://assets/weather/frost_ferns.res" id="frost_ferns"]
+[ext_resource type="Script" path="res://room/window_leaves.gd" id="window_leaves"]
 [ext_resource type="Shader" path="res://room/window_drops.gdshader" id="11_v6m38"]
 [ext_resource type="Material" path="res://materials/leather.tres" id="12_cpqg3"]
 [ext_resource type="Script" path="res://room/window_drops.gd" id="12_qnil1"]
@@ -137,7 +139,7 @@ render_priority = 0
 shader = ExtResource("9_38gr4")
 shader_parameter/frost = 0.0
 shader_parameter/size = Vector2(1.5, 1.7)
-shader_parameter/bar = 0.382
+shader_parameter/ferns = ExtResource("frost_ferns")
 
 [sub_resource type="QuadMesh" id="QuadMesh_jo22s"]
 size = Vector2(1.5, 1.7)
@@ -660,6 +662,9 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_ymb8j")
 script = ExtResource("12_qnil1")
 
+[node name="Leaves" type="Node3D" parent="Window"]
+script = ExtResource("window_leaves")
+
 [node name="Window2" type="Node3D" parent="."]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 3.9597979, 1.95, -3.9597979)
 
@@ -695,6 +700,9 @@ material_override = SubResource("ShaderMaterial_w2vgr")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_ymb8j")
 script = ExtResource("12_qnil1")
+
+[node name="Leaves" type="Node3D" parent="Window2"]
+script = ExtResource("window_leaves")
 
 [node name="WallStones" type="Node3D" parent="."]
 

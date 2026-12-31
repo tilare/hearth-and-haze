@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 	falls.set_shader_parameter("sky_color", water.get_shader_parameter("sky_color"))
 	falls.set_shader_parameter("seconds", _time)
 	falls.set_shader_parameter("rainbow", _rainbow() * air.sunlight)
-	peak_clouds.set_shader_parameter("amount", clampf(0.55 + 0.40 * look.valley_mist + 0.45 * air.overcast + 0.25 * air.clouds, 0.0, 1.0))
+	peak_clouds.set_shader_parameter("amount", clampf(0.55 + 0.40 * look.valley_mist + 0.45 * air.overcast + 0.25 * air.clouds, 0.0, 1.0) * (1.0 - air.whiteout))
 	peak_clouds.set_shader_parameter("lit_color", look.cloud_color.lerp(look.sun_color, 0.25 * air.sunlight * (1.0 - look.stars)) * (1.0 - 0.35 * air.overcast))
 	peak_clouds.set_shader_parameter("shade_color", look.cloud_color.lerp(look.horizon_color, 0.55) * (0.78 - 0.25 * air.overcast))
 	peak_clouds.set_shader_parameter("seconds", _time * clampf(air.wind, 0.5, 3.0))
@@ -105,7 +105,7 @@ func _sail(delta: float, look: TimePhase, air: WeatherData) -> void:
 ## Gusts run over the woods, and trees and shrubs bend to them.
 func _blow(delta: float, air: WeatherData) -> void:
 	_blown += WIND_WAY * GUST_SPEED * lerpf(0.6, 1.0, minf(air.wind, 2.0) * 0.5) * delta
-	RenderingServer.global_shader_parameter_set(&"land_wind", Vector4(_blown.x, _blown.y, minf(air.wind, MOST_WIND), 0.0))
+	RenderingServer.global_shader_parameter_set(&"land_wind", Vector4(_blown.x, _blown.y, minf(air.wind, MOST_WIND), air.leaves))
 
 
 ## How high the balloon would like to be, from 0 to 1.

@@ -5,7 +5,15 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_oak.res" id="made_litter_oak"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/litter_birch.res" id="made_litter_birch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_bird.res" id="made_valley_bird"]
-[ext_resource type="Shader" path="res://climate/precipitation.gdshader" id="90_fall"]
+[ext_resource type="Shader" path="res://climate/rain.gdshader" id="rain_shader"]
+[ext_resource type="Shader" path="res://climate/snow.gdshader" id="snow_shader"]
+[ext_resource type="Shader" path="res://climate/leaf.gdshader" id="leaf_shader"]
+[ext_resource type="PackedScene" path="res://climate/weather_near.tscn" id="weather_near"]
+[ext_resource type="PackedScene" path="res://climate/weather_far.tscn" id="weather_far"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/leaf_maple.res" id="leaf_maple"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/leaf_oak.res" id="leaf_oak"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/leaf_beech.res" id="leaf_beech"]
+[ext_resource type="ArrayMesh" path="res://assets/weather/leaf_birch.res" id="leaf_birch"]
 [ext_resource type="Shader" path="res://climate/drifting.gdshader" id="91_drift"]
 [ext_resource type="Script" path="res://climate/weather_effects.gd" id="1_es3gk"]
 [ext_resource type="Shader" path="res://climate/bird.gdshader" id="2_sa6xr"]
@@ -40,15 +48,15 @@ scale_max = 1.2
 scale_curve = SubResource("CurveTexture_xl5ac")
 
 [sub_resource type="ShaderMaterial" id="StandardMaterial3D_ynem4"]
-shader = ExtResource("90_fall")
+shader = ExtResource("rain_shader")
 shader_parameter/around = Vector3(34, 18, 34)
-shader_parameter/tint = Color(0.72, 0.8, 0.95, 0.3)
-shader_parameter/fade_near = 1.5
-shader_parameter/fade_far = 5.0
+shader_parameter/tint = Color(0.72, 0.8, 0.95, 0.5)
+shader_parameter/fade_near = 0.7
+shader_parameter/fade_far = 3.2
 
-[sub_resource type="BoxMesh" id="BoxMesh_5uh1v"]
+[sub_resource type="QuadMesh" id="BoxMesh_5uh1v"]
 material = SubResource("StandardMaterial3D_ynem4")
-size = Vector3(0.007, 0.42, 0.007)
+size = Vector2(1, 1)
 
 [sub_resource type="Curve" id="Curve_mle5n"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -75,18 +83,15 @@ turbulence_influence_min = 0.05
 turbulence_influence_max = 0.12
 
 [sub_resource type="ShaderMaterial" id="StandardMaterial3D_g2xyr"]
-shader = ExtResource("90_fall")
+shader = ExtResource("snow_shader")
 shader_parameter/around = Vector3(14, 9, 14)
-shader_parameter/tint = Color(0.93, 0.95, 1, 0.98)
 shader_parameter/fade_near = 0.5
-shader_parameter/fade_far = 1.8
+shader_parameter/fade_far = 1.6
+shader_parameter/sizes = Vector2(0.024, 0.062)
 
-[sub_resource type="SphereMesh" id="SphereMesh_7ecwh"]
+[sub_resource type="QuadMesh" id="SphereMesh_7ecwh"]
 material = SubResource("StandardMaterial3D_g2xyr")
-radius = 0.016
-height = 0.032
-radial_segments = 5
-rings = 3
+size = Vector2(1, 1)
 
 [sub_resource type="Curve" id="Curve_6ihvw"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -113,26 +118,15 @@ turbulence_influence_min = 0.05
 turbulence_influence_max = 0.12
 
 [sub_resource type="ShaderMaterial" id="StandardMaterial3D_n12qo"]
-shader = ExtResource("90_fall")
+shader = ExtResource("snow_shader")
 shader_parameter/around = Vector3(44, 24, 44)
-shader_parameter/tint = Color(0.9, 0.93, 1, 1)
-shader_parameter/fade_near = 0.5
-shader_parameter/fade_far = 1.8
+shader_parameter/fade_near = 4.0
+shader_parameter/fade_far = 8.0
+shader_parameter/sizes = Vector2(0.06, 0.13)
 
-[sub_resource type="SphereMesh" id="SphereMesh_wv4vi"]
+[sub_resource type="QuadMesh" id="SphereMesh_wv4vi"]
 material = SubResource("StandardMaterial3D_n12qo")
-radius = 0.035
-height = 0.07
-radial_segments = 5
-rings = 3
-
-[sub_resource type="Gradient" id="Gradient_cc0y6"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.33, 0.66)
-colors = PackedColorArray(0.8509804, 0.46666667, 0.16862746, 1, 0.6901961, 0.2627451, 0.18039216, 1, 0.8784314, 0.65882355, 0.22745098, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_iljw3"]
-gradient = SubResource("Gradient_cc0y6")
+size = Vector2(1, 1)
 
 [sub_resource type="Curve" id="Curve_dyc8k"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -156,37 +150,21 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.7
 scale_max = 1.2
 scale_curve = SubResource("CurveTexture_jepwv")
-color_initial_ramp = SubResource("GradientTexture1D_iljw3")
 turbulence_enabled = true
 turbulence_noise_strength = 2.0
 turbulence_noise_scale = 3.0
 turbulence_influence_min = 0.05
 turbulence_influence_max = 0.2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcjep"]
-cull_mode = 2
-vertex_color_use_as_albedo = true
-metallic_specular = 0.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_ijl11"]
-material = SubResource("StandardMaterial3D_lcjep")
-size = Vector2(0.1, 0.065)
-
 [sub_resource type="ShaderMaterial" id="Drift_leaf"]
-shader = ExtResource("91_drift")
+shader = ExtResource("leaf_shader")
 shader_parameter/around = Vector3(28, 12, 28)
 
-[sub_resource type="QuadMesh" id="QuadMesh_drift"]
-material = SubResource("Drift_leaf")
-size = Vector2(0.1, 0.065)
-
-[sub_resource type="Gradient" id="Gradient_fop75"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.33, 0.66)
-colors = PackedColorArray(0.8509804, 0.46666667, 0.16862746, 1, 0.6901961, 0.2627451, 0.18039216, 1, 0.8784314, 0.65882355, 0.22745098, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ffjcy"]
-gradient = SubResource("Gradient_fop75")
+[sub_resource type="ShaderMaterial" id="Drift_leaf_inside"]
+shader = ExtResource("leaf_shader")
+shader_parameter/around = Vector3(0, 0, 0)
+shader_parameter/size = 1.0
+shader_parameter/indoors = 1.0
 
 [sub_resource type="Curve" id="Curve_6htek"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -210,7 +188,6 @@ gravity = Vector3(0, -0.16, 0)
 scale_min = 0.7
 scale_max = 1.2
 scale_curve = SubResource("CurveTexture_qmaue")
-color_initial_ramp = SubResource("GradientTexture1D_ffjcy")
 turbulence_enabled = true
 turbulence_noise_strength = 1.2
 turbulence_noise_scale = 3.0
@@ -300,16 +277,17 @@ scale_min = 0.7
 scale_max = 1.2
 scale_curve = SubResource("CurveTexture_4pefg")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7pm5"]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.78, 0.86, 0.98, 0.55)
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_y7pm5"]
+shader = ExtResource("rain_shader")
+shader_parameter/tint = Color(0.78, 0.86, 0.98, 0.7)
+shader_parameter/fade_near = 0.6
+shader_parameter/fade_far = 2.0
+shader_parameter/drop = Vector2(0.006, 0.12)
+shader_parameter/from_roof = 1.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_u14g1"]
+[sub_resource type="QuadMesh" id="BoxMesh_u14g1"]
 material = SubResource("StandardMaterial3D_y7pm5")
-size = Vector3(0.01, 0.1, 0.01)
+size = Vector2(1, 1)
 
 [node name="WeatherEffects" type="Node3D" unique_id=1661701058]
 script = ExtResource("1_es3gk")
@@ -319,7 +297,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 cast_shadow = 0
 emitting = false
-amount = 9000
+amount = 13000
 lifetime = 0.85
 visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
 transform_align = 2
@@ -331,7 +309,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 cast_shadow = 0
 emitting = false
-amount = 4200
+amount = 5200
 lifetime = 3.0
 visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
 process_material = SubResource("ParticleProcessMaterial_cj5fi")
@@ -342,7 +320,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 cast_shadow = 0
 emitting = false
-amount = 9300
+amount = 12000
 lifetime = 4.0
 visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
 process_material = SubResource("ParticleProcessMaterial_h0hfg")
@@ -353,11 +331,48 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 cast_shadow = 0
 emitting = false
-amount = 500
+amount = 230
 lifetime = 6.0
 visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
 process_material = SubResource("ParticleProcessMaterial_7f5wv")
-draw_pass_1 = SubResource("QuadMesh_drift")
+material_override = SubResource("Drift_leaf")
+draw_pass_1 = ExtResource("leaf_maple")
+
+[node name="LeavesOak" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 230
+lifetime = 6.0
+preprocess = 1.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_7f5wv")
+material_override = SubResource("Drift_leaf")
+draw_pass_1 = ExtResource("leaf_oak")
+
+[node name="LeavesBeech" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 230
+lifetime = 6.0
+preprocess = 2.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_7f5wv")
+material_override = SubResource("Drift_leaf")
+draw_pass_1 = ExtResource("leaf_beech")
+
+[node name="LeavesBirch" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 230
+lifetime = 6.0
+preprocess = 3.0
+visibility_aabb = AABB(-80, -60, -80, 160, 120, 160)
+process_material = SubResource("ParticleProcessMaterial_7f5wv")
+material_override = SubResource("Drift_leaf")
+draw_pass_1 = ExtResource("leaf_birch")
 
 [node name="LeavesInside" type="GPUParticles3D" parent="." unique_id=1079152603]
 unique_name_in_owner = true
@@ -368,7 +383,8 @@ amount = 9
 lifetime = 4.5
 visibility_aabb = AABB(-12.9, -12.7, -12.15, 25.8, 25.4, 24.3)
 process_material = SubResource("ParticleProcessMaterial_c40db")
-draw_pass_1 = SubResource("QuadMesh_ijl11")
+material_override = SubResource("Drift_leaf_inside")
+draw_pass_1 = ExtResource("leaf_birch")
 
 [node name="Fireflies" type="GPUParticles3D" parent="." unique_id=663563613]
 unique_name_in_owner = true
@@ -699,3 +715,7 @@ unique_name_in_owner = true
 stream = ExtResource("meteor_snd")
 volume_db = -13.0
 bus = &"Outside"
+
+[node name="WeatherNear" parent="." instance=ExtResource("weather_near")]
+
+[node name="WeatherFar" parent="." instance=ExtResource("weather_far")]

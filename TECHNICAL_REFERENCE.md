@@ -117,7 +117,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 
 | Script | Keys |
 |---|---|
-| climate/climate.gd | `clock`, `nights`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
+| climate/climate.gd | `clock`, `nights`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter`, `ice`, `autumn` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
 | props/apothecary_table.gd | `ash`, `tankard_fill`, `joint_left` |
@@ -549,10 +549,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `club_fizzer.tres` | title: Fizzwick; 20 lines; topics: bliss, chat, idle |
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
-| `raven.tres` | title: Raven; 73 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 74 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 108 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, koi_undone, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
-| `skull.tres` | title: Skull; 153 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 114 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 154 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 115 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
@@ -585,10 +585,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `blizzard.tres` | title: Blizzard; order: 4; overcast: 1.0; wind: 5.0; snow: 1.0; cold: 1.0; fog_density: 0.97; fog_on_sky: 0.85 |
 | `clear.tres` | title: Clear |
 | `meteor_shower.tres` | title: Meteor Shower; order: 8; night_only: true; wind: 0.6 |
-| `mist.tres` | title: Mist; order: 5; overcast: 0.35; wind: 0.4; fog_density: 0.95; fog_on_sky: 0.75 |
-| `rain.tres` | title: Rain; order: 1; overcast: 0.9; wind: 1.3; rain: 0.6; fog_density: 0.45; fog_on_sky: 0.15 |
+| `mist.tres` | title: Mist; order: 5; overcast: 0.12; wind: 0.4; fog_density: 0.3; fog_on_sky: 0.05 |
+| `rain.tres` | title: Rain; order: 1; overcast: 0.9; wind: 1.3; rain: 0.5; fog_density: 0.45; fog_on_sky: 0.15 |
 | `snowfall.tres` | title: Snowfall; order: 3; overcast: 0.75; wind: 0.5; snow: 0.55; cold: 0.6; fog_density: 0.6; fog_on_sky: 0.3 |
-| `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.4; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
+| `thunderstorm.tres` | title: Thunderstorm; order: 2; overcast: 1.0; wind: 2.8; rain: 1.0; lightning: 1.0; fog_density: 0.55; fog_on_sky: 0.25 |
 
 ### `codex/entries/` (108)
 
@@ -1122,9 +1122,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `PUFFS = 26`, `DRIFT = 0.85`
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
-- Methods: `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
-- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
-- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
+- Methods: `gust_at(seconds: float) -> float`, `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
+- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
+- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
 
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
 - Methods: `is_free() -> bool`, `launch(shape: Shape, first: Color, second: Color, from: Vector3, scale_: float, late: float) -> void`, `advance(delta: float, wind: Vector3) -> bool`, `put_out() -> void`, `throws(shape: Shape) -> PackedVector3Array`
@@ -1150,11 +1150,18 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `id: StringName`, `title: String`, `center: float`, `top_color: Color`, `horizon_color: Color`, `ground_color: Color`, `ground_horizon_color: Color`, `cloud_color: Color = Color.WHITE`, `stars: float = 0.0`, `sun_color: Color = Color.WHITE`, `sun_energy: float = 2.0`, `ambient_color: Color`, `ambient_energy: float = 0.9`, `fog_color: Color`, `haze: float = 0.014`, `village_lights: float = 0.0`, `daylight: float = 0.6`, `candles: float = 1.0`, `valley_mist: float = 0.0`, `birds: float = 0.0`, `crickets: float = 0.0`, `fireflies: float = 0.0`
 
 **`weather_data.gd`** WeatherData < Resource: One kind of weather, on top of any time of day. Climate blends between them.
-- Exports: `id: StringName`, `title: String`, `order: int`, `remark: String`, `sand_color: Color = Color.WHITE`, `night_only: bool = false`, `overcast: float = 0.0`, `clouds: float = 0.25`, `aurora: float = 0.0`, `meteors: float = 0.0`, `sunlight: float = 1.0`, `ambient: float = 1.0`, `fog_density: float = 0.18`, `fog_on_sky: float = 0.0`, `wind: float = 1.0`, `rain: float = 0.0`, `snow: float = 0.0`, `leaves: float = 0.0`, `lightning: float = 0.0`, `cold: float = 0.0`, `rain_sound: float = 0.0`, `storm_sound: float = 0.0`, `wind_sound: float = 0.12`, `wildlife: float = 1.0`
+- Exports: `id: StringName`, `title: String`, `order: int`, `remark: String`, `sand_color: Color = Color.WHITE`, `night_only: bool = false`, `overcast: float = 0.0`, `clouds: float = 0.25`, `aurora: float = 0.0`, `meteors: float = 0.0`, `sunlight: float = 1.0`, `ambient: float = 1.0`, `fog_density: float = 0.18`, `fog_on_sky: float = 0.0`, `fog_sea: float = 0.0`, `wind: float = 1.0`, `rain: float = 0.0`, `snow: float = 0.0`, `leaves: float = 0.0`, `whiteout: float = 0.0`, `lightning: float = 0.0`, `cold: float = 0.0`, `rain_sound: float = 0.0`, `storm_sound: float = 0.0`, `wind_sound: float = 0.12`, `wildlife: float = 1.0`
 
-**`weather_effects.gd`** WeatherEffects < Node3D: Rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
-- Methods: `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `strike() -> void`
-- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(150.0, 420.0)`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`
+**`weather_effects.gd`** WeatherEffects < Node3D: What falls and blows around the tower: rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
+- Methods: `light_of_air(look: TimePhase, air: WeatherData) -> Color`, `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `glow() -> void`, `strike() -> void`
+- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(150.0, 420.0)`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`, `GLOW_GAP = Vector2(3.5, 10.0)`, `GLOW_DB = -11.0`
+
+**`weather_far.gd`** WeatherFar < Node3D: Weather out over the valley: curtains of rain, white gusts of a blizzard, the sea of fog on a misty day, leaves that the wind takes from the woods, and the rainbow after the rain.
+- Tuning: `VEIL_SPEED = 7.5`, `RAIN_FALLS = 15.0`, `SEA_LEVEL = -48.5`, `SEA_BREATH = 2.2`, `SEA_SECONDS = 75.0`, `BOW_ANGLES = Vector2(-54.0, 56.0)`, `BOW_DISTANCE = 415.0`, `BOW_HEIGHT = -112.0`, `BOW_SIZE = 335.0`, `MOST_TREES = 2048`, `LEAFY_REACH = Vector2(45.0, 330.0)`
+
+**`weather_near.gd`** WeatherNear < Node3D: Weather where one can touch it: drops that burst on stone, snow that piles up on railings and roof, icicles, diamond dust on a cold morning, and a whirl of leaves on the terrace.
+- Methods: `diamond_dust(air: WeatherData) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `send_whirl() -> void`
+- Tuning: `CALM = Vector2(1.4, 0.7)`, `WHIRL_GAP = Vector2(35.0, 95.0)`, `WHIRL_SECONDS = 10.0`, `WHIRL_LIES = 5.0`, `WHIRL_LEAVES = 36`, `WHIRL_HIGH = 1.35`, `WHIRL_WAY = 1.72`
 
 ### `codex/`
 
@@ -1976,6 +1983,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `up: bool`, `haze: float`, `haze_color: Color`
 - Tuning: `RADIUS = 1.32`, `RIM = 0.95`, `RIPPLES = 12`, `RIPPLE_SPEED = 0.85`, `SPREAD_SECONDS = 1.5`, `BURST_SECONDS = 0.30`, `THRESHOLD = 0.25`, `RAIN_RATE = 9.0`, `SNOW_RATE = 5.0`, `ARRIVALS = 6`, `ARRIVAL_SECONDS = 9.0`, `MIXING_SECONDS = 14.0`, `THICKENING = 0.045`, `FULL = 0.97`, `CLOUD_FROM = 0.12`, `DRIFT_AGREES = 0.5`, `LAMP = 1.5`, `IDLE_GLOW = 0.3`, `FOCUSED_GLOW = 1.0`
 
+**`tub_leaves.gd`** TubLeaves < Node3D: Fallen leaves that float on the hot tub while the autumn wind blows, turn with the water and give way to whoever is in it.
+- Methods: `drift(delta: float, level: float, stir: float, bodies: Array[Vector2]) -> void`
+- Tuning: `MOST = 7`, `ROOM = 0.98`, `MANNERS = 0.42`
+
 **`wardrobe.gd`** Wardrobe < Node3D: Everything the wizard could wear, worn by nobody in the meantime. Lean in, try things on piece by piece, and click to put on all of them together. All of it is there from the start.
 - Methods: `kept_now() -> Dictionary`, `looked_at() -> WizardClothing`
 - State: `worn: Array[WizardClothing]`, `chosen: PackedInt32Array`, `piece: int`, `swims: bool`
@@ -2019,8 +2030,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
+- Methods: `light_direction() -> Vector3`, `sun_compass() -> float`
 - State: `moon: Moon`
-- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
+- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `LULL = Vector2(520.0, 0.8)`, `WHITEOUT = Vector2(95.0, 0.6)`, `CLOUD_METERS = 420.0`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -2047,12 +2059,17 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `lamps: PackedVector3Array`, `forge: Vector3`
 - Tuning: `LAMP_ENERGY = 1.5`, `LAMP_RANGE = 8.5`, `FIRE_ENERGY = 2.2`, `FIRE_RANGE = 6.0`, `TOO_FAR = 330.0`
 
-**`window_drops.gd`** WindowDrops < MeshInstance3D: Rain on the outside of the glass. Lingers a while after the rain stops.
-- Tuning: `WET_SECONDS = 6.0`, `DRY_SECONDS = 25.0`
+**`window_drops.gd`** WindowDrops < MeshInstance3D: The rain outside, on the glass of a window: as heavy as it falls out there, and pushed the same way by the wind. Lingers a while after the rain stops.
+- Methods: `slant() -> float`
+- Tuning: `WET_SECONDS = 6.0`, `DRY_SECONDS = 25.0`, `LEAN = 0.16`, `MOST_LEAN = 0.5`, `PACE = Vector2(0.55, 1.9)`
 
 **`window_frost.gd`** WindowFrost < MeshInstance3D: Frost creeps over the glass while the fire is out and melts once it is lit. In cold weather some of it stays regardless.
 - State: `frost: float`
 - Tuning: `FREEZE_SECONDS = 55.0`, `MELT_SECONDS = 18.0`, `COLD_FROST = 0.45`
+
+**`window_leaves.gd`** WindowLeaves < Node3D: In the autumn wind a leaf now and then sticks to the outside of the window, trembles there for a while, slides down a little and is blown away.
+- Methods: `stick(index: int) -> void`
+- Tuning: `GAP = Vector2(14.0, 60.0)`, `STAY = Vector2(12.0, 45.0)`, `FLIGHT = 0.55`, `OUTSIDE = -0.022`
 
 ### `smoke/`
 
@@ -2338,9 +2355,20 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `climate/drifting.gdshader` | Leaves on the wind and fireflies: as far as one can see, on every side of the tower. | tint, shine |
 | `climate/firework.gdshader` | One firework: every spark is a ribbon that follows its own way through the air, head first. UV.x runs across a ribbon (-1 to 1), UV.y along it, from its head to where it was a moment ago. CUSTOM0: where the spark is thrown, and what it is (0 a spark, 1 the rocket on its way up). | seconds, climb, ground, spread, life, tail, drag, fall, wind, first, second, last, glitter, energy, thick |
 | `climate/flyer.gdshader` | Something large in the distance. It flies along -Z. Wings are whatever reaches out along X, a tail or cloth whatever trails along +Z. | tint, emission, own_light, flap, beat, shoulder, trail, trail_from, trail_length, see_through |
-| `climate/precipitation.gdshader` | Rain and snow. Nothing falls under the balcony roof or inside the tower: every point checks for itself, so no wind and no low frame rate can carry a drop through. | tint, fade_near, fade_far |
+| `climate/fog_sea.gdshader` | On a misty day fog fills the valley like a sea: long swells and round billows, lit from the side of the sun, out of which hills, towers and treetops rise. | depth_texture, noise, amount, lit, shade, far_color, toward_light, seconds, swell |
+| `climate/glitter.gdshader` | Diamond dust: ice too fine to be seen, except for the moment in which it turns to the light. | tint |
+| `climate/icicle.gdshader` | Icicles under the edge of the balcony roof (dev/props36/tops.py). Red in the paint: how far below its root a point hangs, green its moment, blue the same as a share of the whole. | ice, **wetness** |
+| `climate/leaf.gdshader` | Leaves in the air: they glide on their side, tip over and spin, each in its own time. The models are lighter copies of those that lie on the floor (dev/tops.sh). | size, indoors |
+| `climate/rain.gdshader` | Rain: thin streaks along the way they fall, clear in the middle, that take their light from the sky. Nothing falls under the balcony roof or inside the tower: every point checks for itself. | tint, fade_near, fade_far, drop, from_roof |
+| `climate/rainbow.gdshader` | The rainbow after the rain: a bow before the mountains, with a fainter one around it whose colors are reversed. | amount, light |
 | `climate/sky.gdshader` | Gradient sky with sun and moon, painted clouds, stars, aurora and lightning glow. On Star Tincture the one behind the ceiling comes down over all of it. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame, moon_age |
+| `climate/snow.gdshader` | Snow: every flake has a size and a way to tumble of its own. From close by it is a star with six arms, no two alike, from further away a soft tuft, and a storm draws all of them out into streaks. | tint, fade_near, fade_far, sizes, rush |
+| `climate/snow_cushion.gdshader` | Snow that has piled up on railings, sills and roof. The mesh (dev/props36/tops.py) lies on the stone; red in its paint is how high the snow stands there, green when it comes. | **snow_cover**, there, snow |
+| `climate/splash.gdshader` | Where a drop bursts: a ring that runs out over the stone, and a few beads that jump up from it. One particle is both: the first half of the mesh lies flat, the second faces the eyes. | **tub_dome**, tint |
 | `climate/stardust.gdshader` | What falls on Star Tincture instead of rain: sparks of stars that take their time. On all sides of the tower, like any weather, but not under the dome over the tub. | fade_near, fade_far |
+| `climate/still_leaf.gdshader` | A single leaf that is moved by a script: in the whirl on the terrace, on the hot tub, on a window. | albedo, many |
+| `climate/valley_leaves.gdshader` | Leaves torn off the woods by a gust, larger than life so that one sees them from the tower. They show only where a gust is passing (foliage_gust in room/foliage.gdshaderinc, with the same numbers). | **land_wind**, light |
+| `climate/veil.gdshader` | Curtains of rain, and white gusts of a blizzard, that wander across the valley. Drawn on wide rings around the tower (climate/weather_far.gd), each a different distance away. | noise, color, rain, snow, blown, gust, seconds, slant |
 | `fishing/crab.gdshader` | The hermit crab: legs that walk, feelers that feel, and a hasty retreat into the teacup. It faces -Z and stands on y 0, in meters on the hook. Colors are painted; COLOR.a above .5 is wet, like an eye. | albedo, hips, way_in, narrow |
 | `fishing/fin.gdshader` | Fins: rays with a thin skin between them. COLOR.a says how dense a place is. The globe shows only solid things (props/aquarium_glass.gdshader), so what is thin is left out pixel by pixel, in an even pattern, instead of being blended. | roughness, translucent, glow_energy |
 | `fishing/fish.gdshader` | The skin of a fish. Its colors are painted into the mesh; COLOR.a says more: .5 is plain skin, less shines by itself, more is wet and glossy like an eye. Scales are drawn here, since they are too fine to model. | roughness, sheen, sheen_strength, glow_energy, scale_size, scale_depth, scales_between |
@@ -2370,7 +2398,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `materials/eyelid.gdshader` | The cat's eyelids: one furry shell around each eyeball, with an almond-shaped opening cut into it. To blink, its upper edge slides down to the lower one. |  |
 | `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
 | `materials/foliage.gdshader` | Trees and shrubs of the valley: colors, wind and light come from room/foliage.gdshaderinc. |  |
-| `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, **trip_cosmos**, size, bar |
+| `materials/frost.gdshader` | Frost on the glass: ferns that grow in from the frame, and a thin white film that follows them. | frost, **trip_cosmos**, size, ferns |
 | `materials/ground.gdshader` | The ground of the valley. Its colors come from a map of roads, woods and water: see room/ground.gdshaderinc. |  |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
 | `materials/mountain.gdshader` | The mountains around the valley: see room/mountain.gdshaderinc. |  |
@@ -2469,8 +2497,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `room/land_shadow.gdshader` | For every place of the land, the height up to which it lies in shadow, for room/land.gdshaderinc. Walks from there toward the light and remembers whatever stands up into it. Green is the ground itself, for the mist. | tops, toward, climb, half_width, stride, tallest, with_tower |
 | `room/peak_clouds.gdshader` | Clouds that cling to the highest mountains: sheets before their flanks (dev/props36/range.py) that melt into the rock behind them. Paint: red a lot of its own. Set by room/valley.gd. | amount, lit_color, shade_color, seconds, depth_texture |
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, **land_shadow**, noise |
-| `room/water.gdshader` | River and lake, seen from high above: shallow and clear at the edge, deep in the middle, with the sky on it, long ripples that run along with the stream, foam at the banks and slow glitter. Paint of the mesh (dev/props36/ground.py): red how deep, green how far from the shore, blue and alpha where it runs. | deep, shallow, sky_color, sun_color, glitter, seconds, **snow_cover** |
-| `room/window_drops.gdshader` | Raindrops on the pane: some sit still, some run down and leave a trail. | amount, **trip_cosmos**, size |
+| `room/water.gdshader` | River and lake, seen from high above: shallow and clear at the edge, deep in the middle, with the sky on it, long ripples that run along with the stream, foam at the banks and slow glitter. Paint of the mesh (dev/props36/ground.py): red how deep, green how far from the shore, blue and alpha where it runs. | deep, shallow, sky_color, sun_color, glitter, seconds, **snow_cover**, **rain_now** |
+| `room/window_drops.gdshader` | The rain outside, on the glass: small drops that gather and stay, large ones that run down in stops and starts, pushed aside by the same wind, and leave beads behind. Every drop is a little lens that shows the view upside down. In a storm water runs down the whole pane. | screen, amount, slant, seconds, **trip_cosmos**, size |
 | `smoke/smoke.gdshader` | Smoke with real thickness. The mesh is only a box; every pixel walks through it and adds up the smoke on the way. Puffs and rings are formulas, the other shapes are distance fields baked by dev/smoke.js. Curls bend the space the shape is read from, so a shape grows out of a cloud and comes apart in wisps instead of fading. | **volume_detail**, volume, noise, depth_texture, box_low, box_size, volume_low, volume_size, tint, thickness, glow, dissolve, form, age, seed, bend, motion, curl, fray, softness, detail, cloud_radius, hoop_a, hoop_b |
 | `stars/eyepiece.gdshader` | The inside of a telescope: a round view with a brass rim, and a small mark in the middle. | radius, on_star, stargazing |
 | `stars/star.gdshader` | One star of the dome. INSTANCE_CUSTOM holds its size, twinkle, warmth and highlight. |  |
@@ -2598,4 +2626,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-279 scripts, 167 scenes, 166 shaders, 116 interactables, 361 data files.
+283 scripts, 169 scenes, 177 shaders, 116 interactables, 361 data files.

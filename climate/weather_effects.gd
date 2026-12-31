@@ -1,6 +1,6 @@
 class_name WeatherEffects
 extends Node3D
-## Rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
+## What falls and blows around the tower: rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
 
 const SILENT_DB: float = -60.0
 const FADE_DB: float = 30.0
@@ -16,9 +16,15 @@ const METEOR_GAP: Vector2 = Vector2(11.0, 26.0)
 const METEOR_SECONDS: float = 1.7
 const METEOR_TAIL: float = 0.34
 const METEOR_COLOR: Color = Color(0.72, 1.0, 0.88)
+## Lightning that stays inside the clouds: seconds between two, and how loud its thunder is.
+const GLOW_GAP: Vector2 = Vector2(3.5, 10.0)
+const GLOW_DB: float = -11.0
 
 var _strike_in: float = 5.0
+var _glow_in: float = 3.0
 var _meteor_in: float = 4.0
+## How bright the present lightning is, which lights up the rain, too.
+var _lightning: float = 0.0
 var _flash: Tween
 var _meteor: Tween
 
@@ -27,7 +33,7 @@ var _meteor: Tween
 @onready var _drips: GPUParticles3D = %Drips
 @onready var _snow: GPUParticles3D = %Snow
 @onready var _snow_far: GPUParticles3D = %SnowFar
-@onready var _leaves: GPUParticles3D = %Leaves
+@onready var _leaves: Array[GPUParticles3D] = [%Leaves, $LeavesOak, $LeavesBeech, $LeavesBirch]
 @onready var _leaves_inside: GPUParticles3D = %LeavesInside
 @onready var _fireflies: GPUParticles3D = %Fireflies
 @onready var _flock: Node3D = %Flock
@@ -47,27 +53,34 @@ var _meteor: Tween
 func _ready() -> void:
 	_bolt.hide()
 	_flash_light.hide()
-	var lights: Array[StringName] = [&"strike", &"meteor"]
-	Party.room.share(self, {&"strike": [TYPE_FLOAT, TYPE_VECTOR3], &"meteor": [TYPE_VECTOR3, TYPE_VECTOR3]}, lights)
+	var lights: Array[StringName] = [&"strike", &"glow", &"meteor"]
+	Party.room.share(self, {&"strike": [TYPE_FLOAT, TYPE_VECTOR3], &"glow": [TYPE_FLOAT, TYPE_VECTOR3], &"meteor": [TYPE_VECTOR3, TYPE_VECTOR3]}, lights)
 
 
 func _process(delta: float) -> void:
 	var air: WeatherData = Climate.seen_air
 	var look: TimePhase = Climate.seen_look
-	_fall(_rain, air.rain, Vector3(air.wind * 1.1, -15.0, -air.wind * 0.25))
-	_show_amount(_drips, maxf(air.rain, Climate.wetness * 0.12))
+	# Rain comes in waves.
+	_fall(_rain, air.rain * lerpf(0.62, 1.0, Climate.gust), Vector3(air.wind * 1.1, -15.0, -air.wind * 0.25))
+	var wet: Color = light_of_air(look, air).lerp(Color(1.7, 1.8, 2.2), _lightning * 0.6)
+	_tint(_rain, Color(wet, 0.55))
+	_tint(_drips, Color(wet, 0.75))
+	var thawing: float = Climate.ice * (1.0 - smoothstep(0.0, 0.2, air.snow))
+	_show_amount(_drips, maxf(air.rain, maxf(Climate.wetness * 0.12, thawing * 0.30)))
 	var flurry: Vector3 = Vector3(air.wind * 1.5 - 0.6, -0.9 - air.wind * 0.35, -air.wind * 0.35)
 	_fall(_snow, air.snow, flurry)
 	_fall(_snow_far, air.snow, flurry * 1.4)
-	var flake: Color = look.cloud_color.lerp(Color.WHITE, 0.6)
+	var flake: Color = light_of_air(look, air).lerp(Color(1.12, 1.14, 1.2), 0.8 - 0.55 * look.stars)
 	for flakes: GPUParticles3D in [_snow, _snow_far]:
-		((flakes.draw_pass_1 as PrimitiveMesh).material as ShaderMaterial).set_shader_parameter("tint", flake)
+		_tint(flakes, flake)
+		((flakes.draw_pass_1 as PrimitiveMesh).material as ShaderMaterial).set_shader_parameter("rush", flurry * (1.0 if flakes == _snow else 1.4))
 		# Turbulence slows particles down, so a strong wind has to do without it.
 		var calm: float = clampf(1.0 - air.wind / 3.0, 0.0, 1.0)
 		var process: ParticleProcessMaterial = flakes.process_material as ParticleProcessMaterial
 		process.turbulence_influence_min = 0.05 * calm
 		process.turbulence_influence_max = 0.12 * calm
-	_fall(_leaves, air.leaves, Vector3(air.wind * 1.1, -0.5, -air.wind * 0.2))
+	for leaves: GPUParticles3D in _leaves:
+		_fall(leaves, air.leaves * lerpf(0.45, 1.0, Climate.gust), Vector3(air.wind * 1.1, -0.5, -air.wind * 0.2))
 	_show_amount(_leaves_inside, air.leaves * (1.0 - Wind.sealed))
 	_show_amount(_fireflies, look.fireflies * air.wildlife)
 	_show_settled()
@@ -85,10 +98,25 @@ func _process(delta: float) -> void:
 	if _strike_in <= 0.0 and air.lightning > 0.5:
 		_strike_in = randf_range(STRIKE_GAP.x, STRIKE_GAP.y)
 		strike()
+	_glow_in -= delta * air.lightning
+	if _glow_in <= 0.0 and air.lightning > 0.5:
+		_glow_in = randf_range(GLOW_GAP.x, GLOW_GAP.y)
+		glow()
 	_meteor_in -= delta * air.meteors * look.stars
 	if _meteor_in <= 0.0 and air.meteors > 0.5:
 		_meteor_in = randf_range(METEOR_GAP.x, METEOR_GAP.y)
 		send_meteor()
+
+
+## What rain, snow and haze are lit by: the sky of the hour, darker under clouds.
+static func light_of_air(look: TimePhase, air: WeatherData) -> Color:
+	var dim: float = 1.0 - RoomEnvironment.GLOOM * 0.6 * air.overcast
+	var light: Color = look.cloud_color.lerp(look.horizon_color, 0.3)
+	return Color(light.r * dim, light.g * dim, light.b * dim).lightened(0.10)
+
+
+func _tint(particles: GPUParticles3D, color: Color) -> void:
+	((particles.draw_pass_1 as PrimitiveMesh).material as ShaderMaterial).set_shader_parameter("tint", color)
 
 
 ## Under the dome over the tub, all that falls is on the other side of the haze, which is drawn
@@ -111,6 +139,8 @@ func send_meteor() -> void:
 func perform(action: StringName, args: Array, _mine: bool) -> void:
 	if action == &"meteor":
 		_send_meteor(args[0], args[1])
+	elif action == &"glow":
+		_glow_at(clampf(args[0], 0.0, 1.0), args[1])
 	else:
 		_strike_at(clampf(args[0], BOLT_DISTANCE.x, BOLT_DISTANCE.y), args[1])
 
@@ -134,6 +164,27 @@ func _move_meteor(along: float, from: Vector3, to: Vector3) -> void:
 	_flash_light.light_color = METEOR_COLOR if along < 1.0 else _lightning_color
 	_flash_light.light_energy = light
 	_flash_light.look_at_from_position(head * 30.0, Vector3.ZERO)
+
+
+## Lightning inside the clouds: no bolt, two or three soft swells, and a far rumble.
+func glow() -> void:
+	var direction: Vector3 = Vector3(randf_range(-0.9, 0.9), randf_range(0.18, 0.55), -1.0).normalized()
+	Party.room.ask(self, &"glow", [randf_range(0.35, 0.8), direction])
+
+
+func _glow_at(strength: float, direction: Vector3) -> void:
+	var bright: float = strength * Settings.flashing
+	if bright > 0.0 and not (_flash and _flash.is_running()):
+		_flash_light.look_at_from_position(direction * 30.0 + Vector3.UP * 14.0, Vector3.ZERO)
+		_flash = create_tween()
+		var last: float = 0.0
+		for swell: Vector2 in [Vector2(0.55, 0.16), Vector2(0.22, 0.20), Vector2(1.0, 0.18), Vector2(0.0, 0.9)]:
+			_flash.tween_method(_set_flash.bind(direction, false), last * bright, swell.x * bright, swell.y)
+			last = swell.x
+	await get_tree().create_timer(randf_range(1.8, 3.2), false).timeout
+	_thunder.pitch_scale = randf_range(0.5, 0.68)
+	_thunder.volume_db = GLOW_DB
+	_thunder.play()
 
 
 ## One lightning bolt, then thunder.
@@ -161,10 +212,11 @@ func _strike_at(distance: float, direction: Vector3) -> void:
 	_thunder.play()
 
 
-func _set_flash(amount: float, direction: Vector3) -> void:
+func _set_flash(amount: float, direction: Vector3, has_bolt: bool = true) -> void:
+	_lightning = amount
 	_flash_light.visible = amount > 0.01
-	_flash_light.light_energy = amount * 2.4
-	_bolt.visible = amount > 0.12
+	_flash_light.light_energy = amount * (2.4 if has_bolt else 1.1)
+	_bolt.visible = has_bolt and amount > 0.12
 	_bolt.transparency = 1.0 - clampf(amount * 1.6, 0.0, 1.0)
 	Events.lightning_flashed.emit(direction, amount)
 
@@ -230,9 +282,10 @@ func _show_settled() -> void:
 
 
 func _update_sound(delta: float, air: WeatherData, look: TimePhase) -> void:
-	_fade(_rain_sound, air.rain_sound, delta)
-	_fade(_storm_sound, air.storm_sound, delta)
-	_fade(_wind_sound, air.wind_sound, delta)
+	var wave: float = lerpf(0.78, 1.08, Climate.gust)
+	_fade(_rain_sound, air.rain_sound * wave, delta)
+	_fade(_storm_sound, air.storm_sound * wave, delta)
+	_fade(_wind_sound, air.wind_sound * lerpf(1.0, wave, 0.6), delta)
 	_wind_sound.pitch_scale = lerpf(0.85, 1.2, air.wind_sound)
 	_fade(_bird_sound, look.birds * air.wildlife, delta)
 	_fade(_cricket_sound, look.crickets * air.wildlife, delta)

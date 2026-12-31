@@ -18,11 +18,15 @@ extends Resource
 @export var ambient: float = 1.0
 @export var fog_density: float = 0.18
 @export_range(0.0, 1.0) var fog_on_sky: float = 0.0
+## Fog that fills the valley like a sea, below the tower.
+@export_range(0.0, 1.0) var fog_sea: float = 0.0
 @export_group("Air")
 @export var wind: float = 1.0
 @export_range(0.0, 1.0) var rain: float = 0.0
 @export_range(0.0, 1.0) var snow: float = 0.0
 @export_range(0.0, 1.0) var leaves: float = 0.0
+## How completely its gusts hide the valley.
+@export_range(0.0, 1.0) var whiteout: float = 0.0
 @export_range(0.0, 1.0) var lightning: float = 0.0
 ## Frost on the window even with the fire lit.
 @export_range(0.0, 1.0) var cold: float = 0.0

@@ -220,7 +220,7 @@ func t_egg() -> void:
 	E.fire_changed.emit(false); await secs(1); ok(e.warmth < 1.0, "it cools without the fire"); E.slow_changes_skipped.emit(); ok(e.warmth == 0.0, "slowly"); said.clear(); await secs(5); e.knock(); await secs(3); ok(e.COLD_LINE in said, "and sulks"); E.fire_changed.emit(true); await secs(1); ok(e.warmth > 0.0, "warming again"); Pr.save(); ok(Pr.recall("egg_warmth", -1.0) > 0.0, "remembered")
 func t_passers() -> void:
 	var seen := moments(); var p = main.get_node("PassersBy"); var near := []; E.passer_near.connect(func(k): near.append(str(k))); ok(p.who == &"" and p._next > 60, "nobody at first"); C.sweep_to(C.find_time(&"day")); C.set_weather(C.find_weather(&"clear")); await secs(7); ok(p._willing() == &"dragon", "a dragon by day")
-	var cases := [["night","clear","witch"],["day","mist",""],["day","thunderstorm",""],["day","blizzard",""],["night","rain","witch"]]
+	var cases := [["night","clear","witch"],["day","mist","dragon"],["day","thunderstorm",""],["day","blizzard",""],["night","rain","witch"]]
 	for c in cases: C.sweep_to(C.find_time(StringName(c[0]))); C.set_weather(C.find_weather(StringName(c[1]))); await secs(8); ok(str(p._willing()) == c[2], "%s, %s: %s" % [c[0], c[1], p._willing()])
 	C.sweep_to(C.find_time(&"day")); C.set_weather(C.find_weather(&"clear")); await secs(8)
 	for kind in ["dragon","witch"]:
@@ -399,8 +399,9 @@ func t_around() -> void:
 	# rain and snow on every side
 	var W = main.get_node("WeatherEffects")
 	for n in ["Rain","Snow","SnowFar"]: var m: ShaderMaterial = W.get_node(n).draw_pass_1.material; var a: Vector3 = m.get_shader_parameter("around"); ok(a.x == a.z and a.y > 5 and W.get_node(n).process_material.emission_box_extents.is_equal_approx(a*.5), "%s fills its box" % n)
-	for n in ["Leaves","Fireflies"]: ok(W.get_node(n).draw_pass_1.material.get_shader_parameter("around").x > 20, "%s too" % n)
-	ok(W.get_node("Drips").draw_pass_1.material is StandardMaterial3D, "drips stay at the roof")
+	for n in ["Leaves","LeavesOak","LeavesBeech","LeavesBirch"]: ok(W.get_node(n).material_override.get_shader_parameter("around").x > 20, "%s too" % n)
+	for n in ["Fireflies"]: ok(W.get_node(n).draw_pass_1.material.get_shader_parameter("around").x > 20, "%s too" % n)
+	ok(W.get_node("Drips").draw_pass_1.material.get_shader_parameter("from_roof") == 1.0, "drips stay at the roof")
 func t_portal() -> void:
 	var r = rod(); var S = N("FishingSpot"); var P = r.portal; ok(P != null and not P.visible, "nothing there yet"); var bad := 0; var no := 0
 	for m in [Vector2(0,-5.9), Vector2(-4.73,-7.123)]:

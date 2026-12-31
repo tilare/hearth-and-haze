@@ -272,8 +272,15 @@ void sky() {
 	// Far haze joins the clouds to the horizon.
 	color = mix(color, cloud_color * 0.86, overcast * 0.85 * exp(-max(dir.y, 0.0) * 7.0));
 
-	float near_bolt = exp(-acos(clamp(dot(dir, normalize(flash_direction)), -1.0, 1.0)) * 2.4);
-	color += vec3(0.72, 0.76, 1.0) * flash * (near_bolt * 1.1 + 0.12);
+	if (flash > 0.0) {
+		// From inside the clouds: thin places light up, thick ones stay dark before it.
+		float from_bolt = acos(clamp(dot(dir, normalize(flash_direction)), -1.0, 1.0));
+		float body = 1.0;
+		if (dir.y > 0.0 && !AT_CUBEMAP_PASS) {
+			body = mix(1.75, 0.30, smoothstep(0.34, 0.70, cloud_shape(dir, cloud_drift)));
+		}
+		color += vec3(0.72, 0.76, 1.0) * flash * (exp(-from_bolt * 2.4) * 0.75 * body + exp(-from_bolt * from_bolt * 26.0) * 0.9 * body + 0.10);
+	}
 	if (trip_cosmos > 0.0) {
 		// From straight above down to below the horizon, a little behind the roof.
 		float edge = mix(1.3, -1.4, smoothstep(0.1, 1.0, TRIP_OPENED)) + (trip_noise(dir * 5.0 + TIME * 0.05) - 0.5) * 0.35;

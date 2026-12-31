@@ -133,6 +133,7 @@ var _time: float = 0.0
 @onready var _cloth_sound: AudioStreamPlayer3D = %ClothSound
 @onready var _duck_use: Interactable = $DuckUse
 @onready var _water: MeshInstance3D = %Water
+@onready var _fallen: TubLeaves = %Leaves
 @onready var _surface: ShaderMaterial = _water.material_override
 @onready var _ember: MeshInstance3D = %Ember
 @onready var _glow: ShaderMaterial = _ember.material_override
@@ -181,7 +182,16 @@ func _process(delta: float) -> void:
 		_rings[index].z += delta
 	_soak(delta)
 	_float_duck(delta)
+	_fallen.drift(delta, _water.position.y, _stir, _bodies())
 	_show(delta)
+
+
+func _bodies() -> Array[Vector2]:
+	var there: Array[Vector2] = []
+	for bather: Bather in _bathers.values():
+		if bather.inside:
+			there.append(bather.at)
+	return there
 
 
 func _change() -> void:

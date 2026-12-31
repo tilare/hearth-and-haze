@@ -29,7 +29,7 @@ func run() -> void:
 			for f in ["rain","snow","leaves","wind","fog_density","overcast"]:
 				if absf(C.air.get(f) - w.get(f)) > .001: bad.append(f)
 			ok(bad.is_empty() and we.get_node("%Rain").emitting == (w.rain > 0) and we.get_node("%Snow").emitting == (w.snow > 0) and we.get_node("%Leaves").emitting == (w.leaves > 0), "%s fully arrives %s" % [w.id, bad])
-		C.set_weather(C.find_weather(&"blizzard")); await secs(6.5); E.slow_changes_skipped.emit(); ok(C.snow_cover == 1 and not we.has_node("SnowDrift"), "snow settles, outside only"); C.set_weather(C.weathers[0]); await secs(65); ok(C.snow_cover == 0, "and melts")
+		C.set_weather(C.find_weather(&"blizzard")); await secs(6.5); E.slow_changes_skipped.emit(); ok(C.snow_cover == 1 and not we.has_node("SnowDrift"), "snow settles, outside only"); C.set_weather(C.weathers[0]); await secs(65); ok(C.snow_cover > 0 and C.snow_cover < .6, "melts slowly"); await secs(45); ok(C.snow_cover == 0, "and is gone")
 	if part == "glass":
 		var h = main.get_node(P+"Hourglass"); var i = h.get_node("Interactable"); i.interact(); await secs(1.2)
 		ok(pl.get_node("Head").global_position.distance_to(h.get_node("LeanIn").global_position) < .02 or pl.get_node("Head/Camera").global_position.distance_to(h.get_node("LeanIn").global_position) < .06, "eyes at the glass"); var c0: float = C.clock; ok(main.get_node("Hud/LeanPanel").visible, "dial panel shows"); var L = main.get_node("Hud/LeanRows"); ok(L.visible and L.text_of(0) == h._time.title and L.text_of(1) == h._weather.title, "two rows, as it is now")
