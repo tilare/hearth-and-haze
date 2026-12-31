@@ -19,6 +19,8 @@
 [ext_resource type="Resource" path="res://assets/land/forest.res" id="forest_plan"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_falls.res" id="valley_falls"]
 [ext_resource type="Material" path="res://materials/valley_falls.tres" id="falls"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_scarves.res" id="valley_scarves"]
+[ext_resource type="Material" path="res://materials/valley_scarves.tres" id="scarves"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s0.res" id="valley_range_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s1.res" id="valley_range_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s2.res" id="valley_range_s2"]
@@ -77,6 +79,7 @@ balloon_glow = ExtResource("2_t8xjw")
 mist = SubResource("ShaderMaterial_4ly78")
 water = ExtResource("valley_water_mat")
 falls = ExtResource("falls")
+peak_clouds = ExtResource("scarves")
 
 [node name="ChimneySmoke" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("smoke_50")
@@ -245,6 +248,11 @@ mesh = ExtResource("valley_range_s7")
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("valley_falls")
+
+[node name="PeakClouds" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_scarves")
 
 [node name="Forest" type="Node3D" parent="."]
 script = ExtResource("forest")

@@ -316,7 +316,9 @@ void fragment() {
 	ALBEDO = albedo * tint;
 #ifdef MOUNTAIN
 	float keeps_snow;
-	ALBEDO = albedo * mountain_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, COLOR.rgb, length(fwidth(land_place)), keeps_snow);
+	vec3 hewn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	ALBEDO = albedo * mountain_color(land_place, hewn, COLOR, length(fwidth(land_place)), keeps_snow);
+	NORMAL = normalize((VIEW_MATRIX * vec4(hewn, 0.0)).xyz);
 #elif defined(FOLIAGE)
 	// A leaf seen from behind is lit like the crown it belongs to.
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
@@ -345,6 +347,9 @@ void fragment() {
 #endif
 	METALLIC = metallic;
 	EMISSION = emission * emission_energy;
+#ifdef MOUNTAIN
+	EMISSION += ALBEDO * mountain_glow(land_place, hewn);
+#endif
 #ifdef WINDOW
 	// One after another they light their lamps, and one after another go to bed.
 	float who = clamp(COLOR.a / WINDOWS, 0.0, 1.0);

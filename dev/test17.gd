@@ -86,6 +86,12 @@ func t_range() -> void:
 	var at: Vector2 = Vector2(-24, 13); ok(line.get(-24) < at.y - 3.0, "the first sunset is not behind a mountain: %.1f under %.1f" % [line.get(-24), at.y]); var low: float = minf(line.get(-30), line.get(-32)); ok(low < 9.0, "and the sun goes down in a gap, %.1f" % low)
 	var fall = load("res://stars/sights/waterfall.tres"); var box: AABB = v.get_node("Falls").global_transform * v.get_node("Falls").get_aabb(); ok(box.grow(2).has_point(fall.place) and box.position.y < -68 and box.end.y > -30, "the falls reach from the pool to the edge, %s" % box)
 	ok(R.get_node("LandShadow")._range_view.size.x >= 512, "mountains have shadows of their own")
+	var far := 0.0; var high := -99.0; var gaps := 0; var W: Array = v.get_node("Falls").mesh.surface_get_arrays(0); var last := -99.0
+	for i in range(0, 215 * 15, 15): var p: Vector3 = W[0][i + 7]; far = maxf(far, Vector2(p.x, p.z).length()); high = maxf(high, p.y); gaps += int(p.y < last - .05); last = p.y
+	ok(high > 100 and far > 740 and gaps == 0, "water comes down from the ice, %.0f m above the valley, and never runs uphill" % high)
+	var ice := 0; for m in [v.get_node("Range")] + v.get_node("Range").get_children(): for c: Color in m.mesh.surface_get_arrays(0)[3]: ice += int(c.a > .6)
+	ok(ice > 400, "glaciers, %d points" % ice); var C = root.get_node("Climate"); C.speed = 0; await at_time("day"); C.clock = .2; await secs(.3); var bow: float = v.falls.get_shader_parameter("rainbow"); C.clock = .32; await secs(.3)
+	ok(bow > .8 and float(v.falls.get_shader_parameter("rainbow")) < .01, "a rainbow in the morning, none at noon"); ok(float(v.peak_clouds.get_shader_parameter("amount")) > .3, "clouds at the peaks")
 # Lamps stand over the ground and are lit at dusk; windows go dark one after another; walls are not in their own shade
 func t_village() -> void:
 	var v = main.get_node("ValleyLife"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; var V = v.get_node("VillageLights"); var W: ShaderMaterial = load("res://materials/village_window.tres"); ok(V.lamps.size() >= 15, "%d lamps" % V.lamps.size()); var high := 0

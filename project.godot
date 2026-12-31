@@ -451,6 +451,10 @@ land_shade={
 "type": "vec4",
 "value": Vector4(1, 1, 1, 0)
 }
+peak_glow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 land_clouds={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)

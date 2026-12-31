@@ -47,7 +47,7 @@ def forest():
     n=int(END/STEP)+1; i,j=np.meshgrid(np.arange(-n,n+1),np.arange(-n,n+1)); x=((i+.5*(j%2))*STEP+rng.uniform(-.36,.36,i.shape)*STEP).ravel(); z=(j*STEP*.88+rng.uniform(-.36,.36,i.shape)*STEP).ravel(); r=np.hypot(x,z)
     k=r<END; x,z,r=x[k],z[k],r[k]; w=woods(x,z); u=rng.uniform(0,1,len(x)); y=ground(x,z)
     # the further out, the fewer and larger, since nobody can tell them apart there
-    thin=1-.40*sm(200,400,r)-.22*sm(400,470,r); keep=(w>.5)&(u<thin*(.62+.38*sm(.5,.9,w))); up=np.where(r>430,y-G.height(x,z),0); keep&=(up<62+22*(G.noise(x,z,40,54)-.5))&(steep(x,z)<1.0)&(rng.uniform(0,1,len(x))<1-.75*sm(520,END,r))
+    thin=1-.40*sm(200,400,r)-.22*sm(400,470,r); keep=(w>.5)&(u<thin*(.62+.38*sm(.5,.9,w))); up=np.where(r>430,y-G.height(x,z),0); ledge=np.maximum(steep(x,z),np.hypot(ground(x+7,z)-ground(x-7,z),ground(x,z+7)-ground(x,z-7))/14); keep&=(up<92)&(np.random.default_rng(7).uniform(0,1,len(x))<1-sm(-14,16,up-24-64*G.noise(x,z,46,54)**1.5)*.95)&(ledge<.80+.12*(G.noise(x,z,19,59)-.5))&(rng.uniform(0,1,len(x))<1-.75*sm(520,END,r))
     x,z,w,r,y=[a[keep] for a in(x,z,w,r,y)]; n=len(x); core=sm(.55,.95,w); wet=sm(38,8,G.shore(x,z))
     fir=sm(.36,.62,G.noise(x,z,64,55)*.75+.25*core+.22*sm(150,330,r)+.02*(y-12)-.35*wet); u=rng.uniform(0,1,n); v=rng.uniform(0,1,n); isfir=u<fir*(.45+.55*core)
     old=G.noise(x,z,48,56); con=np.where(v<.46,KIND['slim'],np.where(v<.80,KIND['full'],KIND['old'])); con=np.where((old>.69)&(v<.72),KIND['larch'],con)

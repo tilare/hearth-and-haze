@@ -35,6 +35,8 @@ const CLEAR_FOG: Vector2 = Vector2(1150.0, 0.95)
 const THICK_FOG: Vector2 = Vector2(230.0, 0.55)
 ## How far the shadows of clouds drift, in meters, for each unit the clouds in the sky do.
 const CLOUD_METERS: float = 420.0
+## The light on the highest summits while the sun comes up and goes down.
+const PEAK_GLOW: Color = Color(1.0, 0.36, 0.30)
 
 @export var village_windows: ShaderMaterial
 
@@ -88,6 +90,7 @@ func _update_lights() -> void:
 	_moon.light_energy = MOON_ENERGY * _moonlight() * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
 	_aim(_moon, moon_at)
 	_shade_land(sun_at, moon_at)
+	_light_peaks(sun_at)
 
 
 ## Whichever of the two shines brighter throws the shadows in the valley.
@@ -103,6 +106,12 @@ func _shade_land(sun_at: Vector2, moon_at: Vector2) -> void:
 			by_sun if is_day else by_moon * 0.8,
 			SUN_SHADE if is_day else MOON_SHADE,
 			Vector3(_cloud_drift * CLOUD_METERS, _cloud_drift * CLOUD_METERS * 0.4, clouds))
+
+
+## Long after the valley lies in shade, and before it wakes, the summits glow.
+func _light_peaks(sun_at: Vector2) -> void:
+	var glow: Color = PEAK_GLOW * smoothstep(-6.5, -0.5, sun_at.y) * smoothstep(17.0, 5.0, sun_at.y) * Climate.seen_air.sunlight
+	RenderingServer.global_shader_parameter_set(&"peak_glow", Vector4(glow.r, glow.g, glow.b, deg_to_rad(sun_at.x)))
 
 
 ## A thin moon gives less light, but nobody has to stumble about.

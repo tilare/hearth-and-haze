@@ -13,7 +13,7 @@ func meshes(which := "land") -> void:
 		var c := int(h[2]); var k := int(h[3]); var a := []; a.resize(Mesh.ARRAY_MAX)
 		a[Mesh.ARRAY_VERTEX] = b.slice(o,o+c*12).to_vector3_array(); o += c*12; a[Mesh.ARRAY_NORMAL] = b.slice(o,o+c*12).to_vector3_array(); o += c*12; a[Mesh.ARRAY_COLOR] = b.slice(o,o+c*16).to_color_array(); o += c*16
 		a[Mesh.ARRAY_TEX_UV2] = b.slice(o,o+c*8).to_vector2_array(); o += c*8; a[Mesh.ARRAY_INDEX] = b.slice(o,o+k*4).to_int32_array(); o += k*4
-		if "falls" in h[0]: a[Mesh.ARRAY_TEX_UV] = b.slice(o,o+c*8).to_vector2_array(); o += c*8
+		if "falls" in h[0] or "scarves" in h[0]: a[Mesh.ARRAY_TEX_UV] = b.slice(o,o+c*8).to_vector2_array(); o += c*8
 		var m := ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); m.surface_set_material(0, load(h[1])); m.resource_name = h[0]; ResourceSaver.save(m, DIR+h[0]+".res", ResourceSaver.FLAG_COMPRESS)
 	print("LAND SAVED")
 func maps() -> void:

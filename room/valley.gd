@@ -17,6 +17,8 @@ const SAIL_SECONDS: float = 520.0
 const WIND_WAY: Vector2 = Vector2(0.96, -0.27)
 const GUST_SPEED: float = 9.0
 const MOST_WIND: float = 3.0
+## A rainbow stands in the spray of the falls between these times of the clock, in the morning and in the afternoon.
+const RAINBOWS: Array[Vector2] = [Vector2(0.11, 0.27), Vector2(0.38, 0.50)]
 
 @export var mill: Node3D
 @export var balloon: Node3D
@@ -25,6 +27,7 @@ const MOST_WIND: float = 3.0
 @export var mist: ShaderMaterial
 @export var water: ShaderMaterial
 @export var falls: ShaderMaterial
+@export var peak_clouds: ShaderMaterial
 
 var _time: float = 0.0
 ## Where the balloon is on its way, from 0 to 1.
@@ -58,6 +61,19 @@ func _process(delta: float) -> void:
 	water.set_shader_parameter("seconds", _time)
 	falls.set_shader_parameter("sky_color", water.get_shader_parameter("sky_color"))
 	falls.set_shader_parameter("seconds", _time)
+	falls.set_shader_parameter("rainbow", _rainbow() * air.sunlight)
+	peak_clouds.set_shader_parameter("amount", clampf(0.55 + 0.40 * look.valley_mist + 0.45 * air.overcast + 0.25 * air.clouds, 0.0, 1.0))
+	peak_clouds.set_shader_parameter("lit_color", look.cloud_color.lerp(look.sun_color, 0.25 * air.sunlight * (1.0 - look.stars)) * (1.0 - 0.35 * air.overcast))
+	peak_clouds.set_shader_parameter("shade_color", look.cloud_color.lerp(look.horizon_color, 0.55) * (0.78 - 0.25 * air.overcast))
+	peak_clouds.set_shader_parameter("seconds", _time * clampf(air.wind, 0.5, 3.0))
+
+
+## The sun would have to stand behind whoever looks for a real one; in this valley the right hour is enough.
+func _rainbow() -> float:
+	var clear: float = 0.0
+	for hours: Vector2 in RAINBOWS:
+		clear = maxf(clear, smoothstep(hours.x, hours.x + 0.04, Climate.clock) * smoothstep(hours.y, hours.y - 0.04, Climate.clock))
+	return clear
 
 
 ## The balloon crosses the valley in fair weather and stays home otherwise.
