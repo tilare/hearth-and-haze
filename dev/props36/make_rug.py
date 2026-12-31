@@ -73,6 +73,13 @@ def leaf(L,W,bend=.12):
 def flame(L,W,wave):
     # a ray of the sun, straight or licking to one side
     v=np.linspace(0,1,40); w=W/2*(1-v**1.7)*(.80+.55*np.sin(PI*np.minimum(v*1.25,1))); x=wave*L*np.sin(v*TAU*.95)*v**.6; return np.concatenate([np.stack([x+w,v*L],1),np.stack([x-w,v*L],1)[::-1][1:]])
+def tassel(T,q,i,to,floor):
+    # to() lays points (across, outward) onto the rug
+    tilt=q.uniform(-.22,.22); L=q.uniform(.066,.082); c='d9c69a' if i%2 else 'c9b080'; rows=[]; C=[]
+    for v,w,h in((0,.0058,.0085),(.20,.0088,.0110),(.32,.0062,.0078),(.50,.0115,.0070),(1.,.0165,.0022)):
+        x=tilt*L*v*v+.004*math.sin(v*5+i)*v
+        for u,z,l in((-1,0,.45),(-.55,.80,.9),(0,.84 if v>.4 else 1.05,1.05 if v<.4 else .74),(.55,.80,.95),(1,0,.45)): rows.append((x+u*w,v*L,floor+.0012+h*z+(.0085*(1-v/.3) if v<.3 else 0))); C.append(l*(.72 if abs(v-.32)<.01 else 1))
+    R=np.array(rows); J=np.arange(len(R)).reshape(-1,5); F=np.concatenate([np.stack([J[:-1,:-1],J[1:,:-1],J[1:,1:]],-1).reshape(-1,3),np.stack([J[:-1,:-1],J[1:,1:],J[:-1,1:]],-1).reshape(-1,3)]); xz=to(R[:,:2]); lay(T,xz,R[:,2],F,hue(c,xz,i)*np.array(C)[:,None],follow=0)
 def rug():
     T=Shape('rug'); T.reach=.02
     night=lambda p:col('241c46')[None]*(.86+.28*noise3(np.stack([p[:,0]*2.6,0*p[:,0],p[:,1]*2.6],1),8))[:,None]+col('4a2a5c')[None]*(.32*sm(.55,1.,np.hypot(*p.T)/FIELD))[:,None]
@@ -154,11 +161,38 @@ def rug():
     # tassels, combed by nobody
     N=228
     for i in range(N):
-        a=(i+q.uniform(-.12,.12))*TAU/N; tilt=q.uniform(-.22,.22); L=q.uniform(.066,.082); c='d9c69a' if i%2 else 'c9b080'; rows=[]; C=[]
-        for v,w,h in((0,.0058,.0085),(.20,.0088,.0110),(.32,.0062,.0078),(.50,.0115,.0070),(1.,.0165,.0022)):
-            x=tilt*L*v*v+.004*math.sin(v*5+i)*v
-            for u,z,l in((-1,0,.45),(-.55,.80,.9),(0,.84 if v>.4 else 1.05,1.05 if v<.4 else .74),(.55,.80,.95),(1,0,.45)): rows.append((x+u*w,v*L,FLOOR+.0012+h*z+(.0085*(1-v/.3) if v<.3 else 0))); C.append(l*(.72 if abs(v-.32)<.01 else 1))
-        R=np.array(rows); J=np.arange(len(R)).reshape(-1,5); F=np.concatenate([np.stack([J[:-1,:-1],J[1:,:-1],J[1:,1:]],-1).reshape(-1,3),np.stack([J[:-1,:-1],J[1:,1:],J[:-1,1:]],-1).reshape(-1,3)]); xz=pose(R[:,:2],EDGE+.002,a); lay(T,xz,R[:,2],F,hue(c,xz,i)*np.array(C)[:,None],follow=0)
+        a=(i+q.uniform(-.12,.12))*TAU/N; tassel(T,q,i,lambda P,a=a:pose(P,EDGE+.002,a),FLOOR)
     print('RUG',sum(len(p.v) for p in T.parts[M]),'points',sum(len(p.f) for p in T.parts[M]),'triangles',len(T.parts[M]),'pieces')
     place('room/tower_room','Decor/Rug','rug',keep=True,stay=True)
-run('rug',rug)
+def box(w,h,r):
+    # a rectangle with round corners, w and h from the middle to its sides
+    o=[]
+    for x,y,a in((w-r,h-r,0),(r-w,h-r,1),(r-w,r-h,2),(w-r,r-h,3)): o+=[(x+r*math.cos(t),y+r*math.sin(t)) for t in np.linspace(a*PI/2,(a+1)*PI/2,9)]
+    return np.array(o)
+def cording(T,P,r,c,c2,pitch=.046,y0=.0006):
+    # twist() along any closed line
+    L=np.hypot(*(np.roll(P,-1,0)-P).T).sum(); m=round(L/pitch); Q=np.vstack([P,P[:1]]); l=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]; to=lambda s:np.stack([np.interp(s%L,l,Q[:,i]) for i in(0,1)],1); u=np.array([0,.14,.38,.62,.86]); s0=((np.arange(m)[:,None]+u).ravel())*L/m; n=len(s0); k=6; w=np.tile(np.array([0,.72,1.,1.,.72]),m); q=r*(.76+.27*w); A,B=col(c),col(c2); xz=[]; y=[]; C=[]
+    for j in range(k):
+        a=PI*1.24*(j/(k-1))-.12*PI; s=s0+(j/(k-1)-.5)*1.15*L/m; d=to(s+.012)-to(s-.012); d/=np.hypot(*d.T)[:,None]; xz.append(to(s)+np.stack([-d[:,1],d[:,0]],1)*(np.cos(a)*q)[:,None]); y.append(y0+np.sin(a)*q*.90); C.append((A*w[:,None]+B*(1-w[:,None]))*(.55+.50*max(math.sin(a),0)))
+    J=np.arange(n*k).reshape(k,n); b=np.roll(J,-1,1); F=np.concatenate([np.stack([J[:-1],b[:-1],b[1:]],-1).reshape(-1,3),np.stack([J[:-1],b[1:],J[1:]],-1).reshape(-1,3)]); return lay(T,np.concatenate(xz),np.concatenate(y),F,np.concatenate(C))
+def mat():
+    # the mat before the hearth: a fire between two moons, plainer than the rug. Seen from the room the fire burns upward, toward +X
+    T=Shape('hearth_mat'); T.reach=.02; W,H=.535,.725; q=np.random.default_rng(8); floor=-.0145; to=lambda P,x=0.,y=0.,k=1.,t=0.:(np.asarray(P,float)@np.array([[math.cos(t),math.sin(t)],[-math.sin(t),math.cos(t)]])*k+V(x,y))[:,::-1]
+    pad(T,box(W,H,.05),.0,'38224f',d=.03,seed=3); pad(T,box(W-.085,H-.085,.03),.0008,'54213c',d=.03,seed=4,soft_=.004)
+    cording(T,even(box(W-.085,H-.085,.03),.01),.0120,'d0953c','8c5420',y0=.0010); cording(T,even(box(W,H,.05),.01),.0140,'8a4a72','3a1c40',.050,y0=-.0030)
+    # the fire: three tongues, one in the other
+    seg=lambda P,n=16:curve(P,n)[:-1]; fire=np.concatenate([seg([(.0,.0),(.075,.010),(.122,.070),(.122,.150),(.098,.205),(.112,.275)],26),seg([(.112,.275),(.060,.232),(.040,.275),(.010,.410)]),seg([(.010,.410),(-.012,.315),(-.050,.245),(-.072,.222),(-.118,.262)]),seg([(-.118,.262),(-.104,.175),(-.126,.095),(-.075,.012),(0,0)],22)])
+    pad(T,to(fire,0,-.265,1.30),.0050,'a8452a',d=.014,soft_=.010,seed=1); pad(T,to(fire*V(-1,1),0,-.238,.86),.0040,'d08232',d=.012,base=.0045,soft_=.009,seed=2); pad(T,to(fire,.004,-.215,.46),.0034,'ecd29a',d=.010,base=.0080,soft_=.007,seed=5)
+    for s in(-1,1):
+        # a moon on each side, open toward the fire, a sprig below it and a few sparks
+        mo=np.array(crescent(.092,44,cut=.80,off=.40)); pad(T,to(mo*V(-s,1),s*.415,.085,1,s*.25),.0052,'dcc794',soft_=.009,seed=6+s); pad(T,to(starry(.030),s*.372,.098),.0046,'c98a34',d=.007,soft_=.005,seed=9+s)
+        st=curve([(s*.130,-.262),(s*.24,-.250),(s*.35,-.205),(s*.455,-.115)],24); line(T,st[:,::-1],.013,.0040,'7d8a58')
+        for j,(k,side) in enumerate(((5,1),(9,-1),(13,1),(17,-1),(24,0))):
+            P,m=leaf(.098-.004*j,.044,.10*side); d=st[min(k+1,24)]-st[max(k-1,0)]; th=math.atan2(d[1],d[0])-PI/2+side*s*.80; g=lambda X:to(X,*st[k],1.,th); pad(T,g(P),.0046,('6f8a5c','8a9a5e','55785e')[j%3],d=.012,soft_=.006,seed=20+j); line(T,g(m[3:21]),.0058,.0017,'c9c48c',base=.0044,d=.016,taper=lambda t:1-.75*t)
+        for x,y,r in((.225,.225,.020),(.300,-.045,.017),(.505,.255,.017),(.235,.040,.010),(.355,.265,.010),(.520,-.030,.010)): pad(T,to(starry(r,5 if r>.012 else 4,.48),s*x,y,1.,q.uniform(0,6)),.0042,'e2d3a6' if r<.018 else 'cf9a48',d=.006,soft_=.0048,seed=int(r*1000))
+    # dots in the border, tassels at both ends
+    for p in even(box(W-.042,H-.042,.04),.098): u=np.linspace(0,TAU,11,False); pad(T,np.stack([np.cos(u),np.sin(u)],1)*.0125+p,.0044,'b98a3c',d=.006,soft_=.007)
+    for s in(-1,1):
+        for i in range(19): x=(i-9)*.0535+q.uniform(-.005,.005); tassel(T,q,i,lambda P,x=x,s=s:np.stack([P[:,0]+x,s*(H+.004+P[:,1])],1),floor)
+    print('MAT',sum(len(p.f) for p in T.parts[M]),'triangles'); place('room/tower_room','Decor/HearthRug','hearth_mat',keep=True,at=(3.65,.020,-.45))
+run('rug',rug,mat)

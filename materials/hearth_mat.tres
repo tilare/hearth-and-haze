@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://trips/rug.gdshader" id="1_rug"]
+
+[resource]
+shader = ExtResource("1_rug")
+shader_parameter/floods = 0.0
+shader_parameter/straight = true
+shader_parameter/moss_reach = Vector2(0.35, 0.85)

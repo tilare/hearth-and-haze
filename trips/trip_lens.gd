@@ -2,9 +2,16 @@ class_name TripLens
 extends CanvasLayer
 ## What a trip does to the eyes: color, softness, a slow warp and light trails.
 
+## Degrees a second: from here on the head turns fast, and here as fast as it matters for trails.
+const TURNS_FAST: Vector2 = Vector2(50.0, 220.0)
+## How quickly trails notice, and how slowly they come back, per second.
+const NOTICES: float = 14.0
+const FORGETS: float = 3.0
+
 @export var camera: Camera3D
 
 var _trails: TripTrails = TripTrails.new()
+var _looked: Quaternion = Quaternion.IDENTITY
 
 @onready var _filter: ColorRect = %TripFilter
 @onready var _material: ShaderMaterial = _filter.material
@@ -23,6 +30,11 @@ func _process(delta: float) -> void:
 	_trails.enabled = Trips.amount(&"trails") > 0.01
 	_trails.strength = Trips.amount(&"trails")
 	_trails.frame_seconds = delta
+	var looks: Quaternion = camera.global_basis.get_rotation_quaternion()
+	var speed: float = rad_to_deg(looks.angle_to(_looked)) / maxf(delta, 0.001)
+	_looked = looks
+	var hurry: float = smoothstep(TURNS_FAST.x, TURNS_FAST.y, speed)
+	_trails.hurry = lerpf(_trails.hurry, hurry, 1.0 - exp(-delta * (NOTICES if hurry > _trails.hurry else FORGETS)))
 	# Without the wrong colors a trail keeps its own, and is gone sooner.
 	_trails.turns = Trips.current != null and Trips.current.effects.has(&"color_shift")
 	visible = Trips.is_active()
