@@ -1,6 +1,6 @@
 # 54. The land of the valley
 
-Stages 1 to 4 of the overhaul of everything outside, by request of the user (2026-12-30), on the branch `outside-overhaul`. Decided with them: late summer with a little gold; village, river and ruin stay where they are, farms, woods and roads may move; about 22 houses around a square; the new outside may cost something as long as High stays above 120 fps.
+Stages 1 to 4 of the overhaul of everything outside, by request of the user (2026-12-30), merged into main on 2026-12-31. Decided with them: late summer with a little gold; village, river and ruin stay where they are, farms, woods and roads may move; about 22 houses around a square; the new outside may cost something as long as High stays above 120 fps.
 
 **One height for every place** is `dev/props36/terrain.py` (only numpy): `height(x,z)` in meters above the floor of the valley, which is 70 m below the room, `shore`, `road`, `track`, `flow`. Rolling hills, the mounds of tower, village and ruin, the bed of river and lake, level pads (`PADS`) under farms, mill, stone circle and watchtower, roads (`ROADS`) that cut into slopes instead of following every bump. **Nothing outside may assume level ground any more.**
 
