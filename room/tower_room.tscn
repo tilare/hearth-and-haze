@@ -926,7 +926,7 @@ material_override = SubResource("ShaderMaterial_jo22s")
 mesh = ExtResource("made_rug")
 
 [node name="HearthRug" type="MeshInstance3D" parent="Decor" unique_id=953167075]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.02, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.02, 0)
 material_override = ExtResource("hearth_mat_look")
 mesh = ExtResource("made_hearth_mat")
 
@@ -1219,7 +1219,7 @@ follows_time = true
 [node name="CatSpots" type="Node3D" parent="." unique_id=1793367144]
 
 [node name="Hearth" type="Marker3D" parent="CatSpots" unique_id=1428950213]
-transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 3.6, 0.03, -0.62)
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 3.6, 0.03, -0.21)
 gizmo_extents = 0.3
 script = ExtResource("42_jo22s")
 charm = 1.2
@@ -1327,10 +1327,10 @@ transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 
 cat_spot = NodePath("../../CatSpots/Stool")
 
 [node name="HearthCushion" parent="Props" instance=ExtResource("hearth_cushion_48")]
-transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, 3.05, 0.014, -0.98)
+transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, 3.05, 0.014, -0.57)
 
 [node name="HearthCushion2" parent="Props" instance=ExtResource("hearth_cushion_48")]
-transform = Transform3D(-0.0697565, 0, 0.997564, 0, 1, 0, -0.997564, 0, -0.0697565, 3.05, 0.014, 0.16)
+transform = Transform3D(-0.0697565, 0, 0.997564, 0, 1, 0, -0.997564, 0, -0.0697565, 3.05, 0.014, 0.57)
 other_look = ExtResource("cushion_sage_48")
 other_id = &"hearth_cushion_2"
 

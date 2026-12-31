@@ -35,6 +35,7 @@ The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under i
 - Cost against the flat one before (`dev/perf120.gd`, 2026-12-31, 2560x1440): across the room .5 ms on High and .5 to 1 on Max Beauty; when it fills the view .9 and 1.2 to 1.4. It is the many edges, not the wool: half the triangles made little difference, the shader none that could be measured.
 
 - **The mat before the hearth** (`Decor/HearthRug`, `mat()` in the same file, `materials/hearth_mat.tres`), by request of the user in the same style but plainer: a fire between two moons, burning upward as seen from the room. It has the shader of the rug, but stays dry (`floods`), has its tufts in straight rows (`straight`) and its own reach for moss (`moss_reach`).
+  It lies centered before the hearth (z 0), by request of the user; the two cushions and the cat's place `Hearth` are lined up with it.
 - Footprints that stay in the wool were declined by the user.
 
 **The doorway to the balcony,** by request of the user: boards that end straight at z -5.352 (`floor()` in `dev/props36/make_room.py`), an oak sill with the phases of the moon in brass (`Structure/DoorSill`, `dev/props36/make_sill.py`, group `sill`), then three doorstep stones from z -5.598 (`floors()` in `make_masonry.py`). **Change all three together.** The sill has no body and is at most 9 mm high, for the sake of the tiny. `ArchCut` in the Shell goes down to y -.05: when it ended at 0, the bottom of the cut lay over the stones and flickered.

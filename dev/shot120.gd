@@ -22,3 +22,30 @@ func turn120(a) -> void:
 		var t0 := Time.get_ticks_msec()
 		while Time.get_ticks_msec()-t0 < 350: h.rotate_y(-deg_to_rad(float(a[1]))*root.get_process_delta_time()); await process_frame
 		main.get_node("Hud").hide(); root.get_texture().get_image().save_png(out+"tu_%s%d.png" % [a[0], i])
+# room120: the land in islands, the same frozen moment with exact boxes and with 95 m around everything, in twelve directions
+func room120(_a) -> void:
+	await ready86("day"); T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "star_tincture")[0]); T.skip_stage(); T._process(.01); var worst := 0.0
+	var I = main.find_child("Islands", true, false); var cam := Camera3D.new(); root.add_child(cam); cam.make_current(); cam.far = 4000.0; main.get_node("Hud").hide(); root.msaa_3d = 0; root.use_taa = false; pl.get_node("Head/Camera/Hands").hide()
+	for share in [.13, .5]:
+		T._elapsed = share*T.current.peak_seconds; T.set_process(false); T._update_shaders(); await secs(1.5); Engine.time_scale = 0.0
+		for k in 12:
+			cam.fov = 70 if k < 8 else 20; cam.look_at_from_position(V(0,6,-9), V(0,6,-9)+V(sin(k*TAU/8.0+.3),-.35,-cos(k*TAU/8.0+.3))); var im := []
+			for w in 3:
+				if w == 1: for t in I._large+I._small: t.custom_aabb = AABB(); t.extra_cull_margin = 95.0
+				if w == 2: I._break(true)
+				for i in 12: await process_frame
+				var g := root.get_texture().get_image(); g.resize(64,36,Image.INTERPOLATE_LANCZOS); im.append(g); if k in [1,5]: root.get_texture().get_image().save_png(out+"bx_%d_%d%d.png" % [int(share*100),k,w])
+			var off := func(a, b) -> float:
+				var m := 0.0
+				for x in 64: for y in 36: var p: Color = a.get_pixel(x,y); var q: Color = b.get_pixel(x,y); m = maxf(m, absf(p.r-q.r)+absf(p.g-q.g)+absf(p.b-q.b))
+				return m
+			print("BOXES %d%% view %d: exact against wide %.3f, exact against itself %.3f" % [int(share*100), k, off.call(im[2],im[1]), off.call(im[0],im[2])])
+		Engine.time_scale = 1.0; T.set_process(true)
+# orbit120: the companion of the ringed giant, all the way around, eight times
+func orbit120(_a) -> void:
+	await ready86("night"); T = root.get_node("Trips"); T.begin(T.all.filter(func(t): return str(t.id) == "star_tincture")[0]); T.skip_stage(); T._process(.01); T._elapsed = .02*T.current.peak_seconds; T.set_process(false); T._update_shaders(); await secs(2.0)
+	var cam := Camera3D.new(); root.add_child(cam); cam.fov = 78; cam.make_current(); main.get_node("Hud").hide(); var axis := V(.25,1,.15).normalized(); var t := Time.get_ticks_msec()*.001
+	for k in 8:
+		var until := t + 17.5; Engine.time_scale = 12.0
+		while t < until: await process_frame; t += root.get_process_delta_time()
+		Engine.time_scale = 1.0; cam.look_at_from_position(V(0,2,-7), V(0,2,-7)+V(.45,.85,-.35).normalized().rotated(axis, -t*.022)); await process_frame; await process_frame; root.get_texture().get_image().save_png(out+"or_%d.png" % k)

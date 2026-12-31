@@ -305,7 +305,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Candle8 | FloatingCandles | Node3D | -2.20, 3.40, 0.20 |
 | Candle9 | FloatingCandles | Node3D | 0.40, 2.50, 3.80 |
 | CatSpots | . | Node3D |  |
-| Hearth | CatSpots | Marker3D | 3.60, 0.03, -0.62 |
+| Hearth | CatSpots | Marker3D | 3.60, 0.03, -0.21 |
 | WindowSill | CatSpots | Marker3D | -3.75, 0.53, -3.78 |
 | Stool | CatSpots | Marker3D | 1.60, 0.42, 3.00 |
 | Wardrobe | CatSpots | Marker3D | 0.88, 1.89, 4.97 |
@@ -331,8 +331,8 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | MysteriousEgg | Props | props/mysterious_egg.tscn | 4.36, 0.06, 1.00 |
 | Mirror | Props | props/mirror.tscn | -2.08, 0.00, 4.47 |
 | Stool | Props | props/stool.tscn | 1.60, 0.00, 3.00 |
-| HearthCushion | Props | props/hearth_cushion.tscn | 3.05, 0.01, -0.98 |
-| HearthCushion2 | Props | props/hearth_cushion.tscn | 3.05, 0.01, 0.16 |
+| HearthCushion | Props | props/hearth_cushion.tscn | 3.05, 0.01, -0.57 |
+| HearthCushion2 | Props | props/hearth_cushion.tscn | 3.05, 0.01, 0.57 |
 | GardenChair | Props | props/garden_chair.tscn | 2.47, 0.00, -6.84 |
 | WindowSeat | Props | props/window_seat.tscn | -3.96, 0.00, -3.96 |
 | BottleShip | Props | props/bottle_ship.tscn | 4.29, 1.60, 2.99 |
@@ -2160,8 +2160,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `join(places: Array[Vector3]) -> void`
 - Tuning: `RUG_RADIUS = 2.0`, `RUG_HEIGHT = 0.037`, `FLOOR_HEIGHT = 0.012`, `REACH = 5.3`, `PIECE = 0.06`, `WIDTH = 0.017`, `BRANCH_EVERY = 0.55`, `SEED = 7`
 
-**`islands.gd`** Islands < Node3D: On Star Tincture the valley breaks into islands that float in space (`Trips.islands()`). The land itself does that in its shaders (trips/islands.gdshaderinc); here is the rock below.
-- Tuning: `DRIFT = 95.0`
+**`islands.gd`** Islands < Node3D: On Star Tincture the valley breaks into islands that float in space (`Trips.islands()`). The land itself does that in its shaders (trips/islands.gdshaderinc); here is the rock below. And the engine learns where everything goes: it hides what it believes to be out of view, and draws far things plainer, both by the box around them. So the boxes have to fit: 95 m of room on all sides of everything once had thousands of trees drawn as if they stood before the window.
+- Methods: `reach(place: Vector2) -> AABB`
+- Tuning: `DRIFT = 95.0`, `SMALL = 25.0`, `SMALL_SLACK = 6.0`, `LOOKS_AT = 4`, `STEP = 24.0`, `NEAR_CRACK = 70.0`, `RESTING = 2`
 
 **`living_room.gd`** LivingRoom < Node: What Wisecaps do to the room. Every surface swells, drifts and grows patterns (trips/living.gdshaderinc), more so where the eyes rest for a while; moss creeps over it; and time stretches: dust, steam and sparks hang in the air. For that, the materials all things share wear a shader that can do it for as long as the trip lasts, as with Star Tincture (OpenSky).
 - Methods: `union() -> float`

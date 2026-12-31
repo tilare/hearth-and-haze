@@ -194,5 +194,5 @@ def mat():
     for p in even(box(W-.042,H-.042,.04),.098): u=np.linspace(0,TAU,11,False); pad(T,np.stack([np.cos(u),np.sin(u)],1)*.0125+p,.0044,'b98a3c',d=.006,soft_=.007)
     for s in(-1,1):
         for i in range(19): x=(i-9)*.0535+q.uniform(-.005,.005); tassel(T,q,i,lambda P,x=x,s=s:np.stack([P[:,0]+x,s*(H+.004+P[:,1])],1),floor)
-    print('MAT',sum(len(p.f) for p in T.parts[M]),'triangles'); place('room/tower_room','Decor/HearthRug','hearth_mat',keep=True,at=(3.65,.020,-.45))
+    print('MAT',sum(len(p.f) for p in T.parts[M]),'triangles'); place('room/tower_room','Decor/HearthRug','hearth_mat',keep=True,at=(3.65,.020,0))
 run('rug',rug,mat)

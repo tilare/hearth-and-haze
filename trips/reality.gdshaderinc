@@ -93,7 +93,8 @@ float planet_height(vec3 p, int kind) {
 /// 1 a sea with land and clouds, 2 bare rock with craters. Returns color and cover.
 vec4 trip_planet(vec3 dir, vec3 where, float size, int kind, float passed) {
 	where = normalize(where);
-	if (dot(dir, where) < 0.85) {
+	// The orbit of the companion reaches 35 degrees to each side of the giant.
+	if (dot(dir, where) < 0.70) {
 		return vec4(0.0);
 	}
 	vec3 its_side = normalize(cross(where, vec3(0.3, 0.2, 1.0)));

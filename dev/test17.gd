@@ -34,7 +34,20 @@ func Wind_(): return root.get_node("Wind")
 func t_isles() -> void:
 	var i = main.get_node("TripRoom/Islands"); ok(not i.visible and T.islands() == 0, "the land is whole"); tinct(); await secs(.3); ok(not i.visible, "at first")
 	T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(T.islands() == 1.0 and i.visible, "then it is in pieces"); ok(shader_in("res://materials/valley_ground.tres") == "open_ground.gdshader", "with the shader for it")
-	T._elapsed = .95*T.current.peak_seconds; await secs(.3); ok(T.islands() == 0 and not i.visible, "whole again before the end")
+	# boxes that fit: room for the way it drifts, but no forest as if it stood before the window, which made the trip slow
+	var tight := true; var n := 0
+	for k in i._large.size():
+		var g = i._large[k]; var own: AABB = i._own_boxes[k]; var rest: AABB = g.global_transform*(own if own.has_volume() else g.get_aabb()); var now: AABB = g.global_transform*g.custom_aabb; n += 1
+		var low := rest.position-now.position; var high := now.end-rest.end
+		# sideways 39 m at most; the edges of leaning islands rise and sink further
+		var fits: bool = now.grow(.1).encloses(rest) and maxf(maxf(low.x, low.z), maxf(high.x, high.z)) < 50.0 and maxf(low.y, high.y) < 130.0
+		if not fits: print("BOX ", g.name, " ", low, " ", high)
+		tight = tight and fits
+	ok(n > 0 and tight, "%d large parts of the land have boxes that fit" % n)
+	# without a window a MultiMesh has no size, so for the forest only the sums can be looked at
+	var far := 0.0; for q in i._seeds: var b: AABB = i.reach(Vector2(q.x, q.y)); far = maxf(far, maxf(b.size.x, b.size.z))
+	ok(i._seeds.size() == 31 and far > 20.0 and far < 50.0 and i.reach(Vector2.ZERO).size == Vector3.ZERO, "no island goes further than it does in the shader (%.0f m)" % far)
+	T._elapsed = .95*T.current.peak_seconds; await secs(.3); ok(T.islands() == 0 and not i.visible, "whole again before the end"); ok(range(i._large.size()).all(func(k): return i._large[k].custom_aabb == i._own_boxes[k]) and range(i._small.size()).all(func(k): return i._small[k].extra_cull_margin == i._small_margins[k]), "and the boxes are as before")
 	T._elapsed = .5*T.current.peak_seconds; await secs(.2); E.sober_requested.emit(); await secs(4); ok(not i.visible and shader_in("res://materials/valley_ground.tres") == "ground.gdshader", "and after the bell")
 	# every part of the land has its anchor: nothing with a place far out may stay behind
 	var none := []

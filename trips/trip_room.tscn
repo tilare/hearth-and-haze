@@ -158,1108 +158,1108 @@ script = ExtResource("1_er461")
 [node name="Fungi" type="Node3D" parent="." unique_id=17821687]
 unique_name_in_owner = true
 
-[node name="Fungus" type="Node3D" parent="Fungi" unique_id=1961131759]
-transform = Transform3D(-0.9303716, -0.023044419, 0.36589295, -0.08009708, 0.9866892, -0.14152327, -0.35776132, -0.16097617, -0.9198334, 3.6202, -0.012, 0.8417)
+[node name="Fungus" type="Node3D" parent="Fungi" unique_id=1023170332]
+transform = Transform3D(0.05307146, 0.050389692, -0.9973185, 0.028956741, 0.99822843, 0.05197657, 0.9981708, -0.031637568, 0.051518314, -2.1225, -0.012, 2.5658)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus" unique_id=747628267]
-transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus" unique_id=1860226592]
+transform = Transform3D(0.157, 0, 0, 0, 0.157, 0, 0, 0, 0.157, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("15_ue1v0")
 
-[node name="Fungus2" type="Node3D" parent="Fungi" unique_id=563337325]
+[node name="Fungus2" type="Node3D" parent="Fungi" unique_id=728787626]
 transform = Transform3D(-0.6881406, -0.09198912, -0.71972257, -0.13558054, 0.9907618, 0.0029999956, 0.7127976, 0.099644795, -0.69425535, -2.4488, -0.012, 2.4881)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus2" unique_id=1696735080]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus2" unique_id=1069290787]
 transform = Transform3D(0.152, 0, 0, 0, 0.152, 0, 0, 0, 0.152, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("16_26i2e")
 
-[node name="Fungus3" type="Node3D" parent="Fungi" unique_id=2119765610]
+[node name="Fungus3" type="Node3D" parent="Fungi" unique_id=563086442]
 transform = Transform3D(0.0034126495, -0.030837858, -0.9995186, -0.15430592, 0.98753685, -0.030995034, 0.98801726, 0.1543374, -0.0013883469, -0.2046, 4.314, -5.1242)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus3" unique_id=1438464961]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus3" unique_id=85996997]
 transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("13_keude")
 
-[node name="Fungus4" type="Node3D" parent="Fungi" unique_id=905967426]
+[node name="Fungus4" type="Node3D" parent="Fungi" unique_id=1852408279]
 transform = Transform3D(0.46240053, 0.07771842, 0.88325846, -0.012957012, 0.99663705, -0.08091146, -0.8865764, 0.025969107, 0.46185252, 2.7759, -0.012, -4.3802)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus4" unique_id=1577074782]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus4" unique_id=1780271697]
 transform = Transform3D(0.154, 0, 0, 0, 0.154, 0, 0, 0, 0.154, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus5" type="Node3D" parent="Fungi" unique_id=944855044]
+[node name="Fungus5" type="Node3D" parent="Fungi" unique_id=516406858]
 transform = Transform3D(-0.7485894, 0.07911439, -0.6582969, 0.01292804, 0.99440855, 0.10480717, 0.6629077, 0.06994705, -0.74542654, 2.7881, -0.012, -4.2817)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus5" unique_id=58655692]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus5" unique_id=3610145]
 transform = Transform3D(0.206, 0, 0, 0, 0.206, 0, 0, 0, 0.206, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus6" type="Node3D" parent="Fungi" unique_id=1118423471]
+[node name="Fungus6" type="Node3D" parent="Fungi" unique_id=865012371]
 transform = Transform3D(0.6958623, 0.071609825, -0.7145962, 0.06117872, 0.985489, 0.15833089, 0.7155648, -0.15389457, 0.68138355, 0.2684, -0.012, -2.3374)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus6" unique_id=1986938128]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus6" unique_id=53627937]
 transform = Transform3D(0.094, 0, 0, 0, 0.094, 0, 0, 0, 0.094, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("11_ormk0")
 
-[node name="Fern" type="Node3D" parent="Fungi" unique_id=1351035346 groups=["grove_fern"]]
+[node name="Fern" type="Node3D" parent="Fungi" unique_id=1386590232 groups=["grove_fern"]]
 transform = Transform3D(-0.63977367, 0, 0.76856333, 0, 1, 0, -0.76856333, 0, -0.63977367, -3.8117, -0.012, 1.7131)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern" unique_id=954630903]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern" unique_id=1825355972]
 transform = Transform3D(0.872, 0, 0, 0, 0.872, 0, 0, 0, 0.872, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fungus7" type="Node3D" parent="Fungi" unique_id=1666965071]
-transform = Transform3D(0.21998942, -0.16892669, 0.96076447, 0.16668886, 0.9769166, 0.13359934, -0.9611553, 0.1307583, 0.24306951, -3.2093, -0.012, -2.3789)
+[node name="Fungus7" type="Node3D" parent="Fungi" unique_id=375061097]
+transform = Transform3D(0.9515329, -0.048602622, -0.30368227, 0.009918027, 0.9917696, -0.12765077, 0.307387, 0.11845197, 0.94418347, 1.3919, -0.012, -3.5616)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus7" unique_id=297257469]
-transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus7" unique_id=310878797]
+transform = Transform3D(0.213, 0, 0, 0, 0.213, 0, 0, 0, 0.213, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
+mesh = ExtResource("10_gl07g")
 
-[node name="Fungus8" type="Node3D" parent="Fungi" unique_id=1493147820]
-transform = Transform3D(0.63639855, -0.047462244, 0.76989883, 0.16281903, 0.98388207, -0.073932484, -0.7539807, 0.17240469, 0.6338689, -3.5539, -0.012, -2.0439)
+[node name="Fungus8" type="Node3D" parent="Fungi" unique_id=820961484]
+transform = Transform3D(0.3472173, -0.032135032, 0.937234, 0.13754252, 0.99035, -0.016999181, -0.9276434, 0.13481192, 0.34828657, 0.5246, -0.012, -2.9097)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus8" unique_id=1249051505]
-transform = Transform3D(0.086, 0, 0, 0, 0.086, 0, 0, 0, 0.086, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus8" unique_id=1572784747]
+transform = Transform3D(0.219, 0, 0, 0, 0.219, 0, 0, 0, 0.219, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("12_apv17")
 
-[node name="Fungus9" type="Node3D" parent="Fungi" unique_id=1759454935]
+[node name="Fungus9" type="Node3D" parent="Fungi" unique_id=1585134815]
 transform = Transform3D(-0.96291316, 0.16048473, -0.21689396, 0.13548917, 0.98277694, 0.12566687, 0.23332599, 0.09161951, -0.9680728, -5.1284, 4.314, -0.2905)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus9" unique_id=111715735]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus9" unique_id=1640895384]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("11_ormk0")
 
-[node name="Fungus10" type="Node3D" parent="Fungi" unique_id=1161519532]
+[node name="Fungus10" type="Node3D" parent="Fungi" unique_id=1757780266]
 transform = Transform3D(0.40021047, 0.009468469, -0.9163744, -0.057960965, 0.9982062, -0.014999437, 0.9145885, 0.05911687, 0.40004137, -2.411, -0.012, -4.329)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus10" unique_id=855168704]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus10" unique_id=389434393]
 transform = Transform3D(0.591, 0, 0, 0, 0.591, 0, 0, 0, 0.591, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("13_keude")
 
-[node name="Fern2" type="Node3D" parent="Fungi" unique_id=1828116238 groups=["grove_fern"]]
+[node name="Fern2" type="Node3D" parent="Fungi" unique_id=823943599 groups=["grove_fern"]]
 transform = Transform3D(0.8892927, 0, 0.45733845, 0, 1, 0, -0.45733845, 0, 0.8892927, 0.5761, -0.012, -2.3433)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern2" unique_id=274662937]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern2" unique_id=721339168]
 transform = Transform3D(0.293, 0, 0, 0, 0.293, 0, 0, 0, 0.293, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fungus11" type="Node3D" parent="Fungi" unique_id=785040299]
+[node name="Fungus11" type="Node3D" parent="Fungi" unique_id=406504430]
 transform = Transform3D(-0.4562207, 0.013519799, 0.889764, -0.024987599, 0.99929565, -0.027996343, -0.88951576, -0.035005577, -0.45556155, -0.5192, -0.012, -2.3716)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus11" unique_id=1876395403]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus11" unique_id=397267756]
 transform = Transform3D(0.529, 0, 0, 0, 0.529, 0, 0, 0, 0.529, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("16_26i2e")
 
-[node name="Fungus12" type="Node3D" parent="Fungi" unique_id=241413174]
+[node name="Fungus12" type="Node3D" parent="Fungi" unique_id=292219855]
 transform = Transform3D(-0.3936307, 0.19265977, -0.89885324, 0.14884822, 0.97824645, 0.14449243, 0.90713793, -0.076916054, -0.41374487, -1.3214, -0.012, -1.6753)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus12" unique_id=341069743]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus12" unique_id=714253460]
 transform = Transform3D(0.201, 0, 0, 0, 0.201, 0, 0, 0, 0.201, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus13" type="Node3D" parent="Fungi" unique_id=133861457]
+[node name="Fungus13" type="Node3D" parent="Fungi" unique_id=1632015216]
 transform = Transform3D(0.830289, -0.12972216, -0.54202616, 0.09947299, 0.9914119, -0.08489768, 0.5483843, 0.01657265, 0.8360622, -3.4903, -0.012, 1.4084)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus13" unique_id=1957742887]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus13" unique_id=1622949092]
 transform = Transform3D(0.483, 0, 0, 0, 0.483, 0, 0, 0, 0.483, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("11_ormk0")
 
-[node name="Fungus14" type="Node3D" parent="Fungi" unique_id=464827587]
+[node name="Fungus14" type="Node3D" parent="Fungi" unique_id=1866185965]
 transform = Transform3D(0.9859739, -0.11156072, 0.12413596, 0.100392655, 0.99060446, 0.092866, -0.13332984, -0.079101115, 0.98791003, 5.065, 1.554, 1.337)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus14" unique_id=1567470402]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus14" unique_id=931257274]
 transform = Transform3D(0.112, 0, 0, 0, 0.112, 0, 0, 0, 0.112, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("10_gl07g")
 
-[node name="Fern3" type="Node3D" parent="Fungi" unique_id=1611262526 groups=["grove_fern"]]
-transform = Transform3D(-0.94427633, 0, -0.32915384, 0, 1, 0, 0.32915384, 0, -0.94427633, -0.3673, -0.012, 2.7039)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern3" unique_id=1271433112]
-transform = Transform3D(0.253, 0, 0, 0, 0.253, 0, 0, 0, 0.253, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus15" type="Node3D" parent="Fungi" unique_id=777313047]
-transform = Transform3D(-0.9746723, -0.07777995, -0.20967649, -0.08781964, 0.9953731, 0.038990114, 0.2056737, 0.056416295, -0.97699314, -3.5391, -0.012, 1.168)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus15" unique_id=508356771]
-transform = Transform3D(0.209, 0, 0, 0, 0.209, 0, 0, 0, 0.209, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus16" type="Node3D" parent="Fungi" unique_id=673250929]
-transform = Transform3D(0.6199262, 0.03545513, 0.78385866, 0.14940834, 0.9753679, -0.16227917, -0.7703042, 0.21771613, 0.59935886, 1.4803, -0.012, -2.4719)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus16" unique_id=1206521733]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fern4" type="Node3D" parent="Fungi" unique_id=179902735 groups=["grove_fern"]]
-transform = Transform3D(0.7065501, 0, -0.707663, 0, 1, 0, 0.707663, 0, 0.7065501, 1.4729, -0.012, -4.0174)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern4" unique_id=729885137]
-transform = Transform3D(0.321, 0, 0, 0, 0.321, 0, 0, 0, 0.321, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus17" type="Node3D" parent="Fungi" unique_id=2066222058]
-transform = Transform3D(0.96241504, 0.08110473, -0.2591898, -0.08290407, 0.9965495, 0.0039999895, 0.25861987, 0.017638238, 0.96581817, 4.5394, 4.314, -2.4015)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus17" unique_id=1462735319]
-transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus18" type="Node3D" parent="Fungi" unique_id=1353118170]
-transform = Transform3D(0.97971654, -0.17335968, -0.10050793, 0.16343176, 0.9814904, -0.09983342, 0.11595466, 0.081382275, 0.9899149, 0.8377, -0.012, 2.1766)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus18" unique_id=1140199543]
-transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus19" type="Node3D" parent="Fungi" unique_id=26077894]
-transform = Transform3D(-0.06919631, 0.03621101, 0.9969457, 0.088842556, 0.99559397, -0.0299955, -0.99363923, 0.08649562, -0.0721085, -2.8602, -0.012, -3.6657)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus19" unique_id=1898826671]
-transform = Transform3D(0.585, 0, 0, 0, 0.585, 0, 0, 0, 0.585, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus20" type="Node3D" parent="Fungi" unique_id=343105200]
-transform = Transform3D(-0.3803725, -0.0015452467, -0.92483205, 0.11262979, 0.99247783, -0.04798157, 0.9179495, -0.122414514, -0.37733722, -2.7917, 4.314, -4.3178)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus20" unique_id=2002156926]
-transform = Transform3D(0.206, 0, 0, 0, 0.206, 0, 0, 0, 0.206, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus21" type="Node3D" parent="Fungi" unique_id=948847640]
-transform = Transform3D(0.9297717, -0.02484926, -0.36729702, 0.05581756, 0.99569994, 0.073932484, 0.36388043, -0.08924195, 0.9271607, -3.9027, -0.012, 1.3779)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus21" unique_id=2050199355]
-transform = Transform3D(0.341, 0, 0, 0, 0.341, 0, 0, 0, 0.341, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus22" type="Node3D" parent="Fungi" unique_id=1463947856]
-transform = Transform3D(-0.9966626, 0.027072068, 0.07701178, 0.0357586, 0.9928654, 0.11375324, -0.07338279, 0.11612744, -0.9905198, 3.4335, -0.012, 1.7058)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus22" unique_id=595796377]
-transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus23" type="Node3D" parent="Fungi" unique_id=1563453301]
-transform = Transform3D(0.12976894, -0.047781765, -0.99039227, 0.031963576, 0.9985207, -0.043985803, 0.9910289, -0.025948487, 0.13110425, 4.2362, -0.012, 2.4757)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus23" unique_id=1113748312]
-transform = Transform3D(0.354, 0, 0, 0, 0.354, 0, 0, 0, 0.354, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus24" type="Node3D" parent="Fungi" unique_id=613369618]
-transform = Transform3D(-0.3204585, 0.009152045, 0.9472183, -0.0009999499, 0.9999495, -0.009999833, -0.947262, -0.004151702, -0.32043314, 1.8756, -0.012, -2.7255)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus24" unique_id=231615863]
-transform = Transform3D(0.304, 0, 0, 0, 0.304, 0, 0, 0, 0.304, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fungus25" type="Node3D" parent="Fungi" unique_id=1044085916]
-transform = Transform3D(0.8560284, 0.1292803, -0.50050175, -0.14646932, 0.98920256, 0.004999979, 0.49574402, 0.069028035, 0.86572105, -2.6477, -0.012, 1.5711)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus25" unique_id=1257538835]
-transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus26" type="Node3D" parent="Fungi" unique_id=1241316659]
-transform = Transform3D(-0.9871789, 0.06171835, 0.14720224, 0.08483761, 0.9840506, 0.15635581, -0.1352044, 0.16683945, -0.97667, 0.3515, -0.012, 3.4206)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus26" unique_id=1010800679]
-transform = Transform3D(0.177, 0, 0, 0, 0.177, 0, 0, 0, 0.177, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("12_apv17")
-
-[node name="Fungus27" type="Node3D" parent="Fungi" unique_id=92217960]
-transform = Transform3D(-0.36527297, -0.06311008, 0.92875874, -0.01996268, 0.9980009, 0.059964005, -0.9306864, 0.003362717, -0.3658026, 4.6887, -0.012, -1.471)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus27" unique_id=1966072936]
-transform = Transform3D(0.645, 0, 0, 0, 0.645, 0, 0, 0, 0.645, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus28" type="Node3D" parent="Fungi" unique_id=1369857247]
-transform = Transform3D(-0.99554324, -0.019598272, -0.092247024, -0.02199135, 0.99944556, 0.024997396, 0.09170598, 0.026914626, -0.9954223, -3.1837, -0.012, 1.9796)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus28" unique_id=156308235]
-transform = Transform3D(0.776, 0, 0, 0, 0.776, 0, 0, 0, 0.776, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus29" type="Node3D" parent="Fungi" unique_id=1347023797]
-transform = Transform3D(0.07669802, -0.149678, -0.98575544, -0.14069286, 0.9771505, -0.15931821, 0.98707795, 0.15090816, 0.05388689, 1.9963, -0.012, -4.6521)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus29" unique_id=599329956]
-transform = Transform3D(0.191, 0, 0, 0, 0.191, 0, 0, 0, 0.191, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fungus30" type="Node3D" parent="Fungi" unique_id=1346617557]
-transform = Transform3D(-0.88931894, 0.061309982, -0.4531588, 0.07890207, 0.99668175, -0.019998666, 0.450429, -0.053540356, -0.8912055, -3.5016, -0.012, 1.7915)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus30" unique_id=1771013945]
-transform = Transform3D(0.343, 0, 0, 0, 0.343, 0, 0, 0, 0.343, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus31" type="Node3D" parent="Fungi" unique_id=987460007]
-transform = Transform3D(-0.93822587, 0.046517204, 0.34288242, 0.09984187, 0.98516977, 0.13954312, -0.3313062, 0.16515698, -0.9289561, -3.2781, -0.012, 1.6467)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus31" unique_id=980093435]
-transform = Transform3D(0.141, 0, 0, 0, 0.141, 0, 0, 0, 0.141, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus32" type="Node3D" parent="Fungi" unique_id=1251073395]
-transform = Transform3D(0.33545676, -0.08272806, -0.9384161, -0.15769203, 0.9771505, -0.14251314, 0.9287637, 0.19578774, 0.31474623, 4.6524, 1.574, -1.0049)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus32" unique_id=94806264]
-transform = Transform3D(0.141, 0, 0, 0, 0.141, 0, 0, 0, 0.141, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus33" type="Node3D" parent="Fungi" unique_id=1817916748]
-transform = Transform3D(0.9014729, -0.11169275, -0.41817608, 0.09669067, 0.99368274, -0.05696914, 0.42189738, 0.010922413, 0.90657777, 2.9332, -0.012, -4.1521)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus33" unique_id=1034153756]
-transform = Transform3D(0.496, 0, 0, 0, 0.496, 0, 0, 0, 0.496, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus34" type="Node3D" parent="Fungi" unique_id=76252226]
-transform = Transform3D(-0.23103656, 0.10765335, 0.966971, 0.1381423, 0.98742056, -0.07692394, -0.96308815, 0.11580735, -0.24300176, -2.8188, -0.012, -4.0558)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus34" unique_id=1080147019]
-transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fungus35" type="Node3D" parent="Fungi" unique_id=2081759546]
-transform = Transform3D(-0.9241614, -0.020335529, -0.38146076, -0.06265006, 0.9931294, 0.09883836, 0.37682995, 0.11524113, -0.9190858, -2.9245, -0.012, 1.8655)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus35" unique_id=1195586868]
-transform = Transform3D(0.512, 0, 0, 0, 0.512, 0, 0, 0, 0.512, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fungus36" type="Node3D" parent="Fungi" unique_id=1717869758]
-transform = Transform3D(-0.7118151, 0.13600516, 0.68907315, 0.06940582, 0.98989165, -0.12368247, -0.69892925, -0.040213373, -0.7140594, -0.1271, -0.012, -2.3097)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus36" unique_id=268883191]
-transform = Transform3D(0.202, 0, 0, 0, 0.202, 0, 0, 0, 0.202, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus37" type="Node3D" parent="Fungi" unique_id=1096430309]
-transform = Transform3D(0.05307146, 0.050389692, -0.9973185, 0.028956741, 0.99822843, 0.05197657, 0.9981708, -0.031637568, 0.051518314, -2.1225, -0.012, 2.5658)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus37" unique_id=333693341]
-transform = Transform3D(0.157, 0, 0, 0, 0.157, 0, 0, 0, 0.157, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fern5" type="Node3D" parent="Fungi" unique_id=1108882759 groups=["grove_fern"]]
-transform = Transform3D(-0.062348418, 0, -0.99805444, 0, 1, 0, 0.99805444, 0, -0.062348418, 2.0587, -0.012, 2.2268)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern5" unique_id=1188659551]
-transform = Transform3D(0.428, 0, 0, 0, 0.428, 0, 0, 0, 0.428, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus38" type="Node3D" parent="Fungi" unique_id=483254711]
-transform = Transform3D(0.57071555, 0.07793096, -0.81744146, -0.02592004, 0.99670005, 0.07692394, 0.8207387, -0.02271357, 0.57085216, 3.1368, -0.012, 1.9225)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus38" unique_id=247540068]
-transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fern6" type="Node3D" parent="Fungi" unique_id=1692394304 groups=["grove_fern"]]
-transform = Transform3D(0.41395658, 0, 0.9102966, 0, 1, 0, -0.9102966, 0, 0.41395658, 1.7871, -0.012, -3.6511)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern6" unique_id=1833522647]
-transform = Transform3D(0.753, 0, 0, 0, 0.753, 0, 0, 0, 0.753, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus39" type="Node3D" parent="Fungi" unique_id=1328683495]
-transform = Transform3D(-0.96675843, 0.08262054, -0.24197532, 0.08688816, 0.9961935, -0.006999943, 0.24047591, -0.027792044, -0.97025716, 4.9289, -0.012, -1.8694)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus39" unique_id=126039320]
-transform = Transform3D(0.308, 0, 0, 0, 0.308, 0, 0, 0, 0.308, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus40" type="Node3D" parent="Fungi" unique_id=472608151]
-transform = Transform3D(0.6687089, -0.054260142, 0.7415418, -0.07908756, 0.9864847, 0.14350285, -0.73930615, -0.15460837, 0.65537983, 1.793, -0.012, -3.3407)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus40" unique_id=1144830554]
-transform = Transform3D(0.103, 0, 0, 0, 0.103, 0, 0, 0, 0.103, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus41" type="Node3D" parent="Fungi" unique_id=1621731117]
-transform = Transform3D(0.6091368, 0.019400565, 0.79282784, 0.03195614, 0.9982884, -0.048980393, -0.79242104, 0.055171475, 0.60747427, -1.9459, -0.012, 2.4462)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus41" unique_id=778743210]
-transform = Transform3D(0.123, 0, 0, 0, 0.123, 0, 0, 0, 0.123, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus42" type="Node3D" parent="Fungi" unique_id=160932439]
-transform = Transform3D(0.90715694, 0.02706629, 0.4199212, -0.08720075, 0.98835844, 0.12467473, -0.41165817, -0.14971699, 0.8989563, 2.3735, -0.012, -4.2071)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus42" unique_id=1197071310]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fungus43" type="Node3D" parent="Fungi" unique_id=1323924111]
-transform = Transform3D(-0.36102825, 0.07318398, -0.9296788, -0.03484487, 0.9951611, 0.09187027, 0.93190366, 0.0655623, -0.3567312, 3.8045, -0.012, 1.5114)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus43" unique_id=996663493]
-transform = Transform3D(0.177, 0, 0, 0, 0.177, 0, 0, 0, 0.177, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus44" type="Node3D" parent="Fungi" unique_id=787853433]
-transform = Transform3D(0.95617414, -0.15959677, -0.24547906, 0.13988619, 0.9855172, -0.09585261, 0.2572216, 0.057312652, 0.9646514, -4.0873, -0.012, 1.421)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus44" unique_id=1963135326]
-transform = Transform3D(0.169, 0, 0, 0, 0.169, 0, 0, 0, 0.169, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fern7" type="Node3D" parent="Fungi" unique_id=349329849 groups=["grove_fern"]]
-transform = Transform3D(0.81377083, 0, -0.5811859, 0, 1, 0, 0.5811859, 0, 0.81377083, -1.0404, -0.012, -2.476)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern7" unique_id=992785963]
-transform = Transform3D(0.459, 0, 0, 0, 0.459, 0, 0, 0, 0.459, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fern8" type="Node3D" parent="Fungi" unique_id=1233351536 groups=["grove_fern"]]
-transform = Transform3D(0.6370082, 0, -0.77085704, 0, 1, 0, 0.77085704, 0, 0.6370082, 1.5335, -0.012, -2.0075)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern8" unique_id=965564789]
-transform = Transform3D(0.454, 0, 0, 0, 0.454, 0, 0, 0, 0.454, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus45" type="Node3D" parent="Fungi" unique_id=732000621]
-transform = Transform3D(0.71909183, -0.07300797, -0.69106936, -0.03169037, 0.98998606, -0.1375624, 0.6941921, 0.12082024, 0.7095772, -1.755, -0.012, 2.107)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus45" unique_id=681926598]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fern9" type="Node3D" parent="Fungi" unique_id=692503420 groups=["grove_fern"]]
-transform = Transform3D(0.9999595, 0, 0.008999879, 0, 1, 0, -0.008999879, 0, 0.9999595, -2.2631, -0.012, 2.13)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern9" unique_id=1950168159]
-transform = Transform3D(0.186, 0, 0, 0, 0.186, 0, 0, 0, 0.186, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fern10" type="Node3D" parent="Fungi" unique_id=1218717027 groups=["grove_fern"]]
-transform = Transform3D(0.35208365, 0, 0.9359685, 0, 1, 0, -0.9359685, 0, 0.35208365, 1.5019, -0.012, 2.1386)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern10" unique_id=77978386]
-transform = Transform3D(0.503, 0, 0, 0, 0.503, 0, 0, 0, 0.503, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus46" type="Node3D" parent="Fungi" unique_id=616002458]
-transform = Transform3D(0.9916826, -0.12106598, -0.043688208, 0.12625529, 0.9809766, 0.1474603, 0.025004687, -0.15174969, 0.9881026, 4.3851, -0.012, 2.6224)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus46" unique_id=250211077]
-transform = Transform3D(0.194, 0, 0, 0, 0.194, 0, 0, 0, 0.194, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus47" type="Node3D" parent="Fungi" unique_id=1161607663]
-transform = Transform3D(0.81757784, -0.039480824, -0.57446307, 0.029985363, 0.99921227, -0.02599707, 0.5750369, 0.0040291473, 0.8181176, 4.7077, 1.554, 1.3295)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus47" unique_id=869173155]
-transform = Transform3D(0.091, 0, 0, 0, 0.091, 0, 0, 0, 0.091, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus48" type="Node3D" parent="Fungi" unique_id=176028638]
-transform = Transform3D(0.74697506, -0.033504367, 0.66400725, -0.04772232, 0.9934513, 0.10381263, -0.663137, -0.10923341, 0.7404845, -1.4235, -0.012, -4.4864)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus48" unique_id=1362519892]
-transform = Transform3D(0.218, 0, 0, 0, 0.218, 0, 0, 0, 0.218, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fern11" type="Node3D" parent="Fungi" unique_id=1757448419 groups=["grove_fern"]]
-transform = Transform3D(0.41395658, 0, 0.9102966, 0, 1, 0, -0.9102966, 0, 0.41395658, 1.6762, -0.012, -2.591)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern11" unique_id=96893194]
-transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus49" type="Node3D" parent="Fungi" unique_id=2114165524]
-transform = Transform3D(0.2907346, -0.122112334, -0.9489794, -0.13562568, 0.97654814, -0.16721085, 0.94714254, 0.17731996, 0.26735476, -4.2837, -0.012, 2.4251)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus49" unique_id=242955469]
-transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fungus50" type="Node3D" parent="Fungi" unique_id=1096066323]
-transform = Transform3D(-0.3308675, 0.053757347, 0.9421448, 0.10180078, 0.9945832, -0.020998456, -0.93817025, 0.08896337, -0.33454776, -1.511, -0.012, 1.6941)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus50" unique_id=637743158]
-transform = Transform3D(0.184, 0, 0, 0, 0.184, 0, 0, 0, 0.184, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus51" type="Node3D" parent="Fungi" unique_id=142784428]
-transform = Transform3D(0.4779143, 0.054478, -0.8767155, -0.023968892, 0.9985121, 0.048980393, 0.8780794, -0.0023945328, 0.478509, 3.6722, -0.012, 1.7458)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus51" unique_id=1222601627]
-transform = Transform3D(0.587, 0, 0, 0, 0.587, 0, 0, 0, 0.587, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fern12" type="Node3D" parent="Fungi" unique_id=531015366 groups=["grove_fern"]]
-transform = Transform3D(0.9827176, 0, -0.18511136, 0, 1, 0, 0.18511136, 0, 0.9827176, 2.0314, -0.012, -4.3897)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern12" unique_id=1109033671]
-transform = Transform3D(0.751, 0, 0, 0, 0.751, 0, 0, 0, 0.751, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fern13" type="Node3D" parent="Fungi" unique_id=1551499537 groups=["grove_fern"]]
-transform = Transform3D(0.95197135, 0, -0.30618712, 0, 1, 0, 0.30618712, 0, 0.95197135, 1.4226, -0.012, -3.6402)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern13" unique_id=1789422081]
-transform = Transform3D(0.352, 0, 0, 0, 0.352, 0, 0, 0, 0.352, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus52" type="Node3D" parent="Fungi" unique_id=1944953986]
-transform = Transform3D(-0.8698935, 0.032641716, -0.4921582, 0.117507555, 0.9827929, -0.14251314, 0.47903776, -0.18180357, -0.85876083, 2.6423, 4.314, 4.3903)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus52" unique_id=324002097]
-transform = Transform3D(0.257, 0, 0, 0, 0.257, 0, 0, 0, 0.257, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("12_apv17")
-
-[node name="Fungus53" type="Node3D" parent="Fungi" unique_id=1079057456]
-transform = Transform3D(0.6804964, 0.11847749, -0.7231097, -0.08160543, 0.9929566, 0.08589403, 0.7281931, 0.0005590953, 0.6853718, 4.8884, -0.012, -1.4016)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus53" unique_id=1234302920]
-transform = Transform3D(0.103, 0, 0, 0, 0.103, 0, 0, 0, 0.103, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("13_keude")
-
-[node name="Fungus54" type="Node3D" parent="Fungi" unique_id=1399979154]
-transform = Transform3D(-0.8510496, 0.023999205, 0.52453655, 0.050943002, 0.99801624, 0.03699156, -0.5226082, 0.05820312, -0.8505839, -0.8362, -0.012, -2.3491)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus54" unique_id=868202864]
-transform = Transform3D(0.329, 0, 0, 0, 0.329, 0, 0, 0, 0.329, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus55" type="Node3D" parent="Fungi" unique_id=153360591]
-transform = Transform3D(-0.86684597, 0.017873015, -0.49825564, -0.053525295, 0.9902455, 0.12864251, 0.49569464, 0.13818252, -0.8574336, 0.2272, -0.012, -1.9368)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus55" unique_id=1243654170]
-transform = Transform3D(0.098, 0, 0, 0, 0.098, 0, 0, 0, 0.098, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus56" type="Node3D" parent="Fungi" unique_id=1776673744]
-transform = Transform3D(0.98270583, 0.039918005, -0.18081988, -0.028938413, 0.99759656, 0.06295834, 0.18289846, -0.056636885, 0.9814991, 2.4431, 4.314, 4.502)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus56" unique_id=1727985134]
-transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fern14" type="Node3D" parent="Fungi" unique_id=1081902644 groups=["grove_fern"]]
-transform = Transform3D(0.22175205, 0, -0.9751031, 0, 1, 0, 0.9751031, 0, 0.22175205, 4.909, -0.012, -1.6261)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern14" unique_id=268741348]
-transform = Transform3D(0.416, 0, 0, 0, 0.416, 0, 0, 0, 0.416, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fungus57" type="Node3D" parent="Fungi" unique_id=2139973425]
-transform = Transform3D(-0.35479352, 0.010671666, -0.9348838, -0.019995056, 0.9996196, 0.018998856, 0.9347308, 0.025433723, -0.35444516, 2.5565, -0.012, -4.4001)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus57" unique_id=1485331598]
-transform = Transform3D(0.635, 0, 0, 0, 0.635, 0, 0, 0, 0.635, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fungus58" type="Node3D" parent="Fungi" unique_id=529998471]
-transform = Transform3D(0.7458298, -0.03221972, 0.6653569, 0.0857951, 0.9951567, -0.04798157, -0.66058844, 0.092870444, 0.7449818, -2.822, 4.314, 4.2926)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus58" unique_id=148311183]
-transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus59" type="Node3D" parent="Fungi" unique_id=1271443221]
-transform = Transform3D(0.4467041, -0.02369562, -0.89436793, 0.026994439, 0.99955106, -0.012999634, 0.8942744, -0.01833597, 0.4471432, 3.2306, -0.012, 1.6702)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus59" unique_id=1776550599]
-transform = Transform3D(0.618, 0, 0, 0, 0.618, 0, 0, 0, 0.618, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fern15" type="Node3D" parent="Fungi" unique_id=76348845 groups=["grove_fern"]]
-transform = Transform3D(0.5952775, 0, -0.8035202, 0, 1, 0, 0.8035202, 0, 0.5952775, -3.8618, -0.012, -1.8137)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern15" unique_id=148610619]
-transform = Transform3D(0.286, 0, 0, 0, 0.286, 0, 0, 0, 0.286, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("7_613ek")
-
-[node name="Fern16" type="Node3D" parent="Fungi" unique_id=1770589340 groups=["grove_fern"]]
-transform = Transform3D(-0.9997669, 0, 0.02159109, 0, 1, 0, -0.02159109, 0, -0.9997669, -0.7237, -0.012, -2.9233)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern16" unique_id=823668095]
-transform = Transform3D(0.405, 0, 0, 0, 0.405, 0, 0, 0, 0.405, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus60" type="Node3D" parent="Fungi" unique_id=1162152045]
-transform = Transform3D(-0.16090699, 0.19474061, -0.9675666, 0.16482867, 0.9718752, 0.16819668, 0.97310865, -0.13241869, -0.18848036, 1.8753, -0.012, -4.0073)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus60" unique_id=1812045016]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fern17" type="Node3D" parent="Fungi" unique_id=353677674 groups=["grove_fern"]]
-transform = Transform3D(-0.58865076, 0, -0.80838746, 0, 1, 0, 0.80838746, 0, -0.58865076, -3.2112, -0.012, 2.3865)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern17" unique_id=864276299]
-transform = Transform3D(0.335, 0, 0, 0, 0.335, 0, 0, 0, 0.335, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus61" type="Node3D" parent="Fungi" unique_id=707546342]
-transform = Transform3D(-0.7196362, -0.026728176, -0.69383675, 0.11142521, 0.9818632, -0.15339202, 0.6853526, -0.18769735, -0.70360607, -3.7929, -0.012, -2.9458)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus61" unique_id=1029813545]
-transform = Transform3D(0.142, 0, 0, 0, 0.142, 0, 0, 0, 0.142, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus62" type="Node3D" parent="Fungi" unique_id=1056035478]
-transform = Transform3D(0.6682757, -0.1664651, 0.7250497, 0.16478644, 0.9835545, 0.073932484, -0.72543305, 0.07007107, 0.68471676, -1.4191, -0.012, 1.7198)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus62" unique_id=149019599]
-transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("13_keude")
-
-[node name="Fern18" type="Node3D" parent="Fungi" unique_id=1941318942 groups=["grove_fern"]]
-transform = Transform3D(0.045780346, 0, 0.99895155, 0, 1, 0, -0.99895155, 0, 0.045780346, 3.86, -0.012, 2.4978)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern18" unique_id=1362547201]
-transform = Transform3D(0.327, 0, 0, 0, 0.327, 0, 0, 0, 0.327, 0, 0, 0)
-material_override = ExtResource("grove_leaf")
-cast_shadow = 0
-mesh = ExtResource("14_ium44")
-
-[node name="Fungus63" type="Node3D" parent="Fungi" unique_id=822229761]
-transform = Transform3D(0.08314201, 0.04101108, -0.9956935, 0.12153935, 0.9912767, 0.050977893, 0.98909837, -0.12525433, 0.07743228, 0.5555, -0.012, -3.1191)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus63" unique_id=286789329]
-transform = Transform3D(0.105, 0, 0, 0, 0.105, 0, 0, 0, 0.105, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus64" type="Node3D" parent="Fungi" unique_id=214759250]
-transform = Transform3D(0.96038795, 0.0005730521, 0.27866587, 0.017962178, 0.99779105, -0.06395632, -0.27808696, 0.066428326, 0.9582562, -3.6603, -0.012, 2.7044)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus64" unique_id=1603631755]
-transform = Transform3D(0.388, 0, 0, 0, 0.388, 0, 0, 0, 0.388, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
-
-[node name="Fungus65" type="Node3D" parent="Fungi" unique_id=237353815]
-transform = Transform3D(0.6726246, 0.035439864, -0.7391348, -0.02298959, 0.9993712, 0.02699672, 0.7396267, -0.0011662506, 0.6730163, -2.5431, -0.012, -3.5649)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus65" unique_id=1562876429]
-transform = Transform3D(0.167, 0, 0, 0, 0.167, 0, 0, 0, 0.167, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fungus66" type="Node3D" parent="Fungi" unique_id=1375650674]
-transform = Transform3D(0.83513975, -0.008226572, 0.5499762, -0.03689836, 0.99679786, 0.07094037, -0.54879874, -0.079538345, 0.832162, 4.9479, -0.012, 1.4811)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus66" unique_id=793913497]
-transform = Transform3D(0.583, 0, 0, 0, 0.583, 0, 0, 0, 0.583, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("3_xs6sy")
-
-[node name="Fungus67" type="Node3D" parent="Fungi" unique_id=1021395973]
-transform = Transform3D(0.995955, 0.016614443, -0.08830421, -0.004957138, 0.9914194, 0.13062564, 0.08971677, -0.12965952, 0.9874914, 4.676, 1.574, -0.5608)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus67" unique_id=2039675388]
-transform = Transform3D(0.129, 0, 0, 0, 0.129, 0, 0, 0, 0.129, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus68" type="Node3D" parent="Fungi" unique_id=233418278]
-transform = Transform3D(-0.58551335, 0.1301671, -0.80014414, 0.116396286, 0.9902964, 0.075926855, 0.802263, -0.04867761, -0.5949828, -5.1077, 4.294, 0.5128)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus68" unique_id=765139820]
-transform = Transform3D(0.206, 0, 0, 0, 0.206, 0, 0, 0, 0.206, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("9_6knh6")
-
-[node name="Fungus69" type="Node3D" parent="Fungi" unique_id=601172001]
-transform = Transform3D(0.48516622, -0.043494903, -0.87333953, -0.032917757, 0.9971457, -0.06794761, 0.8738021, 0.06171426, 0.48234963, 2.3077, -0.012, -3.9044)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus69" unique_id=867658461]
-transform = Transform3D(0.349, 0, 0, 0, 0.349, 0, 0, 0, 0.349, 0, 0, 0)
-material_override = ExtResource("grove_violet")
-cast_shadow = 0
-mesh = ExtResource("16_26i2e")
-
-[node name="Fungus70" type="Node3D" parent="Fungi" unique_id=552169323]
-transform = Transform3D(0.89139485, -0.00836353, 0.45315036, -0.06620809, 0.98670125, 0.14844929, -0.4483656, -0.16232917, 0.8789867, 4.6785, 1.574, 0.6629)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus70" unique_id=859649200]
-transform = Transform3D(0.113, 0, 0, 0, 0.113, 0, 0, 0, 0.113, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus71" type="Node3D" parent="Fungi" unique_id=2011111497]
-transform = Transform3D(-0.2680697, 0.08893571, 0.9592857, -0.001991356, 0.9956766, -0.092866, -0.9633974, -0.026804842, -0.26673365, 4.4407, -0.012, -1.2719)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus71" unique_id=1760863611]
-transform = Transform3D(0.214, 0, 0, 0, 0.214, 0, 0, 0, 0.214, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("10_gl07g")
-
-[node name="Fern19" type="Node3D" parent="Fungi" unique_id=2047466680 groups=["grove_fern"]]
+[node name="Fern3" type="Node3D" parent="Fungi" unique_id=919347095 groups=["grove_fern"]]
 transform = Transform3D(-0.95551145, 0, -0.29495394, 0, 1, 0, 0.29495394, 0, -0.95551145, 0.2884, -0.012, 2.7844)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern19" unique_id=365493273]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern3" unique_id=386476971]
 transform = Transform3D(0.316, 0, 0, 0, 0.316, 0, 0, 0, 0.316, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fungus72" type="Node3D" parent="Fungi" unique_id=691170472]
-transform = Transform3D(-0.04299083, -0.15948297, -0.98626417, 0.10732463, 0.98072714, -0.16326584, 0.9932941, -0.11286937, -0.025045821, 2.4523, 4.314, -4.5085)
+[node name="Fungus15" type="Node3D" parent="Fungi" unique_id=1100634195]
+transform = Transform3D(-0.9746723, -0.07777995, -0.20967649, -0.08781964, 0.9953731, 0.038990114, 0.2056737, 0.056416295, -0.97699314, -3.5391, -0.012, 1.168)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus72" unique_id=84796576]
-transform = Transform3D(0.202, 0, 0, 0, 0.202, 0, 0, 0, 0.202, 0, 0, 0)
-material_override = ExtResource("grove_honey")
-cast_shadow = 0
-mesh = ExtResource("11_ormk0")
-
-[node name="Fungus73" type="Node3D" parent="Fungi" unique_id=933358705]
-transform = Transform3D(-0.17384127, 0.14936599, 0.9733802, -0.009881489, 0.988116, -0.15339202, -0.9847241, -0.036284305, -0.17029938, 4.4704, 4.314, 2.5173)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus73" unique_id=2125883883]
-transform = Transform3D(0.208, 0, 0, 0, 0.208, 0, 0, 0, 0.208, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus15" unique_id=103369290]
+transform = Transform3D(0.209, 0, 0, 0, 0.209, 0, 0, 0, 0.209, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("10_gl07g")
 
-[node name="Fungus74" type="Node3D" parent="Fungi" unique_id=2101896054]
-transform = Transform3D(0.7890291, -0.0043512248, 0.61434036, 0.031976048, 0.9989104, -0.033993453, -0.613523, 0.046466, 0.78830856, 1.1399, -0.012, -2.2988)
+[node name="Fungus16" type="Node3D" parent="Fungi" unique_id=1603213577]
+transform = Transform3D(0.6199262, 0.03545513, 0.78385866, 0.14940834, 0.9753679, -0.16227917, -0.7703042, 0.21771613, 0.59935886, 1.4803, -0.012, -2.4719)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus74" unique_id=373387377]
-transform = Transform3D(0.536, 0, 0, 0, 0.536, 0, 0, 0, 0.536, 0, 0, 0)
-material_override = ExtResource("grove_pale")
-cast_shadow = 0
-mesh = ExtResource("5_4wcbx")
-
-[node name="Fungus75" type="Node3D" parent="Fungi" unique_id=815688168]
-transform = Transform3D(0.93839425, 0.10868121, 0.32803154, -0.09166415, 0.99353683, -0.06694989, -0.3331876, 0.03275666, 0.94229144, -2.7654, -0.012, -4.1858)
-
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus75" unique_id=157672419]
-transform = Transform3D(0.377, 0, 0, 0, 0.377, 0, 0, 0, 0.377, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus16" unique_id=913008176]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("16_26i2e")
 
-[node name="Fern20" type="Node3D" parent="Fungi" unique_id=1464522213 groups=["grove_fern"]]
-transform = Transform3D(0.9686645, 0, 0.24837273, 0, 1, 0, -0.24837273, 0, 0.9686645, -0.3469, -0.012, 3.2355)
+[node name="Fern4" type="Node3D" parent="Fungi" unique_id=448850282 groups=["grove_fern"]]
+transform = Transform3D(0.7065501, 0, -0.707663, 0, 1, 0, 0.707663, 0, 0.7065501, 1.4729, -0.012, -4.0174)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern20" unique_id=1786555109]
-transform = Transform3D(0.903, 0, 0, 0, 0.903, 0, 0, 0, 0.903, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern4" unique_id=798338978]
+transform = Transform3D(0.321, 0, 0, 0, 0.321, 0, 0, 0, 0.321, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
-mesh = ExtResource("7_613ek")
+mesh = ExtResource("14_ium44")
 
-[node name="Fungus76" type="Node3D" parent="Fungi" unique_id=1801776705]
-transform = Transform3D(0.22975759, -0.11572559, 0.9663431, -0.1125595, 0.98308307, 0.14449243, -0.96671706, -0.14196932, 0.21284477, -4.4835, -0.012, -1.7936)
+[node name="Fungus17" type="Node3D" parent="Fungi" unique_id=1195902460]
+transform = Transform3D(0.96241504, 0.08110473, -0.2591898, -0.08290407, 0.9965495, 0.0039999895, 0.25861987, 0.017638238, 0.96581817, 4.5394, 4.314, -2.4015)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus76" unique_id=336018979]
-transform = Transform3D(0.195, 0, 0, 0, 0.195, 0, 0, 0, 0.195, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus17" unique_id=1754819242]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
-mesh = ExtResource("13_keude")
+mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus77" type="Node3D" parent="Fungi" unique_id=641688193]
-transform = Transform3D(0.9835276, 0.11979489, 0.13536096, -0.1284336, 0.9900805, 0.05696914, -0.12719363, -0.073415615, 0.9891572, 1.8312, -0.012, -2.4994)
+[node name="Fungus18" type="Node3D" parent="Fungi" unique_id=604402516]
+transform = Transform3D(0.71909183, -0.07300797, -0.69106936, -0.03169037, 0.98998606, -0.1375624, 0.6941921, 0.12082024, 0.7095772, -1.755, -0.012, 2.107)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus77" unique_id=2015477441]
-transform = Transform3D(0.178, 0, 0, 0, 0.178, 0, 0, 0, 0.178, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus18" unique_id=2137709575]
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fungus19" type="Node3D" parent="Fungi" unique_id=1187287865]
+transform = Transform3D(-0.06919631, 0.03621101, 0.9969457, 0.088842556, 0.99559397, -0.0299955, -0.99363923, 0.08649562, -0.0721085, -2.8602, -0.012, -3.6657)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus19" unique_id=632878410]
+transform = Transform3D(0.585, 0, 0, 0, 0.585, 0, 0, 0, 0.585, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus20" type="Node3D" parent="Fungi" unique_id=1229623720]
+transform = Transform3D(-0.3803725, -0.0015452467, -0.92483205, 0.11262979, 0.99247783, -0.04798157, 0.9179495, -0.122414514, -0.37733722, -2.7917, 4.314, -4.3178)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus20" unique_id=2143182621]
+transform = Transform3D(0.206, 0, 0, 0, 0.206, 0, 0, 0, 0.206, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus21" type="Node3D" parent="Fungi" unique_id=1654598929]
+transform = Transform3D(0.9297717, -0.02484926, -0.36729702, 0.05581756, 0.99569994, 0.073932484, 0.36388043, -0.08924195, 0.9271607, -3.9027, -0.012, 1.3779)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus21" unique_id=1737397059]
+transform = Transform3D(0.341, 0, 0, 0, 0.341, 0, 0, 0, 0.341, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus22" type="Node3D" parent="Fungi" unique_id=2102713034]
+transform = Transform3D(-0.9966626, 0.027072068, 0.07701178, 0.0357586, 0.9928654, 0.11375324, -0.07338279, 0.11612744, -0.9905198, 3.4335, -0.012, 1.7058)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus22" unique_id=1533502614]
+transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus23" type="Node3D" parent="Fungi" unique_id=193395258]
+transform = Transform3D(0.12976894, -0.047781765, -0.99039227, 0.031963576, 0.9985207, -0.043985803, 0.9910289, -0.025948487, 0.13110425, 4.2362, -0.012, 2.4757)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus23" unique_id=365164741]
+transform = Transform3D(0.354, 0, 0, 0, 0.354, 0, 0, 0, 0.354, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus24" type="Node3D" parent="Fungi" unique_id=2074437334]
+transform = Transform3D(-0.3204585, 0.009152045, 0.9472183, -0.0009999499, 0.9999495, -0.009999833, -0.947262, -0.004151702, -0.32043314, 1.8756, -0.012, -2.7255)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus24" unique_id=2082612346]
+transform = Transform3D(0.304, 0, 0, 0, 0.304, 0, 0, 0, 0.304, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus25" type="Node3D" parent="Fungi" unique_id=333978317]
+transform = Transform3D(0.8560284, 0.1292803, -0.50050175, -0.14646932, 0.98920256, 0.004999979, 0.49574402, 0.069028035, 0.86572105, -2.6477, -0.012, 1.5711)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus25" unique_id=1181354697]
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus26" type="Node3D" parent="Fungi" unique_id=1542683794]
+transform = Transform3D(-0.9871789, 0.06171835, 0.14720224, 0.08483761, 0.9840506, 0.15635581, -0.1352044, 0.16683945, -0.97667, 0.3515, -0.012, 3.4206)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus26" unique_id=878824200]
+transform = Transform3D(0.177, 0, 0, 0, 0.177, 0, 0, 0, 0.177, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("12_apv17")
+
+[node name="Fungus27" type="Node3D" parent="Fungi" unique_id=493584008]
+transform = Transform3D(-0.36527297, -0.06311008, 0.92875874, -0.01996268, 0.9980009, 0.059964005, -0.9306864, 0.003362717, -0.3658026, 4.6887, -0.012, -1.471)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus27" unique_id=747812522]
+transform = Transform3D(0.645, 0, 0, 0, 0.645, 0, 0, 0, 0.645, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus28" type="Node3D" parent="Fungi" unique_id=897876086]
+transform = Transform3D(-0.99554324, -0.019598272, -0.092247024, -0.02199135, 0.99944556, 0.024997396, 0.09170598, 0.026914626, -0.9954223, -3.1837, -0.012, 1.9796)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus28" unique_id=1931823499]
+transform = Transform3D(0.776, 0, 0, 0, 0.776, 0, 0, 0, 0.776, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus29" type="Node3D" parent="Fungi" unique_id=891391580]
+transform = Transform3D(0.07669802, -0.149678, -0.98575544, -0.14069286, 0.9771505, -0.15931821, 0.98707795, 0.15090816, 0.05388689, 1.9963, -0.012, -4.6521)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus29" unique_id=251588279]
+transform = Transform3D(0.191, 0, 0, 0, 0.191, 0, 0, 0, 0.191, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fungus30" type="Node3D" parent="Fungi" unique_id=756918259]
+transform = Transform3D(-0.88931894, 0.061309982, -0.4531588, 0.07890207, 0.99668175, -0.019998666, 0.450429, -0.053540356, -0.8912055, -3.5016, -0.012, 1.7915)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus30" unique_id=1507978241]
+transform = Transform3D(0.343, 0, 0, 0, 0.343, 0, 0, 0, 0.343, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("9_6knh6")
 
-[node name="Fungus78" type="Node3D" parent="Fungi" unique_id=2132259500]
-transform = Transform3D(0.631817, -0.054448687, -0.7732029, -0.02787536, 0.9952883, -0.092866, 0.77461624, 0.08022763, 0.62732226, -2.3972, -0.012, -3.5563)
+[node name="Fungus31" type="Node3D" parent="Fungi" unique_id=1605148090]
+transform = Transform3D(-0.93822587, 0.046517204, 0.34288242, 0.09984187, 0.98516977, 0.13954312, -0.3313062, 0.16515698, -0.9289561, -3.2781, -0.012, 1.6467)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus78" unique_id=1767403728]
-transform = Transform3D(0.47, 0, 0, 0, 0.47, 0, 0, 0, 0.47, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus31" unique_id=1149680171]
+transform = Transform3D(0.141, 0, 0, 0, 0.141, 0, 0, 0, 0.141, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fungus32" type="Node3D" parent="Fungi" unique_id=386467639]
+transform = Transform3D(0.33545676, -0.08272806, -0.9384161, -0.15769203, 0.9771505, -0.14251314, 0.9287637, 0.19578774, 0.31474623, 4.6524, 1.574, -1.0049)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus32" unique_id=691378841]
+transform = Transform3D(0.141, 0, 0, 0, 0.141, 0, 0, 0, 0.141, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus33" type="Node3D" parent="Fungi" unique_id=1408009146]
+transform = Transform3D(0.9014729, -0.11169275, -0.41817608, 0.09669067, 0.99368274, -0.05696914, 0.42189738, 0.010922413, 0.90657777, 2.9332, -0.012, -4.1521)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus33" unique_id=882098362]
+transform = Transform3D(0.496, 0, 0, 0, 0.496, 0, 0, 0, 0.496, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("9_6knh6")
+
+[node name="Fungus34" type="Node3D" parent="Fungi" unique_id=1613209272]
+transform = Transform3D(-0.23103656, 0.10765335, 0.966971, 0.1381423, 0.98742056, -0.07692394, -0.96308815, 0.11580735, -0.24300176, -2.8188, -0.012, -4.0558)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus34" unique_id=1960982347]
+transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fungus35" type="Node3D" parent="Fungi" unique_id=316358666]
+transform = Transform3D(-0.9241614, -0.020335529, -0.38146076, -0.06265006, 0.9931294, 0.09883836, 0.37682995, 0.11524113, -0.9190858, -2.9245, -0.012, 1.8655)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus35" unique_id=1727384865]
+transform = Transform3D(0.512, 0, 0, 0, 0.512, 0, 0, 0, 0.512, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus36" type="Node3D" parent="Fungi" unique_id=969695760]
+transform = Transform3D(0.21998942, -0.16892669, 0.96076447, 0.16668886, 0.9769166, 0.13359934, -0.9611553, 0.1307583, 0.24306951, -3.2093, -0.012, -2.3789)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus36" unique_id=531113036]
+transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus79" type="Node3D" parent="Fungi" unique_id=859112446]
-transform = Transform3D(0.5251927, -0.032474723, 0.8503635, -0.041901693, 0.99707264, 0.06395632, -0.84995115, -0.06922106, 0.52229446, 2.7052, 4.314, -4.3711)
+[node name="Fungus37" type="Node3D" parent="Fungi" unique_id=1160060849]
+transform = Transform3D(0.08314201, 0.04101108, -0.9956935, 0.12153935, 0.9912767, 0.050977893, 0.98909837, -0.12525433, 0.07743228, 0.5555, -0.012, -3.1191)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus79" unique_id=585336709]
-transform = Transform3D(0.221, 0, 0, 0, 0.221, 0, 0, 0, 0.221, 0, 0, 0)
-material_override = ExtResource("grove_violet")
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus37" unique_id=249766538]
+transform = Transform3D(0.105, 0, 0, 0, 0.105, 0, 0, 0, 0.105, 0, 0, 0)
+material_override = ExtResource("grove_honey")
 cast_shadow = 0
-mesh = ExtResource("16_26i2e")
+mesh = ExtResource("10_gl07g")
 
-[node name="Fungus80" type="Node3D" parent="Fungi" unique_id=1745231552]
-transform = Transform3D(0.34728384, -0.09836736, 0.9325866, -0.15433374, 0.97492737, 0.16030535, -0.924973, -0.19960102, 0.32339507, -2.4933, -0.012, -4.0707)
+[node name="Fern5" type="Node3D" parent="Fungi" unique_id=862563704 groups=["grove_fern"]]
+transform = Transform3D(-0.062348418, 0, -0.99805444, 0, 1, 0, 0.99805444, 0, -0.062348418, 2.0587, -0.012, 2.2268)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus80" unique_id=950464477]
-transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
-material_override = ExtResource("grove_violet")
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern5" unique_id=1742940388]
+transform = Transform3D(0.428, 0, 0, 0, 0.428, 0, 0, 0, 0.428, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
 cast_shadow = 0
-mesh = ExtResource("16_26i2e")
+mesh = ExtResource("14_ium44")
 
-[node name="Fern21" type="Node3D" parent="Fungi" unique_id=1959151388 groups=["grove_fern"]]
-transform = Transform3D(-0.6730974, 0, -0.73955387, 0, 1, 0, 0.73955387, 0, -0.6730974, -3.7222, -0.012, 2.3655)
+[node name="Fungus38" type="Node3D" parent="Fungi" unique_id=1719519650]
+transform = Transform3D(0.57071555, 0.07793096, -0.81744146, -0.02592004, 0.99670005, 0.07692394, 0.8207387, -0.02271357, 0.57085216, 3.1368, -0.012, 1.9225)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern21" unique_id=753701142]
-transform = Transform3D(0.882, 0, 0, 0, 0.882, 0, 0, 0, 0.882, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus38" unique_id=1161716773]
+transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fern6" type="Node3D" parent="Fungi" unique_id=1890719613 groups=["grove_fern"]]
+transform = Transform3D(0.41395658, 0, 0.9102966, 0, 1, 0, -0.9102966, 0, 0.41395658, 1.7871, -0.012, -3.6511)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern6" unique_id=812345100]
+transform = Transform3D(0.753, 0, 0, 0, 0.753, 0, 0, 0, 0.753, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fern22" type="Node3D" parent="Fungi" unique_id=1057320139 groups=["grove_fern"]]
+[node name="Fungus39" type="Node3D" parent="Fungi" unique_id=501427379]
+transform = Transform3D(-0.96675843, 0.08262054, -0.24197532, 0.08688816, 0.9961935, -0.006999943, 0.24047591, -0.027792044, -0.97025716, 4.9289, -0.012, -1.8694)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus39" unique_id=1460261457]
+transform = Transform3D(0.308, 0, 0, 0, 0.308, 0, 0, 0, 0.308, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus40" type="Node3D" parent="Fungi" unique_id=255611677]
+transform = Transform3D(0.6687089, -0.054260142, 0.7415418, -0.07908756, 0.9864847, 0.14350285, -0.73930615, -0.15460837, 0.65537983, 1.793, -0.012, -3.3407)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus40" unique_id=889572821]
+transform = Transform3D(0.103, 0, 0, 0, 0.103, 0, 0, 0, 0.103, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus41" type="Node3D" parent="Fungi" unique_id=578364046]
+transform = Transform3D(0.6091368, 0.019400565, 0.79282784, 0.03195614, 0.9982884, -0.048980393, -0.79242104, 0.055171475, 0.60747427, -1.9459, -0.012, 2.4462)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus41" unique_id=142077644]
+transform = Transform3D(0.123, 0, 0, 0, 0.123, 0, 0, 0, 0.123, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus42" type="Node3D" parent="Fungi" unique_id=229556651]
+transform = Transform3D(0.63639855, -0.047462244, 0.76989883, 0.16281903, 0.98388207, -0.073932484, -0.7539807, 0.17240469, 0.6338689, -3.5539, -0.012, -2.0439)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus42" unique_id=1741395764]
+transform = Transform3D(0.086, 0, 0, 0, 0.086, 0, 0, 0, 0.086, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus43" type="Node3D" parent="Fungi" unique_id=1499226059]
+transform = Transform3D(-0.36102825, 0.07318398, -0.9296788, -0.03484487, 0.9951611, 0.09187027, 0.93190366, 0.0655623, -0.3567312, 3.8045, -0.012, 1.5114)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus43" unique_id=488759476]
+transform = Transform3D(0.177, 0, 0, 0, 0.177, 0, 0, 0, 0.177, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus44" type="Node3D" parent="Fungi" unique_id=553763364]
+transform = Transform3D(0.95617414, -0.15959677, -0.24547906, 0.13988619, 0.9855172, -0.09585261, 0.2572216, 0.057312652, 0.9646514, -4.0873, -0.012, 1.421)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus44" unique_id=1803762517]
+transform = Transform3D(0.169, 0, 0, 0, 0.169, 0, 0, 0, 0.169, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fern7" type="Node3D" parent="Fungi" unique_id=860272972 groups=["grove_fern"]]
+transform = Transform3D(0.81377083, 0, -0.5811859, 0, 1, 0, 0.5811859, 0, 0.81377083, -1.0404, -0.012, -2.476)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern7" unique_id=453768606]
+transform = Transform3D(0.459, 0, 0, 0, 0.459, 0, 0, 0, 0.459, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fern8" type="Node3D" parent="Fungi" unique_id=495766052 groups=["grove_fern"]]
+transform = Transform3D(0.6370082, 0, -0.77085704, 0, 1, 0, 0.77085704, 0, 0.6370082, 1.5335, -0.012, -2.0075)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern8" unique_id=1842622971]
+transform = Transform3D(0.454, 0, 0, 0, 0.454, 0, 0, 0, 0.454, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("14_ium44")
+
+[node name="Fungus45" type="Node3D" parent="Fungi" unique_id=1757219867]
+transform = Transform3D(-0.7118151, 0.13600516, 0.68907315, 0.06940582, 0.98989165, -0.12368247, -0.69892925, -0.040213373, -0.7140594, -0.1271, -0.012, -2.3097)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus45" unique_id=823427978]
+transform = Transform3D(0.202, 0, 0, 0, 0.202, 0, 0, 0, 0.202, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fern9" type="Node3D" parent="Fungi" unique_id=3442121 groups=["grove_fern"]]
+transform = Transform3D(-0.58865076, 0, -0.80838746, 0, 1, 0, 0.80838746, 0, -0.58865076, -3.2112, -0.012, 2.3865)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern9" unique_id=1499089060]
+transform = Transform3D(0.335, 0, 0, 0, 0.335, 0, 0, 0, 0.335, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("14_ium44")
+
+[node name="Fern10" type="Node3D" parent="Fungi" unique_id=1778809401 groups=["grove_fern"]]
+transform = Transform3D(0.35208365, 0, 0.9359685, 0, 1, 0, -0.9359685, 0, 0.35208365, 1.5019, -0.012, 2.1386)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern10" unique_id=1901824450]
+transform = Transform3D(0.503, 0, 0, 0, 0.503, 0, 0, 0, 0.503, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus46" type="Node3D" parent="Fungi" unique_id=269461393]
+transform = Transform3D(0.9916826, -0.12106598, -0.043688208, 0.12625529, 0.9809766, 0.1474603, 0.025004687, -0.15174969, 0.9881026, 4.3851, -0.012, 2.6224)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus46" unique_id=1954097030]
+transform = Transform3D(0.194, 0, 0, 0, 0.194, 0, 0, 0, 0.194, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus47" type="Node3D" parent="Fungi" unique_id=640367089]
+transform = Transform3D(0.81757784, -0.039480824, -0.57446307, 0.029985363, 0.99921227, -0.02599707, 0.5750369, 0.0040291473, 0.8181176, 4.7077, 1.554, 1.3295)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus47" unique_id=879999472]
+transform = Transform3D(0.091, 0, 0, 0, 0.091, 0, 0, 0, 0.091, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("9_6knh6")
+
+[node name="Fungus48" type="Node3D" parent="Fungi" unique_id=1440813489]
+transform = Transform3D(0.90715694, 0.02706629, 0.4199212, -0.08720075, 0.98835844, 0.12467473, -0.41165817, -0.14971699, 0.8989563, 2.3735, -0.012, -4.2071)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus48" unique_id=1269343619]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fern11" type="Node3D" parent="Fungi" unique_id=732102718 groups=["grove_fern"]]
+transform = Transform3D(0.41395658, 0, 0.9102966, 0, 1, 0, -0.9102966, 0, 0.41395658, 1.6762, -0.012, -2.591)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern11" unique_id=1430677001]
+transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus49" type="Node3D" parent="Fungi" unique_id=754131194]
+transform = Transform3D(0.2907346, -0.122112334, -0.9489794, -0.13562568, 0.97654814, -0.16721085, 0.94714254, 0.17731996, 0.26735476, -4.2837, -0.012, 2.4251)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus49" unique_id=1754566688]
+transform = Transform3D(0.204, 0, 0, 0, 0.204, 0, 0, 0, 0.204, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus50" type="Node3D" parent="Fungi" unique_id=1804518897]
+transform = Transform3D(-0.3308675, 0.053757347, 0.9421448, 0.10180078, 0.9945832, -0.020998456, -0.93817025, 0.08896337, -0.33454776, -1.511, -0.012, 1.6941)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus50" unique_id=2103274353]
+transform = Transform3D(0.184, 0, 0, 0, 0.184, 0, 0, 0, 0.184, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("9_6knh6")
+
+[node name="Fungus51" type="Node3D" parent="Fungi" unique_id=1104007019]
+transform = Transform3D(0.4779143, 0.054478, -0.8767155, -0.023968892, 0.9985121, 0.048980393, 0.8780794, -0.0023945328, 0.478509, 3.6722, -0.012, 1.7458)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus51" unique_id=715643208]
+transform = Transform3D(0.587, 0, 0, 0, 0.587, 0, 0, 0, 0.587, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fern12" type="Node3D" parent="Fungi" unique_id=619929672 groups=["grove_fern"]]
+transform = Transform3D(0.9827176, 0, -0.18511136, 0, 1, 0, 0.18511136, 0, 0.9827176, 2.0314, -0.012, -4.3897)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern12" unique_id=589604566]
+transform = Transform3D(0.751, 0, 0, 0, 0.751, 0, 0, 0, 0.751, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fern13" type="Node3D" parent="Fungi" unique_id=787804992 groups=["grove_fern"]]
+transform = Transform3D(-0.94427633, 0, -0.32915384, 0, 1, 0, 0.32915384, 0, -0.94427633, -0.3673, -0.012, 2.7039)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern13" unique_id=1402167362]
+transform = Transform3D(0.253, 0, 0, 0, 0.253, 0, 0, 0, 0.253, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus52" type="Node3D" parent="Fungi" unique_id=1201811987]
+transform = Transform3D(-0.8698935, 0.032641716, -0.4921582, 0.117507555, 0.9827929, -0.14251314, 0.47903776, -0.18180357, -0.85876083, 2.6423, 4.314, 4.3903)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus52" unique_id=450349614]
+transform = Transform3D(0.257, 0, 0, 0, 0.257, 0, 0, 0, 0.257, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("12_apv17")
+
+[node name="Fungus53" type="Node3D" parent="Fungi" unique_id=1233632160]
+transform = Transform3D(0.6804964, 0.11847749, -0.7231097, -0.08160543, 0.9929566, 0.08589403, 0.7281931, 0.0005590953, 0.6853718, 4.8884, -0.012, -1.4016)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus53" unique_id=729980288]
+transform = Transform3D(0.103, 0, 0, 0, 0.103, 0, 0, 0, 0.103, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("13_keude")
+
+[node name="Fungus54" type="Node3D" parent="Fungi" unique_id=954231652]
+transform = Transform3D(-0.8510496, 0.023999205, 0.52453655, 0.050943002, 0.99801624, 0.03699156, -0.5226082, 0.05820312, -0.8505839, -0.8362, -0.012, -2.3491)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus54" unique_id=1519568327]
+transform = Transform3D(0.329, 0, 0, 0, 0.329, 0, 0, 0, 0.329, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fungus55" type="Node3D" parent="Fungi" unique_id=1753243377]
+transform = Transform3D(-0.86684597, 0.017873015, -0.49825564, -0.053525295, 0.9902455, 0.12864251, 0.49569464, 0.13818252, -0.8574336, 0.2272, -0.012, -1.9368)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus55" unique_id=1841584443]
+transform = Transform3D(0.098, 0, 0, 0, 0.098, 0, 0, 0, 0.098, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fungus56" type="Node3D" parent="Fungi" unique_id=485273839]
+transform = Transform3D(0.98270583, 0.039918005, -0.18081988, -0.028938413, 0.99759656, 0.06295834, 0.18289846, -0.056636885, 0.9814991, 2.4431, 4.314, 4.502)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus56" unique_id=377490738]
+transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fern14" type="Node3D" parent="Fungi" unique_id=1877225623 groups=["grove_fern"]]
+transform = Transform3D(0.22175205, 0, -0.9751031, 0, 1, 0, 0.9751031, 0, 0.22175205, 4.909, -0.012, -1.6261)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern14" unique_id=1979914762]
+transform = Transform3D(0.416, 0, 0, 0, 0.416, 0, 0, 0, 0.416, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus57" type="Node3D" parent="Fungi" unique_id=1218652657]
+transform = Transform3D(-0.35479352, 0.010671666, -0.9348838, -0.019995056, 0.9996196, 0.018998856, 0.9347308, 0.025433723, -0.35444516, 2.5565, -0.012, -4.4001)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus57" unique_id=410784497]
+transform = Transform3D(0.635, 0, 0, 0, 0.635, 0, 0, 0, 0.635, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fungus58" type="Node3D" parent="Fungi" unique_id=1223628288]
+transform = Transform3D(0.7458298, -0.03221972, 0.6653569, 0.0857951, 0.9951567, -0.04798157, -0.66058844, 0.092870444, 0.7449818, -2.822, 4.314, 4.2926)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus58" unique_id=291561386]
+transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus59" type="Node3D" parent="Fungi" unique_id=29066753]
+transform = Transform3D(0.4467041, -0.02369562, -0.89436793, 0.026994439, 0.99955106, -0.012999634, 0.8942744, -0.01833597, 0.4471432, 3.2306, -0.012, 1.6702)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus59" unique_id=584354179]
+transform = Transform3D(0.618, 0, 0, 0, 0.618, 0, 0, 0, 0.618, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fern15" type="Node3D" parent="Fungi" unique_id=797357329 groups=["grove_fern"]]
+transform = Transform3D(-0.7216645, 0, 0.69224304, 0, 1, 0, -0.69224304, 0, -0.7216645, 2.8431, -0.012, 0.0605)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern15" unique_id=1485584752]
+transform = Transform3D(0.239, 0, 0, 0, 0.239, 0, 0, 0, 0.239, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("14_ium44")
+
+[node name="Fern16" type="Node3D" parent="Fungi" unique_id=1792146112 groups=["grove_fern"]]
+transform = Transform3D(-0.9997669, 0, 0.02159109, 0, 1, 0, -0.02159109, 0, -0.9997669, -0.7237, -0.012, -2.9233)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern16" unique_id=177231584]
+transform = Transform3D(0.405, 0, 0, 0, 0.405, 0, 0, 0, 0.405, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("14_ium44")
+
+[node name="Fungus60" type="Node3D" parent="Fungi" unique_id=256807704]
+transform = Transform3D(-0.16090699, 0.19474061, -0.9675666, 0.16482867, 0.9718752, 0.16819668, 0.97310865, -0.13241869, -0.18848036, 1.8753, -0.012, -4.0073)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus60" unique_id=1654871300]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fern17" type="Node3D" parent="Fungi" unique_id=263715530 groups=["grove_fern"]]
+transform = Transform3D(0.11951002, 0, 0.992833, 0, 1, 0, -0.992833, 0, 0.11951002, -2.6207, -0.012, -4.4056)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern17" unique_id=1623151801]
+transform = Transform3D(0.242, 0, 0, 0, 0.242, 0, 0, 0, 0.242, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus61" type="Node3D" parent="Fungi" unique_id=745914882]
+transform = Transform3D(-0.7196362, -0.026728176, -0.69383675, 0.11142521, 0.9818632, -0.15339202, 0.6853526, -0.18769735, -0.70360607, -3.7929, -0.012, -2.9458)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus61" unique_id=278004311]
+transform = Transform3D(0.142, 0, 0, 0, 0.142, 0, 0, 0, 0.142, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus62" type="Node3D" parent="Fungi" unique_id=5933251]
+transform = Transform3D(0.6682757, -0.1664651, 0.7250497, 0.16478644, 0.9835545, 0.073932484, -0.72543305, 0.07007107, 0.68471676, -1.4191, -0.012, 1.7198)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus62" unique_id=1131817003]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("13_keude")
+
+[node name="Fern18" type="Node3D" parent="Fungi" unique_id=471879356 groups=["grove_fern"]]
+transform = Transform3D(0.045780346, 0, 0.99895155, 0, 1, 0, -0.99895155, 0, 0.045780346, 3.86, -0.012, 2.4978)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern18" unique_id=1812525998]
+transform = Transform3D(0.327, 0, 0, 0, 0.327, 0, 0, 0, 0.327, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("14_ium44")
+
+[node name="Fungus63" type="Node3D" parent="Fungi" unique_id=1169095036]
+transform = Transform3D(0.74697506, -0.033504367, 0.66400725, -0.04772232, 0.9934513, 0.10381263, -0.663137, -0.10923341, 0.7404845, -1.4235, -0.012, -4.4864)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus63" unique_id=443404874]
+transform = Transform3D(0.218, 0, 0, 0, 0.218, 0, 0, 0, 0.218, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus64" type="Node3D" parent="Fungi" unique_id=870705088]
+transform = Transform3D(0.96038795, 0.0005730521, 0.27866587, 0.017962178, 0.99779105, -0.06395632, -0.27808696, 0.066428326, 0.9582562, -3.6603, -0.012, 2.7044)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus64" unique_id=2079260052]
+transform = Transform3D(0.388, 0, 0, 0, 0.388, 0, 0, 0, 0.388, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("15_ue1v0")
+
+[node name="Fungus65" type="Node3D" parent="Fungi" unique_id=2049786082]
+transform = Transform3D(0.6726246, 0.035439864, -0.7391348, -0.02298959, 0.9993712, 0.02699672, 0.7396267, -0.0011662506, 0.6730163, -2.5431, -0.012, -3.5649)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus65" unique_id=1436423196]
+transform = Transform3D(0.167, 0, 0, 0, 0.167, 0, 0, 0, 0.167, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus66" type="Node3D" parent="Fungi" unique_id=842943119]
+transform = Transform3D(0.83513975, -0.008226572, 0.5499762, -0.03689836, 0.99679786, 0.07094037, -0.54879874, -0.079538345, 0.832162, 4.9479, -0.012, 1.4811)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus66" unique_id=233961429]
+transform = Transform3D(0.583, 0, 0, 0, 0.583, 0, 0, 0, 0.583, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("3_xs6sy")
+
+[node name="Fungus67" type="Node3D" parent="Fungi" unique_id=2083427732]
+transform = Transform3D(0.995955, 0.016614443, -0.08830421, -0.004957138, 0.9914194, 0.13062564, 0.08971677, -0.12965952, 0.9874914, 4.676, 1.574, -0.5608)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus67" unique_id=1861888226]
+transform = Transform3D(0.129, 0, 0, 0, 0.129, 0, 0, 0, 0.129, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus68" type="Node3D" parent="Fungi" unique_id=525969377]
+transform = Transform3D(-0.58551335, 0.1301671, -0.80014414, 0.116396286, 0.9902964, 0.075926855, 0.802263, -0.04867761, -0.5949828, -5.1077, 4.294, 0.5128)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus68" unique_id=1770396447]
+transform = Transform3D(0.206, 0, 0, 0, 0.206, 0, 0, 0, 0.206, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("9_6knh6")
+
+[node name="Fungus69" type="Node3D" parent="Fungi" unique_id=1504450476]
+transform = Transform3D(0.48516622, -0.043494903, -0.87333953, -0.032917757, 0.9971457, -0.06794761, 0.8738021, 0.06171426, 0.48234963, 2.3077, -0.012, -3.9044)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus69" unique_id=1498514878]
+transform = Transform3D(0.349, 0, 0, 0, 0.349, 0, 0, 0, 0.349, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus70" type="Node3D" parent="Fungi" unique_id=52368269]
+transform = Transform3D(0.89139485, -0.00836353, 0.45315036, -0.06620809, 0.98670125, 0.14844929, -0.4483656, -0.16232917, 0.8789867, 4.6785, 1.574, 0.6629)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus70" unique_id=1048778657]
+transform = Transform3D(0.113, 0, 0, 0, 0.113, 0, 0, 0, 0.113, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus71" type="Node3D" parent="Fungi" unique_id=665832452]
+transform = Transform3D(-0.2680697, 0.08893571, 0.9592857, -0.001991356, 0.9956766, -0.092866, -0.9633974, -0.026804842, -0.26673365, 4.4407, -0.012, -1.2719)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus71" unique_id=1603714868]
+transform = Transform3D(0.214, 0, 0, 0, 0.214, 0, 0, 0, 0.214, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fern19" type="Node3D" parent="Fungi" unique_id=1242713835 groups=["grove_fern"]]
 transform = Transform3D(0.8933727, 0, 0.44931638, 0, 1, 0, -0.44931638, 0, 0.8933727, 3.2428, -0.012, 2.1976)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern22" unique_id=1172462174]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern19" unique_id=1738822316]
 transform = Transform3D(0.197, 0, 0, 0, 0.197, 0, 0, 0, 0.197, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("14_ium44")
 
-[node name="Fungus81" type="Node3D" parent="Fungi" unique_id=182157816]
+[node name="Fungus72" type="Node3D" parent="Fungi" unique_id=1913143397]
+transform = Transform3D(-0.04299083, -0.15948297, -0.98626417, 0.10732463, 0.98072714, -0.16326584, 0.9932941, -0.11286937, -0.025045821, 2.4523, 4.314, -4.5085)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus72" unique_id=1200501156]
+transform = Transform3D(0.202, 0, 0, 0, 0.202, 0, 0, 0, 0.202, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("11_ormk0")
+
+[node name="Fungus73" type="Node3D" parent="Fungi" unique_id=308519930]
+transform = Transform3D(-0.17384127, 0.14936599, 0.9733802, -0.009881489, 0.988116, -0.15339202, -0.9847241, -0.036284305, -0.17029938, 4.4704, 4.314, 2.5173)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus73" unique_id=540105693]
+transform = Transform3D(0.208, 0, 0, 0, 0.208, 0, 0, 0, 0.208, 0, 0, 0)
+material_override = ExtResource("grove_honey")
+cast_shadow = 0
+mesh = ExtResource("10_gl07g")
+
+[node name="Fungus74" type="Node3D" parent="Fungi" unique_id=1792184673]
+transform = Transform3D(0.7890291, -0.0043512248, 0.61434036, 0.031976048, 0.9989104, -0.033993453, -0.613523, 0.046466, 0.78830856, 1.1399, -0.012, -2.2988)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus74" unique_id=1112594424]
+transform = Transform3D(0.536, 0, 0, 0, 0.536, 0, 0, 0, 0.536, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus75" type="Node3D" parent="Fungi" unique_id=919550962]
+transform = Transform3D(0.93839425, 0.10868121, 0.32803154, -0.09166415, 0.99353683, -0.06694989, -0.3331876, 0.03275666, 0.94229144, -2.7654, -0.012, -4.1858)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus75" unique_id=1481015707]
+transform = Transform3D(0.377, 0, 0, 0, 0.377, 0, 0, 0, 0.377, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fern20" type="Node3D" parent="Fungi" unique_id=516607452 groups=["grove_fern"]]
+transform = Transform3D(0.9686645, 0, 0.24837273, 0, 1, 0, -0.24837273, 0, 0.9686645, -0.3469, -0.012, 3.2355)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern20" unique_id=834152794]
+transform = Transform3D(0.903, 0, 0, 0, 0.903, 0, 0, 0, 0.903, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus76" type="Node3D" parent="Fungi" unique_id=52413389]
+transform = Transform3D(0.22975759, -0.11572559, 0.9663431, -0.1125595, 0.98308307, 0.14449243, -0.96671706, -0.14196932, 0.21284477, -4.4835, -0.012, -1.7936)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus76" unique_id=357959759]
+transform = Transform3D(0.195, 0, 0, 0, 0.195, 0, 0, 0, 0.195, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("13_keude")
+
+[node name="Fungus77" type="Node3D" parent="Fungi" unique_id=780615204]
+transform = Transform3D(0.9835276, 0.11979489, 0.13536096, -0.1284336, 0.9900805, 0.05696914, -0.12719363, -0.073415615, 0.9891572, 1.8312, -0.012, -2.4994)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus77" unique_id=1686362356]
+transform = Transform3D(0.178, 0, 0, 0, 0.178, 0, 0, 0, 0.178, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("9_6knh6")
+
+[node name="Fungus78" type="Node3D" parent="Fungi" unique_id=2007037783]
+transform = Transform3D(0.631817, -0.054448687, -0.7732029, -0.02787536, 0.9952883, -0.092866, 0.77461624, 0.08022763, 0.62732226, -2.3972, -0.012, -3.5563)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus78" unique_id=1700883002]
+transform = Transform3D(0.47, 0, 0, 0, 0.47, 0, 0, 0, 0.47, 0, 0, 0)
+material_override = ExtResource("grove_pale")
+cast_shadow = 0
+mesh = ExtResource("5_4wcbx")
+
+[node name="Fungus79" type="Node3D" parent="Fungi" unique_id=751542159]
+transform = Transform3D(0.5251927, -0.032474723, 0.8503635, -0.041901693, 0.99707264, 0.06395632, -0.84995115, -0.06922106, 0.52229446, 2.7052, 4.314, -4.3711)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus79" unique_id=1607171740]
+transform = Transform3D(0.221, 0, 0, 0, 0.221, 0, 0, 0, 0.221, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fungus80" type="Node3D" parent="Fungi" unique_id=1171253881]
+transform = Transform3D(0.34728384, -0.09836736, 0.9325866, -0.15433374, 0.97492737, 0.16030535, -0.924973, -0.19960102, 0.32339507, -2.4933, -0.012, -4.0707)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus80" unique_id=1420259431]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
+material_override = ExtResource("grove_violet")
+cast_shadow = 0
+mesh = ExtResource("16_26i2e")
+
+[node name="Fern21" type="Node3D" parent="Fungi" unique_id=1799237019 groups=["grove_fern"]]
+transform = Transform3D(-0.6730974, 0, -0.73955387, 0, 1, 0, 0.73955387, 0, -0.6730974, -3.7222, -0.012, 2.3655)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern21" unique_id=25687296]
+transform = Transform3D(0.882, 0, 0, 0, 0.882, 0, 0, 0, 0.882, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fern22" type="Node3D" parent="Fungi" unique_id=1315032443 groups=["grove_fern"]]
+transform = Transform3D(0.9999595, 0, 0.008999879, 0, 1, 0, -0.008999879, 0, 0.9999595, -2.2631, -0.012, 2.13)
+
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern22" unique_id=134284013]
+transform = Transform3D(0.186, 0, 0, 0, 0.186, 0, 0, 0, 0.186, 0, 0, 0)
+material_override = ExtResource("grove_leaf")
+cast_shadow = 0
+mesh = ExtResource("7_613ek")
+
+[node name="Fungus81" type="Node3D" parent="Fungi" unique_id=1129824856]
 transform = Transform3D(0.1426585, 0.047361307, 0.98863816, -0.060915824, 0.99738115, -0.038990114, -0.98789567, -0.054661438, 0.14516994, 1.7906, -0.012, -3.894)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus81" unique_id=996846983]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus81" unique_id=1990188644]
 transform = Transform3D(0.161, 0, 0, 0, 0.161, 0, 0, 0, 0.161, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("15_ue1v0")
 
-[node name="Fungus82" type="Node3D" parent="Fungi" unique_id=1769491168]
+[node name="Fungus82" type="Node3D" parent="Fungi" unique_id=901277507]
 transform = Transform3D(-0.4516164, -0.08081355, 0.8885448, -0.079814814, 0.995556, 0.04997917, -0.8886351, -0.048347622, -0.45605955, 4.0999, -0.012, 2.0008)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus82" unique_id=1568959227]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus82" unique_id=160975286]
 transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("12_apv17")
 
-[node name="Fungus83" type="Node3D" parent="Fungi" unique_id=943752705]
+[node name="Fungus83" type="Node3D" parent="Fungi" unique_id=1627719901]
 transform = Transform3D(-0.94483775, -0.065275006, 0.32096836, -0.024789695, 0.99138117, 0.12864251, -0.3265991, 0.1135896, -0.93831253, -3.3767, -0.012, 1.5477)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus83" unique_id=642593458]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus83" unique_id=202418855]
 transform = Transform3D(0.242, 0, 0, 0, 0.242, 0, 0, 0, 0.242, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("3_xs6sy")
 
-[node name="Fungus84" type="Node3D" parent="Fungi" unique_id=954915391]
+[node name="Fungus84" type="Node3D" parent="Fungi" unique_id=1221321990]
 transform = Transform3D(-0.45446333, 0.1467951, 0.87858653, 0.122052416, 0.98728687, -0.101823226, -0.882364, 0.060958683, -0.46660236, 0.2695, 4.314, 5.1235)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus84" unique_id=1453189520]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus84" unique_id=1869772138]
 transform = Transform3D(0.231, 0, 0, 0, 0.231, 0, 0, 0, 0.231, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fungus85" type="Node3D" parent="Fungi" unique_id=293024008]
+[node name="Fungus85" type="Node3D" parent="Fungi" unique_id=1899889763]
 transform = Transform3D(-0.84022266, -0.028877228, 0.541472, -0.11674818, 0.98479486, -0.12864251, -0.52952397, -0.17130423, -0.8308184, -3.7962, -0.012, 1.2244)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus85" unique_id=54985969]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus85" unique_id=861413540]
 transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("9_6knh6")
 
-[node name="Fungus86" type="Node3D" parent="Fungi" unique_id=1184869507]
+[node name="Fungus86" type="Node3D" parent="Fungi" unique_id=1018279506]
 transform = Transform3D(0.99376255, -0.043203264, 0.1028079, 0.04198354, 0.9990202, 0.013999543, -0.10331199, -0.009595983, 0.99460274, -0.3788, -0.012, 2.889)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus86" unique_id=1979627386]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus86" unique_id=1811538662]
 transform = Transform3D(0.416, 0, 0, 0, 0.416, 0, 0, 0, 0.416, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("10_gl07g")
 
-[node name="Fern23" type="Node3D" parent="Fungi" unique_id=165423586 groups=["grove_fern"]]
+[node name="Fern23" type="Node3D" parent="Fungi" unique_id=1877471232 groups=["grove_fern"]]
 transform = Transform3D(0.91349626, 0, 0.40684715, 0, 1, 0, -0.40684715, 0, 0.91349626, 0.931, -0.012, -2.7347)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern23" unique_id=654627361]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern23" unique_id=2084634021]
 transform = Transform3D(0.518, 0, 0, 0, 0.518, 0, 0, 0, 0.518, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("14_ium44")
 
-[node name="Fungus87" type="Node3D" parent="Fungi" unique_id=788550876]
+[node name="Fungus87" type="Node3D" parent="Fungi" unique_id=1065390533]
 transform = Transform3D(0.8680832, -0.04508307, 0.4943673, 0.019967316, 0.9982327, 0.055970736, -0.496017, -0.03871607, 0.8674492, 3.6151, -0.012, 1.4503)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus87" unique_id=1449667959]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus87" unique_id=1787202373]
 transform = Transform3D(0.361, 0, 0, 0, 0.361, 0, 0, 0, 0.361, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("15_ue1v0")
 
-[node name="Fungus88" type="Node3D" parent="Fungi" unique_id=735661462]
+[node name="Fungus88" type="Node3D" parent="Fungi" unique_id=1910107703]
 transform = Transform3D(0.036500666, -0.005005164, 0.99932104, 0.08190797, 0.9966379, 0.0019999987, -0.99597126, 0.08177936, 0.03678791, 1.6723, -0.012, 2.4437)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus88" unique_id=2021799446]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus88" unique_id=2067047386]
 transform = Transform3D(0.337, 0, 0, 0, 0.337, 0, 0, 0, 0.337, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
 mesh = ExtResource("5_4wcbx")
 
-[node name="Fern24" type="Node3D" parent="Fungi" unique_id=772252477 groups=["grove_fern"]]
+[node name="Fern24" type="Node3D" parent="Fungi" unique_id=1564337940 groups=["grove_fern"]]
 transform = Transform3D(0.4757322, 0, 0.87959015, 0, 1, 0, -0.87959015, 0, 0.4757322, -2.5961, -0.012, 2.007)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern24" unique_id=1334805939]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern24" unique_id=1167324991]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fern25" type="Node3D" parent="Fungi" unique_id=682926674 groups=["grove_fern"]]
+[node name="Fern25" type="Node3D" parent="Fungi" unique_id=1139631522 groups=["grove_fern"]]
 transform = Transform3D(-0.2008286, 0, 0.9796264, 0, 1, 0, -0.9796264, 0, -0.2008286, 2.4131, -0.012, 2.613)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern25" unique_id=394143700]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern25" unique_id=12741565]
 transform = Transform3D(0.586, 0, 0, 0, 0.586, 0, 0, 0, 0.586, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("14_ium44")
 
-[node name="Fern26" type="Node3D" parent="Fungi" unique_id=36546131 groups=["grove_fern"]]
+[node name="Fern26" type="Node3D" parent="Fungi" unique_id=1004675961 groups=["grove_fern"]]
 transform = Transform3D(0.95938003, 0, 0.28211698, 0, 1, 0, -0.28211698, 0, 0.95938003, -0.0673, -0.012, 2.5356)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern26" unique_id=737967837]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern26" unique_id=1967573013]
 transform = Transform3D(0.662, 0, 0, 0, 0.662, 0, 0, 0, 0.662, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("14_ium44")
 
-[node name="Fungus89" type="Node3D" parent="Fungi" unique_id=920969787]
-transform = Transform3D(0.3472173, -0.032135032, 0.937234, 0.13754252, 0.99035, -0.016999181, -0.9276434, 0.13481192, 0.34828657, 0.5246, -0.012, -2.9097)
+[node name="Fungus89" type="Node3D" parent="Fungi" unique_id=105758470]
+transform = Transform3D(0.97971654, -0.17335968, -0.10050793, 0.16343176, 0.9814904, -0.09983342, 0.11595466, 0.081382275, 0.9899149, 0.8377, -0.012, 2.1766)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus89" unique_id=650464432]
-transform = Transform3D(0.219, 0, 0, 0, 0.219, 0, 0, 0, 0.219, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus89" unique_id=2143274428]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
 material_override = ExtResource("grove_pale")
 cast_shadow = 0
-mesh = ExtResource("15_ue1v0")
+mesh = ExtResource("13_keude")
 
-[node name="Fern27" type="Node3D" parent="Fungi" unique_id=1718068050 groups=["grove_fern"]]
+[node name="Fern27" type="Node3D" parent="Fungi" unique_id=1995861629 groups=["grove_fern"]]
 transform = Transform3D(-0.8922048, 0, 0.451631, 0, 1, 0, -0.451631, 0, -0.8922048, 0.4888, -0.012, -3.3084)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern27" unique_id=851546682]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern27" unique_id=1862245966]
 transform = Transform3D(0.639, 0, 0, 0, 0.639, 0, 0, 0, 0.639, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fern28" type="Node3D" parent="Fungi" unique_id=1867387789 groups=["grove_fern"]]
-transform = Transform3D(0.11951002, 0, 0.992833, 0, 1, 0, -0.992833, 0, 0.11951002, -2.6207, -0.012, -4.4056)
+[node name="Fern28" type="Node3D" parent="Fungi" unique_id=532159209 groups=["grove_fern"]]
+transform = Transform3D(0.5952775, 0, -0.8035202, 0, 1, 0, 0.8035202, 0, 0.5952775, -3.8618, -0.012, -1.8137)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern28" unique_id=1084358484]
-transform = Transform3D(0.242, 0, 0, 0, 0.242, 0, 0, 0, 0.242, 0, 0, 0)
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern28" unique_id=1355645887]
+transform = Transform3D(0.286, 0, 0, 0, 0.286, 0, 0, 0, 0.286, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fern29" type="Node3D" parent="Fungi" unique_id=1625688273 groups=["grove_fern"]]
+[node name="Fern29" type="Node3D" parent="Fungi" unique_id=751257932 groups=["grove_fern"]]
 transform = Transform3D(-0.3563784, 0, -0.9343417, 0, 1, 0, 0.9343417, 0, -0.3563784, -0.094, -0.012, -3.2421)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern29" unique_id=1698170280]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern29" unique_id=170236917]
 transform = Transform3D(0.898, 0, 0, 0, 0.898, 0, 0, 0, 0.898, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fern30" type="Node3D" parent="Fungi" unique_id=1057381211 groups=["grove_fern"]]
+[node name="Fern30" type="Node3D" parent="Fungi" unique_id=1798127570 groups=["grove_fern"]]
 transform = Transform3D(-0.92881566, 0, 0.37054208, 0, 1, 0, -0.37054208, 0, -0.92881566, -1.9031, -0.012, -1.9866)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern30" unique_id=793792550]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern30" unique_id=516377063]
 transform = Transform3D(0.497, 0, 0, 0, 0.497, 0, 0, 0, 0.497, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fungus90" type="Node3D" parent="Fungi" unique_id=1141956421]
+[node name="Fungus90" type="Node3D" parent="Fungi" unique_id=1086826455]
 transform = Transform3D(-0.4691849, 0.03903202, 0.88223696, 0.08290473, 0.9965575, 0, -0.87919986, 0.07314162, -0.47080567, -2.4706, -0.012, -3.8262)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus90" unique_id=888701268]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus90" unique_id=167753969]
 transform = Transform3D(0.685, 0, 0, 0, 0.685, 0, 0, 0, 0.685, 0, 0, 0)
 material_override = ExtResource("grove_violet")
 cast_shadow = 0
 mesh = ExtResource("16_26i2e")
 
-[node name="Fern31" type="Node3D" parent="Fungi" unique_id=333272465 groups=["grove_fern"]]
+[node name="Fern31" type="Node3D" parent="Fungi" unique_id=1413599185 groups=["grove_fern"]]
 transform = Transform3D(-0.14370444, 0, 0.9896206, 0, 1, 0, -0.9896206, 0, -0.14370444, 4.5269, -0.012, -2.1757)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern31" unique_id=1486690234]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern31" unique_id=104547470]
 transform = Transform3D(0.224, 0, 0, 0, 0.224, 0, 0, 0, 0.224, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
 mesh = ExtResource("7_613ek")
 
-[node name="Fungus91" type="Node3D" parent="Fungi" unique_id=1782607471]
+[node name="Fungus91" type="Node3D" parent="Fungi" unique_id=1775425909]
 transform = Transform3D(0.31013635, 0.05781965, -0.9489322, 0.07763296, 0.9932751, 0.08589403, 0.94751704, -0.10030727, 0.30356196, -1.6161, -0.012, -2.1243)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus91" unique_id=1288364439]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fungus91" unique_id=536190848]
 transform = Transform3D(0.367, 0, 0, 0, 0.367, 0, 0, 0, 0.367, 0, 0, 0)
 material_override = ExtResource("grove_honey")
 cast_shadow = 0
 mesh = ExtResource("3_xs6sy")
 
-[node name="Fern32" type="Node3D" parent="Fungi" unique_id=156494299 groups=["grove_fern"]]
+[node name="Fern32" type="Node3D" parent="Fungi" unique_id=143589642 groups=["grove_fern"]]
 transform = Transform3D(0.21510208, 0, 0.9765916, 0, 1, 0, -0.9765916, 0, 0.21510208, 2.6878, -0.012, 1.9427)
 
-[node name="Model" type="MeshInstance3D" parent="Fungi/Fern32" unique_id=2022817132]
+[node name="Model" type="MeshInstance3D" parent="Fungi/Fern32" unique_id=759068351]
 transform = Transform3D(0.755, 0, 0, 0, 0.755, 0, 0, 0, 0.755, 0, 0, 0)
 material_override = ExtResource("grove_leaf")
 cast_shadow = 0
@@ -1428,226 +1428,226 @@ grove = NodePath("../Grove")
 [node name="Vines" type="Node3D" parent="." unique_id=637814667]
 unique_name_in_owner = true
 
-[node name="Vine" type="Node3D" parent="Vines" unique_id=2053214608]
+[node name="Vine" type="Node3D" parent="Vines" unique_id=2026831722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9774325, 4.324, -5.1570644)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine" unique_id=2134268237]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine" unique_id=1316891337]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine2" type="Node3D" parent="Vines" unique_id=618544783]
+[node name="Vine2" type="Node3D" parent="Vines" unique_id=403014872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3146598, 4.324, -4.0091085)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine2" unique_id=2140667915]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine2" unique_id=1580587814]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine3" type="Node3D" parent="Vines" unique_id=1019221871]
+[node name="Vine3" type="Node3D" parent="Vines" unique_id=1984950565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9731135, 4.324, -2.8712282)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine3" unique_id=442056751]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine3" unique_id=1819889711]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine4" type="Node3D" parent="Vines" unique_id=341124380]
+[node name="Vine4" type="Node3D" parent="Vines" unique_id=756375010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.970251, 4.324, 3.3813823e-08)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine4" unique_id=1454992385]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine4" unique_id=1214504717]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine5" type="Node3D" parent="Vines" unique_id=1839159301]
+[node name="Vine5" type="Node3D" parent="Vines" unique_id=1693244571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.678855, 4.324, -2.2634907e-08)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine5" unique_id=529403115]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine5" unique_id=992948931]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine6" type="Node3D" parent="Vines" unique_id=1830750533]
+[node name="Vine6" type="Node3D" parent="Vines" unique_id=1314650709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.990403, 4.324, 2.8812106)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine6" unique_id=1874387179]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine6" unique_id=499806872]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine7" type="Node3D" parent="Vines" unique_id=594146432]
+[node name="Vine7" type="Node3D" parent="Vines" unique_id=328050232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.871389, 4.324, 4.973391)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine7" unique_id=1944250471]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine7" unique_id=620777898]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine8" type="Node3D" parent="Vines" unique_id=1510537015]
+[node name="Vine8" type="Node3D" parent="Vines" unique_id=882412547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3382602, 4.324, 4.0499854)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine8" unique_id=934669663]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine8" unique_id=1315934615]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine9" type="Node3D" parent="Vines" unique_id=518129419]
+[node name="Vine9" type="Node3D" parent="Vines" unique_id=1290771596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.661477e-08, 4.324, 5.8442783)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine9" unique_id=698809058]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine9" unique_id=60895102]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine10" type="Node3D" parent="Vines" unique_id=1275028041]
+[node name="Vine10" type="Node3D" parent="Vines" unique_id=226356074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8782878, 4.324, 4.9853406)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine10" unique_id=106504436]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine10" unique_id=103214825]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine11" type="Node3D" parent="Vines" unique_id=262005939]
+[node name="Vine11" type="Node3D" parent="Vines" unique_id=306593484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2522326, 4.324, 3.9009812)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine11" unique_id=427050147]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine11" unique_id=1289206585]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine12" type="Node3D" parent="Vines" unique_id=630579430]
+[node name="Vine12" type="Node3D" parent="Vines" unique_id=1817372116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0449443, 4.324, 2.9126997)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine12" unique_id=1258655140]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine12" unique_id=1640797211]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine13" type="Node3D" parent="Vines" unique_id=2106211813]
+[node name="Vine13" type="Node3D" parent="Vines" unique_id=649530447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.802243, 4.324, -7.221256e-09)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine13" unique_id=471230023]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine13" unique_id=149338599]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine14" type="Node3D" parent="Vines" unique_id=2001757560]
+[node name="Vine14" type="Node3D" parent="Vines" unique_id=785117473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.657682, 4.324, 6.4274985e-09)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine14" unique_id=436680347]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine14" unique_id=1245527855]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine15" type="Node3D" parent="Vines" unique_id=2112146933]
+[node name="Vine15" type="Node3D" parent="Vines" unique_id=1843205710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0333915, 4.324, -2.9060297)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine15" unique_id=513187148]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine15" unique_id=1340101974]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine16" type="Node3D" parent="Vines" unique_id=6750699]
+[node name="Vine16" type="Node3D" parent="Vines" unique_id=1964977289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.875254, 4.324, -4.980086)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine16" unique_id=1942261527]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine16" unique_id=1018729076]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine17" type="Node3D" parent="Vines" unique_id=148756577]
+[node name="Vine17" type="Node3D" parent="Vines" unique_id=1100233008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3436737, 4.324, -4.0593624)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine17" unique_id=1384495954]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine17" unique_id=2103390632]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine18" type="Node3D" parent="Vines" unique_id=729138623]
+[node name="Vine18" type="Node3D" parent="Vines" unique_id=1799682888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3143594e-07, 4.324, -5.948407)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine18" unique_id=995441792]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine18" unique_id=1151305928]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine19" type="Node3D" parent="Vines" unique_id=682620007]
+[node name="Vine19" type="Node3D" parent="Vines" unique_id=1240712639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9961355, 4.4744997, -1.6999999)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine19" unique_id=578511401]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine19" unique_id=809206289]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine20" type="Node3D" parent="Vines" unique_id=976065441]
+[node name="Vine20" type="Node3D" parent="Vines" unique_id=1763167140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8550217, 4.4744997, -1.6999999)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine20" unique_id=989450646]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine20" unique_id=1043629220]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine21" type="Node3D" parent="Vines" unique_id=1323410441]
+[node name="Vine21" type="Node3D" parent="Vines" unique_id=801320173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7995033, 4.4744997, -1.6999999)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine21" unique_id=1998604024]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine21" unique_id=1195068004]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine22" type="Node3D" parent="Vines" unique_id=1996911854]
+[node name="Vine22" type="Node3D" parent="Vines" unique_id=190871541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58783746, 4.4744997, -1.7)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine22" unique_id=864925113]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine22" unique_id=1423383322]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine23" type="Node3D" parent="Vines" unique_id=1677144400]
+[node name="Vine23" type="Node3D" parent="Vines" unique_id=930938349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9861863, 4.4744997, 1.7000002)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine23" unique_id=1514071936]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine23" unique_id=1685038335]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine24" type="Node3D" parent="Vines" unique_id=1388231725]
+[node name="Vine24" type="Node3D" parent="Vines" unique_id=2118884101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7280443, 4.4744997, 1.7000002)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine24" unique_id=1920839705]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine24" unique_id=1339687148]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("35_cs1b6")
 
-[node name="Vine25" type="Node3D" parent="Vines" unique_id=2013051380]
+[node name="Vine25" type="Node3D" parent="Vines" unique_id=2087251336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7459626, 4.4744997, 1.7000002)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine25" unique_id=730525308]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine25" unique_id=436276864]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine26" type="Node3D" parent="Vines" unique_id=626208624]
+[node name="Vine26" type="Node3D" parent="Vines" unique_id=2004880609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6056676, 4.4744997, 1.7)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine26" unique_id=194466562]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine26" unique_id=530317689]
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
 mesh = ExtResource("34_86uhn")
 
-[node name="Vine27" type="Node3D" parent="Vines" unique_id=2096732107]
+[node name="Vine27" type="Node3D" parent="Vines" unique_id=496722005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8647487, 4.4744997, 1.6999999)
 
-[node name="Model" type="MeshInstance3D" parent="Vines/Vine27" unique_id=341610342]
+[node name="Model" type="MeshInstance3D" parent="Vines/Vine27" unique_id=1724160662]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 material_override = ExtResource("grove_vine")
 cast_shadow = 0
