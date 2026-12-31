@@ -1,10 +1,12 @@
-# The whole suite, twelve launches at a time. Every group has its own empty save.
-cd "$(dirname "$0")" || exit 1; W=$(pwd -W); . ./where.sh; P="${W%/dev}"
-rm -rf isolated/[a-z]*
-# go <script> <group> [save folder]
-go(){ mkdir -p isolated/${3:-$2}; APPDATA="$W/isolated/${3:-$2}" timeout 110 "$G" --headless --fixed-fps 60 --quit-after 40000 --path "$P" -s "$W/$1.gd" -- $2 > t_$2.txt 2>&1; }
+# The whole suite, twelve launches at a time. Every group has its own empty save. It runs to its end, then names what failed and exits with 1.
+cd "$(dirname "$0")" || exit 1; W=$(pwd -W); . ./where.sh; . ./judge.sh; P="${W%/dev}"
+rm -rf isolated/[a-z]* t_*.txt; bad=()
+# go <script> <group> [save folder] [name of the output]
+go(){ mkdir -p isolated/${3:-$2}; APPDATA="$W/isolated/${3:-$2}" timeout 110 "$G" --headless --fixed-fps 60 --quit-after 40000 --path "$P" -s "$W/$1.gd" -- $2 > t_${4:-$2}.txt 2>&1; }
 pool(){ while [ $(jobs -rp | wc -l) -ge 12 ]; do wait -n; done; }
-each(){ s=$1; shift; for p in "$@"; do pool; go $s $p & done; }
+# Two scripts may have a group of the same name: the second is called after its script too.
+each(){ s=$1; shift; for p in "$@"; do n=$p; [[ " ${ran[*]} " = *" $p "* ]] && n=${p}_$s; ran+=($n); pool; go $s $p $n $n & done; }
+ran=(keep1 keep2 skeep1 skeep2)
 D="isolated/save/Godot/app_userdata/Hearth & Haze"
 { go test6 save1 save; go test6 save2 save; echo "garbage [[[" > "$D/progress.cfg"; go test6 save3 save; } &
 { go test8 keep1 keep; go test8 keep2 keep; } &
@@ -26,12 +28,14 @@ each test3 items unlock dragon
 each test2 fire seats records settings
 each test walls balcony moves props
 wait
-for p in oddcap living grove greattree eyes discord anew walls balcony moves props fire seats records settings items unlock dragon clock weathers glass tap debug codex book course doses tiny edge orb toad cat skull raven plant voices keep1 keep2 lute phrases stars door skeep1 skeep2 hang daylight vale clear porch tea sips bumps brush smoke lantern board meteors opening menu venom places wand ward small rod catches keepsakes globe fill habits mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower niche setup page keys texts figure motion ways reach ring seats ceiling arrival chimneys fireworks curios train slip dome shelf sky swim house smaller closeby ride emotes chronicle chessrules grasp clubway clubbar clubseats clubtour clubwalls housewalls clubrooms clubmusic clubreach clubsmall clubsongs blisstrip blissbar clubcrowd clubcircle clubtoys orrery ropes galaxy isles whale; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|user dir" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done
+JUDGE_ALSO="user dir"; for p in "${ran[@]}"; do judged $p t_$p.txt || bad+=($p); done
 
 # saving: three real launches on one save, the last with a damaged file
-for p in save1 save2 save3; do echo "[$p] pass $(grep -c ^PASS t_$p.txt) $(grep FAILS t_$p.txt)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error|WARNING: Progress" -A1 t_$p.txt | grep -vE "^PASS|^--" | head -8; done
-bash launcher.sh
-bash public.sh | grep -v "to download"
-node beat75.js
-bash pair.sh
-(cd .. && python dev/doc.py --check)
+JUDGE_ALSO="WARNING: Progress"; for p in save1 save2 save3; do judged $p t_$p.txt || bad+=($p); done; JUDGE_ALSO=
+bash launcher.sh || bad+=(launcher)
+bash public.sh | grep -v "to download"; [ ${PIPESTATUS[0]} = 0 ] || bad+=(public)
+node beat75.js > t_beat.txt; b=$?; cat t_beat.txt; [ $b = 0 ] && grep -q "^FAILS 0" t_beat.txt || bad+=(beat)
+bash pair.sh || bad+=(pair)
+(cd .. && python dev/doc.py --check) || bad+=(documents)
+if [ ${#bad[@]} -gt 0 ]; then echo "THE SUITE FAILED: ${bad[*]}"; exit 1; fi
+echo "EVERYTHING PASSED"

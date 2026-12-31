@@ -1878,7 +1878,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`rocking_chair.gd`** RockingChair < Node3D: Rolls on its runners. Forward and back lean into it, sitting down sets it going, and a strong wind rocks it without anybody.
 - Methods: `swing() -> float`, `follow_swing(angle: float) -> void`
-- Tuning: `PULL = 7.5`, `DAMPING = 0.75`, `LEAN = 0.9`, `MAX_TILT = 0.24`, `WIND_PUSH = 0.12`, `RUNNER_RADIUS = 1.15`, `CREAK_TILT = 0.1`
+- Tuning: `PULL = 7.5`, `DAMPING = 0.75`, `LEAN = 0.9`, `MAX_TILT = 0.24`, `MAX_BACK = 0.18`, `WIND_PUSH = 0.12`, `RUNNER_RADIUS = 1.15`, `CREAK_TILT = 0.1`
 
 **`rolling_cloud.gd`** RollingCloud < MeshInstance3D: What was under the dome, once it is popped: it slumps, pours over the railing on the side of the valley, falls, and glides out over the woods as a bank of light that slowly comes apart. A number of soft balls, each on a way of its own; the shader rolls and tears them.
 - Methods: `release(amount: float, color: Color) -> void`, `hangs_here() -> float`

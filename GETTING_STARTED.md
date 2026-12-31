@@ -44,7 +44,7 @@ Changed:
 - It purrs for longer.
 ```
 If nothing changed in the game itself, add the line `Kind: technical`; the launcher folds it away.
-Run the tests before that, from Git Bash: `bash dev/tests.sh` (needs Python; about a minute and a half, silent). Every line should end in `FAILS 0`.
+Run the tests before that, from Git Bash: `bash dev/tests.sh` (needs Python; a few minutes, silent). The last line should be `EVERYTHING PASSED`; otherwise it names what failed.
 
 Claude Code does all of this by itself after each finished change; the rules are in `CLAUDE.md`.
 

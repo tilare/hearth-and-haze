@@ -1,5 +1,5 @@
 # launcher.sh: tests of the launcher against small throwaway repositories in isolated/launcher. Silent, no internet.
-cd "$(dirname "$0")" || exit 1; W=$(pwd -W); . ./where.sh; O=t_launcher.txt
+cd "$(dirname "$0")" || exit 1; W=$(pwd -W); . ./where.sh; . ./judge.sh; O=t_launcher.txt
 rm -rf isolated/launcher; mkdir -p isolated/launcher/save; cd isolated/launcher || exit 1
 export GIT_CONFIG_GLOBAL="$W/isolated/launcher/gitconfig" GIT_CONFIG_NOSYSTEM=1
 git config --global user.name Tester; git config --global user.email tester@example.invalid; git config --global init.defaultBranch main; git config --global protocol.file.allow always
@@ -20,5 +20,4 @@ for n in ahead split; do cd "$n & co"; echo o > own.txt; say 'My own change'; cd
 (cd "current & co"; git pull -q)
 } > setup.txt 2>&1
 cd "$W"; APPDATA="$W/isolated/launcher/save" timeout 110 "$G" --headless --audio-driver Dummy --path "${W%/dev}/launcher" -s "$W/launcher41.gd" -- "$W/isolated/launcher" > $O 2>&1
-echo "[launcher] pass $(grep -c ^PASS $O) $(grep FAILS $O)"; grep -E "^FAIL |SCRIPT ERROR|Parse Error" -A1 $O | grep -vE "^PASS|^--" | head -12
-grep -q "FAILS 0" $O
+judged launcher $O 12

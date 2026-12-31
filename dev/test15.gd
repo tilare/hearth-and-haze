@@ -36,7 +36,7 @@ func t_seats() -> void:
 					var c := clampi(ceili(maxf(p.distance_to(q), maxf(q.distance_to(w), p.distance_to(w)))/.04), 1, 30); for x in c+1: for y in c+1-x: d[Vector3i(((p+(q-p)*x/c+(w-p)*y/c)/.04).floor())] = true
 		return d
 	var B = main.get_node("TowerRoom/Balcony"); var R = N("RockingChair"); var things := {"table": cells.call(N("TableLantern")), "chair": cells.call(N("GardenChair")), "railing": cells.call(B.get_node("Railing")), "lemon tree": cells.call(B.get_node("LemonTree")), "wall": cells.call(main.get_node("TowerRoom/Outside")), "telescope": cells.call(N("Telescope"))}; R.set_process(false); var swung := {}
-	for t in [-.24, -.12, 0.0, .12, .24]: R._tilt = t; R._roll(); swung.merge(cells.call(R))
+	for t in [-R.MAX_BACK, -.12, 0.0, .12, R.MAX_TILT]: R._tilt = t; R._roll(); swung.merge(cells.call(R))
 	things["rocking chair"] = swung; ok(swung.size() > 500 and things.wall.size() > 500, "measured")
 	for one in ["rocking chair", "table", "chair"]:
 		for other in things:

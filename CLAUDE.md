@@ -8,7 +8,7 @@ The original brief was deleted by the user; the decisions below replace it.
 - Build one stage at a time. End each with a test checklist, say what could not be verified, then WAIT for feedback.
 - **Two people work on this through a GitHub repository, public since 2026-12-30** (branch `main`; `GETTING_STARTED.md` explains the setup). By request of the user, every finished change is pushed:
   1. Before starting, `git pull --rebase` when nothing is uncommitted, so as to build on the latest version.
-  2. When done: `python dev/doc.py`, `bash dev/tests.sh`. Commit only if everything passes.
+  2. When done: `python dev/doc.py`, `bash dev/tests.sh`. Commit only if it ends with `EVERYTHING PASSED` (exit code 0).
   3. Commit, `git pull --rebase`, `git push`. **The commit message is the patch note both of them read in the launcher:** a short title, an empty line, then `- ` lines sorted under `Added:`, `Changed:`, `Fixed:` and `Removed:` (only those needed), saying in plain words what is different in the game, for a player, without file names. Keep it short: one thing per line, at most about 90 characters, by request of the user, who found the notes a wall of text. A purely technical change gets the line `Kind: technical` of its own, which folds it away. If the pull brought anything in, run the tests again before pushing.
   4. Players get it only when it is published: raise `config/version`, write `releases/<version>.md` without secrets, commit, push, `bash dev/publish.sh` (39).
   - Never force-push, never discard anybody's uncommitted work, never commit files the user changed without saying so. On a conflict in a scene or a binary file, ask which version stays; `TECHNICAL_REFERENCE.md` is simply written anew.

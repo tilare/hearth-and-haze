@@ -7,6 +7,8 @@ const PULL: float = 7.5
 const DAMPING: float = 0.75
 const LEAN: float = 0.9
 const MAX_TILT: float = 0.24
+## Further back, the backrest would touch the stone frame behind it.
+const MAX_BACK: float = 0.18
 const WIND_PUSH: float = 0.12
 ## Radius of the circle the runners are cut from.
 const RUNNER_RADIUS: float = 1.15
@@ -40,7 +42,7 @@ func _process(delta: float) -> void:
 		push = Input.get_axis("move_back", "move_forward") * LEAN
 	var before: float = _speed
 	_speed += (push - PULL * _tilt - DAMPING * _speed) * step
-	_tilt = clampf(_tilt + _speed * step, -MAX_TILT, MAX_TILT)
+	_tilt = clampf(_tilt + _speed * step, -MAX_BACK, MAX_TILT)
 	_roll()
 	if before * _speed < 0.0 and absf(_tilt) > CREAK_TILT and not _creak.playing:
 		_creak.pitch_scale = randf_range(1.15, 1.35)
@@ -61,7 +63,7 @@ func swing() -> float:
 
 func follow_swing(angle: float) -> void:
 	_speed = 0.0
-	_tilt = clampf(angle, -MAX_TILT, MAX_TILT)
+	_tilt = clampf(angle, -MAX_BACK, MAX_TILT)
 
 
 func _on_bumped(push: Vector3, _strength: float) -> void:
