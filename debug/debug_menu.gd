@@ -86,6 +86,12 @@ func _build() -> void:
 		_add_button(weather.title, _set_weather.bind(weather))
 	_add_button("Strike lightning", func() -> void: weather_effects.strike())
 
+	_add_section("Moon")
+	_add_button("Next night", _show_night.bind(Moon.Kind.PLAIN))
+	_add_button("Harvest moon", _show_night.bind(Moon.Kind.HARVEST))
+	_add_button("Eclipse, from the start", _show_night.bind(Moon.Kind.ECLIPSE))
+	_add_button("Blue moon", _show_night.bind(Moon.Kind.BLUE))
+
 	_add_section("Over the valley")
 	_add_button("Send the dragon", _call.bind(PassersBy.GROUP, &"send", [PassersBy.DRAGON]))
 	_add_button("Send the witch", _call.bind(PassersBy.GROUP, &"send", [PassersBy.WITCH]))
@@ -285,6 +291,16 @@ func _switch_time_speed() -> void:
 	for node: Node in _columns.find_children("*", "Button", true, false):
 		if (node as Button).text == old:
 			(node as Button).text = "Time speed: %dx" % int(Climate.speed)
+
+
+## Goes to the next night with such a moon, at once and under a clear sky.
+func _show_night(kind: Moon.Kind) -> void:
+	if kind == Moon.Kind.PLAIN:
+		Climate.nights += 1
+	else:
+		Climate.nights = Moon.next_night(kind, Climate.nights + 1)
+	Climate.clock = Moon.ECLIPSE_HOURS.x if kind == Moon.Kind.ECLIPSE else Climate.find_time(Climate.NIGHT).center
+	Climate.set_weather(Climate.weathers[0])
 
 
 ## Night-only weather brings the night with it.

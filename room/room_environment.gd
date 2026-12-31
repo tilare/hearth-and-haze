@@ -43,6 +43,8 @@ const PEAK_GLOW: Color = Color(1.0, 0.36, 0.30)
 var _cloud_drift: float = 0.0
 var _seconds: float = 0.0
 var _halo: TripHalo
+## What the moon is like tonight. Also read by the telescope.
+var moon: Moon = Moon.new()
 ## In the club of the mice there is neither sun nor moon.
 var _below: bool = false
 
@@ -52,6 +54,7 @@ var _below: bool = false
 @onready var sky: ShaderMaterial = _environment.sky.sky_material
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _moon: DirectionalLight3D = $Moon
+@onready var _moon_color: Color = _moon.light_color
 @onready var _land_shadow: LandShadow = $LandShadow
 @onready var _haze: FogMaterial = ($RoomHaze as FogVolume).material
 
@@ -87,6 +90,9 @@ func _update_lights() -> void:
 	_sun.light_energy = Climate.seen_look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y)
 	_aim(_sun, sun_at)
 	var moon_at: Vector2 = _along(MOON_PATH)
+	moon.update(moon_at.y)
+	moon.announce(moon_at.y > 2.0 and Climate.phase.id == Climate.NIGHT and Climate.air.overcast < 0.4)
+	_moon.light_color = _moon_color * moon.light
 	_moon.light_energy = MOON_ENERGY * _moonlight() * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
 	_aim(_moon, moon_at)
 	_shade_land(sun_at, moon_at)
@@ -96,7 +102,7 @@ func _update_lights() -> void:
 ## Whichever of the two shines brighter throws the shadows in the valley.
 func _shade_land(sun_at: Vector2, moon_at: Vector2) -> void:
 	var by_sun: float = clampf(_sun.light_energy / 1.6, 0.0, 1.0)
-	var by_moon: float = clampf(_moon.light_energy / MOON_ENERGY, 0.0, 1.0)
+	var by_moon: float = clampf(_moon.light_energy / MOON_ENERGY, 0.0, 1.0) * lerpf(1.0, Moon.DIMMEST, moon.covered)
 	var is_day: bool = by_sun >= by_moon * 0.5
 	var clouds: float = clampf(Climate.seen_air.clouds * 1.4, 0.0, 0.55) * by_sun
 	# A low sun leaves the sky as the brighter light, so its long shadows are soft.
@@ -116,7 +122,7 @@ func _light_peaks(sun_at: Vector2) -> void:
 
 ## A thin moon gives less light, but nobody has to stumble about.
 func _moonlight() -> float:
-	return lerpf(LEAST_MOONLIGHT, 1.0, smoothstep(0.0, 0.8, 1.0 - absf(Climate.moon_age() - 0.5) * 2.0))
+	return lerpf(LEAST_MOONLIGHT, 1.0, smoothstep(0.0, 0.8, Moon.fullness()))
 
 
 func _aim(light: DirectionalLight3D, at: Vector2) -> void:
@@ -141,6 +147,12 @@ func _update_sky() -> void:
 	sky.set_shader_parameter("moon_direction", _direction(_along(MOON_PATH)))
 	sky.set_shader_parameter("moon", look.stars)
 	sky.set_shader_parameter("moon_age", Climate.moon_age())
+	sky.set_shader_parameter("moon_size", moon.size)
+	sky.set_shader_parameter("moon_tint", moon.tint)
+	sky.set_shader_parameter("moon_light", moon.light)
+	sky.set_shader_parameter("moon_shadow", moon.shadow)
+	sky.set_shader_parameter("moon_shadow_size", Moon.SHADOW_SIZE)
+	sky.set_shader_parameter("moon_ring", moon.ring)
 	sky.set_shader_parameter("stars", look.stars)
 	sky.set_shader_parameter("overcast", air.overcast)
 	sky.set_shader_parameter("clouds", air.clouds)

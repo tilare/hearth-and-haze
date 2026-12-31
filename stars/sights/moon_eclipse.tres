@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_qm2ha"]
+
+[resource]
+script = ExtResource("1_qm2ha")
+id = &"moon_eclipse"
+text = "That is the shadow of everything there is. The tower is in it, somewhere near the edge, waving."
+is_moon = true
+reach = 3.2
+needs = Array[StringName]([&"time:night", &"weather:clear", &"moon:eclipse"])

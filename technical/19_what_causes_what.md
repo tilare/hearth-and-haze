@@ -5,6 +5,7 @@
 | Fire snuffed | Both windows frost, the cat loses its favorite spot, no dragon unlock, characters remark |
 | Sitting down | The cat may take the lap, prop reacts, codex state |
 | Weather | Sky, wind (smoke, hanging things, rocking chair, the woods in the valley), frost, drops, snow and wet outside, leaves, wildlife, candles brighten under clouds, cat's choices, character lines |
+| Night of the month | Phase of the moon; every full one is a harvest moon, an eclipse or a blue moon in turn, with its own moonlight, sights, and lines of skull, toad, raven and the self-turning book (10) |
 | Time | Sky, sun, moon, stars, daylight in the room, candles, mist, balloon, village lights, fireflies |
 | Smoke ring | Unlocks by place and target, skull's score, the cat's hunt, codex |
 | Music | Colored notes out of the horn during a trip, a cat spot, codex |

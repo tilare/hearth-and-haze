@@ -6,6 +6,7 @@ uniform float clouds = 0.0;
 uniform float overcast = 0.0;
 uniform float cloud_drift = 0.0;
 uniform vec3 moon_direction = vec3(0.0, -1.0, 0.0);
+uniform float moon_size = 0.062;
 uniform float seconds = 0.0;
 
 float unveiled(vec3 dir) {
@@ -14,6 +15,6 @@ float unveiled(vec3 dir) {
 	}
 	float edge = cloud_edge(clouds, overcast);
 	float cover = smoothstep(edge, edge + 0.09, cloud_shape(dir, cloud_drift)) * smoothstep(0.0, 0.14, dir.y);
-	float behind_moon = smoothstep(0.060, 0.067, acos(clamp(dot(dir, moon_direction), -1.0, 1.0)));
+	float behind_moon = smoothstep(moon_size * 0.97, moon_size * 1.08, acos(clamp(dot(dir, moon_direction), -1.0, 1.0)));
 	return stars * (1.0 - overcast) * (1.0 - cover * 0.92) * smoothstep(0.0, 0.2, dir.y) * behind_moon;
 }

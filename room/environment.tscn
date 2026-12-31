@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://room/room_environment.gd" id="1_12uix"]
 [ext_resource type="Shader" path="res://climate/sky.gdshader" id="3_6wm7n"]
 [ext_resource type="Material" path="res://materials/window_light.tres" id="11_gxc7l"]
+[ext_resource type="Texture2D" path="res://assets/sky/moon_paint.res" id="12_moonp"]
+[ext_resource type="Texture2D" path="res://assets/sky/moon_relief.res" id="13_moonr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6wm7n"]
 shader = ExtResource("3_6wm7n")
@@ -23,6 +25,8 @@ shader_parameter/sun_color = Color(0, 0, 0, 1)
 shader_parameter/sun_energy = 1.0
 shader_parameter/moon_direction = Vector3(0, -1, 0)
 shader_parameter/moon = 0.0
+shader_parameter/moon_paint = ExtResource("12_moonp")
+shader_parameter/moon_relief = ExtResource("13_moonr")
 shader_parameter/stars = 0.0
 shader_parameter/overcast = 0.0
 shader_parameter/clouds = 0.2

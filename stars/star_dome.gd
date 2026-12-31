@@ -20,7 +20,7 @@ const LINE_GAP: float = 0.013
 const STROKE_STEPS: int = 3
 const SETTLE_SECONDS: float = 7.0
 const SKY_PARAMETERS: Array[StringName] = [
-	&"stars", &"clouds", &"overcast", &"cloud_drift", &"moon_direction", &"seconds",
+	&"stars", &"clouds", &"overcast", &"cloud_drift", &"moon_direction", &"moon_size", &"seconds",
 ]
 const FOUND_COLOR: Color = Color(0.62, 0.74, 1.0, 0.3)
 const STROKE_COLOR: Color = Color(0.5, 0.55, 1.0, 0.075)
@@ -98,6 +98,10 @@ static func turned() -> Basis:
 
 func direction_of(star: int) -> Vector3:
 	return turned() * _local(chart.stars[star].place)
+
+
+func moon() -> Moon:
+	return room_environment.moon
 
 
 func moon_direction() -> Vector3:

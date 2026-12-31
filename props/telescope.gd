@@ -10,7 +10,7 @@ const TURN_LIMIT: float = 88.0
 const PITCH_LIMITS: Vector2 = Vector2(-30.0, 87.0)
 ## Radians per pixel at the usual field of view of 75 degrees.
 const TURN_SPEED: float = 0.0018
-const FOV_LIMITS: Vector2 = Vector2(9.0, 42.0)
+const FOV_LIMITS: Vector2 = Vector2(4.5, 42.0)
 const ZOOM_STEP: float = 1.18
 ## The view starts past the railing: this far ahead of the mount, and this far above it.
 const EYE_OFFSET: Vector2 = Vector2(1.35, 0.12)
@@ -263,10 +263,17 @@ func _sight_ahead() -> SightData:
 	var ahead: Vector3 = _looking()
 	var eye: Vector3 = _lean.global_position
 	for sight: SightData in _sights:
-		var toward: Vector3 = _dome.moon_direction() if sight.is_moon else eye.direction_to(sight.place)
-		if ahead.angle_to(toward) < deg_to_rad(sight.reach) and sight.needs.all(Codex.holds):
+		var toward: Vector3 = eye.direction_to(sight.place)
+		if sight.is_moon:
+			toward = _dome.moon().way_to(Vector2(sight.place.x, sight.place.y), _dome.moon_direction())
+		if ahead.angle_to(toward) < deg_to_rad(sight.reach) and sight.needs.all(Codex.holds) and not _is_in_the_dark(sight):
 			return sight
 	return null
+
+
+## Small things on the moon can only be found where the sun shines on it.
+func _is_in_the_dark(sight: SightData) -> bool:
+	return sight.is_moon and sight.place != Vector3.ZERO and not Moon.is_lit(Vector2(sight.place.x, sight.place.y))
 
 
 func _describe(text: String) -> void:

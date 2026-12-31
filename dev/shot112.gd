@@ -12,3 +12,18 @@ func at112(a) -> void:
 func moons112(_a) -> void:
 	await calm("night","clear"); main.get_node("Hud").hide(); await secs(1.5); var C = root.get_node("Climate"); C.speed = 0
 	for n in 6: C.nights = [6,8,10,12,2,4][n]; await cam33(V(0,1.75,-8.6), V(0,1.75,-8.6)+main.get_node("RoomEnvironment")._direction(Vector2(13,31))*50.0, 14, "la_moon%d_night" % n)
+# moon112 <night> <clock> <degrees> <weather> [x y on its face]: the moon on any night (18 harvest, 30 eclipse, 42 blue)
+func moon112(a) -> void:
+	await calm("night", a[3]); main.get_node("Hud").hide(); var C = root.get_node("Climate"); C.speed = 0; C.nights = int(a[0]); C.clock = float(a[1]); await secs(1.2); var R = main.get_node("RoomEnvironment"); var e := V(0,1.75,-8.6)
+	var way: Vector3 = R.moon.way_to(Vector2(float(a[4]), float(a[5])) if a.size() > 5 else Vector2.ZERO, R._direction(R._along(R.MOON_PATH))); await cam33(e, e + way*50.0, float(a[2]), "la_m%s_%s_%s%s" % [a[0], a[1], a[2], "_"+a[4] if a.size() > 5 else ""])
+# eye112 <night> <x> <y> <degrees>: the moon through the telescope, as the player sees it
+func eye112(a) -> void:
+	await calm("night", "clear"); var C = root.get_node("Climate"); C.speed = 0; C.nights = int(a[0]); C.clock = .8; await secs(1); var t = N("Telescope"); use("Telescope","Interactable"); await secs(2.5); t._lean.fov = float(a[3]); var R = main.get_node("RoomEnvironment")
+	var w: Vector3 = R.moon.way_to(Vector2(float(a[1]), float(a[2])), t._dome.moon_direction()); t._turn_to(Vector2(atan2(-w.x, -w.z), asin(w.y))); await secs(2); await snap("eye_%s_%s" % [a[0], a[1]])
+# lens112: leans into the telescope and quits from there
+func lens112(_a) -> void:
+	await calm("night", "clear"); use("Telescope","Interactable"); await secs(4)
+# dream112: the moon in the sky of Star Tincture
+func dream112(_a) -> void:
+	await calm("night", "clear"); main.get_node("Hud").hide(); var T = root.get_node("Trips"); for trip in T.all: if trip.id == &"star_tincture": T.begin(trip)
+	T.skip_stage(); T._process(.01); await secs(1); T._elapsed = .5*T.current.peak_seconds; await secs(3); var R = main.get_node("RoomEnvironment"); var e := V(0,1.75,-8.6); await cam33(e, e + R._direction(R._along(R.MOON_PATH))*50.0, 60, "la_dream")

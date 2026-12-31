@@ -174,8 +174,10 @@ void sky() {
 	float clear = 1.0 - overcast;
 	float above = step(-0.01, dir.y);
 
+	float moon_angle = acos(clamp(dot(dir, moon_direction), -1.0, 1.0));
 	if (stars > 0.0 && dir.y > 0.0 && !AT_CUBEMAP_PASS) {
-		float fade = stars * clear * smoothstep(0.0, 0.25, dir.y);
+		// No star stands before the dark part of the moon.
+		float fade = stars * clear * smoothstep(0.0, 0.25, dir.y) * smoothstep(moon_size * 0.98, moon_size, moon_angle);
 		color += vec3(0.85, 0.9, 1.0) * (star_field(star_frame * dir) + shooting_star(dir)) * fade;
 		color += milk(star_frame * dir) * fade;
 		if (meteors > 0.0 && dir.z < -0.2) {
@@ -189,16 +191,23 @@ void sky() {
 		color += aurora_light(dir) * aurora * stars;
 	}
 
-	float moon_angle = acos(clamp(dot(dir, moon_direction), -1.0, 1.0));
 	if (moon > 0.0) {
 		float full = 1.0 - abs(moon_age - 0.5) * 2.0;
-		vec3 glow = vec3(0.34, 0.42, 0.72) * (0.34 * exp(-moon_angle * 8.0) + 0.42 * exp(-max(moon_angle - MOON_SIZE, 0.0) * 42.0));
-		color += glow * moon * clear * mix(0.35, 1.0, full) * above;
-		if (moon_angle < MOON_SIZE * 1.02 && above > 0.5 && !AT_CUBEMAP_PASS) {
+		vec3 glow = vec3(0.34, 0.42, 0.72) * (0.30 * exp(-moon_angle * 8.0) + 0.26 * exp(-max(moon_angle - moon_size, 0.0) * 42.0));
+		if (!AT_CUBEMAP_PASS) {
+			glow += moon_ice(moon_angle) * moon_ring * 0.10 * smoothstep(0.02, 0.25, dir.y);
+		}
+		color += glow * moon_light * moon * clear * mix(0.35, 1.0, full) * above;
+		if (!AT_CUBEMAP_PASS) {
 			vec3 side = normalize(cross(moon_direction, vec3(0.0, 1.0, 0.0)));
-			vec2 face = vec2(dot(dir, side), dot(dir, cross(side, moon_direction))) / MOON_SIZE;
-			vec4 painted = moon_face(face, moon_age);
-			color = mix(color, painted.rgb, painted.a * moon * mix(0.1, 1.0, clear));
+			vec2 face = vec2(dot(dir, side), dot(dir, cross(side, moon_direction))) / moon_size;
+			// Taken here, where all of the sky passes, or the edge would show.
+			vec2 along_x = dFdx(face);
+			vec2 along_y = dFdy(face);
+			if (moon_angle < moon_size * 1.02 && above > 0.5) {
+				vec4 painted = moon_face(face, moon_age, along_x, along_y);
+				color = mix(color, painted.rgb, painted.a * moon * mix(0.1, 1.0, clear));
+			}
 		}
 	}
 
@@ -235,7 +244,7 @@ void sky() {
 			vec3 shade = cloud_color * mix(vec3(0.52, 0.55, 0.68), vec3(0.66), overcast);
 			vec3 cloud = mix(lit, shade, clamp(thick * 0.62 - turned * 0.55 + 0.10, 0.0, 1.0));
 			// The rim shines where the sun or moon is behind it.
-			cloud += (sunlight * near_sun * 0.22 + vec3(0.30, 0.36, 0.55) * moon * clear * exp(-moon_angle * 5.0) * 0.35) * (1.0 - thick) * (1.0 - thick);
+			cloud += (sunlight * near_sun * 0.22 + (vec3(0.105, 0.126, 0.193) * exp(-moon_angle * 5.0) + (AT_CUBEMAP_PASS ? vec3(0.0) : moon_corona(moon_angle) * 0.75)) * moon_light * moon * clear) * (1.0 - thick) * (1.0 - thick);
 			color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.86, 0.96, overcast));
 		}
 	}

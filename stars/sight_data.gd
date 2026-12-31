@@ -4,7 +4,7 @@ extends Resource
 
 @export var id: StringName
 @export_multiline var text: String
-## In world space. Ignored if it follows the moon.
+## In world space. For something on the moon, x and y on its face: 0 the middle, 1 the edge.
 @export var place: Vector3
 @export var is_moon: bool = false
 ## How close to the middle of the view it must be, in degrees. Smaller sights win.

@@ -548,10 +548,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `club_fizzer.tres` | title: Fizzwick; 20 lines; topics: bliss, chat, idle |
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
-| `raven.tres` | title: Raven; 70 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 73 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 108 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, koi_undone, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
-| `skull.tres` | title: Skull; 150 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 111 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 153 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 114 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
@@ -893,7 +893,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `the_tipped_tankard.tres` | title: The Tipped Tankard |
 | `the_unmoved_cat.tres` | title: The Unmoved Cat |
 
-### `stars/sights/` (40)
+### `stars/sights/` (49)
 
 | File | Contents |
 |---|---|
@@ -928,6 +928,15 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `folk_watchman.tres` | place: Vector3(0, -5000, 0; reach: 0.8 |
 | `folk_wave.tres` | place: Vector3(0, -5000, 0; reach: 0.9 |
 | `moon.tres` | needs: time:night, weather:clear; reach: 3.2; is_moon: true |
+| `moon_blue.tres` | needs: time:night, weather:clear, moon:blue; reach: 3.2; is_moon: true |
+| `moon_eclipse.tres` | needs: time:night, weather:clear, moon:eclipse; reach: 3.2; is_moon: true |
+| `moon_harbor.tres` | needs: time:night, weather:clear; place: Vector3(0.02, 0.13, 0; reach: 0.3; is_moon: true |
+| `moon_harvest.tres` | needs: time:night, weather:clear, moon:harvest; reach: 3.2; is_moon: true |
+| `moon_paw.tres` | needs: time:night, weather:clear; place: Vector3(0.262, 0.32, 0; reach: 0.3; is_moon: true |
+| `moon_rays.tres` | needs: time:night, weather:clear; place: Vector3(0.12, -0.62, 0; reach: 0.42; is_moon: true |
+| `moon_sea.tres` | needs: time:night, weather:clear; place: Vector3(-0.38, 0.34, 0; reach: 0.7; is_moon: true |
+| `moon_thin.tres` | needs: time:night, weather:clear, moon:thin; reach: 3.2; is_moon: true |
+| `moon_wall.tres` | needs: time:night, weather:clear; place: Vector3(-0.192, -0.275, 0; reach: 0.26; is_moon: true |
 | `mountain.tres` | place: Vector3(-114, 225, -815; reach: 4.0 |
 | `mountain_winter.tres` | needs: weather:snowfall; place: Vector3(-114, 225, -815; reach: 4.0 |
 | `raven.tres` | needs: raven_here; place: Vector3(-1.45, 1.62, -8; reach: 13.0 |
@@ -1125,6 +1134,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `is_fit() -> bool`, `start() -> void`, `begin(number: int, along: float) -> void`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`, `make_plan(number: int) -> Array[Dictionary]`
 - State: `plan: Array[Dictionary]`, `elapsed: float`
 - Tuning: `FIRST = Vector2(120.0, 420.0)`, `GAP = Vector2(900.0, 1500.0)`, `POOL = 14`, `MEADOW_SIZE = Vector2(46.0, 7.0)`, `HEIGHT = Vector2(76.0, 112.0)`, `SPEED_OF_SOUND = 343.0`, `SEEN_SECONDS = 1.0`
+
+**`moon.gd`** Moon < RefCounted: What the moon is like tonight. Everything follows from Climate.nights and the clock, so that nothing has to be remembered and everybody in the tower sees the same.
+- Methods: `update(height: float) -> void`, `announce(visible: bool) -> void`, `kind_of(night: int) -> Kind`, `next_night(wanted: Kind, night: int) -> int`, `fullness() -> float`, `way_to(place: Vector2, direction: Vector3) -> Vector3`, `is_lit(place: Vector2) -> bool`
+- State: `kind: Kind`, `tint: Color`, `light: Color`, `size: float`, `shadow: Vector2`, `covered: float`, `ring: float`
+- Tuning: `SIZE = 0.062`, `HARVEST_SIZE = Vector2(1.10, 1.32)`, `FULL_NIGHT = Climate.MOON_NIGHTS / 2`, `ECLIPSE_HOURS = Vector2(0.69, 0.91)`, `SHADOW_SIZE = 2.6`, `SHADOW_MISS = 0.55`, `SHADOW_SLANT = 0.35`, `COLOR_GONE = 24.0`, `DIMMEST = 0.30`, `RING_EVERY = 4`, `DAWN = 0.06`, `LEAN = Vector2(0.94, 0.34)`
 
 **`passers_by.gd`** PassersBy < Node3D: Now and then somebody crosses the valley: a dragon by day, a witch on a broom by night. They are on their way somewhere else. Whether anybody was looking is up to the player.
 - Methods: `send(kind: StringName) -> void`, `whereabouts() -> Vector3`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
@@ -1946,7 +1960,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`telescope.gd`** Telescope < Node3D: Lean in and move the mouse to look around, day or night. On a clear night, click one star and then another to join them. What the stars make is up to StarChart.
 - Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`
-- Tuning: `TURN_LIMIT = 88.0`, `PITCH_LIMITS = Vector2(-30.0, 87.0)`, `TURN_SPEED = 0.0018`, `FOV_LIMITS = Vector2(9.0, 42.0)`, `ZOOM_STEP = 1.18`, `EYE_OFFSET = Vector2(1.35, 0.12)`, `STAR_REACH = 0.085`, `SIGHT_SECONDS = 0.9`, `ROOF_LAYER = 3`
+- Tuning: `TURN_LIMIT = 88.0`, `PITCH_LIMITS = Vector2(-30.0, 87.0)`, `TURN_SPEED = 0.0018`, `FOV_LIMITS = Vector2(4.5, 42.0)`, `ZOOM_STEP = 1.18`, `EYE_OFFSET = Vector2(1.35, 0.12)`, `STAR_REACH = 0.085`, `SIGHT_SECONDS = 0.9`, `ROOF_LAYER = 3`
 
 **`toad.gd`** Toad < Node3D: A fat philosopher, formerly of somewhere. Gives away its venom once, to those who keep asking.
 - Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`
@@ -2004,6 +2018,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
+- State: `moon: Moon`
 - Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
@@ -2070,7 +2085,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`star_dome.gd`** StarDome < Node3D: The stars that can be joined, and the lines between them, on a dome that follows the camera and turns with the night. What was drawn at the telescope stays in the sky.
 - Exports: `room_environment: RoomEnvironment`
-- Methods: `turned() -> Basis`, `direction_of(star: int) -> Vector3`, `moon_direction() -> Vector3`, `star_near(direction: Vector3, reach: float) -> int`, `refresh() -> void`, `celebrate(figure: int) -> void`, `reveal_all() -> void`, `forget_all() -> void`
+- Methods: `turned() -> Basis`, `direction_of(star: int) -> Vector3`, `moon() -> Moon`, `moon_direction() -> Vector3`, `star_near(direction: Vector3, reach: float) -> int`, `refresh() -> void`, `celebrate(figure: int) -> void`, `reveal_all() -> void`, `forget_all() -> void`
 - State: `in_use: bool`, `chart: StarChart`, `hovered: int`, `chosen: int`, `aim: Vector3`, `hinted: int`
 - Tuning: `RADIUS = 1450.0`, `POLE_HEIGHT = 46.0`, `TURNS_PER_DAY = 0.5`, `DARKEST = 0.8`, `LINE_WIDTH = 0.0013`, `LINE_GAP = 0.013`, `STROKE_STEPS = 3`, `SETTLE_SECONDS = 7.0`
 
@@ -2582,4 +2597,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-278 scripts, 167 scenes, 166 shaders, 116 interactables, 352 data files.
+279 scripts, 167 scenes, 166 shaders, 116 interactables, 361 data files.
