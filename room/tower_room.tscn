@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/door_sill.res" id="made_door_sill"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_0.res" id="made_wall_plaster_0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wall_plaster_1.res" id="made_wall_plaster_1"]
@@ -23,7 +24,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche_sky.res" id="made_orb_niche_sky"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/orb_niche.res" id="made_orb_niche"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/floor_boards.res" id="made_floor_boards"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/rug.res" id="made_rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ceiling_boards.res" id="made_ceiling_boards"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_inside.res" id="made_dormer_inside"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/dormer_things_1.res" id="made_dormer_things_1"]
@@ -156,11 +156,6 @@ size = Vector2(1.5, 1.7)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jo22s"]
 render_priority = 0
 shader = ExtResource("13_4604h")
-shader_parameter/rim_color = Color(0.41960785, 0.20784314, 0.3764706, 1)
-shader_parameter/color_1 = Color(0.64705884, 0.48235294, 0.65882355, 1)
-shader_parameter/color_2 = Color(0.2627451, 0.13725491, 0.2627451, 1)
-shader_parameter/color_3 = Color(0.8509804, 0.5803922, 0.24705882, 1)
-shader_parameter/color_4 = Color(0.41960785, 0.20784314, 0.3764706, 1)
 
 [sub_resource type="BoxShape3D" id="foot99_0"]
 size = Vector3(0.6403, 0.782, 0.18)

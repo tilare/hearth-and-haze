@@ -1,4 +1,4 @@
-# Floor boards and rug. The mountains are in range.py, trees in trees.py.
+# Floor boards. The rug is in make_rug.py, the mountains are in range.py, trees in trees.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def floor():
@@ -26,8 +26,5 @@ def floor():
                     if (x+u)**2+zz*zz<5.35**2: T.put('iron',lathe([(0,.0012),(.0042,.0009),(.0055,-.0010)],0,8),(x+u+rng.uniform(-.004,.004),.0030+lift+cup*.6,zz))
     T.put('ink',lathe([(0,-.014),(5.56,-.014),(5.56,-.018),(0,-.018)],0,48))
     place('room/tower_room','Structure/Seam','floor_boards',['Structure/Seam%d'%i for i in range(2,22)])
-def rug():
-    T=Hero('rug'); rs=[0]+list(np.linspace(.07,1.93,28))+[1.965,1.985,1.995]; hs=[.0]*29+[-.0005,-.003,-.007]; g=np.arange(120)/120*TAU; T.put('plum',grid([V(0,0,0)[None]]+[np.stack([np.sin(g)*r*(1+.0035*np.sin(g*7)),np.full(120,h),np.cos(g)*r*(1+.0035*np.sin(g*7))],1) for r,h in zip(rs[1:],hs[1:])],False,None,V(0,1,0)))
-    place('room/tower_room','Decor/Rug','rug',keep=True,stay=True)
-for f in [x for x in (floor,rug) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')

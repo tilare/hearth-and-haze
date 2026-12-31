@@ -28,6 +28,12 @@
 
 The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under it is invisible (`layers = 0`) and only there to be walked on.
 
+**The rug** (`Decor/Rug`, `dev/props36/make_rug.py`, group `rug`, material `trips/rug.gdshader`), new by request of the user: a tufted night sky around a sun, with moons, comets, clouds along the horizon, a wreath of leaves, blossoms and berries, a rim of half moons and a fringe. The golden petals around the middle were on the old one, too.
+- Every figure is a pad of wool of its own on the ground weave (`pad()`, `line()`, `band()`, `twist()`), so outlines stay sharp even for the tiny. The paint of its mesh is the color itself **as a square root**, since dark wool needs the finer steps; only `trips/rug.gdshader` reads it that way, so no other material fits this mesh.
+- The shader draws the tufts, in rings around the middle, and does what trips do: water on Prism Tabs (the figures are lifted a little further, `LIFTED`, or waves of the ground would come through them), moss from the rim on Wisecaps, which leaves the sun free.
+- The highest wool lies at about .035 in the room. The threads of Wisecaps run just above it (`RUG_HEIGHT` in `trips/grove_threads.gd`): **raise both together.** Radius 2.0 with the fringe, also in the shader and there.
+- Cost against the flat one before (`dev/perf120.gd`, 2026-12-31, 2560x1440): across the room .5 ms on High and .5 to 1 on Max Beauty; when it fills the view .9 and 1.2 to 1.4. It is the many edges, not the wool: half the triangles made little difference, the shader none that could be measured.
+
 **The doorway to the balcony,** by request of the user: boards that end straight at z -5.352 (`floor()` in `dev/props36/make_room.py`), an oak sill with the phases of the moon in brass (`Structure/DoorSill`, `dev/props36/make_sill.py`, group `sill`), then three doorstep stones from z -5.598 (`floors()` in `make_masonry.py`). **Change all three together.** The sill has no body and is at most 9 mm high, for the sake of the tiny. `ArchCut` in the Shell goes down to y -.05: when it ended at 0, the bottom of the cut lay over the stones and flickered.
 
 **Furnishings** (`room/furnishings.tscn`) is decoration without interactables: each piece is one mesh with a surface per material, made by `dev/kit9.gd`. `room/sway.gd` swings what hangs (origin at the nail; follows `Wind`, takes `nudge(velocity)`; gives way to the player's head and swings after a heavy landing). `room/floating_candle.gd` bobs the nine candles, lets melodies move them, and steps out of the way of heads.
@@ -47,3 +53,4 @@ The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under i
 ## Tools
 
 - `bash dev/made36.sh ceiling porch` ceiling with dormers, chairs and rug of the balcony; `SHOT=shot90` `sign90 <time>`; `SHOT=shot91` whoever rolls in the club
+- `bash dev/made36.sh rug` the rug; `SHOT=shot120` `rug120 <prism_tabs|wisecaps> <time>` during trips, `look36 <name> <from> <to> <fov> <time>` otherwise; `bash dev/run.sh perf120` its cost

@@ -2158,7 +2158,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`grove_threads.gd`** GroveThreads < MeshInstance3D: The threads in the floor that join everything in the room to the middle of the rug, as one flat mesh. Made when the room is, from where things stand, so nothing has to be done after moving one.
 - Methods: `join(places: Array[Vector3]) -> void`
-- Tuning: `RUG_RADIUS = 2.0`, `RUG_HEIGHT = 0.031`, `FLOOR_HEIGHT = 0.012`, `REACH = 5.3`, `PIECE = 0.06`, `WIDTH = 0.017`, `BRANCH_EVERY = 0.55`, `SEED = 7`
+- Tuning: `RUG_RADIUS = 2.0`, `RUG_HEIGHT = 0.037`, `FLOOR_HEIGHT = 0.012`, `REACH = 5.3`, `PIECE = 0.06`, `WIDTH = 0.017`, `BRANCH_EVERY = 0.55`, `SEED = 7`
 
 **`islands.gd`** Islands < Node3D: On Star Tincture the valley breaks into islands that float in space (`Trips.islands()`). The land itself does that in its shaders (trips/islands.gdshaderinc); here is the rock below.
 - Tuning: `DRIFT = 95.0`
@@ -2509,7 +2509,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `trips/grove_plant.gdshader` | The plants of Wisecaps (trips/grove.gd): one paint for all of them. They sway, lean toward whoever comes near, and glow for them and for music. What is said to one of them (a chime) runs through `lit`. | albedo, roughness, bends, glow, rest_glow, gills, waves, wave_strengths, called |
 | `trips/grove_threads.gdshader` | Glowing threads in the floor (trips/grove_threads.gd). Light runs through them toward the middle and back, brighter around whoever walks there, and as a wave from every step and note. | grown, waves, wave_strengths, called, color, bright |
 | `trips/music_note.gdshader` | A note that floats out of the record player's horn: colored glass with light in it. Its color runs slowly through the jewel tones of the trip; at the end it goes up in sparks. |  |
-| `trips/rug.gdshader` | The rug: woven bands, a star of eight petals in the middle, which can turn into water. | rim_color, color_1, color_2, color_3, color_4 |
+| `trips/rug.gdshader` | The rug. Its figures are modeled and painted (dev/props36/make_rug.py); this draws the wool on them, and what trips do: on Prism Tabs it turns into water, on Wisecaps moss comes in from the rim. | fuzz |
 | `trips/star_whale.gdshader` | A whale made of stars and the dark between them. It swims without bones: the back half swings up and down, the long fins row slowly. The paint of the mesh says where light runs along it. | beat, gathered |
 | `trips/trip_lens.gdshader` | The eyes' share of a trip. Everything moves slowly, and nothing flashes. | screen, tint, softness, color_shift, warp, fold, warmth, swell, vivid, depth, sway, pale, afterglow |
 | `trips/warmth.gdshader` | On Bliss Bombs whatever is in the hand is warm: light that comes from where the fingers are and runs along every edge. It lies over the thing itself, which stays as it is. See trips/warmth.gd. | strength, wave, touch, reach |

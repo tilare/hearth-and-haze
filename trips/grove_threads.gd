@@ -6,7 +6,7 @@ extends MeshInstance3D
 ## Where they meet, on the rug.
 const HEART: Vector3 = Vector3(0.293, 0.0, 0.1)
 const RUG_RADIUS: float = 2.0
-const RUG_HEIGHT: float = 0.031
+const RUG_HEIGHT: float = 0.037
 const FLOOR_HEIGHT: float = 0.012
 ## Things within the tower only.
 const REACH: float = 5.3
