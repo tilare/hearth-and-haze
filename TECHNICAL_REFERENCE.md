@@ -372,15 +372,8 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 |---|---|---|---|
 | ChimneySmoke | . | MultiMeshInstance3D |  |
 | Mill | . | Node3D | -92.00, 22.93, -163.80 |
-| Trees_tree_green | . | MultiMeshInstance3D |  |
-| Trees_tree_gold | . | MultiMeshInstance3D |  |
-| Trees_tree_rust | . | MultiMeshInstance3D |  |
 | Balloon | . | Node3D | 0.00, 90.00, -270.00 |
-| SouthPinesA | . | MultiMeshInstance3D |  |
-| SouthPinesB | . | MultiMeshInstance3D |  |
-| SouthTreesA | . | MultiMeshInstance3D |  |
-| SouthTreesB | . | MultiMeshInstance3D |  |
-| SouthTreesC | . | MultiMeshInstance3D |  |
+| Forest | . | Node3D |  |
 
 ### `room/environment.tscn`
 
@@ -391,8 +384,6 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | RoomHaze | . | FogVolume | 0.00, 5.00, 0.00 |
 | DustMotes | . | GPUParticles3D | 0.00, 2.30, 0.00 |
 | Landscape | . | Node3D | 0.00, -70.00, 0.00 |
-| Pines1 | Landscape | MultiMeshInstance3D |  |
-| Pines2 | Landscape | MultiMeshInstance3D |  |
 | Village | Landscape | Node3D | -45.00, 15.00, -190.00 |
 | Moon | . | DirectionalLight3D |  |
 | LandShadow | . | Node |  |
@@ -1961,6 +1952,14 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `height: float = 0.12`, `speed: float = 0.45`
 - Tuning: `FLARE_SECONDS = 0.9`, `FLARE_HOP = 0.09`, `FLARE_GLOW = 1.1`, `DROWSY_GLOW = 0.3`, `CALM_GLOW = 0.55`, `FILM_GLOW = 0.3`, `WALTZ_HOP = 0.14`, `NOD_HOP = 0.045`, `SHY_REACH = 0.95`, `SHY_STEP = 0.55`, `LANDING_REACH = 4.0`
 
+**`forest.gd`** Forest < Node3D: Plants all trees and shrubs of the valley. Made here and not in the scene, because a MultiMesh cannot be saved without a window, and thousands of places have no business in a scene.
+- Exports: `plan: ForestPlan`
+- Methods: `count() -> int`
+- Tuning: `NUMBERS = 16`, `SWAY = 2.0`
+
+**`forest_plan.gd`** ForestPlan < Resource: Which trees stand where in the valley. Written by dev/forest.sh, planted by room/forest.gd.
+- Exports: `trees: Array[ArrayMesh] = []`, `kinds: PackedInt32Array = []`, `slices: PackedInt32Array = []`, `rings: PackedInt32Array = []`, `places: Array[PackedFloat32Array] = []`
+
 **`land_shadow.gd`** LandShadow < Node: Shadows of hills, trees and houses on the whole valley, for next to nothing: a map of how high every place is shaded, drawn anew only when sun or moon have moved on. Materials read it through room/land.gdshaderinc. What stands where comes from assets/land/, written by dev/land.sh.
 - Exports: `tops: Image`, `paint: Image`, `range_tops: Image`
 - Methods: `cast(toward: Vector3, amount: float, color: Color, clouds: Vector3) -> void`, `ground_at(place: Vector3) -> float`
@@ -1987,9 +1986,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `far: Node3D`, `smoke: ChimneySmoke`
 - Tuning: `INDOORS = 5.7`, `SMOKE_SECONDS = 9.0`, `CEILING = 4.3`
 
-**`valley.gd`** Valley < Node3D: Slow life far below: a windmill, morning mist, a boat on the lake and somebody's balloon.
+**`valley.gd`** Valley < Node3D: Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake and somebody's balloon.
 - Exports: `mill: Node3D`, `balloon: Node3D`, `boat: Node3D`, `balloon_glow: ShaderMaterial`, `mist: ShaderMaterial`, `water: ShaderMaterial`, `falls: ShaderMaterial`
-- Tuning: `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`
+- Tuning: `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`, `WIND_WAY = Vector2(0.96, -0.27)`, `GUST_SPEED = 9.0`, `MOST_WIND = 3.0`
 
 **`window_drops.gd`** WindowDrops < MeshInstance3D: Rain on the outside of the glass. Lingers a while after the rain stops.
 - Tuning: `WET_SECONDS = 6.0`, `DRY_SECONDS = 25.0`
@@ -2278,10 +2277,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `materials/candle_flame.gdshader` | A small flame on a wick: blue at its foot, clear around the wick, white and gold above, with a tip that wanders. Every flame is four points that all lie on the wick; this spreads them out toward whoever looks. UV is the corner (0 to 1), UV2 the width and height in meters. | white, gold, tip, foot, energy |
 | `materials/eyelid.gdshader` | The cat's eyelids: one furry shell around each eyeball, with an almond-shaped opening cut into it. To blink, its upper edge slides down to the lower one. |  |
 | `materials/flame.gdshader` | Fire with real thickness, drawn like the smoke: the mesh is only a box, and every pixel walks through it and adds up flame. The fire is one body whose top is torn into tongues by noise that climbs through it. Its floor is y = 0 of the mesh. | **volume_detail**, noise, depth_texture, box_low, box_size, intensity, gust, half_width, half_depth, flame_height, speed, thickness, brightness, edge, body, core |
+| `materials/foliage.gdshader` | Trees and shrubs of the valley: colors, wind and light come from room/foliage.gdshaderinc. |  |
 | `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, **trip_cosmos**, size, bar |
 | `materials/ground.gdshader` | The ground of the valley. Its colors come from a map of roads, woods and water: see room/ground.gdshaderinc. |  |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
 | `materials/mountain.gdshader` | The mountains around the valley: see room/mountain.gdshaderinc. |  |
+| `materials/open_foliage.gdshader` | foliage.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
 | `materials/open_ground.gdshader` | ground.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
 | `materials/open_mountain.gdshader` | mountain.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
 | `materials/open_smooth.gdshader` | smooth.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
@@ -2495,8 +2496,8 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_falls`, `valley_ground`, `valley_range`, `valley_water`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `foliage_birch`, `foliage_broad`, `foliage_conifer`, `foliage_larch`, `foliage_willow`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_falls`, `valley_ground`, `valley_range`, `valley_water`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 
-267 scripts, 166 scenes, 158 shaders, 116 interactables, 323 data files.
+269 scripts, 166 scenes, 160 shaders, 116 interactables, 323 data files.

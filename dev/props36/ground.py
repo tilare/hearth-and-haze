@@ -1,10 +1,9 @@
 # Everything made out of the shape of the land (terrain.py), for dev/land112.gd. Called by dev/land.sh:
 #   ground.py shape     the ground in eight slices, the water, and heights for the rock below the islands
-#   ground.py trees     sets pines and trees in the scenes onto the ground and fells whatever stands in the way
-#   ground.py maps      what the shaders ask for: ground, crowns and roofs (they throw the shadows), roads, shore, woods
+#   ground.py maps      what the shaders ask for: ground, crowns and roofs (they throw the shadows), roads, shore, woods (trees come from forest.py)
 import os,sys,re,json,math
 import numpy as np
-D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import terrain as G; from sectors import slice_of,blocks,P
+D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import terrain as G; from sectors import slice_of,P
 O=os.path.join(D,'out_slim'); STEP=2.8; REACH=478.; HALF=420.; SIZE=1024      # HALF and SIZE also in room/land.gdshaderinc and room/land_shadow.gd
 def hexes(step,R):
     h=step*math.sqrt(3)/2; rows=int(R/h)+1; cols=int(R/step)+2; c,r=np.meshgrid(np.arange(-cols,cols+1),np.arange(-rows,rows+1)); x=(c+.5*(r%2))*step; z=r*h
@@ -26,22 +25,6 @@ def shape():
     head.append(['valley_water','res://materials/valley_water.tres',len(x),T.size]); out+=[v.astype('f4').tobytes(),np.tile(np.array([0,1,0],'f4'),(len(x),1)).tobytes(),np.stack([np.clip((G.WATER-G.height(x,z))/3,0,1),np.clip(-near/16+.25,0,1),f[:,0]*.5+.5,f[:,1]*.5+.5],1).astype('f4').tobytes(),np.stack([x,z],1).astype('f4').tobytes(),T.astype('u4').tobytes()]
     json.dump(head,open(os.path.join(O,'land.json'),'w')); open(os.path.join(O,'land.bin'),'wb').write(b''.join(out)); print('GROUND',sum(h[3]//3 for h in head[:8]),'triangles, water',head[-1][3]//3)
     g=np.arange(-720,721,2.); X,Z=np.meshgrid(g,g); G.height(X,Z).astype('f4').tofile(os.path.join(O,'land_heights.bin'))
-def forests(sc):
-    # every MultiMesh of a scene: name, model, its places
-    for b in blocks(sc):
-        m=re.match(r'\[sub_resource type="MultiMesh" id="([^"]*)"\]',b); k=re.search(r'mesh = ExtResource\("made_(pine|tree)_\w"\)',b)
-        if m and k: yield m[1],k[1],np.array([float(x) for x in re.search(r'buffer = PackedFloat32Array\(([^)]*)\)',b)[1].split(',')]).reshape(-1,12)
-def trees():
-    for sc in('room/environment','room/valley'):
-        f=os.path.join(P,sc+'.tscn'); s=open(f,encoding='utf8').read(); a=b=0
-        for name,kind,q in forests(sc):
-            x,z=q[:,3],q[:,11]; g=2. if kind=='pine' else 1.; ok=(G.road(x,z)>3.2+g)&(G.shore(x,z)>2.5+g)&~G.in_field(x,z,2.5+g)&(np.hypot(x-G.VILLAGE[0],z-G.VILLAGE[1])>34)&(np.hypot(x-G.MILL[0],z-G.MILL[1])>13)&(np.hypot(x-G.RUIN[0],z-G.RUIN[1])>14)&(np.hypot(x,z)>30)
-            for fx,fz,_,_ in G.FARMS: ok&=np.hypot(x-fx,z-fz)>16
-            for i,h,r in((1,None,13),(3,None,6)): ok&=np.hypot(x-G.HILLS[i][0],z-G.HILLS[i][1])>r
-            if not ok.any(): ok[0]=True
-            a+=len(q); q=q[ok].copy(); b+=len(q); q[:,7]=G.height(q[:,3],q[:,11])-.25+(q[:,5]*.5 if kind=='pine' else 0)
-            s=re.sub(r'(\[sub_resource type="MultiMesh" id="%s"\]\n.*?instance_count = )\d+(.*?buffer = PackedFloat32Array\()[^)]*'%re.escape(name),lambda m:m[1]+str(len(q))+m[2]+', '.join('%.5g'%v for v in q.ravel()),s,count=1,flags=re.S)
-        open(f,'w',encoding='utf8',newline='\n').write(s); print('TREES',sc,a,'->',b)
 def mill():
     # the sails turn at a place of their own, which rises with the ground
     f=os.path.join(P,'room/valley.tscn'); s=open(f,encoding='utf8').read(); y=float(G.height(np.array([G.MILL[0]]),np.array([G.MILL[1]]))[0])+13.2
@@ -61,15 +44,14 @@ def maps():
                 a,b=np.meshgrid(np.arange(k+1)/k,np.arange(k+1)/k); m=a+b<=1.0001; a,b=a[m],b[m]; w=np.stack([1-a-b,a,b],1); stamp(np.einsum('kc,tcd->tkd',w,q[n==k]).reshape(-1,3))
     wood=np.zeros((SIZE,SIZE))
     g8=np.arange(24)*2.39996; r8=np.sqrt((np.arange(24)+.5)/24)
-    for sc in('room/environment','room/valley'):
-        for _,kind,q in forests(sc):
-            w=np.hypot(q[:,0],q[:,8])[:,None]; h=q[:,5][:,None]; base=q[:,7][:,None]-(h*.5 if kind=='pine' else 0); w=w*(1 if kind=='pine' else .42)
-            y=base+(h*(1-r8*.93) if kind=='pine' else h*(.62+.32*np.sqrt(1-r8**2))); stamp(np.stack([(q[:,3][:,None]+w*r8*np.sin(g8)).ravel(),y.ravel(),(q[:,11][:,None]+w*r8*np.cos(g8)).ravel()],1))
-            i=((q[:,3]+HALF)/t).astype(int); j=((q[:,11]+HALF)/t).astype(int); ok=(i>=0)&(j>=0)&(i<SIZE)&(j<SIZE); np.add.at(wood,(j[ok],i[ok]),1 if kind=='pine' else .8)
+    q=np.fromfile(os.path.join(O,'woods.bin'),'f4').reshape(-1,6); q=q[np.hypot(q[:,1],q[:,2])<HALF*1.45]           # kind, x, z, tall, wide, foot: forest.py
+    fir=q[:,0]<4; low=q[:,0]>9; h=q[:,3][:,None]; base=q[:,5][:,None]; w=q[:,4][:,None]*np.where(fir,.20,np.where(q[:,0]==7,.14,np.where(low,.6,.40)))[:,None]
+    y=base+np.where(fir[:,None],h*(1-r8*.93),np.where(low[:,None],h*.8*np.sqrt(1-r8**2*.8),h*(.62+.34*np.sqrt(1-r8**2)))); y[q[:,0]==11]=base[q[:,0]==11]; stamp(np.stack([(q[:,1][:,None]+w*r8*np.sin(g8)).ravel(),y.ravel(),(q[:,2][:,None]+w*r8*np.cos(g8)).ravel()],1))
+    i=((q[:,1]+HALF)/t).astype(int); j=((q[:,2]+HALF)/t).astype(int); ok=(i>=0)&(j>=0)&(i<SIZE)&(j<SIZE); np.add.at(wood,(j[ok],i[ok]),np.where(fir,1,np.where(low,.12,.8))[ok])
     k=np.exp(-(np.arange(-14,15)*t/5.)**2/2); wood=np.apply_along_axis(lambda a:np.convolve(a,k,'same'),0,wood); wood=np.apply_along_axis(lambda a:np.convolve(a,k,'same'),1,wood); wood=np.clip(wood/1.5,0,1)
     bare=np.zeros_like(H)
     for fx,fz,_,_ in G.FARMS: bare=np.maximum(bare,1-G.sm(7.5,11,np.hypot(X-fx,Z-fz)+(G.noise(X,Z,5,7)-.5)*4))
     for c,r in((G.MILL,9),((2.,-1.),12),((-45+3.,-190.),7.5),(G.RUIN[:2],9)): bare=np.maximum(bare,.85*(1-G.sm(r*.7,r*1.15,np.hypot(X-c[0],Z-c[1])+(G.noise(X,Z,6,8)-.5)*5)))
     bare=np.maximum(bare,.55*G.in_field(X,Z,2.2))
     M=np.stack([np.clip((G.track(X,Z)+2)/10,0,1),np.clip((G.shore(X,Z)+8)/32,0,1),wood,bare],-1); (M*255+.5).astype('u1').tofile(os.path.join(O,'land_paint.bin')); np.stack([top,H],-1).astype('f2').tofile(os.path.join(O,'land_tops.bin')); print('MAPS highest',top.max().round(1),'woods',wood.mean().round(3))
-if __name__=='__main__': {'shape':shape,'trees':trees,'mill':mill,'maps':maps}[sys.argv[1]]()
+if __name__=='__main__': {'shape':shape,'mill':mill,'maps':maps}[sys.argv[1]]()

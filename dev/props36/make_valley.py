@@ -108,7 +108,6 @@ def village():
         for i in range(10): a=(i+.5*(r%2))/10*TAU; q('stone_light',stone((.56,.34,.34),i+r*20,4,.5),(math.sin(a)*.86,.18+r*.32,math.cos(a)*.86),(0,math.degrees(a),0))
     for s in(-1,1): q('wood_dark',rope([(s*.86,0,0),(s*.82,2.4,0)],.09))
     roof(At(T,(5.6,0,1.0),20),'red_cap',2.2,1.5,2.3,3.1,dye('red_cap','96483a'),.03,.2,.10,0,.2,4,5); q('wood',rope([(-.86,1.9,0),(.86,1.9,0)],.10)); q('orb_sea' if 'orb_sea' in MAT else 'slate',lathe([(0,.62),(.75,.62)],0,20))
-    cloudtree(T,(5.0,0,-4.6),5.2,'tree_gold',3); cloudtree(T,(-14.5,0,-2.0),4.6,'tree_green',4); cloudtree(T,(14.6,0,2.0),4.2,'tree_rust',5); cloudtree(T,(-19.0,0,16.5),4.8,'tree_green',6); cloudtree(T,(24.0,0,14.0),4.4,'tree_green',8); cloudtree(T,(-1.5,0,-17.5),4.2,'tree_gold',9)
     for x,z in((2.6,5.0),(6.6,16),(-9,3.4),(11,1.6)):
         T.put('iron',rope([(x,0,z),(x,2.3,z)],.06)); T.put('window_light',ball(.17,(1,1.25,1),10,7),(x,2.5,z)); T.put('iron',lathe([(.26,2.64),(.02,2.9)],0,10),(x,0,z))
     fence(T,[(-11,0,20.5),(-17.5,0,19.5),(-18.6,0,13.5)],2); fence(T,[(18,0,-10),(25,0,-9),(26.5,0,-2)],3); fence(T,[(-1.6,0,-28.4),(-10,0,-28.6)],4)
@@ -131,10 +130,7 @@ def field(T,x,z,w,d,yaw,mat,seed):
             q(soil,sheet(int(L),5,lambda u,v,zz=zz,i=i:V((u-.5)*L,.22+(.52+.07*math.sin(u*31+i*2))*math.sin(v*math.pi)**.8,zz+(v-.5)*1.6),(0,1,0)),tint=lambda p:.60+.55*sm(.2,.75,p[:,1]))
             if i%3==1:
                 for k in range(int(L/2.6)): q('tree_rust',ball(.55,(1,.72,1),12,8,lambda v:v*(1-.12*np.abs(np.cos(np.arctan2(v[:,0],v[:,2])*4)))[:,None]),(-L/2+1.2+k*2.6+rng.uniform(-.5,.5),.85,zz+rng.uniform(-.2,.2)),tint=(1.3,.95,.6)); 
-    # a hedge along two sides, a fence along one
-    for a,b in(((-w/2-1.4,-d/2-1.2),(w/2+1.4,-d/2-1.2)),((-w/2-1.4,-d/2-1.2),(-w/2-1.4,d/2+1.2))):
-        a,b=V(a[0],0,a[1]),V(b[0],0,b[1]); m=int(np.linalg.norm(b-a)/1.7)
-        for i in range(m+1): r=rng.uniform(.85,1.35); q('tree_green',ball(r,(1.1,.85,1.1),9,6),a+(b-a)*i/m+V(0,r*.5,0),tint=lambda p,r=r:.62+.42*sm(-r*.5,r,p[:,1]))
+    # a fence along two sides; the hedge along the others is planted by forest.py, like the trees in yards
     c=[q.o+q.R@V(*v) for v in((-w/2,0,d/2+1.4),(w/2+1.4,0,d/2+1.4),(w/2+1.4,0,-d/2))]; fence(T,c,seed,'wood')
 def stack(T,x,z,r,seed): T.put('field_wheat',lathe([(r*.92,0),(r*1.06,r*.3),(r*1.0,r*.9),(r*.72,r*1.5),(r*.3,r*2.0),(.05,r*2.25)],18,16,lambda q,g:q*(1+.05*np.sin(g*7+q[:,1]*3+seed))[:,None]),(x,0,z),tint=lambda p:.75+.4*noise3(p*V(3,.8,3),seed)); T.put('wood_dark',rope([(x,r*2.1,z),(x+.05,r*2.6,z)],.07)); T.put('rope',hoop(r*.98,.08,18),(x,r*.98,z))
 def barn(T,pos,yaw,s,seed):
@@ -154,7 +150,7 @@ def farm(T,x,z,yaw,seed):
     R=rot(0,yaw,0); P=lambda a,b:V(x,0,z)+R@V(a,0,b)
     house(T,P(-6,-4),yaw+18,5.6,seed); barn(T,P(6.5,-4.5),yaw-14,6.2,seed); 
     for i,(a,b) in enumerate(((10,5),(12.5,3.0))): c=P(a,b); stack(T,c[0],c[2],1.35-.2*i,seed+i)
-    cloudtree(T,P(-10.5,4),5.5,'tree_green',seed); cloudtree(T,P(0,-11),6.0,'tree_gold',seed+1); q=At(T,P(1.0,4.2),yaw+35); q('wood',block((1.5,.5,2.6)),(0,.95,0)); q('wood',block((.12,.6,2.6)),(-.72,1.3,0)); q('wood',block((.12,.6,2.6)),(.72,1.3,0)); q('field_wheat',ball(.9,(.75,.7,1.3),12,8),(0,1.3,0)); q('wood_dark',rope([(0,.8,1.2),(0,.35,3.2)],.07))
+    q=At(T,P(1.0,4.2),yaw+35); q('wood',block((1.5,.5,2.6)),(0,.95,0)); q('wood',block((.12,.6,2.6)),(-.72,1.3,0)); q('wood',block((.12,.6,2.6)),(.72,1.3,0)); q('field_wheat',ball(.9,(.75,.7,1.3),12,8),(0,1.3,0)); q('wood_dark',rope([(0,.8,1.2),(0,.35,3.2)],.07))
     for a in(-1,1): q('wood_dark',hoop(.55,.09,20),(a*.90,.60,0),(0,0,90)); [q('wood_dark',rope([(a*.9,.6,0),(a*.9,.6+.5*math.sin(g),.5*math.cos(g))],.05)) for g in np.arange(6)/6*TAU]
     fence(T,[P(-12,7.5),P(-3,8.8)],seed); fence(T,[P(4,9.2),P(13,7.5),P(14.5,-2)],seed+1)
 def scarecrow(T,x,z,yaw):
@@ -232,7 +228,6 @@ def land():
     for k in range(9): a=k*.5+.4; q('tree_green',ball(.9,(1.4,.7,1),9,6),(-3+math.sin(a)*5.3,15+k*1.9,math.cos(a)*5.3),(0,math.degrees(a),0),tint=.75)
     fixed=ids(T)-before
     for a,b in((9,5.5),(12,7),(6,8),(-9,7),(14.5,-1)): q('stone',stone((2.0,1.3,1.6),int(a*3+b),4,.5,1.2),(a,.3,b),(10,a*40,8))
-    cloudtree(T,(187,0,-191),7,'tree_rust',7)
     # the mill: plaster tower, gallery, a cap like an onion
     q=At(T,(-92,0,-168)); wc=dye('cream','ded0ae'); q('stone',lathe([(5.4,0),(5.3,1.2),(5.0,2.2),(4.7,2.4),(0,2.4)],16,28,lambda v,g:v*(1+.02*np.sin(g*9+v[:,1]*4))[:,None])); q('cream',lathe([(4.7,2.3),(4.3,4.5),(3.75,8),(3.3,11),(3.1,13),(0,13)],30,32),tint=lambda p:np.outer(.88+.22*noise3(p*V(.9,.5,.9),4),wc)); q('wood_dark',hoop(3.25,.22,32),(0,12.8,0)); q('red_cap',lathe([(3.65,12.75),(3.75,13.3),(3.5,14.5),(2.7,15.9),(1.5,17.0),(.5,17.7),(.12,18.6),(.02,18.7)],34,28,lambda v,g:v*(1+.018*np.cos(g*14))[:,None]*V(1,0,1)+v*V(0,1,0)),tint=dye('red_cap','9a4638')); q('brass',ball(.26,seg=12,rings=8),(0,18.8,0))
     q('wood',lathe([(4.1,4.55),(5.9,4.5),(5.95,4.7),(4.1,4.75)],0,36)); q('wood_light',hoop(5.7,.10,40),(0,5.75,0))

@@ -24,6 +24,7 @@ const TINTED: Shader = preload("res://materials/tinted.gdshader")
 const SMOOTH: Shader = preload("res://materials/smooth.gdshader")
 const GROUND: Shader = preload("res://materials/ground.gdshader")
 const MOUNTAIN: Shader = preload("res://materials/mountain.gdshader")
+const FOLIAGE: Shader = preload("res://materials/foliage.gdshader")
 const WILTING: Shader = preload("res://materials/wilting.gdshader")
 const CUTTING: Dictionary[Shader, Shader] = {
 	TINTED: preload("res://materials/overhead_tinted.gdshader"),
@@ -35,6 +36,7 @@ const OPENING: Dictionary[Shader, Shader] = {
 	WILTING: preload("res://materials/open_wilting.gdshader"),
 	GROUND: preload("res://materials/open_ground.gdshader"),
 	MOUNTAIN: preload("res://materials/open_mountain.gdshader"),
+	FOLIAGE: preload("res://materials/open_foliage.gdshader"),
 }
 
 var lantern: MagicLantern

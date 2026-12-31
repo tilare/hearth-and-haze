@@ -1,6 +1,6 @@
 class_name Valley
 extends Node3D
-## Slow life far below: a windmill, morning mist, a boat on the lake and somebody's balloon.
+## Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake and somebody's balloon.
 
 const MILL_SPEED: float = 0.35
 const BALLOON_SECONDS: float = 900.0
@@ -12,6 +12,11 @@ const BALLOON_DISTANCE: float = -270.0
 const LAKE: Vector3 = Vector3(156.0, 0.22, -262.0)
 const SAIL_REACH: Vector2 = Vector2(50.0, 21.0)
 const SAIL_SECONDS: float = 520.0
+## Which way the wind blows over the woods, how fast its gusts travel at a fair wind, in m/s, and the
+## strongest that trees bend to: in a blizzard they would otherwise lie flat.
+const WIND_WAY: Vector2 = Vector2(0.96, -0.27)
+const GUST_SPEED: float = 9.0
+const MOST_WIND: float = 3.0
 
 @export var mill: Node3D
 @export var balloon: Node3D
@@ -27,6 +32,8 @@ var _journey: float = 0.35
 var _aloft: float = 1.0
 ## Where the boat is on its round, from 0 to 1.
 var _round: float = 0.12
+## How far the wind has traveled.
+var _blown: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -41,6 +48,7 @@ func _process(delta: float) -> void:
 	mill.rotate_object_local(Vector3.BACK, delta * MILL_SPEED * clampf(air.wind, 0.2, 4.0))
 	_fly(delta, look, air)
 	_sail(delta, look, air)
+	_blow(delta, air)
 	mist.set_shader_parameter("amount", maxf(look.valley_mist * (1.0 - air.overcast * 0.6), air.fog_on_sky * 0.5))
 	mist.set_shader_parameter("color", look.fog_color.lerp(look.horizon_color, 0.45))
 	mist.set_shader_parameter("drift", _time * 0.004)
@@ -76,6 +84,12 @@ func _sail(delta: float, look: TimePhase, air: WeatherData) -> void:
 	boat.position = LAKE + Vector3(cos(angle) * SAIL_REACH.x, sin(_time * 0.7) * 0.05, sin(angle) * SAIL_REACH.y)
 	var heading: Vector2 = Vector2(-sin(angle) * SAIL_REACH.x, cos(angle) * SAIL_REACH.y)
 	boat.rotation = Vector3(sin(_time * 0.6) * 0.02, atan2(heading.x, heading.y), 0.05 * air.wind + sin(_time * 0.45) * 0.03)
+
+
+## Gusts run over the woods, and trees and shrubs bend to them.
+func _blow(delta: float, air: WeatherData) -> void:
+	_blown += WIND_WAY * GUST_SPEED * lerpf(0.6, 1.0, minf(air.wind, 2.0) * 0.5) * delta
+	RenderingServer.global_shader_parameter_set(&"land_wind", Vector4(_blown.x, _blown.y, minf(air.wind, MOST_WIND), 0.0))
 
 
 ## How high the balloon would like to be, from 0 to 1.

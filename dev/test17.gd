@@ -86,6 +86,21 @@ func t_range() -> void:
 	var at: Vector2 = Vector2(-24, 13); ok(line.get(-24) < at.y - 3.0, "the first sunset is not behind a mountain: %.1f under %.1f" % [line.get(-24), at.y]); var low: float = minf(line.get(-30), line.get(-32)); ok(low < 9.0, "and the sun goes down in a gap, %.1f" % low)
 	var fall = load("res://stars/sights/waterfall.tres"); var box: AABB = v.get_node("Falls").global_transform * v.get_node("Falls").get_aabb(); ok(box.grow(2).has_point(fall.place) and box.position.y < -68 and box.end.y > -30, "the falls reach from the pool to the edge, %s" % box)
 	ok(R.get_node("LandShadow")._range_view.size.x >= 512, "mountains have shadows of their own")
+# Trees stand on the ground and out of the way, bend to the wind, and are drawn plainly from afar
+func t_forest() -> void:
+	var v = main.get_node("ValleyLife"); var F = v.get_node("Forest"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; ok(F.count() > 15000 and F.count() < 32000, "%d trees and shrubs" % F.count()); ok(F.get_child_count() == F.plan.kinds.size(), "in %d groups" % F.get_child_count())
+	var off := 0; var wet := 0; var close := 0; var seen := 0; var worst := 0.0; var drawn := 0
+	for g in F.plan.kinds.size():
+		var p: PackedFloat32Array = F.plan.places[g]
+		for i in range(0, p.size(), 16):
+			var at := V3(p[i+3], p[i+7]-70.0, p[i+11]); if maxf(absf(at.x), absf(at.z)) > 400 or Vector2(at.x, at.z).length() > 425: continue
+			seen += 1; var over: float = at.y - L.ground_at(at); if absf(over) > 1.3: off += 1; worst = over if absf(over) > absf(worst) else worst
+			wet += int(L.ground_at(at) < -69.85); close += int(Vector2(at.x, at.z).length() < 30)
+	ok(seen > 8000 and off < seen/200, "they stand on the ground: %d of %d do not, by %.1f m" % [off, seen, worst]); ok(wet == 0 and close == 0, "none in the river (%d) or at the tower's foot (%d)" % [wet, close])
+	for t: ArrayMesh in F.plan.trees:
+		var l: Array = RenderingServer.mesh_get_surface(t.get_rid(), 0).get("lods", []); if l.size() < 2 or l[-1].index_data.size() > t.surface_get_array_index_len(0): drawn += 1
+	ok(drawn == 0, "every kind has plainer versions for far away"); ok(shader_in("res://materials/foliage_broad.tres") == "foliage.gdshader", "leaves have their shader")
+	var before: Vector2 = v._blown; await secs(.4); ok(v._blown.distance_to(before) > .5, "the wind runs over the woods")
 # The moon changes every night, at dawn, whether the clock walks there or is turned
 func t_moon() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; var sky: ShaderMaterial = main.get_node("RoomEnvironment").sky; C.nights = C.FIRST_NIGHT; await secs(.2); ok(absf(C.moon_age() - .5) < .001 and absf(float(sky.get_shader_parameter("moon_age")) - .5) < .001, "full on the first night")

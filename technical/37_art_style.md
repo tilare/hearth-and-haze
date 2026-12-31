@@ -33,7 +33,7 @@ A model with parts that move or change color needs a mesh per part, on the node 
 
 **The converter,** for shapes that are fine but hard: `dev/dump36.gd` writes the meshes of a scene to `dev/props36/in/`, `dev/props36/round.py` recognizes boxes, rods, turned shapes and rings, rounds and paints them, `dev/build36.gd` saves them in `assets/models/rounded/`, and `dev/props36/patch.py` puts them in. `bash dev/round36.sh props__cat` runs it for one scene, without a name for all (about a minute); afterwards it puts the hand-made models and the candle flames back on top. A scene built anew by an old build script comes out faceted: dump it again (`dump36.gd -- props/thing.tscn`) and convert it.
 
-**Land:** pines and trees are in `make_room.py`, ground and mountains in `ground.py` and `range.py` (54). Pines and trees stand by the thousand, so they have few points; `dev/props36/multi.py` gives them to the `MultiMesh`es without touching the places.
+**Land:** ground and mountains are made by `ground.py` and `range.py`, trees by `trees.py` and `forest.py` (all 54). Trees stand by the thousand, so every kind brings simpler versions made by hand; `cloudtree()` in `make_valley.py` is only for the small lands in the orb.
 
 **Triangles nobody sees are taken out** between Blender and Godot by `dev/props36/slim.py`, which `made36.sh`, `round36.sh` and `build33.sh` call: it reads `out/`, writes `out_slim/`, and keeps outlines, painted colors and creases. 8.5 million became 4. How far a surface may move is in `TOL`, by name; finer things such as the hairs on the buds need a smaller one. Its library is in `dev/props36/lib/` (the command to install it is in the file). `dev/perf38b.gd` measures single things on and off in turn, `dev/cast38.gd` lists what throws shadows.
 

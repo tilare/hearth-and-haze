@@ -17,6 +17,13 @@ global uniform float wetness;
 #ifdef MOUNTAIN
 #include "res://room/mountain.gdshaderinc"
 #endif
+#ifdef FOLIAGE
+#include "res://room/foliage.gdshaderinc"
+/// What makes this tree different from the next, how high above its foot, and the gust it stands in.
+varying flat vec4 tree_lot;
+varying float tree_high;
+varying float tree_gust;
+#endif
 /// Where it is on the whole land, and whether it is part of that at all.
 varying vec3 land_place;
 varying flat float on_land;
@@ -134,8 +141,18 @@ varying float isle_edge;
 #endif
 
 void vertex() {
+#ifdef FOLIAGE
+	on_land = 1.0;
+#else
 	on_land = step(MODEL_MATRIX[3].y, LAND_BELOW);
+#endif
 	land_place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+#ifdef FOLIAGE
+	tree_lot = INSTANCE_CUSTOM;
+	tree_high = land_place.y - MODEL_MATRIX[3].y;
+	tree_gust = foliage_gust(MODEL_MATRIX[3].xz);
+	VERTEX += inverse(mat3(MODEL_MATRIX)) * foliage_sway(max(tree_high, 0.0), MODEL_MATRIX[3].xz, tree_lot.z, COLOR.b, tree_gust, TIME);
+#endif
 #ifdef OPEN
 	isle_here = -1.0;
 	isle_near = -1.0;
@@ -143,7 +160,11 @@ void vertex() {
 	if (trip_islands > 0.0) {
 		// Trees stand where they are, everything merged into one mesh carries its anchor along.
 		vec3 stands = MODEL_MATRIX[3].xyz;
+#ifdef FOLIAGE
+		vec2 at = stands.xz;
+#else
 		vec2 at = length(stands.xz) > 30.0 && stands.y < -40.0 ? stands.xz : UV2;
+#endif
 		if (dot(at, at) > 0.0) {
 			vec3 isle = isle_find(at);
 			vec3 rest = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -283,6 +304,13 @@ void fragment() {
 #ifdef MOUNTAIN
 	float keeps_snow;
 	ALBEDO = albedo * mountain_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, COLOR.rgb, length(fwidth(land_place)), keeps_snow);
+#elif defined(FOLIAGE)
+	// A leaf seen from behind is lit like the crown it belongs to.
+	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
+	float is_leaf;
+	ALBEDO = albedo * foliage_color(land_place, COLOR.rgb, tree_lot, tree_high, tree_gust, length(fwidth(land_place)), is_leaf);
+	BACKLIGHT = ALBEDO * through * is_leaf;
+	SPECULAR = 0.12;
 #elif defined(GROUND)
 	ALBEDO *= ground_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, length(fwidth(land_place.xz)));
 #endif
@@ -345,6 +373,9 @@ void fragment() {
 		float snow = outside * smoothstep(1.0 - snow_cover * 0.6, 1.05 - snow_cover * 0.55, facing_up);
 #ifdef MOUNTAIN
 		snow *= keeps_snow;
+#elif defined(FOLIAGE)
+		// It lies on the tips; the hollows between boughs stay dark.
+		snow *= 0.92 * smoothstep(0.42, 0.80, COLOR.r * FOLIAGE_PAINT + (trip_noise(land_place * 0.9) - 0.5) * 0.5);
 #elif defined(GROUND)
 		snow *= ground_snow(land_place);
 #endif
@@ -355,6 +386,9 @@ void fragment() {
 	if (on_land > 0.5) {
 #ifdef MOUNTAIN
 		ALBEDO *= range_light(land_place);
+#elif defined(FOLIAGE)
+		// Those at the foot of the mountains stand in the shade of these.
+		ALBEDO *= mix(land_light(land_place), range_light(land_place), smoothstep(395.0, 430.0, length(land_place.xz)));
 #else
 		ALBEDO *= land_light(land_place);
 #endif

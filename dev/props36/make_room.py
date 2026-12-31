@@ -1,4 +1,4 @@
-# Floor boards, wall stones, rug and trees. The mountains are in range.py.
+# Floor boards and rug. The mountains are in range.py, trees in trees.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def floor():
@@ -29,19 +29,5 @@ def floor():
 def rug():
     T=Hero('rug'); rs=[0]+list(np.linspace(.07,1.93,28))+[1.965,1.985,1.995]; hs=[.0]*29+[-.0005,-.003,-.007]; g=np.arange(120)/120*TAU; T.put('plum',grid([V(0,0,0)[None]]+[np.stack([np.sin(g)*r*(1+.0035*np.sin(g*7)),np.full(120,h),np.cos(g)*r*(1+.0035*np.sin(g*7))],1) for r,h in zip(rs[1:],hs[1:])],False,None,V(0,1,0)))
     place('room/tower_room','Decor/Rug','rug',keep=True,stay=True)
-def trees():
-    # put on thousands of places by a MultiMesh, so only few points. A pine fills a unit cone around zero
-    for name,mat,sd in(('pine_a','pine',1),('pine_b','pine_light',5)):
-        T=Hero(name,group=name); S=13
-        for i,(y0,y1,r) in enumerate([(-.46,.06,1.0),(-.20,.28,.76),(.06,.50,.50)]):
-            g=np.arange(S)/S*TAU+i*.35+sd; k=1+.13*np.cos(g*3+i+sd); rows=[V(0,y1,0)[None]]+[np.stack([np.sin(g)*r*a*k,np.full(S,y0+(y1-y0)*b)+(.030*np.sin(g*4+sd) if a==1 else 0),np.cos(g)*r*a*k],1) for a,b in((.42,.52),(1.0,.0))]; p=grid(rows,False,None,V(0,1,0)); 
-            if p.n[:,1].sum()<0: p.n=-p.n; p.f=p.f[:,::-1]
-            T.put(mat,p,tint=lambda p,y0=y0,y1=y1:.66+.62*sm(y1,y0,p[:,1])*np.hypot(p[:,0],p[:,2])/r+.15)
-    for name,mat,sd in(('tree_a','tree_green',2),('tree_b','tree_gold',4),('tree_c','tree_rust',7)):
-        T=Hero(name,group=name); L=TREE[name]
-        T.put('wood_dark',rope([(0,0,0),(.01,.2,.0),(0,.45,0)],lambda t:.070-.03*t,3))
-        rng=np.random.default_rng(sd)
-        for c,r in(((0,.62,0),.34),((.20,.50,.08),.24),((-.18,.52,.10),.25),((.02,.50,-.20),.24)): T.put(mat,ball(r,(1,.92,1),10,7),(c[0]*L[0],c[1]*L[1],c[2]*L[0]),None,(L[0],L[1],L[0]),tint=lambda p:.78+.40*sm(-.3,.3,p[:,1]))
-TREE=dict(tree_a=(1,1),tree_b=(1,1),tree_c=(1,1))
-for f in [x for x in (floor,rug,trees) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,rug) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')
