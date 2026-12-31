@@ -12,7 +12,7 @@ func other(setting) -> Variant:
 	for c in setting.choices: if c[0] != S.value_of(setting.key): return c[0]
 	return S.value_of(setting.key)
 func t_setup() -> void:
-	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 38, "%d settings" % S.all.size()); var names := {}
+	S = root.get_node("Settings"); var G = load("res://autoload/graphics.gd"); ok(S.all.size() == 39, "%d settings" % S.all.size()); var names := {}
 	for s in S.all:
 		names[s.key] = 1; if not s.title or not s.help.ends_with(".") or s.tab not in S.TABS or s.fit(s.fallback) != s.fallback: ok(false, "incomplete: %s" % s.key)
 	ok(names.size() == S.all.size(), "each its own name")

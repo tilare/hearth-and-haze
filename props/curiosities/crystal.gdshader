@@ -38,5 +38,7 @@ void fragment() {
 	ROUGHNESS = 0.10;
 	SPECULAR = 0.8;
 	float wave = 0.75 + 0.25 * sin(local.y * 130.0 - TIME * 26.0);
-	EMISSION = inner * (0.10 + 0.22 * side * side) + hue * (0.12 * chosen + ringing * wave * (0.45 + 0.9 * smoothstep(0.3, 0.9, far)));
+	EMISSION = inner * (0.10 + 0.22 * side * side) + hue * (0.40 * chosen + ringing * wave * (0.45 + 0.9 * smoothstep(0.3, 0.9, far)));
+	// The chosen one also has a bright outline, which shows on the pale ones too.
+	EMISSION += mix(hue, vec3(1.0, 0.93, 0.8), 0.5) * chosen * 0.80 * side * side;
 }

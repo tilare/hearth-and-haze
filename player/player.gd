@@ -97,6 +97,8 @@ const LOUNGE_FOV: float = 68.0
 
 var state: State = State.WALKING
 var crouching: bool = false
+## Whoever crouches by a toggle stays down until the next press.
+var _stays_down: bool = false
 ## Elsewhere, on Toad Venom: the body sits on the floor and only the head turns.
 var adrift: bool = false
 var seat: Seat
@@ -406,6 +408,7 @@ func sit(new_seat: Seat) -> void:
 	_collider.disabled = true
 	velocity = Vector3.ZERO
 	crouching = false
+	_stays_down = false
 	# The seat moves the body every frame, so interpolation would only add lag.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	seat.occupied = true
@@ -426,6 +429,7 @@ func embrace(at: Vector3, yaw: float) -> void:
 	_embrace_at = at
 	_embrace_yaw = yaw
 	crouching = false
+	_stays_down = false
 
 
 func let_go() -> void:
@@ -683,8 +687,20 @@ func _least_radius() -> float:
 	return SLIM_RADIUS if slim else TINY_RADIUS
 
 
+func _wants_to_crouch() -> bool:
+	if not Settings.toggle_crouch:
+		_stays_down = false
+		return Input.is_action_pressed("crouch") and not Party.in_menu
+	if not Party.in_menu:
+		if Input.is_action_just_pressed("crouch"):
+			_stays_down = not _stays_down
+		elif Input.is_action_just_pressed("jump"):
+			_stays_down = false
+	return _stays_down
+
+
 func _update_height() -> void:
-	if Input.is_action_pressed("crouch") and not Party.in_menu:
+	if _wants_to_crouch():
 		crouching = true
 	elif crouching and _has_room(STAND_HEIGHT * size):
 		crouching = false

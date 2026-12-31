@@ -55,4 +55,6 @@ func _initialize() -> void:
 	ok("the launcher does not count", not r.is_open_in("Godot.exe --path \"F:/Hearth & Haze/launcher\"")); ok("another project does not count", not r.is_open_in("Godot.exe --path \"F:/Hearth & Haze Two\" \nGodot.exe"))
 	ok("nor the folder it was asked to look at", not r.is_open_in("Godot.exe --path x/launcher -- --root \"F:/Hearth & Haze\""))
 	ok("bytes add up", Repo.downloaded("download 1/2 50/100 a.res\ndownload 1/2 100/100 a.res\ndownload 2/2 30/70 props/two words.res\n") == 130)
+	var L: GDScript = load("res://launcher.gd"); var wide := Vector2(1280,720)
+	ok("edges to pull at", [Vector2(2,2),Vector2(600,2),Vector2(1278,2),Vector2(2,300),Vector2(600,300),Vector2(1278,300),Vector2(2,718),Vector2(600,718),Vector2(1278,718)].map(func(at): return L.edge_at(at, wide)) == [0,1,2,3,8,4,5,6,7])
 	print("FAILS ", fails); quit()

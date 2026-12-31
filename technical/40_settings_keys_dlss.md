@@ -8,6 +8,8 @@
 
 **Keys.** `Settings.bind()` gives an action one key or mouse button by its place on the keyboard; if it was taken, the two swap, so nothing is ever without a key. Only changed ones are saved. **No text names a key:** hints say `"[{interact}]  Pet the cat"`, and `ui/key_names.gd` (`KeyNames.fill`) puts the names in. `ui/hud.gd` does it for all hints. Whatever stands in square brackets is drawn as a key by `ui/key_text.gd` (`KeyText`, a label that draws itself, with the style `KeyLabel` of `ui/theme.tres`), for the prompt and every hint in the HUD, by request of the user; a new line with keys needs only that script on its label. The test `keys` fails for a fixed name. While typing in the magic lantern, only the mouse or Esc leaves it.
 
+**Toggle crouch** (`toggle_crouch`, Controls tab, off at first) came by request of the user, who had turned it down before. What it does is in 6; the page of keys words its line by it.
+
 **Text size** reaches the hints and remarks of the HUD and what characters say; Grimoire and Toad Venom keep theirs.
 
 **In the background:** a lower frame limit and silence, if wanted. `get_loudness(&"Master")` is 0 then, which also reaches the film. The film always plays on the standard device of Windows.

@@ -5,7 +5,7 @@ extends Node3D
 ## All of it is there from the start.
 
 ## In the order of WizardClothing.Slot.
-const PIECES: PackedStringArray = ["Robe", "Color", "Trim", "Hat", "Trinket", "Pants", "Boots"]
+const PIECES: PackedStringArray = ["Outfit", "Color", "Trim", "Hat", "Trinket", "Pants", "Boots"]
 const OPEN_ANGLE: float = 1.62
 const DOOR_SECONDS: float = 0.85
 const TURN_PER_PIXEL: float = 0.006

@@ -7,6 +7,8 @@ func _initialize() -> void:
 	var S := Repo.State; await process_frame; win = load("res://launcher.tscn").instantiate(); root.add_child(win); root.position = Vector2i(-5000,200); var t := Time.get_ticks_msec(); await snap("checking"); await create_timer(1.6).timeout
 	while win.known.state == S.CHECKING: await process_frame
 	print("LOOK took ", Time.get_ticks_msec()-t, " ms"); await create_timer(.5).timeout; await snap("real_"+win._time_of_day())
+	if OS.get_cmdline_user_args().has("--sizes"):
+		for s in [Vector2i(768,432), Vector2i(1900,720), Vector2i(1000,1000), Vector2i(1920,1080)]: root.size = s; await create_timer(.3).timeout; await snap("size_%dx%d" % [s.x, s.y])
 	if OS.get_cmdline_user_args().has("--update"):
 		# presses the button, for real
 		var said := []; var last := ""; print("BEFORE ", win.known)

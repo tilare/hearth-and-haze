@@ -41,6 +41,9 @@ var head_bob: bool:
 var mouse_sensitivity: float:
 	get: return _values[&"mouse_sensitivity"]
 	set(value): put(&"mouse_sensitivity", value)
+var toggle_crouch: bool:
+	get: return _values[&"toggle_crouch"]
+	set(value): put(&"toggle_crouch", value)
 var head_sway: float:
 	get: return _values[&"head_sway"]
 	set(value): put(&"head_sway", value)
@@ -265,6 +268,7 @@ func _describe() -> void:
 	_add(&"mute_away", SOUND, "audio", "Quiet in the background", false, "Silence while another window is in front.")
 
 	_add(&"mouse_sensitivity", CONTROLS, "controls", "Mouse sensitivity", 1.0, "How fast you look around.").between(0.2, 3.0, 0.05, "%.2f", 1.0)
+	_add(&"toggle_crouch", CONTROLS, "controls", "Toggle crouch", false, "Press once to crouch and again to stand up, instead of holding the key. Jumping also stands you up.")
 
 	_add(&"text_size", COMFORT, "comfort", "Text size", 1.0, "Remarks, prompts, and what the others say.").between(0.8, 1.5, 0.05)
 	_add(&"text_backing", COMFORT, "comfort", "Dark behind text", false, "Easier to read before snow and bright windows.")
@@ -272,7 +276,7 @@ func _describe() -> void:
 	_add(&"head_sway", COMFORT, "comfort", "Head sway", 1.0, "How much beer and smoke move the view.")
 	_add(&"flashing", COMFORT, "comfort", "Lightning flashes", 0.7, "How bright lightning is.")
 	_add(&"trip_intensity", COMFORT, "comfort", "Trip intensity", 1.0, "The strength of everything a trip does.").between(0.2, 1.0, 0.05)
-	_add(&"discord", COMFORT, "comfort", "Show on Discord", true, "Friends there see that you are in the tower, where you sit, the hour and the weather. Never the code of the tower, nor what you smoke.")
+	_add(&"discord", COMFORT, "comfort", "Discord Rich Presence", true, "Friends there see that you are in the tower, where you sit, the hour and the weather. Never the code of the tower, nor what you smoke.")
 
 
 func _add(key: StringName, tab: StringName, section: String, title: String, fallback: Variant, help: String) -> Setting:

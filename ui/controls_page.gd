@@ -9,7 +9,7 @@ const SECTIONS: Array[Array] = [
 		[["Mouse"], "Look around"],
 		[[&"hurry"], "Hurry, if you must"],
 		[[&"jump"], "Jump, or get up from a seat"],
-		[[&"crouch"], "Hold to crouch"],
+		[[&"crouch"], CROUCH],
 		[[&"emote"], "Hold for gestures and dances"],
 	]],
 	["Things", [
@@ -45,6 +45,8 @@ const SECTIONS: Array[Array] = [
 		[["F1"], "Time, weather and other cheating"],
 	]],
 ]
+const CROUCH: String = "Hold to crouch"
+const CROUCH_TOGGLED: String = "Crouch, or stand up again"
 const KEYS_WIDTH: float = 172.0
 
 @onready var back: Button = %ControlsBack
@@ -54,7 +56,7 @@ const KEYS_WIDTH: float = 172.0
 func _ready() -> void:
 	_build()
 	Settings.changed.connect(func(key: StringName) -> void:
-		if key == Settings.KEYS:
+		if key == Settings.KEYS or key == &"toggle_crouch":
 			_build())
 
 
@@ -88,7 +90,7 @@ func _add_section(column: VBoxContainer, section: Array) -> void:
 				cap.theme_type_variation = &"KeyLabel"
 			keys.add_child(cap)
 		var meaning: Label = Label.new()
-		meaning.text = row[1]
+		meaning.text = CROUCH_TOGGLED if row[1] == CROUCH and Settings.toggle_crouch else row[1]
 		line.add_child(keys)
 		line.add_child(meaning)
 		column.add_child(line)

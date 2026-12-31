@@ -13,6 +13,11 @@ const CHECK_EVERY: float = 300.0
 const CHECK_PAUSE_MSEC: int = 20000
 const MARGIN: float = 56.0
 const COLUMN: float = 600.0
+## The size everything is laid out for. A window of another shape gives the notes more room.
+const BASE: Vector2 = Vector2(1280.0, 720.0)
+const SMALLEST: float = 0.6
+## How close to the edge of the window one can take hold of it. No button reaches into this.
+const GRIP: float = 9.0
 
 # The colors of the game's menus, see ui/theme.tres
 const CREAM: Color = Color(0.965, 0.902, 0.784)
@@ -165,6 +170,7 @@ func close() -> void:
 		_detail.text = "One moment, the files are being put in their places. Closing right after."
 		_closing = true
 		return
+	_remember_size()
 	_remember_read()
 	if working:
 		# Only a download can be running. It may break off at any point; nothing here has changed yet.
@@ -209,6 +215,7 @@ func _finish_update(result: Dictionary) -> void:
 		return
 	if result.launcher_changed and result.state == Repo.State.CURRENT:
 		# This very program is newer now. What is unread stays unread.
+		_remember_size()
 		OS.create_process(OS.get_executable_path(), _own_arguments())
 		get_tree().quit()
 		return
@@ -464,6 +471,14 @@ func _since_read() -> PackedStringArray:
 	return PackedStringArray() if last.is_empty() else repo.since(last)
 
 
+## The size the window was pulled to, for the next time.
+func _remember_size() -> void:
+	if DisplayServer.get_name() == "headless" or get_window().mode != Window.MODE_WINDOWED:
+		return
+	_memory.set_value("window", "size", get_window().size)
+	_memory.save(_memory_path())
+
+
 func _remember_read() -> void:
 	if _entries.is_empty() or str(repo.head()).is_empty():
 		return
@@ -478,7 +493,10 @@ func _fit_window() -> void:
 		return
 	var screen: Rect2i = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
 	var larger: float = clampf(screen.size.y / 1040.0, 0.6, 2.5)
-	get_window().size = Vector2i(Vector2(1280.0, 720.0) * larger)
+	var smallest: Vector2i = Vector2i(BASE * SMALLEST).min(screen.size)
+	var wanted: Variant = _memory.get_value("window", "size", Vector2i(BASE * larger))
+	get_window().min_size = smallest
+	get_window().size = (wanted as Vector2i if wanted is Vector2i else Vector2i(BASE * larger)).clamp(smallest, screen.size)
 	get_window().position = screen.position + (screen.size - get_window().size) / 2
 	# Past the window node, which adds "(DEBUG)"
 	DisplayServer.window_set_title.call_deferred("Hearth & Haze")
@@ -496,7 +514,7 @@ func _build() -> void:
 	_backdrop = TextureRect.new()
 	_backdrop.set_anchors_preset(PRESET_FULL_RECT)
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_backdrop.mouse_filter = MOUSE_FILTER_IGNORE
 	var picture: Image = Image.new()
 	if picture.load_jpg_from_buffer(FileAccess.get_file_as_bytes("res://pictures/%s.jpg" % _time_of_day())) == OK:
@@ -506,11 +524,19 @@ func _build() -> void:
 	_backdrop.material = _material("res://backdrop.gdshader")
 	add_child(_backdrop)
 
-	# The window has no frame of its own: it is moved by whatever is no button.
+	# The window has no frame of its own: it is moved by whatever is no button, and pulled larger at its edges.
 	gui_input.connect(func(event: InputEvent) -> void:
+		var pointer: InputEventMouse = event as InputEventMouse
+		if not pointer:
+			return
+		var edge: int = edge_at(pointer.position, size)
+		mouse_default_cursor_shape = _cursor_for(edge)
 		var click: InputEventMouseButton = event as InputEventMouseButton
 		if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			get_window().start_drag())
+			if edge == DisplayServer.WINDOW_EDGE_MAX:
+				get_window().start_drag()
+			else:
+				get_window().start_resize(edge as DisplayServer.WindowResizeEdge))
 
 	var title: Label = _label(Vector2(MARGIN, 64), Vector2(COLUMN, 120), _capitals, 92, Color(1, 0.88, 0.66))
 	title.text = "Hearth & Haze"
@@ -574,13 +600,17 @@ func _build() -> void:
 	_skip.pressed.connect(play)
 
 	var panel: Panel = Panel.new()
-	panel.position = Vector2(704, 64)
-	panel.size = Vector2(520, 608)
+	panel.set_anchor_and_offset(SIDE_RIGHT, 1.0, -MARGIN)
+	panel.set_anchor_and_offset(SIDE_BOTTOM, 1.0, -48.0)
+	panel.set_anchor_and_offset(SIDE_LEFT, 0.55, 0.0)
+	panel.set_anchor_and_offset(SIDE_TOP, 0.0, 64.0)
 	panel.add_theme_stylebox_override("panel", _box(PLUM, EDGE, 2, 16))
 	add_child(panel)
 	_notes = RichTextLabel.new()
-	_notes.position = Vector2(30, 22)
-	_notes.size = Vector2(474, 566)
+	_notes.set_anchor_and_offset(SIDE_LEFT, 0.0, 30.0)
+	_notes.set_anchor_and_offset(SIDE_TOP, 0.0, 22.0)
+	_notes.set_anchor_and_offset(SIDE_RIGHT, 1.0, -16.0)
+	_notes.set_anchor_and_offset(SIDE_BOTTOM, 1.0, -20.0)
 	_notes.add_theme_constant_override("line_separation", 2)
 	_notes.add_theme_constant_override("table_h_separation", 10)
 	_notes.add_theme_constant_override("table_v_separation", 5)
@@ -599,8 +629,47 @@ func _build() -> void:
 
 	_close = _button("\u00d7", Vector2(1232, 10), Vector2(38, 38), 28)
 	_close.pressed.connect(close)
+	_pin(_close, 1.0, 0.0)
 	var small: Button = _button("\u2013", Vector2(1188, 10), Vector2(38, 38), 24)
 	small.pressed.connect(func() -> void: get_window().mode = Window.MODE_MINIMIZED)
+	_pin(small, 1.0, 0.0)
+	for low: Control in [_dot, _status, _detail, _main_button, _bar, _editor, _again, _skip] as Array[Control]:
+		_pin(low, 0.0, 1.0)
+
+
+## Which edge of a window of this size is held at this point; WINDOW_EDGE_MAX for none.
+static func edge_at(point: Vector2, extent: Vector2) -> int:
+	var column: int = 0 if point.x < GRIP else 2 if point.x >= extent.x - GRIP else 1
+	var row: int = 0 if point.y < GRIP else 2 if point.y >= extent.y - GRIP else 1
+	if row == 1:
+		return [DisplayServer.WINDOW_EDGE_LEFT, DisplayServer.WINDOW_EDGE_MAX, DisplayServer.WINDOW_EDGE_RIGHT][column]
+	if row == 0:
+		return [DisplayServer.WINDOW_EDGE_TOP_LEFT, DisplayServer.WINDOW_EDGE_TOP, DisplayServer.WINDOW_EDGE_TOP_RIGHT][column]
+	return [DisplayServer.WINDOW_EDGE_BOTTOM_LEFT, DisplayServer.WINDOW_EDGE_BOTTOM, DisplayServer.WINDOW_EDGE_BOTTOM_RIGHT][column]
+
+
+func _cursor_for(edge: int) -> CursorShape:
+	match edge:
+		DisplayServer.WINDOW_EDGE_LEFT, DisplayServer.WINDOW_EDGE_RIGHT:
+			return CURSOR_HSIZE
+		DisplayServer.WINDOW_EDGE_TOP, DisplayServer.WINDOW_EDGE_BOTTOM:
+			return CURSOR_VSIZE
+		DisplayServer.WINDOW_EDGE_TOP_LEFT, DisplayServer.WINDOW_EDGE_BOTTOM_RIGHT:
+			return CURSOR_FDIAGSIZE
+		DisplayServer.WINDOW_EDGE_TOP_RIGHT, DisplayServer.WINDOW_EDGE_BOTTOM_LEFT:
+			return CURSOR_BDIAGSIZE
+	return CURSOR_ARROW
+
+
+## Keeps what was placed for BASE at its distance from the right (1) or lower (1) edge.
+func _pin(control: Control, across: float, down: float) -> void:
+	var place: Rect2 = Rect2(control.offset_left, control.offset_top, control.offset_right - control.offset_left, control.offset_bottom - control.offset_top)
+	place.position -= BASE * Vector2(across, down)
+	# The far side first: a near anchor beyond it would be held back.
+	control.set_anchor_and_offset(SIDE_RIGHT, across, place.end.x)
+	control.set_anchor_and_offset(SIDE_LEFT, across, place.position.x)
+	control.set_anchor_and_offset(SIDE_BOTTOM, down, place.end.y)
+	control.set_anchor_and_offset(SIDE_TOP, down, place.position.y)
 
 
 func _button(text: String, place: Vector2, extent: Vector2, font_size: int) -> Button:

@@ -43,6 +43,10 @@ func lean50(n: Node3D, name_: String, z := 1.0) -> void:
 	var l: Node3D = n.get_node("LeanIn"); var t := l.global_transform; await cam33(t.origin, t.origin - t.basis.z, l.fov*z, name_)
 func curio50(a) -> void:
 	await calm(a[0], a[2] if a.size() > 2 else "clear"); main.get_node("Hud").hide(); var n = N(a[1]); n.get_node("LeanIn").active = true; await secs(1.5); await lean50(n, "cu_%s_%s" % [a[1], a[0]]); await secs(1.0); await lean50(n, "cu_%s_%s_near" % [a[1], a[0]], .5)
+# the row of crystals with one after the other chosen: crystals50 <time>
+func crystals50(a) -> void:
+	await calm(a[0], "clear"); main.get_node("Hud").hide(); var n = N("Crystals"); n.get_node("LeanIn").active = true; await secs(1.0)
+	for i in 8: n.chosen = i; n._mark(); await secs(.3); await lean50(n, "cr_%d" % i)
 func land50(a) -> void:
 	await calm(a[0], "clear"); main.get_node("Hud").hide(); var n = N("LittleLand"); n.visits = 9; n._show_statue(); var i := 0
 	for x in [[.5,0],[.72,0],[.0,0],[.45,2],[.4,3],[.02,3]]:

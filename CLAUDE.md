@@ -24,7 +24,7 @@ The original brief was deleted by the user; the decisions below replace it.
 
 The original roadmap of nine stages is complete, and so is everything asked for since: all of it is on `main`. New work is chosen by the user. Every request, decision and reaction is in `technical/history.md`: search it before changing something that was made by request.
 
-**Latest:** Fizzwick, a third mouse at the club's bar, mixes the Bliss Bombs at a soda fountain (51), waiting for feedback; not yet published to players. Before it the public release 1.1 (2026-12-30): this repository is public and 1.1.0 is out, with installer, launcher and DLSS (39); waiting for the first players. Before it Moon Caps became Wisecaps, a whole new trip, waiting for feedback, and the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
+**Latest:** five small wishes (launcher that can be resized, toggle crouch, Outfit, brighter chosen crystal, Discord Rich Presence), waiting for feedback; not yet published to players. Before it Fizzwick, a third mouse at the club's bar, mixes the Bliss Bombs at a soda fountain (51), waiting for feedback, not published either. Before it the public release 1.1 (2026-12-30): this repository is public and 1.1.0 is out, with installer, launcher and DLSS (39); waiting for the first players. Before it Moon Caps became Wisecaps, a whole new trip, waiting for feedback, and the sheet of the magic lantern on ropes and whole plaster on a foot of stone, also waiting. The new armchair, the ink koi and the moonflower were praised. Much older work was never explicitly approved; do not chase it.
 
 **After finishing a request:** add it as one line at the end of `technical/history.md`, and here change only "Latest", "Open" or "Declined". Keep this section short.
 
@@ -36,7 +36,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 
 **Declined or removed by the user, do not build or bring back:**
 - *Sound:* room sounds, replacing weak sounds, more records, records that set the beat of dances
-- *Settings:* invert look, crouch toggle, crosshair switch, a "calmer picture" switch
+- *Settings:* invert look, crosshair switch, a "calmer picture" switch
 - *Launcher:* sharing changes from it, a desktop shortcut
 - *Room:* trapdoor, chandelier, signpost, bat, rings of beer on the apothecary table, brass moths on the sheet, snow on the balcony floor, plaster opening onto stones, paneling, all stone or dark painted walls, cracks and anything run down, faces on furniture, checkered robes
 - *Play:* turning the telescope's face around, chess alone, draws by agreement, faster time while sitting, leaving Toad Venom early, clothes that have to be found
@@ -95,7 +95,7 @@ System rules are in `TECHNICAL.md`; these apply everywhere.
 | View | High above a valley: forest and village far below, mountains beyond |
 | Art | **Smooth, rounded, chunky, painted, a little uneven; never faceted, never blocky, no stock models (section 37 of `TECHNICAL.md`, asked for by the user as a permanent rule).** Amber and plum, teal magic accents; cool exterior against warm interior |
 | Body | Robe sleeves and chunky hands |
-| Movement | Slow weighty stroll; Shift hurry, Space jump, hold Ctrl crouch; low furniture climbable, invisible limit at the balcony edge |
+| Movement | Slow weighty stroll; Shift hurry, Space jump, hold Ctrl crouch (or toggle, a setting); low furniture climbable, invisible limit at the balcony edge |
 | Time | First launch is a clear sunset; a day lasts ~50 min, never faster by itself (sitting used to speed it up; removed by request); hourglass jumps directly |
 | Items | Right mouse floats the held item back to its home spot |
 | Smoke | Real volumes drawn by a shader (since stage 9 part 2) plus particle wisps; a plain puff by default, ring first, other shapes discovered through play and chosen each time with the wheel |

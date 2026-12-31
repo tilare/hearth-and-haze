@@ -1012,7 +1012,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`settings.gd`** (no class) < Node: Player preferences, saved to user://settings.cfg shortly after a change. _describe() lists every one of them; the settings page is built from that list. Keys are here too.
 - Methods: `find(key: StringName) -> Setting`, `value_of(key: StringName) -> Variant`, `put(key: StringName, value: Variant) -> void`, `get_volume(bus: StringName) -> float`, `get_loudness(bus: StringName) -> float`, `set_volume(bus: StringName, volume: float) -> void`, `reset(tab: StringName = &"") -> void`, `bind(action: StringName, event: InputEvent) -> void`, `can_bind(event: InputEvent) -> bool`, `refresh_choices() -> void`
-- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `frame_generation: bool`, `reflex: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`, `discord: bool`
+- State: `all: Array[Setting]`, `head_bob: bool`, `mouse_sensitivity: float`, `toggle_crouch: bool`, `head_sway: float`, `flashing: float`, `trip_intensity: float`, `text_size: float`, `text_backing: bool`, `field_of_view: float`, `brightness: float`, `show_fps: bool`, `quality: Quality`, `upscaler: Upscaler`, `upscale_quality: int`, `frame_generation: bool`, `reflex: int`, `sharpness: float`, `antialiasing: int`, `shadows: int`, `bounce: int`, `corners: int`, `reflections: bool`, `haze: int`, `smoke: int`, `mirror: int`, `discord: bool`
 - Tuning: `SAVE_DELAY = 0.5`, `DEFAULT_VOLUME = 0.8`, `NORMAL_WINDOW = 0`
 
 **`wind.gd`** (no class) < Node: Air movement anywhere in the tower. A breeze enters by the balcony arch and fades with distance. The weather changes `strength` from stage 4.
@@ -1346,9 +1346,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `FORMAT = 1`, `LOAD = 16777216`, `GAP = 65536`, `TRIES = 3`, `SPARE_ROOM = 104857600`
 
 **`launcher.gd`** (no class) < Control: The window: what is here, what is new, and one big button. The work itself is in repo.gd, or, in the public launcher, which is a program of its own and knows no Git, in builds.gd. Arguments after "--": --root <folder of the game>, --time <morning, day, sunset or night>, and for tests --public and --from <address on this computer> in place of GitHub.
-- Methods: `check() -> void`, `update() -> void`, `play(editor: bool = false) -> void`, `close() -> void`
+- Methods: `check() -> void`, `update() -> void`, `play(editor: bool = false) -> void`, `close() -> void`, `edge_at(point: Vector2, extent: Vector2) -> int`
 - State: `repo: RefCounted`, `is_public: bool`, `known: Dictionary`, `working: bool`
-- Tuning: `CHECK_EVERY = 300.0`, `CHECK_PAUSE_MSEC = 20000`, `MARGIN = 56.0`, `COLUMN = 600.0`
+- Tuning: `CHECK_EVERY = 300.0`, `CHECK_PAUSE_MSEC = 20000`, `MARGIN = 56.0`, `COLUMN = 600.0`, `BASE = Vector2(1280.0, 720.0)`, `SMALLEST = 0.6`, `GRIP = 9.0`
 
 **`notes.gd`** (no class) < RefCounted: Patch notes, read from the history of the project. The history is the archive. A change is a title and "- " lines saying what is different in the game, sorted under the headings "Added:", "Changed:", "Fixed:" and "Removed:". Lines without one count as changed. The line "Kind: technical" folds it away under "Behind the scenes".
 - Methods: `read(history: String) -> Array[Dictionary]`, `of_version(note: Dictionary) -> Dictionary`, `version_name(version: String, after: int) -> String`, `date(when: int) -> String`

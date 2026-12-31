@@ -52,6 +52,12 @@ func run() -> void:
 		b.position = Vector3(0,1.35,0); await ticks(3); Input.action_release("crouch"); await ticks(20)
 		ok(pl.crouching, "stays crouched under low obstacle")
 		b.position = Vector3(50,0,0); await ticks(20); ok(not pl.crouching, "stands when clear"); b.queue_free()
+		# the same key as a toggle
+		var St := root.get_node("Settings"); St.toggle_crouch = true
+		Input.action_press("crouch"); await ticks(5); Input.action_release("crouch"); await ticks(20); ok(pl.crouching, "toggle: stays down")
+		Input.action_press("crouch"); await ticks(5); Input.action_release("crouch"); await ticks(20); ok(not pl.crouching, "toggle: up again")
+		Input.action_press("crouch"); await ticks(5); Input.action_release("crouch"); await ticks(5); Input.action_press("jump"); await ticks(5); Input.action_release("jump"); await ticks(20); ok(not pl.crouching, "toggle: a jump stands up")
+		St.toggle_crouch = false; await ticks(60)
 	Input.action_release("move_forward"); Input.action_release("hurry")
 	if part == "props":
 		# interactables
