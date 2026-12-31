@@ -8,6 +8,10 @@ const SIZE: int = 1024
 const SMALL: int = 512
 ## Half the width of the land the maps cover, also in room/land.gdshaderinc.
 const HALF: float = 420.0
+## The mountains have a map of their own, wider and coarser. Also in room/land.gdshaderinc.
+const RANGE_HALF: float = 1320.0
+const RANGE_SIZE: int = 1024
+const TALLEST: float = 330.0
 ## The light has to turn this far, in degrees, before the map is drawn anew.
 const STEP: float = 0.12
 ## Lower light would throw shadows without end.
@@ -15,32 +19,45 @@ const LEAST_CLIMB: float = 0.09
 
 @export var tops: Image
 @export var paint: Image
+@export var range_tops: Image
 
 var _drawn: Vector3 = Vector3.ZERO
 var _view: SubViewport
+var _range_view: SubViewport
 var _material: ShaderMaterial = ShaderMaterial.new()
+var _range_material: ShaderMaterial = ShaderMaterial.new()
 ## Global textures are only borrowed by the shaders, so they have to live here.
 var _paint_texture: ImageTexture
 
 
 func _ready() -> void:
 	_paint_texture = ImageTexture.create_from_image(paint)
-	_material.shader = preload("res://room/land_shadow.gdshader")
-	_material.set_shader_parameter("tops", ImageTexture.create_from_image(tops))
-	_material.set_shader_parameter("half_width", HALF)
-	_view = SubViewport.new()
-	_view.disable_3d = true
-	_view.use_hdr_2d = true
-	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	var sheet: ColorRect = ColorRect.new()
-	sheet.material = _material
-	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_view.add_child(sheet)
-	add_child(_view)
+	_view = _make_map(_material, tops, HALF)
+	_range_view = _make_map(_range_material, range_tops, RANGE_HALF)
+	_range_material.set_shader_parameter("stride", RANGE_HALF / HALF)
+	_range_material.set_shader_parameter("tallest", TALLEST)
+	_range_material.set_shader_parameter("with_tower", false)
 	_resize()
 	Settings.quality_changed.connect(_resize)
 	RenderingServer.global_shader_parameter_set(&"land_paint", _paint_texture.get_rid())
 	RenderingServer.global_shader_parameter_set(&"land_shadow", _view.get_texture().get_rid())
+	RenderingServer.global_shader_parameter_set(&"range_shadow", _range_view.get_texture().get_rid())
+
+
+func _make_map(material: ShaderMaterial, heights: Image, half: float) -> SubViewport:
+	material.shader = preload("res://room/land_shadow.gdshader")
+	material.set_shader_parameter("tops", ImageTexture.create_from_image(heights))
+	material.set_shader_parameter("half_width", half)
+	var view: SubViewport = SubViewport.new()
+	view.disable_3d = true
+	view.use_hdr_2d = true
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var sheet: ColorRect = ColorRect.new()
+	sheet.material = material
+	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
+	view.add_child(sheet)
+	add_child(view)
+	return view
 
 
 ## `toward` points to the light, `amount` is how strong its shadows are, `clouds` how far theirs have
@@ -53,9 +70,11 @@ func cast(toward: Vector3, amount: float, color: Color, clouds: Vector3) -> void
 		return
 	_drawn = toward
 	var flat: Vector2 = Vector2(toward.x, toward.z)
-	_material.set_shader_parameter("toward", flat.normalized())
-	_material.set_shader_parameter("climb", maxf(toward.y / maxf(flat.length(), 0.001), LEAST_CLIMB))
-	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	for material: ShaderMaterial in [_material, _range_material]:
+		material.set_shader_parameter("toward", flat.normalized())
+		material.set_shader_parameter("climb", maxf(toward.y / maxf(flat.length(), 0.001), LEAST_CLIMB))
+	for view: SubViewport in [_view, _range_view]:
+		view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 ## Height of the ground at a place, in the room's own measure.
@@ -68,4 +87,5 @@ func ground_at(place: Vector3) -> float:
 func _resize() -> void:
 	var size: int = SMALL if Settings.shadows == 0 else SIZE
 	_view.size = Vector2i(size, size)
+	_range_view.size = _view.size.min(Vector2i(RANGE_SIZE, RANGE_SIZE))
 	_drawn = Vector3.ZERO

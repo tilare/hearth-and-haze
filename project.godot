@@ -443,6 +443,10 @@ land_shadow={
 "type": "sampler2D",
 "value": ""
 }
+range_shadow={
+"type": "sampler2D",
+"value": ""
+}
 land_shade={
 "type": "vec4",
 "value": Vector4(1, 1, 1, 0)

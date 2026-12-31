@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SightData" format=3]
+
+[ext_resource type="Script" path="res://stars/sight_data.gd" id="1_xouyb"]
+
+[resource]
+script = ExtResource("1_xouyb")
+id = &"waterfall"
+text = "A waterfall. It has been leaving all day and is still not gone. You know guests like that."
+place = Vector3(336, -45, -474)
+reach = 2.6

@@ -1,4 +1,4 @@
-# Floor boards, wall stones, rug, mountains and trees.
+# Floor boards, wall stones, rug and trees. The mountains are in range.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def floor():
@@ -29,36 +29,6 @@ def floor():
 def rug():
     T=Hero('rug'); rs=[0]+list(np.linspace(.07,1.93,28))+[1.965,1.985,1.995]; hs=[.0]*29+[-.0005,-.003,-.007]; g=np.arange(120)/120*TAU; T.put('plum',grid([V(0,0,0)[None]]+[np.stack([np.sin(g)*r*(1+.0035*np.sin(g*7)),np.full(120,h),np.cos(g)*r*(1+.0035*np.sin(g*7))],1) for r,h in zip(rs[1:],hs[1:])],False,None,V(0,1,0)))
     place('room/tower_room','Decor/Rug','rug',keep=True,stay=True)
-def mountains():
-    J=json.load(open(os.path.join(D,'in','room__environment.json'))); snow=Hero('mountain_snow',group='mts'); near=Hero('mountains_near',group='mtn'); far=Hero('mountains_far',group='mtf'); names=[]
-    for q in J:
-        nm=q['path'].split('/')[-1]
-        if nm.startswith('Snowcap'): names.append(q['path']); continue
-        if not nm.startswith('Mountain'): continue
-        names.append(q['path']); v=np.array(q['surfaces'][0]['v']).reshape(-1,3); M=np.array(q['t'],float); v=v@M[:9].reshape(3,3)+M[9:]
-        mat=q['surfaces'][0]['mat']; mat=mat[0] if isinstance(mat,list) else mat; lo,hi=v.min(0),v.max(0); c=(lo+hi)/2; h=hi[1]-lo[1]; r=max(hi[0]-lo[0],hi[2]-lo[2])/2; sd=abs(hash_(nm))
-        rng=np.random.default_rng(sd); S=72; N=26; th=np.arange(S)/S*TAU; k=rng.integers(3,6); ph=rng.uniform(0,TAU,6); lean=rng.uniform(-.13,.13,2); rows=[]; H=[]
-        for i in range(N+1):
-            t=(i/N)**1.25; tw=ph[0]+.8*t
-            ridge=1-np.abs(np.sin((th+tw+.35*np.sin(th*2+ph[1]))*k/2+ph[2])); fine=1-np.abs(np.sin(th*(k+4)+ph[3]+1.6*np.sin(t*7+ph[4])))
-            rad=t*r*(1.02+.30*(ridge-.45)*sm(0,.30,t)+.10*(fine-.5)*sm(.1,.5,t)); prof=(1-t)**1.22*.97+.03*(1-t); carve=(.16*(ridge-.5)+.075*(fine-.5))*np.sin(math.pi*min(t*1.05,1))*1.0+.02*np.sin(th*9+t*31+ph[5])*sm(.05,.2,t)*(1-t)
-            y=(prof+carve*(1-t)**.35)*h; P=np.stack([np.sin(th)*rad+lean[0]*r*(1-t),y,np.cos(th)*rad+lean[1]*r*(1-t)],1); rows.append(P.mean(0)[None] if i==0 else P); H.append(np.full(S,.4) if i==0 else fine*.5+ridge*.35)
-        p=grid(rows,False,None,V(0,1,0)); 
-        if p.n[:,1].sum()<0: p.n=-p.n; p.f=p.f[:,::-1]
-        p.v=p.v+V(c[0],lo[1],c[2]); has=h>1e9 or any(abs(np.array(z['c'])[0]-c[0])<r*.3 and abs(np.array(z['c'])[2]-c[2])<r*.3 for z in CAPS)
-        yr=(p.v[:,1]-lo[1])/h; val=yr-.60+.26*(np.concatenate(H)-.45)+.05*wave(p.v,.05,sd%9)+.12*(p.n[:,1]-.6); val=val if has else val-9
-        up,dn=clip(p.v,p.f,val); dst=far if 'far' in mat else near
-        for tr,hero,m in((up,snow,'snow'),(dn,dst,mat)):
-            if not tr: continue
-            E=np.array([x for t3 in tr for x in t3]); A,B,s=E[:,0].astype(int),E[:,1].astype(int),E[:,2:3]; vv=p.v[A]*(1-s)+p.v[B]*s; nn=unit(p.n[A]*(1-s)+p.n[B]*s); key={}; ix=np.array([key.setdefault((min(a,b),max(a,b),round(float(z if a<=b else 1-z),6)) if a!=b else (a,a,0),len(key)) for a,b,z in zip(A,B,s[:,0])]); u=np.zeros(len(key),int); u[ix]=np.arange(len(ix)); f=ix.reshape(-1,3); f=f[(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,0]!=f[:,2])]
-            hh=(vv[u][:,1]-lo[1])/h; sh=np.concatenate(H); sh=(sh[A]*(1-s[:,0])+sh[B]*s[:,0])[u]; tn=(.80+.42*sh+.12*wave(vv[u],.035,sd%7))*(1 if m=='snow' else (.86+.30*hh)); hero.put(m,Piece(vv[u],nn[u],f,None,(0,1,0),'hill'),tint=np.minimum(tn,1.12) if m=='snow' else tn)
-    place('room/environment','Landscape/Mountain','mountains_near'); place('room/environment','Landscape/Mountain2','mountains_far'); s=[n for n in names if n.split('/')[-1] not in('Mountain','Mountain2','Snowcap')]; place('room/environment','Landscape/Snowcap','mountain_snow',s)
-def hash_(s): return sum((i+1)*ord(c)*31 for i,c in enumerate(s))
-CAPS=[]
-def caps():
-    for q in json.load(open(os.path.join(D,'in','room__environment.json'))):
-        if q['path'].split('/')[-1].startswith('Snowcap'):
-            v=np.array(q['surfaces'][0]['v']).reshape(-1,3); M=np.array(q['t'],float); v=v@M[:9].reshape(3,3)+M[9:]; CAPS.append(dict(c=(v.min(0)+v.max(0))/2))
 def trees():
     # put on thousands of places by a MultiMesh, so only few points. A pine fills a unit cone around zero
     for name,mat,sd in(('pine_a','pine',1),('pine_b','pine_light',5)):
@@ -73,6 +43,5 @@ def trees():
         rng=np.random.default_rng(sd)
         for c,r in(((0,.62,0),.34),((.20,.50,.08),.24),((-.18,.52,.10),.25),((.02,.50,-.20),.24)): T.put(mat,ball(r,(1,.92,1),10,7),(c[0]*L[0],c[1]*L[1],c[2]*L[0]),None,(L[0],L[1],L[0]),tint=lambda p:.78+.40*sm(-.3,.3,p[:,1]))
 TREE=dict(tree_a=(1,1),tree_b=(1,1),tree_c=(1,1))
-caps()
-for f in [x for x in (floor,rug,mountains,trees) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,rug,trees) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')

@@ -9,6 +9,10 @@ uniform sampler2D tops : filter_linear, repeat_disable;
 uniform vec2 toward = vec2(0.0, -1.0);
 uniform float climb = 0.5;
 uniform float half_width = 420.0;
+/// Steps grow with the size of the map. Nothing on it stands higher above its neighbors than `tallest`.
+uniform float stride = 1.0;
+uniform float tallest = 45.0;
+uniform bool with_tower = true;
 const int STEPS = 84;
 const float REACH = 300.0;
 /// The tower stands in the middle: how wide, and how high from the floor of the valley.
@@ -18,18 +22,18 @@ const float TOWER_TOP = 78.0;
 void fragment() {
 	vec2 here = (UV - 0.5) * 2.0 * half_width;
 	float highest = -50.0;
-	float far = 0.9;
+	float far = 0.9 * stride;
 	for (int i = 0; i < STEPS; i++) {
 		vec2 at = here + toward * far;
 		highest = max(highest, texture(tops, at / (2.0 * half_width) + 0.5).r - far * climb);
-		far += 0.62 + far * 0.045;
-		if (far > REACH || far * climb > 45.0) {
+		far += 0.62 * stride + far * 0.045;
+		if (far > REACH * stride || far * climb > tallest) {
 			break;
 		}
 	}
 	float along = dot(-here, toward);
 	float beside = length(here + toward * along);
-	if (along > 0.0) {
+	if (with_tower && along > 0.0) {
 		float roof = TOWER_TOP - max(along - 4.0, 0.0) * climb;
 		highest = max(highest, mix(roof, -50.0, smoothstep(TOWER * 0.8, TOWER + along * 0.012, beside)));
 	}

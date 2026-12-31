@@ -13,6 +13,7 @@ const MOON_PATH: Array[Vector3] = [
 	Vector3(0.63, 40.0, 3.0), Vector3(0.8, 13.0, 31.0), Vector3(0.94, -30.0, 12.0), Vector3(1.0, -44.0, -6.0),
 ]
 const MOON_ENERGY: float = 0.55
+const LEAST_MOONLIGHT: float = 0.6
 const WINDOW_GLOW: float = 11.0
 const CLOUD_SPEED: float = 0.006
 ## How much a fully overcast sky darkens its clouds and the fog.
@@ -27,7 +28,7 @@ const MOON_SHADE: Color = Color(0.42, 0.48, 0.64)
 ## How strong shadows in the valley are while the sun is low.
 const LOW_SUN: float = 0.62
 ## Where the outdoor fog is as thick as it gets, in meters, and the curve toward that.
-const CLEAR_FOG: Vector2 = Vector2(760.0, 0.9)
+const CLEAR_FOG: Vector2 = Vector2(1150.0, 0.95)
 const THICK_FOG: Vector2 = Vector2(230.0, 0.55)
 ## How far the shadows of clouds drift, in meters, for each unit the clouds in the sky do.
 const CLOUD_METERS: float = 420.0
@@ -79,7 +80,7 @@ func _update_lights() -> void:
 	_sun.light_energy = Climate.seen_look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y)
 	_aim(_sun, sun_at)
 	var moon_at: Vector2 = _along(MOON_PATH)
-	_moon.light_energy = MOON_ENERGY * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
+	_moon.light_energy = MOON_ENERGY * _moonlight() * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
 	_aim(_moon, moon_at)
 	_shade_land(sun_at, moon_at)
 
@@ -97,6 +98,11 @@ func _shade_land(sun_at: Vector2, moon_at: Vector2) -> void:
 			by_sun if is_day else by_moon * 0.8,
 			SUN_SHADE if is_day else MOON_SHADE,
 			Vector3(_cloud_drift * CLOUD_METERS, _cloud_drift * CLOUD_METERS * 0.4, clouds))
+
+
+## A thin moon gives less light, but nobody has to stumble about.
+func _moonlight() -> float:
+	return lerpf(LEAST_MOONLIGHT, 1.0, smoothstep(0.0, 0.8, 1.0 - absf(Climate.moon_age() - 0.5) * 2.0))
 
 
 func _aim(light: DirectionalLight3D, at: Vector2) -> void:
@@ -120,6 +126,7 @@ func _update_sky() -> void:
 	sky.set_shader_parameter("sun_direction", _direction(sun_at))
 	sky.set_shader_parameter("moon_direction", _direction(_along(MOON_PATH)))
 	sky.set_shader_parameter("moon", look.stars)
+	sky.set_shader_parameter("moon_age", Climate.moon_age())
 	sky.set_shader_parameter("stars", look.stars)
 	sky.set_shader_parameter("overcast", air.overcast)
 	sky.set_shader_parameter("clouds", air.clouds)

@@ -6,5 +6,5 @@
 script = ExtResource("1_xouyb")
 id = &"mountain"
 text = "A mountain. It has been practicing sitting still for much longer than you have."
-place = Vector3(-69, 112, -624)
+place = Vector3(-114, 225, -815)
 reach = 4.0

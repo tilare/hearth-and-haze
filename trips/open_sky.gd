@@ -23,6 +23,7 @@ const PANE_EDGE_TO: float = -2.5
 const TINTED: Shader = preload("res://materials/tinted.gdshader")
 const SMOOTH: Shader = preload("res://materials/smooth.gdshader")
 const GROUND: Shader = preload("res://materials/ground.gdshader")
+const MOUNTAIN: Shader = preload("res://materials/mountain.gdshader")
 const WILTING: Shader = preload("res://materials/wilting.gdshader")
 const CUTTING: Dictionary[Shader, Shader] = {
 	TINTED: preload("res://materials/overhead_tinted.gdshader"),
@@ -33,6 +34,7 @@ const OPENING: Dictionary[Shader, Shader] = {
 	SMOOTH: preload("res://materials/open_smooth.gdshader"),
 	WILTING: preload("res://materials/open_wilting.gdshader"),
 	GROUND: preload("res://materials/open_ground.gdshader"),
+	MOUNTAIN: preload("res://materials/open_mountain.gdshader"),
 }
 
 var lantern: MagicLantern

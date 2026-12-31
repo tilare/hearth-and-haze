@@ -20,8 +20,16 @@ const MOST_SKIPPED: float = 0.1
 ## Further apart than this, a visitor's clock is set instead of nudged.
 const CLOCK_GAP: float = 0.004
 
+## Nights from one full moon to the next, and which of them the first one is: nearly full.
+const MOON_NIGHTS: int = 12
+const FIRST_NIGHT: int = 6
+## The new moon is still a thin sickle, or two nights of twelve would have none.
+const THINNEST: float = 0.10
+
 ## Position in the day, from 0 (dawn) to 1 (next dawn).
 var clock: float = 0.0
+## Dawns that have passed in this tower; the moon goes by it.
+var nights: int = FIRST_NIGHT
 var phase: TimePhase
 var weather: WeatherData
 ## Blended values for this moment. Read these; do not change them.
@@ -71,7 +79,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not is_sweeping():
-		clock = fposmod(clock + days(delta), 1.0)
+		_turn(clock + days(delta))
 	_update_phase()
 	if weather.night_only and phase.id != NIGHT and not is_sweeping() and not Party.is_visiting():
 		set_weather(weathers[0])
@@ -116,17 +124,30 @@ func _pace() -> float:
 
 func perform(_action: StringName, args: Array, _mine: bool) -> void:
 	if not is_sweeping():
-		clock = fposmod(clock + clampf(args[0], 0.0, MOST_SKIPPED), 1.0)
+		_turn(clock + clampf(args[0], 0.0, MOST_SKIPPED))
+
+
+## Moves the clock. At dawn another night is over, though visitors hear of that from their host.
+func _turn(to: float) -> void:
+	if to >= 1.0 and not Party.is_visiting():
+		nights += 1
+	clock = fposmod(to, 1.0)
+
+
+## How far the moon has waxed tonight: 0 dark, 0.5 full, 1 dark again.
+func moon_age() -> float:
+	return lerpf(THINNEST, 1.0 - THINNEST, float(posmod(nights, MOON_NIGHTS)) / float(MOON_NIGHTS))
 
 
 ## What visitors follow.
 func drift() -> Dictionary:
-	return {"clock": clock, "sweeps_to": String(_sweeps_to.id) if is_sweeping() else "", "weather": String(weather.id),
+	return {"clock": clock, "nights": nights, "sweeps_to": String(_sweeps_to.id) if is_sweeping() else "", "weather": String(weather.id),
 			"pace": _pace(), "snow": snow_cover, "wet": wetness, "leaves": leaf_litter, "indoors": indoor_litter}
 
 
 func follow(state: Dictionary) -> void:
 	_host_pace = state["pace"]
+	nights = state.get("nights", nights)
 	snow_cover = state["snow"]
 	wetness = state["wet"]
 	leaf_litter = state["leaves"]
@@ -146,6 +167,7 @@ func follow(state: Dictionary) -> void:
 ## The first launch is a clear sunset. After that, the sky is as the player left it.
 func _recall() -> void:
 	clock = clampf(float(Progress.recall("clock", find_time(&"sunset").center)), 0.0, 0.9999)
+	nights = int(Progress.recall("nights", FIRST_NIGHT))
 	weather = weathers[0]
 	var last: String = Progress.recall("weather", "")
 	for entry: WeatherData in weathers:
@@ -159,6 +181,7 @@ func _recall() -> void:
 
 func _remember() -> void:
 	Progress.remember("clock", clock)
+	Progress.remember("nights", nights)
 	Progress.remember("weather", String(weather.id))
 	Progress.remember("snow_cover", snow_cover)
 	Progress.remember("wetness", wetness)
@@ -192,7 +215,13 @@ func sweep_to(target: TimePhase) -> void:
 	_sweeps_to = target
 	var end: float = clock + fposmod(target.center - clock, 1.0)
 	_sweep = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_sweep.tween_method(func(value: float) -> void: clock = fposmod(value, 1.0), clock, end, SWEEP_SECONDS)
+	var days_before: Array[int] = [0]
+	_sweep.tween_method(func(value: float) -> void:
+		# A tween may come back to the same dawn, but passes it only once.
+		var passed: int = floori(value)
+		_turn(clock + 1.0 if passed > days_before[0] else 0.0)
+		days_before[0] = passed
+		clock = fposmod(value, 1.0), clock, end, SWEEP_SECONDS)
 
 
 func set_weather(target: WeatherData) -> void:

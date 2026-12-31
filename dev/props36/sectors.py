@@ -5,8 +5,8 @@
 import sys,os,re,json,math
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); from place import clean,path_of,P
 N=8
-MESHES=[('room/environment','Landscape/Village/House','village_houses'),('room/environment','Landscape/Mountain','mountains_near'),('room/environment','Landscape/Mountain2','mountains_far'),('room/environment','Landscape/Snowcap','mountain_snow'),
- ('room/valley','Land','valley_land'),('room/valley','SouthLand','valley_south'),('room/valley','SouthMountains','mountains_south'),('room/valley','SouthMountainsFar','mountains_south_far'),('room/valley','SouthSnow','mountains_south_snow')]
+MESHES=[('room/environment','Landscape/Village/House','village_houses'),
+ ('room/valley','Land','valley_land'),('room/valley','SouthLand','valley_south')]
 def blocks(sc): return re.split(r'(?m)^(?=\[)',open(os.path.join(P,sc+'.tscn'),encoding='utf8').read())
 def moved(b):
     m=re.search(r'(?m)^transform = Transform3D\(([^)]*)\)',b); return [float(x) for x in m[1].split(',')] if m else [1,0,0,0,1,0,0,0,1,0,0,0]

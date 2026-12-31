@@ -38,7 +38,7 @@ func t_isles() -> void:
 	T._elapsed = .5*T.current.peak_seconds; await secs(.2); E.sober_requested.emit(); await secs(4); ok(not i.visible and shader_in("res://materials/valley_ground.tres") == "ground.gdshader", "and after the bell")
 	# every part of the land has its anchor: nothing with a place far out may stay behind
 	var none := []
-	for r in ["Ground", "Land", "SouthLand", "SouthMountains", "Water"]:
+	for r in ["Ground", "Land", "SouthLand", "Range", "Falls", "Water"]:
 		for m in [main.get_node("ValleyLife/"+r)] + main.get_node("ValleyLife/"+r).get_children():
 			for k in m.mesh.get_surface_count(): if not m.mesh.surface_get_arrays(k)[5]: none.append(m.name)
 	ok(none.is_empty(), "all of the land knows its island %s (bash dev/isles93.sh)" % [none])
@@ -74,3 +74,23 @@ func t_openings() -> void:
 	var rod: MeshInstance3D = N("FishingSpot").find_child("Rod", true, false); var all := true
 	for i in rod.mesh.get_surface_count(): all = all and rod.get_surface_override_material(i) is ShaderMaterial and rod.get_surface_override_material(i).shader.resource_path.ends_with("rod.gdshader")
 	ok(all, "every surface of the rod bends")
+# The mountains stand where telescope and sun expect them, and the falls have water
+func t_range() -> void:
+	var v = main.get_node("ValleyLife"); var R = main.get_node("RoomEnvironment"); var points := []; var count := 0
+	for m in [v.get_node("Range")] + v.get_node("Range").get_children(): var a: PackedVector3Array = m.mesh.surface_get_arrays(0)[0]; count += m.mesh.surface_get_array_index_len(0)/3; for i in range(0, a.size(), 3): points.append(a[i] - V3(0,70,0))
+	ok(points.size() > 50000 and count < 900000, "mountains all around, %d triangles" % count); var eye := V3(0,1.7,-8.4); var top := V3(0,-99,0); var line := {}
+	for p: Vector3 in points:
+		if p.y > top.y: top = p
+		var d: Vector3 = p - eye; var g := int(floor(rad_to_deg(atan2(d.x, -d.z)))); line[g] = maxf(line.get(g, -9.0), rad_to_deg(atan2(d.y, Vector2(d.x, d.z).length())))
+	var peak = load("res://stars/sights/mountain.tres"); ok(rad_to_deg((peak.place - eye).angle_to(top - eye)) < 8 and top.y > 290, "one is the highest, and the telescope finds it: %s" % top)
+	var at: Vector2 = Vector2(-24, 13); ok(line.get(-24) < at.y - 3.0, "the first sunset is not behind a mountain: %.1f under %.1f" % [line.get(-24), at.y]); var low: float = minf(line.get(-30), line.get(-32)); ok(low < 9.0, "and the sun goes down in a gap, %.1f" % low)
+	var fall = load("res://stars/sights/waterfall.tres"); var box: AABB = v.get_node("Falls").global_transform * v.get_node("Falls").get_aabb(); ok(box.grow(2).has_point(fall.place) and box.position.y < -68 and box.end.y > -30, "the falls reach from the pool to the edge, %s" % box)
+	ok(R.get_node("LandShadow")._range_view.size.x >= 512, "mountains have shadows of their own")
+# The moon changes every night, at dawn, whether the clock walks there or is turned
+func t_moon() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; var sky: ShaderMaterial = main.get_node("RoomEnvironment").sky; C.nights = C.FIRST_NIGHT; await secs(.2); ok(absf(C.moon_age() - .5) < .001 and absf(float(sky.get_shader_parameter("moon_age")) - .5) < .001, "full on the first night")
+	C.clock = .52; C._turn(.80); ok(C.nights == C.FIRST_NIGHT, "the same all night"); C._turn(1.02); ok(C.nights == C.FIRST_NIGHT + 1 and absf(C.clock - .02) < .001, "another one after dawn")
+	C.clock = .80; await secs(.2); C.sweep_to(C.find_time("morning")); await secs(6); ok(C.nights == C.FIRST_NIGHT + 2 and absf(C.clock - .08) < .01, "the hourglass counts as well, %d" % C.nights); C.sweep_to(C.find_time("night")); await secs(6); ok(C.nights == C.FIRST_NIGHT + 2, "but only at dawn")
+	var least := 1.0; for i in 24: C.nights = i; least = minf(least, minf(C.moon_age(), 1.0 - C.moon_age()))
+	ok(least > .05, "and there always is one"); C.nights = 9; root.get_node("Progress").saving.emit(); ok(int(root.get_node("Progress").recall("nights", 0)) == 9, "remembered"); ok(C.drift()["nights"] == 9, "visitors see the same")
+	C.nights = C.FIRST_NIGHT

@@ -19,6 +19,7 @@ const SAIL_SECONDS: float = 520.0
 @export var balloon_glow: ShaderMaterial
 @export var mist: ShaderMaterial
 @export var water: ShaderMaterial
+@export var falls: ShaderMaterial
 
 var _time: float = 0.0
 ## Where the balloon is on its way, from 0 to 1.
@@ -47,6 +48,8 @@ func _process(delta: float) -> void:
 	water.set_shader_parameter("sun_color", look.sun_color if look.stars < 0.5 else Color(0.75, 0.82, 1.0))
 	water.set_shader_parameter("glitter", air.sunlight * lerpf(1.0, 0.45, look.stars))
 	water.set_shader_parameter("seconds", _time)
+	falls.set_shader_parameter("sky_color", water.get_shader_parameter("sky_color"))
+	falls.set_shader_parameter("seconds", _time)
 
 
 ## The balloon crosses the valley in fair weather and stays home otherwise.

@@ -1,6 +1,6 @@
 # 54. The land of the valley
 
-Stage 1 of the overhaul of everything outside, by request of the user (2026-12-30), on the branch `outside-overhaul`. Decided with them: late summer with a little gold; village, river and ruin stay where they are, farms, woods and roads may move; the new outside may cost something as long as High stays above 120 fps.
+Stages 1 and 2 of the overhaul of everything outside, by request of the user (2026-12-30), on the branch `outside-overhaul`. Decided with them: late summer with a little gold; village, river and ruin stay where they are, farms, woods and roads may move; the new outside may cost something as long as High stays above 120 fps.
 
 **One height for every place** is `dev/props36/terrain.py` (only numpy): `height(x,z)` in meters above the floor of the valley, which is 70 m below the room, `shore`, `road`, `track`, `flow`. Rolling hills, the mounds of tower, village and ruin, the bed of river and lake, level pads (`PADS`) under farms, mill, stone circle and watchtower, roads (`ROADS`) that cut into slopes instead of following every bump. **Nothing outside may assume level ground any more.**
 
@@ -14,13 +14,18 @@ Stage 1 of the overhaul of everything outside, by request of the user (2026-12-3
 
 **Water** (`room/water.gdshader`, `materials/valley_water.tres`): shallow and light at the bank, foam, ripples that run with the stream. Paint of the mesh: red how deep, green how far from the shore, blue and alpha where it runs. The boat goes around the lake (`_sail()` in `room/valley.gd`), slowly at night.
 
+**Mountains:** one range all the way round, `dev/props36/range.py` (`bash dev/range.sh` makes only this; `land.sh` does it, too). `PEAKS` says where each one stands; ridges join them, and folds that run down the slopes cut gullies into them, each finer than the last. It starts at `INNER` just below the ground and rises out of it. **The first of `PEAKS` is the Mountain,** the one unmistakable peak, behind the village and on the left as its letter says; keep the gap at compass angle 318 to 336 low, where the sun sets, and the sights `mountain`, `mountain_winter` and `waterfall` in place. Backs that nobody sees from the tower are left out, so a camera far from it looks into nothing.
+- Color: `room/mountain.gdshaderinc` on `materials/valley_range.tres` (`materials/mountain.gdshader`, on Star Tincture `materials/open_mountain.gdshader`): rock in strokes, scree, snow with a painted edge that fills gullies, high meadows, and woods whose firs are painted as they look from the tower. Meadows are those of the ground, so the seam does not show. Paint of the mesh: red crests, green gullies, blue the cliff of the falls.
+- Shadows: a second, wider map in `room/land_shadow.gd` (`range_shadow`, heights in `assets/land/range_tops.res`), read by `range_light()`. `RANGE_HALF` stands in `range.py` (`HALF`), `land_shadow.gd` and `land.gdshaderinc`. These mountains throw no shadow into the valley, or it would be dark long before sunset.
+- **Falls** (`falls()` in `range.py`, `room/falls.gdshader`, `materials/valley_falls.tres`, node `Falls`): the river comes out of a high valley over a step; a ribbon of water and a sheet of spray before its foot.
+
 **Air:** in fair weather the outdoor fog begins to count only far away (`CLEAR_FOG`, `THICK_FOG` in `room/room_environment.gd`); the pale veil over everything was the worst thing about the old valley. The morning mist lies in hollows and thins out where hills rise through it. Below the horizon the sky keeps its haze, or a dark band shows between the mountains.
 
-**Cost** (`bash dev/run.sh perf112`, 2560x1440, in turn with the state before): 0.2 to 0.3 ms more outside; balcony 5.5 ms on Max Beauty, 3.6 on High.
+**Cost** (`bash dev/run.sh perf112`, 2560x1440, in turn with the state before): 0.2 to 0.3 ms more outside; balcony 5.5 ms on Max Beauty, 3.6 on High. Mountains, falls and sky (2026-12-31): 0.6 ms more from balcony and terrace (6.4 and 4.3 ms), nothing indoors.
 
-**Still to come,** each its own stage: mountains, sky, sun, moon and waterfall; trees and forest; village, farms and the buildings around the tower; villagers and animals.
+**Still to come,** each its own stage: trees and forest; village, farms and the buildings around the tower; villagers and animals.
 
 ## Tools
 
-- `bash dev/l112.sh "<times, with +weather>" "<views>" [columns]` the valley on one sheet, `dev/a.jpg`; views are listed in `dev/shot112.gd` (far east west village bridge farms lake farmb south top southeast mill low foot circle watch boat ruin junction)
-- Test `land` in `dev/test17.gd`: fields on the slopes, boat on the water, shadows that follow the sun
+- `bash dev/l112.sh "<times, with +weather>" "<views>" [columns]` the valley on one sheet, `dev/a.jpg`; views are listed in `dev/shot112.gd` (far east west village bridge farms lake farmb south top southeast mill low foot circle watch boat ruin junction, and for mountains and sky wide peak gorge fall up moon back arch)
+- Test `land` in `dev/test17.gd`: fields on the slopes, boat on the water, shadows that follow the sun; `range`: skyline, sights, falls

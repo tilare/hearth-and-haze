@@ -14,6 +14,9 @@ global uniform float wetness;
 #ifdef GROUND
 #include "res://room/ground.gdshaderinc"
 #endif
+#ifdef MOUNTAIN
+#include "res://room/mountain.gdshaderinc"
+#endif
 /// Where it is on the whole land, and whether it is part of that at all.
 varying vec3 land_place;
 varying flat float on_land;
@@ -277,7 +280,10 @@ void fragment() {
 		tint *= 1.0 + mark * vec3(1.0, 0.94, 0.84);
 	}
 	ALBEDO = albedo * tint;
-#ifdef GROUND
+#ifdef MOUNTAIN
+	float keeps_snow;
+	ALBEDO = albedo * mountain_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz, COLOR.rgb, length(fwidth(land_place)), keeps_snow);
+#elif defined(GROUND)
 	ALBEDO *= ground_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, length(fwidth(land_place.xz)));
 #endif
 #ifdef EYELID
@@ -337,7 +343,9 @@ void fragment() {
 		ROUGHNESS = mix(ROUGHNESS, 0.5, wet * step(0.3, facing_up));
 		// Flat tops turn white first, then gentler slopes.
 		float snow = outside * smoothstep(1.0 - snow_cover * 0.6, 1.05 - snow_cover * 0.55, facing_up);
-#ifdef GROUND
+#ifdef MOUNTAIN
+		snow *= keeps_snow;
+#elif defined(GROUND)
 		snow *= ground_snow(land_place);
 #endif
 		ALBEDO = mix(ALBEDO, SNOW, snow);
@@ -345,7 +353,11 @@ void fragment() {
 		METALLIC *= 1.0 - snow;
 	}
 	if (on_land > 0.5) {
+#ifdef MOUNTAIN
+		ALBEDO *= range_light(land_place);
+#else
 		ALBEDO *= land_light(land_place);
+#endif
 	}
 	if (trip_cosmos + trip_geometry + trip_ripples > 0.0) {
 		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

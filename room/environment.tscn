@@ -1,30 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s0.res" id="made_mountain_snow_s0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s1.res" id="made_mountain_snow_s1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s2.res" id="made_mountain_snow_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s3.res" id="made_mountain_snow_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s5.res" id="made_mountain_snow_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s6.res" id="made_mountain_snow_s6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountain_snow_s7.res" id="made_mountain_snow_s7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s0.res" id="made_mountains_far_s0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s1.res" id="made_mountains_far_s1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s2.res" id="made_mountains_far_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s3.res" id="made_mountains_far_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s5.res" id="made_mountains_far_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s6.res" id="made_mountains_far_s6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_far_s7.res" id="made_mountains_far_s7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s0.res" id="made_mountains_near_s0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s1.res" id="made_mountains_near_s1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s2.res" id="made_mountains_near_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s3.res" id="made_mountains_near_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s5.res" id="made_mountains_near_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s6.res" id="made_mountains_near_s6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_near_s7.res" id="made_mountains_near_s7"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/village_houses_s0.res" id="made_village_houses_s0"]
 [ext_resource type="Script" path="res://room/land_shadow.gd" id="land_shadow"]
 [ext_resource type="Image" path="res://assets/land/land_tops.res" id="land_tops"]
 [ext_resource type="Image" path="res://assets/land/land_paint.res" id="land_paint"]
+[ext_resource type="Image" path="res://assets/land/range_tops.res" id="range_tops"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tower_base.res" id="made_tower_base"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_b.res" id="made_pine_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pine_a.res" id="made_pine_a"]
@@ -257,111 +237,6 @@ cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_tower_base")
 
-[node name="Mountain" type="MeshInstance3D" parent="Landscape" unique_id=1131922968]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s0")
-
-[node name="Sector1" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s1")
-
-[node name="Sector2" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s3")
-
-[node name="Sector5" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s6")
-
-[node name="Sector7" type="MeshInstance3D" parent="Landscape/Mountain"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_near_s7")
-
-[node name="Mountain2" type="MeshInstance3D" parent="Landscape" unique_id=750711436]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s0")
-
-[node name="Sector1" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s1")
-
-[node name="Sector2" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s3")
-
-[node name="Sector5" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s6")
-
-[node name="Sector7" type="MeshInstance3D" parent="Landscape/Mountain2"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_far_s7")
-
-[node name="Snowcap" type="MeshInstance3D" parent="Landscape" unique_id=182668278]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s0")
-
-[node name="Sector1" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s1")
-
-[node name="Sector2" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s3")
-
-[node name="Sector5" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s6")
-
-[node name="Sector7" type="MeshInstance3D" parent="Landscape/Snowcap"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountain_snow_s7")
-
 [node name="Pines1" type="MultiMeshInstance3D" parent="Landscape" unique_id=2044567963]
 material_override = ExtResource("7_0dwjo")
 cast_shadow = 0
@@ -447,3 +322,4 @@ directional_shadow_max_distance = 26.0
 script = ExtResource("land_shadow")
 tops = ExtResource("land_tops")
 paint = ExtResource("land_paint")
+range_tops = ExtResource("range_tops")

@@ -300,7 +300,7 @@ def bird():
     vane(7,lambda u:V((u-.5)*.05,.006,.33),lambda u:V(math.sin((u-.5)*1.25),0,math.cos((u-.5)*1.25)),lambda u:.33-.05*math.sin(u*math.pi),lambda u:.22,1.05,.3)
 FE_=V(.1470,.1470,.2140)
 def south():
-    # the land behind the tower, which used to be missing: farms, a second wood, hills, and mountains all the way around
+    # the land behind the tower, which used to be missing: farms, a second wood, hills
     T=Hero('valley_south'); T.reach=.9
     for i,f in enumerate(SOUTH): field(T,*f,i+30)
     [farm(T,*f) for f in FARMS[2:]]; [scarecrow(T,SOUTH[k][0]+2,SOUTH[k][1]-1,a) for k,a in((0,190),(4,160))]; rng=np.random.default_rng(12); stacks(T,SOUTH,rng)
@@ -309,9 +309,6 @@ def south():
     for i in range(9): a=i/9*TAU; T.put('stone_light',stone((1.6,4.2+1.2*rnd_(i),1.1),i+90,5,.35,1.3),(x+math.sin(a)*9,1.2,z+math.cos(a)*9),(rng.uniform(-6,6),math.degrees(a),rng.uniform(-8,8)))
     x,z,r,h,_=HILLS[3]; q=At(T,(x,-.5,z)); q('stone',lathe([(3.2,0),(2.9,2),(2.6,9),(2.9,9.6),(3.1,10.4),(0,10.4)],20,24),tint=lambda p:.8+.35*noise3(p*V(1.2,2,1.2),6)); q('plum',lathe([(3.7,10.2),(2.2,12.2),(1.0,14.6),(.05,17)],18,20)); window(q,0,8.0,2.72,.8,1.2); q('amber',plate([(0,0),(1.8,.4),(0,.8)],.05,.01),(0,16.8,0)); q('wood_dark',rope([(0,16.5,0),(0,18,0)],.06))
     drape(T)
-    N=Hero('mountains_south',group='mtss'); F=Hero('mountains_south_far',group='mtsf'); Sn=Hero('mountains_south_snow',group='mtsn'); rng=np.random.default_rng(77); import make_room_parts as mr
-    for i in range(15): a=math.radians(112+136*i/14+rng.uniform(-3,3)); d=rng.uniform(400,500); r=rng.uniform(75,120); mr.peak(N,Sn,'mountain',math.sin(a)*d,-math.cos(a)*d,r,r*rng.uniform(1.0,1.3),i+100,r>92)
-    for i in range(13): a=math.radians(108+144*i/12+rng.uniform(-4,4)); d=rng.uniform(610,700); r=rng.uniform(130,190); mr.peak(F,Sn,'mountain_far',math.sin(a)*d,-math.cos(a)*d,r,r*rng.uniform(1.05,1.35),i+200,True)
 HILLS=[(120,230,70,22,1.),(-150,200,60,20,2.),(-210,60,60,16,3.),(230,40,64,22,4.),(-20,300,80,26,5.)]
 if __name__=='__main__':
     for n in('village','land','balloon','bird','south'):

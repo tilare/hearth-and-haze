@@ -22,7 +22,7 @@ def places(n,lo,hi,pine):
 f=os.path.join(P,'room/valley.tscn'); s=open(f,encoding='utf8').read()
 s=re.sub(r'(?ms)^\[node name="South[^\n]*\n.*?(?=^\[|\Z)','',s); s=re.sub(r'(?ms)^\[sub_resource type="MultiMesh" id="South_[^\n]*\n.*?(?=^\[|\Z)','',s); s=re.sub(r'(?m)^\[ext_resource [^\n]*id="made_(valley_south|mountains_south\w*)"\]\n','',s)
 ext='';sub='';nodes=''
-for m in('valley_south','mountains_south','mountains_south_far','mountains_south_snow'): ext+='[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/%s.res" id="made_%s"]\n'%(m,m); nodes+='[node name="South%s" type="MeshInstance3D" parent="."]\ncast_shadow = 0\ngi_mode = 0\nmesh = ExtResource("made_%s")\n\n'%({'valley_south':'Land','mountains_south':'Mountains','mountains_south_far':'MountainsFar','mountains_south_snow':'Snow'}[m],m)
+for m in('valley_south',): ext+='[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/%s.res" id="made_%s"]\n'%(m,m); nodes+='[node name="South%s" type="MeshInstance3D" parent="."]\ncast_shadow = 0\ngi_mode = 0\nmesh = ExtResource("made_%s")\n\n'%('Land',m)
 for m in('pine_a','pine_b','tree_a','tree_b','tree_c'):
     if 'id="made_%s"]'%m not in s: ext+='[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/%s.res" id="made_%s"]\n'%(m,m)
 for nm,mesh,n,lo,hi,pine in(('PinesA','pine_a',1100,66,385,1),('PinesB','pine_b',1100,66,385,1),('TreesA','tree_a',150,70,330,0),('TreesB','tree_b',45,70,330,0),('TreesC','tree_c',30,70,330,0)):

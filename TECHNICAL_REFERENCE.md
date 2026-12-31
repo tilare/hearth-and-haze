@@ -117,7 +117,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 
 | Script | Keys |
 |---|---|
-| climate/climate.gd | `clock`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
+| climate/climate.gd | `clock`, `nights`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
 | props/apothecary_table.gd | `ash`, `tankard_fill`, `joint_left` |
@@ -900,20 +900,21 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `the_tipped_tankard.tres` | title: The Tipped Tankard |
 | `the_unmoved_cat.tres` | title: The Unmoved Cat |
 
-### `stars/sights/` (11)
+### `stars/sights/` (12)
 
 | File | Contents |
 |---|---|
 | `dragon.tres` | needs: passer:dragon; place: Vector3(0, -500, 0; reach: 4.0 |
 | `fireworks.tres` | needs: fireworks; place: Vector3(0, -500, 0; reach: 9.0 |
 | `moon.tres` | needs: time:night, weather:clear; reach: 3.2; is_moon: true |
-| `mountain.tres` | place: Vector3(-69, 112, -624; reach: 4.0 |
-| `mountain_winter.tres` | needs: weather:snowfall; place: Vector3(-69, 112, -624; reach: 4.0 |
+| `mountain.tres` | place: Vector3(-114, 225, -815; reach: 4.0 |
+| `mountain_winter.tres` | needs: weather:snowfall; place: Vector3(-114, 225, -815; reach: 4.0 |
 | `raven.tres` | needs: raven_here; place: Vector3(-1.45, 1.62, -8; reach: 13.0 |
 | `village.tres` | place: Vector3(-47, -51, -190; reach: 5.0 |
 | `village_night.tres` | needs: time:night; place: Vector3(-47, -51, -190; reach: 5.0 |
 | `watcher.tres` | needs: time:night; place: Vector3(-16, -44.4, -179; reach: 1.7 |
 | `watcher_by_day.tres` | place: Vector3(-16, -44.4, -179; reach: 1.7 |
+| `waterfall.tres` | place: Vector3(336, -45, -474; reach: 2.6 |
 | `witch.tres` | needs: passer:witch; place: Vector3(0, -500, 0; reach: 4.0 |
 
 ### `tea/leaves/` (4)
@@ -1084,9 +1085,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `PUFFS = 26`, `DRIFT = 0.85`
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
-- Methods: `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
-- State: `clock: float`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
-- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`
+- Methods: `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
+- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
+- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
 
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
 - Methods: `is_free() -> bool`, `launch(shape: Shape, first: Color, second: Color, from: Vector3, scale_: float, late: float) -> void`, `advance(delta: float, wind: Vector3) -> bool`, `put_out() -> void`, `throws(shape: Shape) -> PackedVector3Array`
@@ -1961,13 +1962,13 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `FLARE_SECONDS = 0.9`, `FLARE_HOP = 0.09`, `FLARE_GLOW = 1.1`, `DROWSY_GLOW = 0.3`, `CALM_GLOW = 0.55`, `FILM_GLOW = 0.3`, `WALTZ_HOP = 0.14`, `NOD_HOP = 0.045`, `SHY_REACH = 0.95`, `SHY_STEP = 0.55`, `LANDING_REACH = 4.0`
 
 **`land_shadow.gd`** LandShadow < Node: Shadows of hills, trees and houses on the whole valley, for next to nothing: a map of how high every place is shaded, drawn anew only when sun or moon have moved on. Materials read it through room/land.gdshaderinc. What stands where comes from assets/land/, written by dev/land.sh.
-- Exports: `tops: Image`, `paint: Image`
+- Exports: `tops: Image`, `paint: Image`, `range_tops: Image`
 - Methods: `cast(toward: Vector3, amount: float, color: Color, clouds: Vector3) -> void`, `ground_at(place: Vector3) -> float`
-- Tuning: `SIZE = 1024`, `SMALL = 512`, `HALF = 420.0`, `STEP = 0.12`, `LEAST_CLIMB = 0.09`
+- Tuning: `SIZE = 1024`, `SMALL = 512`, `HALF = 420.0`, `RANGE_HALF = 1320.0`, `RANGE_SIZE = 1024`, `TALLEST = 330.0`, `STEP = 0.12`, `LEAST_CLIMB = 0.09`
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
-- Tuning: `MOON_ENERGY = 0.55`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(760.0, 0.9)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
+- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -1987,7 +1988,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `INDOORS = 5.7`, `SMOKE_SECONDS = 9.0`, `CEILING = 4.3`
 
 **`valley.gd`** Valley < Node3D: Slow life far below: a windmill, morning mist, a boat on the lake and somebody's balloon.
-- Exports: `mill: Node3D`, `balloon: Node3D`, `boat: Node3D`, `balloon_glow: ShaderMaterial`, `mist: ShaderMaterial`, `water: ShaderMaterial`
+- Exports: `mill: Node3D`, `balloon: Node3D`, `boat: Node3D`, `balloon_glow: ShaderMaterial`, `mist: ShaderMaterial`, `water: ShaderMaterial`, `falls: ShaderMaterial`
 - Tuning: `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`
 
 **`window_drops.gd`** WindowDrops < MeshInstance3D: Rain on the outside of the glass. Lingers a while after the rain stops.
@@ -2247,7 +2248,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `climate/firework.gdshader` | One firework: every spark is a ribbon that follows its own way through the air, head first. UV.x runs across a ribbon (-1 to 1), UV.y along it, from its head to where it was a moment ago. CUSTOM0: where the spark is thrown, and what it is (0 a spark, 1 the rocket on its way up). | seconds, climb, ground, spread, life, tail, drag, fall, wind, first, second, last, glitter, energy, thick |
 | `climate/flyer.gdshader` | Something large in the distance. It flies along -Z. Wings are whatever reaches out along X, a tail or cloth whatever trails along +Z. | tint, emission, own_light, flap, beat, shoulder, trail, trail_from, trail_length, see_through |
 | `climate/precipitation.gdshader` | Rain and snow. Nothing falls under the balcony roof or inside the tower: every point checks for itself, so no wind and no low frame rate can carry a drop through. | tint, fade_near, fade_far |
-| `climate/sky.gdshader` | Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. On Star Tincture the one behind the ceiling comes down over all of it. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame |
+| `climate/sky.gdshader` | Gradient sky with sun and moon, painted clouds, stars, aurora and lightning glow. On Star Tincture the one behind the ceiling comes down over all of it. | top_color, horizon_color, ground_color, ground_horizon_color, cloud_color, sun_direction, sun_color, sun_energy, moon_direction, moon, stars, overcast, clouds, aurora, meteors, fireball_head, fireball_tail, fireball, flash, flash_direction, cloud_drift, seconds, star_frame, moon_age |
 | `climate/stardust.gdshader` | What falls on Star Tincture instead of rain: sparks of stars that take their time. On all sides of the tower, like any weather, but not under the dome over the tub. | fade_near, fade_far |
 | `fishing/crab.gdshader` | The hermit crab: legs that walk, feelers that feel, and a hasty retreat into the teacup. It faces -Z and stands on y 0, in meters on the hook. Colors are painted; COLOR.a above .5 is wet, like an eye. | albedo, hips, way_in, narrow |
 | `fishing/fin.gdshader` | Fins: rays with a thin skin between them. COLOR.a says how dense a place is. The globe shows only solid things (props/aquarium_glass.gdshader), so what is thin is left out pixel by pixel, in an even pattern, instead of being blended. | roughness, translucent, glow_energy |
@@ -2280,7 +2281,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `materials/frost.gdshader` | Chunky ice facets that grow inward from the edges of each window pane. | frost, **trip_cosmos**, size, bar |
 | `materials/ground.gdshader` | The ground of the valley. Its colors come from a map of roads, woods and water: see room/ground.gdshaderinc. |  |
 | `materials/hourglass_sand.gdshader` | Sand in the hourglass. The mesh is a wall and a top; the shader fits both to the curve of the glass (as in bulb() in dev/props33/make.py) and to how much sand there is. | albedo, emission, emission_energy |
+| `materials/mountain.gdshader` | The mountains around the valley: see room/mountain.gdshaderinc. |  |
 | `materials/open_ground.gdshader` | ground.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
+| `materials/open_mountain.gdshader` | mountain.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
 | `materials/open_smooth.gdshader` | smooth.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/open_tinted.gdshader` | tinted.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/open_wilting.gdshader` | wilting.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
@@ -2367,7 +2370,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `props/tub_steam.gdshader` | Steam over the hot tub: soft torn puffs that always face the camera. As bright as the sky lets it be. | tint, strength, depth_texture, **tub_dome** |
 | `props/tub_water.gdshader` | The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles. | rings, heat, stir, rain, bodies, looks, shallow, deep_color, wood, froth, lamp |
 | `props/ward_rune.gdshader` | One sign cut into an arch stone: a stave with a few strokes, chosen by `sign_seed`. It is faintly there by day and glows while the ward stands. | glow_color |
-| `room/land_shadow.gdshader` | For every place of the land, the height up to which it lies in shadow, for room/land.gdshaderinc. Walks from there toward the light and remembers whatever stands up into it. Green is the ground itself, for the mist. | tops, toward, climb, half_width |
+| `room/falls.gdshader` | Where the river comes down into the valley: strands of white water that fall, break at a ledge and vanish in spray. UV is across and meters from the top; blue paint is 1 for the sheet of spray before its foot (dev/props36/range.py). | sky_color, seconds, **snow_cover** |
+| `room/land_shadow.gdshader` | For every place of the land, the height up to which it lies in shadow, for room/land.gdshaderinc. Walks from there toward the light and remembers whatever stands up into it. Green is the ground itself, for the mist. | tops, toward, climb, half_width, stride, tallest, with_tower |
 | `room/valley_mist.gdshader` | Mist lying in the valley, in a few flat layers. | amount, color, drift, **land_shadow**, noise |
 | `room/water.gdshader` | River and lake, seen from high above: shallow and clear at the edge, deep in the middle, with the sky on it, long ripples that run along with the stream, foam at the banks and slow glitter. Paint of the mesh (dev/props36/ground.py): red how deep, green how far from the shore, blue and alpha where it runs. | deep, shallow, sky_color, sun_color, glitter, seconds, **snow_cover** |
 | `room/window_drops.gdshader` | Raindrops on the pane: some sit still, some run down and leave a trail. | amount, **trip_cosmos**, size |
@@ -2491,8 +2495,8 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_ground`, `valley_water`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_falls`, `valley_ground`, `valley_range`, `valley_water`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 
-267 scripts, 166 scenes, 155 shaders, 116 interactables, 322 data files.
+267 scripts, 166 scenes, 158 shaders, 116 interactables, 323 data files.

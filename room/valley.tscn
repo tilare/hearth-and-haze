@@ -1,20 +1,15 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s2.res" id="made_mountains_south_far_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s3.res" id="made_mountains_south_far_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s4.res" id="made_mountains_south_far_s4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s5.res" id="made_mountains_south_far_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_far_s6.res" id="made_mountains_south_far_s6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_s2.res" id="made_mountains_south_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_s3.res" id="made_mountains_south_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_s4.res" id="made_mountains_south_s4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_s5.res" id="made_mountains_south_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_s6.res" id="made_mountains_south_s6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_snow_s2.res" id="made_mountains_south_snow_s2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_snow_s3.res" id="made_mountains_south_snow_s3"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_snow_s4.res" id="made_mountains_south_snow_s4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_snow_s5.res" id="made_mountains_south_snow_s5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/mountains_south_snow_s6.res" id="made_mountains_south_snow_s6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_falls.res" id="valley_falls"]
+[ext_resource type="Material" path="res://materials/valley_falls.tres" id="falls"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s0.res" id="valley_range_s0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s1.res" id="valley_range_s1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s2.res" id="valley_range_s2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s3.res" id="valley_range_s3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s4.res" id="valley_range_s4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s5.res" id="valley_range_s5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s6.res" id="valley_range_s6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_range_s7.res" id="valley_range_s7"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s0.res" id="made_valley_land_s0"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s1.res" id="made_valley_land_s1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_land_s2.res" id="made_valley_land_s2"]
@@ -316,6 +311,7 @@ boat = NodePath("Boat")
 balloon_glow = ExtResource("2_t8xjw")
 mist = SubResource("ShaderMaterial_4ly78")
 water = ExtResource("valley_water_mat")
+falls = ExtResource("falls")
 
 [node name="ChimneySmoke" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("smoke_50")
@@ -533,81 +529,6 @@ cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_valley_south_s6")
 
-[node name="SouthMountains" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="SouthMountains"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_s3")
-
-[node name="Sector4" type="MeshInstance3D" parent="SouthMountains"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_s4")
-
-[node name="Sector5" type="MeshInstance3D" parent="SouthMountains"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="SouthMountains"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_s6")
-
-[node name="SouthMountainsFar" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_far_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="SouthMountainsFar"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_far_s3")
-
-[node name="Sector4" type="MeshInstance3D" parent="SouthMountainsFar"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_far_s4")
-
-[node name="Sector5" type="MeshInstance3D" parent="SouthMountainsFar"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_far_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="SouthMountainsFar"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_far_s6")
-
-[node name="SouthSnow" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_snow_s2")
-
-[node name="Sector3" type="MeshInstance3D" parent="SouthSnow"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_snow_s3")
-
-[node name="Sector4" type="MeshInstance3D" parent="SouthSnow"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_snow_s4")
-
-[node name="Sector5" type="MeshInstance3D" parent="SouthSnow"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_snow_s5")
-
-[node name="Sector6" type="MeshInstance3D" parent="SouthSnow"]
-cast_shadow = 0
-gi_mode = 0
-mesh = ExtResource("made_mountains_south_snow_s6")
-
 [node name="SouthPinesA" type="MultiMeshInstance3D" parent="."]
 cast_shadow = 0
 gi_mode = 0
@@ -728,3 +649,47 @@ cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("South_TreesC_s5")
 
+[node name="Range" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s0")
+
+[node name="Sector1" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s1")
+
+[node name="Sector2" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s2")
+
+[node name="Sector3" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s3")
+
+[node name="Sector4" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s4")
+
+[node name="Sector5" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s5")
+
+[node name="Sector6" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s6")
+
+[node name="Sector7" type="MeshInstance3D" parent="Range"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_range_s7")
+
+[node name="Falls" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("valley_falls")

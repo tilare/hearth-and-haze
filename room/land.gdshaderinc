@@ -8,6 +8,9 @@ global uniform vec4 land_shade;
 global uniform vec4 land_clouds;
 /// Half the width of the land the maps cover. Also in dev/props36/ground.py and room/land_shadow.gd.
 const float LAND_HALF = 420.0;
+/// The same for the mountains, which have a coarser map of their own. Also in dev/props36/range.py and land_shadow.gd.
+global uniform sampler2D range_shadow : filter_linear, repeat_disable;
+const float RANGE_HALF = 1320.0;
 /// Whatever has its origin below this is part of the land.
 const float LAND_BELOW = -40.0;
 
@@ -27,4 +30,10 @@ vec3 land_light(vec3 place) {
 		dark = max(dark, smoothstep(0.50, 0.68, cloud) * land_clouds.z);
 	}
 	return mix(vec3(1.0), land_shade.rgb, dark * land_shade.a);
+}
+
+/// The same for the mountains: peaks stand in each other's shade, and the last light is on their tops.
+vec3 range_light(vec3 place) {
+	float under = textureLod(range_shadow, place.xz / (2.0 * RANGE_HALF) + 0.5, 0.0).r - (place.y + 70.0);
+	return mix(vec3(1.0), land_shade.rgb, smoothstep(1.0, 13.0, under) * land_shade.a);
 }

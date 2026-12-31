@@ -1,8 +1,8 @@
 extends SceneTree
 # Gets the land ready to break into islands (trips/islands.gdshaderinc). Run it again after building the valley or the
 # room's land anew (made36.sh does) or after changing the seeds: bash dev/isles93.sh
-# Every point gets an anchor in UV2: mountains and whatever stands up move as a whole; fields are cut finely and break.
-# The ground itself and the water bring theirs along (props36/ground.py).
+# Every point gets an anchor in UV2: whatever stands up moves as a whole; fields are cut finely and break.
+# The ground, the water and the mountains bring theirs along (props36/ground.py, range.py).
 const DIR := "res://assets/models/wizard_props/"
 const FINE := 9.0
 var seeds: Array[Vector4] = []
@@ -20,13 +20,12 @@ func _initialize():
 	var src := FileAccess.get_file_as_string("res://trips/islands.gdshaderinc"); var r := RegEx.create_from_string("vec4\\((-?[\\d.]+), (-?[\\d.]+), (-?[\\d.]+), (-?[\\d.]+)\\)")
 	for m in r.search_all(src): seeds.append(Vector4(float(m.get_string(1)), float(m.get_string(2)), float(m.get_string(3)), float(m.get_string(4))))
 	print("SEEDS ", seeds.size())
-	var peaks: Array = []   # highest point of every mountain, and its anchor
-	for base in ["mountains_near", "mountains_far", "mountains_south", "mountains_south_far", "mountain_snow", "mountains_south_snow", "valley_land", "valley_south"]:
+	for base in ["valley_land", "valley_south"]:
 		var files: Array = Array(ResourceLoader.list_directory(DIR)).filter(func(f): return RegEx.create_from_string("^"+base+"_s\\d\\.res$").search(f) != null)
-		do(files.map(func(f): return DIR+f), base, peaks)
-	do(["res://assets/models/wizard_props/valley_boat.res"], "boat", peaks)
+		do(files.map(func(f): return DIR+f), base)
+	do(["res://assets/models/wizard_props/valley_boat.res"], "boat")
 	read_heights(); keels(); quit()
-func do(files: Array, base: String, peaks: Array) -> void:
+func do(files: Array, base: String) -> void:
 	var meshes := files.map(func(f): return ResourceLoader.load(f, "", ResourceLoader.CACHE_MODE_IGNORE)); var up: Array[int] = []; var ids := {}; var all := []   # one search over all slices, since slices cut through things
 	var root_of := func(n: int) -> int:
 		while up[n] != n: up[n] = up[up[n]]; n = up[n]
@@ -56,12 +55,7 @@ func do(files: Array, base: String, peaks: Array) -> void:
 	var anchor := {}; var whole := 0
 	for c in box:
 		var b: AABB = box[c]; var mid := Vector2(b.get_center().x, b.get_center().z); var wide := maxf(b.size.x, b.size.z)
-		if "snow" in base:
-			var best := 1e9
-			for p in peaks:
-				var d := Vector2(p[0].x, p[0].z).distance_to(Vector2(top[c].x, top[c].z)); if d < best: best = d; anchor[c] = p[1]
-		elif base.begins_with("mountains"): anchor[c] = seed_of(mid); peaks.append([top[c], anchor[c]]); whole += 1
-		elif b.size.y > 5.0 and wide > 40.0: anchor[c] = seed_of(mid); whole += 1; print("  hill ", b.get_center().round(), " wide ", int(wide), " on ", int(find(mid).x), " edge ", int(find(mid).z))
+		if b.size.y > 5.0 and wide > 40.0: anchor[c] = seed_of(mid); whole += 1; print("  hill ", b.get_center().round(), " wide ", int(wide), " on ", int(find(mid).x), " edge ", int(find(mid).z))
 		elif wide < 13.0 : anchor[c] = mid
 	var i0 := 0
 	for m: ArrayMesh in meshes:

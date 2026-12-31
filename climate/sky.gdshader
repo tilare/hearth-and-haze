@@ -1,5 +1,5 @@
 shader_type sky;
-// Gradient sky with sun, moon, stars, banded clouds, aurora and lightning glow. On Star Tincture
+// Gradient sky with sun and moon, painted clouds, stars, aurora and lightning glow. On Star Tincture
 // the one behind the ceiling comes down over all of it.
 #include "res://trips/reality.gdshaderinc"
 
@@ -30,9 +30,13 @@ uniform float seconds = 0.0;
 /// Turns a direction into the frame of the stars, which go around the Unmoved Cat.
 uniform mat3 star_frame = mat3(1.0);
 
-const float MOON_SIZE = 0.05;
+/// Half the width of the sun, in radians.
+const float SUN_SIZE = 0.038;
+/// How far the moon has waxed: 0 dark, 0.5 full, 1 dark again.
+uniform float moon_age = 0.5;
 
 #include "res://climate/clouds.gdshaderinc"
+#include "res://climate/moon.gdshaderinc"
 
 float hash3(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -185,37 +189,76 @@ void sky() {
 		color += aurora_light(dir) * aurora * stars;
 	}
 
-	// The moon: a pale disc with a few flat craters, lit from one side.
 	float moon_angle = acos(clamp(dot(dir, moon_direction), -1.0, 1.0));
 	if (moon > 0.0) {
-		color += vec3(0.35, 0.42, 0.7) * moon * clear * 0.35 * exp(-moon_angle * 9.0) * above;
-		if (moon_angle < MOON_SIZE && above > 0.5 && !AT_CUBEMAP_PASS) {
+		float full = 1.0 - abs(moon_age - 0.5) * 2.0;
+		vec3 glow = vec3(0.34, 0.42, 0.72) * (0.34 * exp(-moon_angle * 8.0) + 0.42 * exp(-max(moon_angle - MOON_SIZE, 0.0) * 42.0));
+		color += glow * moon * clear * mix(0.35, 1.0, full) * above;
+		if (moon_angle < MOON_SIZE * 1.02 && above > 0.5 && !AT_CUBEMAP_PASS) {
 			vec3 side = normalize(cross(moon_direction, vec3(0.0, 1.0, 0.0)));
 			vec2 face = vec2(dot(dir, side), dot(dir, cross(side, moon_direction))) / MOON_SIZE;
-			float crater = step(0.62, noise(face * 2.6 + 4.0));
-			float shade = smoothstep(1.02, 0.94, length(face - vec2(-0.42, 0.2)) * 0.85);
-			vec3 surface = vec3(0.96, 0.95, 0.88) * mix(1.0, 0.8, crater) * mix(0.12, 1.5, shade);
-			color = mix(color, surface, smoothstep(MOON_SIZE, MOON_SIZE * 0.94, moon_angle) * moon * mix(0.1, 1.0, clear));
+			vec4 painted = moon_face(face, moon_age);
+			color = mix(color, painted.rgb, painted.a * moon * mix(0.1, 1.0, clear));
 		}
 	}
 
+	// The sun: a soft warm disc in a wide glow. Low over the land its light stands in slow, broad rays.
 	float sun_angle = acos(clamp(dot(dir, sun_direction), -1.0, 1.0));
 	vec3 sunlight = sun_color * sun_energy;
-	float halo = exp(-sun_angle * 7.0) * 0.32 + exp(-sun_angle * 26.0) * 0.6;
-	color += sunlight * halo * clear * above * 0.42;
-	if (!AT_CUBEMAP_PASS) {
-		color = mix(color, sunlight * 1.4, smoothstep(0.034, 0.029, sun_angle) * clear * above * step(0.01, sun_energy));
+	vec3 warm = mix(sun_color, vec3(1.0, 0.62, 0.32), 0.45);
+	float low = smoothstep(0.55, 0.10, sun_direction.y) * smoothstep(-0.10, 0.02, sun_direction.y);
+	float halo = exp(-sun_angle * 6.0) * 0.30 + exp(-sun_angle * 18.0) * 0.42;
+	color += (sunlight * halo * 0.42 + warm * sun_energy * low * exp(-sun_angle * 3.2) * 0.13) * clear * above;
+	float rays = 0.0;
+	if (!AT_CUBEMAP_PASS && sun_energy > 0.01 && sun_angle < 1.3) {
+		vec3 beside = normalize(cross(sun_direction, vec3(0.0, 1.0, 0.0)));
+		float turn = atan(dot(dir, cross(beside, sun_direction)), dot(dir, beside));
+		vec2 around = vec2(cos(turn), sin(turn));
+		rays = noise(around * 4.2 + seconds * 0.013 + 20.0) * 0.6 + noise(around * 9.0 - seconds * 0.021 + 40.0) * 0.4;
+		rays = smoothstep(0.42, 0.78, rays) * exp(-sun_angle * 2.6) * smoothstep(0.03, 0.16, sun_angle) * clear * above;
+		color += warm * sun_energy * rays * mix(0.035, 0.15, low);
 	}
 
 	if (dir.y > 0.0 && clouds + overcast > 0.0) {
-		float shape = cloud_shape(dir, cloud_drift);
+		vec2 p = cloud_place(dir, cloud_drift);
+		float shape = cloud_at(p);
 		float edge = cloud_edge(clouds, overcast);
-		float amount = smoothstep(edge, edge + 0.07, shape);
-		// Flat steps of tone, to sit with the faceted world below.
-		float tone = floor(clamp((shape - edge) * 3.2, 0.0, 0.99) * 4.0) / 3.0;
-		vec3 lit = cloud_color + sunlight * 0.10 * clear * exp(-sun_angle * 2.2);
-		vec3 cloud = mix(lit, cloud_color * 0.62, tone);
-		color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.72, 0.96, overcast));
+		float amount = smoothstep(edge, edge + 0.09, shape);
+		if (amount > 0.0) {
+			// Painted light: whichever side of a head turns to the sun, or by night to the moon.
+			vec3 toward = sun_energy > 0.05 ? sun_direction : moon_direction;
+			vec2 light_at = p + normalize(cloud_place(normalize(vec3(toward.x, max(toward.y, 0.05), toward.z)), cloud_drift) - p + 0.0001) * 0.10;
+			float turned = AT_CUBEMAP_PASS ? 0.0 : (shape - cloud_at(light_at)) * 6.0;
+			float thick = smoothstep(edge, edge + mix(0.32, 0.75, overcast), shape);
+			float near_sun = exp(-sun_angle * 2.2) * clear;
+			vec3 lit = cloud_color * 0.94 + sunlight * (0.03 * clear + 0.10 * near_sun) + warm * sun_energy * low * near_sun * 0.10;
+			vec3 shade = cloud_color * mix(vec3(0.52, 0.55, 0.68), vec3(0.66), overcast);
+			vec3 cloud = mix(lit, shade, clamp(thick * 0.62 - turned * 0.55 + 0.10, 0.0, 1.0));
+			// The rim shines where the sun or moon is behind it.
+			cloud += (sunlight * near_sun * 0.22 + vec3(0.30, 0.36, 0.55) * moon * clear * exp(-moon_angle * 5.0) * 0.35) * (1.0 - thick) * (1.0 - thick);
+			color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.86, 0.96, overcast));
+		}
+	}
+	if (dir.y > -0.02 && dir.y < 0.60 && clouds > 0.0 && overcast < 0.65 && !AT_CUBEMAP_PASS) {
+		vec4 heap = cloud_heaps(dir, cloud_drift, clouds * clear);
+		if (heap.a > 0.0) {
+			// Light falls from above and from the side of the sun.
+			vec2 way = normalize(vec2(dot(sun_direction, normalize(vec3(-dir.z, 0.0, dir.x))) * 1.3, max(sun_direction.y, 0.0) + 0.45));
+			float facing = smoothstep(-0.50, 0.75, dot(heap.xy, way));
+			float near_sun = exp(-sun_angle * 2.6) * clear;
+			vec3 lit = cloud_color * 0.95 + sunlight * (0.03 + 0.10 * near_sun);
+			vec3 shade = mix(horizon_color, cloud_color, 0.35) * vec3(0.58, 0.62, 0.76);
+			vec3 cloud = mix(shade, lit, clamp(facing * 0.85 + heap.z * 0.20, 0.0, 1.0));
+			// Their feet stand in the haze.
+			color = mix(color, mix(horizon_color, cloud, smoothstep(0.02, 0.20, dir.y) * 0.80 + 0.18), heap.a * smoothstep(0.65, 0.15, overcast) * smoothstep(0.0, 0.16, clouds));
+		}
+	}
+	if (!AT_CUBEMAP_PASS && sun_energy > 0.01) {
+		// Before thin clouds, behind thick ones.
+		float covered = smoothstep(cloud_edge(clouds, overcast), cloud_edge(clouds, overcast) + 0.16, cloud_shape(dir, cloud_drift)) * step(0.001, clouds);
+		float disc = smoothstep(SUN_SIZE, SUN_SIZE * 0.86, sun_angle);
+		vec3 face = mix(sunlight * 1.55, warm * sun_energy * 1.25, smoothstep(0.35, 1.0, sun_angle / SUN_SIZE));
+		color = mix(color, face, disc * clear * above * (1.0 - 0.75 * covered));
 	}
 	// Far haze joins the clouds to the horizon.
 	color = mix(color, cloud_color * 0.86, overcast * 0.85 * exp(-max(dir.y, 0.0) * 7.0));

@@ -6,6 +6,6 @@
 script = ExtResource("1_gdmo4")
 id = &"mountain_winter"
 text = "Somebody has written \"hello\" in the snow up there. Or \"help\". It is a long way."
-place = Vector3(-69, 112, -624)
+place = Vector3(-114, 225, -815)
 reach = 4.0
 needs = Array[StringName]([&"weather:snowfall"])
