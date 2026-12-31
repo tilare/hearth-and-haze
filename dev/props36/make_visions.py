@@ -1,7 +1,7 @@
 # What the orb shows: landscapes, rooms and things that exist nowhere else. The scenes are written by dev/visions87.py.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from carve import *
-import make_valley as VA
+import toyhouse as VA
 def land(r,f,n=90,m=140,hole=0.):
     # round ground whose height is f(x,z)
     rs=np.concatenate([[.001],np.linspace(.03,1,n)**1.6*r]); g=np.arange(m)/m*TAU; rows=[np.stack([np.sin(g)*q,f(np.sin(g)*q,-np.cos(g)*q),-np.cos(g)*q],1) for q in rs]; v=np.array(rows); I=np.arange(v.shape[0]*m).reshape(-1,m); J=np.roll(I,-1,1)

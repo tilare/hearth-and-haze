@@ -49,7 +49,7 @@ func t_land() -> void:
 	for r in ["Land", "SouthLand"]:
 		for m in [v.get_node(r)] + v.get_node(r).get_children():
 			for k in m.mesh.get_surface_count():
-				if not str(m.mesh.surface_get_material(k).resource_path).get_file() in ["field_soil.tres", "field_green.tres"]: continue
+				if not str(m.mesh.surface_get_material(k).resource_path).get_file() in ["field_soil.tres"]: continue
 				for p: Vector3 in m.mesh.surface_get_arrays(k)[0]:
 					var over: float = p.y - 70.0 - L.ground_at(p); all += 1
 					if over < -1.6 or over > 4.6: out += 1; worst = over if absf(over) > absf(worst) else worst
@@ -86,6 +86,18 @@ func t_range() -> void:
 	var at: Vector2 = Vector2(-24, 13); ok(line.get(-24) < at.y - 3.0, "the first sunset is not behind a mountain: %.1f under %.1f" % [line.get(-24), at.y]); var low: float = minf(line.get(-30), line.get(-32)); ok(low < 9.0, "and the sun goes down in a gap, %.1f" % low)
 	var fall = load("res://stars/sights/waterfall.tres"); var box: AABB = v.get_node("Falls").global_transform * v.get_node("Falls").get_aabb(); ok(box.grow(2).has_point(fall.place) and box.position.y < -68 and box.end.y > -30, "the falls reach from the pool to the edge, %s" % box)
 	ok(R.get_node("LandShadow")._range_view.size.x >= 512, "mountains have shadows of their own")
+# Lamps stand over the ground and are lit at dusk; windows go dark one after another; walls are not in their own shade
+func t_village() -> void:
+	var v = main.get_node("ValleyLife"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; var V = v.get_node("VillageLights"); var W: ShaderMaterial = load("res://materials/village_window.tres"); ok(V.lamps.size() >= 15, "%d lamps" % V.lamps.size()); var high := 0
+	for p: Vector3 in V.lamps: var over: float = p.y - 70 - L.ground_at(p); high += int(over < 1.6 or over > 3.9)
+	ok(high == 0, "all of them above the ground, %d are not" % high)
+	await at_time("day"); await secs(.4); ok(not V._lights[0].visible and V._fire.visible, "by day only the forge glows"); ok(float(W.get_shader_parameter("village_dusk")) < .05, "and no window")
+	await at_time("night"); await secs(.4); ok(V._lights[0].visible and V._lights[0].light_energy > 1.0, "lamps at night"); ok(float(W.get_shader_parameter("village_dusk")) > .9 and float(W.get_shader_parameter("village_late")) < .1, "everybody is still up")
+	C.clock = .97; await secs(.3); var late: float = W.get_shader_parameter("village_late"); C.clock = .02; await secs(.3); ok(late > .5 and late < .9 and float(W.get_shader_parameter("village_late")) > late, "later most have gone to bed, %.2f" % late)
+	var who := {}
+	for m in main.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.mesh and "village_houses" in m.mesh.resource_path):
+		for k in m.mesh.get_surface_count(): if m.mesh.surface_get_material(k) == W: for c in m.mesh.surface_get_arrays(k)[3]: who[roundi(c.a*50)] = true
+	ok(who.size() > 12, "windows of %d kinds of sleepers" % who.size())
 # Trees stand on the ground and out of the way, bend to the wind, and are drawn plainly from afar
 func t_forest() -> void:
 	var v = main.get_node("ValleyLife"); var F = v.get_node("Forest"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; ok(F.count() > 15000 and F.count() < 32000, "%d trees and shrubs" % F.count()); ok(F.get_child_count() == F.plan.kinds.size(), "in %d groups" % F.get_child_count())

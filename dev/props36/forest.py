@@ -20,8 +20,10 @@ def ground(x,z): r=np.hypot(x,z); return np.where(r>430,np.maximum(mountain(x,z)
 def steep(x,z): e=2.; return np.hypot(ground(x+e,z)-ground(x-e,z),ground(x,z+e)-ground(x,z-e))/(2*e)
 def free(x,z,wide):
     # room for a crown so many meters wide to each side
-    ok=(G.road(x,z)>1.9+wide*.55)&(G.shore(x,z)>1.2+wide*.3)&~G.in_field(x,z,1.6+wide*.7)&(np.hypot(x-G.VILLAGE[0],z-G.VILLAGE[1])>34+wide*.4)&(np.hypot(x-G.MILL[0],z-G.MILL[1])>11+wide)&(np.hypot(x-G.RUIN[0]-1,z-G.RUIN[1])>13+wide*.5)&(np.hypot(x,z)>31)
+    ok=(G.road(x,z)>1.9+wide*.55)&(G.shore(x,z)>1.2+wide*.3)&~G.in_field(x,z,1.6+wide*.7)&(np.hypot(x-G.VILLAGE[0],z-G.VILLAGE[1]-0)>44+wide*.4)&(np.hypot(x-G.MILL[0],z-G.MILL[1])>11+wide)&(np.hypot(x-G.RUIN[0]-1,z-G.RUIN[1])>13+wide*.5)&(np.hypot(x,z)>31)
     for fx,fz,_,_ in G.FARMS: ok&=np.hypot(x-fx,z-fz)>16.5+wide*.6
+    for px,pz,w,d,yaw,_ in G.PADDOCKS: t=math.radians(yaw); u,v=(x-px)*math.cos(t)-(z-pz)*math.sin(t),(x-px)*math.sin(t)+(z-pz)*math.cos(t); ok&=(np.abs(u)>w/2+1+wide*.5)|(np.abs(v)>d/2+1+wide*.5)
+    ok&=np.hypot(x-G.DOCK[0]+4,z-G.DOCK[1]+2)>7+wide*.5
     for i,r in((1,13),(3,6)): ok&=np.hypot(x-G.HILLS[i][0],z-G.HILLS[i][1])>r+wide*.4
     return ok
 out=[]
@@ -91,7 +93,7 @@ ORCHARDS=[]
 def orchards():
     # apple trees in rows, on the best level piece of grass near every farm, and one below the village
     g=np.arange(-260,261.); X,Z=np.meshgrid(g,g); good=(free(X.ravel(),Z.ravel(),2.6)&(steep(X.ravel(),Z.ravel())<.34)).reshape(X.shape)
-    for fx,fz,_,_ in list(G.FARMS)+[(G.VILLAGE[0]-8,G.VILLAGE[1]+30,0,0)]:
+    for fx,fz,_,_ in list(G.FARMS)+[(G.VILLAGE[0]-10,G.VILLAGE[1]+34,0,0)]:
         best=None
         for a in np.arange(0,math.tau,.2):
             for r in np.arange(21,56,3.):
@@ -104,7 +106,7 @@ def orchards():
         if best and len(best[1])>=9: x,z=best[1:3]; ORCHARDS.append(best[3:]); n=len(x); plant(KIND['apple'],x+rng.normal(0,.35,n),z+rng.normal(0,.35,n),rng.uniform(4.0,5.4,n),1.12,rng.uniform(0,.12,n),.5)
 def yards():
     # beside houses: in the village, at farms, below the ruin
-    v=[(5.0,-4.6,7.5,'maple',.45),(-14.5,-2.0,5.4,'apple',.1),(14.6,2.0,5.2,'birch',.5),(-19.0,16.5,6.0,'maple',.2),(24.0,14.0,5.4,'apple',.1),(-1.5,-17.5,5.4,'birch',.25)]
+    v=[(*G.LINDEN,7.4,'maple',.10),(-24.5,8.8+4.,5.4,'apple',.1),(28,-19.5,5.6,'birch',.4),(-3.5,-19.0,5.6,'maple',.35),(9.8,-30.5,5.2,'apple',.1),(-26.6,-24.5,6.5,'oak',.15),(26.5,3.6,5.0,'birch',.3),(-8.5,33.5,5.4,'apple',.1),(13.6,31.5,6.4,'oak',.2),(-37.5,9.5,5.5,'birch',.3),(-23.5,-33.5,6.4,'maple',.25),(19.5,-33.8,5.8,'birch',.35),(7.4,-46.,7.,'oak',.1),(37.,3.5,5.4,'apple',.1),(-5.0,14.2,4.6,'apple',.1)]
     for a,b,h,k,g in v: plant(KIND[k],G.VILLAGE[0]+a,G.VILLAGE[1]+b,h,1.,g,.6)
     for x,z,yaw,_ in G.FARMS:
         t=math.radians(yaw)

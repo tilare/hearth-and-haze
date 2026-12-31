@@ -3,23 +3,21 @@
 #   height(x,z)   the ground             shore(x,z)   meters from the water's edge, below zero in the water
 #   road(x,z)     meters from the middle of the nearest road              flow(x,z)   where the water runs
 # After any change: bash dev/land.sh, which also puts trees, chimneys, islands and shadows onto it.
-import os,re,math
+import os,sys,math
 import numpy as np
-D=os.path.dirname(os.path.abspath(__file__)); _S=open(os.path.join(D,'make_valley.py'),encoding='utf8').read()
-def _of(n): return eval(re.search(r'^%s=(.*)$'%n,_S,re.M)[1])
-SOUTH_FIELDS=_of('SOUTH'); FIELDS=_of('FIELDS')+SOUTH_FIELDS; HILLS=_of('HILLS'); FARMS=_of('FARMS')
+D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); from plan import *; import plan
+SOUTH_FIELDS=SOUTH; FIELDS=FIELDS+SOUTH
 WATER=.22                                   # height of river and lake
-VILLAGE=(-45.,-190.,15.); RUIN=(178.,-198.,13.4); MILL=(-92.,-168.); TOWER=19.
 RIVER=[(470,-640),(300,-430),(170,-330),(104,-275),(48,-222),(36,-160),(58,-104),(130,-62),(300,-20),(640,70)]
 LAKE=(154.,-262.,70.,38.)
 ROADS=[ # the way from the tower to the village, in bends up its hill
- [(2,13),(-14,17),(-29,9),(-38,-9),(-42,-30),(-52,-52),(-62,-72),(-67,-92),(-66,-110),(-63,-126),(-46,-133),(-28,-138),(-22,-148),(-31,-156),(-41,-161)],
- [(-19,-181),(-10,-186),(-3,-195),(4,-203),(12,-201),(16,-191),(19,-183.3)], [(54,-183.3),(80,-189),(112,-193),(140,-187),(163,-191),(174,-190)],
- [(-64,-189),(-76,-188),(-83,-178),(-83,-164),(-90,-157),(-98,-149)], [(-90,-156),(-80,-149),(-71,-140),(-63,-126)],
+ [(2,13),(-14,17),(-29,9),(-38,-9),(-42,-30),(-52,-52),(-62,-72),(-67,-92),(-66,-110),(-63,-126),(-46,-133),(-28,-138),(-22,-148),(-31,-155),(-41,-161)],
+ [(-20,-183),(-10,-184),(-3,-194),(4,-203),(12,-201),(16,-191),(19,-183.3)], [(54,-183.3),(80,-189),(112,-193),(140,-187),(163,-191),(174,-190)],
+ [(-68,-181.5),(-76,-182.5),(-83,-177),(-83,-164),(-90,-157),(-98,-149)], [(-90,-156),(-80,-149),(-71,-140),(-63,-126)],
  [(-27,-108),(-36,-96),(-48,-92),(-67,-91)],
  [(-38,-9),(-55,2),(-66,24),(-68,50),(-62,78),(-40,112),(0,140),(8,170),(30,210),(20,270),(-30,350)], [(-40,112),(-62,118),(-76,118)], [(8,168),(16,172)],
- [(0,140),(26,129),(60,127),(76,124)], [(76,124),(94,112),(114,104),(130,92),(138,86)] ]
-PATHS=[([(x-45,z-190) for x,z in P],w) for P,w in(([(4,29),(4.5,17),(4,8),(1.2,1.5),(1,-1)],1.1),([(1.2,2),(9,4),(17,3),(26,9)],.9),([(2,2),(-5,1.5),(-13,2),(-19,1)],.9),([(-13,2),(-16,-5),(-13,-9)],.7),([(4,1),(7,-6),(14,-9),(13,-15)],.7),([(4,-1),(2,-14),(-1,-20)],.8))] # in the village: painted only
+ [(0,140),(26,129),(60,127),(76,124)], [(76,124),(94,112),(114,104),(130,92),(138,86)], [(8,-202.3),(17,-212),(28,-219.5),(36,-222)] ]
+PATHS=[([(x+VILLAGE[0],z+VILLAGE[1]) for x,z in P],w) for P,w in VPATHS]      # in the village: painted only
 def sm(a,b,x): t=np.clip((np.asarray(x,float)-a)/(b-a),0,1); return t*t*(3-2*t)
 def spline(P,step=2.5):
     P=np.array(P,float); Q=np.concatenate([2*P[:1]-P[1:2],P,2*P[-1:]-P[-2:-1]]); o=[]
@@ -51,9 +49,9 @@ def _land(x,z):
     h=2.0+(noise(x,z,96,1)*7.5+noise(x,z,41,2)*2.6-2.0)*(1+1.5*far)+noise(x,z,15,5)*.5+sm(320,540,r)*16
     for hx,hz,hr,hh,s in HILLS:
         g=np.arctan2(x-hx,z-hz); d=np.hypot(x-hx,z-hz)/(hr*(1+.10*np.sin(g*2+s)+.05*np.sin(g*5+s))); h=h*(1-.6*sm(1,.3,d))+hh*sm(1.08,.05,d)
-    def mound(h,x0,z0,top,flat,foot,waves):
-        g=np.arctan2(x-x0,z-z0); d=np.hypot(x-x0,z-z0); f=foot*(1+waves*(np.sin(g*3+1)+.6*np.sin(g*5+2.4))); t=np.clip((d-flat)/(f-flat),0,1); k=1-(1-(1-t)**1.7)**1.15; return h*(1-k)+top*k
-    h=mound(h,0,0,TOWER,20,66,.06); h=mound(h,VILLAGE[0],VILLAGE[1],VILLAGE[2],31,63,.055); return mound(h,RUIN[0],RUIN[1],RUIN[2],13,42,.05)
+    def mound(h,x0,z0,top,flat,foot,waves,east=0.):
+        g=np.arctan2(x-x0,z-z0); d=np.hypot(x-x0,z-z0); f=foot*(1+waves*(np.sin(g*3+1)+.6*np.sin(g*5+2.4))-east*np.exp(-((g-1.5)/.7)**2)); t=np.clip((d-flat)/(f-flat),0,1); k=1-(1-(1-t)**1.7)**1.15; return h*(1-k)+top*k
+    h=mound(h,0,0,TOWER,20,66,.06); t=np.clip(-(z-VILLAGE[1]+6)/30,0,1); u=np.clip((z-VILLAGE[1]-14)/22,0,1); top=VILLAGE[2]+5*t*t*(3-2*t)-1.5*u*u*(3-2*u); h=mound(h,VILLAGE[0],VILLAGE[1],top,37,71,.045,.14); return mound(h,RUIN[0],RUIN[1],RUIN[2],13,42,.05)
 def _wet(h,x,z):
     # lowland along the water, a beach, and a bed below it
     s=shore(x,z); low=WATER+1.5+.6*noise(x,z,23,6); k=sm(4,46,s); h=low*(1-k)+h*k; h=np.where(s<9,WATER+(h-WATER)*sm(-1.5,9,s)+np.minimum(s,0)*0,h); return np.where(s<0,WATER-2.6*(1-np.exp(s/4.5)),np.maximum(h,WATER+.02+.05*np.maximum(s,0))),s

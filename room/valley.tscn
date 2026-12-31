@@ -13,6 +13,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_boat.res" id="made_valley_boat"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_none.res" id="made_valley_none"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balloon.res" id="made_balloon"]
+[ext_resource type="Script" path="res://room/village_lights.gd" id="vlights"]
 [ext_resource type="Script" path="res://room/forest.gd" id="forest"]
 [ext_resource type="Resource" path="res://assets/land/forest.res" id="forest_plan"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_falls.res" id="valley_falls"]
@@ -78,7 +79,12 @@ falls = ExtResource("falls")
 
 [node name="ChimneySmoke" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("smoke_50")
-pots = PackedVector3Array(-60.173, 22.972, -205.147, -44.545, 20.796, -176.809, -29.060, 20.796, -168.881, -56.710, 22.716, -175.888, -42.290, 22.332, -167.144, -69.244, 22.204, -195.927, -23.131, 20.604, -183.316, -50.015, 21.436, -214.394, -22.526, 21.052, -194.807, -32.272, 21.820, -179.416, -38.693, 22.844, -215.064, -51.871, 21.692, -184.999, -34.828, 23.484, -203.573, -52.566, 21.052, -205.336, -28.542, 21.052, -210.240, -64.328, 22.332, -184.380, -106.208, 14.974, -142.686, -31.647, 10.746, -115.723, 84.653, 16.541, 121.221, -76.639, 19.694, 118.626, 25.445, 20.295, 176.013, 146.515, 14.041, 82.181)
+pots = PackedVector3Array(-62.223, 25.320, -189.554, -61.605, 22.680, -177.851, -58.789, 22.050, -166.830, -73.154, 22.349, -173.822, -26.465, 22.746, -172.358, -23.244, 21.654, -162.404, -64.954, 25.460, -200.731, -77.528, 22.575, -193.345, -76.367, 24.209, -208.104, -63.564, 28.074, -213.764, -52.882, 26.600, -217.906, -30.585, 28.559, -214.934, -19.040, 23.777, -204.389, -20.161, 26.384, -216.234, -9.210, 19.644, -194.325, -58.397, 26.383, -227.528, -44.772, 26.766, -229.172, -31.124, 27.297, -226.376, -32.823, 23.530, -201.249, -50.647, 27.392, -203.953, -56.736, 27.292, -202.584, -25.567, 23.170, -190.904, -106.454, 17.712, -143.762, -31.703, 11.098, -116.826, 85.135, 19.415, 122.214, -77.380, 22.437, 119.445, 25.442, 20.628, 177.118, 147.383, 16.773, 82.862)
+
+[node name="VillageLights" type="Node3D" parent="."]
+script = ExtResource("vlights")
+lamps = PackedVector3Array(-46.600, 18.050, -179.400, -36.400, 18.050, -181.600, -55.400, 18.050, -187.800, -37.600, 18.056, -196.600, -48.400, 18.190, -199.000, -40.800, 17.573, -169.500, -55.800, 18.027, -174.400, -59.400, 19.955, -208.600, -37.100, 19.691, -207.500, -26.400, 18.049, -184.000, -39.800, 22.680, -221.000, -102.648, 10.442, -137.334, -29.071, 6.228, -109.834, 79.980, 12.145, 116.806, -74.297, 15.167, 112.640, 23.180, 15.758, 169.998, 140.380, 9.503, 80.262, -52.363, 17.560, -197.940)
+forge = Vector3(-30.184, 17.000, -191.313)
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 cast_shadow = 0
@@ -141,7 +147,7 @@ gi_mode = 0
 mesh = ExtResource("made_valley_land_s7")
 
 [node name="Mill" type="Node3D" parent="." unique_id=1681868212]
-transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -92, 22.932, -163.8)
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -92, 24.222, -163.8)
 
 [node name="Sails" type="MeshInstance3D" parent="Mill" unique_id=136415410]
 cast_shadow = 0

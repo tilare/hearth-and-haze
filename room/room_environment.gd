@@ -15,6 +15,9 @@ const MOON_PATH: Array[Vector3] = [
 const MOON_ENERGY: float = 0.55
 const LEAST_MOONLIGHT: float = 0.6
 const WINDOW_GLOW: float = 11.0
+## Windows and lanterns of the valley. They go dark one by one between these times of the clock (past 1 is after midnight).
+const HOMES: ShaderMaterial = preload("res://materials/village_window.tres")
+const BEDTIME: Vector2 = Vector2(0.80, 1.04)
 const CLOUD_SPEED: float = 0.006
 ## How much a fully overcast sky darkens its clouds and the fog.
 const GLOOM: float = 0.42
@@ -71,6 +74,8 @@ func _process(delta: float) -> void:
 	_update_sky()
 	_update_air()
 	village_windows.set_shader_parameter("emission_energy", WINDOW_GLOW * Climate.seen_look.village_lights)
+	HOMES.set_shader_parameter("village_dusk", Climate.seen_look.village_lights)
+	HOMES.set_shader_parameter("village_late", clampf(inverse_lerp(BEDTIME.x, BEDTIME.y, Climate.clock + (1.0 if Climate.clock < 0.3 else 0.0)), 0.0, 1.0))
 
 
 func _update_lights() -> void:

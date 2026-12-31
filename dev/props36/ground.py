@@ -51,7 +51,7 @@ def maps():
     k=np.exp(-(np.arange(-14,15)*t/5.)**2/2); wood=np.apply_along_axis(lambda a:np.convolve(a,k,'same'),0,wood); wood=np.apply_along_axis(lambda a:np.convolve(a,k,'same'),1,wood); wood=np.clip(wood/1.5,0,1)
     bare=np.zeros_like(H)
     for fx,fz,_,_ in G.FARMS: bare=np.maximum(bare,1-G.sm(7.5,11,np.hypot(X-fx,Z-fz)+(G.noise(X,Z,5,7)-.5)*4))
-    for c,r in((G.MILL,9),((2.,-1.),12),((-45+3.,-190.),7.5),(G.RUIN[:2],9)): bare=np.maximum(bare,.85*(1-G.sm(r*.7,r*1.15,np.hypot(X-c[0],Z-c[1])+(G.noise(X,Z,6,8)-.5)*5)))
+    for c,r in((G.MILL,9),((2.,-1.),12),((-45+G.SQUARE[0],-190+G.SQUARE[1]),G.SQUARE[2]+1.5),((G.DOCK[0]-5,G.DOCK[1]-2),4),(G.RUIN[:2],9)): bare=np.maximum(bare,.85*(1-G.sm(r*.7,r*1.15,np.hypot(X-c[0],Z-c[1])+(G.noise(X,Z,6,8)-.5)*5)))
     bare=np.maximum(bare,.55*G.in_field(X,Z,2.2))
     M=np.stack([np.clip((G.track(X,Z)+2)/10,0,1),np.clip((G.shore(X,Z)+8)/32,0,1),wood,bare],-1); (M*255+.5).astype('u1').tofile(os.path.join(O,'land_paint.bin')); np.stack([top,H],-1).astype('f2').tofile(os.path.join(O,'land_tops.bin')); print('MAPS highest',top.max().round(1),'woods',wood.mean().round(3))
 if __name__=='__main__': {'shape':shape,'mill':mill,'maps':maps}[sys.argv[1]]()

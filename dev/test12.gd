@@ -324,7 +324,8 @@ func t_slim() -> void:
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture, or somebody looks into the jar
 		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not _of_forest(m) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3
-	ok(tris < 10900000, "%.2f million triangles" % (tris/1e6))
+	# 1 million more since the village: that is all there is, not what is drawn (2 to 4 million at a time, perf114)
+	ok(tris < 12200000, "%.2f million triangles" % (tris/1e6))
 	var forest := 0; var shown := 0
 	for m in main.find_children("*","MeshInstance3D",true,false):
 		if m.mesh is ArrayMesh and _of_forest(m):

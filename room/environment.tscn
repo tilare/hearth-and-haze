@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/village_houses_s0.res" id="made_village_houses_s0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/village_houses_s7.res" id="made_village_houses_s7"]
 [ext_resource type="Script" path="res://room/land_shadow.gd" id="land_shadow"]
 [ext_resource type="Image" path="res://assets/land/land_tops.res" id="land_tops"]
 [ext_resource type="Image" path="res://assets/land/land_paint.res" id="land_paint"]
@@ -181,6 +182,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_village_houses_s0")
+
+[node name="Sector7" type="MeshInstance3D" parent="Landscape/Village/House"]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_village_houses_s7")
 
 [node name="Moon" type="DirectionalLight3D" parent="." unique_id=983413973]
 light_cull_mask = 4294959103

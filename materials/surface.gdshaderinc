@@ -34,6 +34,17 @@ varying vec3 still_place;
 varying float takes_part;
 #endif
 
+#ifdef WINDOW
+/// How dark it has become outside, and how late in the night it is, both 0 to 1.
+uniform float village_dusk : hint_range(0.0, 1.0) = 0.0;
+uniform float village_late : hint_range(0.0, 1.0) = 0.0;
+/// The fourth number of the paint tells windows apart: who sits behind it, 0 to 1 at this value.
+const float WINDOWS = 0.85;
+/// From here on somebody leaves the light on all night: lanterns, the bakery.
+const float SLEEPLESS = 0.96;
+const vec3 PANE = vec3(0.075, 0.095, 0.125);
+#endif
+
 /// Radius of the tower wall. Everything beyond it is outdoors.
 const float TOWER_RADIUS = 5.75;
 /// The roofed balcony: its middle, and where the shelter begins to give way and where it ends.
@@ -44,6 +55,8 @@ const float SHELTER_HEIGHT = 2.7;
 const vec2 CLUB = vec2(2.5, -12.0);
 /// How far the tower reaches with its balcony and terrace.
 const float OPEN_RADIUS = 10.5;
+/// How far roofs reach over the walls below them out in the valley, and a little more.
+const float EAVES = 1.7;
 const vec3 SNOW = vec3(0.80, 0.84, 0.94);
 
 #ifdef TINTED
@@ -332,6 +345,16 @@ void fragment() {
 #endif
 	METALLIC = metallic;
 	EMISSION = emission * emission_energy;
+#ifdef WINDOW
+	// One after another they light their lamps, and one after another go to bed.
+	float who = clamp(COLOR.a / WINDOWS, 0.0, 1.0);
+	float first = 0.10 + 0.45 * fract(who * 7.3);
+	float lit = smoothstep(first, first + 0.14, village_dusk);
+	lit *= who > SLEEPLESS ? 1.0 : 1.0 - smoothstep(0.06 + who * 0.9, 0.08 + who * 0.9, village_late);
+	ALBEDO = mix(PANE * tint, ALBEDO, lit);
+	ROUGHNESS = mix(0.28, 0.9, lit);
+	EMISSION *= lit * tint;
+#endif
 #ifdef PAINTED
 	EMISSION *= paint * max(COLOR.a, 0.0);
 #endif
@@ -389,8 +412,12 @@ void fragment() {
 #elif defined(FOLIAGE)
 		// Those at the foot of the mountains stand in the shade of these.
 		ALBEDO *= mix(land_light(land_place), range_light(land_place), smoothstep(395.0, 430.0, length(land_place.xz)));
-#else
+#elif defined(GROUND)
 		ALBEDO *= land_light(land_place);
+#else
+		// A wall asks a step in front of itself, or it would lie in the shade of its own eaves.
+		vec3 faces = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+		ALBEDO *= land_light(land_place + faces * vec3(EAVES, 0.0, EAVES));
 #endif
 	}
 	if (trip_cosmos + trip_geometry + trip_ripples > 0.0) {

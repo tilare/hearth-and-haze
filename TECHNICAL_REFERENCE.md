@@ -371,7 +371,8 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | Node | Under | Kind | At |
 |---|---|---|---|
 | ChimneySmoke | . | MultiMeshInstance3D |  |
-| Mill | . | Node3D | -92.00, 22.93, -163.80 |
+| VillageLights | . | Node3D |  |
+| Mill | . | Node3D | -92.00, 24.22, -163.80 |
 | Balloon | . | Node3D | 0.00, 90.00, -270.00 |
 | Forest | . | Node3D |  |
 
@@ -1967,7 +1968,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
-- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
+- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `CLOUD_METERS = 420.0`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -1989,6 +1990,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`valley.gd`** Valley < Node3D: Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake and somebody's balloon.
 - Exports: `mill: Node3D`, `balloon: Node3D`, `boat: Node3D`, `balloon_glow: ShaderMaterial`, `mist: ShaderMaterial`, `water: ShaderMaterial`, `falls: ShaderMaterial`
 - Tuning: `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`, `WIND_WAY = Vector2(0.96, -0.27)`, `GUST_SPEED = 9.0`, `MOST_WIND = 3.0`
+
+**`village_lights.gd`** VillageLights < Node3D: Pools of light under the lamps of village and farms, and the glow of the forge. What shines itself is painted on the models (materials/village_window.tres); this is only what falls on the ground around it. Where they are is written by dev/props36/pots.py, above the floor of the valley.
+- Exports: `lamps: PackedVector3Array`, `forge: Vector3`
+- Tuning: `LAMP_ENERGY = 1.5`, `LAMP_RANGE = 8.5`, `FIRE_ENERGY = 2.2`, `FIRE_RANGE = 6.0`, `TOO_FAR = 330.0`
 
 **`window_drops.gd`** WindowDrops < MeshInstance3D: Rain on the outside of the glass. Lingers a while after the rain stops.
 - Tuning: `WET_SECONDS = 6.0`, `DRY_SECONDS = 25.0`
@@ -2287,6 +2292,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `materials/open_mountain.gdshader` | mountain.gdshader while Star Tincture has the roof open, and the land may break: see trips/open_sky.gd. |  |
 | `materials/open_smooth.gdshader` | smooth.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/open_tinted.gdshader` | tinted.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
+| `materials/open_village_window.gdshader` | village_window.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/open_wilting.gdshader` | wilting.gdshader while Star Tincture has the roof open: see trips/open_sky.gd. |  |
 | `materials/overhead_smooth.gdshader` | smooth.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
 | `materials/overhead_tinted.gdshader` | tinted.gdshader for what hangs under the roof: it is cut away where the night of Star Tincture has come. |  |
@@ -2295,6 +2301,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `materials/star_tincture.gdshader` | Glass with a night sky in it. Each pixel looks into the bottle through several layers, so the stars inside shift against each other as you walk past. | deep, haze, mist, rim, level, glow, stars_per_meter |
 | `materials/steam.gdshader` | A puff of steam on a small ball: thick in the middle, gone before its edge. |  |
 | `materials/tinted.gdshader` | The look of nearly everything: smooth and rounded, one color per material, with grain, blotches and worn edges painted over it. See "Art style" in TECHNICAL.md. |  |
+| `materials/village_window.gdshader` | A window or lantern of the valley: dark glass by day, light by night, each in its own time. |  |
 | `materials/wilting.gdshader` | A leaf of the moody plant: like tinted.gdshader, but it can hang over the rim of its pot. |  |
 | `net/arrival.gdshader` | The light somebody arrives in: a circle of moons and stars on the floor (kind 0), and the ribbons that rise from it (kind 1). Drawn with formulas, so nothing is ever on it but light. | kind, open, strength, magic, warm |
 | `net/embrace.gdshader` | A low wall of warm light that spreads in a ring, brightest at the floor. | strength, depth_texture |
@@ -2496,8 +2503,8 @@ Every shared material with its color. New models take theirs from here; the rule
 | `wood_dark` | #4a3029 | wood |
 | `wood_light` | #a8764a | wood |
 
-Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `foliage_birch`, `foliage_broad`, `foliage_conifer`, `foliage_larch`, `foliage_willow`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_falls`, `valley_ground`, `valley_range`, `valley_water`, `venom`, `village`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
+Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow`, `bark`, `beer`, `blanket`, `bone`, `bottle_glass`, `brass`, `candle_flame`, `canvas`, `cat`, `cat_stripe`, `clay`, `cobweb`, `copper`, `cream`, `ember`, `eye_eel`, `eye_frost`, `eye_gloss`, `eye_gold`, `eye_koi`, `eye_minnow`, `eye_moon`, `eye_odd`, `eye_ordinary`, `eye_puffer`, `eye_ray`, `eye_star`, `eyelid`, `feather`, `field_green`, `field_soil`, `field_wheat`, `fin_eel`, `fin_frost`, `fin_gold`, `fin_koi`, `fin_minnow`, `fin_moon`, `fin_odd`, `fin_ordinary`, `fin_puffer`, `fin_ray`, `fin_star`, `fish_crab`, `fish_eel`, `fish_frost`, `fish_gold`, `fish_koi`, `fish_minnow`, `fish_moon`, `fish_odd`, `fish_ordinary`, `fish_puffer`, `fish_ray`, `fish_star`, `flame_core`, `floor_wood`, `foam`, `foliage_birch`, `foliage_broad`, `foliage_conifer`, `foliage_larch`, `foliage_willow`, `fungus_rose`, `fungus_teal`, `fungus_violet`, `fur`, `gilt`, `glass`, `glass_amber`, `glass_green`, `glass_sage`, `grove`, `grove_leaf`, `grove_pale`, `grove_vine`, `grove_violet`, `hide`, `horn`, `ink`, `iron`, `ivory`, `lavender`, `leaf`, `leaf_gold`, `leaf_orange`, `leaf_red`, `leather`, `lilac`, `liquid`, `meadow`, `moonlight`, `mountain`, `mountain_far`, `orb`, `orb_sea`, `painted_brass`, `painted_card`, `painted_glaze`, `painted_glow`, `painted_matte`, `painted_paper`, `painted_silver`, `painted_stone`, `painted_wood`, `paper`, `pine`, `pine_light`, `plant_leaf`, `plant_leaf_light`, `plaster`, `plum`, `plum_dark`, `potion`, `prism_glass`, `raven`, `raven_sheen`, `red_cap`, `road`, `rope`, `sage`, `sand`, `silver`, `skin`, `slate`, `snow`, `soot`, `spell`, `star_tincture`, `star_white`, `stone`, `stone_dark`, `stone_light`, `storm_glass`, `teal_glow`, `toad`, `toad_belly`, `tree_gold`, `tree_green`, `tree_rust`, `valley`, `valley_falls`, `valley_ground`, `valley_range`, `valley_water`, `venom`, `village`, `village_window`, `wax`, `weed_green`, `weed_red`, `weed_teal`, `wet_cap`, `window_light`, `wood`, `wood_dark`, `wood_light`
 
 ## Sizes
 
-269 scripts, 166 scenes, 160 shaders, 116 interactables, 323 data files.
+270 scripts, 166 scenes, 162 shaders, 116 interactables, 323 data files.
