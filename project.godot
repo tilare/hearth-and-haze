@@ -435,6 +435,22 @@ anti_aliasing/quality/msaa_3d=1
 
 [shader_globals]
 
+land_paint={
+"type": "sampler2D",
+"value": ""
+}
+land_shadow={
+"type": "sampler2D",
+"value": ""
+}
+land_shade={
+"type": "vec4",
+"value": Vector4(1, 1, 1, 0)
+}
+land_clouds={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 volume_detail={
 "type": "float",
 "value": 1.0

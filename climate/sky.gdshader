@@ -45,7 +45,8 @@ vec3 gradient(vec3 dir) {
 	if (dir.y >= 0.0) {
 		return mix(horizon_color, top_color, clamp(1.0 - pow(1.0 - height, 5.5), 0.0, 1.0));
 	}
-	return mix(ground_horizon_color, ground_color, clamp(1.0 - pow(1.0 + height, 50.0), 0.0, 1.0));
+	// Haze lies over the edge of the land, so that no dark band shows between the mountains.
+	return mix(horizon_color, mix(ground_horizon_color, ground_color, smoothstep(0.10, 0.45, -height)), smoothstep(0.03, 0.16, -height));
 }
 
 float star_field(vec3 dir) {
@@ -217,7 +218,7 @@ void sky() {
 		color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.72, 0.96, overcast));
 	}
 	// Far haze joins the clouds to the horizon.
-	color = mix(color, cloud_color * 0.86, overcast * 0.85 * exp(-max(dir.y, 0.0) * 7.0) * above);
+	color = mix(color, cloud_color * 0.86, overcast * 0.85 * exp(-max(dir.y, 0.0) * 7.0));
 
 	float near_bolt = exp(-acos(clamp(dot(dir, normalize(flash_direction)), -1.0, 1.0)) * 2.4);
 	color += vec3(0.72, 0.76, 1.0) * flash * (near_bolt * 1.1 + 0.12);

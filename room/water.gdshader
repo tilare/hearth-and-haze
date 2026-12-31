@@ -1,8 +1,11 @@
 shader_type spatial;
 render_mode specular_disabled;
-// River and lake, seen from high above: sky on the surface and slow glitter.
+// River and lake, seen from high above: shallow and clear at the edge, deep in the middle, with the sky on it,
+// long ripples that run along with the stream, foam at the banks and slow glitter.
+// Paint of the mesh (dev/props36/ground.py): red how deep, green how far from the shore, blue and alpha where it runs.
 
-uniform vec3 deep : source_color = vec3(0.10, 0.21, 0.27);
+uniform vec3 deep : source_color = vec3(0.07, 0.22, 0.29);
+uniform vec3 shallow : source_color = vec3(0.32, 0.52, 0.46);
 uniform vec3 sky_color : source_color = vec3(0.6, 0.7, 0.8);
 uniform vec3 sun_color : source_color = vec3(1.0);
 uniform float glitter = 1.0;
@@ -10,6 +13,7 @@ uniform float seconds = 0.0;
 global uniform float snow_cover;
 #include "res://trips/reality.gdshaderinc"
 #include "res://trips/islands.gdshaderinc"
+#include "res://room/land.gdshaderinc"
 
 varying vec3 place;
 
@@ -27,18 +31,43 @@ void vertex() {
 	}
 }
 
+/// Ripples stretched along the stream and carried by it. Two of these take turns, or it would tear in the bends.
+float ripples(vec2 p, vec2 way, float passed) {
+	vec2 q = vec2(dot(p, way), dot(p, vec2(-way.y, way.x)));
+	q.x -= passed;
+	return trip_noise(vec3(q * vec2(0.11, 0.42), 1.0)) * 0.6 + trip_noise(vec3(q * vec2(0.34, 1.1), 5.0)) * 0.4;
+}
+
 void fragment() {
-	float grazing = pow(1.0 - clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0), 2.0);
-	vec3 color = mix(deep, sky_color, 0.30 + 0.6 * grazing);
-	// Long soft ripples that catch the light one after another, larger than life so they read from up here.
+	vec2 way = COLOR.ba * 2.0 - 1.0;
+	float speed = clamp(length(way), 0.0, 1.0);
+	way = way / max(length(way), 0.001);
+	float beat = seconds * 0.09;
+	float first = fract(beat);
+	float second = fract(beat + 0.5);
+	float run = mix(ripples(place.xz, way, first * 16.0 * speed), ripples(place.xz + 40.0, way, second * 16.0 * speed), abs(first - 0.5) * 2.0);
+
+	float grazing = pow(1.0 - clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0), 2.5);
+	float depth = COLOR.r;
+	float edge = (COLOR.g - 0.25) * 16.0;
+	vec3 color = mix(shallow, deep, smoothstep(0.10, 0.85, depth + (run - 0.5) * 0.25));
+	color = mix(color, sky_color, 0.20 + 0.62 * grazing + (run - 0.5) * 0.30);
+	// Foam: a thin line that breathes at the bank, and loose streaks in the current.
+	float lap = 0.9 + 0.7 * sin(seconds * 0.5 + place.x * 0.21 + place.z * 0.17) + (run - 0.5) * 3.0;
+	float foam = smoothstep(1.0, 0.2, abs(edge - lap)) * 0.45;
+	foam += smoothstep(0.66, 0.76, run) * speed * 0.16;
+	color = mix(color, vec3(0.86, 0.90, 0.90) * (0.45 + 0.55 * dot(sky_color, vec3(0.33))), foam);
+
+	// Glints that catch the light one after another, larger than life so they read from up here.
 	vec2 grid = place.xz * vec2(0.34, 0.80) + vec2(sin(place.z * 0.21), sin(place.x * 0.17)) * 0.8;
 	grid.x += cell(vec2(floor(grid.y), 3.0)) * 7.0;
 	vec2 inside = (fract(grid) - 0.5) * 2.0;
 	float ripple = smoothstep(1.0, 0.15, length(inside * vec2(1.0, 1.5 + inside.x * inside.x)));
 	float spark = ripple * pow(max(sin(seconds * (0.5 + cell(grid) * 0.9) + cell(grid + 17.0) * TAU), 0.0), 14.0);
-	color *= 1.0 + 0.10 * sin(place.x * 0.13 + sin(place.z * 0.09) * 2.0) * sin(place.z * 0.11);
-	color += sun_color * spark * glitter * 0.30;
-	color = mix(color, vec3(0.72, 0.79, 0.88), snow_cover * 0.75);
+	vec3 light = land_light(place);
+	color *= mix(vec3(1.0), light, 0.35);
+	color += sun_color * spark * glitter * 0.30 * light.g;
+	color = mix(color, vec3(0.66, 0.75, 0.86) * (0.72 + 0.50 * smoothstep(0.3, 0.7, run)), snow_cover * 0.75);
 	ALBEDO = color * 0.35;
 	EMISSION = color * 0.42 * (0.35 + 0.65 * dot(sky_color, vec3(0.33)));
 	ROUGHNESS = 0.6;

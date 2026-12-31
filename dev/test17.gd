@@ -32,16 +32,31 @@ func t_galaxy() -> void:
 	E.sober_requested.emit(); await secs(4); ok(C.seen_look == C.look and Wind_().strength == C.air.wind and T.opened() == 0, "the weather is back")
 func Wind_(): return root.get_node("Wind")
 func t_isles() -> void:
-	var i = main.get_node("TripRoom/Islands"); var disc = main.get_node("RoomEnvironment/Landscape/Valley"); ok(not i.visible and disc.visible and T.islands() == 0, "the land is whole"); tinct(); await secs(.3); ok(not i.visible, "at first")
-	T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(T.islands() == 1.0 and i.visible and not disc.visible, "then it is in pieces"); ok(shader_in("res://materials/valley.tres") == "open_tinted.gdshader", "with the shader for it")
-	T._elapsed = .95*T.current.peak_seconds; await secs(.3); ok(T.islands() == 0 and not i.visible and disc.visible, "whole again before the end")
-	T._elapsed = .5*T.current.peak_seconds; await secs(.2); E.sober_requested.emit(); await secs(4); ok(not i.visible and disc.visible and shader_in("res://materials/valley.tres") == "tinted.gdshader", "and after the bell")
+	var i = main.get_node("TripRoom/Islands"); ok(not i.visible and T.islands() == 0, "the land is whole"); tinct(); await secs(.3); ok(not i.visible, "at first")
+	T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(T.islands() == 1.0 and i.visible, "then it is in pieces"); ok(shader_in("res://materials/valley_ground.tres") == "open_ground.gdshader", "with the shader for it")
+	T._elapsed = .95*T.current.peak_seconds; await secs(.3); ok(T.islands() == 0 and not i.visible, "whole again before the end")
+	T._elapsed = .5*T.current.peak_seconds; await secs(.2); E.sober_requested.emit(); await secs(4); ok(not i.visible and shader_in("res://materials/valley_ground.tres") == "ground.gdshader", "and after the bell")
 	# every part of the land has its anchor: nothing with a place far out may stay behind
 	var none := []
-	for r in ["Land", "SouthLand", "SouthMountains", "Shore", "Water"]:
+	for r in ["Ground", "Land", "SouthLand", "SouthMountains", "Water"]:
 		for m in [main.get_node("ValleyLife/"+r)] + main.get_node("ValleyLife/"+r).get_children():
 			for k in m.mesh.get_surface_count(): if not m.mesh.surface_get_arrays(k)[5]: none.append(m.name)
 	ok(none.is_empty(), "all of the land knows its island %s (bash dev/isles93.sh)" % [none])
+# Everything outside stands on the ground, the boat stays on the water, and the light moves the shadows
+func t_land() -> void:
+	var L = main.get_node("RoomEnvironment/LandShadow"); var v = main.get_node("ValleyLife"); var C = root.get_node("Climate"); C.speed = 0; ok(L.tops.get_width() == 1024 and L.paint.get_width() == 1024, "both maps"); ok(absf(L.ground_at(V3(-45,0,-190)) + 55) < .5, "the village on its hill, %.1f" % L.ground_at(V3(-45,0,-190)))
+	var out := 0; var all := 0; var worst := 0.0
+	for r in ["Land", "SouthLand"]:
+		for m in [v.get_node(r)] + v.get_node(r).get_children():
+			for k in m.mesh.get_surface_count():
+				if not str(m.mesh.surface_get_material(k).resource_path).get_file() in ["field_soil.tres", "field_green.tres"]: continue
+				for p: Vector3 in m.mesh.surface_get_arrays(k)[0]:
+					var over: float = p.y - 70.0 - L.ground_at(p); all += 1
+					if over < -1.6 or over > 4.6: out += 1; worst = over if absf(over) > absf(worst) else worst
+	ok(all > 2000 and out == 0, "fields lie on the slopes: %d of %d do not, by %.1f m" % [out, all, worst])
+	var dry := 0; for i in 60: v._round = i/60.0; v._sail(0.0, C.look, C.air); dry += int(L.ground_at(v.boat.global_position) > -70.6)
+	ok(dry == 0, "the boat never runs aground, %d of 60" % dry)
+	await at_time("day"); await secs(.3); var noon: Vector3 = L._drawn; await at_time("sunset"); await secs(.3); ok(noon != Vector3.ZERO and noon.angle_to(L._drawn) > .5, "shadows follow the sun")
 func t_whale() -> void:
 	var w = main.get_node("TripRoom/StarWhale"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); var cam := Camera3D.new(); root.add_child(cam)
 	for turn in 2:

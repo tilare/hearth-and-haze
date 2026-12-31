@@ -1,7 +1,8 @@
 extends SceneTree
 # Gets the land ready to break into islands (trips/islands.gdshaderinc). Run it again after building the valley or the
 # room's land anew (made36.sh does) or after changing the seeds: bash dev/isles93.sh
-# Every point gets an anchor in UV2: mountains, hills and whatever stands up move as a whole; flat ground is cut finely and breaks.
+# Every point gets an anchor in UV2: mountains and whatever stands up move as a whole; fields are cut finely and break.
+# The ground itself and the water bring theirs along (props36/ground.py).
 const DIR := "res://assets/models/wizard_props/"
 const FINE := 9.0
 var seeds: Array[Vector4] = []
@@ -24,12 +25,7 @@ func _initialize():
 		var files: Array = Array(ResourceLoader.list_directory(DIR)).filter(func(f): return RegEx.create_from_string("^"+base+"_s\\d\\.res$").search(f) != null)
 		do(files.map(func(f): return DIR+f), base, peaks)
 	do(["res://assets/models/wizard_props/valley_boat.res"], "boat", peaks)
-	# shore and water keep a copy of their own
-	if not FileAccess.file_exists(DIR+"valley_water.res"):
-		var v = load("res://room/valley.tscn").instantiate(); for p in [["Shore","valley_shore"],["Water","valley_water"]]: ResourceSaver.save(v.get_node(p[0]).mesh.duplicate(true), DIR+p[1]+".res"); 
-		v.free()
-	do([DIR+"valley_shore.res"], "shore", peaks); do([DIR+"valley_water.res"], "water", peaks)
-	ground(); keels(); quit()
+	read_heights(); keels(); quit()
 func do(files: Array, base: String, peaks: Array) -> void:
 	var meshes := files.map(func(f): return ResourceLoader.load(f, "", ResourceLoader.CACHE_MODE_IGNORE)); var up: Array[int] = []; var ids := {}; var all := []   # one search over all slices, since slices cut through things
 	var root_of := func(n: int) -> int:
@@ -66,7 +62,7 @@ func do(files: Array, base: String, peaks: Array) -> void:
 				var d := Vector2(p[0].x, p[0].z).distance_to(Vector2(top[c].x, top[c].z)); if d < best: best = d; anchor[c] = p[1]
 		elif base.begins_with("mountains"): anchor[c] = seed_of(mid); peaks.append([top[c], anchor[c]]); whole += 1
 		elif b.size.y > 5.0 and wide > 40.0: anchor[c] = seed_of(mid); whole += 1; print("  hill ", b.get_center().round(), " wide ", int(wide), " on ", int(find(mid).x), " edge ", int(find(mid).z))
-		elif wide < 13.0 and base not in ["water","shore"]: anchor[c] = mid
+		elif wide < 13.0 : anchor[c] = mid
 	var i0 := 0
 	for m: ArrayMesh in meshes:
 		var im := ImporterMesh.new()
@@ -78,7 +74,7 @@ func do(files: Array, base: String, peaks: Array) -> void:
 			a[Mesh.ARRAY_TEX_UV2] = uv; a[12] = x
 			if flat: a = finer(a, func(k: int) -> bool: return not anchor.has(root_of.call(s[2][k])))
 			im.add_surface(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, m.surface_get_material(i), m.surface_get_name(i))
-		if not base in ["water","shore"]: im.generate_lods(40, 0, [])
+		im.generate_lods(40, 0, [])
 		var out := im.get_mesh(); out.resource_name = m.resource_name; ResourceSaver.save(out, files[i0], ResourceSaver.FLAG_COMPRESS); i0 += 1
 	print("ANCHORS ", base, " files ", files.size(), " parts ", box.size(), " whole ", whole)
 # Halves long edges of flat ground until none is longer than FINE
@@ -100,18 +96,10 @@ func finer(a: Array, is_flat: Callable) -> Array:
 	a[0] = v; a[1] = n; a[2] = t; a[3] = c; a[5] = uv; a[12] = done
 	if a[4]: a[4] = null
 	return a
-# The ground under everything, in place of the one flat disc, which cannot break
-func ground() -> void:
-	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var step := FINE*.95; var R := 720.0; var h := step*sqrt(3.0)/2; var rows := int(R/h)+1; var cols := int(R/step)+1; var id := {}; var c := 0
-	for r in range(-rows, rows+1):
-		for q in range(-cols, cols+1):
-			var p := Vector2((q + (.5 if posmod(r,2) else 0.0))*step, r*h); if p.length() > R: continue
-			st.set_normal(Vector3.UP); st.set_color(Color(.5,.5,.5,.5)); st.set_uv2(p if p.length() > .1 else Vector2(.01,.01)); st.set_tangent(Plane(1,0,0,1)); st.add_vertex(Vector3(p.x,0,p.y)); id[Vector2i(q,r)] = c; c += 1
-	for k: Vector2i in id:
-		var o := 1 if posmod(k.y,2) else 0; var e := k+Vector2i(1,0); var s := k+Vector2i(o,1); var u := k+Vector2i(o,-1)
-		if id.has(e) and id.has(s): for j in [id[k], id[e], id[s]]: st.add_index(j)
-		if id.has(e) and id.has(u): for j in [id[k], id[u], id[e]]: st.add_index(j)
-	var m := st.commit(); m.surface_set_material(0, load("res://materials/valley.tres")); m.resource_name = "isle_ground"; ResourceSaver.save(m, DIR+"isle_ground.res", ResourceSaver.FLAG_COMPRESS); print("GROUND ", c)
+# How high the land is at the edge of an island, every 2 m (written by props36/ground.py)
+var heights: PackedFloat32Array
+func read_heights() -> void: heights = FileAccess.get_file_as_bytes("res://dev/props36/out_slim/land_heights.bin").to_float32_array(); assert(heights.size() == 721*721)
+func height(p: Vector2) -> float: return heights[clampi(roundi((p.y+720)/2), 0, 720)*721 + clampi(roundi((p.x+720)/2), 0, 720)]
 # Rock below every island: from the edge that is left down to a few crooked roots
 func keels() -> void:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var noise := FastNoiseLite.new(); noise.frequency = .02; noise.fractal_octaves = 3; var A := 72; var base := 0
@@ -134,7 +122,7 @@ func keels() -> void:
 				l *= 1.0 + rough*.42*smoothstep(0.0,.25,t); at = s+d*l
 				var y := -deep*(1.0-pow(1.0-t,1.15))*(1.0+root*.9*smoothstep(.1,.7,t))*(.55+.45*l/maxf(rim[a],1.0) if t < .2 else 1.0)
 				var tone := lerpf(.62,.30,t)*(1.0+rough*.9); var col := Color(tone*1.05,tone*.92,tone*.95,.5); if t < .10: col = Color(.52,.44,.34,.5)
-				st.set_color(col); st.set_uv2(s if s.length() > .1 else Vector2(.01,.01)); st.set_tangent(Plane(1,0,0,1)); st.add_vertex(Vector3(at.x, y-.25, at.y))
+				st.set_color(col); st.set_uv2(s if s.length() > .1 else Vector2(.01,.01)); st.set_tangent(Plane(1,0,0,1)); st.add_vertex(Vector3(at.x, y-.25+height(at if t < .12 else s+d*rim[a])*(1.0-smoothstep(.05,.6,t)), at.y))
 		for k in RINGS:
 			for a in A:
 				var p := base+k*A+a; var q := base+k*A+(a+1)%A; for j in [p, p+A, q, q, p+A, q+A]: st.add_index(j)

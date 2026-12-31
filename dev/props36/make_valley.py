@@ -3,7 +3,16 @@
 import sys,os,re; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sdf import *
 from round import pieces
+import terrain as G
 WHO=[x for x in os.environ.get('WHO','').split(',') if x]
+def drape(T,but=()):
+    # everything was built on level ground at 0 and now goes down onto the land; `but` stays at its height
+    for ps in T.parts.values():
+        for q in ps:
+            if id(q) in but: continue
+            x,z=q.v[:,0],q.v[:,2]; gx,gz=G.slope(x,z); q.v=q.v+np.stack([0*x,G.height(x,z),0*x],1); q.n=unit(np.stack([q.n[:,0]-gx*q.n[:,1],q.n[:,1],q.n[:,2]-gz*q.n[:,1]],1))
+def ids(T): return {id(q) for ps in T.parts.values() for q in ps}
+def clear_of(x,z,more=2.): return G.road(np.array([x]),np.array([z]))[0]>more+1.5 and G.shore(np.array([x]),np.array([z]))[0]>more and not G.in_field(np.array([x]),np.array([z]),1.)[0]
 def lum(h,base): return lin(h)/np.maximum(base,.004)
 ALB={}
 def alb(m):
@@ -100,14 +109,14 @@ def village():
     for s in(-1,1): q('wood_dark',rope([(s*.86,0,0),(s*.82,2.4,0)],.09))
     roof(At(T,(5.6,0,1.0),20),'red_cap',2.2,1.5,2.3,3.1,dye('red_cap','96483a'),.03,.2,.10,0,.2,4,5); q('wood',rope([(-.86,1.9,0),(.86,1.9,0)],.10)); q('orb_sea' if 'orb_sea' in MAT else 'slate',lathe([(0,.62),(.75,.62)],0,20))
     cloudtree(T,(5.0,0,-4.6),5.2,'tree_gold',3); cloudtree(T,(-14.5,0,-2.0),4.6,'tree_green',4); cloudtree(T,(14.6,0,2.0),4.2,'tree_rust',5); cloudtree(T,(-19.0,0,16.5),4.8,'tree_green',6); cloudtree(T,(24.0,0,14.0),4.4,'tree_green',8); cloudtree(T,(-1.5,0,-17.5),4.2,'tree_gold',9)
-    def path(P,w=1.5,y=.10): C=spline([(x,0,z) for x,z in P],40); n=unit(np.gradient(C,axis=0)); T.put('road',sheet(40,4,lambda u,v:C[round(u*40)]+np.cross(n[round(u*40)],V(0,1,0))*(v-.5)*w*(1+.18*math.sin(u*37+v*3))+V(0,y+.05*math.sin(v*math.pi),0),(0,1,0)),tint=lambda p:.85+.3*noise3(p*1.5,4))
-    path([(4,30),(4.5,17),(4,8),(1.2,1.5),(1,-1)],2.0); path([(1.2,2),(9,4),(17,3),(26,9)],1.6); path([(2,2),(-5,1.5),(-13,2),(-19,1)],1.6); path([(-13,2),(-16,-5),(-13,-9)],1.4); path([(4,1),(7,-6),(14,-9),(13,-15)],1.4); path([(4,-1),(2,-14),(-1,-20)],1.5)
     for x,z in((2.6,5.0),(6.6,16),(-9,3.4),(11,1.6)):
         T.put('iron',rope([(x,0,z),(x,2.3,z)],.06)); T.put('window_light',ball(.17,(1,1.25,1),10,7),(x,2.5,z)); T.put('iron',lathe([(.26,2.64),(.02,2.9)],0,10),(x,0,z))
     fence(T,[(-11,0,20.5),(-17.5,0,19.5),(-18.6,0,13.5)],2); fence(T,[(18,0,-10),(25,0,-9),(26.5,0,-2)],3); fence(T,[(-1.6,0,-28.4),(-10,0,-28.6)],4)
     v='Landscape/Village/House'; place('room/environment',v,'village_houses',[v+'%d'%i for i in range(2,17)]+[v+'/Part'+k for k in('','2','3','4')],at=(0,0,0))
-FIELDS=[[-118,-150,34,24,14,"field_wheat"],[-84,-126,26,30,14,"field_green"],[-120,-122,30,22,14,"field_soil"],[-52,-118,26,22,14,"field_wheat"],[-128,-184,26,30,14,"field_green"],[4,-206,22,26,-18,"field_wheat"],[0,-156,24,24,-18,"field_green"],[-20,-122,26,20,14,"field_soil"],[-14,-240,34,22,-18,"field_green"]]
-SOUTH=[[60,150,34,26,20,"field_wheat"],[98,138,30,26,20,"field_green"],[82,178,34,22,20,"field_soil"],[-70,140,30,28,-24,"field_green"],[-104,122,28,24,-24,"field_wheat"],[-96,162,34,24,-24,"field_soil"],[14,196,36,24,5,"field_green"],[-150,60,30,26,60,"field_wheat"],[148,64,32,26,-65,"field_green"],[158,98,28,24,-65,"field_wheat"]]
+FIELDS=[[-121,-157,29,18,14,"field_wheat"],[-85,-121,20,19,14,"field_green"],[-120,-121,22,20,14,"field_soil"],[-49,-110,13,18,14,"field_wheat"],[-128,-184,26,30,14,"field_green"],[13,-248,22,22,-18,"field_wheat"],[5,-139,21,16,-18,"field_green"],[4,-108,19,17,14,"field_soil"],[-24,-264,34,22,-18,"field_green"],[-21,-81,26,15,14,"field_wheat"]]
+# every farm: x, z, yaw, seed
+FARMS=[[-100,-140,20,21],[-26,-112,10,24],[78,120,213,33],[-78,112,145,37],[20,172,187,40],[140,84,239,45]]
+SOUTH=[[59,151,29,22,20,"field_wheat"],[99,139,24,20,20,"field_green"],[82,178,34,22,20,"field_soil"],[-70,142,25,21,-24,"field_green"],[-105,124,25,18,-24,"field_wheat"],[-96,162,34,24,-24,"field_soil"],[4,205,29,18,5,"field_green"],[-150,60,30,26,60,"field_wheat"],[148,57,25,19,-65,"field_green"],[164,97,21,19,-65,"field_wheat"]]
 def field(T,x,z,w,d,yaw,mat,seed):
     q=At(T,(x,0,z),yaw); rng=np.random.default_rng(seed); soil='field_soil'; n=int(d/1.9)
     q(soil if mat!='field_wheat' else 'field_wheat',sheet(24,18,lambda u,v:V((u-.5)*(w+1.5)*(1+.03*math.sin(v*9+seed)),.30-1.1*max(abs(u-.5)*2,abs(v-.5)*2)**14,(v-.5)*(d+1.5)*(1+.03*math.sin(u*8+seed))),(0,1,0)),tint=lambda p:.72+.35*noise3(p*.7,seed))
@@ -143,7 +152,6 @@ def rnd_(i): return (math.sin(i*127.1)*43758.5453)%1
 def farm(T,x,z,yaw,seed):
     # house, barn, stacks, a cart and an apple tree around a yard
     R=rot(0,yaw,0); P=lambda a,b:V(x,0,z)+R@V(a,0,b)
-    T.put('road',sheet(16,16,lambda u,v:V(x,0,z)+R@V(math.sin(u*TAU)*v*9*(1+.12*math.sin(u*TAU*3)),.12+.0*v,math.cos(u*TAU)*v*8),(0,1,0)),tint=lambda p:.8+.35*noise3(p*.8,seed))
     house(T,P(-6,-4),yaw+18,5.6,seed); barn(T,P(6.5,-4.5),yaw-14,6.2,seed); 
     for i,(a,b) in enumerate(((10,5),(12.5,3.0))): c=P(a,b); stack(T,c[0],c[2],1.35-.2*i,seed+i)
     cloudtree(T,P(-10.5,4),5.5,'tree_green',seed); cloudtree(T,P(0,-11),6.0,'tree_gold',seed+1); q=At(T,P(1.0,4.2),yaw+35); q('wood',block((1.5,.5,2.6)),(0,.95,0)); q('wood',block((.12,.6,2.6)),(-.72,1.3,0)); q('wood',block((.12,.6,2.6)),(.72,1.3,0)); q('field_wheat',ball(.9,(.75,.7,1.3),12,8),(0,1.3,0)); q('wood_dark',rope([(0,.8,1.2),(0,.35,3.2)],.07))
@@ -154,29 +162,61 @@ def scarecrow(T,x,z,yaw):
     for s in(-1,1): q('plum',rope([(s*.2,1.95,0),(s*.85,1.98,0)],lambda t:.13+.05*t)); q('field_wheat',rope([(s*.85,1.98,0),(s*1.12,1.95,0)],lambda t:.09*(1-t)+.01))
 def curve(P,n): return spline([(P[i],0,P[i+1]) for i in range(0,len(P),2)],n)
 RIVER=[470,-640,300,-430,170,-330,104,-275,48,-222,36,-160,58,-104,130,-62,300,-20,640,70]
+def stacks(T,F,rng):
+    # beside the wheat, wherever nobody drives
+    k=0
+    for x,z,w,d,yaw,m in F:
+        if m!='field_wheat': continue
+        a=math.radians(yaw)
+        for u in(-.32,-.12,.2):
+            u=u*w+rng.uniform(-1,1); v=d/2+3.4+rng.uniform(0,1.2); c=(x+u*math.cos(a)+v*math.sin(a),z-u*math.sin(a)+v*math.cos(a))
+            if clear_of(*c,1.5) and min(math.hypot(c[0]-f[0],c[1]-f[1]) for f in FARMS)>13: stack(T,c[0],c[1],rng.uniform(1.15,1.5),k); k+=1
+def shoreside(T):
+    # boulders and reeds along the water, in groups
+    rng=np.random.default_rng(31); n=0; W=G.WATER
+    while n<150:
+        a=rng.uniform(-.5,2.05); r=rng.uniform(100,330); x,z=math.sin(a)*r,-math.cos(a)*r; s=float(G.shore(np.array([x]),np.array([z]))[0])
+        if not -2.2<s<2.0 or math.hypot(x-37,z+183)<19: continue
+        n+=1
+        if n%2:
+            for i in range(rng.integers(1,5)):
+                k=rng.uniform(.7,2.3)*(.55 if i else 1); T.put('stone' if (n+i)%3 else 'stone_light',stone((k*1.3,k*.85,k),n*7+i,4,.62,1.5),(x+rng.uniform(-2,2)*(i>0),k*.16,z+rng.uniform(-2,2)*(i>0)),(rng.uniform(-9,9),rng.uniform(0,360),rng.uniform(-9,9)),tint=rng.uniform(.75,1.05))
+        else:
+            for i in range(rng.integers(9,20)):
+                p=V(x+rng.normal(0,1.3),0,z+rng.normal(0,1.3)); h=rng.uniform(1.3,2.7); l=V(rng.normal(0,.22),h,rng.normal(0,.22)); b=max(0,W-float(G.height(p[:1],p[2:])[0]))*.7
+                T.put('field_green',rope([p,p+V(l[0]*.35,(h+b)*.55,l[2]*.35),p+l+V(0,b,0)],lambda t:.085*(1-t)+.02,4),tint=rng.uniform(.75,1.25))
+                if i%4==0: T.put('leather',rope([p+l*V(.8,.86,.8)+V(0,b,0),p+l*V(1,1.04,1)+V(0,b,0)],.10),tint=.9)
+def bridge(T):
+    # three arches of hewn stone, wide enough for a cart, with lamps at both ends and above the piers
+    q=At(T,(36.6,0,-183.3)); rng=np.random.default_rng(6); L=19.; deck=lambda x:1.75+2.7*(1-(x/L)**2); A=((-9.6,3.1),(0,4.1),(9.6,3.1)); y0=G.WATER-.5
+    def free(x,y,pad=0): return all((x-c)**2+(max(y-y0,0))**2>(r+pad)**2 for c,r in A)
+    for i in range(27):
+        x=(i-13)/13*L; t=-math.degrees(math.atan(2.7*2*x/L**2)); 
+        for z in(-1.6,0,1.6): q('stone_light',stone((1.52,.5,1.66),i*3+int(z*2),4,.3,.8),(x,deck(x)-.1,z),(0,0,t),tint=rng.uniform(.85,1.12))
+        for s in(-1,1): q('stone',stone((1.5,.95,.5),i*5+s,4,.35,.8),(x,deck(x)+.5,s*2.45),(0,0,t),tint=rng.uniform(.85,1.12)); q('stone_light',stone((1.6,.22,.72),i*5+s+99,4,.45,.8),(x,deck(x)+1.06,s*2.45),(0,0,t),tint=rng.uniform(.9,1.1))
+    for s in(-1,1):
+        for j in range(8):
+            y=-1.7+j*.72
+            for i in range(-19,20):
+                x=i*1.02+(.5 if j%2 else 0)
+                if abs(x)>L or y+.3>deck(x) or not free(x,y,.55): continue
+                q('stone' if (i+j*3)%5 else 'stone_dark',stone((1.0,.70,.7),i*17+j*5+s,4,.35,.9),(x,y,s*2.15),tint=rng.uniform(.80,1.12))
+        for c,r in A:
+            n=int(r*3.6)
+            for i in range(n): a=(i+.5)/n*math.pi; q('stone_light',stone((.78,.86,.85),i+int(c)*9+s,4,.35,.8),(c+math.cos(a)*(r+.32),y0+math.sin(a)*(r+.32),s*2.2),(0,0,math.degrees(a)),tint=rng.uniform(.9,1.12))
+        for x in(-4.9,4.9): q('stone_dark',lathe([(1.15,-2.6),(1.05,1.0),(.85,1.5),(.1,1.9)],10,16),(x,0,s*2.6),tint=lambda p:.85+.3*noise3(p*1.4,3)); 
+        for x in(-L,-4.9,4.9,L): y=deck(x); q('stone',stone((.95,1.9,.85),int(x)+60,5,.35,.8),(x,y+.75,s*2.5)); q('iron',rope([(x,y+1.6,s*2.5),(x,y+2.35,s*2.5)],.06)); q('window_light',ball(.2,(1,1.25,1),10,7),(x,y+2.5,s*2.5)); q('iron',lathe([(.30,y+2.66),(.02,y+2.95)],0,10),(x,0,s*2.5))
+    # the undersides of the arches
+    for c,r in A: q('stone_dark',sheet(18,2,lambda u,v,c=c,r=r:V(c+math.cos(u*math.pi)*r,y0+math.sin(u*math.pi)*r,(v-.5)*4.3),(0,-1,0),True),tint=.9)
 def land():
     T=Hero('valley_land'); T.reach=.9
-    J=[m for m in json.load(open(os.path.join(D,'in','room__valley.json'))) if m['path']=='Land'][0]
-    # banks and road as they were, softened
-    for s in J['surfaces']:
-        if s['mat'][0] in('meadow','road'):
-            v=np.array(s['v']).reshape(-1,3); f=np.array(s['i']).reshape(-1,3); keep=v[f].mean(1); far=np.hypot(keep[:,0]-178,keep[:,2]+198)>31; f=f[far] if s['mat'][0]=='meadow' else f
-            for p in pieces(v,np.zeros_like(v),f,dict(soft=True)): T.put(s['mat'][0],p,tint=lambda p:.88+.24*noise3(p*.25,3))
     for i,f in enumerate(FIELDS): field(T,*f,i)
     rng=np.random.default_rng(4)
-    for i in range(9): f=FIELDS[[0,3,5][i%3]]; stack(T,f[0]+rng.uniform(-14,14),f[1]+f[3]*.5+rng.uniform(4.2,5.6),rng.uniform(1.2,1.6),i)
-    farm(T,-100,-140,20,21); farm(T,-34,-137,10,24); scarecrow(T,-112,-118,30); scarecrow(T,-55,-116,10); scarecrow(T,2,-204,-20)
-    # the bridge: an arch of stones, with a parapet
-    q=At(T,(36.7,0,-183.3),4); 
-    for i in range(15):
-        u=(i-7)/7; y=2.4-1.75*u*u
-        for z in(-1.5,0,1.5): q('stone_light',stone((2.5,.9,1.62),i*3+int(z*2),5,.35,.8),(u*16.5,y,z),(0,0,-u*13),tint=rng.uniform(.85,1.12))
-        for s in(-1,1): q('stone',stone((2.5,.85,.62),i*5+s,5,.4,.9),(u*16.5,y+.85,s*2.35),(0,0,-u*13),tint=rng.uniform(.85,1.15))
-    for s in(-1,1):
-        for u in(-1,-.34,.34,1): q('stone',stone((1.1,2.6 if abs(u)<.9 else 2.0,1.0),int(u*10)+60,5,.4,.8),(u*16.5,2.4-1.75*u*u+.7-(.0 if abs(u)<.9 else .1),s*2.45)); q('window_light',ball(.24,(1,1.2,1),10,7),(u*16.5,2.4-1.75*u*u+(2.2 if abs(u)<.9 else 1.85),s*2.45)); 
-    q('stone_dark',shell([(5.0,-3.0),(5.0,3.0),(3.9,3.0),(3.9,-3.0),(5.0,-3.0)],0,28),(0,-2.4,0),(90,0,0))
+    stacks(T,FIELDS,rng); [farm(T,*f) for f in FARMS[:2]]; [scarecrow(T,FIELDS[k][0]+2,FIELDS[k][1]+1,a) for k,a in((2,30),(3,10),(5,-20))]; shoreside(T)
+    before=ids(T)
+    bridge(T)
     # the ruin on its hill, one light still on
-    q=At(T,(178,0,-198)); q('meadow',lathe([(33,-.6),(28,1.2),(22,6),(17,10.6),(13,13.0),(8,14),(0,14.2)][::-1][::-1],30,44,lambda v,g:v*(1+.05*np.sin(g*3)+.03*np.sin(g*7))[:,None]),tint=lambda p:.85+.25*noise3(p*.2,2))
+    q=At(T,(178,0,-198));
     def ring(cx,cz,r0,r1,y0,y1,k,holes=()):
         rows=int((y1-y0)/1.25)
         for j in range(rows):
@@ -188,10 +228,11 @@ def land():
     ring(-3,0,5.4,4.7,13,38,1); 
     for j in range(8):
         for i in range(8-max(0,j-4)*2): q('stone' if (i+j)%4 else 'stone_dark',stone((2.1,1.2,1.9),i+j*9+300,4,.35,.8),(2.6+i*2.05+(j%2)*1.0,14.0+j*1.22,2.0-.42*i*.0),(0,0,0),tint=rng.uniform(.8,1.14))
-    for a,b in((9,5.5),(12,7),(6,8),(-9,7),(14.5,-1)): q('stone',stone((2.0,1.3,1.6),int(a*3+b),4,.5,1.2),(a,13.6-.02*(a*a+b*b)**1.0*.4,b),(10,a*40,8))
     q('window_light',plate([(-.75,0),(.75,0)]+[(.75*math.cos(a),1.8+.75*math.sin(a)) for a in np.linspace(0,math.pi,12)],.4,.05),(-4,26,5.0),(0,-8,0)); 
     for k in range(9): a=k*.5+.4; q('tree_green',ball(.9,(1.4,.7,1),9,6),(-3+math.sin(a)*5.3,15+k*1.9,math.cos(a)*5.3),(0,math.degrees(a),0),tint=.75)
-    cloudtree(T,(187,12,-191),7,'tree_rust',7)
+    fixed=ids(T)-before
+    for a,b in((9,5.5),(12,7),(6,8),(-9,7),(14.5,-1)): q('stone',stone((2.0,1.3,1.6),int(a*3+b),4,.5,1.2),(a,.3,b),(10,a*40,8))
+    cloudtree(T,(187,0,-191),7,'tree_rust',7)
     # the mill: plaster tower, gallery, a cap like an onion
     q=At(T,(-92,0,-168)); wc=dye('cream','ded0ae'); q('stone',lathe([(5.4,0),(5.3,1.2),(5.0,2.2),(4.7,2.4),(0,2.4)],16,28,lambda v,g:v*(1+.02*np.sin(g*9+v[:,1]*4))[:,None])); q('cream',lathe([(4.7,2.3),(4.3,4.5),(3.75,8),(3.3,11),(3.1,13),(0,13)],30,32),tint=lambda p:np.outer(.88+.22*noise3(p*V(.9,.5,.9),4),wc)); q('wood_dark',hoop(3.25,.22,32),(0,12.8,0)); q('red_cap',lathe([(3.65,12.75),(3.75,13.3),(3.5,14.5),(2.7,15.9),(1.5,17.0),(.5,17.7),(.12,18.6),(.02,18.7)],34,28,lambda v,g:v*(1+.018*np.cos(g*14))[:,None]*V(1,0,1)+v*V(0,1,0)),tint=dye('red_cap','9a4638')); q('brass',ball(.26,seg=12,rings=8),(0,18.8,0))
     q('wood',lathe([(4.1,4.55),(5.9,4.5),(5.95,4.7),(4.1,4.75)],0,36)); q('wood_light',hoop(5.7,.10,40),(0,5.75,0))
@@ -200,7 +241,7 @@ def land():
     q('wood',plate([(-.85,0),(.85,0)]+[(.85*math.cos(a),1.9+.85*math.sin(a)) for a in np.linspace(0,math.pi,14)],.2,.03),(0,.5,4.95)); q('stone_light',stone((2.4,.4,1.4),3,5,.4),(0,.2,5.9))
     window(q,0,7.9,3.80,.9,1.2); window(q,3.75,7.4,.0,.8,1.1,(0,90,0)); window(q,-3.75,7.4,0,.8,1.1,(0,-90,0)); window(q,0,10.9,3.40,.7,.8); q('wood_dark',rope([(0,13.2,2.0),(0,13.2,4.6)],.34))
     for i in range(4): q('cream',lathe([(0,0),(.42,.05),(.48,.4),(.36,.8),(.14,.95),(.2,1.05),(0,1.05)],14,12),(3.4+i*.5,0 if i<3 else .6,5.6-.5*(i%2)),tint=(.95,.85,.7))
-    place('room/valley','Land','valley_land')
+    drape(T,fixed); place('room/valley','Land','valley_land')
     S=Hero('mill_sails',group='sails'); q=At(S,(0,0,0)); q('wood_dark',ball(.75,seg=16,rings=10)); q('brass',ball(.34,seg=12,rings=8),(0,0,.62))
     for i in range(4):
         g=i*90+17; w=At(S,(0,0,0)); R=rot(0,0,g)
@@ -210,9 +251,9 @@ def land():
         p('wood_light',(2.12,2.1,.05),(2.12,9.9,.05),0,.075); p('wood_light',(1.05,2.1,.05),(1.05,9.9,.05),0,.05)
         S.put('cream',sheet(8,20,lambda u,v,R=R:R@V(.12+1.95*u,2.4+7.3*v-.25*math.sin(u*math.pi),.12+.30*math.sin(u*math.pi)*(.75+.25*math.sin(v*math.pi*4))),R@V(0,0,1),True),tint=lambda p:.86+.24*noise3(p*1.2,i))
     place('room/valley','Mill/Sails','mill_sails')
-    B=Hero('valley_boat',group='boat'); q=At(B,(132,.3,-250),40); hull=lambda u,v:V(1.15*math.sin((v-.5)*math.pi)*math.sin(min(max(u,.0),1)*math.pi)**.55*1.0,-.35+.95*abs(v-.5)**1.6*2.2+.35*(2*u-1)**2,(u-.5)*5.8); q('wood',sheet(22,12,hull,(0,-1,0),True)); 
+    B=Hero('valley_boat',group='boat'); q=At(B,(0,.3,0)); hull=lambda u,v:V(1.15*math.sin((v-.5)*math.pi)*math.sin(min(max(u,.0),1)*math.pi)**.55*1.0,-.35+.95*abs(v-.5)**1.6*2.2+.35*(2*u-1)**2,(u-.5)*5.8); q('wood',sheet(22,12,hull,(0,-1,0),True)); 
     for v in(0,1): q('wood_light',rope([hull(u,v) for u in np.linspace(0,1,20)],.075))
-    q('wood_dark',rope([(0,-.2,.6),(0,5.4,.5)],.09)); q('cream',sheet(12,14,lambda u,v:V(.55*math.sin(u*math.pi)*math.sin(v*math.pi*.9),.9+4.1*v,.55-(.1+2.4*(1-v))*u),(1,0,0),True)); q('amber',plate([(0,0),(.9,.2),(0,.45)],.03,.005),(0,5.0,.5),(0,90,0)); q('wood',block((1.6,.1,.4)),(0,.15,-1.4)); place('room/valley','Boat','valley_boat')
+    q('wood_dark',rope([(0,-.2,.6),(0,5.4,.5)],.09)); q('cream',sheet(12,14,lambda u,v:V(.55*math.sin(u*math.pi)*math.sin(v*math.pi*.9),.9+4.1*v,.55-(.1+2.4*(1-v))*u),(1,0,0),True)); q('amber',plate([(0,0),(.9,.2),(0,.45)],.03,.005),(0,5.0,.5),(0,90,0)); q('wood',block((1.6,.1,.4)),(0,.15,-1.4)); place('room/valley','Boat','valley_boat',stay=True)
     C=Hero('valley_none',group='none'); C.put('stone_dark',ball(.05,seg=6,rings=4),(-60,17,-205)); place('room/valley','Chimneys','valley_none')
 def balloon():
     B=Hero('balloon',group='balloon'); B.reach=1.0; prof=[(0,9.3),(1.6,9.18),(3.7,8.4),(5.6,6.7),(6.9,4.2),(7.35,1.6),(6.95,-1.2),(5.75,-4.1),(4.0,-6.9),(2.35,-8.9),(1.75,-9.6)]; P=spline([(r,y,0) for r,y in prof],44); n=16; S=10
@@ -262,15 +303,12 @@ def south():
     # the land behind the tower, which used to be missing: farms, a second wood, hills, and mountains all the way around
     T=Hero('valley_south'); T.reach=.9
     for i,f in enumerate(SOUTH): field(T,*f,i+30)
-    farm(T,78,120,213,33); farm(T,-78,112,145,37); farm(T,20,172,187,40); farm(T,140,84,239,45); scarecrow(T,62,148,190); scarecrow(T,-100,120,160); rng=np.random.default_rng(12)
-    for i,(x,z) in enumerate(((50,168),(58,170),(-60,160),(-90,142),(-152,78),(160,114))): stack(T,x,z,rng.uniform(1.2,1.6),i)
-    P=curve([-46,40,-60,78,-40,112,0,140,8,170,30,210,20,270,-30,350],90); n=unit(np.gradient(P,axis=0)); T.put('road',sheet(90,3,lambda u,v:P[round(u*90)]+np.cross(n[round(u*90)],V(0,1,0))*(v-.5)*3*(1+.12*math.sin(u*60+v*4))+V(0,.16,0),(0,1,0)),tint=lambda p:.85+.25*noise3(p*.7,2))
-    P2=curve([-40,112,-62,118,-76,120],20); n2=unit(np.gradient(P2,axis=0)); T.put('road',sheet(20,3,lambda u,v:P2[round(u*20)]+np.cross(n2[round(u*20)],V(0,1,0))*(v-.5)*2.4+V(0,.17,0),(0,1,0)))
-    for x,z,r,h,s in HILLS: T.put('valley',lathe([(r*1.05,-1.2),(r*.95,.2),(r*.75,h*.22),(r*.5,h*.62),(r*.25,h*.92),(0,h)],20,40,lambda q,g,s=s:q*(1+.10*np.sin(g*2+s)+.05*np.sin(g*5+s))[:,None]*V(1,0,1)+q*V(0,1,0)),(x,0,z),tint=lambda p:.85+.25*noise3(p*.12,s)+.1*noise3(p*.5,s))
+    [farm(T,*f) for f in FARMS[2:]]; [scarecrow(T,SOUTH[k][0]+2,SOUTH[k][1]-1,a) for k,a in((0,190),(4,160))]; rng=np.random.default_rng(12); stacks(T,SOUTH,rng)
     # a standing circle on one of them, and a watch tower that nobody watches
     x,z,r,h,_=HILLS[1]
-    for i in range(9): a=i/9*TAU; T.put('stone_light',stone((1.6,4.2+1.2*rnd_(i),1.1),i+90,5,.35,1.3),(x+math.sin(a)*9,h*.93+1.2,z+math.cos(a)*9),(rng.uniform(-6,6),math.degrees(a),rng.uniform(-8,8)))
-    x,z,r,h,_=HILLS[3]; q=At(T,(x,h-.5,z)); q('stone',lathe([(3.2,0),(2.9,2),(2.6,9),(2.9,9.6),(3.1,10.4),(0,10.4)],20,24),tint=lambda p:.8+.35*noise3(p*V(1.2,2,1.2),6)); q('plum',lathe([(3.7,10.2),(2.2,12.2),(1.0,14.6),(.05,17)],18,20)); window(q,0,8.0,2.72,.8,1.2); q('amber',plate([(0,0),(1.8,.4),(0,.8)],.05,.01),(0,16.8,0)); q('wood_dark',rope([(0,16.5,0),(0,18,0)],.06))
+    for i in range(9): a=i/9*TAU; T.put('stone_light',stone((1.6,4.2+1.2*rnd_(i),1.1),i+90,5,.35,1.3),(x+math.sin(a)*9,1.2,z+math.cos(a)*9),(rng.uniform(-6,6),math.degrees(a),rng.uniform(-8,8)))
+    x,z,r,h,_=HILLS[3]; q=At(T,(x,-.5,z)); q('stone',lathe([(3.2,0),(2.9,2),(2.6,9),(2.9,9.6),(3.1,10.4),(0,10.4)],20,24),tint=lambda p:.8+.35*noise3(p*V(1.2,2,1.2),6)); q('plum',lathe([(3.7,10.2),(2.2,12.2),(1.0,14.6),(.05,17)],18,20)); window(q,0,8.0,2.72,.8,1.2); q('amber',plate([(0,0),(1.8,.4),(0,.8)],.05,.01),(0,16.8,0)); q('wood_dark',rope([(0,16.5,0),(0,18,0)],.06))
+    drape(T)
     N=Hero('mountains_south',group='mtss'); F=Hero('mountains_south_far',group='mtsf'); Sn=Hero('mountains_south_snow',group='mtsn'); rng=np.random.default_rng(77); import make_room_parts as mr
     for i in range(15): a=math.radians(112+136*i/14+rng.uniform(-3,3)); d=rng.uniform(400,500); r=rng.uniform(75,120); mr.peak(N,Sn,'mountain',math.sin(a)*d,-math.cos(a)*d,r,r*rng.uniform(1.0,1.3),i+100,r>92)
     for i in range(13): a=math.radians(108+144*i/12+rng.uniform(-4,4)); d=rng.uniform(610,700); r=rng.uniform(130,190); mr.peak(F,Sn,'mountain_far',math.sin(a)*d,-math.cos(a)*d,r,r*rng.uniform(1.05,1.35),i+200,True)

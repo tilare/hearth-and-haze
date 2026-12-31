@@ -5,7 +5,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_yax7v")
-shader_parameter/albedo = Color(0.24705882, 0.3647059, 0.34117648, 1)
+shader_parameter/albedo = Color(0.20, 0.32, 0.21, 1)
 shader_parameter/roughness = 0.9
 shader_parameter/metallic = 0.0
 shader_parameter/emission = Color(0, 0, 0, 1)

@@ -61,6 +61,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/50_self_turning_book.md` | The novelist |
 | `technical/51_club.md` | The secret club of the mice |
 | `technical/52_website.md` | The website, a public repository of its own |
+| `technical/54_valley.md` | Shape, color, shadows and water of the land outside, where roads and farms run. **Anything placed in the valley** |
 | `technical/53_dev_tools.md` | Dev tools that serve several topics, all old build steps |
 
 ## Rules that reach across everything

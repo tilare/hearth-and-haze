@@ -1,20 +1,11 @@
 # Text edits that put the land behind the tower and the birds into the scenes: nodes for the meshes of
-# make_valley.py, and two MultiMeshes of pines and trees with their places. May run again at any time.
+# make_valley.py (needs numpy: bash dev/np.sh props36/put_south.py), and two MultiMeshes of pines and trees with their places. May run again at any time.
 import os,re,math,random,sys
 D=os.path.dirname(os.path.abspath(__file__)); P=os.path.join(D,'..','..'); sys.path.insert(0,D)
 from place import clean
-src=open(os.path.join(D,'make_valley.py'),encoding='utf8').read(); SOUTH=eval(re.search(r'^SOUTH=(.*)$',src,re.M)[1]); HILLS=eval(re.search(r'^HILLS=(.*)$',src,re.M)[1])
-FARMS=[(78,120),(-78,112),(20,172),(140,84)]; ROAD=[(-46,40),(-60,78),(-40,112),(0,140),(8,170),(30,210),(20,270),(-30,350)]; RIVER=[(130,-62),(300,-20),(640,70)]
-def near(p,line): 
-    best=1e9
-    for a,b in zip(line,line[1:]):
-        d=(b[0]-a[0],b[1]-a[1]); t=max(0,min(1,((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(d[0]**2+d[1]**2))); best=min(best,math.hypot(p[0]-a[0]-d[0]*t,p[1]-a[1]-d[1]*t))
-    return best
-def clear(p,extra=0):
-    for x,z,w,d,yaw,_ in SOUTH:
-        a=math.radians(yaw); dx,dz=p[0]-x,p[1]-z; u=dx*math.cos(a)-dz*math.sin(a); v=dx*math.sin(a)+dz*math.cos(a)
-        if abs(u)<w/2+4+extra and abs(v)<d/2+4+extra: return False
-    return all(math.hypot(p[0]-x,p[1]-z)>17+extra for x,z in FARMS) and near(p,ROAD)>6+extra and near(p,RIVER)>22+extra and all(math.hypot(p[0]-h[0],p[1]-h[1])>h[2]*.62 for h in HILLS)
+import numpy as np, terrain as G; from terrain import SOUTH_FIELDS as SOUTH
+def one(f,p): return float(f(np.array([p[0]]),np.array([p[1]]))[0])
+def clear(p,extra=0): return one(G.road,p)>4.5+extra and one(G.shore,p)>4+extra and not one(lambda x,z:G.in_field(x,z,4+extra),p) and all(math.hypot(p[0]-f[0],p[1]-f[1])>17+extra for f in G.FARMS) and not any(math.hypot(p[0]-h[0],p[1]-h[1])<h[2]*.45 for h in G.HILLS)
 random.seed(8)
 def lump(x,z): return math.sin(x*.045+2*math.sin(z*.021))+math.sin(z*.052+1.7*math.sin(x*.026))
 def places(n,lo,hi,pine):
@@ -23,10 +14,7 @@ def places(n,lo,hi,pine):
         a=math.radians(random.uniform(108,252)); r=math.sqrt(random.uniform(lo*lo,hi*hi)); p=(math.sin(a)*r,-math.cos(a)*r)
         if not clear(p,0 if pine else -2): continue
         if pine and lump(*p)<random.uniform(-1.1,.1): continue
-        g=random.uniform(0,math.tau); y=0
-        for x,z,hr,hh,_ in HILLS:
-            d=math.hypot(p[0]-x,p[1]-z)/hr
-            if d<1: y=max(y,hh*max(0,1-d)**1.1*.95)
+        g=random.uniform(0,math.tau); y=one(G.height,p)-.25
         if pine: h=random.uniform(8,17)*(1+.12*lump(*p)); w=h*random.uniform(.22,.30); yy=y+h/2
         else: h=random.uniform(6,12); w=h; yy=y
         out+=[(w*math.cos(g),0,w*math.sin(g),p[0],0,h,0,yy,-w*math.sin(g),0,w*math.cos(g),p[1])]

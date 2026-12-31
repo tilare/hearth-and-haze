@@ -21,6 +21,17 @@ const GLOOM: float = 0.42
 const DAY_HOLDS_BACK: Vector2 = Vector2(0.35, 0.85)
 const OUTSIDE: Vector2 = Vector2(4.6, 7.0)
 
+## What is left of the light in the shade of the valley, by sun and by moon.
+const SUN_SHADE: Color = Color(0.36, 0.41, 0.55)
+const MOON_SHADE: Color = Color(0.42, 0.48, 0.64)
+## How strong shadows in the valley are while the sun is low.
+const LOW_SUN: float = 0.62
+## Where the outdoor fog is as thick as it gets, in meters, and the curve toward that.
+const CLEAR_FOG: Vector2 = Vector2(760.0, 0.9)
+const THICK_FOG: Vector2 = Vector2(230.0, 0.55)
+## How far the shadows of clouds drift, in meters, for each unit the clouds in the sky do.
+const CLOUD_METERS: float = 420.0
+
 @export var village_windows: ShaderMaterial
 
 var _cloud_drift: float = 0.0
@@ -35,6 +46,7 @@ var _below: bool = false
 @onready var sky: ShaderMaterial = _environment.sky.sky_material
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _moon: DirectionalLight3D = $Moon
+@onready var _land_shadow: LandShadow = $LandShadow
 @onready var _haze: FogMaterial = ($RoomHaze as FogVolume).material
 
 
@@ -69,6 +81,22 @@ func _update_lights() -> void:
 	var moon_at: Vector2 = _along(MOON_PATH)
 	_moon.light_energy = MOON_ENERGY * clear * smoothstep(0.0, 14.0, moon_at.y) * Climate.seen_look.stars
 	_aim(_moon, moon_at)
+	_shade_land(sun_at, moon_at)
+
+
+## Whichever of the two shines brighter throws the shadows in the valley.
+func _shade_land(sun_at: Vector2, moon_at: Vector2) -> void:
+	var by_sun: float = clampf(_sun.light_energy / 1.6, 0.0, 1.0)
+	var by_moon: float = clampf(_moon.light_energy / MOON_ENERGY, 0.0, 1.0)
+	var is_day: bool = by_sun >= by_moon * 0.5
+	var clouds: float = clampf(Climate.seen_air.clouds * 1.4, 0.0, 0.55) * by_sun
+	# A low sun leaves the sky as the brighter light, so its long shadows are soft.
+	by_sun *= lerpf(LOW_SUN, 1.0, smoothstep(8.0, 35.0, sun_at.y))
+	_land_shadow.cast(
+			_direction(sun_at if is_day else moon_at),
+			by_sun if is_day else by_moon * 0.8,
+			SUN_SHADE if is_day else MOON_SHADE,
+			Vector3(_cloud_drift * CLOUD_METERS, _cloud_drift * CLOUD_METERS * 0.4, clouds))
 
 
 func _aim(light: DirectionalLight3D, at: Vector2) -> void:
@@ -109,6 +137,10 @@ func _update_air() -> void:
 	_environment.ambient_light_energy = look.ambient_energy * air.ambient
 	_environment.fog_light_color = _gloomy(look.fog_color)
 	_environment.fog_density = air.fog_density
+	# In fair weather the haze only sets the mountains back; in fog it begins before the balcony.
+	var thick: float = smoothstep(0.2, 0.6, air.fog_density)
+	_environment.fog_depth_end = lerpf(CLEAR_FOG.x, THICK_FOG.x, thick)
+	_environment.fog_depth_curve = lerpf(CLEAR_FOG.y, THICK_FOG.y, thick)
 	_environment.fog_sky_affect = air.fog_on_sky
 	_haze.density = look.haze
 	# Snow by day is one large lamp already.

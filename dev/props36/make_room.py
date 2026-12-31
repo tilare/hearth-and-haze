@@ -73,11 +73,6 @@ def trees():
         rng=np.random.default_rng(sd)
         for c,r in(((0,.62,0),.34),((.20,.50,.08),.24),((-.18,.52,.10),.25),((.02,.50,-.20),.24)): T.put(mat,ball(r,(1,.92,1),10,7),(c[0]*L[0],c[1]*L[1],c[2]*L[0]),None,(L[0],L[1],L[0]),tint=lambda p:.78+.40*sm(-.3,.3,p[:,1]))
 TREE=dict(tree_a=(1,1),tree_b=(1,1),tree_c=(1,1))
-def hill():
-    # the village keeps its level ground, the rim rolls off, and the slopes are uneven
-    T=Hero('village_hill',(-45,-62.5,-190)); P=[(0,7.5),(10,7.5),(20,7.5),(27,7.48),(30,7.15),(32.5,6.2),(35.5,4.2),(39,.8),(43,-3.2),(48,-6.3),(54,-7.9)]
-    def w(q,g): r=np.hypot(q[:,0],q[:,2]); k=1+sm(28,40,r)*(.05*np.sin(g*3+1)+.035*np.sin(g*7+2)); return np.stack([q[:,0]*k,q[:,1]+sm(30,38,r)*.5*np.sin(g*5),q[:,2]*k],1)
-    T.put('valley',lathe(P[::-1],40,72,w),tint=lambda p:1+.10*wave(p,.16)+.06*wave(p,.5)); place('room/environment','Landscape/Village/Hill','village_hill',stay=True)
 caps()
-for f in [x for x in (floor,rug,mountains,trees,hill) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
+for f in [x for x in (floor,rug,mountains,trees) if not os.environ.get("WHO") or x.__name__ in os.environ["WHO"].split(",")]: f()
 finish('room')

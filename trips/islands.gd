@@ -1,12 +1,10 @@
 class_name Islands
 extends Node3D
 ## On Star Tincture the valley breaks into islands that float in space (`Trips.islands()`). The land
-## itself does that in its shaders (trips/islands.gdshaderinc); here are the ground it needs then,
-## which can break where the one large disc cannot, and the rock below.
+## itself does that in its shaders (trips/islands.gdshaderinc); here is the rock below.
 
 ## Roots of everything that may drift off.
 const LAND_GROUP: StringName = &"land"
-const DISC_GROUP: StringName = &"land_disc"
 ## So far something may be from where the engine believes it is.
 const DRIFT: float = 95.0
 
@@ -30,8 +28,6 @@ func _process(_delta: float) -> void:
 
 func _break(broken: bool) -> void:
 	visible = broken
-	for disc: Node in get_tree().get_nodes_in_group(DISC_GROUP):
-		(disc as Node3D).visible = not broken
 	if _land.is_empty():
 		for root: Node in get_tree().get_nodes_in_group(LAND_GROUP):
 			_land.assign(_land + root.find_children("*", "GeometryInstance3D", true, false))

@@ -10,6 +10,13 @@ uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
 global uniform float snow_cover;
 global uniform float wetness;
 #include "res://trips/reality.gdshaderinc"
+#include "res://room/land.gdshaderinc"
+#ifdef GROUND
+#include "res://room/ground.gdshaderinc"
+#endif
+/// Where it is on the whole land, and whether it is part of that at all.
+varying vec3 land_place;
+varying flat float on_land;
 #ifdef ALIVE
 #include "res://trips/living.gdshaderinc"
 /// Where it is without the swelling, so that patterns and moss stay with it.
@@ -124,6 +131,8 @@ varying float isle_edge;
 #endif
 
 void vertex() {
+	on_land = step(MODEL_MATRIX[3].y, LAND_BELOW);
+	land_place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 #ifdef OPEN
 	isle_here = -1.0;
 	isle_near = -1.0;
@@ -268,6 +277,9 @@ void fragment() {
 		tint *= 1.0 + mark * vec3(1.0, 0.94, 0.84);
 	}
 	ALBEDO = albedo * tint;
+#ifdef GROUND
+	ALBEDO *= ground_color(land_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, length(fwidth(land_place.xz)));
+#endif
 #ifdef EYELID
 	ALBEDO = mix(vec3(0.025, 0.010, 0.006), ALBEDO, smoothstep(0.0009, 0.0021, line) * step(abs(along), 1.0) + step(1.0, abs(along)));
 #endif
@@ -325,9 +337,15 @@ void fragment() {
 		ROUGHNESS = mix(ROUGHNESS, 0.5, wet * step(0.3, facing_up));
 		// Flat tops turn white first, then gentler slopes.
 		float snow = outside * smoothstep(1.0 - snow_cover * 0.6, 1.05 - snow_cover * 0.55, facing_up);
+#ifdef GROUND
+		snow *= ground_snow(land_place);
+#endif
 		ALBEDO = mix(ALBEDO, SNOW, snow);
 		ROUGHNESS = mix(ROUGHNESS, 0.95, snow);
 		METALLIC *= 1.0 - snow;
+	}
+	if (on_land > 0.5) {
+		ALBEDO *= land_light(land_place);
 	}
 	if (trip_cosmos + trip_geometry + trip_ripples > 0.0) {
 		vec3 place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

@@ -10,7 +10,7 @@
 
 **Chimney smoke** (`climate/chimney_smoke.gd`, `ChimneySmoke`) rises from the real mouths of the chimney pots, by request of the user; before, it hung near the houses. One MultiMesh for all, made when the game starts, moved by `climate/chimney_smoke.gdshader`: out of the pot, up while warm, then along with the wind.
 
-- `pots` in `room/valley.tscn` (16 houses, 6 farms) are written by `python dev/props36/pots.py`, which reads the numbers of the houses in `make_valley.py`: **run it after moving a house.** The test `chimneys` looks for the rim of a pot around every mouth.
+- `pots` in `room/valley.tscn` (16 houses, 6 farms) are written by `bash dev/np.sh props36/pots.py`, which reads the numbers of the houses in `make_valley.py`: **run it after moving a house.** The test `chimneys` looks for the rim of a pot around every mouth.
 - Every household has its habits: more of them have a fire in the evening and in the cold (`busy`).
 - The tower's own chimney is `Far/Smoke` in `room/tower_outside.tscn` and follows `fire_lit`.
 - Pictures: `village50 <time> [weather]` in `dev/shot50.gd`.

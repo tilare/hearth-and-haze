@@ -25,7 +25,6 @@
 [ext_resource type="Material" path="res://materials/grove_vine.tres" id="grove_vine"]
 [ext_resource type="Material" path="res://materials/grove_violet.tres" id="grove_violet"]
 [ext_resource type="Script" path="res://trips/islands.gd" id="islands"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/isle_ground.res" id="isle_ground"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/isle_keels.res" id="isle_keels"]
 [ext_resource type="Script" path="res://trips/living_room.gd" id="living"]
 [ext_resource type="Script" path="res://trips/music_notes.gd" id="notes_43"]
@@ -1368,13 +1367,6 @@ script = ExtResource("open_sky")
 
 [node name="Islands" type="Node3D" parent="." unique_id=113127256]
 script = ExtResource("islands")
-
-[node name="Ground" type="MeshInstance3D" parent="Islands" unique_id=968897310]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70, 0)
-cast_shadow = 0
-extra_cull_margin = 95.0
-gi_mode = 0
-mesh = ExtResource("isle_ground")
 
 [node name="Keels" type="MeshInstance3D" parent="Islands" unique_id=2133697968]
 unique_name_in_owner = true
