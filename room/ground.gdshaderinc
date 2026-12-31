@@ -47,7 +47,7 @@ vec3 ground_color(vec3 p, float up, float pixel) {
 	color *= 1.0 + (strokes - 0.5) * 0.30 * smoothstep(0.995, 0.93, up);
 	color *= 1.0 + (tufts - 0.5) * 0.30 + (fine - 0.5) * 0.26 + (blades - 0.5) * 0.22;
 	// Flowers stand together, white, yellow and violet.
-	float bloom = smoothstep(0.60, 0.72, trip_noise(vec3(p.xz * 0.06, 12.0))) * (1.0 - map.b) * mix(ground_dots(p.xz * 1.5), 0.14, smoothstep(0.10, 0.32, pixel));
+	float bloom = smoothstep(0.56, 0.80, trip_noise(vec3(p.xz * 0.06, 12.0))) * (1.0 - map.b) * mix(ground_dots(p.xz * 1.5), 0.10 * smoothstep(0.35, 0.65, tufts), smoothstep(0.10, 0.32, pixel));
 	float kind = trip_noise(vec3(p.xz * 0.021, 18.0));
 	vec3 petals = kind < 0.42 ? vec3(0.78, 0.74, 0.62) : (kind < 0.58 ? vec3(0.80, 0.55, 0.10) : vec3(0.42, 0.25, 0.55));
 	color = mix(color, petals, bloom * 0.80);
