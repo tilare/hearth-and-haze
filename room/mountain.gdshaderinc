@@ -52,7 +52,8 @@ vec3 mountain_lot(vec3 cell) {
 
 /// Rock as if hewn: broad planes, each leaning its own way, with edges that are a little worn. xyz is how a
 /// plane leans, w its own shade. `p` is measured in planes.
-vec4 mountain_planes(vec3 p) {
+/// `edge` is how sharp the edges between the planes are.
+vec4 mountain_planes(vec3 p, float edge) {
 	vec3 cell = floor(p - 0.5);
 	vec4 sum = vec4(0.0);
 	float all = 0.0001;
@@ -60,11 +61,42 @@ vec4 mountain_planes(vec3 p) {
 		vec3 at = cell + vec3(float(i & 1), float((i >> 1) & 1), float(i >> 2));
 		vec3 lot = mountain_lot(at);
 		vec3 off = p - at - 0.5 - (lot - 0.5) * 0.75;
-		float near = exp(-11.0 * dot(off, off));
+		float near = exp(-edge * dot(off, off));
 		sum += near * vec4(lot.yzx - 0.5, lot.z);
 		all += near;
 	}
 	return sum / all;
+}
+
+/// Rock broken into chunky blocks: pillars that lean, each split into ledges at heights of its own, so that no line
+/// runs across the mountain. First how a block leans, then: its own shade, cracks, the lit top of a ledge.
+mat3 mountain_blocks(vec3 p) {
+	vec2 q = p.xz + vec2(trip_noise(p * 0.45), trip_noise(p * 0.45 + 9.0)) * 1.8;
+	vec2 cell = floor(q);
+	float first = 9.0;
+	float second = 9.0;
+	vec3 pillar = vec3(0.0);
+	for (int i = 0; i < 9; i++) {
+		vec2 at = cell + vec2(float(i % 3) - 1.0, float(i / 3) - 1.0);
+		vec3 lot = mountain_lot(vec3(at, 4.0));
+		float far = length(q - at - 0.15 - 0.7 * lot.xy);
+		if (far < first) {
+			second = first;
+			first = far;
+			pillar = lot;
+		} else if (far < second) {
+			second = far;
+		}
+	}
+	float y = p.y * mix(0.7, 1.25, pillar.z) + pillar.x * 17.0;
+	float along = fract(y);
+	vec3 lot = mountain_lot(vec3(floor(y), pillar.xy * 91.0));
+	// Some stand wide open, others have grown together.
+	float open = 0.35 + 0.65 * smoothstep(0.35, 0.65, trip_noise(p * 0.33 + 5.0));
+	float gap = 1.0 - smoothstep(0.02, 0.16, second - first);
+	float under = 1.0 - smoothstep(0.0, 0.20, along);
+	vec3 looks = vec3(lot.y * 0.6 + pillar.y * 0.4 - 0.5, max(gap, under * 0.8) * open, smoothstep(0.66, 0.92, along) * (1.0 - gap) * open);
+	return mat3((lot - 0.5) * vec3(1.0, 0.7, 1.0), looks, vec3(0.0));
 }
 
 /// `paint` is that of the mesh, `pixel` how large a pixel is there, `keeps_snow` how much of fresh snow stays:
@@ -79,11 +111,32 @@ vec3 mountain_color(vec3 p, inout vec3 normal, vec4 paint, float pixel, out floa
 	float bare = smoothstep(0.93, 0.74, lie) * (1.0 - ice);
 	vec3 bent = p + (vec3(trip_noise(p * 0.05), trip_noise(p * 0.05 + 7.0), trip_noise(p * 0.05 + 13.0)) - 0.5) * 9.0;
 	bent.y += bent.x * 0.10 - bent.z * 0.06;
-	vec4 broad = mountain_planes(bent * vec3(0.040, 0.036, 0.040));
-	vec4 less = mix(vec4(0.0, 0.0, 0.0, 0.5), mountain_planes(bent * vec3(0.13, 0.095, 0.13) + 5.0), 1.0 - smoothstep(1.6, 3.6, pixel));
-	vec4 least = mix(vec4(0.0, 0.0, 0.0, 0.5), mountain_planes(bent * vec3(0.46, 0.36, 0.46) + 11.0), 1.0 - smoothstep(0.5, 1.1, pixel));
+	vec4 broad = mountain_planes(bent * vec3(0.040, 0.036, 0.040), 11.0);
+	vec4 less = mix(vec4(0.0, 0.0, 0.0, 0.5), mountain_planes(bent * vec3(0.13, 0.095, 0.13) + 5.0, 14.0), 1.0 - smoothstep(1.6, 3.6, pixel));
+	vec4 least = mix(vec4(0.0, 0.0, 0.0, 0.5), mountain_planes(bent * vec3(0.46, 0.36, 0.46) + 11.0, 22.0), 1.0 - smoothstep(0.5, 1.1, pixel));
 	normal = normalize(normal + (broad.xyz * 0.95 + less.xyz * 0.48 + least.xyz * 0.34) * vec3(1.0, 0.8, 1.0) * bare);
 	float hewn = ((broad.w - 0.5) * 0.9 + (less.w - 0.5) * 0.55 + (least.w - 0.5) * 0.25) * bare;
+	// Blocks of three sizes: the largest for the eye, the others for the telescope. Each is there once a pixel is
+	// small enough to show it.
+	vec2 cut = vec2(0.0);
+	vec4 block = vec4(0.0);
+	float size = 0.21;
+	for (int i = 0; i < 3; i++) {
+		float there = 1.0 - smoothstep(0.20, 0.46, pixel * size);
+		if (there <= 0.0) {
+			break;
+		}
+		vec3 at = bent * size + vec3(37.0 * float(i));
+		mat3 one = mountain_blocks(at);
+		float share = there * (0.85 - 0.22 * float(i));
+		block += vec4(one[0], one[1].x) * share;
+		cut += one[1].yz * share;
+		size *= 3.3;
+	}
+	cut = min(cut, vec2(1.0));
+	normal = normalize(normal + (block.xyz * 0.62 + vec3(0.0, cut.y * 0.30 - cut.x * 0.15, 0.0)) * bare);
+	hewn += block.w * 0.75 * bare;
+	float close = 1.0 - smoothstep(0.14, 0.32, pixel);
 	float up = normal.y;
 	float wide = trip_noise(p * 0.011 + 3.0);
 	float mid = trip_noise(p * 0.043 + 9.0);
@@ -101,6 +154,7 @@ vec3 mountain_color(vec3 p, inout vec3 normal, vec4 paint, float pixel, out floa
 	color *= 1.0 + (strokes - 0.5) * 0.22 + (beds - 0.5) * 0.22 + (fine - 0.5) * 0.16 + hewn * 0.34;
 	// What faces the sky is lighter, what hangs over is deep: the form shows even without sun.
 	color *= mix(1.0, 0.70 + 0.52 * smoothstep(-0.15, 0.95, up), bare);
+	color *= 1.0 + (0.12 * cut.y - 0.42 * cut.x) * bare;
 	float level = up;
 	up = mix(lie, up, 0.35);
 
@@ -129,13 +183,21 @@ vec3 mountain_color(vec3 p, inout vec3 normal, vec4 paint, float pixel, out floa
 	// brushstroke, blue where it is thin.
 	float lies = (high - snowline) * 0.021 + (mix(lie, level, 0.40) - 0.62) * 2.3 + (gully - 0.35) * 0.80 - crest * 0.25;
 	lies += (mid - 0.5) * 0.50 + (small - 0.5) * 0.25 + (fine - 0.5) * 0.14;
+	lies += (cut.y * 0.20 - cut.x * 0.16 + block.w * 0.22) * bare;
 	lies = min(lies, (high - snowline + 62.0) * 0.035);
-	float soft = 0.05 + 0.05 * smoothstep(0.5, 2.0, pixel);
+	float soft = mix(0.05, 0.018, close) + 0.05 * smoothstep(0.5, 2.0, pixel);
 	float snow = smoothstep(-soft, soft, lies);
 	vec3 white = old_snow * (0.90 + 0.10 * smoothstep(-0.2, 0.3, crest) + (strokes - 0.5) * 0.07);
 	white = mix(white * vec3(0.80, 0.86, 1.0), white, smoothstep(0.0, 0.35, lies));
 	color = mix(color, white, snow);
 	normal = normalize(mix(normal, vec3(normal.x, max(normal.y, lie), normal.z), snow * 0.5));
+	if (close > 0.0) {
+		// Wind has combed the snow.
+		float combed = trip_noise(vec3(p.x * 0.5 + p.y * 0.4, p.y * 2.4, p.z * 0.5) + small * 2.0) - 0.5;
+		float grain = trip_noise(p * vec3(2.2, 5.0, 2.2)) - 0.5;
+		normal = normalize(normal + vec3(combed * 0.5, grain * 0.4, combed * 0.3) * snow * close);
+		color *= 1.0 + (combed * 0.10 + grain * 0.06) * snow * close;
+	}
 
 	// Glaciers: old blue ice, white where snow stays on it, torn across the way it flows, with stones along its edge.
 	if (paint.a > 0.02) {
@@ -145,6 +207,11 @@ vec3 mountain_color(vec3 p, inout vec3 normal, vec4 paint, float pixel, out floa
 		vec3 blue = mix(vec3(0.60, 0.76, 0.88), vec3(0.86, 0.92, 0.97), smoothstep(0.30, 0.66, mid * 0.6 + small * 0.4 + (high - 175.0) * 0.004));
 		blue = mix(blue, vec3(0.20, 0.42, 0.60), gape * 0.85);
 		blue = mix(blue, vec3(0.34, 0.60, 0.76), smoothstep(0.80, 0.55, lie) * 0.65);
+		if (close > 0.0) {
+			float split = abs(trip_noise(vec3(p.x * 0.35, bow * 1.1, p.z * 0.35) + 3.0) - 0.5);
+			blue *= 1.0 - 0.42 * (1.0 - smoothstep(0.0, 0.07, split)) * close;
+			blue *= 1.0 + (trip_noise(p * vec3(1.6, 3.2, 1.6)) - 0.5) * 0.28 * close;
+		}
 		float rubble = smoothstep(0.62, 0.36, paint.a) * smoothstep(0.02, 0.30, paint.a);
 		blue = mix(blue, scree * (0.62 + 0.5 * small), rubble * 0.9);
 		blue *= 0.90 + 0.20 * fine;

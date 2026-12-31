@@ -21,6 +21,13 @@ void fragment() {
 	float fine = trip_noise(vec3(at * 5.6 + vec2(t * 3.0, -t * 2.0), t * 2.0 + 9.0));
 	float finest = trip_noise(vec3(at * 13.0 + vec2(t * 4.0, -t * 3.0), t * 3.0 + 2.0));
 	float puffs = wide * 0.46 + mid * 0.30 + fine * 0.16 + finest * 0.08;
+	// Through the telescope they have more to them, and thin out so that one sees the rock behind.
+	float close = 1.0 - smoothstep(0.0012, 0.0045, length(fwidth(at)));
+	if (close > 0.0) {
+		vec3 q = vec3(at * vec2(22.0, 26.0) + vec2(t * 5.0, -t * 3.0), t * 4.0);
+		float wisp = trip_noise(q) * 0.5 + trip_noise(q * 2.3 + 4.0) * 0.3 + trip_noise(q * 5.1 + 8.0) * 0.2;
+		puffs += ((wisp - 0.5) * 0.34 - 0.10) * close;
+	}
 	vec2 off = UV * 2.0 - 1.0;
 	// Flat below, heaped above.
 	float high = off.y < 0.0 ? off.y * 1.5 : off.y;
@@ -33,5 +40,5 @@ void fragment() {
 	// Lit from above; its belly is in its own shade.
 	float lit = smoothstep(-0.55, 0.55, off.y + (mid - 0.5) * 1.1 + (fine - 0.5) * 0.6);
 	ALBEDO = mix(shade_color, lit_color, lit);
-	ALPHA = a * 0.86 * (1.0 - trip_islands);
+	ALPHA = a * mix(0.86, 0.50, close) * (1.0 - trip_islands);
 }
