@@ -10,7 +10,7 @@ const WAITING: Vector3 = Vector3(-0.36, -0.62, -0.22)
 ## How far the hand is raised halfway from one place to the next.
 const ARC: float = 0.075
 ## One bends down to a cat, so the shoulder comes along this far.
-const LEANS_IN: float = 0.45
+const LEANS_IN: float = 0.60
 ## The hand turns this far inward at the wrist.
 const WRIST_BEND: float = 0.22
 ## How much it stays level instead of following a slope.

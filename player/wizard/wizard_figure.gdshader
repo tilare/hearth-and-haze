@@ -27,6 +27,11 @@ uniform vec4 folded[12];
 uniform float lap = 0.0;
 /// Sitting with folded legs, the robe doubles back below itself behind the knees. How far that part is let into the floor.
 uniform float tucks = 0.0;
+/// The skin of the hands before the player's eyes, made by dev/hands/skin.py: slope (red, green) and roughness, and
+/// what the color is multiplied by, 1 at .5. Only for what says with UV2.y that it has one.
+uniform sampler2D skin : hint_default_black, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D skin_tint : hint_default_black, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float skin_depth : hint_range(0.0, 2.0) = 1.0;
 #include "res://trips/reality.gdshaderinc"
 #include "res://player/wizard/wizard_arriving.gdshaderinc"
 
@@ -62,6 +67,8 @@ varying flat vec4 made_of;
 varying flat vec2 share;
 /// At rest: to his left, ahead plus 1, height (Blender turned them around).
 varying vec3 own_place;
+varying flat float has_skin;
+varying vec2 skin_place;
 
 /// Height of the folded legs at a place seen from above, falling off softly beside them.
 float legs_below(vec2 place) {
@@ -90,6 +97,8 @@ void vertex() {
 	made_of = nature[id];
 	share = shares[id];
 	own_place = vec3(UV, UV2.x);
+	has_skin = step(1.5, UV2.y);
+	skin_place = CUSTOM0.xy;
 	if (made_of.w < 0.0) {
 		// All of it in one point below the robe, so nothing is drawn.
 		VERTEX = vec3(0.0, 0.8, 0.0);
@@ -151,6 +160,21 @@ void vertex() {
 	}
 }
 
+/// A slope from a picture, turned onto a surface without tangents: they follow from how place and picture change over the screen.
+vec3 on_surface(vec3 normal, vec3 place, vec2 uv, vec2 slope) {
+	vec3 a = dFdx(place);
+	vec3 b = dFdy(place);
+	vec2 ua = dFdx(uv);
+	vec2 ub = dFdy(uv);
+	vec3 across = cross(b, normal);
+	vec3 along = cross(normal, a);
+	float side = sign(dot(a, across));
+	vec3 t = (across * ua.x + along * ub.x) * side;
+	vec3 u = (across * ua.y + along * ub.y) * side;
+	float size = inversesqrt(max(max(dot(t, t), dot(u, u)), 1e-20));
+	return normalize(normal * sqrt(max(1.0 - dot(slope, slope), 0.05)) + (t * slope.x + u * slope.y) * size);
+}
+
 void fragment() {
 	vec3 paint = max(COLOR.rgb, vec3(0.0)) * 2.0;
 	float near = 1.0 - smoothstep(MARKS_END * 0.4, MARKS_END, length(VERTEX));
@@ -162,6 +186,12 @@ void fragment() {
 	}
 	ALBEDO = dye * paint * (1.0 + mark * vec3(1.0, 0.94, 0.84));
 	ROUGHNESS = clamp(made_of.x - mark * 0.4, 0.05, 1.0);
+	if (has_skin > 0.5) {
+		vec3 fine = texture(skin, skin_place).rgb;
+		ALBEDO *= texture(skin_tint, skin_place).rgb * 2.0;
+		ROUGHNESS = clamp(made_of.x + (fine.b - 0.6) * 1.4, 0.05, 1.0);
+		NORMAL = on_surface(NORMAL, VERTEX, skin_place, (fine.rg * 2.0 - 1.0) * skin_depth);
+	}
 	METALLIC = made_of.y;
 	SPECULAR = 0.35;
 	// Light gets caught in the nap of cloth seen from the side.

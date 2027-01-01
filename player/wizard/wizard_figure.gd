@@ -5,6 +5,9 @@ extends Node3D
 
 const CLOTH: Shader = preload("res://player/wizard/wizard_figure.gdshader")
 const EYE: Shader = preload("res://player/wizard/wizard_eye.gdshader")
+## For the hands before the player's eyes.
+const SKIN: Texture2D = preload("res://player/wizard/skin.png")
+const SKIN_TINT: Texture2D = preload("res://player/wizard/tint.png")
 ## From the floor to the eyes.
 const EYE_HEIGHT: float = 1.6
 ## The colors of the outfit, in the order of IDS in make.py: color, roughness, metal, sheen of
@@ -251,6 +254,8 @@ static func new_cloth() -> ShaderMaterial:
 static func own_cloth() -> ShaderMaterial:
 	if not _own:
 		_own = new_cloth()
+		_own.set_shader_parameter("skin", SKIN)
+		_own.set_shader_parameter("skin_tint", SKIN_TINT)
 	return _own
 
 

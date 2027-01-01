@@ -322,7 +322,15 @@ func t_slim() -> void:
 	for w in ["Window","Window2"]: ok(main.get_node("TowerRoom/"+w).find_children("*","MeshInstance3D",true,false).any(func(m): return m.cast_shadow == 1 and m.layers & (1<<10) != 0), "%s still throws its cross" % w)
 	var small = main.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.is_visible_in_tree() and m.mesh and m.cast_shadow == 1 and (m.get_aabb().size*m.global_basis.get_scale()).length() < .15 and not m.layers & (1<<5)); ok(small.size() < 40, "%d small things throw shadows" % small.size())
 	# clothes that are not worn are never drawn
-	var in_closet := func(m) -> bool: return not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
+	# the arms before the eyes are drawn one or two at a time, whatever is held, so they are measured one by one
+	var own := {}
+	for arm in get_nodes_in_group("own_arms").filter(func(q): return "forearm" in q):
+		var n := 0
+		for m in arm.find_children("*","MeshInstance3D",true,false):
+			own[m] = true
+			if m.visible: for i in m.mesh.get_surface_count(): n += m.mesh.surface_get_array_index_len(i)/3
+		if arm.grip: ok(n < 22000, "%d triangles in the arm of %s" % [n, arm.get_parent().name])
+	var in_closet := func(m) -> bool: return own.has(m) or not m.visible and ["Robe_","Legs_","Boots_","Trinket_","Sleeve_"].any(func(q): return str(m.name).begins_with(q))
 	var tris := 0; for m in main.find_children("*","MeshInstance3D",true,false):
 		# hidden, and measured apart, until somebody small goes there: the club and what leads to it; or until Star Tincture, or somebody looks into the jar
 		if m.mesh and not "Jar/Things" in str(m.get_path()) and not "StarWhale" in str(m.get_path()) and not "/Islands" in str(m.get_path()) and not _of_forest(m) and not "Railway/Below" in str(m.get_path()) and not "MouseClub" in str(m.get_path()) and not "SmallDoor" in str(m.get_path()) and not in_closet.call(m): for i in m.mesh.get_surface_count(): tris += (m.mesh.surface_get_array_index_len(i) if m.mesh is ArrayMesh else 0)/3

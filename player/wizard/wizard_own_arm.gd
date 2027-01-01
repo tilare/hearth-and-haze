@@ -31,12 +31,12 @@ const AFTER_ANOTHER: float = 0.08
 ## Wrist, and the lengths from there to the elbow and on to the shoulder, as in dev/hands/arm.py.
 ## They never change: an arm that is too short leans in with its shoulder, and then lets go.
 const WHOLE_WRIST: Vector3 = Vector3(0.0, 0.0, 0.016)
-const FOREARM: float = 0.350
-const UPPER_ARM: float = 0.385
+const FOREARM: float = 0.265
+const UPPER_ARM: float = 0.300
 ## As seen from the eyes, for a right arm. Nobody sees it.
 const SHOULDER: Vector3 = Vector3(0.20, -0.30, 0.08)
 const ELBOW_HANGS: Vector3 = Vector3(0.45, -1.0, 0.15)
-const LEANS_IN: float = 0.16
+const LEANS_IN: float = 0.27
 
 const FINGERS: PackedStringArray = ["index", "middle", "ring", "thumb"]
 ## Only the player sees it.

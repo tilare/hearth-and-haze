@@ -846,11 +846,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 | File | Contents |
 |---|---|
-| `joint.tres` | place: Transform3D(0.7542467, 0.6478571, -0.106329456, -0.6452283, 0.7014763, -0.30265516, -0.12141468, 0.29688942, 0.94712496, 0.009769348, -0.066472545, 0.047403097 |
+| `joint.tres` | place: Transform3D(0.9927114, 0.09561747, 0.07265949, -0.10150213, 0.99145526, 0.08176284, -0.06415415, -0.08859222, 0.99396175, 0.06321308, -0.03519422, 0.06796226 |
 | `pet.tres` | place: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01638, 0, 0.05148 |
 | `pipe.tres` | place: Transform3D(0.9622829, 0.10788129, -0.24976403, -0.13270167, 0.9874712, -0.08496928, 0.23742115, 0.11490929, 0.96456397, 0.026294202, -0.014279224, 0.04821241 |
-| `tankard.tres` | place: Transform3D(0.7677199, -0.63244367, -0.10285768, 0.62322444, 0.7743179, -0.10946281, 0.14891754, 0.019946367, 0.98869187, 0.016118161, 0.0029451922, 0.04822492 |
-| `wand.tres` | place: Transform3D(0.55776215, -0.7505465, -0.35449603, 0.6207066, 0.6606359, -0.42216107, 0.5510551, 0.015409708, 0.83435106, -0.00034865248, 0.014400417, 0.037615657 |
+| `tankard.tres` | place: Transform3D(0.98494697, 0.04746525, -0.16608852, -0.10272382, 0.9339457, -0.3422871, 0.13888589, 0.35425055, 0.9248301, 0.013473131, -0.017507114, 0.042607717 |
+| `wand.tres` | place: Transform3D(0.6885383, -0.43875965, -0.5774854, 0.48039767, 0.87238085, -0.09007916, 0.5433198, -0.2154226, 0.8114388, -0.001975494, 0.024375796, 0.031564914 |
 
 ### `props/club/tracks/` (10)
 
@@ -1641,7 +1641,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `close: float = 0.0`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `grip: HandGrip`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
 - Methods: `dress() -> void`, `reach_from(eyes: Transform3D, leans: float, share: float = 1.0) -> void`, `arrange() -> void`, `closed() -> float`, `held_at() -> Vector3`, `finger_turns(amount: float) -> Array[Quaternion]`, `is_reaching() -> bool`, `wrist() -> Vector3`, `strain() -> float`
 - State: `forearm: Vector3`, `stretch: float`
-- Tuning: `PER_DIGIT = 5`, `AFTER_ANOTHER = 0.08`, `FOREARM = 0.350`, `UPPER_ARM = 0.385`, `LEANS_IN = 0.16`, `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
+- Tuning: `PER_DIGIT = 5`, `AFTER_ANOTHER = 0.08`, `FOREARM = 0.265`, `UPPER_ARM = 0.300`, `LEANS_IN = 0.27`, `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
 
 **`wizard_seats.gd`** WizardSeats: Puts the slim wizard onto the seats of the tower as they really are: where the cushion ends, what is behind the back, how a hammock sags. The table is measured by dev/seats58.gd; run it after changing a seat.
 - Methods: `outline_of(seat: Seat) -> Array`, `height(outline: Array, ahead: float) -> float`, `floor_before(seat: Seat, size: float) -> float`, `place(seat: Seat, figure: Node3D, motion: WizardMotion, floor_y: float) -> void`, `where(seat: Seat, motion: WizardMotion, floor_y: float, size: float = 1.0, lost: bool = false) -> Transform3D`
@@ -1912,7 +1912,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`petting_hand.gd`** PettingHand < Node3D: The wizard's left hand and arm, for stroking things. Palm down, fingers along -Z, the origin where the palm touches. The arm bends at its elbow and keeps its length: the shoulder leans in for whatever is further away.
 - Methods: `depart(camera: Transform3D) -> void`, `rest_on(point: Vector3, normal: Vector3, camera: Transform3D) -> void`, `reach_for(along: float, point: Vector3, normal: Vector3, camera: Transform3D) -> void`, `withdraw(along: float, camera: Transform3D) -> void`
-- Tuning: `ARC = 0.075`, `LEANS_IN = 0.45`, `WRIST_BEND = 0.22`, `LEVELNESS = 0.3`
+- Tuning: `ARC = 0.075`, `LEANS_IN = 0.60`, `WRIST_BEND = 0.22`, `LEVELNESS = 0.3`
 
 **`pipe_stand.gd`** PipeStand < Node3D: The long pipe and its jars. Each jar packs the pipe with another smoke color.
 - Exports: `weeds: Array[PipeweedData] = []`
@@ -2475,7 +2475,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `player/buzz.gdshader` | Soft focus toward the edges, a warm tint and a gentle bloom. | screen, amount, haze |
 | `player/tea_mood.gdshader` | A breath of color around the edges of the view. It only filters light, so dark places stay dark. | tint, amount |
 | `player/wizard/wizard_eye.gdshader` | A big wet eye. UV holds the direction from the middle of the pupil; its length is the angle, 1 on the far side. | white, iris, iris_reach, pupil_reach, red, toad, glow, stars, wide |
-| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad, folded, lap, tucks |
+| `player/wizard/wizard_figure.gdshader` | The wizard and everything worn, in one go: COLOR.a says which color of the outfit a place has, COLOR.rgb how light it is there (.5 leaves the color as it is). UV and UV2.x are the place at rest, in meters, so the grain stays on the cloth when it moves. Made by dev/wizard56/make.py, where IDS names the colors. | colors, nature, marks, tucked, shares, toad, folded, lap, tucks, skin, skin_tint, skin_depth |
 | `props/aquarium_glass.gdshader` | A globe of glass with water in it. What is inside is seen through the water, a little bent and a little greener. Above the waterline one looks down on the surface. | open_above |
 | `props/aquarium_surface.gdshader` | The water of the aquarium as seen through the opening at the top, where no glass is in front of it. |  |
 | `props/arch_ward.gdshader` | A film like that of a soap bubble, stretched across the balcony arch. Straight on it is nearly nothing; from the side it shows its colors, and wherever it is touched it lights up. Positions are in meters, from the middle of the sill. | spread, burst, origin, traced, rim, touches, visitor, rain, edge_color |

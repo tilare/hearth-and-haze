@@ -18,6 +18,11 @@ const SPELLS: Array[StringName] = [SPARK, GUST, WARD, POKE, EMBER, PINCH]
 const PUPPET_DB: float = -5.0
 
 const HIDDEN: Array = [Vector3(0.36, -0.62, -0.26), Vector3(-30.0, 12.0, 0.0)]
+## All movements are tilted by this, up and to the left: a wand goes on where the forearm points, or the wrist
+## has to bend. Degrees, and meters that keep the tip in view. The same in dev/hands/fit.py.
+const TILT: Vector3 = Vector3(24.0, 12.0, 0.0)
+const LOWERED: Vector3 = Vector3(0.02, -0.055, 0.03)
+
 ## Out, back over the shoulder, a flick.
 const SPARK_POSES: Array[Array] = [
 	[0.36, Vector3(0.20, -0.20, -0.44), Vector3(10.0, 16.0, -4.0)],
@@ -273,7 +278,7 @@ func _pose() -> void:
 		var over: Vector2 = Vector2(cos(angle), sin(angle)) * drawn
 		turn += Vector3(over.y * TRACE_SWING.y, -over.x * TRACE_SWING.x, 0.0)
 		place += Vector3(over.x * TRACE_REACH.x, over.y * TRACE_REACH.y, 0.0)
-	_grip.transform = Transform3D(Basis.from_euler(turn), place)
+	_grip.transform = Transform3D(Basis.from_euler(turn + TILT * (PI / 180.0)), place + LOWERED)
 
 
 ## Slow, quick, slow, like the tween of the seam.

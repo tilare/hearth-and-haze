@@ -11,7 +11,7 @@ func t_reach() -> void:
 			var K: Skeleton3D = a._skeleton; var l2: float = K.get_bone_global_pose(K.find_bone("forearm")).origin.distance_to(K.get_bone_global_pose(K.find_bone("upper")).origin); longest = maxf(longest, l2); shortest = minf(shortest, l2)
 			reached = reached or a.is_reaching(); if i > 0: away = maxf(away, a.wrist().distance_to(pl._camera.global_position))
 	# the joint comes from across the room: the hand goes out for it, on an arm that keeps its length
-	ok(reached and longest-shortest < .001 and absf(longest-.35) < .001, "it reaches out and never stretches (%.3f to %.3f)" % [shortest, longest]); ok(away < 1.1, "the hand stays within reach of the eyes (%.2f)" % away); await secs(.8); ok(j.held and absf(j.left-.7) < .02, "in the hand"); var P = J.get_node("JointHome")
+	ok(reached and longest-shortest < .001 and absf(longest-.265) < .001, "it reaches out and never stretches (%.3f to %.3f)" % [shortest, longest]); ok(away < 1.1, "the hand stays within reach of the eyes (%.2f)" % away); await secs(.8); ok(j.held and absf(j.left-.7) < .02, "in the hand"); var P = J.get_node("JointHome")
 	j.give(); await secs(.2); ok(j.held and not j.get_node("Paper").visible, "passed on, the hand is still out"); ok(j.get_node("Hand").visible, "and empty"); await secs(2.0); ok(hn.state == 0 and not P.is_away() and not j.visible and j.get_node("Paper").visible, "nothing left behind")
 	# nor does the arm of the wizard whom others see follow something across the room
 	var R = pl.get_node("Reflection"); var S: Skeleton3D = R.figure().skeleton; var W = R.motion().held; N("Mirror").set_process(false); R.watched = true; E.item_requested.emit(P); await secs(2.0)
