@@ -11,9 +11,10 @@
 - **Use:** E on the board leans in, from the cushion or, to watch, from anywhere beside it. The one `LeanIn` is put in its place just before (`_refuse()`). The mouse moves a square of light, a click lifts, another sets down; a pawn that arrives waits for the wheel and a click. Holding the click on one's own king for `GIVE_UP_SECONDS` gives up (ring around the key in the hint: `LeanIn.ringed`), also while the other one is away, and the king lies down.
 - **Light on the squares:** `props/chess/board_light.gdshader` on one quad (`%Light`): pointer and possible squares (only one's own), the last move in amber, a king in check.
 - **Pieces** are found by their names (`WhiteRook2` begins on h1); the meta `square` says where each stands, "" when taken. The taken ones stand in two trays on the sides (`TRAY`; model `chess_tray` in `dev/props36/make_chess.py`, group `chess`), which are level with the table so that no robe comes through them. Only `Bump.rest_at()` may turn a piece, or the next bump turns it back.
+- **Table and pieces** are models of `dev/props36/make_chessmen.py` (group `chessmen`): one table, twelve pieces for 32 nodes. The heights are those of the old pieces and the top of the board stays at .292, since light, trays and hands rely on them. White's king bears a sun, Black's a crescent.
 - **Characters** comment (moments `chess_*`, see `codex/codex.gd`). `LeanIn.hears` lets them speak to whoever leans in: the line takes the place of the text for a moment (`Hud._overhear()`). State `chess`.
 - Sounds: job `chess` in `dev/audio.js`. Tests: `chess` in `dev/pair.sh` (a whole match with a late watcher), `chessrules`, `board`, `chess` in `dev/test12.gd`. Pictures with `SHOT=shot71`: `old71 <time>`, `lean71 <time> [text size]`, `black71 <time>`, `two71 <time>`, `against71 <time>` with somebody opposite in every robe. `dev/chess71.py` and `dev/words71.py` ran once.
 
 ## Tools
 
-- Chess (25 in `TECHNICAL.md`): `bash dev/pair.sh chess`, `bash dev/some.sh test15 chessrules`, model `bash dev/made36.sh chess`, pictures with `SHOT=shot71`
+- Chess (25 in `TECHNICAL.md`): `bash dev/pair.sh chess`, `bash dev/some.sh test15 chessrules`, models `bash dev/made36.sh chess chessmen`, pictures with `SHOT=shot71`

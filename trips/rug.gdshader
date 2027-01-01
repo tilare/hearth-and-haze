@@ -6,8 +6,8 @@ shader_type spatial;
 #include "res://trips/living.gdshaderinc"
 
 const float RUG_RADIUS = 2.0;
-/// Size of a tuft. They stand in rings around the middle.
-const float TUFT = 0.0085;
+/// Size of a tuft. They stand in rings around the middle. The tapestry is woven finer.
+uniform float tuft = 0.0085;
 /// Figures are lifted this much further out of the weave while it is water, so that no wave comes through them.
 const float LIFTED = 2.0;
 /// Brighter toward the edge of what one sees, as the ends of wool catch the light.
@@ -71,13 +71,13 @@ void fragment() {
 	float reach = length(p);
 	// Wool: round tufts, each a little different, fading where they would only shimmer.
 	float pixel = max(length(dFdx(p)), length(dFdy(p)));
-	float near = (1.0 - smoothstep(TUFT * 0.22, TUFT * 0.55, pixel)) * (1.0 - flows);
+	float near = (1.0 - smoothstep(tuft * 0.22, tuft * 0.55, pixel)) * (1.0 - flows);
 	float wool = 1.0;
 	if (near > 0.0) {
-		float rows = straight ? p.y / TUFT + 500.0 : reach / TUFT;
+		float rows = straight ? p.y / tuft + 500.0 : reach / tuft;
 		float row = floor(rows);
 		float many = straight ? 4096.0 : max(floor(TAU * (row + 0.5)), 3.0);
-		float along = straight ? p.x / TUFT + 500.0 : (atan(p.x, p.y) / TAU + 0.5) * many;
+		float along = straight ? p.x / tuft + 500.0 : (atan(p.x, p.y) / TAU + 0.5) * many;
 		along += row * 0.37;
 		float which = mod(floor(along), many);
 		vec3 lot = fract(trip_hash(vec3(row, which, 1.0)) * vec3(1.0, 37.0, 71.0));

@@ -28,6 +28,10 @@
 
 The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under it is invisible (`layers = 0`) and only there to be walked on.
 
+**The sky tapestry** (`Tapestry` in `room/furnishings.tscn`, `dev/props36/make_tapestry.py`, group `tapestry`, material `materials/tapestry.tres`): woven like the rug, with its shader and its way of painting, but finer (`tuft`). Sun and moon are those of the sky of today. The wool is brightened (`GAIN`), since its corner is dark. Two meshes: pole, and wool as its child.
+
+**The floating candles** (`FloatingCandles`, `room/floating_candle.gd`, `dev/props36/make_candles.py`, group `candles`): nine models, each burnt down in its own way, in `Part`; the flame `Part3` hangs .015 above the wax. Their dishes are seen from below, so that is the finished side.
+
 **The rug** (`Decor/Rug`, `dev/props36/make_rug.py`, group `rug`, material `trips/rug.gdshader`), new by request of the user: a tufted night sky around a sun, with moons, comets, clouds along the horizon, a wreath of leaves, blossoms and berries, a rim of half moons and a fringe. The golden petals around the middle were on the old one, too.
 - Every figure is a pad of wool of its own on the ground weave (`pad()`, `line()`, `band()`, `twist()`), so outlines stay sharp even for the tiny. The paint of its mesh is the color itself **as a square root**, since dark wool needs the finer steps; only `trips/rug.gdshader` reads it that way, so no other material fits this mesh.
 - The shader draws the tufts, in rings around the middle, and does what trips do: water on Prism Tabs (the figures are lifted a little further, `LIFTED`, or waves of the ground would come through them), moss from the rim on Wisecaps, which leaves the sun free.

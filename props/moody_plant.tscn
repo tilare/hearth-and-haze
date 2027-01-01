@@ -1,33 +1,19 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_pot.res" id="made_plant_pot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_saucer.res" id="made_plant_saucer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_soil.res" id="made_plant_soil"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_stalk.res" id="made_plant_stalk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_petal_0.res" id="made_plant_petal_0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_petal_1.res" id="made_plant_petal_1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_heart.res" id="made_plant_heart"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_cup.res" id="made_plant_cup"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/plant_leaf.res" id="made_plant_leaf"]
 [ext_resource type="Material" path="res://materials/plant_leaf.tres" id="plant_leaf"]
 [ext_resource type="Material" path="res://materials/plant_leaf_light.tres" id="plant_leaf_light"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__moody_plant/031.res" id="round_031"]
 [ext_resource type="Script" path="res://props/moody_plant.gd" id="1_erjwq"]
-[ext_resource type="Material" path="res://materials/clay.tres" id="2_xmhvn"]
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="3_6vxr5"]
-[ext_resource type="Material" path="res://materials/leaf.tres" id="5_78tkj"]
 [ext_resource type="Material" path="res://materials/lilac.tres" id="6_nq57d"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="7_ldpi3"]
 [ext_resource type="PackedScene" path="res://trips/trip_hum.tscn" id="8_me256"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="9_j6est"]
 [ext_resource type="Script" path="res://interaction/waterable.gd" id="10_12o2q"]
@@ -95,25 +81,18 @@ script = ExtResource("1_erjwq")
 [node name="Visual" type="Node3D" parent="." unique_id=234971913]
 
 [node name="Pot" type="MeshInstance3D" parent="Visual" unique_id=803403293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
-material_override = ExtResource("2_xmhvn")
-mesh = ExtResource("round_000")
-
-[node name="Rim" type="MeshInstance3D" parent="Visual" unique_id=1885502583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
-material_override = ExtResource("2_xmhvn")
-mesh = ExtResource("round_001")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_plant_pot")
 
 [node name="Saucer" type="MeshInstance3D" parent="Visual" unique_id=1745215572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
-material_override = ExtResource("2_xmhvn")
-mesh = ExtResource("round_002")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_plant_saucer")
 
 [node name="Soil" type="MeshInstance3D" parent="Visual" unique_id=202591756]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.422, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.418, 0)
 material_override = ExtResource("3_6vxr5")
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_plant_soil")
 
 [node name="Crown" type="Node3D" parent="Visual" unique_id=1725700127]
 unique_name_in_owner = true
@@ -268,8 +247,7 @@ mesh = ExtResource("made_plant_leaf")
 unique_name_in_owner = true
 
 [node name="Stalk" type="MeshInstance3D" parent="Visual/Crown/Stem" unique_id=1669492074]
-material_override = ExtResource("5_78tkj")
-mesh = ExtResource("round_017")
+mesh = ExtResource("made_plant_stalk")
 
 [node name="Flower" type="Node3D" parent="Visual/Crown/Stem" unique_id=702744821]
 unique_name_in_owner = true
@@ -285,7 +263,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal/Blade" unique_id=1971688060]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_018")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal2" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=2085227695]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0.004, 0)
@@ -295,7 +273,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal2/Blade" unique_id=422577392]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_019")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Petal3" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=321516869]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 0, 0, 0)
@@ -305,7 +283,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal3/Blade" unique_id=817214403]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_020")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal4" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=1391730314]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.004, 0)
@@ -315,7 +293,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal4/Blade" unique_id=847945860]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Petal5" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=2112535947]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0, 0, 0)
@@ -325,7 +303,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal5/Blade" unique_id=1092869540]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_022")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal6" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=1549906155]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 0, 0.004, 0)
@@ -335,7 +313,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal6/Blade" unique_id=1615357206]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_023")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Petal7" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=1359645201]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -345,7 +323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal7/Blade" unique_id=173534867]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_024")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal8" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=212642915]
 transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, 0, 0.004, 0)
@@ -355,7 +333,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal8/Blade" unique_id=804257906]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_025")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Petal9" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=997659748]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, 0, 0, 0)
@@ -365,7 +343,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal9/Blade" unique_id=641337907]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_026")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal10" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=1394789853]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0.004, 0)
@@ -375,7 +353,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal10/Blade" unique_id=407423774]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_027")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Petal11" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=12989381]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, 0, 0, 0)
@@ -385,7 +363,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal11/Blade" unique_id=639678625]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_028")
+mesh = ExtResource("made_plant_petal_0")
 
 [node name="Petal12" type="Node3D" parent="Visual/Crown/Stem/Flower/Petals" unique_id=1715776858]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 0, 0.004, 0)
@@ -395,17 +373,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
 
 [node name="Surface" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower/Petals/Petal12/Blade" unique_id=1714665166]
 material_override = ExtResource("6_nq57d")
-mesh = ExtResource("round_029")
+mesh = ExtResource("made_plant_petal_1")
 
 [node name="Heart" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower" unique_id=1982998843]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.018, 0)
-material_override = ExtResource("7_ldpi3")
-mesh = ExtResource("round_030")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+mesh = ExtResource("made_plant_heart")
 
 [node name="Cup" type="MeshInstance3D" parent="Visual/Crown/Stem/Flower" unique_id=1631876452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008, 0)
-material_override = ExtResource("5_78tkj")
-mesh = ExtResource("round_031")
+mesh = ExtResource("made_plant_cup")
 
 [node name="FlowerGlow" type="OmniLight3D" parent="Visual/Crown/Stem/Flower" unique_id=2033198328]
 unique_name_in_owner = true

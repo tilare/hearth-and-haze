@@ -1,38 +1,21 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_table.res" id="made_chess_table"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_rook.res" id="made_chess_black_rook"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_bishop.res" id="made_chess_black_bishop"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_king.res" id="made_chess_black_king"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_pawn.res" id="made_chess_black_pawn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_bishop.res" id="made_chess_white_bishop"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_knight.res" id="made_chess_white_knight"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_knight.res" id="made_chess_black_knight"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_pawn.res" id="made_chess_white_pawn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_king.res" id="made_chess_white_king"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_black_queen.res" id="made_chess_black_queen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_queen.res" id="made_chess_white_queen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_white_rook.res" id="made_chess_white_rook"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/chess_tray.res" id="made_chess_tray"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_lilac.res" id="made_cushion_lilac"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cushion_amber.res" id="made_cushion_amber"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/004.res" id="round_004"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/005.res" id="round_005"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/006.res" id="round_006"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/007.res" id="round_007"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/008.res" id="round_008"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/009.res" id="round_009"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/011.res" id="round_011"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/012.res" id="round_012"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/013.res" id="round_013"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/017.res" id="round_017"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/023.res" id="round_023"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__chessboard/029.res" id="round_029"]
 [ext_resource type="Script" path="res://props/chessboard.gd" id="1_jm88j"]
 [ext_resource type="Script" path="res://interaction/interactable.gd" id="10_62i8w"]
 [ext_resource type="Script" path="res://interaction/seat.gd" id="seat_43"]
@@ -68,7 +51,7 @@ script = ExtResource("1_jm88j")
 [node name="Visual" type="Node3D" parent="." unique_id=1585139405]
 
 [node name="Table" type="MeshInstance3D" parent="Visual" unique_id=625075784]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_chess_table")
 
 [node name="Pieces" type="Node3D" parent="Visual" unique_id=1320682254]
 unique_name_in_owner = true
@@ -76,163 +59,163 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.292, 0)
 
 [node name="BlackRook1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1123696511]
 transform = Transform3D(0.99927646, 0, -0.038032882, 0, 1, 0, 0.038032882, 0, 0.99927646, -0.16152081, 0, -0.16469204)
-mesh = ExtResource("round_001")
 metadata/square = "a8"
+mesh = ExtResource("made_chess_black_rook")
 
 [node name="BlackBishop1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=255886679]
 transform = Transform3D(0.9989075, 0, 0.04673164, 0, 1, 0, -0.04673164, 0, 0.9989075, -0.071637064, 0, -0.16380014)
-mesh = ExtResource("round_002")
 metadata/square = "c8"
+mesh = ExtResource("made_chess_black_bishop")
 
 [node name="BlackKing1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=86814900]
 transform = Transform3D(0.99669105, 0, -0.08128313, 0, 1, 0, 0.08128313, 0, 0.99669105, -0.024725962, 0, -0.16203278)
-mesh = ExtResource("round_003")
 metadata/square = "d8"
+mesh = ExtResource("made_chess_black_king")
 
 [node name="BlackRook2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=762096752]
 transform = Transform3D(0.98660403, 0, -0.1631334, 0, 1, 0, 0.1631334, 0, 0.98660403, 0.16556051, 0, -0.16463591)
-mesh = ExtResource("round_004")
 metadata/square = "h8"
+mesh = ExtResource("made_chess_black_rook")
 
 [node name="BlackPawn1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1725040267]
 transform = Transform3D(0.9939287, 0, 0.11002656, 0, 1, 0, -0.11002656, 0, 0.9939287, -0.1643736, 0, -0.11955137)
-mesh = ExtResource("round_005")
 metadata/square = "a7"
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="BlackPawn2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1441457060]
 transform = Transform3D(0.9994997, 0, -0.031628218, 0, 1, 0, 0.031628218, 0, 0.9994997, -0.021593388, 0, -0.118950054)
-mesh = ExtResource("round_006")
 metadata/square = "d7"
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="WhiteBishop1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1572145683]
 transform = Transform3D(-0.9886777, 0, 0.15005481, 0, 1, 0, -0.15005481, 0, -0.9886777, 0.02569012, 0, -0.11761594)
-mesh = ExtResource("round_007")
 metadata/square = "e7"
+mesh = ExtResource("made_chess_white_bishop")
 
 [node name="BlackPawn3" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1393164039]
 transform = Transform3D(0.9928154, 0, 0.11965626, 0, 1, 0, -0.11965626, 0, 0.9928154, 0.06751815, 0, -0.11827899)
-mesh = ExtResource("round_008")
 metadata/square = "f7"
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="WhiteKnight1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1638684658]
 transform = Transform3D(-0.983087, 0, -0.18313916, 0, 1, 0, 0.18313916, 0, -0.983087, 0.11971123, 0, -0.12013438)
-mesh = ExtResource("round_009")
 metadata/square = "g7"
+mesh = ExtResource("made_chess_white_knight")
 
 [node name="BlackPawn4" type="MeshInstance3D" parent="Visual/Pieces" unique_id=453960894]
 transform = Transform3D(0.99336165, 0, -0.115033194, 0, 1, 0, 0.115033194, 0, 0.99336165, 0.16218068, 0, -0.11526355)
-mesh = ExtResource("round_010")
 metadata/square = "h7"
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="BlackKnight1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1878746367]
 transform = Transform3D(0.9958418, 0, 0.0910992, 0, 1, 0, -0.0910992, 0, 0.9958418, -0.16264024, 0, -0.07000403)
-mesh = ExtResource("round_011")
 metadata/square = "a6"
+mesh = ExtResource("made_chess_black_knight")
 
 [node name="BlackKnight2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1199736449]
 transform = Transform3D(0.99949545, 0, -0.031761974, 0, 1, 0, 0.031761974, 0, 0.99949545, 0.068664506, 0, -0.0724261)
-mesh = ExtResource("round_012")
 metadata/square = "f6"
+mesh = ExtResource("made_chess_black_knight")
 
 [node name="BlackPawn5" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1790775210]
 transform = Transform3D(0.99989855, 0, 0.01424262, 0, 1, 0, -0.01424262, 0, 0.99989855, -0.11540508, 0, -0.022056095)
-mesh = ExtResource("round_013")
 metadata/square = "b5"
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="WhiteKnight2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1321418155]
 transform = Transform3D(-0.9965265, 0, -0.08327684, 0, 1, 0, 0.08327684, 0, -0.9965265, -0.023222104, 0, -0.025279872)
-mesh = ExtResource("round_014")
 metadata/square = "d5"
+mesh = ExtResource("made_chess_white_knight")
 
 [node name="WhitePawn1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=21434422]
 transform = Transform3D(-0.9960729, 0, -0.0885371, 0, 1, 0, 0.0885371, 0, -0.9960729, 0.020739112, 0, -0.026372349)
-mesh = ExtResource("round_015")
 metadata/square = "e5"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1423819756]
 transform = Transform3D(-0.99170107, 0, -0.128565, 0, 1, 0, 0.128565, 0, -0.99170107, 0.1636111, 0, -0.02568544)
-mesh = ExtResource("round_016")
 metadata/square = "h5"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn3" type="MeshInstance3D" parent="Visual/Pieces" unique_id=230613787]
 transform = Transform3D(-0.9912851, 0, 0.13173412, 0, 1, 0, -0.13173412, 0, -0.9912851, 0.11528086, 0, 0.021673096)
-mesh = ExtResource("round_017")
 metadata/square = "g4"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn4" type="MeshInstance3D" parent="Visual/Pieces" unique_id=736345267]
 transform = Transform3D(-0.9980156, 0, 0.06296749, 0, 1, 0, -0.06296749, 0, -0.9980156, -0.020815222, 0, 0.07201582)
-mesh = ExtResource("round_018")
 metadata/square = "d3"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn5" type="MeshInstance3D" parent="Visual/Pieces" unique_id=461144115]
 transform = Transform3D(-0.9801669, 0, 0.19817366, 0, 1, 0, -0.19817366, 0, -0.9801669, -0.16720404, 0, 0.11534533)
-mesh = ExtResource("round_019")
 metadata/square = "a2"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn6" type="MeshInstance3D" parent="Visual/Pieces" unique_id=993348208]
 transform = Transform3D(-0.97920495, 0, 0.20287344, 0, 1, 0, -0.20287344, 0, -0.97920495, -0.06754356, 0, 0.119319215)
-mesh = ExtResource("round_020")
 metadata/square = "c2"
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhiteKing1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=806376307]
 transform = Transform3D(-0.97840446, 0, -0.20669964, 0, 1, 0, 0.20669964, 0, -0.97840446, 0.02414193, 0, 0.119178355)
-mesh = ExtResource("round_021")
 metadata/square = "e2"
+mesh = ExtResource("made_chess_white_king")
 
 [node name="BlackQueen1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1834338535]
 transform = Transform3D(0.9906451, 0, -0.13646355, 0, 1, 0, 0.13646355, 0, 0.9906451, -0.16530195, 0, 0.167208)
-mesh = ExtResource("round_022")
 metadata/square = "a1"
+mesh = ExtResource("made_chess_black_queen")
 
 [node name="BlackBishop2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1640289078]
 transform = Transform3D(0.9807331, 0, -0.19535252, 0, 1, 0, 0.19535252, 0, 0.9807331, 0.11546965, 0, 0.16409276)
-mesh = ExtResource("round_023")
 metadata/square = "g1"
+mesh = ExtResource("made_chess_black_bishop")
 
 [node name="WhiteQueen1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=605958342]
 transform = Transform3D(-0.99485576, 0, -0.10130174, 0, 1, 0, 0.10130174, 0, -0.99485576, 0.29, -0.0415, -0.023)
-mesh = ExtResource("round_024")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_queen")
 
 [node name="WhiteRook1" type="MeshInstance3D" parent="Visual/Pieces" unique_id=179657197]
 transform = Transform3D(-0.99995214, 0, -0.009780815, 0, 1, 0, 0.009780815, 0, -0.99995214, 0.29, -0.0415, -0.115)
-mesh = ExtResource("round_025")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_rook")
 
 [node name="WhiteRook2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=693142479]
 transform = Transform3D(-0.9963061, 0, 0.08587253, 0, 1, 0, -0.08587253, 0, -0.9963061, 0.29, -0.0415, 0.023)
-mesh = ExtResource("round_026")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_rook")
 
 [node name="WhiteBishop2" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1541002005]
 transform = Transform3D(-0.99167967, 0, 0.12872986, 0, 1, 0, -0.12872986, 0, -0.99167967, 0.29, -0.0415, -0.069)
-mesh = ExtResource("round_027")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_bishop")
 
 [node name="BlackPawn6" type="MeshInstance3D" parent="Visual/Pieces" unique_id=2003649062]
 transform = Transform3D(0.9998607, 0, 0.016691718, 0, 1, 0, -0.016691718, 0, 0.9998607, -0.29, -0.0415, 0.115)
-mesh = ExtResource("round_028")
 metadata/square = ""
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="BlackPawn7" type="MeshInstance3D" parent="Visual/Pieces" unique_id=1989388646]
 transform = Transform3D(0.9951885, 0, 0.09797924, 0, 1, 0, -0.09797924, 0, 0.9951885, -0.29, -0.0415, 0.069)
-mesh = ExtResource("round_029")
 metadata/square = ""
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="BlackPawn8" type="MeshInstance3D" parent="Visual/Pieces" unique_id=579845389]
 transform = Transform3D(0.99906456, 0, -0.043243505, 0, 1, 0, 0.043243505, 0, 0.99906456, -0.29, -0.0415, 0.023)
-mesh = ExtResource("round_028")
 metadata/square = ""
+mesh = ExtResource("made_chess_black_pawn")
 
 [node name="WhitePawn7" type="MeshInstance3D" parent="Visual/Pieces"]
 transform = Transform3D(-0.996, 0, 0.0893, 0, 1, 0, -0.0893, 0, -0.996, 0.29, -0.0415, 0.069)
-mesh = ExtResource("round_015")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="WhitePawn8" type="MeshInstance3D" parent="Visual/Pieces"]
 transform = Transform3D(-0.996, 0, -0.0893, 0, 1, 0, 0.0893, 0, -0.996, 0.29, -0.0415, 0.115)
-mesh = ExtResource("round_015")
 metadata/square = ""
+mesh = ExtResource("made_chess_white_pawn")
 
 [node name="TrayWhite" type="MeshInstance3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0, 0)

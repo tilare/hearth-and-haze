@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tapestry_pole.res" id="made_tapestry_pole"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tapestry_wool.res" id="made_tapestry_wool"]
+[ext_resource type="Material" path="res://materials/tapestry.tres" id="tapestry_look"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_1.res" id="made_herbs_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_2.res" id="made_herbs_2"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_3.res" id="made_herbs_3"]
@@ -17,7 +20,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_sun.res" id="made_pennant_sun"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_moon.res" id="made_pennant_moon"]
 [ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/007.res" id="round_007"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/014.res" id="round_014"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/015.res" id="round_015"]
@@ -50,8 +52,13 @@ transform = Transform3D(0.317304, 0.041365, 0.947421, 4.406e-07, 0.999048, -0.04
 mesh = ExtResource("made_ladder")
 
 [node name="Tapestry" type="MeshInstance3D" parent="." unique_id=1184927359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038, 0, -0.092)
-mesh = ExtResource("round_007")
+transform = Transform3D(0.3827, 0, -0.9239, 0, 1, 0, 0.9239, 0, 0.3827, 4.914, 2.82, -2.143)
+mesh = ExtResource("made_tapestry_pole")
+
+[node name="Wool" type="MeshInstance3D" parent="Tapestry"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+material_override = ExtResource("tapestry_look")
+mesh = ExtResource("made_tapestry_wool")
 
 [node name="Portrait" type="MeshInstance3D" parent="." unique_id=368086584]
 transform = Transform3D(6.11872e-17, 2.35058e-18, -1, -0.0383878, 0.999263, 0, 0.999263, 0.0383878, 6.12323e-17, 4.725, 2.24, 0)
