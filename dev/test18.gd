@@ -38,3 +38,17 @@ func t_eyes() -> void:
 	var y = main.find_child("ClosedEyes", true, false); await wise(); T.current.peak_seconds = 9999.0; at(V3(0,.05,1), 0, 0); await secs(16); ok(y.closed == 0.0, "never while standing"); N("Armchair").get_node("Seat").interactable.interact(); await secs(9); ok(y.closed == 0.0, "nor at once"); await secs(9); ok(y.closed == 1.0 and y.visible and "eyes_closed" in notes, "but after sitting still")
 	var e := InputEventMouseMotion.new(); e.relative = Vector2(1,0); e.screen_relative = e.relative; root.push_input(e); await secs(.3); ok(y.closed == 1.0, "a trembling mouse is no movement"); e = InputEventMouseMotion.new(); e.relative = Vector2(12,0); e.screen_relative = e.relative; root.push_input(e); await secs(1); ok(y.closed == 0.0 and not y.visible, "a glance opens them")
 	await secs(16.5); ok(y.closed > .9, "they close again"); E.sober_requested.emit(); await secs(1.2); ok(y.closed == 0.0, "sober eyes are open"); await secs(20); ok(y.closed == 0.0, "and stay open"); T.current = null
+# The first picture of the game: alone it ends at the title; with an invitation followed meanwhile, in the room that is there.
+func t_warmup() -> void:
+	var till_gone := func(w: Node) -> void: while is_instance_valid(w): await process_frame
+	var w: Node = load("res://ui/warm_up.tscn").instantiate(); root.add_child(w); current_scene = w; await till_gone.call(w)
+	ok(current_scene == main and root.get_children().filter(func(n): return n.name.begins_with("Main")).size() == 1, "one room, the one that was there"); ok(pl.get_viewport_camera().current, "seen through the own eyes")
+	current_scene = null; main.free(); await process_frame
+	w = load("res://ui/warm_up.tscn").instantiate(); root.add_child(w); current_scene = w; var slept := true; var most := 0.0; var fell := false; var copies := 0
+	while is_instance_valid(w):
+		fell = fell or w._share < most; most = maxf(most, w._share); copies = maxi(copies, w._kinds.size())
+		if w._main and is_instance_valid(w._main) and w._main.is_inside_tree() and current_scene == w: slept = slept and not w._main.can_process()
+		await process_frame
+	main = current_scene; ok(main != null and main.scene_file_path == "res://main.tscn", "the room is the scene now"); ok(slept, "it slept until then"); ok(not fell and most > .9, "the bar never goes back (%.2f)" % most); ok(copies > 100, "%d kinds of things prepared" % copies)
+	ok(main.can_process() and main.get_node("Opening").stage == 1 and main.get_node("Opening/Camera").current, "and the title begins"); ok(w == null or not is_instance_valid(w), "nothing is left of it")
+	pl = main.get_node("Player"); main.get_node("Opening")._finish(); await process_frame; ok(pl.can_process() and pl.get_viewport_camera().current, "then one is in the tower")

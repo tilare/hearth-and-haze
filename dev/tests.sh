@@ -13,7 +13,7 @@ D="isolated/save/Godot/app_userdata/Hearth & Haze"
 { go test9 skeep1 skeep; go test9 skeep2 skeep; } &
 each test15 figure motion grasp ways reach ring seats ceiling arrival chimneys fireworks curios train slip dome shelf sky swim house smaller closeby ride emotes chronicle chessrules
 each test16 clubway clubbar clubseats clubtour clubwalls housewalls clubrooms clubmusic clubreach clubsmall clubsongs blisstrip blissbar clubcrowd clubcircle clubtoys
-each test18 oddcap living grove greattree eyes
+each test18 oddcap living grove greattree eyes warmup
 each test19 rainbow ice autumn
 each test17 openings orrery ropes galaxy isles land range village folk forest moon whale
 each test13 setup page keys texts discord anew undo

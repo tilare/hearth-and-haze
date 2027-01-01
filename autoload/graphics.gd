@@ -78,7 +78,7 @@ static func apply(environment: Environment, view: Viewport) -> void:
 	RenderingServer.positional_soft_shadow_filter_set_quality(SHADOW_FILTERS[Settings.shadows])
 	RenderingServer.global_shader_parameter_set(&"volume_detail", VOLUME_DETAIL[Settings.smoke])
 	view.positional_shadow_atlas_size = SHADOW_SIZES[Settings.shadows]
-	_apply_upscaler(view)
+	apply_upscaler(view)
 
 
 ## The upscaler that really runs: without DLSS, whoever chose it gets FSR 2.
@@ -88,7 +88,9 @@ static func upscaler() -> Settings.Upscaler:
 	return Settings.upscaler
 
 
-static func _apply_upscaler(view: Viewport) -> void:
+## Has to happen before the first 3D camera is there: the add-on starts with that, and would later give back
+## the viewport as it found it.
+static func apply_upscaler(view: Viewport) -> void:
 	var running: Settings.Upscaler = upscaler()
 	# The add-on borrows the viewport while it works, and has to give it back first.
 	var add_on: Object = _add_on()

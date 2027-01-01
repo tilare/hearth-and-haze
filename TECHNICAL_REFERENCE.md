@@ -1038,7 +1038,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`events.gd`** (no class) < Node: Central event bus. Systems emit here so the codex, characters and room can react without knowing about each other.
 
 **`graphics.gd`** Graphics < RefCounted: What the graphics settings mean to the renderer, and the presets made of them. Room, mirror, smoke and breakthrough ask here; the values themselves are in Settings.
-- Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `apply_pace(limit: int) -> void`, `has_reflex() -> bool`, `makes_frames() -> bool`, `shown_per_frame() -> int`, `frames_problem() -> String`, `frames_wait() -> bool`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_target() -> String`, `dlss_problem() -> String`
+- Methods: `preset(quality: int) -> Dictionary[StringName, Variant]`, `preset_of(values: Dictionary[StringName, Variant]) -> int`, `apply(environment: Environment, view: Viewport) -> void`, `upscaler() -> Settings`, `apply_upscaler(view: Viewport) -> void`, `apply_pace(limit: int) -> void`, `has_reflex() -> bool`, `makes_frames() -> bool`, `shown_per_frame() -> int`, `frames_problem() -> String`, `frames_wait() -> bool`, `has_dlss() -> bool`, `can_install_dlss() -> bool`, `dlss_target() -> String`, `dlss_problem() -> String`
 - Tuning: `CUSTOM = 4`, `FRAMES = 2`
 
 **`progress.gd`** (no class) < Node: Everything that outlives a session, in user://progress.cfg: discoveries, counts and the state of the room. Preferences live in Settings. A prop that wants to be remembered calls `recall` in _ready, and `remember` when `saving` is emitted: every 20 seconds, on pausing and on quitting. In somebody else's tower everything about the room comes from them and is forgotten on leaving. What belongs to the wizard is still read from and written to the own file.
@@ -2296,6 +2296,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`text_backing.gd`** TextBacking < Panel: A dark plate behind a label, just as large as its words. For whoever switched it on in the settings. Fades with the label, being its child.
 
+**`warm_up.gd`** WarmUp < CanvasLayer: The very first thing the game shows. The graphics card needs a small program of its own (a pipeline) for every kind of surface, and building one takes long enough to be felt. All of them are built here, behind a calm picture, or the game would stand still later: at the title, while looking around for the first time, at the first trip. The first start on a computer takes long, every other one a moment, since the card's driver keeps what it has built until the game or the driver changes. First everything is loaded, then the engine builds what it can foresee, in the background. What it cannot foresee is only built once it is drawn, so at last a camera looks around the tower, unseen, with small copies before its eyes of everything that is not to be seen yet.
+- Tuning: `LOOKS_DOWN = -0.12`, `KINDS_AT_ONCE = 4`, `LOADED = 0.12`, `BUILT = 0.70`, `DRESSED = 0.78`, `PICTURE_EVERY = 30`, `EXPLAINS_AFTER = 12.0`, `COPY_SIZE = 0.05`
+
 ### `village/`
 
 **`animals.gd`** ValleyAnimals < Node3D: Sheep, cows, hens, ducks, deer and two dogs. A herd wanders over its own piece of land; where each of them goes next follows from the time, so everybody who looks sees the same. village/plan.tres says who lives where.
@@ -2628,4 +2631,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-283 scripts, 169 scenes, 177 shaders, 116 interactables, 361 data files.
+284 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.

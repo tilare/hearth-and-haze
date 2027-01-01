@@ -34,7 +34,7 @@ For Claude, in every future session. This is the overview, loaded every time. Ea
 | `technical/23_bumps.md` | Walking into things |
 | `technical/24_magic_lantern.md` | YouTube on the sheet, the browser |
 | `technical/25_chessboard.md` | Chess |
-| `technical/26_opening.md` | Title and flight into the tower |
+| `technical/26_opening.md` | Warm-up screen, title and flight into the tower. **Anything with a shader that is made only while the game runs** |
 | `technical/27_wand.md` | Spells |
 | `technical/28_ward.md` | Ward in the arch, soap films |
 | `technical/29_fishing.md` | Rod, portal, catches, keepsakes |
