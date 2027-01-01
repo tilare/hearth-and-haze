@@ -13,6 +13,31 @@ enum Which { LEFT, RIGHT }
 const MODELS: Array[PackedScene] = [
 	preload("res://player/wizard/own_l.glb"), preload("res://player/wizard/own_r.glb"),
 ]
+## The newer arms, for whatever has a `grip`: dev/hands/arm.py. A whole hand, and a real elbow.
+const WHOLE: Array[PackedScene] = [
+	preload("res://player/wizard/arm_l.glb"), preload("res://player/wizard/arm_r.glb"),
+]
+## Their bones from the palm outward, one digit after the other. HandGrip counts them like this.
+const DIGITS: Array[String] = [
+	"Index_Metacarpal", "Index_Proximal", "Index_Intermediate", "Index_Distal", "Index_Tip",
+	"Middle_Metacarpal", "Middle_Proximal", "Middle_Intermediate", "Middle_Distal", "Middle_Tip",
+	"Ring_Metacarpal", "Ring_Proximal", "Ring_Intermediate", "Ring_Distal", "Ring_Tip",
+	"Little_Metacarpal", "Little_Proximal", "Little_Intermediate", "Little_Distal", "Little_Tip",
+	"Thumb_Metacarpal", "Thumb_Proximal", "Thumb_Distal", "Thumb_Tip",
+]
+const PER_DIGIT: int = 5
+## One finger after the other closes, each this much later.
+const AFTER_ANOTHER: float = 0.08
+## Wrist, and the lengths from there to the elbow and on to the shoulder, as in dev/hands/arm.py.
+## They never change: an arm that is too short leans in with its shoulder, and then lets go.
+const WHOLE_WRIST: Vector3 = Vector3(0.0, 0.0, 0.016)
+const FOREARM: float = 0.350
+const UPPER_ARM: float = 0.385
+## As seen from the eyes, for a right arm. Nobody sees it.
+const SHOULDER: Vector3 = Vector3(0.20, -0.30, 0.08)
+const ELBOW_HANGS: Vector3 = Vector3(0.45, -1.0, 0.15)
+const LEANS_IN: float = 0.16
+
 const FINGERS: PackedStringArray = ["index", "middle", "ring", "thumb"]
 ## Only the player sees it.
 const LAYERS: int = 64
@@ -50,6 +75,9 @@ const OPEN_FIST: float = 0.25
 @export var hold: Vector3 = Vector3(-0.03, 0.0, -0.075)
 @export var size: float = 0.78
 
+## Worked out for the newer arms. Without one, the numbers above are used, and the older arms.
+@export var grip: HandGrip
+
 @export_group("Wrist")
 ## Whether the arm moves by itself. Whoever places it otherwise switches this off.
 @export var follows: bool = true
@@ -64,7 +92,7 @@ var forearm: Vector3 = Vector3(0.3, -0.5, 0.8)
 ## Meters by which the arm is longer than usual.
 var stretch: float = 0.0
 
-@onready var _model: Node3D = MODELS[side].instantiate()
+@onready var _model: Node3D = (WHOLE if grip else MODELS)[side].instantiate()
 var _skeleton: Skeleton3D
 ## From whatever is held to the hand, in this node's own directions. Zero once it is held.
 var _apart: Vector3
@@ -73,6 +101,8 @@ var _swivel: float = 0.0
 var _is_fresh: bool = true
 ## How small everything before the eyes is right now.
 var _shrunk: float = 1.0
+## From wrist and elbow onward, in this node's own directions. Only with a `grip`.
+var _upper: Vector3 = Vector3.BACK
 
 
 func _ready() -> void:
@@ -100,7 +130,9 @@ func _process(delta: float) -> void:
 	if not follows:
 		return
 	var eyes: Camera3D = _eyes() if is_visible_in_tree() else null
-	if eyes:
+	if eyes and grip:
+		reach_from(eyes.global_transform.scaled_local(Vector3.ONE * _shrunk), LEANS_IN, 1.0 if _is_fresh else 1.0 - exp(-TURN_RATE * delta))
+	elif eyes:
 		# In the measures of the arm, also if everything before the eyes is tiny.
 		_come_from(global_transform.orthonormalized().affine_inverse() * (eyes.global_transform * (elbow * _shrunk)) / _shrunk, delta)
 	_is_fresh = eyes == null
@@ -135,8 +167,79 @@ func _come_from(from: Vector3, delta: float) -> void:
 	arrange()
 
 
+## The arm comes from a shoulder beside these eyes, bends at the elbow and keeps its length. `leans` is how
+## far the shoulder follows, `share` how much of a better turn of the hand is taken on at once.
+func reach_from(eyes: Transform3D, leans: float, share: float = 1.0) -> void:
+	var inside: Transform3D = global_transform.orthonormalized().affine_inverse() * eyes
+	var beside: Vector3 = Vector3(_out(), 1.0, 1.0)
+	var unit: float = eyes.basis.get_scale().x
+	inside = Transform3D(inside.basis.orthonormalized(), inside.origin / unit)
+	var shoulder: Vector3 = inside * (SHOULDER * beside)
+	var hangs: Vector3 = inside.basis * (ELBOW_HANGS * beside)
+	var about: Vector3 = grip.axis.normalized()
+	var longest: float = (FOREARM + UPPER_ARM) * size * 0.985
+	var best: float = _swivel
+	for i: int in 4:
+		var at: Transform3D = _whole_at(best)
+		var wanted: Vector3 = _elbow_between(at * WHOLE_WRIST, shoulder, hangs) - at * WHOLE_WRIST
+		var straight: Vector3 = at.basis.z
+		if grip.play > 0.0 and straight.slide(about).length() > 0.05 * size:
+			best = clampf(best + straight.slide(about).signed_angle_to(wanted.slide(about), about), -grip.play, grip.play)
+	_swivel = lerpf(_swivel, best, share)
+	var hand: Transform3D = _whole_at(_swivel)
+	var wrist_at: Vector3 = hand * WHOLE_WRIST
+	var far: Vector3 = shoulder - wrist_at
+	var lack: float = maxf(far.length() - longest, 0.0)
+	shoulder -= far.normalized() * minf(lack, leans)
+	_apart = far.normalized() * maxf(lack - leans, 0.0)
+	wrist_at += _apart
+	var elbow_at: Vector3 = _elbow_between(wrist_at, shoulder, hangs)
+	var back: Vector3 = hand.basis.z.normalized()
+	var way: Vector3 = (elbow_at - wrist_at).normalized()
+	forearm = back.slerp(way, minf(MOST_BEND / maxf(back.angle_to(way), 0.001), 1.0)).normalized()
+	_upper = (shoulder - wrist_at - forearm * FOREARM * size).normalized()
+	stretch = 0.0
+	arrange()
+
+
+func _whole_at(swivel: float) -> Transform3D:
+	var turn: Basis = Basis(grip.axis.normalized(), swivel)
+	return Transform3D((turn * grip.place.basis).orthonormalized().scaled(Vector3.ONE * size), turn * grip.place.origin)
+
+
+func _elbow_between(wrist_at: Vector3, shoulder: Vector3, hangs: Vector3) -> Vector3:
+	var fore: float = FOREARM * size
+	var above: float = UPPER_ARM * size
+	var way: Vector3 = shoulder - wrist_at
+	var far: float = clampf(way.length(), absf(above - fore) + 0.02, (fore + above) * 0.985)
+	way = way.normalized()
+	var along: float = (fore * fore - above * above + far * far) / (2.0 * far)
+	return wrist_at + way * along + hangs.slide(way).normalized() * sqrt(maxf(fore * fore - along * along, 0.0))
+
+
+func _arrange_whole() -> void:
+	var at: Transform3D = _whole_at(_swivel)
+	_model.transform = at.translated(_apart)
+	var inward: Basis = at.basis.orthonormalized().inverse()
+	var bend: Quaternion = Quaternion(Vector3.BACK, (inward * forearm.normalized()).normalized())
+	var fore: Transform3D = _about(WHOLE_WRIST, Basis(bend))
+	var onward: Vector3 = (bend.inverse() * (inward * _upper)).normalized()
+	_put("hand", Transform3D.IDENTITY)
+	_put("wrist", _about(WHOLE_WRIST, Basis(Quaternion.IDENTITY.slerp(bend, 0.5))))
+	_put("forearm", fore)
+	_put("upper", fore * _about(WHOLE_WRIST + Vector3.BACK * FOREARM, Basis(Quaternion(Vector3.BACK, onward))))
+	var shut: float = closed() if not _apart.is_zero_approx() else 1.0
+	for bone: int in DIGITS.size():
+		var digit: int = bone / PER_DIGIT
+		var own: float = clampf(shut * (1.0 + AFTER_ANOTHER * 4.0) - AFTER_ANOTHER * digit, 0.0, 1.0)
+		_bend_bone(DIGITS[bone], Basis(grip.turn(bone, own)))
+
+
 ## Applies the pose. Called again whenever something about it has changed.
 func arrange() -> void:
+	if grip:
+		_arrange_whole()
+		return
 	var turn: Basis = Basis(axis.normalized(), _swivel)
 	_model.transform = Transform3D(turn.scaled(Vector3.ONE * size), _apart - turn * held_at() * size)
 	# The arm hangs on the hand, not the other way round.
@@ -186,11 +289,13 @@ func is_reaching() -> bool:
 
 ## Where the wrist is in the world.
 func wrist() -> Vector3:
-	return _model.global_transform * WRIST
+	return _model.global_transform * (WHOLE_WRIST if grip else WRIST)
 
 
 ## Radians the wrist is bent.
 func strain() -> float:
+	if grip:
+		return _whole_at(_swivel).basis.z.angle_to(forearm)
 	return (Basis(axis.normalized(), _swivel) * Vector3.BACK).angle_to(forearm)
 
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://props/petting_hand.gd" id="1_wq5ws"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/pet.tres" id="grip_hand"]
 
 [node name="PettingHand" type="Node3D" unique_id=914210460]
 script = ExtResource("1_wq5ws")
@@ -10,6 +11,7 @@ script = ExtResource("1_wq5ws")
 unique_name_in_owner = true
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_hand")
 side = 0
 index = Vector2(-0.02, -0.28)
 middle = Vector2(0, -0.28)

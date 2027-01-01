@@ -162,9 +162,11 @@ func t_arms() -> void:
 		cup.fill = f; cup.lift = 1.0; await secs(.8); var at: Transform3D = r._held.global_transform; var rim: float = 9.0; for k in 24: rim = minf(rim, (at * V3(.05*sin(k*TAU/24),.09,.05*cos(k*TAU/24))).distance_to(r.lips_at))
 		ok(rim < .04 and mo.short[1] < .01 and rad_to_deg(mo.strain[1]) < 60, "a sip at %.1f: lips %.3f, hand %.3f, wrist %.0f" % [f, rim, mo.short[1], rad_to_deg(mo.strain[1])])
 	cup.set_process(true); m.set_process(true)
-	# the petting arm always reaches back to the shoulder
+	# the petting arm keeps its length, lies on what it strokes, and its shoulder only leans in
 	var hand = main.find_children("*","Node3D",true,false).filter(func(n): return n.get_script() and n.get_script().get_global_name() == &"PettingHand")[0]; var cam: Transform3D = pl._camera.global_transform
-	for d in [.45,.9]: hand.show(); hand.rest_on(cam * V3(0,-.3,-d), Vector3.UP, cam); var arm = hand.get_node("%Arm"); var end: Vector3 = arm.wrist() + arm.global_basis.orthonormalized() * arm.forearm.normalized() * (arm.stretch + arm.ARM_LENGTH * arm.size); ok(end.distance_to(cam * hand.SHOULDER) < .16, "the sleeve ends at the shoulder, off by %.3f" % end.distance_to(cam * hand.SHOULDER))
+	for d in [.45,.9]:
+		hand.show(); hand.rest_on(cam * V3(0,-.3,-d), Vector3.UP, cam); var arm = hand.get_node("%Arm"); var b: Basis = arm.global_basis.orthonormalized(); var end: Vector3 = arm.wrist() + b * (arm.forearm.normalized() * arm.FOREARM + arm._upper * arm.UPPER_ARM) * arm.size
+		var leans: float = end.distance_to(cam * (arm.SHOULDER * V3(-1,1,1))); ok(not arm.is_reaching() and arm.stretch == 0.0 and leans < hand.LEANS_IN + .02, "petting at %.2f: the shoulder leans in by %.3f" % [d, leans])
 	hand.hide()
 func t_wardrobe() -> void:
 	var w = N("Wardrobe"); var WG = load("res://player/wizard/wizard_clothing.gd"); var WF = load("res://player/wizard/wizard_figure.gd"); var seen := []; K.moment_passed.connect(func(m): seen.append(str(m))); await secs(.2)
@@ -243,13 +245,13 @@ func t_passers() -> void:
 	p._next = .1; await secs(.4); ok(p.who == &"dragon", "they come by themselves")
 
 func t_grips() -> void:
-	# where the last joints of thumb and fingers are, in the measures of what is held
+	# where the last joints of thumb and fingers are, in the measures of what is held. Along it 52 mm, not 45 as for the older hand: these fingers are a quarter longer
 	var tip := func(thing: Node3D, bone: String) -> Vector3:
 		var arm = thing.find_child("Own", true, false); arm._swivel = 0.0; arm._apart = Vector3.ZERO; arm.arrange(); var S: Skeleton3D = arm._skeleton; return thing.global_transform.affine_inverse() * (S.global_transform * S.get_bone_global_pose(S.find_bone(bone)).origin)
 	for q in [["wand", pl.get_node("Head/Camera/Wand/Grip")], ["joint", main.find_child("JointHome", true, false).item]]:
-		var i: Vector3 = tip.call(q[1], "index_2"); var t: Vector3 = tip.call(q[1], "thumb_2"); var a := Vector2(i.x,i.y); var b := Vector2(t.x,t.y)
-		ok(a.length() < .035 and b.length() < .035, "%s: index %.0f and thumb %.0f mm from its middle" % [q[0], a.length()*1000, b.length()*1000]); ok(rad_to_deg(absf(a.angle_to(b))) > 50 and absf(i.z-t.z) < .045, "%s: between thumb and index finger, %.0f degrees apart" % [q[0], rad_to_deg(absf(a.angle_to(b)))])
-	var mug: Node3D = main.find_child("TankardHome", true, false).item; var f: Vector3 = tip.call(mug, "middle_2"); var th: Vector3 = tip.call(mug, "thumb_2")
+		var i: Vector3 = tip.call(q[1], "Index_Distal"); var t: Vector3 = tip.call(q[1], "Thumb_Distal"); var a := Vector2(i.x,i.y); var b := Vector2(t.x,t.y)
+		ok(a.length() < .035 and b.length() < .035, "%s: index %.0f and thumb %.0f mm from its middle" % [q[0], a.length()*1000, b.length()*1000]); ok(rad_to_deg(absf(a.angle_to(b))) > 50 and absf(i.z-t.z) < .052, "%s: between thumb and index finger, %.0f degrees and %.0f mm apart" % [q[0], rad_to_deg(absf(a.angle_to(b))), absf(i.z-t.z)*1000])
+	var mug: Node3D = main.find_child("TankardHome", true, false).item; var f: Vector3 = tip.call(mug, "Middle_Distal"); var th: Vector3 = tip.call(mug, "Thumb_Distal")
 	ok(f.x > .05 and f.x < .11 and f.y > .04 and f.y < .15, "tankard: the fingers are through the handle %s" % f); ok(th.y > f.y + .02 and th.x < .14, "tankard: the thumb lies on the handle %s" % th)
 	var d = main.get_node("DebugMenu"); var P: Control = d.get_node("%Panel"); var S: ScrollContainer = d.get_node("%Scroll"); var old := root.content_scale_size
 	for size in [Vector2i(1920,1080), Vector2i(1200,675), Vector2i(1000,560)]:

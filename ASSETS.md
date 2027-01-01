@@ -28,6 +28,7 @@ Everything included is CC0, under an open font or open source license, or made f
 | [Ambient bird sounds](https://opengameart.org/content/ambient-bird-sounds) (isaiah658) | Birdsong | CC0 | `assets/audio/ambience/birds.ogg` |
 | [Crickets](https://opengameart.org/content/crickets-ambient-noise-loopable) | Clear nights | CC0 | `assets/audio/ambience/crickets.mp3` |
 | [Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow) (Kerzoven), the two purr loops | The cat's purr, joined and equalized by `dev/audio.js purr` | CC0 | `assets/audio/voices/cat_purr.wav` |
+| [Hand models of Godot XR Tools](https://github.com/GodotVR/godot-xr-tools) (Miodrag Sejic, DigitalN8m4r3), made with MakeHuman | The hands before the player's eyes, reshaped by `dev/hands/wizhand.py`, and the poses their grips are made of | CC0 | `player/wizard/arm_l.glb`, `arm_r.glb`, `player/wizard/grips/`, `dev/hands/artist_hand.npz` |
 | [Applause - One person solo](https://freesound.org/people/Vrymaa/sounds/734612/) (Vrymaa) | Eight claps for the wizard's applause, cut by `dev/audio.js emotes` | CC0 | `assets/audio/effects/clap_1.wav` to `clap_8.wav` |
 | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) (rubberduck) | Thunder | CC0 | `assets/audio/effects/thunder.ogg` |
 | [Kenney RPG Audio](https://www.kenney.nl/assets/rpg-audio) | Footsteps, book sounds, dial click | CC0 (license file included) | `assets/audio/effects/kenney_rpg_audio/` |
@@ -37,6 +38,6 @@ Everything included is CC0, under an open font or open source license, or made f
 | [Discord Rich Presence for Godot](https://github.com/SlayHorizon/discord-rich-presence-godot), commit a4c30b4 (SlayHorizon), adapted to Godot 4.8 | What friends see on Discord | MIT (license file included) | `addons/discord_rich_presence/` |
 | [GodotSteam GDExtension](https://codeberg.org/godotsteam/godotsteam) 4.24 | Playing with others over Steam | MIT (license file included); `steam_api64.dll` belongs to Valve and may be passed on with a game that uses it | `addons/godotsteam/` |
 
-All models in the game are made for this project; the stock models it began with (Quaternius, KayKit) are gone.
+All models in the game but the hand above are made for this project; the stock models it began with (Quaternius, KayKit) are gone.
 
 Made for this project, no restrictions: the other four records, the wind loop, all other sounds in `assets/audio/effects/`, the trip drones and orb hum in `assets/audio/ambience/`, the voices (skull, toad, raven, and the cat except its purr), the characters, trinkets and plant, the smoke meshes, the painted models in `assets/models/wizard_props/` (source in `dev/props33/` and `dev/props36/`) and all remaining shapes.

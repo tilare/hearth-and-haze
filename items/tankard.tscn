@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_gulp.wav" id="8_kfqq8"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/beer_sigh.wav" id="9_rsrux"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/tankard.tres" id="grip_hand"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5bvv1"]
 render_priority = 0
@@ -78,6 +79,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.094, -0.002)
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.7983, 0.1794, 0.5749, -0.1235, 0.9831, -0.1353, -0.5895, 0.037, 0.8069, 0, -0.006, 0.0004)
 script = ExtResource("own59")
+grip = ExtResource("grip_hand")
 side = 1
 index = Vector2(1.097, 1.1531)
 middle = Vector2(1.1965, 1.2639)

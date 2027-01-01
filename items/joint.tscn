@@ -8,6 +8,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/joint_ember.res" id="6_ab6ot"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/smoke_draw.wav" id="7_3bere"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/joint.tres" id="grip_hand"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jf801"]
 render_priority = 0
@@ -108,6 +109,7 @@ mesh = ExtResource("6_ab6ot")
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.0739, -0.9283, -0.3645, 0.2612, 0.3707, -0.8913, 0.9625, -0.0293, 0.2698, 0, 0, -0.03)
 script = ExtResource("own59")
+grip = ExtResource("grip_hand")
 side = 1
 index = Vector2(0.6419, 1.0201)
 middle = Vector2(0.5316, 0.7851)

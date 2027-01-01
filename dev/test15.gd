@@ -4,9 +4,14 @@ func arms_in(n: Node) -> Array: return n.find_children("*","Node3D",true,false).
 # No arm is ever longer than an arm, wherever the thing it reaches for is: own view, mirror and visitors.
 func t_reach() -> void:
 	var hn = pl.get_node("Head/Camera/Hands"); var J = N("ApothecaryTable"); var j = J._joint; pl.global_position = V3(-1.5,.02,-1.5); await secs(.3)
-	var far := Transform3D(Basis(), V3(3.2,1.4,2.6)); var most := 0.0; ok(J.receive_joint(.7, far), "taken")
-	for i in 50: await process_frame; for a in arms_in(j): most = maxf(most, a.stretch)
-	ok(most > .02 and most <= .56, "at most a little longer (%.2f)" % most); await secs(.8); ok(j.held and absf(j.left-.7) < .02, "in the hand"); var P = J.get_node("JointHome")
+	var far := Transform3D(Basis(), V3(3.2,1.4,2.6)); var longest := 0.0; var shortest := 9.0; var away := 0.0; var reached := false; ok(J.receive_joint(.7, far), "taken")
+	for i in 50:
+		await process_frame
+		for a in arms_in(j):
+			var K: Skeleton3D = a._skeleton; var l2: float = K.get_bone_global_pose(K.find_bone("forearm")).origin.distance_to(K.get_bone_global_pose(K.find_bone("upper")).origin); longest = maxf(longest, l2); shortest = minf(shortest, l2)
+			reached = reached or a.is_reaching(); if i > 0: away = maxf(away, a.wrist().distance_to(pl._camera.global_position))
+	# the joint comes from across the room: the hand goes out for it, on an arm that keeps its length
+	ok(reached and longest-shortest < .001 and absf(longest-.35) < .001, "it reaches out and never stretches (%.3f to %.3f)" % [shortest, longest]); ok(away < 1.1, "the hand stays within reach of the eyes (%.2f)" % away); await secs(.8); ok(j.held and absf(j.left-.7) < .02, "in the hand"); var P = J.get_node("JointHome")
 	j.give(); await secs(.2); ok(j.held and not j.get_node("Paper").visible, "passed on, the hand is still out"); ok(j.get_node("Hand").visible, "and empty"); await secs(2.0); ok(hn.state == 0 and not P.is_away() and not j.visible and j.get_node("Paper").visible, "nothing left behind")
 	# nor does the arm of the wizard whom others see follow something across the room
 	var R = pl.get_node("Reflection"); var S: Skeleton3D = R.figure().skeleton; var W = R.motion().held; N("Mirror").set_process(false); R.watched = true; E.item_requested.emit(P); await secs(2.0)

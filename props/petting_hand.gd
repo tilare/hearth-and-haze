@@ -1,16 +1,16 @@
 class_name PettingHand
 extends Node3D
 ## The wizard's left hand and arm, for stroking things. Palm down, fingers along -Z,
-## the origin where the palm touches. The arm always runs back to the shoulder, so
-## its open end is never in view.
+## the origin where the palm touches. The arm bends at its elbow and keeps its length:
+## the shoulder leans in for whatever is further away.
 
 ## In the camera's space.
 const SHOULDER: Vector3 = Vector3(-0.42, -0.52, 0.10)
 const WAITING: Vector3 = Vector3(-0.36, -0.62, -0.22)
 ## How far the hand is raised halfway from one place to the next.
 const ARC: float = 0.075
-## From the wrist to the end of the sleeve, before it is stretched.
-const ARM_LENGTH: float = WizardOwnArm.ARM_LENGTH * 0.78
+## One bends down to a cat, so the shoulder comes along this far.
+const LEANS_IN: float = 0.45
 ## The hand turns this far inward at the wrist.
 const WRIST_BEND: float = 0.22
 ## How much it stays level instead of following a slope.
@@ -70,9 +70,4 @@ func _on_surface(point: Vector3, normal: Vector3, camera: Transform3D) -> Transf
 
 func _place(pose: Transform3D, camera: Transform3D) -> void:
 	global_transform = pose
-	# The arm always reaches back to the shoulder.
-	var back: Vector3 = _arm.global_basis.inverse() * (camera * SHOULDER - _arm.wrist())
-	if back.length() > 0.05:
-		_arm.forearm = back
-		_arm.stretch = maxf(back.length() - ARM_LENGTH, 0.0)
-		_arm.arrange()
+	_arm.reach_from(camera, LEANS_IN)

@@ -8,6 +8,7 @@
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="7_o8yl8"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/smoke_draw.wav" id="11_rp37k"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/pipe.tres" id="grip_hand"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bbrpr"]
 render_priority = 0
@@ -81,7 +82,7 @@ size = Vector2(0.035, 0.035)
 script = ExtResource("1_gwjsh")
 weed = ExtResource("2_qdj8q")
 hint = "[{use_item}]  Hold to draw, let go to exhale        [Wheel]  Smoke shape        [{put_away}]  Put away"
-rest_position = Vector3(0.13, -0.2, -0.3)
+rest_position = Vector3(0.1, -0.215, -0.15)
 rest_degrees = Vector3(-4, -24, 0)
 mouth_position = Vector3(0.0, -0.275, 0.07)
 mouth_degrees = Vector3(13, -8, 0)
@@ -124,6 +125,7 @@ transform = Transform3D(0.9001036, -0.36389667, 0.23956753, 0.4027783, 0.9046548
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.78554, 0.60676, 0.12147, -0.61855, 0.77564, 0.12591, -0.017761, -0.17405, 0.9846, 0.0077328, 0.012054, -0.03579)
 script = ExtResource("own59")
+grip = ExtResource("grip_hand")
 side = 1
 index = Vector2(0.5449, 0.3895)
 middle = Vector2(0.6241, 0.5198)

@@ -173,7 +173,7 @@ leeway = 0.9948376736367679
 shape = SubResource("BoxShape3D_eojyp")
 
 [node name="LeanIn" type="Node3D" parent="." unique_id=297770790 node_paths=PackedStringArray("interactable")]
-transform = Transform3D(0.3786328, 0.7002267, -0.6052436, 0, 0.6539307, 0.7565545, 0.925547, -0.2864564, 0.2475996, -0.42, 0.74, 0.2)
+transform = Transform3D(0.3786328, 0.7002267, -0.6052436, 0, 0.6539307, 0.7565545, 0.925547, -0.2864564, 0.2475996, -0.35, 0.655, 0.155)
 script = ExtResource("12_lha0i")
 interactable = NodePath("../Interactable")
 fov = 62

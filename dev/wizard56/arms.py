@@ -48,4 +48,4 @@ def main_():
             ob = as_mesh(k, V3(to(P)), T, to(N), rig, mt); me = ob.data; c = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([np.clip(C*.5, 0, 1), (I*8/255)[:, None]], 1).ravel()); me.color_attributes.active_color = c
             L = T.ravel(); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', V3(P)[L][:, [0, 1]].ravel()); u = me.uv_layers.new(name='UV2'); u.data.foreach_set('uv', np.stack([V3(P)[L][:, 2], 0*L], 1).ravel()); weigh(ob, own_w(P, k != 'Hand'), len(P)); print('PART', side, k, len(P), len(T))
         bpy.ops.export_scene.gltf(filepath=os.path.join(FOLDER, f'own_{side}.glb'), export_format='GLB', export_animations=False, export_skins=True, export_def_bones=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_materials='EXPORT', export_yup=True, export_normals=True, export_texcoords=True)
-main_()
+if __name__ == '__main__': main_()

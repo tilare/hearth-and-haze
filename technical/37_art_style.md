@@ -11,7 +11,7 @@ One look for everything, asked for by the user: **smooth, rounded, chunky, paint
 6. Colors only from the materials in `materials/` (table "Palette" in `TECHNICAL_REFERENCE.md`): amber and plum, warm wood and brass inside, cool stone and blue outside. A new color needs a new `.tres` there, muted like the others.
 7. Teal and amber glow only for magic and fire.
 8. Detail where one leans in or holds something (moons, stars, vines, rivets), calm surfaces elsewhere. Ornaments are moons, stars, waves and leaves.
-9. No stock models. They look like somebody else's game.
+9. No stock models. They look like somebody else's game. One exception, allowed by the user: the hand of the wizard began as an artist's (32), reshaped until it was his.
 10. Exceptions are few and meant: the prism beside the Prism Tabs (`materials/prism_glass.gdshader`), the small crystals in the geode, the eight tuned crystals (whose edges are still rounded), the `geometry` trip effect, flat paper and signs, what the shaders draw.
 
 **It is checked.** The test `style` in `dev/test12.gd` fails when a model has no paint (which is what a bare box is) or comes from a stock pack, and `dev/doc.py --check` fails when a shader draws facets. Neither can tell whether something is pretty: photograph it.
