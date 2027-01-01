@@ -77,6 +77,8 @@ const OPEN_FIST: float = 0.25
 
 ## Worked out for the newer arms. Without one, the numbers above are used, and the older arms.
 @export var grip: HandGrip
+## Meters the sleeve has slid up the forearm, as it does on a raised arm. Only with a `grip`.
+@export_range(0.0, 0.08) var sleeve_back: float = 0.0
 
 @export_group("Wrist")
 ## Whether the arm moves by itself. Whoever places it otherwise switches this off.
@@ -228,6 +230,8 @@ func _arrange_whole() -> void:
 	_put("wrist", _about(WHOLE_WRIST, Basis(Quaternion.IDENTITY.slerp(bend, 0.5))))
 	_put("forearm", fore)
 	_put("upper", fore * _about(WHOLE_WRIST + Vector3.BACK * FOREARM, Basis(Quaternion(Vector3.BACK, onward))))
+	for node: Node in _model.find_children("Sleeve_*", "MeshInstance3D", true, false) if sleeve_back > 0.0 else []:
+		(node as MeshInstance3D).position = bend * Vector3.BACK * sleeve_back / size
 	var shut: float = closed() if not _apart.is_zero_approx() else 1.0
 	for bone: int in DIGITS.size():
 		var digit: int = bone / PER_DIGIT

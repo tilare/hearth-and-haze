@@ -91,7 +91,7 @@ def about(r, d=.0): return [-.018-r/SIZE, d, -.072]          # what lies on the 
 # ---- the things
 def tankard(**k):
     # a fist around the handle, the thumb over its shoulder
-    at = (.099, .088, -.0016); return solve('tankard', Shape('tankard', at), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .13]+about(.010), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
+    at = (.1095, .088, -.0016); return solve('tankard', Shape('tankard', at), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .13]+about(.010), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)
 def teacup(**k):
     # as the tankard: three fingers through the handle, the thumb over its shoulder
     at = (.1015, .052, 0); return solve('teacup', Shape('teacup', at, reach=(.115, .125, .125), cell=.002), at, rot([0, 1, 0], .75), FIST[:6]+[.95, -.05, .55, .15]+about(.007), want=(1, 1, .8, 1.2, .8), loose=(.28, .3), **k)

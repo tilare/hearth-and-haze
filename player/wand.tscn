@@ -179,6 +179,7 @@ unique_name_in_owner = true
 transform = Transform3D(0.9476, 0.2556, 0.1914, -0.316, 0.837, 0.4468, -0.046, -0.4839, 0.8739, 0, 0, 0.015)
 script = ExtResource("own59")
 grip = ExtResource("grip_hand")
+sleeve_back = 0.035
 side = 1
 index = Vector2(0.5508, 1.0234)
 middle = Vector2(0.9515, 0.9399)

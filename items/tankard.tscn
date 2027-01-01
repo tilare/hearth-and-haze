@@ -77,7 +77,7 @@ bus = &"Effects"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.094, -0.002)
 
 [node name="Own" type="Node3D" parent="Hand"]
-transform = Transform3D(0.7983, 0.1794, 0.5749, -0.1235, 0.9831, -0.1353, -0.5895, 0.037, 0.8069, 0, -0.006, 0.0004)
+transform = Transform3D(0.7983, 0.1794, 0.5749, -0.1235, 0.9831, -0.1353, -0.5895, 0.037, 0.8069, 0.0105, -0.006, 0.0004)
 script = ExtResource("own59")
 grip = ExtResource("grip_hand")
 side = 1

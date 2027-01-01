@@ -3,7 +3,7 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hero import *
 def lay(p,R=None,at=(0,0,0)):
     R=np.eye(3) if R is None else R; return Piece(p.v@R.T+V(*at),p.n@R.T,p.f,p.wear,R@p.axis,p.kind)
-# ---------------- tankard. Inside, lip and handle are measured by the beer and by the grip: keep them
+# ---------------- tankard. Inside, lip and handle are measured by the beer and by the grip: keep them. The handle leaves 33 mm, room for a fist that closes around it
 def mug():
     T=Hero('mug')
     def stave(q,g): k=1-.014*np.exp(-((((g*14/TAU)%1)-.5)/.10)**2)+.003*np.sin(np.floor(g*14/TAU)*2.7); return np.stack([q[:,0]*k,q[:,1]+.0008*np.sin(np.floor(g*14/TAU)*4.1+1)*sm(.12,.15,q[:,1]),q[:,2]*k],1)
@@ -12,8 +12,8 @@ def mug():
     for a,b,r in((.0040,.0275,.0655),(.0835,.1150,.0645)):
         T.put('brass',shell([(r-.004,a),(r+.0005,a+.0004),(r+.0024,a+.0028),(r+.0018,a+.006),(r+.0018,b-.006),(r+.0024,b-.0028),(r+.0005,b-.0004),(r-.004,b)],24,64))
         for i in range(10): g=i*TAU/10+.3; T.put('brass',ball(.0030,(1,1,.55),10,6),(math.sin(g)*(r+.0018),(a+b)/2,math.cos(g)*(r+.0018)),(0,math.degrees(g),0))
-    P=spline([(.0560,.0365,-.0016),(.0700,.0400,-.0016),(.0860,.0500,-.0016),(.0950,.0650,-.0016),(.0985,.0880,-.0016),(.0995,.1120,-.0016),(.0975,.1310,-.0016),(.0885,.1420,-.0016),(.0720,.1450,-.0016),(.0560,.1440,-.0016)],44)
-    q=tube(P,[.0090+.0012*abs(2*i/44-1)**4 for i in range(45)],False,14); q.v=(q.v-V(0,0,-.0016))*V(1,1,1.16)+V(0,0,-.0016); T.put('wood_dark',q); T.put('brass',ball(.0070,(1.1,.8,1.1),16,10),(.0945,.1435,-.0016))
+    P=spline([(.0560,.0300,-.0016),(.0760,.0310,-.0016),(.0960,.0375,-.0016),(.1070,.0530,-.0016),(.1095,.0800,-.0016),(.1100,.1120,-.0016),(.1065,.1320,-.0016),(.0940,.1435,-.0016),(.0740,.1460,-.0016),(.0560,.1445,-.0016)],48)
+    q=tube(P,[.0086+.0016*abs(2*i/48-1)**4 for i in range(49)],False,14); q.v=(q.v-V(0,0,-.0016))*V(1,1,1.16)+V(0,0,-.0016); T.put('wood_dark',q); T.put('brass',ball(.0070,(1.1,.8,1.1),16,10),(.0755,.1538,-.0016))
     place('items/tankard','Mug','mug')
 def book(T,mat,w,h,d,at,R=None,stamp=None,seed=0,trim='amber'):
     # lying flat: w along X with the spine at -X, h high, d along Z

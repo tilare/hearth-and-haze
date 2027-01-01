@@ -1,5 +1,5 @@
 # Works out how the whole hand holds things and writes player/wizard/grips/*.tres: fit.sh [names]; SECONDS_EACH=80 SEEDS="1 2 3"
-# PICK=<seed> takes that one instead of the best. NOFIT=1 only writes what is in dev/hands/grips.json.
+# GO_ON=1 starts from what is in dev/hands/grips.json. PICK=<seed> takes that one instead of the best. NOFIT=1 only writes what is in dev/hands/grips.json.
 cd "$(dirname "$0")" || exit 1; . ../where.sh; W=$(cd .. && pwd -W); mkdir -p ../isolated; n=${*:-tankard pipe joint wand pet}
 if [ -z "$NOFIT" ]; then
 "$G" --headless --audio-driver Dummy --path "${W%/dev}" -s "$W/dump59.gd" 2>&1 | grep -E "SCRIPT ERROR|Parse"

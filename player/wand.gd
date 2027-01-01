@@ -22,6 +22,8 @@ const HIDDEN: Array = [Vector3(0.36, -0.62, -0.26), Vector3(-30.0, 12.0, 0.0)]
 ## has to bend. Degrees, and meters that keep the tip in view. The same in dev/hands/fit.py.
 const TILT: Vector3 = Vector3(24.0, 12.0, 0.0)
 const LOWERED: Vector3 = Vector3(0.02, -0.055, 0.03)
+## How far it is pushed forward along itself: the hand holds it near its end, and the moon there stays out of the sleeve.
+const FORWARD: float = 0.054
 
 ## Out, back over the shoulder, a flick.
 const SPARK_POSES: Array[Array] = [
@@ -278,7 +280,8 @@ func _pose() -> void:
 		var over: Vector2 = Vector2(cos(angle), sin(angle)) * drawn
 		turn += Vector3(over.y * TRACE_SWING.y, -over.x * TRACE_SWING.x, 0.0)
 		place += Vector3(over.x * TRACE_REACH.x, over.y * TRACE_REACH.y, 0.0)
-	_grip.transform = Transform3D(Basis.from_euler(turn + TILT * (PI / 180.0)), place + LOWERED)
+	var turned := Basis.from_euler(turn + TILT * (PI / 180.0))
+	_grip.transform = Transform3D(turned, place + LOWERED - turned.z * FORWARD)
 
 
 ## Slow, quick, slow, like the tween of the seam.

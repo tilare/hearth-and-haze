@@ -7,7 +7,7 @@
 - `items/tankard.gd`: a few gulps of beer; refilled at the keg by `props/beer_tap.gd` (stream drawn by `props/beer_stream.gdshader`).
   - The surface (`items/beer.gdshader`) stays level with the world however the mug is held, because `items/beer_level.gdshaderinc` works out its height from the model matrix; so the twin in the mirror does the same by itself. `items/slosh.gd` (`Slosh`, shared with the teacup) adds the swinging (`lean`, a spring pushed by the vessel's own movement) and small waves (`stir`).
   - `foam` rises with the pouring and settles within about two minutes to `FOAM_LEFT`. It leaves lace on the wood up to the highest mark (`items/beer_lace.gdshader`: a collar, rings left by the gulps, patches with holes and bubbles, all with real edges), which dries in 4 minutes. Neither is saved.
-  - `EMPTY_Y`, `FULL_Y` and `LIP` belong to the shape of the mug.
+  - `EMPTY_Y`, `FULL_Y` and `LIP` belong to the shape of the mug. Its handle stands out 33 mm, or no fist could close around it.
 - `items/letter.gd`: any letter received; raised, it covers the view.
 - `items/teacup.gd`: see 22.
 - `items/watering_can.gd`: pours onto `Waterable` nodes, never empty.
