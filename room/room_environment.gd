@@ -39,8 +39,6 @@ const WHITEOUT: Vector2 = Vector2(95.0, 0.6)
 const CLOUD_METERS: float = 420.0
 ## The light on the highest summits while the sun comes up and goes down.
 const PEAK_GLOW: Color = Color(1.0, 0.36, 0.30)
-## Half the width of the sun, in radians. Also in climate/sun.gdshaderinc.
-const SUN_SIZE: float = 0.038
 const EVENING_PEAK_GLOW: Color = Color(1.9, 0.34, 0.12)
 ## While the sun stands between these heights, in degrees, the sky burns: coming down, and after it has set.
 const FIRE_BEGINS: Vector2 = Vector2(27.0, 13.0)
@@ -55,6 +53,8 @@ const HAZE_LIGHT: Vector2 = Vector2(0.04, 0.11)
 
 ## The light water mirrors: how bright the sun's is at its strongest, and what the burning sky makes of its color.
 const ON_WATER: float = 0.40
+## How dark everything gets behind the dark glass of the telescope.
+const GLASS_DIMS: float = 0.03
 const WATER_GOLD: Color = Color(1.0, 0.44, 0.09)
 ## The lower the sun, in degrees, the more of that.
 const WATER_TURNS_GOLD: Vector2 = Vector2(46.0, 14.0)
@@ -70,6 +70,11 @@ var _seconds: float = 0.0
 var _halo: TripHalo
 ## What the moon is like tonight. Also read by the telescope.
 var moon: Moon = Moon.new()
+## And the sun today.
+var sun: Sun = Sun.new()
+## The dark glass of the telescope, from 0 to 1. Set by the telescope.
+var dark_glass: float = 0.0
+var _glass_was: float = 0.0
 ## In the club of the mice there is neither sun nor moon.
 var _below: bool = false
 var _skyline: Skyline
@@ -81,6 +86,8 @@ var mirrored: Dictionary[StringName, Vector4] = {}
 ## Also read by the star dome.
 @onready var sky: ShaderMaterial = _environment.sky.sky_material
 @onready var _sun: DirectionalLight3D = $Sun
+@onready var _exposure: float = _environment.tonemap_exposure
+@onready var _glow: float = _environment.glow_intensity
 @onready var _moon: DirectionalLight3D = $Moon
 @onready var _moon_color: Color = _moon.light_color
 @onready var _land_shadow: LandShadow = $LandShadow
@@ -108,6 +115,7 @@ func _process(delta: float) -> void:
 	_update_lights()
 	_update_sky()
 	_update_air()
+	_look_through_glass()
 	village_windows.set_shader_parameter("emission_energy", WINDOW_GLOW * Climate.seen_look.village_lights)
 	HOMES.set_shader_parameter("village_dusk", Climate.seen_look.village_lights)
 	HOMES.set_shader_parameter("village_late", clampf(inverse_lerp(BEDTIME.x, BEDTIME.y, Climate.clock + (1.0 if Climate.clock < 0.3 else 0.0)), 0.0, 1.0))
@@ -116,8 +124,10 @@ func _process(delta: float) -> void:
 func _update_lights() -> void:
 	var clear: float = Climate.seen_air.sunlight
 	var sun_at: Vector2 = _along(SUN_PATH)
+	sun.update(sun_at.x, sun_at.y, _skyline)
+	sun.announce(sun_at.y > -3.0 and Climate.seen_air.overcast < 0.4 and Climate.seen_look.stars < 0.7)
 	_sun.light_color = Climate.seen_look.sun_color
-	_sun.light_energy = Climate.seen_look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y)
+	_sun.light_energy = Climate.seen_look.sun_energy * clear * smoothstep(-1.0, 8.0, sun_at.y) * (1.0 - sun.covered)
 	_aim(_sun, sun_at)
 	var moon_at: Vector2 = _along(MOON_PATH)
 	moon.update(moon_at.y)
@@ -183,7 +193,7 @@ func _light_water(sun_at: Vector2, moon_at: Vector2) -> void:
 	var clear: float = 0.0 if _below else Climate.seen_air.sunlight * (1.0 - Climate.seen_air.overcast)
 	var burning: float = fire(sun_at.y)
 	var gold: Color = look.sun_color.lerp(WATER_GOLD, smoothstep(WATER_TURNS_GOLD.x, WATER_TURNS_GOLD.y, sun_at.y)) * look.sun_energy * ON_WATER
-	_share_light(&"sun_way", &"sun_shine", sun_at, SUN_SIZE, gold * clear * _over_ridge(sun_at), 1.0)
+	_share_light(&"sun_way", &"sun_shine", sun_at, Sun.SIZE, gold * (1.0 - sun.covered) * clear * _over_ridge(sun_at), 1.0)
 	_share_light(&"moon_way", &"moon_shine", moon_at, moon.size, moon.light * moon.light * moon.light * (1.0 + 1.6 * moon.covered) * clear * look.stars * _over_ridge(moon_at), Climate.moon_age())
 	var gleam: Color = GLEAM * burning * clear * (1.0 - dusk(sun_at.y))
 	_mirror(&"evening_light", Vector4(gleam.r, gleam.g, gleam.b, 0.0))
@@ -230,6 +240,11 @@ func _update_sky() -> void:
 	var sun_at: Vector2 = _along(SUN_PATH)
 	sky.set_shader_parameter("sun_energy", look.sun_energy * smoothstep(-5.0, 3.0, sun_at.y))
 	sky.set_shader_parameter("sun_direction", _direction(sun_at))
+	sky.set_shader_parameter("sun_moon", Vector3(sun.moon_at.x, sun.moon_at.y, sun.total))
+	sky.set_shader_parameter("sun_hidden", sun.covered)
+	sky.set_shader_parameter("sun_green", sun.green)
+	sky.set_shader_parameter("sun_dogs", sun.dogs)
+	sky.set_shader_parameter("sun_turned", Sun.turned())
 	sky.set_shader_parameter("fire", fire(sun_at.y))
 	sky.set_shader_parameter("dusk", dusk(sun_at.y))
 	sky.set_shader_parameter("afterglow", afterglow(sun_at.y))
@@ -278,6 +293,18 @@ func _update_air() -> void:
 	_halo.update(1.0 - lerpf(DAY_HOLDS_BACK.x, DAY_HOLDS_BACK.y, out) * smoothstep(0.7, 2.0, look.daylight))
 
 
+## Everything is dimmed behind the dark glass but the sun, which the sky draws so much brighter.
+func _look_through_glass() -> void:
+	if dark_glass <= 0.0 and _glass_was <= 0.0:
+		return
+	_glass_was = dark_glass
+	var dims: float = lerpf(1.0, GLASS_DIMS, dark_glass)
+	_environment.tonemap_exposure = _exposure * dims
+	_environment.glow_intensity = _glow * (1.0 - dark_glass)
+	sky.set_shader_parameter("dark_glass", dark_glass)
+	sky.set_shader_parameter("glass_dims", dims)
+
+
 func _tint(parameter: String, color: Color, cloud: Color, gray: float) -> void:
 	sky.set_shader_parameter(parameter, color.lerp(cloud, gray))
 
@@ -290,6 +317,10 @@ func _gloomy(color: Color) -> Color:
 ## Toward whichever of the two gives the light: the sun, or by night the moon.
 static func light_direction() -> Vector3:
 	return _direction(_along(MOON_PATH) if Climate.seen_look.stars > 0.5 else _along(SUN_PATH))
+
+
+static func toward_sun() -> Vector3:
+	return _direction(_along(SUN_PATH))
 
 
 static func sun_compass() -> float:

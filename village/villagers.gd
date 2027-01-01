@@ -185,6 +185,11 @@ func _think() -> void:
 		one.go(_wanted(index), _net)
 		if shows and not one.is_walking():
 			one.react(Villager.Pose.CHEER if one.data.is_child or fposmod(one.lot * 13.0 + _lingers * 0.02 + maxf(_fireworks.elapsed, 0.0) * 0.05, 1.0) < 0.12 else Villager.Pose.STAND, _above_the_meadow(), 2.0)
+	# When the day goes dark at noon they stand where they are, lantern in hand, and look up.
+	if Climate.look.stars > 0.1 and Codex.holds(Sun.ECLIPSED):
+		for one: Villager in people:
+			if not one.is_walking() and not one.is_inside():
+				one.react(Villager.Pose.STAND, _high_noon(), THINK * 2.0)
 	_wave_now_and_then()
 	_easel.visible = _is_at(person(&"painter"), &"paints")
 	var heap: float = smoothstep(SNOW, 0.85, Climate.snow_cover)
@@ -195,6 +200,10 @@ func _think() -> void:
 
 func _is_at(one: Villager, where: StringName) -> bool:
 	return one.place.id == where and not one.is_walking()
+
+
+func _high_noon() -> Vector3:
+	return RoomEnvironment.toward_sun() * 2000.0
 
 
 func _above_the_meadow() -> Vector3:

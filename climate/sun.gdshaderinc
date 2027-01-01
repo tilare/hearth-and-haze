@@ -14,6 +14,19 @@ uniform float dusk : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D skyline : filter_linear, repeat_disable;
 const float SKYLINE_HALF = 1.2;
 
+/// Where the moon stands before it, in half widths of the sun (climate/sun.gd), and how total that is.
+uniform vec3 sun_moon = vec3(99.0, 0.0, 0.0);
+/// How much of it is hidden.
+uniform float sun_hidden : hint_range(0.0, 1.0) = 0.0;
+uniform float sun_green : hint_range(0.0, 1.0) = 0.0;
+uniform float sun_dogs : hint_range(0.0, 1.0) = 0.0;
+/// The dark glass of the telescope, and by how much everything is dimmed behind it.
+uniform float dark_glass : hint_range(0.0, 1.0) = 0.0;
+uniform float glass_dims = 1.0;
+/// How far the sun has turned, in radians.
+uniform float sun_turned = 0.0;
+const float SUN_MOON_WIDE = 1.16;
+
 // Darker and purer than they look: the tone curve of the game bleaches whatever is bright.
 const vec3 SUN_GOLD = vec3(0.74, 0.195, 0.010);
 const vec3 SUN_CORAL = vec3(0.66, 0.085, 0.022);
@@ -53,7 +66,7 @@ vec4 sun_face(vec3 dir, vec3 beside, vec3 over, vec3 to_sun, vec3 light, float n
 	float shiver = noise(vec2(dir.y * 260.0, now * 0.55)) - 0.5 + 0.5 * (noise(vec2(dir.y * 620.0 + 9.0, now * 0.9)) - 0.5);
 	at.x += shiver * 0.16 * near_land * smoothstep(0.75, -0.75, at.y) * sign(at.x) * smoothstep(0.1, 0.6, abs(at.x));
 	float off = length(at);
-	float soft = mix(0.30, 0.035, low);
+	float soft = mix(0.30, 0.035, max(low, smoothstep(0.15, 0.6, sun_hidden)));
 	float solid = smoothstep(1.0, 1.0 - soft, off);
 	if (solid <= 0.0) {
 		return vec4(0.0);
@@ -117,4 +130,161 @@ vec2 evening_banks(vec3 dir, float drift) {
 	shape *= smoothstep(0.02, 0.07, dir.y) * smoothstep(0.42, 0.20, dir.y);
 	float solid = smoothstep(0.55, 0.68, shape);
 	return vec2(solid, solid * (1.0 - smoothstep(0.62, 0.76, shape)));
+}
+
+// ---- Special days, and the sun through dark glass
+
+/// 1 where the moon is in front.
+float sun_shadow(vec2 at) {
+	return smoothstep(SUN_MOON_WIDE + 0.012, SUN_MOON_WIDE - 0.012, distance(at, sun_moon.xy));
+}
+
+/// The silver crown one only sees while all of the sun is hidden: long streamers, longest along its waist.
+vec3 sun_corona(vec2 at, float now) {
+	float off = length(at);
+	vec2 way = at / max(off, 0.001);
+	float streamers = noise(way * 3.1 + 11.0) * 0.55 + noise(way * 8.0 + 3.0 + now * 0.01) * 0.30 + noise(way * 21.0 + 9.0) * 0.15;
+	float reach = mix(0.45, 1.9, smoothstep(0.30, 0.75, streamers)) * mix(0.75, 1.35, way.x * way.x);
+	float out_there = max(off - 1.0, 0.0);
+	float crown = exp(-out_there / reach * 1.9) * (0.35 + 0.65 * streamers) + exp(-out_there * 4.5) * 0.9;
+	vec3 color = vec3(0.74, 0.82, 1.0) * crown * 0.95;
+	// A hem of rose right at the edge.
+	color *= 1.0 - sun_shadow(at);
+	return color + (1.0 - sun_shadow(at)) * vec3(1.5, 0.22, 0.30) * exp(-out_there * 26.0) * (0.35 + 0.65 * noise(way * 9.0 + 30.0));
+}
+
+/// The last point of the sun beside the moon, and the first one after: one bright bead.
+float sun_bead(vec2 at) {
+	float apart = length(sun_moon.xy);
+	float there = smoothstep(0.10, 0.17, apart) * smoothstep(0.42, 0.20, apart);
+	return there * exp(-distance(at, -sun_moon.xy / max(apart, 0.001)) * 3.6);
+}
+
+/// Two bright false suns beside the real one, and the pale ring they stand on, drawn by crystals of ice.
+vec3 sun_ice(vec3 dir, vec3 to_sun, float sun_angle) {
+	const float RING = 0.384;
+	float out_there = sun_angle - RING;
+	float level = (dir.y - to_sun.y) / 0.040;
+	float beside = exp(-level * level);
+	// Red turns toward the sun, blue away from it, and a white tail follows.
+	vec3 off = (vec3(out_there) - vec3(-0.012, 0.004, 0.021)) / 0.0145;
+	vec3 colors = exp(-off * off) * vec3(1.15, 0.85, 0.95);
+	vec3 dog = colors * 1.15 + vec3(0.75, 0.78, 0.85) * smoothstep(0.0, 0.03, out_there) * exp(-max(out_there, 0.0) * 13.0) * 0.38;
+	vec3 ring = smoothstep(vec3(-0.020, -0.014, -0.008), vec3(0.006, 0.012, 0.018), vec3(out_there)) * exp(-max(out_there, 0.0) * 15.0);
+	return dog * beside * 1.5 + ring * vec3(0.20, 0.19, 0.20);
+}
+
+/// A dark spot: how deep in its heart, and how much of the streaked hem around that.
+vec2 sun_spot(vec2 off, float size, float lot) {
+	float far = length(off) / size;
+	float turn = atan(off.y, off.x);
+	vec2 way = vec2(cos(turn), sin(turn));
+	float ragged = (noise(way * 2.6 + lot * 17.0) - 0.5) * 0.40 + (noise(way * 7.0 + lot * 31.0) - 0.5) * 0.16;
+	float streaks = noise(way * 15.0 + lot * 5.0);
+	return vec2(smoothstep(0.52, 0.38, far + ragged * 0.6), smoothstep(1.10, 0.80, far + ragged + (streaks - 0.5) * 0.12) * (0.78 + 0.22 * streaks));
+}
+
+/// An arc with round ends, from the paws around to the back.
+float sun_cat_tail(vec2 off) {
+	const float MIDDLE = -1.15;
+	const float HALF = 1.45;
+	const float FAR = 0.80;
+	vec2 at = vec2(-off.x * sin(MIDDLE) + off.y * cos(MIDDLE), off.x * cos(MIDDLE) + off.y * sin(MIDDLE));
+	at.x = abs(at.x);
+	vec2 tip = vec2(sin(HALF), cos(HALF));
+	return (tip.y * at.x > tip.x * at.y ? distance(at, tip * FAR) : abs(length(at) - FAR)) - 0.095;
+}
+
+/// One spot has the shape of a cat, curled up asleep. All others turn with the sun; it has not moved.
+float sun_cat(vec2 off) {
+	off = mat2(vec2(0.98, 0.17), vec2(-0.17, 0.98)) * off;
+	float body = length((off - vec2(0.08, -0.06)) * vec2(0.92, 1.06)) - 0.60;
+	float head = length(off - vec2(-0.44, 0.20)) - 0.35;
+	// Body and head run into each other like fur.
+	float near = clamp(0.5 + 0.5 * (head - body) / 0.10, 0.0, 1.0);
+	float cat = mix(head, body, near) - 0.10 * near * (1.0 - near);
+	vec2 ear = off - vec2(-0.63, 0.47);
+	float ears = max(abs(ear.x + ear.y * 0.20) * 1.25 + ear.y * 0.62 - 0.17, -ear.y - 0.12);
+	ear = off - vec2(-0.27, 0.49);
+	ears = min(ears, max(abs(ear.x - ear.y * 0.12) * 1.25 + ear.y * 0.62 - 0.17, -ear.y - 0.12));
+	// The tail comes around in front, with a thin gap of light before it.
+	return min(min(cat, ears), sun_cat_tail(off - vec2(0.06, -0.06)));
+}
+
+/// Its face as the dark glass shows it. Reaches past the edge, where arcs of fire stand. `at` runs from -1 to 1.
+vec4 sun_through_glass(vec2 at, float now) {
+	float off = length(at);
+	vec2 way = at / max(off, 0.001);
+	float turn = atan(at.y, at.x);
+	if (off > 1.0) {
+		float out_there = off - 1.0;
+		float hem = exp(-out_there * 42.0) * (0.35 + 0.65 * noise(vec2(turn * 46.0, out_there * 16.0 - now * 0.10)));
+		float arcs = 0.0;
+		for (int i = 0; i < 5; i++) {
+			float lot = hash(vec2(float(i), 7.0));
+			float beside = atan(sin(turn - lot * 1.1 - float(i) * 1.257), cos(turn - lot * 1.1 - float(i) * 1.257));
+			// Each grows and sinks again, one after the other.
+			float life = 0.5 + 0.5 * sin(now * 0.030 * (0.7 + lot) + float(i) * 2.1);
+			float size = (0.10 + 0.12 * hash(vec2(float(i), 19.0))) * (0.40 + 0.60 * life);
+			vec2 here = vec2(beside * (0.55 + 0.35 * lot) + out_there * (lot - 0.5) * 0.7, out_there * (1.0 + 0.5 * lot));
+			float high = length(here) / size;
+			float along = atan(here.y, here.x);
+			// Threads of fire that follow the arch from one foot to the other.
+			float threads = noise(vec2(high * 17.0 + lot * 40.0, along * 1.3 + now * 0.05)) * 0.6 + noise(vec2(high * 38.0 + lot * 70.0, along * 2.2 - now * 0.08)) * 0.4;
+			float arch = smoothstep(1.06, 0.88, high + (threads - 0.5) * 0.16) * smoothstep(0.42, 0.72, high);
+			arcs += arch * smoothstep(0.22, 0.70, threads) * (0.45 + 0.75 * life) + 0.10 * life * smoothstep(1.0, 0.3, high);
+		}
+		float solid = clamp(hem + arcs, 0.0, 1.0);
+		return vec4(mix(vec3(0.75, 0.055, 0.010), vec3(0.90, 0.13, 0.010), solid), solid);
+	}
+	float front = sqrt(max(1.0 - off * off, 0.0));
+	// Grains that well up between darker lanes, in three sizes.
+	vec2 ball = at * (1.0 + 0.55 * (1.0 - front));
+	vec2 stir = vec2(noise(ball * 5.0 + now * 0.030), noise(ball * 5.0 + 17.0 - now * 0.026)) - 0.5;
+	float broad = fbm(ball * 6.0 + stir * 1.2 + now * 0.008) - 0.5;
+	float grains = puffs(ball * 24.0 + stir * 2.6) * 0.62 + puffs(ball * 51.0 + stir * 4.0 + 7.0) * 0.38;
+	float shine = pow(front, 0.55) * 0.86 + broad * 0.42 + (grains - 0.52) * 0.55;
+
+	// Spots in two belts, carried around by its turning.
+	vec3 ground = vec3(at, front);
+	float dark = 0.0;
+	float hem = 0.0;
+	float bright = 0.0;
+	for (int i = 0; i < 9; i++) {
+		float lot = hash(vec2(float(i), 3.0));
+		float second = hash(vec2(float(i), 11.0));
+		float around = float(i) * 0.698 + lot * 0.5 + sun_turned;
+		float up = (i % 2 == 0 ? 1.0 : -1.0) * mix(0.14, 0.46, second);
+		vec3 middle = vec3(sin(around) * cos(up), sin(up), cos(around) * cos(up));
+		if (middle.z < 0.02) {
+			continue;
+		}
+		vec3 east = normalize(cross(vec3(0.0, 1.0, 0.0), middle));
+		vec2 there = vec2(dot(ground, east), dot(ground, cross(middle, east)));
+		if (dot(ground, middle) < 0.5) {
+			continue;
+		}
+		// None comes too near to the one that has not moved.
+		float size = mix(0.040, 0.105, lot * lot) * smoothstep(0.20, 0.32, distance(middle.xy, vec2(0.34, -0.36)));
+		if (size < 0.004) {
+			continue;
+		}
+		vec2 spot = max(sun_spot(there, size, lot), max(sun_spot(there - vec2(size * 1.7, size * 0.35), size * 0.46, second), sun_spot(there - vec2(size * 2.4, -size * 0.3), size * 0.26, lot + 0.4)));
+		dark = max(dark, spot.x);
+		hem = max(hem, spot.y);
+		bright += exp(-dot(there, there) / (size * size * 7.0)) * 0.20;
+	}
+	vec2 by_cat = (at - vec2(0.34, -0.36)) / 0.10;
+	if (dot(by_cat, by_cat) < 4.0) {
+		float cat = sun_cat(by_cat);
+		dark = max(dark, smoothstep(0.05, -0.05, cat));
+		hem = max(hem, smoothstep(0.26, 0.05, cat + (noise(by_cat * 7.0) - 0.5) * 0.14) * 0.6);
+	}
+	// Bright veins around the spots show best toward the edge.
+	shine += bright * (1.0 - front * 0.6) * (0.4 + 1.2 * noise(ball * 31.0 + stir * 3.0));
+	vec3 color = mix(vec3(0.42, 0.045, 0.006), vec3(0.72, 0.135, 0.008), smoothstep(0.0, 0.55, shine));
+	color = mix(color, vec3(1.25, 0.43, 0.035), smoothstep(0.45, 1.15, shine));
+	color *= mix(1.0, 0.34, hem * (1.0 - dark));
+	color = mix(color, vec3(0.055, 0.010, 0.004), dark * 0.96);
+	return vec4(color, 1.0);
 }

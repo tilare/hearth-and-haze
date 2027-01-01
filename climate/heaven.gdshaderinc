@@ -8,27 +8,43 @@ global uniform vec4 sun_shine;
 global uniform vec4 moon_way;
 global uniform vec4 moon_shine;
 
-/// How much of a light comes back from rough water. A ripple there has to lean just so to throw it to the eye: the
-/// less it must lean, the more ripples do. That alone draws the path, long toward the light and narrow across.
-/// `wide` is how steep ripples are, `pixel` how large a pixel is there, in meters.
-float glitter_path(vec3 place, vec3 to_eye, vec3 to_light, float wide, float passed, float pixel) {
+/// How much of a light comes back from water with waves on it. To throw the light to the eye, a place has to lean just
+/// so (`need`). Real waves say how it does lean; those too fine for a pixel only make it rougher, so the path is a soft
+/// sheen from afar and breaks into curved glints up close, without an edge or a flicker anywhere in between.
+/// `wide` is how steep the waves are. The path gets its shape from that alone.
+float glitter_path(vec3 place, vec3 to_eye, vec3 to_light, float wide, float passed) {
 	vec3 between = normalize(to_eye + to_light);
-	vec2 lean = between.xz / max(between.y, 0.05);
-	vec2 ahead = normalize(to_light.xz);
-	float along = dot(lean, ahead) / (wide * 1.35);
-	float across = dot(lean, vec2(-ahead.y, ahead.x)) / wide;
-	float share = exp(-0.5 * (along * along + across * across));
-	if (share < 0.01) {
+	vec2 need = between.xz / max(between.y, 0.05);
+	// Taken here, where all of the water passes, or the edge of the path would show.
+	vec2 along_x = dFdx(place.xz);
+	vec2 along_y = dFdy(place.xz);
+	if (dot(need, need) > wide * wide * 14.0) {
 		return 0.0;
 	}
-	// Short strokes that lie across the line of sight, each awake for a moment.
-	vec2 q = vec2(atan(place.x, -place.z) * 300.0, length(place.xz));
-	float strokes = trip_noise(vec3(q * vec2(0.24, 0.21), passed * 0.55)) * 0.58
-			+ trip_noise(vec3(q * vec2(0.62, 0.55) + 7.0, passed * 0.9)) * 0.42;
-	float close = 1.0 - smoothstep(0.10, 0.45, pixel);
-	strokes = mix(strokes, strokes * 0.62 + trip_noise(vec3(q * vec2(2.1, 2.9) + 3.0, passed * 1.3)) * 0.38, close);
-	float least = mix(0.74, 0.34, share);
-	return smoothstep(least, least + 0.11, strokes) * (0.25 + 0.75 * share) + share * share * 0.16;
+	const int WAVES = 13;
+	// Calm and ruffled places, and crests that bend, or the waves would march in rows.
+	float gusts = 0.65 + 0.70 * trip_noise(vec3(place.xz * 0.045, passed * 0.05));
+	vec2 bend = vec2(trip_noise(vec3(place.xz * 0.11, passed * 0.06)), trip_noise(vec3(place.zx * 0.11 + 31.0, passed * 0.06))) * 5.0
+			+ vec2(trip_noise(vec3(place.xz * 0.42 + 5.0, passed * 0.11)), trip_noise(vec3(place.zx * 0.42 + 47.0, passed * 0.11))) * 0.9;
+	vec2 at = place.xz + bend;
+	float steep = wide * gusts * sqrt(2.0 / float(WAVES));
+	vec2 leans = vec2(0.0);
+	float lost = 0.0;
+	float size = 12.0;
+	for (int i = 0; i < WAVES; i++) {
+		float turn = float(i) * 2.3999 + 0.4;
+		float k = TAU / size;
+		vec2 way = vec2(cos(turn), sin(turn)) * k;
+		float shown = smoothstep(2.4, 0.7, abs(dot(way, along_x)) + abs(dot(way, along_y)));
+		leans += way / k * cos(dot(at, way) + passed * sqrt(k) * 1.25 + float(i) * 1.7) * shown;
+		lost += 1.0 - shown * shown;
+		size *= 0.745;
+	}
+	lost /= float(WAVES);
+	float rough = wide * sqrt(0.030 + 0.60 * lost);
+	vec2 off = (need - leans * steep) / rough;
+	float share = exp(-0.5 * dot(need, need) / (wide * wide * 1.9));
+	return exp(-0.5 * dot(off, off)) * mix(1.25, 0.75, lost) * smoothstep(0.02, 0.35, share);
 }
 
 /// Sun and moon as a mirror shows them in this direction: their discs and a little of the glow around them.

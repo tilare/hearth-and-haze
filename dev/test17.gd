@@ -195,6 +195,24 @@ func t_sun() -> void:
 	var morning: float = await burns.call(.08); ok(morning > .2 and morning < .6, "mornings are gentler: %.2f" % morning)
 	var S = load("res://room/skyline.gd"); var tops: Image = R.get_node("LandShadow").range_tops; var gap: float = rad_to_deg(S.height(tops, deg_to_rad(-31))); var side: float = rad_to_deg(S.height(tops, deg_to_rad(-15))); ok(gap > 2 and gap < 9 and side > gap + 2, "the gap lies lower than the Mountain: %.1f, %.1f" % [gap, side])
 	ok(sky.get_shader_parameter("skyline") is Texture2D, "the rays know the ridges")
+# The sun's special days: eclipse, green flash, sundogs, and the dark glass of the telescope
+func t_sundays() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; var S = load("res://climate/sun.gd"); var R = main.get_node("RoomEnvironment"); var X = root.get_node("Codex"); await at_time("day"); C.set_weather(C.find_weather(&"clear")); C.snow_cover = 0.0; await secs(7)
+	var days := []; for i in 72: if S.has_eclipse(i): days.append(i)
+	ok(days == [12, 36, 60], "an eclipse every 24 days: %s" % [days]); ok(absf(S.hidden(Vector2(1.0,0)) - .55) < .15 and S.hidden(Vector2(9,0)) == 0.0 and S.hidden(Vector2.ZERO) == 1.0, "what the moon hides")
+	var before := 0.0; var jump := 0.0; var total := 0
+	for i in 601: var part: float = S.hidden(S.moon_before(12, .34 + i*.0002)); jump = maxf(jump, absf(part - before)); before = part; total += int(part >= 1.0)
+	ok(jump < .02 and before < .02, "comes and goes slowly, %.3f" % jump); var lasts: float = total*.0002*C.DAY_SECONDS; ok(lasts > 30 and lasts < 150, "all dark for %.0f seconds" % lasts)
+	C.nights = 11; C.clock = .4; await secs(.3); var light: float = R.get_node("Sun").light_energy; ok(not X.holds(&"sun:eclipse") and C.look.village_lights < .3 and light > .5, "an ordinary noon: %.2f %.2f" % [C.look.village_lights, light])
+	C.nights = 12; await secs(1.2); ok(X.holds(&"sun:eclipse") and R.sun.total > .99 and R.get_node("Sun").light_energy < .01, "the sun is gone"); ok(C.look.village_lights > .9 and C.look.stars > .3 and C.phase.id != &"night", "lamps in the village, stars at noon"); ok(R.mirrored[&"sun_shine"].x < .01, "nothing on the water")
+	C.sweep_to(C.find_time(&"sunset")); await secs(1.2); ok(C.eclipse_shown < .01, "no blinking while the hourglass turns"); await secs(5.5); C.clock = .52
+	C.nights = 7; var seen := 0; for i in 120: C.clock = .55 + i*.0003; await process_frame; await process_frame; seen += int(R.sun.green > .4)
+	ok(seen > 15 and seen < 60 and not X.holds(&"sun:green"), "a green flash of %.0f seconds" % (seen*.0003*C.DAY_SECONDS)); C.clock = .5755; await secs(.3); ok(X.holds(&"sun:green"), "it is announced"); C.nights = 8; await secs(.3); ok(not X.holds(&"sun:green"), "not every evening")
+	C.clock = .12; C.snow_cover = 1.0; await secs(.3); ok(X.holds(&"sun:dogs"), "sundogs over snow"); C.snow_cover = 0.0; await secs(.3); ok(not X.holds(&"sun:dogs"), "none without")
+	var t = N("Telescope"); C.nights = 5; C.clock = .30; var e: Environment = R._environment; var exposure: float = e.tonemap_exposure; use("Telescope","Interactable"); await secs(1.5); var aim := func(x: float, y: float) -> void: var w: Vector3 = R.sun.way_to(Vector2(x, y), t._dome.sun_direction()); t._turn_to(Vector2(atan2(-w.x,-w.z), asin(w.y)))
+	t._lean.fov = 12.0; aim.call(0, -12); await secs(1); ok(t._dark_glass < .01, "no glass beside the sun"); aim.call(0, 0); await secs(1); ok(t._dark_glass > .99 and e.tonemap_exposure < exposure * .1, "the dark glass swings in"); ok(t._sight_ahead().id == &"sun", "the sun")
+	t._lean.fov = 4.5; aim.call(.34, -.36); await secs(.3); ok(t._sight_ahead().id == &"sun_cat", "a cat on the sun"); aim.call(-.6, .5); await secs(.2); ok(t._sight_ahead().id == &"sun", "not everywhere")
+	C.nights = 12; C.clock = .4; await secs(2.0); aim.call(0, 0); await secs(1.5); ok(t._dark_glass < .01 and t._sight_ahead().id == &"sun_eclipse", "no glass while it is all dark"); C.nights = 5; C.clock = .30; await secs(1.5); t._lean.leave(); await secs(1.5); ok(t._dark_glass < .01 and absf(e.tonemap_exposure - exposure) < .001, "everything as bright as before")
 # Sun and moon lie on the water, once they have come over the mountains, and brass mirrors the evening
 func t_mirrored() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; C.nights = C.FIRST_NIGHT; var R = main.get_node("RoomEnvironment"); var got := func(clock: float, n: StringName) -> Vector4: C.clock = clock; await secs(.25); return R.mirrored[n]

@@ -22,9 +22,13 @@ const GREEN_SECONDS: float = 90.0
 const RAINBOW_CHANCE: float = 0.6
 const RAINBOW_SECONDS: float = 110.0
 const RAINBOW_FADES: float = 14.0
+## An eclipse holds its breath while the hourglass turns the sky, or the day would blink.
+const ECLIPSE_FADES: float = 0.8
 const RAINBOW: StringName = &"rainbow"
 const STARLIT: TimePhase = preload("res://climate/starlit.tres")
 const STARLIT_AIR: WeatherData = preload("res://climate/starlit_air.tres")
+## What the day turns into while the moon stands before the sun.
+const ECLIPSE: TimePhase = preload("res://climate/eclipse.tres")
 const NIGHT: StringName = &"night"
 ## For SharedRoom.
 const ACTIONS: Dictionary = {&"skip": [TYPE_FLOAT]}
@@ -62,6 +66,8 @@ var autumn: float = 0.0
 ## The bow after the rain, from 0 to 1, and how long it will still stand.
 var rainbow: float = 0.0
 var rainbow_left: float = 0.0
+## How much of an eclipse is let through: 0 while time sweeps past.
+var eclipse_shown: float = 1.0
 ## The breath of the weather, from 0 to 1: rain comes in waves, a blizzard opens and closes. The same for everybody here.
 var gust: float = 0.5
 ## The same for the leaves that found their way into the room.
@@ -101,6 +107,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_sweeping():
 		_turn(clock + days(delta))
+	eclipse_shown = move_toward(eclipse_shown, 0.0 if is_sweeping() else 1.0, delta / ECLIPSE_FADES)
 	_update_phase()
 	if weather.night_only and phase.id != NIGHT and not is_sweeping() and not Party.is_visiting():
 		set_weather(weathers[0])
@@ -305,6 +312,12 @@ func _update_phase() -> void:
 	var along: float = fposmod(clock - from.center, 1.0) / span
 	# Each phase holds for a while before giving way to the next.
 	_blend(from, to, look, _phase_fields, smoothstep(0.25, 0.75, along))
+	var dark: float = Sun.darkness(Sun.hidden(Sun.moon_before(nights, clock))) * eclipse_shown
+	if dark > 0.0:
+		var stars: float = look.stars
+		_blend(look, ECLIPSE, look, _phase_fields, dark)
+		# The stars come out at the very last.
+		look.stars = lerpf(stars, ECLIPSE.stars, dark * dark * dark)
 	var nearest: TimePhase = from if along < 0.5 else to
 	if nearest != phase:
 		phase = nearest

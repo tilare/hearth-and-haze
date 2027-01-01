@@ -84,16 +84,15 @@ void fragment() {
 	if (sun_shine.r + moon_shine.r > 0.001) {
 		// Sun and moon lay a path of glints across it, wherever nothing throws a shadow.
 		vec3 to_eye = normalize(CAMERA_POSITION_WORLD - place);
-		float pixel = length(fwidth(place.xz));
 		float open = 1.0 - clamp((1.0 - light.g) / max((1.0 - land_shade.g) * land_shade.a, 0.02), 0.0, 1.0);
 		open *= (1.0 - 0.75 * snow_cover) * (1.0 - 0.8 * rain_now) * smoothstep(0.0, 0.25, COLOR.g + COLOR.r);
 		if (sun_shine.r > 0.001) {
-			EMISSION += sun_shine.rgb * glitter_path(place, to_eye, sun_way.xyz, 0.095, seconds, pixel) * open * 1.5;
+			EMISSION += sun_shine.rgb * glitter_path(place, to_eye, sun_way.xyz, 0.095, seconds) * open * 2.1;
 		}
 		if (moon_shine.r > 0.001) {
 			// A thin moon only draws a thread.
 			float full = 1.0 - abs(moon_shine.a - 0.5) * 2.0;
-			EMISSION += moon_shine.rgb * glitter_path(place, to_eye, moon_way.xyz, mix(0.030, 0.080, full), seconds * 0.8, pixel) * open * mix(0.35, 0.80, full);
+			EMISSION += moon_shine.rgb * glitter_path(place, to_eye, moon_way.xyz, mix(0.030, 0.080, full), seconds * 0.8) * open * mix(0.35, 0.80, full);
 		}
 	}
 	if (trip_cosmos > 0.0) {

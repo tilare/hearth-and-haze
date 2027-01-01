@@ -92,6 +92,13 @@ func _build() -> void:
 	_add_button("Eclipse, from the start", _show_night.bind(Moon.Kind.ECLIPSE))
 	_add_button("Blue moon", _show_night.bind(Moon.Kind.BLUE))
 
+	_add_section("Sun")
+	_add_button("Solar eclipse, from the start", _show_day.bind(Sun.ECLIPSE_EVERY, Sun.ECLIPSE_DAY, Sun.ECLIPSE_HOURS.x))
+	_add_button("Green flash, a minute before", _show_day.bind(Sun.FLASH_EVERY, Sun.FLASH_DAY, 0.545))
+	_add_button("Sundogs over snow", func() -> void:
+		_show_day(1, 0, 0.12)
+		Climate.snow_cover = 1.0)
+
 	_add_section("Over the valley")
 	_add_button("Send the dragon", _call.bind(PassersBy.GROUP, &"send", [PassersBy.DRAGON]))
 	_add_button("Send the witch", _call.bind(PassersBy.GROUP, &"send", [PassersBy.WITCH]))
@@ -300,6 +307,13 @@ func _show_night(kind: Moon.Kind) -> void:
 	else:
 		Climate.nights = Moon.next_night(kind, Climate.nights + 1)
 	Climate.clock = Moon.ECLIPSE_HOURS.x if kind == Moon.Kind.ECLIPSE else Climate.find_time(Climate.NIGHT).center
+	Climate.set_weather(Climate.weathers[0])
+
+
+## Goes to the next day that has this place in the turn of `every`, at once and under a clear sky.
+func _show_day(every: int, which: int, clock: float) -> void:
+	Climate.nights = Sun.next_day(every, which, Climate.nights + 1)
+	Climate.clock = clock
 	Climate.set_weather(Climate.weathers[0])
 
 

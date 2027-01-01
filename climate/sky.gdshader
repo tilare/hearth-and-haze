@@ -219,16 +219,25 @@ void sky() {
 	vec3 sunlight = sun_color * sun_energy;
 	float low = smoothstep(0.55, 0.10, sun_direction.y) * smoothstep(-0.10, 0.02, sun_direction.y);
 	vec3 fire_here = burning > 0.0 ? fire_color(fire_reach(dir, sun_angle)) * mix(1.0, 0.16, dusk) : vec3(0.0);
+	float unhidden = (1.0 - sun_hidden) * (1.0 - dark_glass);
+	vec2 sun_at = vec2(0.0);
+	if (sun_angle < SUN_SIZE * 14.0) {
+		vec3 aside = normalize(cross(sun_direction, vec3(0.0, 1.0, 0.0)));
+		sun_at = vec2(dot(dir, aside), dot(dir, cross(aside, sun_direction))) / SUN_SIZE;
+	}
 	if (sun_energy > 0.01) {
-		color += sun_glare(sun_angle, low, sunlight * 0.42) * min(sun_energy, 1.0) * clear * above;
+		color += sun_glare(sun_angle, low, sunlight * 0.42) * (1.0 - 0.75 * sun_shadow(sun_at)) * min(sun_energy, 1.0) * unhidden * clear * above;
 	}
 	vec3 rays = vec3(0.0);
 	if (!AT_CUBEMAP_PASS && (sun_energy > 0.01 || burning > 0.0) && sun_angle < 1.3) {
 		vec3 beside = normalize(cross(sun_direction, vec3(0.0, 1.0, 0.0)));
 		vec2 around = normalize(vec2(dot(dir, beside), dot(dir, cross(beside, sun_direction))) + 0.00001);
 		float shafts = sun_rays(dir, sun_direction, sun_angle, around, seconds, cloud_drift, cloud_edge(clouds, overcast));
-		rays = mix(sunlight * 0.032, mix(vec3(1.0, 0.36, 0.06), vec3(0.70, 0.10, 0.04), afterglow) * 0.42, max(fire, low * 0.35)) * (1.0 - dusk) * shafts * clear * above;
+		rays = mix(sunlight * 0.032, mix(vec3(1.0, 0.36, 0.06), vec3(0.70, 0.10, 0.04), afterglow) * 0.42, max(fire, low * 0.35)) * (1.0 - dusk) * unhidden * shafts * clear * above;
 		color += rays;
+		if (sun_dogs > 0.0 && sun_angle > 0.3 && sun_angle < 0.7) {
+			color += sun_ice(dir, sun_direction, sun_angle) * mix(vec3(1.0), sunlight, 0.5) * sun_dogs * 0.55 * clear * above;
+		}
 	}
 
 	if (dir.y > 0.0 && clouds + overcast > 0.0) {
@@ -274,10 +283,26 @@ void sky() {
 	if (!AT_CUBEMAP_PASS && sun_energy > 0.01) {
 		// Before thin clouds, behind thick ones.
 		float covered = smoothstep(cloud_edge(clouds, overcast), cloud_edge(clouds, overcast) + 0.16, cloud_shape(dir, cloud_drift)) * step(0.001, clouds);
+		if (sun_angle < SUN_SIZE * 14.0) {
+			if (sun_hidden > 0.0) {
+				float seen = clear * above * (1.0 - 0.75 * covered) * (1.0 - dark_glass);
+				color += sun_corona(sun_at, seconds) * sun_moon.z * seen;
+				// The moon itself is as dark as the sky lets it be.
+				color = mix(color, vec3(0.008, 0.010, 0.022), sun_shadow(sun_at) * sun_moon.z * seen);
+				color += vec3(7.0, 6.6, 6.0) * sun_bead(sun_at) * seen;
+			}
+		}
 		if (sun_angle < SUN_SIZE * 1.3) {
 			vec3 beside = normalize(cross(sun_direction, vec3(0.0, 1.0, 0.0)));
 			vec4 face = sun_face(dir, beside, cross(beside, sun_direction), sun_direction, sunlight, seconds);
-			color = mix(color, face.rgb, face.a * clear * above * min(sun_energy * 2.0, 1.0) * (1.0 - 0.75 * covered));
+			face.a *= 1.0 - sun_shadow(sun_at);
+			face.rgb = mix(face.rgb, vec3(0.10, 2.1, 0.42), sun_green);
+			color = mix(color, face.rgb, face.a * clear * above * min(sun_energy * 2.0, 1.0) * (1.0 - 0.75 * covered) * (1.0 - dark_glass));
+		}
+		color = mix(color, vec3(0.03, 0.80, 0.24), sun_green * 0.85 * exp(-max(sun_angle - SUN_SIZE, 0.0) * 38.0) * clear * above);
+		if (dark_glass > 0.0 && sun_angle < SUN_SIZE * 1.4) {
+			vec4 near = sun_through_glass(sun_at, seconds);
+			color = mix(color, near.rgb / max(glass_dims, 0.001), near.a * (1.0 - sun_shadow(sun_at)) * clear * above * (1.0 - 0.6 * covered) * dark_glass);
 		}
 	}
 	if (burning > 0.0 && dir.y > 0.0 && dir.y < 0.42 && !AT_CUBEMAP_PASS) {

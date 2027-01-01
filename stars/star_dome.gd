@@ -20,7 +20,7 @@ const LINE_GAP: float = 0.013
 const STROKE_STEPS: int = 3
 const SETTLE_SECONDS: float = 7.0
 const SKY_PARAMETERS: Array[StringName] = [
-	&"stars", &"clouds", &"overcast", &"cloud_drift", &"moon_direction", &"moon_size", &"seconds",
+	&"stars", &"clouds", &"overcast", &"cloud_drift", &"moon_direction", &"moon_size", &"seconds", &"sun_direction", &"sun_moon",
 ]
 const FOUND_COLOR: Color = Color(0.62, 0.74, 1.0, 0.3)
 const STROKE_COLOR: Color = Color(0.5, 0.55, 1.0, 0.075)
@@ -102,6 +102,19 @@ func direction_of(star: int) -> Vector3:
 
 func moon() -> Moon:
 	return room_environment.moon
+
+
+func sun() -> Sun:
+	return room_environment.sun
+
+
+func sun_direction() -> Vector3:
+	return room_environment.sky.get_shader_parameter("sun_direction")
+
+
+## Whether there is a sun to be seen, at least a last piece of it.
+func sun_is_out() -> bool:
+	return sun_direction().y > 0.0 and Climate.seen_look.stars < 0.5 and Climate.seen_air.overcast < 0.5
 
 
 func moon_direction() -> Vector3:

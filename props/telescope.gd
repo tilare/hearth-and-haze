@@ -22,6 +22,10 @@ const ROOF_LAYER: int = 3
 ## Rising notes while a line of stars grows.
 const CHIME_STEPS: Array[int] = [0, 3, 5, 7, 10, 12, 15, 17, 19]
 
+## The dark glass swings in once the sun is this near to the middle of the view, in degrees beyond half of it, and how fast.
+const GLASS_REACH: float = 4.0
+const GLASS_SECONDS: float = 0.55
+
 const NIGHT_LINES: Array[String] = [
 	"A great many stars, none of them in a hurry.",
 	"The stars, up close. They look exactly as far away.",
@@ -42,6 +46,7 @@ var _drew: bool = false
 var _sight: SightData
 var _sight_time: float = 0.0
 var _iris: Tween
+var _dark_glass: float = 0.0
 
 @onready var _lean: LeanIn = $LeanIn
 @onready var _barrel: Node3D = %Barrel
@@ -72,6 +77,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_swing_glass(delta)
 	if not _using:
 		return
 	var ahead: Vector3 = _looking()
@@ -80,6 +86,22 @@ func _process(delta: float) -> void:
 	_glass.set_shader_parameter("on_star", 1.0 if _dome.hovered >= 0 else 0.0)
 	_glass.set_shader_parameter("stargazing", 1.0 if _can_stargaze() else 0.0)
 	_notice_sights(delta)
+
+
+## Nobody looks into the sun with a telescope, not here either. While all of it is hidden the glass is not needed.
+func _swing_glass(delta: float) -> void:
+	var wanted: bool = false
+	if _using and _dome.sun_is_out():
+		wanted = _looking().angle_to(_dome.sun_direction()) < deg_to_rad(_lean.fov * 0.5 + GLASS_REACH) and _dome.sun().total < 0.5
+	if not wanted and _dark_glass <= 0.0:
+		return
+	var before: float = _dark_glass
+	_dark_glass = move_toward(_dark_glass, 1.0 if wanted else 0.0, delta / GLASS_SECONDS)
+	if before <= 0.0 and _using:
+		_slide_sound.play()
+	var swung: float = smoothstep(0.0, 1.0, _dark_glass)
+	_glass.set_shader_parameter("dark_glass", swung)
+	_dome.room_environment.dark_glass = smoothstep(0.55, 1.0, swung)
 
 
 func _can_stargaze() -> bool:
@@ -266,9 +288,21 @@ func _sight_ahead() -> SightData:
 		var toward: Vector3 = eye.direction_to(sight.place)
 		if sight.is_moon:
 			toward = _dome.moon().way_to(Vector2(sight.place.x, sight.place.y), _dome.moon_direction())
+		if sight.is_sun:
+			var on_sun: Vector2 = Vector2(sight.place.x, sight.place.y)
+			if not _dome.sun_is_out() or not _can_be_made_out(on_sun):
+				continue
+			toward = _dome.sun().way_to(on_sun, _dome.sun_direction())
 		if ahead.angle_to(toward) < deg_to_rad(sight.reach) and sight.needs.all(Codex.holds) and not _is_in_the_dark(sight):
 			return sight
 	return null
+
+
+## What lies on the face of the sun needs the dark glass, and no moon in front of it.
+func _can_be_made_out(on_sun: Vector2) -> bool:
+	if on_sun == Vector2.ZERO or on_sun.length() > 1.0:
+		return true
+	return _dark_glass >= 1.0 and on_sun.distance_to(_dome.sun().moon_at) > Sun.MOON_WIDE
 
 
 ## Small things on the moon can only be found where the sun shines on it.

@@ -550,10 +550,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `club_fizzer.tres` | title: Fizzwick; 20 lines; topics: bliss, chat, idle |
 | `club_roller.tres` | title: Twiddle; 18 lines; topics: chat, idle, joint, none |
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
-| `raven.tres` | title: Raven; 74 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
+| `raven.tres` | title: Raven; 77 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 108 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:point, emote:wave, globe_full, idle, insult, keepsake, koi_undone, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
-| `skull.tres` | title: Skull; 154 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 115 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 157 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 118 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
@@ -561,10 +561,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 |---|---|
 | `chronicle.tres` |  |
 
-### `climate/` (2)
+### `climate/` (3)
 
 | File | Contents |
 |---|---|
+| `eclipse.tres` | title: Eclipse; daylight: 0.34; candles: 0.9; valley_mist: 0.2 |
 | `starlit.tres` | title: Starlit; daylight: 0.32; candles: 1.0; valley_mist: 0.0 |
 | `starlit_air.tres` | title: Between the stars; wind: 0.55; fog_density: 0.10 |
 
@@ -895,7 +896,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `the_tipped_tankard.tres` | title: The Tipped Tankard |
 | `the_unmoved_cat.tres` | title: The Unmoved Cat |
 
-### `stars/sights/` (49)
+### `stars/sights/` (55)
 
 | File | Contents |
 |---|---|
@@ -942,6 +943,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `mountain.tres` | place: Vector3(-114, 225, -815; reach: 4.0 |
 | `mountain_winter.tres` | needs: weather:snowfall; place: Vector3(-114, 225, -815; reach: 4.0 |
 | `raven.tres` | needs: raven_here; place: Vector3(-1.45, 1.62, -8; reach: 13.0 |
+| `sun.tres` | place: Vector3(0, 0, 0; reach: 3.2 |
+| `sun_cat.tres` | place: Vector3(0.34, -0.36, 0; reach: 0.35 |
+| `sun_dog_left.tres` | needs: sun:dogs; place: Vector3(-10.6, 0, 0; reach: 2.4 |
+| `sun_dog_right.tres` | needs: sun:dogs; place: Vector3(10.6, 0, 0; reach: 2.4 |
+| `sun_eclipse.tres` | needs: sun:eclipse; place: Vector3(0, 0, 0; reach: 3.1 |
+| `sun_green.tres` | needs: sun:green; place: Vector3(0, 0, 0; reach: 3.1 |
 | `village.tres` | place: Vector3(-47, -51, -190; reach: 5.0 |
 | `village_night.tres` | needs: time:night; place: Vector3(-47, -51, -190; reach: 5.0 |
 | `watcher.tres` | needs: time:night; place: Vector3(-16, -44.4, -179; reach: 1.7 |
@@ -1124,8 +1131,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
 - Methods: `gust_at(seconds: float) -> float`, `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
-- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
-- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
+- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `eclipse_shown: float`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
+- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `ECLIPSE_FADES = 0.8`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
 
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
 - Methods: `is_free() -> bool`, `launch(shape: Shape, first: Color, second: Color, from: Vector3, scale_: float, late: float) -> void`, `advance(delta: float, wind: Vector3) -> bool`, `put_out() -> void`, `throws(shape: Shape) -> PackedVector3Array`
@@ -1146,6 +1153,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `send(kind: StringName) -> void`, `whereabouts() -> Vector3`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `shared_state() -> Array`, `take_state(now: Array) -> void`
 - State: `who: StringName`
 - Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`
+
+**`sun.gd`** Sun < RefCounted: What the sun is up to today. Like the moon (climate/moon.gd) everything follows from Climate.nights and the clock, or from the weather, so nothing is remembered and everybody in the tower sees the same.
+- Methods: `update(compass: float, height: float, skyline: Skyline) -> void`, `announce(visible: bool) -> void`, `way_to(place: Vector2, direction: Vector3) -> Vector3`, `turned() -> float`, `has_eclipse(day: int) -> bool`, `moon_before(day: int, clock: float) -> Vector2`, `hidden(moon: Vector2) -> float`, `darkness(hidden_part: float) -> float`, `over_ridge(compass: float, height: float, skyline: Skyline) -> float`, `next_day(every: int, which: int, day: int) -> int`
+- State: `moon_at: Vector2`, `covered: float`, `total: float`, `green: float`, `dogs: float`
+- Tuning: `SIZE = 0.038`, `ECLIPSE_EVERY = 24`, `ECLIPSE_DAY = 12`, `ECLIPSE_HOURS = Vector2(0.34, 0.46)`, `MOON_WIDE = 1.16`, `COMES_FROM = 2.4`, `LINGERS = 1.9`, `MISSES = 0.03`, `FLASH_EVERY = 4`, `FLASH_DAY = 3`, `FLASH_AT = Vector2(1.0, 0.65)`, `FLASH_ENDS = 0.24`, `DOGS_SNOW = Vector2(0.30, 0.65)`, `TURN_DAYS = 13.0`
 
 **`time_phase.gd`** TimePhase < Resource: How the world looks at one time of day. Climate blends between neighbors.
 - Exports: `id: StringName`, `title: String`, `center: float`, `top_color: Color`, `horizon_color: Color`, `ground_color: Color`, `ground_horizon_color: Color`, `cloud_color: Color = Color.WHITE`, `stars: float = 0.0`, `sun_color: Color = Color.WHITE`, `sun_energy: float = 2.0`, `ambient_color: Color`, `ambient_energy: float = 0.9`, `fog_color: Color`, `haze: float = 0.014`, `village_lights: float = 0.0`, `daylight: float = 0.6`, `candles: float = 1.0`, `valley_mist: float = 0.0`, `birds: float = 0.0`, `crickets: float = 0.0`, `fireflies: float = 0.0`
@@ -1970,7 +1982,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`telescope.gd`** Telescope < Node3D: Lean in and move the mouse to look around, day or night. On a clear night, click one star and then another to join them. What the stars make is up to StarChart.
 - Methods: `perform(action: StringName, args: Array, _mine: bool) -> void`
-- Tuning: `TURN_LIMIT = 88.0`, `PITCH_LIMITS = Vector2(-30.0, 87.0)`, `TURN_SPEED = 0.0018`, `FOV_LIMITS = Vector2(4.5, 42.0)`, `ZOOM_STEP = 1.18`, `EYE_OFFSET = Vector2(1.35, 0.12)`, `STAR_REACH = 0.085`, `SIGHT_SECONDS = 0.9`, `ROOF_LAYER = 3`
+- Tuning: `TURN_LIMIT = 88.0`, `PITCH_LIMITS = Vector2(-30.0, 87.0)`, `TURN_SPEED = 0.0018`, `FOV_LIMITS = Vector2(4.5, 42.0)`, `ZOOM_STEP = 1.18`, `EYE_OFFSET = Vector2(1.35, 0.12)`, `STAR_REACH = 0.085`, `SIGHT_SECONDS = 0.9`, `ROOF_LAYER = 3`, `GLASS_REACH = 4.0`, `GLASS_SECONDS = 0.55`
 
 **`toad.gd`** Toad < Node3D: A fat philosopher, formerly of somewhere. Gives away its venom once, to those who keep asking.
 - Methods: `perform(_action: StringName, _args: Array, mine: bool) -> void`
@@ -2037,9 +2049,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
-- Methods: `fire(height: float) -> float`, `afterglow(height: float) -> float`, `dusk(height: float) -> float`, `evening(color: Color) -> Color`, `light_direction() -> Vector3`, `sun_compass() -> float`
-- State: `moon: Moon`, `mirrored: Dictionary[StringName, Vector4]`
-- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `LULL = Vector2(520.0, 0.8)`, `WHITEOUT = Vector2(95.0, 0.6)`, `CLOUD_METERS = 420.0`, `SUN_SIZE = 0.038`, `FIRE_BEGINS = Vector2(27.0, 13.0)`, `FIRE_ENDS = Vector2(-40.0, -22.0)`, `DUSK = Vector2(-4.0, -24.0)`, `MORNING_FIRE = 0.42`, `HAZE_LIGHT = Vector2(0.04, 0.11)`, `ON_WATER = 0.40`, `WATER_TURNS_GOLD = Vector2(46.0, 14.0)`, `CLEARS_RIDGE = Vector2(1.5, -2.0)`
+- Methods: `fire(height: float) -> float`, `afterglow(height: float) -> float`, `dusk(height: float) -> float`, `evening(color: Color) -> Color`, `light_direction() -> Vector3`, `toward_sun() -> Vector3`, `sun_compass() -> float`
+- State: `moon: Moon`, `sun: Sun`, `dark_glass: float`, `mirrored: Dictionary[StringName, Vector4]`
+- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `LULL = Vector2(520.0, 0.8)`, `WHITEOUT = Vector2(95.0, 0.6)`, `CLOUD_METERS = 420.0`, `FIRE_BEGINS = Vector2(27.0, 13.0)`, `FIRE_ENDS = Vector2(-40.0, -22.0)`, `DUSK = Vector2(-4.0, -24.0)`, `MORNING_FIRE = 0.42`, `HAZE_LIGHT = Vector2(0.04, 0.11)`, `ON_WATER = 0.40`, `GLASS_DIMS = 0.03`, `WATER_TURNS_GOLD = Vector2(46.0, 14.0)`, `CLEARS_RIDGE = Vector2(1.5, -2.0)`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -2106,7 +2118,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `progress_id() -> String`, `moment() -> StringName`
 
 **`sight_data.gd`** SightData < Resource: Something worth a remark when the telescope rests on it. Save it in stars/sights/.
-- Exports: `id: StringName`, `text: String`, `place: Vector3`, `is_moon: bool = false`, `reach: float = 3.0`, `needs: Array[StringName] = []`
+- Exports: `id: StringName`, `text: String`, `place: Vector3`, `is_moon: bool = false`, `is_sun: bool = false`, `reach: float = 3.0`, `needs: Array[StringName] = []`
 
 **`star_chart.gd`** StarChart < RefCounted: Every star that can be joined, which ones the player has joined, and what they make.
 - Methods: `toggle(a: int, b: int) -> void`, `group_of(star: int) -> Array[int]`, `figure_of(group: Array[int]) -> int`, `figure_begun(group: Array[int]) -> int`, `is_found(figure: int) -> bool`, `settle(group: Array[int]) -> void`, `own_figures() -> Array[Array]`, `name_for(group: Array[int]) -> String`, `save_links() -> PackedStringArray`, `load_links(saved: PackedStringArray) -> void`
@@ -2115,7 +2127,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`star_dome.gd`** StarDome < Node3D: The stars that can be joined, and the lines between them, on a dome that follows the camera and turns with the night. What was drawn at the telescope stays in the sky.
 - Exports: `room_environment: RoomEnvironment`
-- Methods: `turned() -> Basis`, `direction_of(star: int) -> Vector3`, `moon() -> Moon`, `moon_direction() -> Vector3`, `star_near(direction: Vector3, reach: float) -> int`, `refresh() -> void`, `celebrate(figure: int) -> void`, `reveal_all() -> void`, `forget_all() -> void`
+- Methods: `turned() -> Basis`, `direction_of(star: int) -> Vector3`, `moon() -> Moon`, `sun() -> Sun`, `sun_direction() -> Vector3`, `sun_is_out() -> bool`, `moon_direction() -> Vector3`, `star_near(direction: Vector3, reach: float) -> int`, `refresh() -> void`, `celebrate(figure: int) -> void`, `reveal_all() -> void`, `forget_all() -> void`
 - State: `in_use: bool`, `chart: StarChart`, `hovered: int`, `chosen: int`, `aim: Vector3`, `hinted: int`
 - Tuning: `RADIUS = 1450.0`, `POLE_HEIGHT = 46.0`, `TURNS_PER_DAY = 0.5`, `DARKEST = 0.8`, `LINE_WIDTH = 0.0013`, `LINE_GAP = 0.013`, `STROKE_STEPS = 3`, `SETTLE_SECONDS = 7.0`
 
@@ -2517,7 +2529,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `room/water.gdshader` | River and lake, seen from high above: shallow and clear at the edge, deep in the middle, with the sky on it, long ripples that run along with the stream, foam at the banks and slow glitter. Paint of the mesh (dev/props36/ground.py): red how deep, green how far from the shore, blue and alpha where it runs. | deep, shallow, sky_color, sun_color, glitter, seconds, **snow_cover**, **rain_now** |
 | `room/window_drops.gdshader` | The rain outside, on the glass: small drops that gather and stay, large ones that run down in stops and starts, pushed aside by the same wind, and leave beads behind. Every drop is a little lens that shows the view upside down. In a storm water runs down the whole pane. | screen, amount, slant, seconds, **trip_cosmos**, size |
 | `smoke/smoke.gdshader` | Smoke with real thickness. The mesh is only a box; every pixel walks through it and adds up the smoke on the way. Puffs and rings are formulas, the other shapes are distance fields baked by dev/smoke.js. Curls bend the space the shape is read from, so a shape grows out of a cloud and comes apart in wisps instead of fading. | **volume_detail**, volume, noise, depth_texture, box_low, box_size, volume_low, volume_size, tint, thickness, glow, dissolve, form, age, seed, bend, motion, curl, fray, softness, detail, cloud_radius, hoop_a, hoop_b |
-| `stars/eyepiece.gdshader` | The inside of a telescope: a round view with a brass rim, and a small mark in the middle. | radius, on_star, stargazing |
+| `stars/eyepiece.gdshader` | The inside of a telescope: a round view with a brass rim, and a small mark in the middle. | radius, on_star, stargazing, dark_glass |
 | `stars/star.gdshader` | One star of the dome. INSTANCE_CUSTOM holds its size, twinkle, warmth and highlight. |  |
 | `stars/star_line.gdshader` | Lines between the stars of the dome. |  |
 | `trips/breakthrough.gdshader` | Where Toad Venom goes. The room tears open in the middle and gives way to places, each a function of its own: a flower made of light first, a warm light last, and between them some of these: a jeweled passage, the court of a very large toad, a net of jewels that hold each other, a deep sea with somebody in it, a procession of toads carrying towers, a garden. Everything moves slowly and nothing flashes. | cover, places, stay, palette, petals, quiet, look, lens, travel, wander, passage_steps |
@@ -2643,4 +2655,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-286 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.
+287 scripts, 170 scenes, 177 shaders, 116 interactables, 368 data files.
