@@ -448,6 +448,10 @@ func t_emotes() -> void:
 		var t := (k+1)/60.0; mo.advance(1.0/60.0); var d: float = at.call("Middle_Intermediate.l").distance_to(at.call("Middle_Intermediate.r")); if t > .7 and t < 2.6: met = minf(met, d); parted = maxf(parted, d)
 		es.stop(); es.follow(&"applaud", t); if es.playing: heard += 1; off = maxf(off, d)
 	es.stop(); ok(met < .09 and parted > .2, "hands meet %.3f and part %.3f" % [met, parted]); ok(heard >= 7 and off < met + .04, "%d claps heard, hands at most %.3f apart" % [heard, off])
+	# The middle finger alone is up, back of the hand ahead, and either hand aims where he looks.
+	mo.fresh = true; mo.advance(.016); mo.act(&"finger"); for k in 90: mo.advance(1.0/60.0)
+	var high := func(n: String) -> float: return at.call(n+"_Distal.r").y - at.call(n+"_Proximal.r").y
+	ok(high.call("Middle") > .04 and high.call("Index") < .02 and high.call("Ring") < .02 and high.call("Little") < .02, "only one finger is up: %.3f %.3f %.3f %.3f" % [high.call("Index"), high.call("Middle"), high.call("Ring"), high.call("Little")])
 	f.queue_free()
 	for id in EM.DANCES.keys() + EM.GESTURES.keys(): ok(EM.name_of(EM.number_of(id)) == id, "sent as %s" % id)
 	ok(EM.name_of(63) == &"" and EM.name_of(-1) == &"", "nonsense is nothing")

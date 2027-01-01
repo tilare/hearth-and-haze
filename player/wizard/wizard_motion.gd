@@ -12,10 +12,10 @@ enum { LEFT, RIGHT }
 const GESTURES: Dictionary[StringName, float] = {
 	&"beard": 4.6, &"hat": 2.6, &"look": 5.0, &"yawn": 3.8, &"heels": 4.4,
 	&"wave": 2.8, &"bow": 3.0, &"laugh": 3.4, &"nod": 1.3, &"shrug": 1.8,
-	&"no": 1.7, &"point": 2.6, &"applaud": 3.4, &"hug": 4.0,
+	&"no": 1.7, &"point": 2.6, &"applaud": 3.4, &"hug": 4.0, &"finger": 2.8,
 }
 ## Those that go on while walking.
-const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point", &"applaud", &"laugh", &"hat"]
+const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point", &"finger", &"applaud", &"laugh", &"hat"]
 ## How often the hands meet in a second.
 const CLAPS: float = 3.8
 ## Where the palms are and where the fingers point when they meet, left and right, fitted on the mesh
@@ -189,8 +189,9 @@ var _danced: float = 0.0
 var _dance: WizardDance = WizardDance.new()
 var _beats: float = 0.0
 var _curls: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO]
-## An outstretched index finger, from 0 to 1.
+## An outstretched finger, from 0 to 1, and which one: the index finger is 0.
 var _points: PackedFloat32Array = [0.0, 0.0]
+var _pointer: int = 0
 ## The right hand is full, so the left one does what it was asked to.
 var _swaps: bool = false
 
@@ -886,7 +887,7 @@ func _curl_hand(side: int, curl: Vector2, holds: float) -> void:
 		if holds < 1.0:
 			var is_thumb: bool = digit == 4
 			var by: float = (curl.y - OPEN_AT) / FIST.y if is_thumb else (curl.x * (1.0 + 0.08 * digit) - OPEN_AT) / FIST.x
-			if digit == 0:
+			if digit == _pointer:
 				by *= 1.0 - _points[side]
 			turn = FREE[side].turn(bone, clampf(by, 0.0, 1.0))
 		if holds > 0.0:
@@ -909,6 +910,7 @@ func _do_gesture(delta: float) -> void:
 	_smile = 0.0
 	_curls.fill(Vector2.ZERO)
 	_points.fill(0.0)
+	_pointer = 0
 	_asked.fill(false)
 	_swaps = false
 	var busy: bool = _speed > STEP_ABOVE or not on_floor or crouch > 0.3
@@ -931,6 +933,8 @@ func _do_gesture(delta: float) -> void:
 	var head: int = _trunk[HEAD]
 	var right: Reach = hands[RIGHT]
 	var left: Reach = hands[LEFT]
+	# The left hand does the same mirrored (_send), so what it is aimed at has to be mirrored first.
+	var aside: float = -_look.x if grip[RIGHT] and not grip[LEFT] else _look.x
 	match gesture:
 		&"beard":
 			# Twice from the chin down to the tip.
@@ -1009,12 +1013,25 @@ func _do_gesture(delta: float) -> void:
 			_brows = 0.3 * k
 		&"point":
 			# At whatever the wizard is looking at.
-			var out: Vector3 = _bent(_look.y * 0.8, _look.x * 0.8) * Vector3.BACK
+			var out: Vector3 = _bent(_look.y * 0.8, aside * 0.8) * Vector3.BACK
 			var jab: float = maxf(sin((t - 0.55) * TAU / 0.8), 0.0) * smoothstep(0.55, 0.6, t) * (1.0 - smoothstep(1.3, 1.4, t))
 			_send(right, _trunk[CHEST], Vector3(-0.15, 1.30, 0.04) + out * (0.49 + 0.035 * jab), out, Vector3(0.75, -0.65, 0.0), k, Vector3(-0.8, -0.8, 0.0))
 			_curls[RIGHT] = Vector2(1.15, 0.7) * k
 			_points[RIGHT] = k
 			_brows = 0.5 * k
+		&"finger":
+			# First a fist, back of the hand ahead, then the middle finger, to whomever the wizard is looking at.
+			var ahead: Vector3 = _bent(0.0, aside * 0.45) * Vector3.BACK
+			var rises: float = smoothstep(0.55, 0.80, t) * (1.0 - smoothstep(length - 0.55, length - 0.30, t))
+			var push: float = sin(clampf((t - 0.55) / 0.5, 0.0, 1.0) * PI)
+			_send(right, _trunk[CHEST], Vector3(-0.34, 1.31 + 0.035 * push, 0.02) + ahead * (0.40 + 0.03 * push), Vector3(0.06, 1.0, 0.0) + ahead * 0.06, -ahead, k, Vector3(-0.7, -0.9, 0.0))
+			_curls[RIGHT] = Vector2(1.25, 0.8) * k
+			_pointer = 1
+			_points[RIGHT] = rises
+			_head = Vector3(-0.05, 0.0, 0.09) * rises
+			_brows = 0.9 * rises
+			_smile = 0.55 * rises
+			_squint = 0.25 * rises
 		&"applaud":
 			var open: float = apart(t)
 			if grip[RIGHT] and not grip[LEFT]:

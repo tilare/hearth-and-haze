@@ -9,7 +9,7 @@ signal changed
 ## In the order of the wheel, from the top down. Others are told the place in this list, gestures first.
 const GESTURES: Dictionary[StringName, String] = {
 	&"wave": "Wave", &"bow": "Bow", &"hat": "Tip the hat", &"nod": "Nod", &"no": "Shake your head",
-	&"point": "Point", &"shrug": "Shrug", &"applaud": "Applaud", &"laugh": "Laugh",
+	&"point": "Point", &"finger": "Middle finger", &"shrug": "Shrug", &"applaud": "Applaud", &"laugh": "Laugh",
 }
 const DANCES: Dictionary[StringName, String] = {
 	&"sway": "The Gentle Sway", &"waltz": "The Toad's Waltz", &"cauldron": "Stir the Cauldron", &"jig": "The Hearthside Jig",
