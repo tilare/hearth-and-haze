@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/envelope_raven.res" id="made_envelope_raven"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_pouch.res" id="made_raven_pouch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/perch.res" id="made_perch"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_body.res" id="made_raven_body"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/raven_legs.res" id="made_raven_legs"]
@@ -21,18 +23,9 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/012.res" id="round_012"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/013.res" id="round_013"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/022.res" id="round_022"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__raven_perch/023.res" id="round_023"]
 [ext_resource type="Script" path="res://props/raven_perch.gd" id="1_rnu0w"]
 [ext_resource type="Material" path="res://materials/wood_light.tres" id="8_byfk8"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="9_nu51w"]
-[ext_resource type="Material" path="res://materials/red_cap.tres" id="10_c1cjh"]
-[ext_resource type="Material" path="res://materials/leather.tres" id="11_62hkm"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="12_geglf"]
 [ext_resource type="Script" path="res://characters/raven.gd" id="13_10cpt"]
 [ext_resource type="PackedScene" path="res://characters/talker.tscn" id="16_omuax"]
 [ext_resource type="Resource" path="res://characters/data/raven.tres" id="17_ul04y"]
@@ -117,37 +110,16 @@ unique_name_in_owner = true
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 0, 1.012, 0.135)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1168151580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
-material_override = ExtResource("9_nu51w")
-mesh = ExtResource("round_018")
-
-[node name="Seal" type="MeshInstance3D" parent="Visual/Envelope" unique_id=822664198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0.006)
-material_override = ExtResource("10_c1cjh")
-mesh = ExtResource("round_019")
-
-[node name="Fold" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1614891659]
-transform = Transform3D(0.8290376, 0, -0.5591929, 0, 1, 0, 0.5591929, 0, 0.8290376, -0.043, 0.0104, -0.026)
-material_override = ExtResource("8_byfk8")
-mesh = ExtResource("round_020")
-
-[node name="Fold2" type="MeshInstance3D" parent="Visual/Envelope" unique_id=1659474859]
-transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0.043, 0.0104, -0.026)
-material_override = ExtResource("8_byfk8")
-mesh = ExtResource("round_021")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_envelope_raven")
 
 [node name="Pouch" type="Node3D" parent="Visual" unique_id=1058928367]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.008, 0.135)
 
 [node name="Sack" type="MeshInstance3D" parent="Visual/Pouch" unique_id=357861644]
-material_override = ExtResource("11_62hkm")
-mesh = ExtResource("round_022")
-
-[node name="Tie" type="MeshInstance3D" parent="Visual/Pouch" unique_id=95725352]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, 0)
-material_override = ExtResource("12_geglf")
-mesh = ExtResource("round_023")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("made_raven_pouch")
 
 [node name="Raven" type="Node3D" parent="." unique_id=226775048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.478, 0)

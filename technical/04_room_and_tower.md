@@ -30,6 +30,8 @@ The floor you see is `floor_boards` on the node `Seam`; the CSG `Boards` under i
 
 **The sky tapestry** (`Tapestry` in `room/furnishings.tscn`, `dev/props36/make_tapestry.py`, group `tapestry`, material `materials/tapestry.tres`): woven like the rug, with its shader and its way of painting, but finer (`tuft`). Sun and moon are those of the sky of today. The wool is brightened (`GAIN`), since its corner is dark. Two meshes: pole, and wool as its child.
 
+**Star chart, toad sign, ring poster, doormat, cobwebs** are `dev/props36/make_hangings.py` (group `hangings`). The words on sign, poster and mat are Label3Ds in `room/furnishings.tscn`; sign and poster are made in the space of their text, and nothing may stand out further than the text where it is. The two lines of the sign stand on a board each (`line_spacing`). The mat stays below .0205.
+
 **The floating candles** (`FloatingCandles`, `room/floating_candle.gd`, `dev/props36/make_candles.py`, group `candles`): nine models, each burnt down in its own way, in `Part`; the flame `Part3` hangs .015 above the wax. Their dishes are seen from below, so that is the finished side.
 
 **The rug** (`Decor/Rug`, `dev/props36/make_rug.py`, group `rug`, material `trips/rug.gdshader`), new by request of the user: a tufted night sky around a sun, with moons, comets, clouds along the horizon, a wreath of leaves, blossoms and berries, a rim of half moons and a fringe. The golden petals around the middle were on the old one, too.

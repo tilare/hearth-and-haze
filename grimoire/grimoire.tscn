@@ -1,15 +1,13 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_leaves_l.res" id="made_grimoire_leaves_l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_leaves_r.res" id="made_grimoire_leaves_r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_ribbon.res" id="made_grimoire_ribbon"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_front.res" id="made_grimoire_front"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_back.res" id="made_grimoire_back"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/grimoire_spine.res" id="made_grimoire_spine"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/003.res" id="round_003"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/016.res" id="round_016"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/grimoire__grimoire/021.res" id="round_021"]
 [ext_resource type="Script" path="res://grimoire/grimoire.gd" id="1_071ea"]
-[ext_resource type="Material" path="res://materials/cream.tres" id="4_lhpnq"]
 [ext_resource type="Shader" path="res://grimoire/page.gdshader" id="5_cokmt"]
-[ext_resource type="Material" path="res://materials/amber.tres" id="8_g6gup"]
 [ext_resource type="PackedScene" path="res://grimoire/page_view.tscn" id="10_si3u7"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_open.ogg" id="11_h4ght"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/kenney_rpg_audio/book_close.ogg" id="12_ptvg4"]
@@ -95,8 +93,7 @@ unique_name_in_owner = true
 
 [node name="Pages" type="MeshInstance3D" parent="Book/LeftHalf/LeftStack" unique_id=2137945226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0, -0.0102)
-material_override = ExtResource("4_lhpnq")
-mesh = ExtResource("round_003")
+mesh = ExtResource("made_grimoire_leaves_l")
 
 [node name="LeftPage" type="MeshInstance3D" parent="Book/LeftHalf" unique_id=410841613]
 unique_name_in_owner = true
@@ -131,8 +128,7 @@ unique_name_in_owner = true
 
 [node name="Pages" type="MeshInstance3D" parent="Book/RightHalf/RightStack" unique_id=613231192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, -0.0102)
-material_override = ExtResource("4_lhpnq")
-mesh = ExtResource("round_016")
+mesh = ExtResource("made_grimoire_leaves_r")
 
 [node name="RightPage" type="MeshInstance3D" parent="Book/RightHalf" unique_id=2136598647]
 unique_name_in_owner = true
@@ -327,8 +323,7 @@ mesh = SubResource("ArrayMesh_8061y")
 
 [node name="Ribbon" type="MeshInstance3D" parent="Book" unique_id=1654267506]
 transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0.004, -0.148, -0.004)
-material_override = ExtResource("8_g6gup")
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_grimoire_ribbon")
 
 [node name="View1" parent="." unique_id=1260588852 instance=ExtResource("10_si3u7")]
 unique_name_in_owner = true

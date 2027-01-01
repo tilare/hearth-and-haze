@@ -8,14 +8,6 @@ def turnedleg(T,a,b,r,mat='wood',tint=None):
     q=lambda t:r*(.78+.42*math.exp(-((t-.42)/.20)**2)+.34*math.exp(-((t-.16)/.022)**2)+.34*math.exp(-((t-.74)/.022)**2)); a,b=V(*a),V(*b)
     T.put(mat,rope([tuple(a+(b-a)*i/40) for i in range(41)],q),tint=tint)
 grain=lambda s:(lambda p:.86+.26*noise3(p*V(9,30,9),s)+.10*np.sin(p[:,0]*140+4*noise3(p*8,s)))
-# ---------------- three legs, a round top with the rings of the tree in it. The top is at .42
-def stool():
-    T=Hero('stool'); warp=lambda q,g:q*np.stack([1+.022*np.sin(g*3+1),1+0*g,1+.022*np.sin(g*3+1)],1)-np.stack([0*g,.010*np.exp(-(np.hypot(q[:,0],q[:,2])/.10)**2)*(q[:,1]>0),0*g],1)
-    T.put('wood_light',lathe([(0,-.030),(.12,-.032),(.176,-.026),(.192,-.008),(.190,.010),(.172,.024),(.12,.027),(.06,.026),(0,.026)],40,64,warp),(0,.394,0),tint=lambda p:(.86+.12*np.sin(np.hypot(p[:,0]-.02,p[:,2])*230+3*noise3(p*14,4)))*(.92+.2*noise3(p*30,2)))
-    for i in range(3):
-        a=TAU*i/3; d=V(math.sin(a),0,math.cos(a)); turnedleg(T,d*.200+V(0,.004,0),d*.105+V(0,.378,0),.021,'wood_dark',1.2)
-        b=TAU*(i+1)/3; e=V(math.sin(b),0,math.cos(b)); turnedleg(T,d*.172+V(0,.115+.018*i,0),e*.172+V(0,.115+.018*i,0),.0095,'wood_dark',1.1)
-    place('props/stool','Visual/Stool','stool')
 # ---------------- before the hearth
 def hearth():
     cushion('cushion_wine','X',.300,.140,'plum','amber',2); cushion('cushion_sage','X',.290,.150,'sage','cream',5); PLACES[:]=[q for q in PLACES if not q['node'].endswith('/X')]
@@ -74,6 +66,6 @@ def nook():
     pillow('amber','plum',(-.615,.735,.08),(0,8,-76),1.0,11); pillow('lilac','cream',(.600,.715,-.10),(0,-14,74),.92,12); pillow('sage','cream',(-.505,.665,-.13),(12,30,-58),.74,13)
     for i in range(4): T.put(['blanket','cream','blanket','amber'][i],stone((.30-.012*i,.022,.24-.008*i),140+i,8,.9,.6),(.545,.535+.021*i,.435),(0,-9+3*i,0),tint=lambda p:.85+.25*noise3(p*V(60,20,60),i))
     place('props/window_seat','Visual/Seat','window_seat')
-for f in(stool,hearth,nook):
+for f in(hearth,nook):          # the stool is in make_standing.py now
     if not _run or f.__name__ in _run.split(','): f()
 finish('seats')

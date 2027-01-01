@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_pedestal.res" id="made_hourglass_pedestal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_frame.res" id="made_hourglass_frame"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_stars.res" id="made_hourglass_stars"]
 [ext_resource type="Script" path="res://props/hourglass.gd" id="1_178qf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_foot.res" id="2_l7yta"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_cradle.res" id="3_hlq5h"]
-[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_ring.res" id="4_tww11"]
 [ext_resource type="Shader" path="res://materials/hourglass_sand.gdshader" id="5_y8dmn"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/hourglass_sand.res" id="6_4lge8"]
 [ext_resource type="Shader" path="res://materials/blown_glass.gdshader" id="7_belr2"]
@@ -96,18 +96,18 @@ script = ExtResource("1_178qf")
 [node name="Visual" type="Node3D" parent="." unique_id=280990909]
 
 [node name="Foot" type="MeshInstance3D" parent="Visual" unique_id=32912646]
-mesh = ExtResource("2_l7yta")
+mesh = ExtResource("made_hourglass_pedestal")
 
 [node name="Glass" type="Node3D" parent="Visual" unique_id=871861442]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
 
 [node name="Cradle" type="MeshInstance3D" parent="Visual/Glass" unique_id=755429631]
-mesh = ExtResource("3_hlq5h")
+mesh = ExtResource("made_hourglass_frame")
 
 [node name="StarRing" type="MeshInstance3D" parent="Visual/Glass" unique_id=1411409744]
 unique_name_in_owner = true
-mesh = ExtResource("4_tww11")
+mesh = ExtResource("made_hourglass_stars")
 
 [node name="Sand" type="Node3D" parent="Visual/Glass" unique_id=1611318326]
 unique_name_in_owner = true

@@ -11,6 +11,7 @@ def paint_(m,h,amount=.3,scale=30.,seed=0,h2=None,k=1.):
     return f
 def by(m,f): return lambda p:np.minimum(lum(f(p),m),1.97)       # f gives linear colors
 def flatc(p,h,k=1.): return np.tile(col(h)*k,(len(p),1))
+def full(f): return lambda p:2*np.maximum(f(p),0)**(1/2.2)       # for painted_* (materials whose whole color is the paint): f gives linear colors
 class Shape(Hero):
     def add(s,m,shape,h=None,pos=(0,0,0),r=None,k=1.,g=.3,sc=30.,seed=0,h2=None,own=False):
         # a function gets points where they end up, or with own=True as they are in the shape

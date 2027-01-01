@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://records/record_data.gd" id="1_6jiol"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/tavern_after_everyone_left.wav" id="2_mmtm5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_tavern_after_everyone_left.res" id="picture"]
 
 [resource]
 script = ExtResource("1_6jiol")
@@ -9,5 +10,6 @@ title = "Tavern, After Everyone Left"
 style = "Medieval"
 remark = "Recorded live, in the sense that the bard was alive."
 label_color = Color(0.7137255, 0.2509804, 0.23529412, 1)
+picture = ExtResource("picture")
 volume_db = -3.5
 stream = ExtResource("2_mmtm5")

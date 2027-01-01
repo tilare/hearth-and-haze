@@ -1,16 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/envelope_rack_a.res" id="made_envelope_rack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/envelope_rack_b.res" id="made_envelope_rack_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_shelf.res" id="made_trinket_shelf"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/trinket_button.res" id="made_trinket_button"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/geode.res" id="made_geode"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/024.res" id="round_024"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/025.res" id="round_025"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/026.res" id="round_026"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/027.res" id="round_027"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/028.res" id="round_028"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/029.res" id="round_029"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/030.res" id="round_030"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__trinket_shelf/031.res" id="round_031"]
 [ext_resource type="Script" path="res://props/trinket_shelf.gd" id="1_1222m"]
 [ext_resource type="Material" path="res://materials/brass.tres" id="7_6t8jc"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="8_b7ii4"]
@@ -144,64 +138,56 @@ transform = Transform3D(1, 0, 0, 0, 0.99254614, 0.12186935, 0, -0.12186935, 0.99
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope" unique_id=733993502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("12_vq2su")
-mesh = ExtResource("round_024")
+mesh = ExtResource("made_envelope_rack_a")
 
 [node name="Envelope2" type="Node3D" parent="Visual/Envelopes" unique_id=526830590]
 transform = Transform3D(0.99849474, -0.018834393, 0.051513262, 0.012433365, 0.9924683, 0.12186935, -0.053420614, -0.12104542, 0.9912085, 0.5069057, 0.037, 0.081)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope2" unique_id=980765985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("8_b7ii4")
-mesh = ExtResource("round_025")
+mesh = ExtResource("made_envelope_rack_b")
 
 [node name="Envelope3" type="Node3D" parent="Visual/Envelopes" unique_id=1900681541]
 transform = Transform3D(0.99957496, 0.025952032, -0.013279971, -0.024142807, 0.99225247, 0.12186935, 0.01633984, -0.12149694, 0.9924573, 0.4930274, 0.037, 0.1)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope3" unique_id=1737735683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("12_vq2su")
-mesh = ExtResource("round_026")
+mesh = ExtResource("made_envelope_rack_a")
 
 [node name="Envelope4" type="Node3D" parent="Visual/Envelopes" unique_id=268688552]
 transform = Transform3D(0.9984286, -0.028763438, -0.04809537, 0.034447324, 0.9919482, 0.12186935, 0.044202738, -0.1233346, 0.9913802, 0.5001345, 0.037, 0.119)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope4" unique_id=833258470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("8_b7ii4")
-mesh = ExtResource("round_027")
+mesh = ExtResource("made_envelope_rack_b")
 
 [node name="Envelope5" type="Node3D" parent="Visual/Envelopes" unique_id=778082342]
 transform = Transform3D(0.9988735, 0.039905775, 0.025676006, -0.042748842, 0.99162513, 0.12186935, -0.020597683, -0.12282968, 0.99221396, 0.5068368, 0.037, 0.15)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope5" unique_id=1883595828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("12_vq2su")
-mesh = ExtResource("round_028")
+mesh = ExtResource("made_envelope_rack_a")
 
 [node name="Envelope6" type="Node3D" parent="Visual/Envelopes" unique_id=1750744739]
 transform = Transform3D(0.99768007, -0.053976294, 0.041484963, 0.048566714, 0.9913572, 0.12186935, -0.047704473, -0.11957183, 0.9916788, 0.49296242, 0.037, 0.169)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope6" unique_id=290632128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("8_b7ii4")
-mesh = ExtResource("round_029")
+mesh = ExtResource("made_envelope_rack_b")
 
 [node name="Envelope7" type="Node3D" parent="Visual/Envelopes" unique_id=1843104304]
 transform = Transform3D(0.9977471, 0.056376163, -0.036364064, -0.051564883, 0.9912058, 0.12186935, 0.0429148, -0.119719684, 0.99187976, 0.500269, 0.037, 0.188)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope7" unique_id=1375628209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("12_vq2su")
-mesh = ExtResource("round_030")
+mesh = ExtResource("made_envelope_rack_a")
 
 [node name="Envelope8" type="Node3D" parent="Visual/Envelopes" unique_id=142184661]
 transform = Transform3D(0.9983312, -0.047992148, -0.032118727, 0.051570434, 0.9912055, 0.12186935, 0.025987485, -0.123322345, 0.99202627, 0.50676596, 0.037, 0.207)
 
 [node name="Paper" type="MeshInstance3D" parent="Visual/Envelopes/Envelope8" unique_id=1064652068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
-material_override = ExtResource("8_b7ii4")
-mesh = ExtResource("round_031")
+mesh = ExtResource("made_envelope_rack_b")
 
 [node name="TripHum" parent="Visual" unique_id=507237781 instance=ExtResource("17_o7wd5")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -0.48, 0.09, 0.2)

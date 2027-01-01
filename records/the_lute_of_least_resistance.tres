@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://records/record_data.gd" id="1_moon7"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/the_lute_of_least_resistance.wav" id="2_cucgn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_the_lute_of_least_resistance.res" id="picture"]
 
 [resource]
 script = ExtResource("1_moon7")
@@ -9,5 +10,6 @@ title = "The Lute of Least Resistance"
 style = "Medieval"
 remark = "Beats to do nothing whatsoever to."
 label_color = Color(0.8509804, 0.5803922, 0.24705882, 1)
+picture = ExtResource("picture")
 volume_db = 2.5
 stream = ExtResource("2_cucgn")

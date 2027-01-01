@@ -16,6 +16,8 @@ A `codex/codex_entry.gd` in `codex/entries/` has a trigger moment and optional n
 - Tabs and quill: `dev/props36/make_book.py` (group `book`). Its hands: `book` in `dev/grips59.json`, moved out by hand so that no thumb covers a picture.
 - Tests: `codex` and `book` in `dev/test6.gd`. Pictures with `SHOT=shot69 SIZE=1920x1080`: `book69 <time> <chapter 0-7> [share found]`, `fresh69 <time>` a first find, `odd69 <sit|tiny|mirror>`; `reads47 <time>` a visitor with it (`SHOT=shot47`).
 
+**The body of the book:** binding in `make_instruments.py`, tabs and quill in `make_book.py`, the edges of its leaves and the ribbon in `dev/props36/make_post.py`. `grimoire.gd` squeezes the height of the two stacks as one reads on.
+
 ## Tools
 
 - The Grimoire (16 in `TECHNICAL.md`): `python dev/book69.py` writes all its words, `bash dev/pics69.sh [names]` photographs its pictures, `bash dev/made36.sh book` tabs and quill; pictures with `SHOT=shot69`: `book69 <time> <chapter>`, `fresh69 <time>`, `odd69 <sit|tiny|mirror>`

@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/wind_chime.res" id="made_wind_chime"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/washing_line.res" id="made_washing_line"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_cover.res" id="made_balcony_cover"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_moons.res" id="made_balcony_moons"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balcony_rail.res" id="made_balcony_rail"]
@@ -17,8 +19,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_red.res" id="made_sock_red"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_green.res" id="made_sock_green"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sock_small.res" id="made_sock_small"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/002.res" id="round_002"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__balcony/005.res" id="round_005"]
 [ext_resource type="Material" path="res://materials/stone.tres" id="1_mo33c"]
 [ext_resource type="Script" path="res://room/sway.gd" id="8_ep4ik"]
 [ext_resource type="Script" path="res://interaction/bump.gd" id="bump_script"]
@@ -336,7 +336,7 @@ lightness = 1.4
 
 [node name="Model" type="MeshInstance3D" parent="Cover/WindChime" unique_id=1599079093]
 layers = 4
-mesh = ExtResource("round_002")
+mesh = ExtResource("made_wind_chime")
 
 [node name="HangingFern" type="Node3D" parent="Cover" unique_id=42181180 groups=["overhead"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1567179, 2.6868117, -8.613762)
@@ -360,7 +360,7 @@ mesh = ExtResource("made_fern_b")
 
 [node name="WashingLine" type="MeshInstance3D" parent="." unique_id=935455793]
 transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 4.21472, 0.00000, 0.27192)
-mesh = ExtResource("round_005")
+mesh = ExtResource("made_washing_line")
 
 [node name="Sock1" type="Node3D" parent="." unique_id=1597477359]
 transform = Transform3D(0.991710, 0, -0.128497, 0, 1, 0, 0.128497, 0, 0.991710, 2.53187, 1.95070, -6.32674)

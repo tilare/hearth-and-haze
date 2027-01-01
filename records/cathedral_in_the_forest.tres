@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://records/record_data.gd" id="1_ulevs"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/cathedral_in_the_forest.ogg" id="2_ilq8q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_cathedral_in_the_forest.res" id="picture"]
 
 [resource]
 script = ExtResource("1_ulevs")
@@ -10,5 +11,6 @@ style = "Ambient"
 credit = "congusbongus"
 remark = "The congregation is mostly deer."
 label_color = Color(0.30980393, 0.8784314, 0.8156863, 1)
+picture = ExtResource("picture")
 volume_db = -0.5
 stream = ExtResource("2_ilq8q")

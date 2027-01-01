@@ -1,11 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_sleeve/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_sleeve/001.res" id="round_001"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__record_sleeve/002.res" id="round_002"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_cover.res" id="made_sleeve_cover"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_medal.res" id="made_sleeve_medal"]
 [ext_resource type="Script" path="res://props/record_sleeve.gd" id="1_6ojym"]
 [ext_resource type="Material" path="res://materials/cream.tres" id="2_7jtdy"]
-[ext_resource type="Material" path="res://materials/ink.tres" id="3_hqv4s"]
 
 [node name="RecordSleeve" type="Node3D" unique_id=1007257377]
 script = ExtResource("1_6ojym")
@@ -14,27 +12,26 @@ script = ExtResource("1_6ojym")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 material_override = ExtResource("2_7jtdy")
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_sleeve_cover")
 
 [node name="Emblem" type="MeshInstance3D" parent="." unique_id=902850803]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.108, 0.004)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.123, 0.0026)
 material_override = ExtResource("2_7jtdy")
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_sleeve_medal")
 
-[node name="Hole" type="MeshInstance3D" parent="." unique_id=196901086]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.108, 0.005)
-material_override = ExtResource("3_hqv4s")
-mesh = ExtResource("round_002")
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=196901086]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123, 0.0032)
 
 [node name="Title" type="Label3D" parent="." unique_id=918501576]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.232, 0.0045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.239, 0.0045)
 pixel_size = 0.00062
 double_sided = false
 modulate = Color(0.972549, 0.9254902, 0.8235294, 1)
 outline_modulate = Color(0.1, 0.05, 0.12, 0.7)
-font_size = 44
+font_size = 40
 outline_size = 8
 line_spacing = -8.0
 autowrap_mode = 3
@@ -42,7 +39,7 @@ width = 440.0
 
 [node name="Style" type="Label3D" parent="." unique_id=1278906658]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.0045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, 0.0045)
 pixel_size = 0.00062
 double_sided = false
 modulate = Color(0.972549, 0.9254902, 0.8235294, 1)
@@ -51,4 +48,4 @@ font_size = 28
 outline_size = 8
 line_spacing = -8.0
 autowrap_mode = 3
-width = 440.0
+width = 400.0

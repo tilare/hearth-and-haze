@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://records/record_data.gd" id="1_hs2ja"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/the_old_tower_inn.wav" id="2_omojo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_the_old_tower_inn.res" id="picture"]
 
 [resource]
 script = ExtResource("1_hs2ja")
@@ -10,5 +11,6 @@ style = "Medieval"
 credit = "RandomMind"
 remark = "Our local. Nobody has ever found the door."
 label_color = Color(0.65882355, 0.4627451, 0.2901961, 1)
+picture = ExtResource("picture")
 volume_db = 2.0
 stream = ExtResource("2_omojo")

@@ -1,6 +1,6 @@
 # 13. Music, lute, sound
 
-- **Records:** `records/record_library.gd` finds `records/record_data.gd` files in `records/` and any loose audio file in `assets/audio/music/` (style "Unsorted"; a `RecordData` adds title, style, credit, color and remark). `props/record_crate.gd` flips through `props/record_sleeve.gd` sleeves; `props/record_player.gd` plays. State `music`.
+- **Records:** `records/record_library.gd` finds `records/record_data.gd` files in `records/` and any loose audio file in `assets/audio/music/` (style "Unsorted"; a `RecordData` adds title, style, credit, color and remark). `props/record_crate.gd` flips through `props/record_sleeve.gd` sleeves; `props/record_player.gd` plays. A sleeve takes its color from the record and shows its `picture` in relief on a medal; the pictures are `pictures()` in `dev/props36/make_post.py`, at most .005 thick, or they touch the next sleeve. Without one the medal stays plain. State `music`.
 - **Lute** (`items/lute.gd`): keys 1-8, pentatonic. Every string sends `Events.note_played` and a light (`lute/note_motes.gd`, `lute/note_mote.gdshader`). A phrase ends after 0.8 s of silence and is compared with `lute/melody_data.gd` files in `lute/melodies/` (symbols are explained in the script). A match sends `Events.melody_played`; what happens is code in the listeners:
   - lullaby: the fire dozes 100 s, candles grow drowsy, the cat falls asleep content
   - raven's complaint: calls the raven in fair weather, or makes it answer

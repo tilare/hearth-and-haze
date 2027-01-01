@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://records/record_data.gd" id="1_jmo7b"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/kings_feast.wav" id="2_lcpaf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/sleeve_kings_feast.res" id="picture"]
 
 [resource]
 script = ExtResource("1_jmo7b")
@@ -10,5 +11,6 @@ style = "Medieval"
 credit = "RandomMind"
 remark = "You were not invited. You were, however, sent the record."
 label_color = Color(0.41960785, 0.20784314, 0.3764706, 1)
+picture = ExtResource("picture")
 volume_db = 5.0
 stream = ExtResource("2_lcpaf")

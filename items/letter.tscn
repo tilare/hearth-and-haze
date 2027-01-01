@@ -1,9 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__letter/000.res" id="round_000"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/items__letter/001.res" id="round_001"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/letter_sheet.res" id="made_letter_sheet"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/letter_seal.res" id="made_letter_seal"]
 [ext_resource type="Script" path="res://items/letter.gd" id="1_s47r2"]
-[ext_resource type="Material" path="res://materials/paper.tres" id="2_mmirl"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="3_jfqan"]
 [ext_resource type="Shader" path="res://materials/tinted.gdshader" id="4_fou4a"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/letter.wav" id="8_2jwml"]
@@ -28,8 +27,7 @@ mouth_degrees = Vector3(-3, 0, 0)
 raise_seconds = 0.45
 
 [node name="Sheet" type="MeshInstance3D" parent="." unique_id=392534653]
-material_override = ExtResource("2_mmirl")
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_letter_sheet")
 
 [node name="Text" type="Label3D" parent="." unique_id=1504880625]
 unique_name_in_owner = true
@@ -51,7 +49,7 @@ width = 800.0
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.07, -0.112, 0.002)
 material_override = SubResource("ShaderMaterial_sfuq0")
-mesh = ExtResource("round_001")
+mesh = ExtResource("made_letter_seal")
 
 [node name="Hand" type="Node3D" parent="." unique_id=1955192442]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0, 1, 0.082, -0.142, -0.002)

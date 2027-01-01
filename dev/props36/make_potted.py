@@ -1,4 +1,4 @@
-# What the moody plant stands in and how it blooms: a thrown pot with a plum glaze that ran, its saucer, crumbly soil,
+# What the moody plant stands in and how it blooms: a thrown pot of bare clay, its saucer, crumbly soil,
 # stalk, petals, heart. The leaf is make_plant.py. Rim .28 wide at .425: the leaves hang over it (materials/wilting.gdshader).
 # Soil and petals get their color from props/moody_plant.gd, so they are one material each.
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -6,28 +6,15 @@ from carve import *
 S_='props/moody_plant'; C_='Visual/Crown/Stem/'; RIM=.425
 OUT=[(.168,.018),(.176,.020),(.186,.030),(.196,.060),(.212,.120),(.229,.190),(.243,.260),(.251,.310),(.2535,.335)]
 def wall(y): return np.interp(y,[b for _,b in OUT],[a for a,_ in OUT])
-def drips(seed=3,n=15):
-    g=np.random.default_rng(seed); return [(i*TAU/n+g.uniform(-.12,.12),g.uniform(.03,.17)*(1.35 if i%4==0 else .8),g.uniform(.070,.115)) for i in range(n)]
-DR=drips()
-def glaze_low(a):
-    # how far down the glaze ran, at this angle
-    y=np.full(len(a),.322)
-    for c,l,w in DR: e=np.abs((a-c+PI)%TAU-PI)/w; y=np.minimum(y,.322-l*np.maximum(1-e**2,0)**.45*(e<1))
-    return y
 def pot():
     T=Shape('plant_pot'); T.reach=.06
     clay=lambda p:mix(flatc(p,'b4683f'),flatc(p,'8e4a2c'),sm(.3,.75,noise3(p*V(7,26,7),2)))*(.84+.30*noise3(p*V(60,160,60),5))[:,None]*(.72+.28*sm(.0,.10,p[:,1]))[:,None]
     # thrown by hand: shallow furrows of the fingers, and not quite round
     def thrown(p,g): k=1+.006*np.sin(g*2+1)+.004*np.sin(g*3+p[:,1]*9); f=.0016*np.sin(p[:,1]*190+.5*np.sin(g)); r=np.hypot(p[:,0],p[:,2])+1e-6; return p*np.stack([k+f/r,np.ones(len(p)),k+f/r],1)
     T.add('clay',lathe([(0,.018)]+OUT+[(.250,.345),(.240,.350),(0,.350)],110,72,thrown),clay)
-    # a fat rolled rim (painted_glaze takes twice the color, like every material that is all paint) with a lip inside, all of it glazed
-    plum=lambda p:2*mix(flatc(p,'b45cb8'),flatc(p,'5cb0b2'),.85*sm(.50,.80,noise3(p*V(11,20,11),8)))*(.72+.5*noise3(p*24,9))[:,None]
-    T.add('painted_glaze',shell([(.2500,.326),(.2600,.328),(.2700,.340),(.2785,.358),(.2800,.380),(.2785,.404),(.2700,.420),(.2580,.4250),(.2460,.4215),(.2385,.410),(.2360,.385),(.2370,.360),(.2440,.340)],64,80),plum)
-    # the glaze that ran down: a skin over the pot, thickest at the end of every drop
-    def run_(u,v): a=u*TAU; lo=glaze_low(np.array([a]))[0]; y=.336-(.336-lo)*v; t=.0044*math.sin(min(v*1.02,1)*PI*.5)**.4*(1-max(v-.90,0)/.10)**.5+.0035*math.exp(-((v-.86)/.10)**2)*(lo<.29)-.0010*(v>.985); r=wall(y)+t; return V(math.sin(a)*r,y,math.cos(a)*r)
-    q=sheet(260,20,run_,(0,0,1)); d=(q.n[:,[0,2]]*q.v[:,[0,2]]).sum()
-    if d<0: q.n=-q.n; q.f=q.f[:,::-1]
-    T.add('painted_glaze',q,plum)
+    # a fat rolled rim with a lip inside, and two furrows of the thumb; bare clay all over, by request of the user
+    T.add('clay',shell([(.2500,.326),(.2600,.328),(.2700,.340),(.2785,.358),(.2800,.380),(.2785,.404),(.2700,.420),(.2580,.4250),(.2460,.4215),(.2385,.410),(.2360,.385),(.2370,.360),(.2440,.340)],64,80),lambda p:clay(p)*(1.06+.10*sm(.40,.425,p[:,1]))[:,None])
+    for y,r in((.366,.2795),(.392,.2797)): T.add('clay',hoop(r,.0022,80,.8),'c98258',(0,y,0))
     # a belt of moons and stars pressed into the clay below
     for y in(.088,.158): T.add('clay',hoop(wall(y)+.001,.0036,80,.8),'c47a4c',(0,y,0))
     for i in range(14):
@@ -41,7 +28,7 @@ def pot():
     place(S_,'Visual/Pot','plant_pot',['Visual/Rim'],at=(0,0,0))
     T=Shape('plant_saucer'); T.reach=.04
     T.add('clay',shell([(.02,.0005),(.190,.0005),(.214,.003),(.240,.014),(.258,.030),(.262,.0345),(.256,.0365),(.248,.033),(.232,.020),(.210,.0125),(.02,.0120)],60,72),lambda p:clay(p)*(.8+.35*sm(.01,.034,p[:,1]))[:,None])
-    T.add('painted_glaze',hoop(.2575,.0046,80,.9),plum,(0,.0330,0)); place(S_,'Visual/Saucer','plant_saucer',at=(0,0,0))
+    T.add('clay',hoop(.2575,.0046,80,.9),'c98258',(0,.0330,0)); place(S_,'Visual/Saucer','plant_saucer',at=(0,0,0))
 def soil():
     T=Shape('plant_soil'); g=np.random.default_rng(2)
     def f(p,a): r=np.hypot(p[:,0],p[:,2]); q=np.stack([p[:,0]*30,0*r,p[:,2]*30],1); return p+np.stack([0*r,(.011*(noise3(q,1)-.5)+.006*(noise3(q*3.1,2)-.5)+.010*np.exp(-(r/.07)**2)-.010*sm(.17,.24,r))*(r<.235),0*r],1)

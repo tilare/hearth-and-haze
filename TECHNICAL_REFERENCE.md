@@ -2009,7 +2009,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 ### `records/`
 
 **`record_data.gd`** RecordData < Resource: One record for the record player.
-- Exports: `title: String`, `style: String`, `credit: String`, `remark: String`, `label_color: Color = Color.WHITE`, `volume_db: float = 0.0`, `stream: AudioStream`
+- Exports: `title: String`, `style: String`, `credit: String`, `remark: String`, `label_color: Color = Color.WHITE`, `picture: Mesh`, `volume_db: float = 0.0`, `stream: AudioStream`
 
 **`record_library.gd`** RecordLibrary < RefCounted: Finds every record. There are two ways to add one, neither needing code: - Put an audio file in assets/audio/music. It gets a title from its file name and the style "Unsorted". - Also make a RecordData in records/ for a proper title, style, color and remark.
 - Methods: `load_all() -> Array[RecordData]`

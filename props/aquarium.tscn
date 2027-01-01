@@ -1,9 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_stand.res" id="made_aquarium_stand"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_bed.res" id="made_aquarium_bed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_weed.res" id="made_aquarium_weed"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/aquarium_lilies.res" id="made_aquarium_lilies"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/props__aquarium/000.res" id="round_000"]
 [ext_resource type="Script" path="res://props/aquarium.gd" id="1_pbrae"]
 [ext_resource type="Shader" path="res://props/aquarium_glass.gdshader" id="20_ggw3c"]
 [ext_resource type="Shader" path="res://props/aquarium_surface.gdshader" id="surface_62"]
@@ -119,7 +119,7 @@ script = ExtResource("1_pbrae")
 [node name="Visual" type="Node3D" parent="." unique_id=53134700]
 
 [node name="Stand" type="MeshInstance3D" parent="Visual" unique_id=892323338]
-mesh = ExtResource("round_000")
+mesh = ExtResource("made_aquarium_stand")
 
 [node name="Water" type="Node3D" parent="Visual" unique_id=691188632]
 unique_name_in_owner = true

@@ -2,6 +2,14 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tapestry_pole.res" id="made_tapestry_pole"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/tapestry_wool.res" id="made_tapestry_wool"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/star_chart.res" id="made_star_chart"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/toad_notice.res" id="made_toad_notice"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/ring_poster.res" id="made_ring_poster"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/doormat.res" id="made_doormat"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cobweb.res" id="made_cobweb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cobweb2.res" id="made_cobweb2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cobweb3.res" id="made_cobweb3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/cobweb4.res" id="made_cobweb4"]
 [ext_resource type="Material" path="res://materials/tapestry.tres" id="tapestry_look"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_1.res" id="made_herbs_1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/herbs_2.res" id="made_herbs_2"]
@@ -20,14 +28,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_sun.res" id="made_pennant_sun"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/pennant_moon.res" id="made_pennant_moon"]
 [ext_resource type="PackedScene" path="res://room/high_shelf.tscn" id="high_shelf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/010.res" id="round_010"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/014.res" id="round_014"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/015.res" id="round_015"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/018.res" id="round_018"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/019.res" id="round_019"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/020.res" id="round_020"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/021.res" id="round_021"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rounded/room__furnishings/040.res" id="round_040"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/boots.res" id="made_boots"]
 [ext_resource type="Script" path="res://room/flicker_light.gd" id="27_80cc8"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="32_ursiq"]
@@ -131,7 +131,8 @@ outline_size = 0
 line_spacing = -14.0
 
 [node name="StarChart" type="MeshInstance3D" parent="." unique_id=1662567620]
-mesh = ExtResource("round_010")
+transform = Transform3D(-0.793353, 0, 0.608761, 0, 1, 0, -0.608761, 0, -0.793353, -3.257, 2.12, 4.245)
+mesh = ExtResource("made_star_chart")
 
 [node name="MoonPhases" type="MeshInstance3D" parent="." unique_id=684408902]
 transform = Transform3D(-0.608761, 0, 0.793353, 0, 1, 0, -0.793353, 0, -0.608761, -4.26824, 2.3, 3.27514)
@@ -146,7 +147,8 @@ transform = Transform3D(-0.793353, -0, -0.608761, 0, 1, -0, 0.608761, -0, -0.793
 mesh = ExtResource("made_curio_shelf")
 
 [node name="Notice" type="MeshInstance3D" parent="." unique_id=1877504199]
-mesh = ExtResource("round_014")
+transform = Transform3D(-0.923, 0.0402991, -0.382683, 0.0436194, 0.999048, 0, 0.382319, -0.0166924, -0.923879, 2.04429, 1.62, 4.93536)
+mesh = ExtResource("made_toad_notice")
 
 [node name="Text5" type="Label3D" parent="." unique_id=722085195 groups=["night_wall"]]
 transform = Transform3D(-0.92300016, 0.040299058, -0.38268343, 0.043619387, 0.99904823, 0, 0.3823192, -0.016692417, -0.9238795, 2.044295, 1.62, 4.9353642)
@@ -159,10 +161,11 @@ lick the toad"
 font = ExtResource("32_ursiq")
 font_size = 64
 outline_size = 0
-line_spacing = -14.0
+line_spacing = 39.0
 
 [node name="RingTheory" type="MeshInstance3D" parent="." unique_id=1813462567]
-mesh = ExtResource("round_015")
+transform = Transform3D(-0.382552, -0.0100175, -0.923879, -0.026177, 0.999657, 0, 0.923563, 0.0241843, -0.382683, 4.93656, 1.84959, 2.05708)
+mesh = ExtResource("made_ring_poster")
 
 [node name="Text6" type="Label3D" parent="." unique_id=227475378 groups=["night_wall"]]
 transform = Transform3D(-0.3825523, -0.010017485, -0.9238795, -0.02617695, 0.99965733, 0, 0.92356294, 0.024184348, -0.38268343, 4.936562, 1.8495896, 2.0570815)
@@ -186,20 +189,19 @@ mesh = ExtResource("made_pennant_moon")
 
 [node name="Cobweb" type="MeshInstance3D" parent="." unique_id=1300666335 groups=["overhead"]]
 cast_shadow = 0
-mesh = ExtResource("round_018")
+mesh = ExtResource("made_cobweb")
 
 [node name="Cobweb2" type="MeshInstance3D" parent="." unique_id=894557483 groups=["overhead"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 cast_shadow = 0
-mesh = ExtResource("round_019")
+mesh = ExtResource("made_cobweb2")
 
 [node name="Cobweb3" type="MeshInstance3D" parent="." unique_id=1593472456 groups=["overhead"]]
 cast_shadow = 0
-mesh = ExtResource("round_020")
+mesh = ExtResource("made_cobweb3")
 
 [node name="Cobweb4" type="MeshInstance3D" parent="." unique_id=1213407758 groups=["overhead"]]
 cast_shadow = 0
-mesh = ExtResource("round_021")
+mesh = ExtResource("made_cobweb4")
 
 [node name="Hanging" type="Node3D" parent="." unique_id=1920306283 groups=["overhead"]]
 
@@ -268,7 +270,8 @@ lightness = 0.5
 mesh = ExtResource("made_garlic_braid")
 
 [node name="Doormat" type="MeshInstance3D" parent="." unique_id=2136529001]
-mesh = ExtResource("round_040")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.78)
+mesh = ExtResource("made_doormat")
 
 [node name="Text7" type="Label3D" parent="." unique_id=993334660]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.0215, -4.79)

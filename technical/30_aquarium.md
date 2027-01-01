@@ -1,6 +1,6 @@
 # 30. Aquarium
 
-`props/aquarium.gd` in `props/aquarium.tscn` (step `globe27`, then `python dev/bumps.py`): a globe on a brass stand, empty from the start.
+`props/aquarium.gd` in `props/aquarium.tscn` (step `globe27`, then `python dev/bumps.py`): a globe on a brass stand (`aquarium_stand` in `dev/props36/make_standing.py`, group `standing`), empty from the start.
 
 - The globe is open at the top, inside the brass ring, by request of the user: `props/aquarium_glass.gdshader` leaves out all glass above `open_above`.
 - `props/aquarium_glass.gdshader` draws glass and waterline, `fishing/weed.gdshader` the plants. The surface of the water is drawn twice over, because one may look down on it through the glass or through the open neck: by the glass itself, and on the disc `%Top` by `props/aquarium_surface.gdshader`. Both take it from `props/aquarium_water.gdshaderinc` (ripples, sky, murk below by the depth of what is seen; from underneath it is a mirror), so change it there. Test: `house`; pictures `above62 <time>` in `dev/shot62.gd`. Its uniform is called `globe_radius`, because `radius` clashes with `trips/reality.gdshaderinc`.
