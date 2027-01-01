@@ -14,10 +14,11 @@ def orient(v,f,out):
     n=normals(v,f)
     if np.einsum('ij,ij->',n,out)<0: n=-n
     c=np.einsum('ij,ij->i',np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),n[f].sum(1)); return n,np.where(c[:,None]>0,f[:,::-1],f)
-def sweep(P,prof,closed=True,inward=False,ends=False):
+def sweep(P,prof,closed=True,inward=False,ends=False,rings=None):
     # an outline (x to the side, y up) along a way; prof may be a function of the share of the way
     P=np.asarray(P,float); d=np.gradient(P,axis=0); d[:,1]=0; d=unit(d); s=np.stack([d[:,2],0*d[:,0],-d[:,0]],1); rows=[]; mid=[]; m=len(P)
-    for i in range(m): q=np.asarray(prof(i/(m-1),i) if callable(prof) else prof,float); rows.append(P[i]+s[i]*q[:,:1]+V(0,1,0)*q[:,1:]); c=q.mean(0); mid.append(np.tile(P[i]+s[i]*c[0]+V(0,c[1],0),(len(q),1)))
+    if rings is not None: rows=list(rings); mid=[np.tile(r.mean(0),(len(r),1)) for r in rows]
+    for i in range(m if rings is None else 0): q=np.asarray(prof(i/(m-1),i) if callable(prof) else prof,float); rows.append(P[i]+s[i]*q[:,:1]+V(0,1,0)*q[:,1:]); c=q.mean(0); mid.append(np.tile(P[i]+s[i]*c[0]+V(0,c[1],0),(len(q),1)))
     k=len(rows[0]); v=np.concatenate(rows); mid=np.concatenate(mid); I=np.arange(m*k).reshape(m,k); J=np.roll(I,-1,1) if closed else I[:,1:]; I_=I if closed else I[:,:-1]
     q=np.stack([I_[:-1],J[:-1],J[1:],I_[1:]],-1).reshape(-1,4); f=np.concatenate([q[:,[0,1,2]],q[:,[0,2,3]]])
     if ends:
@@ -157,8 +158,12 @@ def tracks():
     for i,k in enumerate((1,3,5)): rails('rail_under_%d'%i,W[k],0,len(W[k])-1,70)
     # the pipes in the wall behind every hole
     T=Hero('rail_stubs')
-    for k,i,p,a in M:
-        P=W[k]; Q=P[max(i-128,0):i+1:2] if M.index((k,i,p,a))%2==0 else P[i:i+129:2]; T.put(TUNNEL,sweep(Q,ARCH(.096,.262),True,True),tint=stone_tint)
+    for m,(k,i,p,a) in enumerate(M):
+        P=W[k]; Q=P[i::-2][:65] if m%2==0 else P[i::2][:65]; d=np.gradient(Q,axis=0); d[:,1]=0; d=unit(d); c=np.array(ARCH(.096,.262)); R=[q+np.array([e[2],0,-e[0]])*c[:,:1]+V(0,1,0)*c[:,1:] for q,e in zip(Q,d)]
+        # it begins flush in its arch, square to the wall, and only then bends with the rails: where it began square to them, the woods showed beside it
+        n=V(math.sin(math.radians(a)),0,-math.cos(math.radians(a))); t=V(math.cos(math.radians(a)),0,math.sin(math.radians(a))); t=t*(1 if (R[0][0]-R[0][-1])@t>0 else -1); deep=lambda r:(r@n-rail.WALL).min()
+        b=next(j for j in range(len(R)) if min(map(deep,R[j:j+8]))>.02); q=V(0,p[1],0)+t*(p@t)+n*(rail.WALL-.004); R=[q+t*c[:,:1]+V(0,1,0)*c[:,1:]]+R[b:]; print('STUB',m,'bends from ring',b)
+        T.put(TUNNEL,sweep(np.array([r.mean(0) for r in R]),None,True,True,rings=R),tint=stone_tint)
 def portals():
     # an arch of small stones around each hole, in the space of a mouth: wall at z 0, the way out along +Z, the rail at 0
     for v in(0,1,2):

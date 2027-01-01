@@ -38,6 +38,24 @@ func t_eyes() -> void:
 	var y = main.find_child("ClosedEyes", true, false); await wise(); T.current.peak_seconds = 9999.0; at(V3(0,.05,1), 0, 0); await secs(16); ok(y.closed == 0.0, "never while standing"); N("Armchair").get_node("Seat").interactable.interact(); await secs(9); ok(y.closed == 0.0, "nor at once"); await secs(9); ok(y.closed == 1.0 and y.visible and "eyes_closed" in notes, "but after sitting still")
 	var e := InputEventMouseMotion.new(); e.relative = Vector2(1,0); e.screen_relative = e.relative; root.push_input(e); await secs(.3); ok(y.closed == 1.0, "a trembling mouse is no movement"); e = InputEventMouseMotion.new(); e.relative = Vector2(12,0); e.screen_relative = e.relative; root.push_input(e); await secs(1); ok(y.closed == 0.0 and not y.visible, "a glance opens them")
 	await secs(16.5); ok(y.closed > .9, "they close again"); E.sober_requested.emit(); await secs(1.2); ok(y.closed == 0.0, "sober eyes are open"); await secs(20); ok(y.closed == 0.0, "and stay open"); T.current = null
+# The woods behind the walls are left out, and are there whenever they could be seen.
+func t_walls_hide() -> void:
+	var B = main.get_node("BehindWalls"); var M = main.get_node("TowerRoom/Props/Mirror"); pl.set_physics_process(false); seed(3)
+	# without a window the planted trees have no extent, so the groups get boxes around the tower
+	for i in B._boxes.size(): var a: float = TAU*i/B._boxes.size(); var r: float = randf_range(130,500); B._boxes[i] = AABB(V3(sin(a)*r-60, -75, -cos(a)*r-60), V3(120,40,120))
+	at(V3(0,.05,2), 0, 0); await secs(.3); var g: Vector2i = B.shown_groups(); ok(g.y > 60 and g.x > 2 and g.x < g.y*.5, "only what the openings show (%s)" % g)
+	# whatever a straight line through an opening meets has to be shown, from many places
+	var cuts: Array = ["ArchCut","WindowCut","WindowCut2"].map(func(n): return main.get_node("TowerRoom/Shell/" + n)); var missing := 0; var met := 0
+	for k in 40:
+		at(V3(randf_range(-2.8,2.8), randf_range(0,1), randf_range(-2.8,2.8)), 0, 0); await process_frame; await process_frame; var eye: Vector3 = pl.get_viewport_camera().global_position
+		for c in cuts:
+			for q in 30:
+				var to: Vector3 = c.global_transform * (Vector3(randf_range(-.5,.5), randf_range(-.5,.5), 0) * c.size); var way: Vector3 = (to - eye).normalized()
+				for i in B._boxes.size(): if B._boxes[i].intersects_ray(eye, way) != null: met += 1; missing += int(not B._groups[i][0].visible)
+	ok(met > 1000 and missing == 0, "nothing missing that an opening shows (%d of %d)" % [missing, met])
+	at(V3(0,.05,-7.5), 0, 0); await secs(.2); g = B.shown_groups(); ok(g.x == g.y, "everything outdoors")
+	at(V3(0,.05,2), 0, 0); await secs(.2); ok(B.shown_groups().x < g.y, "less again inside"); T.begin(by74("star_tincture")); T.skip_stage(); await secs(.5); g = B.shown_groups(); ok(g.x == g.y, "everything under the open roof"); T._finish(); await secs(.5)
+	at(V3(-1.6,.05,2.4), PI, 0); await look(V3(-1.6,.05,2.4), M.global_position + V3(0,1.2,0)); await secs(.3); ok(not M.watched or B._eyes.size() == 2, "the mirror has eyes of its own")
 # The first picture of the game: alone it ends at the title; with an invitation followed meanwhile, in the room that is there.
 func t_warmup() -> void:
 	var till_gone := func(w: Node) -> void: while is_instance_valid(w): await process_frame

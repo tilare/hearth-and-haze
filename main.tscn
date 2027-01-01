@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://climate/passers_by.tscn" id="14_passers"]
 [ext_resource type="Script" path="res://room/shadow_casters.gd" id="15_casters"]
 
+[ext_resource type="Script" path="res://room/behind_walls.gd" id="16_walls"]
+
 [node name="Main" type="Node3D" unique_id=666952599]
 
 [node name="RoomEnvironment" parent="." unique_id=1535576041 instance=ExtResource("1_efxa6")]
@@ -48,6 +50,12 @@ room_environment = NodePath("../RoomEnvironment")
 script = ExtResource("15_casters")
 skylights = [NodePath("../RoomEnvironment/Sun"), NodePath("../RoomEnvironment/Moon"), NodePath("../WeatherEffects/FlashLight")]
 still_lights = [NodePath("../TowerRoom/Furnishings/Daylight/Arch")]
+
+[node name="BehindWalls" type="Node" parent="." node_paths=PackedStringArray("valley", "mirror", "orb")]
+script = ExtResource("16_walls")
+valley = NodePath("../ValleyLife")
+mirror = NodePath("../TowerRoom/Props/Mirror")
+orb = NodePath("../TowerRoom/Props/OrbAlcove")
 
 [node name="Fireworks" type="Node3D" parent="."]
 script = ExtResource("fireworks_50")

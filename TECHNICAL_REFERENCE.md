@@ -249,6 +249,7 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | StarDome | . | stars/star_dome.tscn |  |
 | PassersBy | . | climate/passers_by.tscn |  |
 | ShadowCasters | . | Node |  |
+| BehindWalls | . | Node |  |
 | Fireworks | . | Node3D |  |
 | Nap | . | ui/nap.tscn |  |
 | Hud | . | ui/hud.tscn |  |
@@ -1852,8 +1853,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `DROP_SECONDS = 1.15`, `ROLL_SECONDS = 0.95`, `LIGHT_SECONDS = 0.9`, `LEAP_SECONDS = 0.95`, `LEAP_ARC = 0.35`, `EMBER_GLOW = 0.45`, `ROOM_LIGHT = 2.6`, `SMOKE_LIGHT = 9.0`, `COLOR_RATE = 6.0`, `LOUD_REACH = 4.0`, `PAN = 0.55`, `WALL_Z = -5.8`, `MUFFLED = 1400.0`, `CLEAR = 20000.0`, `HEAD_RADIUS = 0.13`, `TELL_SECONDS = 3.0`, `LEADERLESS_SECONDS = 12.0`, `MOST_HEADS = 4`, `LID_OPEN = -2.25`, `LID_SECONDS = 0.45`
 
 **`mirror.gd`** Mirror < Node3D: A tall mirror by the orb. It shows the room, and somebody who is mostly the player, and who has opinions. Trips reach what it shows as well. The picture is the room seen from where the player's eyes would be behind the glass. The glass is the near end of that view, so nothing behind the mirror gets in the way. It is a second look at the whole room, so it is only drawn when the glass can be seen, only as large as the glass appears, and in plainer air than the room itself.
+- Methods: `eye_position() -> Vector3`
 - State: `watched: bool`
-- Tuning: `GLASS = Vector2(0.80, 1.74)`, `REFLECTION_LAYER = 6`, `OWN_EYES_LAYER = 7`, `FARTHEST = 10.0`, `NEAREST = 0.04`, `SHARPNESS = 1.04`, `SLACK = 0.85`, `TALLEST = 2000.0`, `SHADOWS_FROM = 0.5`, `BOUNCE_CELL = 0.2`, `INSULT_SHARE = 0.25`, `PROMPT_SECONDS = 2.5`
+- Tuning: `GLASS = Vector2(0.80, 1.74)`, `REFLECTION_LAYER = 6`, `OWN_EYES_LAYER = 7`, `FARTHEST = 10.0`, `NEAREST = 0.04`, `SHARPNESS = 1.04`, `SLACK = 0.85`, `TALLEST = 2000.0`, `SHADOWS_FROM = 0.5`, `PLAIN_BELOW = 0.3`, `COARSER = 2.0`, `BOUNCE_CELL = 0.2`, `INSULT_SHARE = 0.25`, `PROMPT_SECONDS = 2.5`
 
 **`moody_plant.gd`** MoodyPlant < Node3D: Wants water, but not too much; company, but not too eagerly. Treated well for about a day it blooms, and the flower takes on the color of the smoke blown at it.
 - Methods: `is_healthy() -> bool`, `perform(action: StringName, args: Array, mine: bool) -> void`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`
@@ -2001,6 +2003,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `load_all() -> Array[RecordData]`
 
 ### `room/`
+
+**`behind_walls.gd`** BehindWalls < Node: Leaves out the woods and crops of the valley that lie behind the walls of the room. The engine only knows what is beside or behind the eyes; what a wall hides it draws all the same, which cost a tenth of every picture indoors. Which of them can be seen follows from where the eyes are and where the openings are, so nothing that could be seen is ever missing. The mirror has eyes of its own. Trees and crops throw no shadow into the room and no light, so nothing else notices.
+- Exports: `valley: Node3D`, `mirror: Mirror`, `orb: OrbAlcove`
+- Methods: `shown_groups() -> Vector2i`
+- Tuning: `WINDOW_HALF = Vector2(0.75, 0.85)`, `ROOM_TO_SPARE = 0.12`, `STILL = 0.02`, `INDOORS = 5.0`, `HEIGHTS = Vector2(0.02, 4.2)`
 
 **`daylight.gd`** Daylight < Node3D: Light from the sky, falling in through the arch and the windows. Follows time and weather.
 - Exports: `energy: float = 1.0`, `arch: AreaLight3D`, `windows: Array[AreaLight3D] = []`, `window_share: float = 0.7`
@@ -2631,4 +2638,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-284 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.
+285 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.

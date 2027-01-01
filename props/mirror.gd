@@ -28,6 +28,10 @@ const PROPORTION: Vector2i = Vector2i(40, 87)
 ## From this size on lamps cast their full shadows in it.
 const SHADOWS_FROM: float = 0.5
 const SHADOWS: Vector2i = Vector2i(512, 1024)
+## Below this size nobody can make out the shadows of lamps in it. And in all but the largest, nobody sees that
+## models are only as fine as so many pixels.
+const PLAIN_BELOW: float = 0.3
+const COARSER: float = 2.0
 ## One wide field of bounced light covers the tower and looks the same as four fine ones.
 const BOUNCE_CELL: float = 0.2
 ## Whatever can hide the mirror completely. Things one can look through or past do not count.
@@ -93,6 +97,11 @@ func _process(delta: float) -> void:
 	_material.set_shader_parameter("facets", Trips.amount(&"geometry"))
 	_material.set_shader_parameter("rings", Trips.amount(&"ripples"))
 	_material.set_shader_parameter("wobble", Trips.amount(&"breathing"))
+
+
+## From where the picture in the glass is seen.
+func eye_position() -> Vector3:
+	return _eye.global_position
 
 
 ## Where the eyes would be on the other side of the glass, looking out through it.
@@ -199,7 +208,8 @@ func _fit() -> void:
 	var height: float = minf(get_tree().root.size.y * SHARPNESS * SIZES[_size], TALLEST)
 	_view.size = PROPORTION * maxi(roundi(height / PROPORTION.y), 1)
 	_view.scaling_3d_scale = Graphics.MIRROR_SCALE[Settings.mirror] if _size == SIZES.size() - 1 else 1.0
-	_view.positional_shadow_atlas_size = SHADOWS.y if SIZES[_size] >= SHADOWS_FROM else SHADOWS.x
+	_view.positional_shadow_atlas_size = SHADOWS.y if SIZES[_size] >= SHADOWS_FROM else (SHADOWS.x if SIZES[_size] >= PLAIN_BELOW else 0)
+	_view.mesh_lod_threshold = COARSER if _size < SIZES.size() - 1 else 1.0
 
 
 func _give_voice() -> void:
