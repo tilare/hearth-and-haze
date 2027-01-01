@@ -3,6 +3,7 @@ render_mode depth_draw_opaque, cull_back;
 // The water in the hot tub. The surface is real; everything below it is drawn on it: each pixel follows
 // the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles.
 #include "res://trips/reality.gdshaderinc"
+#include "res://climate/heaven.gdshaderinc"
 
 const float WIDE = 1.175;
 const float DEEP = 0.62;
@@ -105,6 +106,7 @@ void fragment() {
 	const float STEP = 0.008;
 	float here = height(at);
 	vec2 slope = vec2(height(at + vec2(STEP, 0.0)) - here, height(at + vec2(0.0, STEP)) - here) / STEP;
+	vec2 waves = slope;
 	float churn = boil(at);
 	float fine = trip_noise(vec3(at * 15.0, TIME * 0.9));
 	slope += (vec2(fine, trip_noise(vec3(at.yx * 15.0 + 9.0, TIME * 0.9))) - 0.5) * (0.13 + 0.26 * churn);
@@ -200,7 +202,15 @@ void fragment() {
 	ALBEDO = color;
 	EMISSION = glow * (1.0 - foam * 0.5);
 	ROUGHNESS = mix(0.05, 0.60, clamp(froth_seen, 0.0, 1.0));
-	SPECULAR = 0.6;
+	// The picture of the moon takes the place of its plain highlight.
+	SPECULAR = mix(0.6, 0.22, clamp(moon_shine.r + sun_shine.r, 0.0, 1.0));
+	if (sun_shine.r + moon_shine.r > 0.001) {
+		// Sun or moon lies on the water as a wobbling disc, which breaks up as soon as somebody moves.
+		vec2 tilt = waves * 0.55 + (slope - waves) * 0.10;
+		vec3 seen = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
+		vec3 mirror_way = reflect(seen, normalize((MODEL_MATRIX * vec4(-tilt.x, 1.0, -tilt.y, 0.0)).xyz));
+		EMISSION += mirrored_lights(mirror_way) * 0.85 * (1.0 - clamp(froth_seen * 1.1, 0.0, 1.0)) * (1.0 - 0.7 * wet);
+	}
 	if (trip_cosmos > 0.0) {
 		// Still enough of a mirror for a galaxy.
 		vec3 ahead = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);

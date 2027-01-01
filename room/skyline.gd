@@ -15,12 +15,21 @@ const STRIDE: float = 7.0
 const FLOOR: float = -70.0
 
 
-static func texture(tops: Image) -> ImageTexture:
-	var line: Image = Image.create_empty(COLUMNS, 1, false, Image.FORMAT_RF)
+var texture: ImageTexture
+var _line: PackedFloat32Array = []
+
+
+func _init(tops: Image) -> void:
+	var image: Image = Image.create_empty(COLUMNS, 1, false, Image.FORMAT_RF)
 	for column: int in COLUMNS:
-		var compass: float = lerpf(-HALF, HALF, (float(column) + 0.5) / float(COLUMNS))
-		line.set_pixel(column, 0, Color(height(tops, compass), 0.0, 0.0))
-	return ImageTexture.create_from_image(line)
+		_line.append(height(tops, lerpf(-HALF, HALF, (float(column) + 0.5) / float(COLUMNS))))
+		image.set_pixel(column, 0, Color(_line[column], 0.0, 0.0))
+	texture = ImageTexture.create_from_image(image)
+
+
+## The same as `height`, from memory.
+func at(compass: float) -> float:
+	return _line[clampi(int((compass / HALF * 0.5 + 0.5) * float(COLUMNS)), 0, COLUMNS - 1)]
 
 
 ## Height of the land above the horizon in this direction, in radians.

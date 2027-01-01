@@ -10,6 +10,7 @@ uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
 global uniform float snow_cover;
 global uniform float wetness;
 global uniform float rain_now;
+#include "res://climate/evening.gdshaderinc"
 #include "res://trips/reality.gdshaderinc"
 #include "res://room/land.gdshaderinc"
 #if !defined(MOUNTAIN) && !defined(FOLIAGE) && !defined(WINDOW)
@@ -354,6 +355,12 @@ void fragment() {
 #endif
 	METALLIC = metallic;
 	EMISSION = emission * emission_energy;
+#if !defined(MOUNTAIN) && !defined(FOLIAGE) && !defined(GROUND)
+	if (metallic > 0.2 && evening_light.r > 0.001) {
+		vec3 spot = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		EMISSION += evening_gleam(spot, (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz) * mix(ALBEDO, vec3(0.8), 0.30) * metallic * 7.0;
+	}
+#endif
 #ifdef MOUNTAIN
 	EMISSION += ALBEDO * mountain_glow(land_place, hewn);
 #endif

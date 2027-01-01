@@ -39,6 +39,8 @@ const WHITEOUT: Vector2 = Vector2(95.0, 0.6)
 const CLOUD_METERS: float = 420.0
 ## The light on the highest summits while the sun comes up and goes down.
 const PEAK_GLOW: Color = Color(1.0, 0.36, 0.30)
+## Half the width of the sun, in radians. Also in climate/sun.gdshaderinc.
+const SUN_SIZE: float = 0.038
 const EVENING_PEAK_GLOW: Color = Color(1.9, 0.34, 0.12)
 ## While the sun stands between these heights, in degrees, the sky burns: coming down, and after it has set.
 const FIRE_BEGINS: Vector2 = Vector2(27.0, 13.0)
@@ -51,6 +53,16 @@ const MORNING_FIRE: float = 0.42
 ## How much of the sun hangs in the haze before the mountains, as a rule and while the sky burns.
 const HAZE_LIGHT: Vector2 = Vector2(0.04, 0.11)
 
+## The light water mirrors: how bright the sun's is at its strongest, and what the burning sky makes of its color.
+const ON_WATER: float = 0.40
+const WATER_GOLD: Color = Color(1.0, 0.44, 0.09)
+## The lower the sun, in degrees, the more of that.
+const WATER_TURNS_GOLD: Vector2 = Vector2(46.0, 14.0)
+## What brass and glass in the room mirror of the burning sky.
+const GLEAM: Color = Color(1.0, 0.40, 0.09)
+## Degrees over the ridge at which water sees all of a light, and none of it.
+const CLEARS_RIDGE: Vector2 = Vector2(1.5, -2.0)
+
 @export var village_windows: ShaderMaterial
 
 var _cloud_drift: float = 0.0
@@ -60,6 +72,9 @@ var _halo: TripHalo
 var moon: Moon = Moon.new()
 ## In the club of the mice there is neither sun nor moon.
 var _below: bool = false
+var _skyline: Skyline
+## What was last told to everything that mirrors, since shader globals cannot be read back.
+var mirrored: Dictionary[StringName, Vector4] = {}
 
 @onready var _world: WorldEnvironment = $WorldEnvironment
 @onready var _environment: Environment = _world.environment
@@ -78,7 +93,8 @@ func _ready() -> void:
 	Events.lightning_flashed.connect(_on_lightning)
 	Events.meteor_passed.connect(_on_meteor)
 	Events.club_changed.connect(func(inside: bool) -> void: _below = inside)
-	sky.set_shader_parameter("skyline", Skyline.texture(_land_shadow.range_tops))
+	_skyline = Skyline.new(_land_shadow.range_tops)
+	sky.set_shader_parameter("skyline", _skyline.texture)
 	_apply_quality()
 	Settings.changed.connect(func(key: StringName) -> void:
 		if key == &"brightness":
@@ -111,6 +127,7 @@ func _update_lights() -> void:
 	_aim(_moon, moon_at)
 	_shade_land(sun_at, moon_at)
 	_light_peaks(sun_at)
+	_light_water(sun_at, moon_at)
 
 
 ## Whichever of the two shines brighter throws the shadows in the valley.
@@ -158,6 +175,35 @@ static func evening(color: Color) -> Color:
 	var at: float = _along(SUN_PATH).y
 	var much: float = fire(at) * Climate.seen_air.sunlight
 	return color.lerp(EVENING_CLOUD, 0.65 * much * (1.0 - 0.8 * dusk(at))) * lerpf(1.0, lerpf(0.55, 0.60, dusk(at)), afterglow(at) * much)
+
+
+## Sun and moon for everything that mirrors them (climate/heaven.gdshaderinc, climate/evening.gdshaderinc).
+func _light_water(sun_at: Vector2, moon_at: Vector2) -> void:
+	var look: TimePhase = Climate.seen_look
+	var clear: float = 0.0 if _below else Climate.seen_air.sunlight * (1.0 - Climate.seen_air.overcast)
+	var burning: float = fire(sun_at.y)
+	var gold: Color = look.sun_color.lerp(WATER_GOLD, smoothstep(WATER_TURNS_GOLD.x, WATER_TURNS_GOLD.y, sun_at.y)) * look.sun_energy * ON_WATER
+	_share_light(&"sun_way", &"sun_shine", sun_at, SUN_SIZE, gold * clear * _over_ridge(sun_at), 1.0)
+	_share_light(&"moon_way", &"moon_shine", moon_at, moon.size, moon.light * moon.light * moon.light * (1.0 + 1.6 * moon.covered) * clear * look.stars * _over_ridge(moon_at), Climate.moon_age())
+	var gleam: Color = GLEAM * burning * clear * (1.0 - dusk(sun_at.y))
+	_mirror(&"evening_light", Vector4(gleam.r, gleam.g, gleam.b, 0.0))
+
+
+func _share_light(way: StringName, shine: StringName, at: Vector2, half: float, color: Color, extra: float) -> void:
+	var toward: Vector3 = _direction(at)
+	_mirror(way, Vector4(toward.x, toward.y, toward.z, half))
+	_mirror(shine, Vector4(color.r, color.g, color.b, extra))
+
+
+func _mirror(what: StringName, value: Vector4) -> void:
+	mirrored[what] = value
+	RenderingServer.global_shader_parameter_set(what, value)
+
+
+## Water lies in the shade of the mountains until a light has come over them.
+func _over_ridge(at: Vector2) -> float:
+	var ridge: float = rad_to_deg(_skyline.at(deg_to_rad(at.x)))
+	return smoothstep(ridge + CLEARS_RIDGE.y, ridge + CLEARS_RIDGE.x, at.y)
 
 
 ## A thin moon gives less light, but nobody has to stumble about.

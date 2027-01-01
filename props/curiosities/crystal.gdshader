@@ -7,6 +7,7 @@ instance uniform vec3 hue : source_color = vec3(0.6, 0.4, 0.9);
 instance uniform float ringing = 0.0;
 instance uniform float chosen = 0.0;
 #include "res://trips/reality.gdshaderinc"
+#include "res://climate/evening.gdshaderinc"
 
 varying vec3 local;
 
@@ -39,6 +40,10 @@ void fragment() {
 	SPECULAR = 0.8;
 	float wave = 0.75 + 0.25 * sin(local.y * 130.0 - TIME * 26.0);
 	EMISSION = inner * (0.10 + 0.22 * side * side) + hue * (0.40 * chosen + ringing * wave * (0.45 + 0.9 * smoothstep(0.3, 0.9, far)));
+	if (evening_light.r > 0.001) {
+		vec3 spot = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		EMISSION += evening_gleam(spot, (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz) * mix(hue, vec3(1.0), 0.6) * (0.25 + 0.75 * side) * 2.2;
+	}
 	// The chosen one also has a bright outline, which shows on the pale ones too.
 	EMISSION += mix(hue, vec3(1.0, 0.93, 0.8), 0.5) * chosen * 0.80 * side * side;
 }

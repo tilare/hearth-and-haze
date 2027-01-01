@@ -195,3 +195,10 @@ func t_sun() -> void:
 	var morning: float = await burns.call(.08); ok(morning > .2 and morning < .6, "mornings are gentler: %.2f" % morning)
 	var S = load("res://room/skyline.gd"); var tops: Image = R.get_node("LandShadow").range_tops; var gap: float = rad_to_deg(S.height(tops, deg_to_rad(-31))); var side: float = rad_to_deg(S.height(tops, deg_to_rad(-15))); ok(gap > 2 and gap < 9 and side > gap + 2, "the gap lies lower than the Mountain: %.1f, %.1f" % [gap, side])
 	ok(sky.get_shader_parameter("skyline") is Texture2D, "the rays know the ridges")
+# Sun and moon lie on the water, once they have come over the mountains, and brass mirrors the evening
+func t_mirrored() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; C.nights = C.FIRST_NIGHT; var R = main.get_node("RoomEnvironment"); var got := func(clock: float, n: StringName) -> Vector4: C.clock = clock; await secs(.25); return R.mirrored[n]
+	var moon: Vector4 = await got.call(.74, &"moon_shine"); ok(moon.x > .5 and absf(moon.w - .5) < .01, "a full moon on the lake: %s" % moon); ok((await got.call(.64, &"moon_shine")).x < .01, "not before it has risen over the ridge"); ok((await got.call(.74, &"sun_shine")).x < .01, "no sun at night")
+	var sun: Vector4 = await got.call(.12, &"sun_shine"); ok(sun.x > .4 and sun.x > sun.z * 3.0, "a golden path in the morning: %s" % sun); var way: Vector4 = await got.call(.72, &"moon_way"); ok(absf(rad_to_deg(atan2(way.x, -way.z)) - 30.0) < 8.0, "the moon stands over the lake")
+	ok((await got.call(.53, &"evening_light")).x > .5, "brass glints at sunset"); ok((await got.call(.32, &"evening_light")).x < .01, "but not at noon"); C.nights = 30; var red: Vector4 = await got.call(.80, &"moon_shine"); ok(red.x > red.y * 3.0, "copper in the eclipse: %s" % red)
+	var S = load("res://room/skyline.gd"); var tops: Image = R.get_node("LandShadow").range_tops; ok(absf(R._skyline.at(-.4) - S.height(tops, -.4)) < .04, "the kept skyline is the measured one")
