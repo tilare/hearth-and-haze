@@ -13,6 +13,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_boat.res" id="made_valley_boat"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_none.res" id="made_valley_none"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balloon.res" id="made_balloon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balloon_moorings.res" id="made_balloon_moorings"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/balloon_sock.res" id="made_balloon_sock"]
 [ext_resource type="PackedScene" path="res://village/villagers.tscn" id="valley_folk"]
 [ext_resource type="Script" path="res://room/village_lights.gd" id="vlights"]
 [ext_resource type="Script" path="res://room/forest.gd" id="forest"]
@@ -41,6 +43,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_ground_s6.res" id="ground_6"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/valley_ground_s7.res" id="ground_7"]
 [ext_resource type="Script" path="res://climate/chimney_smoke.gd" id="smoke_50"]
+[ext_resource type="Script" path="res://village/balloon.gd" id="balloon_life"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/villager_balloonist.res" id="made_balloonist"]
 [ext_resource type="Script" path="res://room/valley.gd" id="1_kkg5f"]
 [ext_resource type="Material" path="res://materials/balloon_glow.tres" id="2_t8xjw"]
 [ext_resource type="Shader" path="res://room/valley_mist.gdshader" id="3_jocng"]
@@ -71,12 +75,10 @@ size = Vector2(1300, 1300)
 [sub_resource type="PlaneMesh" id="PlaneMesh_uslv5"]
 size = Vector2(1300, 1300)
 
-[node name="ValleyLife" type="Node3D" unique_id=354373049 node_paths=PackedStringArray("chimneys", "mill", "balloon", "boat") groups=["land"]]
+[node name="ValleyLife" type="Node3D" unique_id=354373049 node_paths=PackedStringArray("chimneys", "mill", "boat") groups=["land"]]
 script = ExtResource("1_kkg5f")
 mill = NodePath("Mill")
-balloon = NodePath("Balloon")
 boat = NodePath("Boat")
-balloon_glow = ExtResource("2_t8xjw")
 mist = SubResource("ShaderMaterial_4ly78")
 water = ExtResource("valley_water_mat")
 falls = ExtResource("falls")
@@ -84,11 +86,11 @@ peak_clouds = ExtResource("scarves")
 
 [node name="ChimneySmoke" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("smoke_50")
-pots = PackedVector3Array(-62.223, 25.320, -189.554, -61.605, 22.680, -177.851, -58.789, 22.050, -166.830, -73.154, 22.349, -173.822, -26.465, 22.746, -172.358, -23.244, 21.654, -162.404, -64.954, 25.460, -200.731, -77.528, 22.575, -193.345, -76.367, 24.209, -208.104, -63.564, 28.074, -213.764, -52.882, 26.600, -217.906, -30.585, 28.559, -214.934, -19.040, 23.777, -204.389, -20.161, 26.384, -216.234, -9.210, 19.644, -194.325, -58.397, 26.383, -227.528, -44.772, 26.766, -229.172, -31.124, 27.297, -226.376, -32.823, 23.530, -201.249, -50.647, 27.392, -203.953, -56.736, 27.292, -202.584, -25.567, 23.170, -190.904, -106.454, 17.712, -143.762, -31.703, 11.098, -116.826, 85.135, 19.415, 122.214, -77.380, 22.437, 119.445, 25.442, 20.628, 177.118, 147.383, 16.773, 82.862)
+pots = PackedVector3Array(-62.223, 25.320, -189.554, -61.605, 22.680, -177.851, -58.789, 22.050, -166.830, -73.154, 22.349, -173.822, -26.465, 22.746, -172.358, -23.244, 21.654, -162.404, -64.954, 25.460, -200.731, -77.528, 22.575, -193.345, -76.367, 24.209, -208.104, -63.564, 28.074, -213.764, -52.882, 26.600, -217.906, -30.585, 28.559, -214.934, -19.040, 23.777, -204.389, -20.161, 26.384, -216.234, -9.210, 19.644, -194.325, -58.397, 26.383, -227.528, -44.772, 26.766, -229.172, -31.124, 27.297, -226.376, -32.823, 23.530, -201.249, -50.647, 27.392, -203.953, -56.736, 27.292, -202.584, -25.567, 23.170, -190.904, -106.454, 17.712, -143.762, -31.703, 11.098, -116.826, 85.135, 19.415, 122.214, -77.380, 22.437, 119.445, 25.442, 20.628, 177.118, 147.383, 16.773, 82.862, 91.752, 10.363, -176.079)
 
 [node name="VillageLights" type="Node3D" parent="."]
 script = ExtResource("vlights")
-lamps = PackedVector3Array(-46.600, 18.050, -179.400, -36.400, 18.050, -181.600, -55.400, 18.050, -187.800, -37.600, 18.056, -196.600, -48.400, 18.190, -199.000, -40.800, 17.573, -169.500, -55.800, 18.027, -174.400, -59.400, 19.955, -208.600, -37.100, 19.691, -207.500, -26.400, 18.049, -184.000, -39.800, 22.680, -221.000, -102.648, 10.442, -137.334, -29.071, 6.228, -109.834, 79.980, 12.145, 116.806, -74.297, 15.167, 112.640, 23.180, 15.758, 169.998, 140.380, 9.503, 80.262, -52.363, 17.560, -197.940)
+lamps = PackedVector3Array(-46.600, 18.050, -179.400, -36.400, 18.050, -181.600, -55.400, 18.050, -187.800, -37.600, 18.056, -196.600, -48.400, 18.190, -199.000, -40.800, 17.573, -169.500, -55.800, 18.027, -174.400, -59.400, 19.955, -208.600, -37.100, 19.691, -207.500, -26.400, 18.049, -184.000, -39.800, 22.680, -221.000, -102.648, 10.442, -137.334, -29.071, 6.228, -109.834, 79.980, 12.145, 116.806, -74.297, 15.167, 112.640, 23.180, 15.758, 169.998, 140.380, 9.503, 80.262, 91.237, 5.853, -162.858, 100.947, 5.853, -159.149, -52.363, 17.560, -197.940)
 forge = Vector3(-30.184, 17.000, -191.313)
 
 [node name="ValleyFolk" parent="." instance=ExtResource("valley_folk")]
@@ -176,13 +178,39 @@ cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_valley_none")
 
-[node name="Balloon" type="Node3D" parent="." unique_id=614645786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 90, -270)
+[node name="Balloon" type="Node3D" parent="." unique_id=614645786 node_paths=PackedStringArray("pilot", "dock", "moorings", "sock") groups=["balloon"]]
+script = ExtResource("balloon_life")
+pilot = NodePath("Pilot")
+dock = NodePath("../BalloonDock")
+moorings = NodePath("../BalloonDock/Moorings")
+sock = NodePath("../BalloonDock/Sock")
+glow = ExtResource("2_t8xjw")
 
 [node name="Model" type="MeshInstance3D" parent="Balloon" unique_id=406942331]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("made_balloon")
+
+[node name="Pilot" type="MeshInstance3D" parent="Balloon"]
+transform = Transform3D(1.98, 0, 0, 0, 1.98, 0, 0, 0, 1.98, 0.35, -13.95, 0.25)
+visible = false
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_balloonist")
+
+[node name="BalloonDock" type="Node3D" parent="."]
+
+[node name="Moorings" type="MeshInstance3D" parent="BalloonDock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_balloon_moorings")
+
+[node name="Sock" type="MeshInstance3D" parent="BalloonDock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 6.3, -4.6)
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("made_balloon_sock")
 
 [node name="Mist" type="MeshInstance3D" parent="." unique_id=1514099752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)

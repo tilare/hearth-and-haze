@@ -72,6 +72,12 @@ for n,k,c in((1,'hens_a',(6.6,6.4)),(4,'hens_b',(-.4,7.4))): place(k,[(*spot(f[n
 for i in range(6): place('yard_%d'%i,[(*spot(f[i][:2],f[i][2],-5.2,2.6),f[i][2]+20),(*spot(f[i][:2],f[i][2],-2.4,5.4),f[i][2]-60)],'sweep','broom',16.); place('carries_%d'%i,[(*spot(f[i][:2],f[i][2],5.0,1.2),f[i][2]+180),(*spot(f[i][:2],f[i][2],3.4,6.9),f[i][2])],'carry','crate',6.)
 x,z,w,d,yaw=PADDOCKS[0][:5]; q=spot((x,z),yaw,2.9,d/2+1.1); place('watches',(*q,yaw+180),'stand','hoe' and ''); place('dozes',(*spot((x,z),yaw,4.4,d/2+.75),yaw+8),'doze',up=-.30)
 x,z,w,d,yaw=PADDOCKS[1][:5]; place('cows',[(*spot((x,z),yaw,0,d/2-3.),yaw+180),(*spot((x,z),yaw,-2.2,1.6),yaw+150)],'throw','bowl',14.)
+# ---- the balloon's station. Whoever is `aloft` stands in the basket, where village/balloon.gd shows him
+B0=BALLOON[:2]; BY=BALLOON[2]; yb=ground(*B0); s=lambda u,v:spot(B0,BY,u,v); deck=yb+BALLOONDECK[1]; home('balloon',balloonhut(),yb)
+e=lambda u,v,y:(s(u,v)[0],y,s(u,v)[1]); place('aloft',(*B0,BY),'stand',y=deck,steps=[e(0,0,deck),e(0,BALLOONDECK[0]-.1,deck),(s(0,6.)[0],ground(*s(0,6.)),s(0,6.)[1])]); HIDDEN.append('aloft')
+place('balloon_ropes',[(*s(5.5*math.sin(t),5.5*math.cos(t)),BY+math.degrees(t)+180) for t in(.72,1.15,1.62)],'tend','',13.); place('balloon_sacks',[(*s(6.5,1.1),BY+180),(*s(1.9,5.9),BY+200)],'carry','sack',5.)
+o=s(*BALLOONBENCH[:2]); place('balloon_bench',(*spot(o,BY+BALLOONBENCH[2],-.3,.08),BY+BALLOONBENCH[2]),'drink','tankard',y=yb+.12)
+place('tavern_tale',(*spot(vil(*TAVERN[:2]),TAVERN[2],1.2,TAVERN[4]/2+5.4),TAVERN[2]+170),'drink','tankard')
 # ---- everybody: model, home, how tall, day: (from, where). shovels: digs the way free when there is snow; wet: stays out in the rain
 FOLK=[('baker','bakery',1.96,[(.94,'oven'),(.045,'counter'),(.29,'oven'),(.35,'counter'),(.47,'linden_4'),(.555,'')]),
  ('baker_girl','bakery',1.42,[(.04,'sky_0'),(.057,'sky_6'),(.075,'sky_8'),(.10,'chase_0'),(.27,''),(.34,'chase_0'),(.48,'linden_3'),(.55,'')]),
@@ -89,7 +95,8 @@ FOLK=[('baker','bakery',1.96,[(.94,'oven'),(.045,'counter'),(.29,'oven'),(.35,'c
  ('farmer_a','farm0',1.98,[(.99,'wheat'),(.14,'cabbage'),(.27,''),(.33,'pumpkins'),(.49,'carries_0'),(.545,'')]), ('shepherd','farm0',1.94,[(.01,'watches'),(.22,'dozes'),(.36,'watches'),(.54,'')]),
  ('farmer_b','farm1',1.88,[(.985,'hens_a'),(.07,'beans'),(.25,''),(.32,'cows'),(.41,'lavender'),(.485,'hens_a'),(.53,'')]), ('farmer_c','farm1',2.04,[(.01,'stubble'),(.25,''),(.33,'reaps'),(.50,'carries_1'),(.55,'')]),
  ('farmer_d','farm2',1.86,[(.01,'south_wheat'),(.26,''),(.33,'south_cabbage'),(.48,'yard_2'),(.54,'')]), ('farmer_e','farm4',1.94,[(.99,'hens_b'),(.06,'south_lavender'),(.26,''),(.34,'carries_4'),(.40,'south_lavender'),(.49,'hens_b'),(.535,'')]),
- ('farmer_f','farm3',1.90,[(.0,'yard_3'),(.06,'south_beans'),(.26,''),(.33,'south_beans'),(.50,'carries_3'),(.55,'')]), ('farmer_g','farm5',1.98,[(.0,'sunflowers'),(.15,'carries_5'),(.25,''),(.33,'sunflowers'),(.50,'yard_5'),(.55,'')])]
+ ('farmer_f','farm3',1.90,[(.0,'yard_3'),(.06,'south_beans'),(.26,''),(.33,'south_beans'),(.50,'carries_3'),(.55,'')]), ('farmer_g','farm5',1.98,[(.0,'sunflowers'),(.15,'carries_5'),(.25,''),(.33,'sunflowers'),(.50,'yard_5'),(.55,'')]),
+ ('balloonist','balloon',1.98,[(.985,'balloon_bench'),(.027,'balloon_ropes'),(.050,'aloft'),(.229,'balloon_sacks'),(.243,'aloft'),(.419,'balloon_ropes'),(.432,'aloft'),(.572,'tavern_tale'),(.665,'')])]
 SHOVELS=('woodcutter','apprentice','innkeeper','sexton','gardener','farmer_a','farmer_c','farmer_d','farmer_e','farmer_f','farmer_g','miller','potter'); SNOWPLAY=dict(boy='snowman_a',girl='snowman_b',baker_girl='snowman_c')
 # ---- the ways between: along the paths of the village and the roads, and from there to every place around whatever stands about
 CELL=.8; HALF=248.; N=int(2*HALF/CELL)+1; cell=lambda x,z:(int(round((z+HALF)/CELL)),int(round((x+HALF)/CELL)))
@@ -109,6 +116,7 @@ def costs():
         h=farmhouse_of(f); box(h[:2],h[2],h[3],h[4],1e6); box(spot(f[:2],f[2],6.6,-5.2),f[2]-13,10.,7.4,1e6)
     for h in HOUSES+[(*BAKERY,),(*TAVERN,),(*CHURCH,)]: box(vil(*h[:2]),h[2],h[3],h[4],1e6)
     box(spot(vil(*SMITHY[:2]),SMITHY[2],0,-1.3),SMITHY[2],SMITHY[3],SMITHY[4]-2.6,1e6); box(vil(*SMITHY[:2]),SMITHY[2],SMITHY[3],SMITHY[4],40.,.3); disc(MILL,5.7,1e6); disc(vil(*WATCHER),3.2,1e6)
+    disc(B0,4.9,1e5); h=balloonhut(); box(h[:2],h[2],h[3],h[4],1e6); [disc(spot(B0,BY,*p),r,40.) for p,r in((BALLOONMAST[:2],.8),((6.7,0.),1.),((-6.6,-3.6),1.3),((4.4,-7.6),1.4),((-5.9,-5.4),.8),((7.4,2.),.8),((4.,8.2),.5),((-3.6,6.9),.6),(BALLOONBENCH[:2],1.1),(BALLOONLAMPS[0],.5),(BALLOONLAMPS[1],.5))]
     for x,z,a,_ in STALLS: box(vil(x,z),a,2.9,1.7,40.,.35)
     disc(vil(*WELL),1.1,1e5); disc(vil(*LINDEN),1.55,60.); [disc(vil(*l),.7,30.) for l in LAMPS]; [disc(vil(*o),r,40.) for o,r in(((8.6,5.8),2.),((-10.5,19.8),2.))]
     for u,v,_ in((-3.4,2.6,6),(3.5,2.7,-8)): disc(spot(vil(*TAVERN[:2]),TAVERN[2],u,TAVERN[4]/2+v-.2),1.5,30.)
@@ -118,9 +126,10 @@ def costs():
     C[G.shore(X.ravel(),Z.ravel()).reshape(X.shape)<.3]=1e5; f=os.path.join(D,'out_slim','woods.bin'); q=np.fromfile(f,'f4').reshape(-1,6) # kind, x, z, height, width, y
     for k,x,z,h,w,_ in q[(np.abs(q[:,1])<HALF)&(np.abs(q[:,2])<HALF)]: disc((x,z),.85 if h>3 else .9,60. if h>3 else 25.)
     return C
+OVER={}           # points of the net that do not lie on the ground
 def ways():
     net=[]; joins=set()
-    for L in [p for p,_ in G.PATHS]+[r for i,r in enumerate(G.ROADS) if i not in(2,)]:
+    for L in [p for p,_ in G.PATHS]+[r for r in G.ROADS]:
         Q=G.spline(L,1.); s=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))]); n=max(2,int(s[-1]/2.4)+1); Q=np.stack([np.interp(np.linspace(0,s[-1],n),s,Q[:,k]) for k in(0,1)],1); Q=Q[(np.abs(Q)<HALF-3).all(1)]; n=len(Q); a=len(net); net+=[tuple(q) for q in Q]; joins|={(a+k,a+k+1) for k in range(n-1)}
     r=[(1+7.6*math.sin(k*math.pi/6),2+7.4*math.cos(k*math.pi/6)) for k in range(12)]; r=[v for v in r if math.hypot(v[0]-WELL[0],v[1]-WELL[1])>1.8 and math.hypot(v[0]-LINDEN[0],v[1]-LINDEN[1])>2.2 and all(math.hypot(v[0]-s[0],v[1]-s[1])>2.1 for s in STALLS)]; net+=[vil(*v) for v in r+[(1.,1.5),(1.,-1.5),(-1.,3.),(3.2,-4.7),(3.0,-2.0),(6.5,-4.6),(6.3,-1.6)]]
     n=len(net); A=np.array(net); d=np.hypot(A[:,None,0]-A[None,:,0],A[:,None,1]-A[None,:,1]); own=set(joins)
@@ -130,6 +139,10 @@ def ways():
         for j in range(i+1,n):
             if d[i,j]<(5.2 if in_square[i] and in_square[j] else 2.6) and (i,j) not in own and clear(net[i],net[j]): joins.add((i,j))
     # whatever stands alone is tied to the rest: without a way over the net somebody would walk straight through hills and houses
+    # over the bridge (bridge() in make_valley.py), whose arch is higher than the ground below it
+    near_=lambda p:min(range(n),key=lambda i:math.hypot(net[i][0]-p[0],net[i][1]-p[1])); X=np.linspace(-16.8,16.8,15); a=[near_((19.,-183.3)),near_((54.,-183.3))]; L=[a[0]]+[n+k for k in range(len(X))]+[a[1]]; net+=[(36.6+x,-183.3) for x in X]; n=len(net); joins|={(min(p,q),max(p,q)) for p,q in zip(L[:-1],L[1:])}
+    for k,x in enumerate(X): OVER[L[k+1]]=1.75+2.7*(1-(x/19.)**2)+.16
+    A=np.array(net); d=np.hypot(A[:,None,0]-A[None,:,0],A[:,None,1]-A[None,:,1])
     while True:
         up=list(range(n))
         def root(a):
@@ -184,7 +197,7 @@ def deer_place():
     q=np.fromfile(os.path.join(D,'out_slim','woods.bin'),'f4').reshape(-1,6); T=q[q[:,3]>3][:,1:3]; best=None
     for x in np.arange(60,190,5.):
         for z in np.arange(-150,-30,5.):
-            if G.shore([x],[z])[0]<14 or G.road([x],[z])[0]<14 or (np.hypot(T[:,0]-x,T[:,1]-z)<8.5).any(): continue
+            if G.shore([x],[z])[0]<14 or G.road([x],[z])[0]<14 or math.hypot(x-BALLOON[0],z-BALLOON[1])<45 or (np.hypot(T[:,0]-x,T[:,1]-z)<8.5).any(): continue
             n=np.hypot(T[:,0]-x,T[:,1]-z); L=math.hypot(x,z); behind=T[(n<30)&((T[:,0]-x)*x+(T[:,1]-z)*z>0)]
             t=(T[:,0]*x+T[:,1]*z)/L; off=np.abs(T[:,0]*z-T[:,1]*x)/L; front=((off<9)&(t<L)&(t>L*.72)).sum(); s=min(len(behind),14)-2.5*front-L*.03
             if len(behind)>5 and (best is None or s>best[0]): b=behind[np.argsort(np.hypot(behind[:,0]-x,behind[:,1]-z))[5]]; best=(s,(x,z),(float(b[0])+1.6,float(b[1])+1.2),0.)
@@ -195,7 +208,7 @@ v3=lambda L:'PackedVector3Array(%s)'%', '.join('%.2f'%c for p in L for c in p)
 fl=lambda L:'PackedFloat32Array(%s)'%', '.join('%g'%round(c,4) for c in L)
 def write():
     global C
-    C=costs(); net,joins=ways(); best,back,src=flood(net); H=[ground(*p) for p in net]; o=['[gd_resource type="Resource" script_class="VillagePlan" format=3]\n']
+    C=costs(); net,joins=ways(); best,back,src=flood(net); H=[OVER.get(i,ground(*p)) for i,p in enumerate(net)]; o=['[gd_resource type="Resource" script_class="VillagePlan" format=3]\n']
     o+=['[ext_resource type="Script" path="res://village/%s.gd" id="%s"]'%(n,n) for n in('village_plan','village_place','villager_data','herd_data')]; o.append(''); ids=[]; far=[]
     for n,p in P.items():
         out=p['steps'][-1] if p['steps'] else p['at'][0]; o_=(out[0],out[-1] if p['steps'] else out[2]); s,L=link(o_,net,back,src); cost=best[cell(*o_)]
@@ -214,6 +227,6 @@ def write():
         o+=['[sub_resource type="Resource" id="herd_%d"]'%i,'script = ExtResource("herd_data")','kind = &"%s"'%h['kind'],'models = Array[String]([%s])'%', '.join('"res://assets/models/wizard_props/beast_%s.res"'%m for m in h['models']),'size = %g'%h['size'],'middle = Vector3(%.2f, %.2f, %.2f)'%G2(h['mid']),'yaw = %g'%h['yaw'],'half = Vector2(%g, %g)'%h['half'],'beds = '+v3([G2(b) for b in h['beds']]),'shuns = '+v3([(a,r,b) for a,b,r in h['shuns']]),'pace = %g'%h['pace'],'rest = Vector2(%g, %g)'%h['rest'],'hides = %s'%str(h['hides']).lower(),'']
     st=lambda q:'Transform3D(%s)'%', '.join('%.4f'%c for c in(lambda t:(math.cos(t),0,math.sin(t),0,1,0,-math.sin(t),0,math.cos(t),q[0],ground(q[0],q[1]),q[1]))(math.radians(q[2])))
     o+=['[resource]','script = ExtResource("village_plan")','points = '+v3([(p[0],h,p[1]) for p,h in zip(net,H)]),'joins = PackedInt32Array(%s)'%', '.join('%d, %d'%j for j in joins),'places = Array[ExtResource("village_place")]([%s])'%', '.join('SubResource("place_%s")'%n for n in ids),'people = Array[ExtResource("villager_data")]([%s])'%', '.join('SubResource("who_%s")'%f[0] for f in FOLK),'herds = Array[ExtResource("herd_data")]([%s])'%', '.join('SubResource("herd_%d")'%i for i in range(len(hs))),
-        'dogs = {\n%s\n}'%',\n'.join('&"%s": "res://assets/models/wizard_props/beast_%s.res"'%(w,m) for m,w in DOGS),'easel = '+st(EASEL),'block = '+st(BLOCK),'snowman = '+st(SNOWMAN),'']
+        'dogs = {\n%s\n}'%',\n'.join('&"%s": "res://assets/models/wizard_props/beast_%s.res"'%(w,m) for m,w in DOGS),'easel = '+st(EASEL),'block = '+st(BLOCK),'snowman = '+st(SNOWMAN),'balloon = Transform3D(%.4f, 0, %.4f, 0, 1, 0, %.4f, 0, %.4f, %.3f, %.3f, %.3f)'%(math.cos(math.radians(BY)),math.sin(math.radians(BY)),-math.sin(math.radians(BY)),math.cos(math.radians(BY)),B0[0],yb,B0[1]),'']
     open(os.path.join(D,'..','..','village','plan.tres'),'w',encoding='utf8',newline='\n').write('\n'.join(o)); print('FOLK',len(FOLK),'places',len(P),'net',len(net),len(joins),'HARD TO REACH',far)
 if __name__=='__main__': write()

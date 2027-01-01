@@ -14,3 +14,5 @@ extends Resource
 @export var easel: Transform3D
 @export var block: Transform3D
 @export var snowman: Transform3D
+## The station of the balloon: the ground in the middle of its platform, which looks at the tower.
+@export var balloon: Transform3D

@@ -163,15 +163,16 @@ func t_moon() -> void:
 func t_folk() -> void:
 	var F = main.get_node("ValleyLife/ValleyFolk/Villagers"); var A = main.get_node("ValleyLife/ValleyFolk/Animals"); var L = main.get_node("RoomEnvironment/LandShadow"); var C = root.get_node("Climate"); C.speed = 0; await at_time("day"); F.set_process(false); A.set_process(false); var P = F.people; ok(P.size() > 25, "%d people" % P.size())
 	C.clock = .97; F.settle(); A.settle(); var was := {}; var hurried := []; var low := 0.0; var high := 0.0; var longest := 0.0; var busy := {}; var out_ := 0; var strayed := -99.0; var lowest := ""; var jump := 0.0; var at_ := {}
+	var B = main.get_node("ValleyLife/Balloon"); B.set_process(false)
 	for i in 1000:
-		C.clock = fposmod(.97 + i*.001, 1.0); F._process(.05); A._process(.05)
+		C.clock = fposmod(.97 + i*.001, 1.0); B._process(.05); F._process(.05); A._process(.05)
 		for v in P:
 			if was.get(v) != v.place: if was.has(v) and v.get_meta("walks", false): hurried.append("%s to %s" % [v.name, was[v].id])
 			was[v] = v.place; v.set_meta("walks", v.is_walking()); if v.is_walking(): longest = maxf(longest, v.way_left())
 			if at_.has(v): jump = maxf(jump, at_[v].distance_to(v.feet()) / (3.0*v.data.pace))
 			at_[v] = v.feet()
 			if v.is_inside(): continue
-			busy[v.place.id] = true; var over: float = v.feet().y - 70.0 - L.ground_at(v.feet()); if v.place.id != &"fishes": high = maxf(high, over)
+			busy[v.place.id] = true; var over: float = v.feet().y - 70.0 - L.ground_at(v.feet()); if v.place.id != &"fishes" and not (absf(v.feet().x - 36.6) < 20 and absf(v.feet().z + 183.3) < 3): high = maxf(high, over)
 			if v.place.is_seated or v.place.tilt != 0: continue
 			if over < low: low = over; lowest = "%s %s %s" % [v.name, v.place.id, v.feet()]
 		if C.clock > .1 and C.clock < .22: out_ = maxi(out_, P.filter(func(v): return not v.is_inside()).size())

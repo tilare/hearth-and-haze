@@ -16,7 +16,7 @@ ROADS=[ # the way from the tower to the village, in bends up its hill
  [(-68,-181.5),(-76,-182.5),(-83,-177),(-83,-164),(-90,-157),(-98,-149)], [(-90,-156),(-80,-149),(-71,-140),(-63,-126)],
  [(-27,-108),(-36,-96),(-48,-92),(-67,-91)],
  [(-38,-9),(-55,2),(-66,24),(-68,50),(-62,78),(-40,112),(0,140),(8,170),(30,210),(20,270),(-30,350)], [(-40,112),(-62,118),(-76,118)], [(8,168),(16,172)],
- [(0,140),(26,129),(60,127),(76,124)], [(76,124),(94,112),(114,104),(130,92),(138,86)], [(8,-202.3),(17,-212),(28,-219.5),(36,-222)] ]
+ [(0,140),(26,129),(60,127),(76,124)], [(76,124),(94,112),(114,104),(130,92),(138,86)], [(8,-202.3),(17,-212),(28,-219.5),(36,-222)], [(104,-191.6),(111,-183),(112.5,-170),(108,-159),(101,-154.5)] ]
 PATHS=[([(x+VILLAGE[0],z+VILLAGE[1]) for x,z in P],w) for P,w in VPATHS]      # in the village: painted only
 def sm(a,b,x): t=np.clip((np.asarray(x,float)-a)/(b-a),0,1); return t*t*(3-2*t)
 def spline(P,step=2.5):
@@ -60,7 +60,7 @@ def _pads(h,x,z):
     for px,pz,a,b,y in PADS: k=1-sm(a,b,np.hypot(x-px,z-pz)); h=h*(1-k)+y*k
     return h
 def _raw(x,z): h,_=_wet(_land(x,z),x,z); return h
-for px,pz,a,b in [(f[0],f[1],14.5,26) for f in FARMS]+[(MILL[0],MILL[1],7,17)]+[(HILLS[1][0],HILLS[1][1],11,24),(HILLS[3][0],HILLS[3][1],5,14)]:
+for px,pz,a,b in [(f[0],f[1],14.5,26) for f in FARMS]+[(MILL[0],MILL[1],7,17)]+[(HILLS[1][0],HILLS[1][1],11,24),(HILLS[3][0],HILLS[3][1],5,14),(BALLOON[0],BALLOON[1],17,29)]:
     g=np.linspace(0,math.tau,16)[:-1]; PADS.append((px,pz,a,b,float(_raw(px+np.sin(g)*a*.7,pz+np.cos(g)*a*.7).mean())))
 def _profile(P):
     # a road does not follow every bump, and nowhere climbs more than it must

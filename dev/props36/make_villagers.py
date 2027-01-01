@@ -37,6 +37,7 @@ def cast():
     P('farmer_f',shirt='c8a04c',skirt='7a4a44',apron='e4dcc8',hat='bonnet',hatc='e8dcc4',hair='3a2620',skin_='c08258',stout=1.15)
     P('farmer_g',shirt='6a7a94',trousers='54483c',vest='8a5a3a',hat='straw',hatc='c8a860',hair='d0a058',beard=('curl','d0a058'),skin_='eab492',stout=1.05)
     P('shepherd',shirt='d8ceb8',trousers='6a5c4c',vest='8c8068',hat='felt',hatc='8a7450',hair='c4bcb0',beard=('full','cfc8bc'),skin_='c88e68',boots='4a3c30')
+    P('balloonist',shirt='ddd2ba',trousers='5a5a6c',vest='7a4e34',hat='cap',hatc='6a4430',hair='8a4a2a',beard=('curl','8a4a2a'),scarf='c8453a',skin_='e6b08a',boots='4a3226',stout=1.04,nose=1.15)
 def things():
     # an easel with a picture of a tower on it, what wood is chopped on, and what children make when there is snow
     T=Hero('folk_easel'); wd=lambda c:cloth(c,3,9)

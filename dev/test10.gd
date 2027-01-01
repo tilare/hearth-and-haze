@@ -23,9 +23,19 @@ func t_daylight() -> void:
 	await at_time("night"); ok(noon > a.light_energy * 4, "day brighter than night %.2f %.2f" % [noon, a.light_energy]); ok(c[0]._share() > share * 2, "candles come forward"); ok(not N("TableLantern").lit, "nobody lights the lantern but the player")
 	await at_time("day", "thunderstorm"); await secs(20); ok(a.light_energy < noon * .8, "clouds dim the arch"); ok(c[0]._share() > share * 1.3, "candles answer clouds")
 func t_vale() -> void:
-	C = root.get_node("Climate"); C.speed = 0; var v = main.get_node("ValleyLife"); await at_time("day"); ok(v.balloon.visible and v._aloft == 1, "balloon out by day"); var r: Basis = v.mill.basis; await secs(1); ok(not r.is_equal_approx(v.mill.basis), "the mill turns"); var p: Vector3 = v.balloon.position; await secs(3); ok(p.distance_to(v.balloon.position) > .5, "the balloon drifts")
-	await at_time("morning"); var m: float = v.mist.get_shader_parameter("amount"); await at_time("day"); ok(m > .6 and v.mist.get_shader_parameter("amount") < .3, "mist in the morning only"); await at_time("night"); ok(not v.balloon.visible, "balloon home at night")
-	C.clock = C.find_time("day").center; await secs(20); ok(v.balloon.visible and v._aloft < 1, "and rises slowly"); await secs(25); ok(v._aloft == 1, "to its height")
+	C = root.get_node("Climate"); C.speed = 0; var v = main.get_node("ValleyLife"); await at_time("day"); var B = v.get_node("Balloon"); ok(B.is_out() and B.position.y > 60 and B.pilot.visible and not B.moorings.visible, "balloon out by day"); var r: Basis = v.mill.basis; await secs(1); ok(not r.is_equal_approx(v.mill.basis), "the mill turns"); var p: Vector3 = B.position; C.clock += .004; await secs(1); ok(p.distance_to(B.position) > .5, "the balloon drifts")
+	await at_time("morning"); var m: float = v.mist.get_shader_parameter("amount"); await at_time("day"); ok(m > .6 and v.mist.get_shader_parameter("amount") < .3, "mist in the morning only"); await at_time("night"); ok(not B.is_out() and B.visible and B.moorings.visible and not B.pilot.visible and absf(B.position.y - B.PLAN.balloon.origin.y - 15.4) < .1, "balloon at its station at night")
+	# One whole day: three flights, each begins and ends on the platform, no jump, never into the ground; then rain in the middle of one
+	var F = v.get_node("ValleyFolk/Villagers"); var L = main.get_node("RoomEnvironment/LandShadow"); F.set_process(false); B.set_process(false); var ups := 0; var downs := 0; var was := false; var jump := 0.0; var low := 99.0; var near := 999.0; C.clock = 0.0; F.settle(); var at: Vector3 = B.position
+	for i in 3600:
+		C.clock = i / 6000.0; F._process(.05); B._process(.05); jump = maxf(jump, at.distance_to(B.position)); at = B.position
+		if B.is_out() != was: was = B.is_out(); ups += int(was); downs += int(not was); ok(B._way.sample_baked(0).distance_to(B.position) < 1.5, "%s at the station, clock %.3f" % ["leaves" if was else "lands", C.clock])
+		if B.is_out(): low = minf(low, B.position.y - 14.6 - 70 - L.ground_at(B.position)); near = minf(near, B.position.distance_to(B.TOWER))
+	ok(ups == 3 and downs == 3, "%d flights, %d landings" % [ups, downs]); ok(jump < 4.0, "no jumps, %.1f m in half a second" % jump); ok(low > -.1, "never in the ground %.2f" % low); ok(near > 70 and near < 130, "passes the balcony at %.0f m" % near)
+	C.clock = .34; F.settle(); ok(B.is_out() and F.person(&"balloonist").place.id == &"aloft", "up again, with its pilot"); C.air.overcast = 1.0
+	for i in 6000:
+		if B.is_out(): C.air.overcast = 1.0; B._process(.05); F._process(.05)
+	ok(not B.is_out(), "bad weather sends it home"); B._process(.05); ok(B.moorings.visible, "and it is tied up")
 func t_clear() -> void:
 	var space: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state; var cap := CapsuleShape3D.new(); cap.radius = .25; cap.height = 1.5; var bad := []; var mine := []
 	for w in ["Furnishings","Balcony"]:

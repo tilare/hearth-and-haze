@@ -85,7 +85,7 @@ func t_ways() -> void:
 	print("ROOM ", room); ok(room > 35, "comfortable")
 # Smoke rises out of real chimney pots: each mouth has the rim of a pot around it.
 func t_chimneys() -> void:
-	var V = main.get_node("ValleyLife"); var S = V.get_node("ChimneySmoke"); ok(S.pots.size() == 28, "%d chimneys" % S.pots.size()); var meshes: Array = main.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.mesh and ("village_houses" in m.mesh.resource_path or "valley_land" in m.mesh.resource_path or "valley_south" in m.mesh.resource_path or "tower_roof" in m.mesh.resource_path)); var points := []
+	var V = main.get_node("ValleyLife"); var S = V.get_node("ChimneySmoke"); ok(S.pots.size() == 29, "%d chimneys" % S.pots.size()); var meshes: Array = main.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.mesh and ("village_houses" in m.mesh.resource_path or "valley_land" in m.mesh.resource_path or "valley_south" in m.mesh.resource_path or "tower_roof" in m.mesh.resource_path)); var points := []
 	for m in meshes: for i in m.mesh.get_surface_count(): points.append([m.global_transform, m.mesh.surface_get_arrays(i)[0]])
 	var T = main.get_node("TowerRoom/Outside").smoke
 	for s in [S, T]:

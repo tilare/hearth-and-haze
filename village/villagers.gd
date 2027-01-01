@@ -36,7 +36,12 @@ const SCENES: Dictionary[StringName, Array] = {
 	&"hives": [&"hives"], &"chopper": [&"chops"], &"tables": [&"table_0", &"table_3"], &"shepherd": [&"dozes"], &"sweeper": [&"church_sweep"],
 	&"miller": [&"mill_sacks"], &"knitter": [&"knits"], &"stall": [&"stall_0", &"stall_3"], &"shovel": [&"step_12", &"step_tavern", &"step_6", &"step_1"],
 }
+## Too far from the square to come over for fireworks, besides the farms.
+const FAR_HOMES: Array[StringName] = [&"mill", &"balloon"]
 const WATCHMAN: StringName = &"watchman"
+const BALLOONIST: StringName = &"balloonist"
+## In the basket, where the balloon shows its pilot (village/balloon.gd).
+const ALOFT: StringName = &"aloft"
 
 var people: Array[Villager] = []
 
@@ -48,6 +53,7 @@ var _until_thought: float = 0.0
 var _wave_slot: int = -1
 var _waver: Villager
 var _fireworks: Fireworks
+var _balloon: Balloon
 var _is_show: bool = false
 ## Nobody goes home with the last spark.
 var _lingers: float = 0.0
@@ -60,6 +66,7 @@ var _lingers: float = 0.0
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	_balloon = get_tree().get_first_node_in_group(Balloon.GROUP) as Balloon
 	for index: int in PLAN.points.size():
 		_net.add_point(index, PLAN.points[index])
 	for index: int in range(0, PLAN.joins.size(), 2):
@@ -103,6 +110,8 @@ func _process(delta: float) -> void:
 
 ## Everybody where they belong at this moment, at once.
 func settle() -> void:
+	# First of all, since its pilot is wherever it is.
+	_balloon.settle()
 	_lingers = 0.0
 	_is_show = _fireworks != null and _fireworks.elapsed >= 0.0
 	_clock = Climate.clock
@@ -111,6 +120,12 @@ func settle() -> void:
 		people[index].see_dark(_is_dark())
 		people[index].put(_wanted(index))
 	_think()
+
+
+## Whether the balloon may go up.
+func is_pilot_aboard() -> bool:
+	var pilot: Villager = person(BALLOONIST)
+	return pilot != null and pilot.place.id == ALOFT and pilot.is_inside()
 
 
 func person(id: StringName) -> Villager:
@@ -141,6 +156,9 @@ func _is_foul() -> bool:
 func _wanted(index: int) -> VillagePlace:
 	var who: VillagerData = PLAN.people[index]
 	var home: StringName = StringName("home_%s" % who.home)
+	# Nobody climbs out up there.
+	if who.id == BALLOONIST and _balloon.is_out():
+		return _places[ALOFT]
 	if _is_foul() and (who.minds_rain or Climate.air.snow > SNOWED_IN or Climate.air.lightning > 0.2):
 		return _places[home]
 	var hour: float = fposmod(Climate.clock - _lot(index, Climate.nights) * TARDY, 1.0)
@@ -161,7 +179,7 @@ func _wanted(index: int) -> VillagePlace:
 func _outside(index: int) -> VillagePlace:
 	var together: StringName = StringName("crowd_%d" % index)
 	var home: StringName = PLAN.people[index].home
-	if _places.has(together) and not String(home).begins_with("farm") and home != &"mill":
+	if _places.has(together) and not String(home).begins_with("farm") and not home in FAR_HOMES:
 		return _places[together]
 	return _places[StringName("sky_%s" % home)]
 

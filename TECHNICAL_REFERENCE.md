@@ -21,7 +21,7 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `record_started(record: RecordData)` | record_player.gd | codex.gd, magic_lantern.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `record_stopped` | record_player.gd | codex.gd, moody_plant.gd, trip_hum.gd, trip_sound.gd |
 | `picture_started` | magic_lantern.gd | record_player.gd |
-| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, specimens.gd, tub_dome.gd, valley.gd, window_drops.gd, window_frost.gd, trips.gd, animals.gd, villagers.gd |
+| `slow_changes_skipped` | debug_menu.gd, shared_room.gd | climate.gd, fishing_rod.gd, tankard.gd, shared_room.gd, arch_ward.gd, cat.gd, fireplace.gd, hot_tub.gd, kitchen.gd, little_land.gd, moody_plant.gd, mysterious_egg.gd, railway.gd, raven_perch.gd, specimens.gd, tub_dome.gd, window_drops.gd, window_frost.gd, trips.gd, animals.gd, balloon.gd, villagers.gd |
 | `item_requested(home: ItemHome)` | item_home.gd, bliss_dose.gd | hands.gd |
 | `put_away_requested` | fishing_rod.gd, joint.gd, closeness.gd, player.gd, apothecary_table.gd, club_bar.gd, kitchen.gd, mouse_club.gd, bliss_dose.gd | hands.gd |
 | `hinted(text: String)` | grimoire.gd, fishing_rod.gd, hands.gd, cat.gd, opening.gd | hud.gd |
@@ -375,7 +375,8 @@ Positions in meters, in the coordinates of the parent. North is -Z, east is +X.
 | VillageLights | . | Node3D |  |
 | ValleyFolk | . | village/villagers.tscn |  |
 | Mill | . | Node3D | -92.00, 24.22, -163.80 |
-| Balloon | . | Node3D | 0.00, 90.00, -270.00 |
+| Balloon | . | Node3D |  |
+| BalloonDock | . | Node3D |  |
 | Forest | . | Node3D |  |
 | Crops | . | Node3D |  |
 
@@ -896,10 +897,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `the_tipped_tankard.tres` | title: The Tipped Tankard |
 | `the_unmoved_cat.tres` | title: The Unmoved Cat |
 
-### `stars/sights/` (55)
+### `stars/sights/` (56)
 
 | File | Contents |
 |---|---|
+| `balloon.tres` | place: Vector3(0, -5000, 0; reach: 1.2 |
 | `dragon.tres` | needs: passer:dragon; place: Vector3(0, -500, 0; reach: 4.0 |
 | `fireworks.tres` | needs: fireworks; place: Vector3(0, -500, 0; reach: 9.0 |
 | `folk_baker.tres` | place: Vector3(0, -5000, 0; reach: 0.5 |
@@ -2075,9 +2077,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `far: Node3D`, `smoke: ChimneySmoke`
 - Tuning: `INDOORS = 5.7`, `SMOKE_SECONDS = 9.0`, `CEILING = 4.3`
 
-**`valley.gd`** Valley < Node3D: Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake and somebody's balloon.
-- Exports: `mill: Node3D`, `balloon: Node3D`, `boat: Node3D`, `balloon_glow: ShaderMaterial`, `mist: ShaderMaterial`, `water: ShaderMaterial`, `falls: ShaderMaterial`, `peak_clouds: ShaderMaterial`
-- Tuning: `MILL_SPEED = 0.35`, `BALLOON_SECONDS = 900.0`, `BALLOON_REACH = 260.0`, `BALLOON_HEIGHT = 92.0`, `BALLOON_DISTANCE = -270.0`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`, `WIND_WAY = Vector2(0.96, -0.27)`, `GUST_SPEED = 9.0`, `MOST_WIND = 3.0`
+**`valley.gd`** Valley < Node3D: Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake. The balloon has a script of its own (village/balloon.gd).
+- Exports: `mill: Node3D`, `boat: Node3D`, `mist: ShaderMaterial`, `water: ShaderMaterial`, `falls: ShaderMaterial`, `peak_clouds: ShaderMaterial`
+- Tuning: `MILL_SPEED = 0.35`, `SAIL_REACH = Vector2(50.0, 21.0)`, `SAIL_SECONDS = 520.0`, `WIND_WAY = Vector2(0.96, -0.27)`, `GUST_SPEED = 9.0`, `MOST_WIND = 3.0`
 
 **`village_lights.gd`** VillageLights < Node3D: Pools of light under the lamps of village and farms, and the glow of the forge. What shines itself is painted on the models (materials/village_window.tres); this is only what falls on the ground around it. Where they are is written by dev/props36/pots.py, above the floor of the valley.
 - Exports: `lamps: PackedVector3Array`, `forge: Vector3`
@@ -2331,6 +2333,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `beasts: Array[Beast]`, `dogs: Array[Beast]`
 - Tuning: `NIGHT = Vector2(0.575, 0.985)`, `DOG_PACE = 3.4`, `DOG_ROOM = 1.35`, `DOG_SIZE = 1.2`
 
+**`balloon.gd`** Balloon < Node3D: The balloon and its station across the river. Three times a day it takes off, goes once around the valley and lands where it began; by night and in bad weather it stands there, tied to its posts. Where it is follows from the clock, so everybody in company sees the same without a word being sent. Its pilot is one of the villagers.
+- Exports: `pilot: MeshInstance3D`, `dock: Node3D`, `moorings: Node3D`, `sock: Node3D`, `glow: ShaderMaterial`
+- Methods: `settle() -> void`, `is_out() -> bool`
+- State: `along: float`
+- Tuning: `TOO_LATE = 0.5`, `HURRY = 1.6`, `FLEE = 3.0`, `MOST_WIND = 1.6`, `MOST_CLOUDS = 0.5`, `HANGS = 14.6`, `PLATFORM = 0.8`, `STRAIGHT_UP = 24.0`, `EASE = 0.14`, `ON_LAND = 30.0`, `GREETS = 135.0`
+
 **`folk_shade.gd`** FolkShade < MultiMeshInstance3D: Shadows of everybody down in the valley, people and animals, as soft patches on the ground. Without them they would seem to float. One patch each: from the feet away from sun or moon.
 - Exports: `villagers: Villagers`, `animals: ValleyAnimals`
 - Tuning: `LONGEST = 3.2`, `ABOVE = 0.10`
@@ -2342,7 +2350,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `id: StringName`, `spots: PackedVector3Array`, `yaws: PackedFloat32Array`, `pose: Villager.Pose`, `tool: StringName`, `dwell: float = 9.0`, `way: PackedVector3Array`, `node: int`, `is_fair_weather: bool = false`, `is_inside: bool = false`, `is_seated: bool = false`, `tilt: float = 0.0`
 
 **`village_plan.gd`** VillagePlan < Resource: The life of the valley as dev/props36/folk.py wrote it down: paths, places, people and animals.
-- Exports: `points: PackedVector3Array`, `joins: PackedInt32Array`, `places: Array[VillagePlace]`, `people: Array[VillagerData]`, `herds: Array[HerdData]`, `dogs: Dictionary[StringName, String]`, `easel: Transform3D`, `block: Transform3D`, `snowman: Transform3D`
+- Exports: `points: PackedVector3Array`, `joins: PackedInt32Array`, `places: Array[VillagePlace]`, `people: Array[VillagerData]`, `herds: Array[HerdData]`, `dogs: Dictionary[StringName, String]`, `easel: Transform3D`, `block: Transform3D`, `snowman: Transform3D`, `balloon: Transform3D`
 
 **`villager.gd`** Villager < MeshInstance3D: One of the people in the valley. The shader moves arms and legs, this walks them about and says what they do. Where they go, and when, is up to Villagers.
 - Methods: `set_up(who: VillagerData, number: float) -> void`, `put(where: VillagePlace) -> void`, `go(where: VillagePlace, net: AStar3D) -> void`, `is_walking() -> bool`, `is_inside() -> bool`, `is_asleep() -> bool`, `pose() -> Pose`, `middle() -> Vector3`, `feet() -> Vector3`, `way_left() -> float`, `react(with: Pose, toward: Vector3, seconds: float) -> bool`, `calm_down() -> void`, `see_dark(is_dark: bool) -> void`, `live(passed: float, delta: float) -> void`
@@ -2354,7 +2362,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Methods: `place_at(clock: float) -> StringName`
 
 **`villagers.gd`** Villagers < Node3D: The people of the valley. Where everybody is follows from clock, weather and what lies on the ground, so it is the same for all who look, without a word being sent. village/plan.tres says who lives where and does what when.
-- Methods: `settle() -> void`, `person(id: StringName) -> Villager`, `perform(action: StringName, args: Array, _mine: bool) -> void`
+- Methods: `settle() -> void`, `is_pilot_aboard() -> bool`, `person(id: StringName) -> Villager`, `perform(action: StringName, args: Array, _mine: bool) -> void`
 - State: `people: Array[Villager]`
 - Tuning: `THINK = 0.5`, `TARDY = 0.010`, `WET = 0.22`, `SNOWED_IN = 0.75`, `STORM = 2.9`, `SNOW = 0.42`, `DARK = 0.30`, `WAVE_EVERY = 170.0`, `WAVE_SECONDS = 6.0`, `NOTICES = 3`, `POINT_SECONDS = 9.0`, `LINGER_SECONDS = 25.0`
 
@@ -2655,4 +2663,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-287 scripts, 170 scenes, 177 shaders, 116 interactables, 368 data files.
+288 scripts, 170 scenes, 177 shaders, 116 interactables, 369 data files.

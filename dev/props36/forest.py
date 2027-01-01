@@ -24,6 +24,7 @@ def free(x,z,wide):
     for fx,fz,_,_ in G.FARMS: ok&=np.hypot(x-fx,z-fz)>16.5+wide*.6
     for px,pz,w,d,yaw,_ in G.PADDOCKS: t=math.radians(yaw); u,v=(x-px)*math.cos(t)-(z-pz)*math.sin(t),(x-px)*math.sin(t)+(z-pz)*math.cos(t); ok&=(np.abs(u)>w/2+1+wide*.5)|(np.abs(v)>d/2+1+wide*.5)
     ok&=np.hypot(x-G.DOCK[0]+4,z-G.DOCK[1]+2)>7+wide*.5
+    ok&=np.hypot(x-G.BALLOON[0],z-G.BALLOON[1])>20+wide*.6          # the balloon needs room on all sides
     for i,r in((1,13),(3,6)): ok&=np.hypot(x-G.HILLS[i][0],z-G.HILLS[i][1])>r+wide*.4
     return ok
 out=[]
@@ -124,7 +125,7 @@ def clear_views(q):
     for f in glob.glob(os.path.join(P,'stars/sights/*.tres')):
         m=re.search(r'place = Vector3\(([^)]*)\)',open(f,encoding='utf8').read())
         if m: p=np.array([float(v) for v in m[1].split(',')]); -200<p[1]<0 and goal.append((p,3.))
-    goal+=[(np.array([36,-68,-183.]),9.),(np.array([G.MILL[0],-52,G.MILL[1]]),6.),(np.array([G.RUIN[0]-3,-50,G.RUIN[1]]),6.)]; ok=np.ones(len(q),bool)
+    goal+=[(np.array([36,-68,-183.]),9.),(np.array([G.MILL[0],-52,G.MILL[1]]),6.),(np.array([G.RUIN[0]-3,-50,G.RUIN[1]]),6.),(np.array([G.BALLOON[0],-62,G.BALLOON[1]]),11.)]; ok=np.ones(len(q),bool)
     for p,r in goal:
         d=p-EYE; L=np.hypot(d[0],d[2]); t=(q[:,1]*d[0]+(q[:,2]-EYE[2])*d[2])/L/L; off=np.abs(q[:,1]*d[2]-(q[:,2]-EYE[2])*d[0])/L; line=EYE[1]+d[1]*t; ok&=~((t>0)&(t<.995)&(off<r*t+q[:,4]*.25)&(y-70+q[:,3]>line-r*t*.6))
     print('FOREST',int((~ok).sum()),'felled for the view'); return q[ok]

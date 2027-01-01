@@ -29,6 +29,8 @@ STALLS=[(-3.6,-1.6,24,0),(1.0,-5.4,2,1),(7.6,1.4,-52,2),(-7.8,.4,64,3)]
 LAMPS=[(-1.6,10.6),(8.6,8.4),(-10.4,2.2),(7.4,-6.6),(-3.4,-9.0),(4.2,20.5),(-10.8,15.6),(-14.4,-18.6),(7.9,-17.5),(18.6,6.0),(5.2,-31.0)]; FARMLAMP=(-3.4,1.6)      # the latter in every farm
 # a landing stage in the river, with a hut: where it begins, and which way it goes
 DOCK=(36.5,-222.,90.)
+# where the balloon lands: x, z, yaw (its steps look at the tower), how wide and high the platform is; then, seen from there, the pilot's hut (x, z, yaw, wide, deep), lamps, wind sock
+BALLOON=(98.,-165.,-32.); BALLOONDECK=(4.4,.80); BALLOONHUT=(-12.6,-5.0,16,6.2,5.4); BALLOONLAMPS=[(-4.6,5.4),(5.6,3.4)]; BALLOONMAST=(8.2,-4.6,6.6); BALLOONBENCH=(-9.0,1.6,24)
 WATCHER=(29.,11.)                       # their tower is a scene of its own (stars/watcher.tscn)
 # trodden ways of the village, points and half their width; painted only
 VPATHS=[([(4,29),(5.5,22),(5,14),(3,8)],1.5),([(25,7),(18,7.5),(11,6),(6,4)],1.2),([(-23,8.5),(-17,8.2),(-10,9),(-5,6)],.9),([(-9.5,10),(-9.5,18),(-7,28),(4,27)],.7),([(-23,8.5),(-30,7.5),(-36,6.5)],1.1),([(-8,2),(-13,-4),(-16,-14),(-14,-20)],.9),([(-15.5,-14),(-25.7,-15.5),(-26.8,-7),(-25,3),(-23,8.5)],.7),([(4,-7),(6.5,-16),(6.5,-28),(6,-33)],.9),([(-14,-20),(-14.9,-30),(-9,-32.3),(6,-32.5),(13,-30)],.7),([(9,-2),(12,-6),(18,-8),(19,-19),(12,-19)],.8),([(18,-8),(25.5,-7),(27,0),(25,7)],.8),([(19,-19),(17.5,-29)],.6),([(10,6),(10,13),(13.5,22),(5,24)],.7)]
@@ -40,6 +42,7 @@ def chimney_of(w,d,floors): return (w*.27,ridge_of(w,d,floors)[1]+.75,-d*.12)   
 def spot(o,yaw,u,v): a=math.radians(yaw); return (o[0]+u*math.cos(a)+v*math.sin(a),o[1]-u*math.sin(a)+v*math.cos(a))
 FARMHOUSE=(-6.5,-4.5,16,7.4,6.0)                                      # in its farm: x, z, yaw, wide, deep; seen from the farm's middle
 def farmhouse_of(f): p=spot(f[:2],f[2],*FARMHOUSE[:2]); return (p[0],p[1],f[2]+FARMHOUSE[2],*FARMHOUSE[3:],2 if f[3]%2 else 1)
+def balloonhut(): p=spot(BALLOON[:2],BALLOON[2],*BALLOONHUT[:2]); return (*p,BALLOON[2]+BALLOONHUT[2],*BALLOONHUT[3:])
 def door_of(h): return spot(h[:2],h[2],-h[3]*.2,h[4]/2+.9)            # a step before the door
 def chimneys_apart():
     # tavern and smithy have theirs elsewhere

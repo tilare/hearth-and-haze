@@ -11,7 +11,9 @@ for x,z,a,w,d,fl,*_ in HOUSES+[(*BAKERY,1)]: pot(VILLAGE[0]+x,VILLAGE[1]+z,a,chi
 for (x,z,a),at in chimneys_apart(): pot(VILLAGE[0]+x,VILLAGE[1]+z,a,at)
 for f in FARMS:
     x,z,a,w,d,fl=farmhouse_of(f); c=chimney_of(w,d,fl); p=spot((x,z),a,c[0],c[2]); out.append((p[0],ground(*f[:2])+c[1]+RIM,p[1]))
+x,z,a,w,d=balloonhut(); c=chimney_of(w,d,1); p=spot((x,z),a,c[0],c[2]); out.append((p[0],ground(*BALLOON[:2])+c[1]+RIM,p[1]))
 lamps=[(VILLAGE[0]+x,ground(VILLAGE[0]+x,VILLAGE[1]+z)+3.05,VILLAGE[1]+z) for x,z in LAMPS]+[(p[0],ground(*f[:2])+3.05,p[1]) for f in FARMS for p in[spot(f[:2],f[2],*FARMLAMP)]]
+lamps+=[(p[0],ground(*BALLOON[:2])+3.05,p[1]) for l in BALLOONLAMPS for p in[spot(BALLOON[:2],BALLOON[2],*l)]]
 x,z=spot(TAVERN[:2],TAVERN[2],0,TAVERN[4]/2+1.1); lamps.append((VILLAGE[0]+x,ground(VILLAGE[0]+x,VILLAGE[1]+z)+2.5,VILLAGE[1]+z))
 x,z=spot(SMITHY[:2],SMITHY[2],-SMITHY[3]/2+1.5,SMITHY[4]/2-1.2); fire=(VILLAGE[0]+x,ground(VILLAGE[0]+SMITHY[0],VILLAGE[1]+SMITHY[1])+2.0,VILLAGE[1]+z)
 line='pots = PackedVector3Array('+', '.join('%.3f'%c for p in out for c in p)+')'

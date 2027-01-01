@@ -271,6 +271,33 @@ def bridge(T):
         for x in(-L,-4.9,4.9,L): y=deck(x); q('stone',stone((.95,1.9,.85),int(x)+60,5,.35,.8),(x,y+.75,s*2.5)); q('iron',rope([(x,y+1.6,s*2.5),(x,y+2.35,s*2.5)],.06)); lantern(q,(x,y+2.52,s*2.5),.2)
     # the undersides of the arches
     for c,r in A: q('stone_dark',sheet(18,2,lambda u,v,c=c,r=r:V(c+math.cos(u*math.pi)*r,y0+math.sin(u*math.pi)*r,(v-.5)*4.3),(0,-1,0),True),tint=.9)
+def station(T):
+    # where the balloon lives: a round platform with a compass star, posts for its ropes, the pilot's hut, a mast with a wind sock, and everything one needs to fly
+    x,z,a=BALLOON; y0=gy(x,z); q=At(T,(x,y0,z),a); R,H=BALLOONDECK; g=dice(77)
+    for j in range(2):
+        n=34
+        for i in range(n): b=(i+.5*(j%2))/n*TAU; q('stone',stone((.80,.40,.46),i+j*40,3,.42,1.1),(math.sin(b)*(R-.22),-.02+.36*j,math.cos(b)*(R-.22)),(0,math.degrees(b),0),tint=dress_one(i*3+j))
+    q('stone_dark',lathe([(R-.35,-1.2),(R-.35,H-.14),(0,H-.14)],0,30)); n=21; w=2*R/n
+    for i in range(n):
+        c=-R+w*(i+.5); l=2*math.sqrt(R*R-c*c*.98); k=2 if l>5 else 1
+        for s in range(k): beam(q,(l/k-.03,.13,w*.95),((s-(k-1)/2)*l/k+(.5*(-1)**i if k==2 else 0)*0,H-.07,c),h=('a08260','8f7150','ab8d68','957858')[int(g.integers(4))],seed=i*2+s)
+    q('wood',hoop(R,.11,56),(0,H-.05,0),tint=hue('wood','6f5038')); q('plum',plate(star(3.1,8,.44),.03,.008),(0,H+.005,0),(-90,0,0)); q('amber',plate(star(2.6,4,.30),.03,.008),(0,H+.028,0),(-90,0,0)); q('amber',hoop(3.35,.045,60),(0,H+.01,0))
+    for i in range(4): # mooring posts
+        b=(i+.5)*TAU/4; e=q.sub((math.sin(b)*(R-.35),H,math.cos(b)*(R-.35))); e('wood',lathe([(0,-.1),(.15,-.1),(.14,.50),(.20,.56),(.20,.72),(.10,.80),(0,.80)],0,14),tint=hue('wood','7a4a3a')); e('brass',hoop(.15,.03,16),(0,.48,0))
+    for i in range(3): beam(q,(2.1,.27,.44),(0,.13+.25*i,R+.95-.38*i),h='94704e',seed=i+4)           # steps, toward the tower
+    for s in(-1,1): q('wood',rope([(s*1.15,0,R+1.1),(s*1.15,1.1,R+1.1)],.075),tint=hue('wood','7a5a40')); q('wood',rope([(s*1.15,1.0,R+1.1),(s*1.15,1.72,R-.05),(s*1.15,H,R-.05)],.05),tint=hue('wood','a08260'))
+    h=balloonhut(); house(T,(h[0],y0,h[1]),h[2],h[3],h[4],1,0,2,52); o=q.sub((BALLOONHUT[0],0,BALLOONHUT[1]),BALLOONHUT[2])
+    barrel(o,-3.7,0,1.2,.95,3); logs(o,3.85,-.4,90,2.2,4,0,8); bench(q,*BALLOONBENCH,1.8,0,True)
+    for i,l in enumerate(BALLOONLAMPS): lamppost(q,l[0],0,l[1],60+i)
+    mx,mz,mh=BALLOONMAST; q('wood',rope([(mx,-.3,mz),(mx,mh,mz)],lambda t:.13-.05*t),tint=hue('wood','d8ccb4')); q('brass',ball(.14,seg=12,rings=8),(mx,mh+.10,mz)); [q('rope',rope([(mx,mh-1.4,mz),(mx+1.5*math.sin(b),0,mz+1.5*math.cos(b))],.02)) for b in(.4,2.5,4.6)]; [q('stone',stone((.5,.3,.45),i+9,3,.45),(mx+.3*math.sin(i*2.1),.08,mz+.3*math.cos(i*2.1)),(0,i*50,0),tint=dress_one(i)) for i in range(3)]
+    # sandbags, bottles of fire in a rack, a hamper for the cloth, coils of rope
+    for i,(u,v,k) in enumerate(((0,0,0),(.52,.05,0),(1.04,-.04,0),(.25,.42,0),(.78,.45,0),(.26,.1,.34),(.80,.12,.34),(.52,.2,.66))): q('sage',ball(.30,(1,.66,.86),12,8,lambda p:p*(1+.05*np.sin(p[:,:1]*14))),(6.2+u,.19+k,-.2+v),(0,i*37,0),tint=hue('sage',('a89a74','b5a780','9a8c68')[i%3])); q('rope',hoop(.10,.03,10),(6.2+u,.38+k,-.2+v))
+    e=q.sub((-6.6,0,-3.6),18); [beam(e,(2.0,.10,.10),(0,y,.30*s),h='7a5a40',seed=3) for y in(.25,.85) for s in(-1,1)]; [beam(e,(.11,1.05,.11),(s*.98,.5,.30*t),h='6a4c38',seed=2) for s in(-1,1) for t in(-1,1)]; [(e('copper',lathe([(0,.05),(.20,.05),(.23,.12),(.23,.95),(.15,1.14),(.06,1.19),(.06,1.30),(0,1.30)],14,16),(-.68+.46*i,0,0)),e('brass',hoop(.235,.025,18),(-.68+.46*i,.62,0))) for i in range(4)]
+    e=q.sub((4.4,0,-7.6),-24); weave=lambda p,t:p*V(1,1,1)*(1+.02*np.sin(t*26+np.floor(p[:,1]/.12)*math.pi))[:,None]; e('leather',lathe([(0,0),(.95,0)]+[(.98+.10*t,.05+1.0*t) for t in np.linspace(0,1,14)]+[(.95,1.05),(.9,.8),(0,.8)],0,40,weave),tint=lambda p:.85+.35*noise3(p*V(7,3,7),1)); e('plum',hoop(1.05,.09,32),(0,1.05,0)); e('cream',ball(.92,(1,.42,1),18,10,lambda p:p*(1+.07*np.sin(p[:,:1]*7)*np.cos(p[:,2:]*6))),(0,1.02,0),tint=lambda p:mix(np.tile(hue('cream','e2cfa4'),(len(p),1)),np.tile(hue('cream','b5483f'),(len(p),1)),(np.sin(p[:,0]*6+p[:,2]*2)>.1).astype(float)))
+    [q('rope',hoop(.42-.04*(i%2),.085,28,1,10),(-3.6,.08+.13*i,6.9)) for i in range(3)]; crate(q,7.4,0,2.0,(.95,.55,.7),4,('red_cap','b0402f',.09)); crate(q,-5.9,0,-5.4,(.9,.6,.7),6)
+    # a post by the way that carries a small carved balloon
+    e=q.sub((4.0,0,8.2),6); e('wood',rope([(0,-.2,0),(0,1.75,0)],.085),tint=hue('wood','6f5038')); e('leather',lathe([(0,0),(.13,0),(.16,.22),(.13,.25),(0,.2)],0,16),(0,1.75,0)); e('wood',rope([(0,1.9,0),(0,2.4,0)],.03))
+    e('cream',lathe([(.09,0),(.20,.14),(.40,.46),(.46,.72),(.38,.98),(.20,1.13),(0,1.17)],30,48),(0,2.15,0),tint=lambda p:np.where((np.sin(np.arctan2(p[:,0],p[:,2])*6)>0)[:,None],hue('cream','b5483f'),hue('cream','e2cfa4'))); e('plum',hoop(.455,.035,32),(0,2.87,0))
 def dock(T):
     # a landing stage in the river below the village, a hut for nets, a boat that is tied up
     x,z,a=DOCK; W=G.WATER; q=At(T,(x,W,z),a-90+0); g=dice(5); L=9.5; y=.62       # along +X, over the water
@@ -361,7 +388,7 @@ def land():
     T=Hero('valley_land'); T.reach=.9
     for i,f in enumerate(FIELDS): field(T,*f,i)
     rng=dice(4); stacks(T,FIELDS,rng); [scarecrow(T,FIELDS[k][0]+2,FIELDS[k][1]+1,a) for k,a in((2,30),(1,10),(7,-20))]; shoreside(T); drape(T)
-    bridge(T); [farm(T,*f) for f in FARMS[:2]]; [paddock(T,*p) for p in PADDOCKS if p[1]<0]; ruin(T); mill(T); dock(T); place('room/valley','Land','valley_land')
+    bridge(T); [farm(T,*f) for f in FARMS[:2]]; [paddock(T,*p) for p in PADDOCKS if p[1]<0]; ruin(T); mill(T); dock(T); station(T); place('room/valley','Land','valley_land')
     S=Hero('mill_sails',group='sails'); q=At(S,(0,0,0)); q('wood_dark',ball(.75,seg=16,rings=10)); q('brass',ball(.34,seg=12,rings=8),(0,0,.62))
     for i in range(4):
         g=i*90+17; w=At(S,(0,0,0)); R=rot(0,0,g)
@@ -396,9 +423,18 @@ def balloon():
     for k in range(8): a=k/8*TAU; B.put('rope',rope([(math.sin(a)*1.28,-12.7,math.cos(a)*1.28),(math.sin(a)*1.5,-11.2,math.cos(a)*1.5),(math.sin(a)*1.78,-9.6,math.cos(a)*1.78)],.035,6))
     for k in range(6): a=(k+.5)/6*TAU; B.put('sage',lathe([(0,0),(.17,.03),(.20,.25),(.12,.42),(.06,.46),(.10,.52),(0,.52)],12,12),(math.sin(a)*1.48,-13.75,math.cos(a)*1.48)); B.put('rope',rope([(math.sin(a)*1.46,-13.25,math.cos(a)*1.46),(math.sin(a)*1.36,-12.7,math.cos(a)*1.36)],.025))
     B.put('copper',lathe([(0,0),(.26,.0),(.30,.2),(.20,.42),(.24,.52),(.18,.52),(.14,.2),(0,.2)],14,18),(0,-11.6,0)); [B.put('iron',rope([(s*.25,-11.55,0),(s*1.30,-12.65,0)],.04)) for s in(-1,1)]
-    # the traveler, in a cap and a long scarf
-    B.put('slate',lathe([(0,-14.2),(.36,-14.1),(.38,-13.2),(.26,-12.6),(.12,-12.45),(0,-12.45)],16,16),(.35,0,.25)); B.put('skin',ball(.24,seg=16,rings=10),(.35,-12.22,.25)); B.put('leather',lathe([(.27,0),(.25,.10),(.16,.22),(0,.26)],10,16),(.35,-12.18,.25)); B.put('red_cap',hoop(.17,.08,16),(.35,-12.46,.25)); B.put('red_cap',rope([(.35,-12.45,.05),(.2,-12.5,-.6),(.35,-12.55,-1.2),(.15,-12.35,-1.9)],.07,12)); B.put('slate',rope([(.60,-12.75,.30),(.90,-12.55,.50),(1.20,-12.55,.55)],.09,6))
     place('room/valley','Balloon/Model','balloon')
+    # what holds it at its station: ropes from the posts of the platform to the rim of the basket
+    M=Hero('balloon_moorings',group='balloon'); R=BALLOONDECK[0]-.35
+    for i in range(4):
+        a=(i+.5)*TAU/4; s,c=math.sin(a),math.cos(a); M.put('rope',rope([(s*R,.62,c*R),(s*2.7,1.02,c*2.7),(s*1.36,1.86,c*1.36)],.035,8)); M.put('rope',hoop(.14,.035,12,1.5,5),(s*R,.60,c*R)); M.put('rope',hoop(.10,.03,10,1.5,5),(s*1.38,1.86,c*1.38))
+    place('room/valley','BalloonDock/Moorings','balloon_moorings',stay=True)
+    # the wind sock, along +X from the ring it hangs on; the wind lifts it (village/balloon.gd)
+    S=Hero('balloon_sock',group='balloon'); n=5; L=2.5
+    for k in range(n):
+        f=lambda u,w,k=k:(lambda t:V(.06+t*L,-.05*math.sin(t*9)*t+math.cos(u*TAU)*(.42-.20*t)*(1+.05*math.sin(u*TAU*3+t*8)),math.sin(u*TAU)*(.42-.20*t)))((k+w)/n); S.put('cream',sheet(22,5,f,(0,0,1),True),tint=hue('cream',('c2553f','eadfc6')[k%2]))
+    S.put('iron',hoop(.43,.03,24),(.06,0,0),(0,0,90)); [S.put('rope',rope([(0,0,0),(.06,math.cos(a)*.42,math.sin(a)*.42)],.012)) for a in np.arange(4)/4*TAU]
+    place('room/valley','BalloonDock/Sock','balloon_sock',stay=True)
 def bird():
     # flies toward -Z; the shader lifts whatever is far from the middle. Wings and tail are closed sheets whose hem is
     # cut into feathers: single quills lay too far apart, and most of them were gone after slim.py

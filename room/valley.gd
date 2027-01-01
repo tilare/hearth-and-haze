@@ -1,13 +1,9 @@
 class_name Valley
 extends Node3D
-## Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake and somebody's balloon.
+## Slow life far below: a windmill, wind in the woods, morning mist, a boat on the lake.
+## The balloon has a script of its own (village/balloon.gd).
 
 const MILL_SPEED: float = 0.35
-const BALLOON_SECONDS: float = 900.0
-## Half the width of the balloon's path, and its height above the valley floor.
-const BALLOON_REACH: float = 260.0
-const BALLOON_HEIGHT: float = 92.0
-const BALLOON_DISTANCE: float = -270.0
 ## The boat goes around the lake: its middle, how far to each side, and how long that takes at a fair wind.
 const LAKE: Vector3 = Vector3(156.0, 0.22, -262.0)
 const SAIL_REACH: Vector2 = Vector2(50.0, 21.0)
@@ -21,27 +17,17 @@ const MOST_WIND: float = 3.0
 const RAINBOWS: Array[Vector2] = [Vector2(0.11, 0.27), Vector2(0.38, 0.50)]
 
 @export var mill: Node3D
-@export var balloon: Node3D
 @export var boat: Node3D
-@export var balloon_glow: ShaderMaterial
 @export var mist: ShaderMaterial
 @export var water: ShaderMaterial
 @export var falls: ShaderMaterial
 @export var peak_clouds: ShaderMaterial
 
 var _time: float = 0.0
-## Where the balloon is on its way, from 0 to 1.
-var _journey: float = 0.35
-var _aloft: float = 1.0
 ## Where the boat is on its round, from 0 to 1.
 var _round: float = 0.12
 ## How far the wind has traveled.
 var _blown: Vector2 = Vector2.ZERO
-
-
-func _ready() -> void:
-	_settle()
-	Events.slow_changes_skipped.connect(_settle)
 
 
 func _process(delta: float) -> void:
@@ -49,7 +35,6 @@ func _process(delta: float) -> void:
 	var look: TimePhase = Climate.seen_look
 	var air: WeatherData = Climate.seen_air
 	mill.rotate_object_local(Vector3.BACK, delta * MILL_SPEED * clampf(air.wind, 0.2, 4.0))
-	_fly(delta, look, air)
 	_sail(delta, look, air)
 	_blow(delta, air)
 	mist.set_shader_parameter("amount", maxf(look.valley_mist * (1.0 - air.overcast * 0.6), air.fog_on_sky * 0.5))
@@ -76,22 +61,6 @@ func _rainbow() -> float:
 	return clear
 
 
-## The balloon crosses the valley in fair weather and stays home otherwise.
-func _fly(delta: float, look: TimePhase, air: WeatherData) -> void:
-	_aloft = move_toward(_aloft, _wanted(), delta / 40.0)
-	_journey = fposmod(_journey + delta / BALLOON_SECONDS, 1.0)
-	var along: float = sin(_journey * TAU)
-	balloon.visible = _aloft > 0.0
-	balloon.position = Vector3(
-			along * BALLOON_REACH,
-			lerpf(2.0, BALLOON_HEIGHT, smoothstep(0.0, 1.0, _aloft)) + sin(_time * 0.21) * 3.0,
-			BALLOON_DISTANCE + cos(_journey * TAU) * 45.0)
-	balloon.rotation.y = _time * 0.02
-	# The burner, now and then.
-	var burn: float = smoothstep(0.8, 1.0, sin(_time * 0.55)) * lerpf(0.25, 1.0, look.village_lights)
-	balloon_glow.set_shader_parameter("emission_energy", burn * 1.1)
-
-
 ## The boat sails with the wind, and only drifts at night.
 func _sail(delta: float, look: TimePhase, air: WeatherData) -> void:
 	var speed: float = clampf(air.wind, 0.4, 2.0) * lerpf(1.0, 0.15, look.stars)
@@ -106,13 +75,3 @@ func _sail(delta: float, look: TimePhase, air: WeatherData) -> void:
 func _blow(delta: float, air: WeatherData) -> void:
 	_blown += WIND_WAY * GUST_SPEED * lerpf(0.6, 1.0, minf(air.wind, 2.0) * 0.5) * delta
 	RenderingServer.global_shader_parameter_set(&"land_wind", Vector4(_blown.x, _blown.y, minf(air.wind, MOST_WIND), air.leaves))
-
-
-## How high the balloon would like to be, from 0 to 1.
-func _wanted() -> float:
-	var air: WeatherData = Climate.seen_air
-	return 1.0 if air.wind < 1.6 and air.overcast < 0.5 and Climate.seen_look.stars < 0.6 else 0.0
-
-
-func _settle() -> void:
-	_aloft = _wanted()
