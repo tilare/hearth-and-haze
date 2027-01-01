@@ -1,0 +1,120 @@
+// The sun and everything it sets alight, for climate/sky.gdshader: by day a glare, low over the land a globe of slow
+// fire, seen through warm air; gold, coral and violet over the sky; rays that clouds and ridges cut.
+// Needs climate/clouds.gdshaderinc.
+
+/// Half the width of the sun, in radians.
+const float SUN_SIZE = 0.038;
+/// How much of the sky burns: 0 by day and by night, 1 at sunset. Set by room/room_environment.gd.
+uniform float fire : hint_range(0.0, 1.0) = 0.0;
+/// 0 while the sun stands over the land, 1 once it is well below.
+uniform float afterglow : hint_range(0.0, 1.0) = 0.0;
+/// From there on the night comes: 0 at first, 1 when only an ember is left on the horizon.
+uniform float dusk : hint_range(0.0, 1.0) = 0.0;
+/// How high the mountains stand, in radians, along the compass from -SKYLINE_HALF to SKYLINE_HALF (room/skyline.gd).
+uniform sampler2D skyline : filter_linear, repeat_disable;
+const float SKYLINE_HALF = 1.2;
+
+// Darker and purer than they look: the tone curve of the game bleaches whatever is bright.
+const vec3 SUN_GOLD = vec3(0.74, 0.195, 0.010);
+const vec3 SUN_CORAL = vec3(0.66, 0.085, 0.022);
+const vec3 SUN_ROSE = vec3(0.30, 0.040, 0.085);
+const vec3 SUN_VIOLET = vec3(0.070, 0.032, 0.165);
+
+/// Gold beside the sun, then coral, then rose, violet where the sky has its back to it.
+vec3 fire_color(float reach) {
+	vec3 color = mix(SUN_GOLD, SUN_CORAL, smoothstep(0.10, 0.52, reach));
+	color = mix(color, SUN_ROSE, smoothstep(0.50, 1.05, reach));
+	return mix(color, SUN_VIOLET, smoothstep(1.00, 1.75, reach));
+}
+
+/// How far a place in the sky is from the fire: the colors lie along the horizon, and draw together after sunset.
+float fire_reach(vec3 dir, float sun_angle) {
+	return sun_angle * 0.72 + max(dir.y, 0.0) * 0.95 + afterglow * 0.16 + dusk * 0.45;
+}
+
+vec3 fire_sky(vec3 dir, vec3 color, float sun_angle) {
+	float reach = fire_reach(dir, sun_angle);
+	float height = max(dir.y, 0.0);
+	float much = mix(0.90, 0.45, smoothstep(0.15, 1.5, reach)) * smoothstep(1.05, 0.10, height);
+	// On the far side the shadow of the earth stands under a band of rose.
+	float away = smoothstep(1.5, 2.6, sun_angle);
+	vec3 tone = mix(fire_color(reach), mix(vec3(0.075, 0.070, 0.19), vec3(0.34, 0.085, 0.13), smoothstep(0.03, 0.16, height) * smoothstep(0.50, 0.18, height)), away);
+	return mix(color, tone * mix(1.0, 0.50, afterglow) * mix(1.0, 0.16, dusk), much * fire);
+}
+
+/// The disc itself: x and y on its face, already bent by the air; alpha is how solid.
+vec4 sun_face(vec3 dir, vec3 beside, vec3 over, vec3 to_sun, vec3 light, float now) {
+	// Mornings keep more of the glare.
+	float low = smoothstep(0.42, 0.20, to_sun.y) * min(fire * 1.5, 1.0);
+	vec2 at = vec2(dot(dir, beside), dot(dir, over)) / SUN_SIZE;
+	// Near the land the air presses it flat, from below most of all, and its rim shivers.
+	float near_land = smoothstep(0.26, 0.02, to_sun.y);
+	at.y *= 1.0 + near_land * (at.y < 0.0 ? 0.20 : 0.07);
+	float shiver = noise(vec2(dir.y * 260.0, now * 0.55)) - 0.5 + 0.5 * (noise(vec2(dir.y * 620.0 + 9.0, now * 0.9)) - 0.5);
+	at.x += shiver * 0.16 * near_land * smoothstep(0.75, -0.75, at.y) * sign(at.x) * smoothstep(0.1, 0.6, abs(at.x));
+	float off = length(at);
+	float soft = mix(0.30, 0.035, low);
+	float solid = smoothstep(1.0, 1.0 - soft, off);
+	if (solid <= 0.0) {
+		return vec4(0.0);
+	}
+	float front = sqrt(max(1.0 - off * off, 0.0));
+	// Slow fire: grains that well up and sink, smaller toward the rim because it is a ball.
+	vec2 ball = at * (1.0 + 0.55 * (1.0 - front));
+	vec2 stir = vec2(noise(ball * 2.1 + now * 0.020), noise(ball * 2.1 + 17.0 - now * 0.017));
+	float grain = fbm(ball * 4.2 + stir * 1.8 + now * 0.012);
+	float fine = puffs(ball * 9.0 + stir * 1.4);
+	float boil = (grain - 0.5) * 1.1 + (fine - 0.5) * 0.28;
+	vec3 day = light * mix(3.0, 5.5, front);
+	float red = smoothstep(0.24, 0.02, to_sun.y);
+	vec3 heart = mix(vec3(5.2, 2.15, 0.16), vec3(3.9, 0.98, 0.030), red);
+	vec3 rim = mix(vec3(1.9, 0.36, 0.010), vec3(1.0, 0.060, 0.004), red);
+	vec3 ember = mix(rim, heart, clamp(pow(front, 0.95) + boil * mix(0.35, 0.95, front), 0.0, 1.1));
+	return vec4(mix(day, ember, low), solid);
+}
+
+/// Glare around the disc: tight and white by day, wide and golden while it is low.
+vec3 sun_glare(float sun_angle, float low, vec3 light) {
+	float off = max(sun_angle - SUN_SIZE, 0.0);
+	vec3 day = light * (exp(-off * 30.0) * 1.10 + exp(-sun_angle * 7.0) * 0.20);
+	vec3 evening = vec3(1.0, 0.33, 0.03) * (exp(-off * 24.0) * 0.30 + exp(-sun_angle * 5.0) * 0.20);
+	return mix(day, evening, low);
+}
+
+/// Rays from the sun outward. `turn` is the way around it. What stands between, cloud or ridge, puts them out.
+float sun_rays(vec3 dir, vec3 to_sun, float sun_angle, vec2 around, float now, float drift, float edge) {
+	float rays = noise(around * 4.2 + now * 0.013 + 20.0) * 0.6 + noise(around * 9.0 - now * 0.021 + 40.0) * 0.4;
+	rays = smoothstep(0.34, 0.76, rays);
+	float passed = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec3 on_way = normalize(mix(to_sun, dir, (float(i) + 0.4) * 0.22));
+		on_way.y = max(on_way.y, 0.03);
+		vec2 p = cloud_place(on_way, drift);
+		float field = noise(p) * 0.52 + noise(p * 2.1 + 5.0 + noise(p * 0.7) * 1.5) * 0.28 + 0.10;
+		passed += 1.0 - smoothstep(edge - 0.02, edge + 0.12, field);
+	}
+	rays *= 0.25 + 0.75 * passed * 0.25;
+	// The later a ray comes free of the mountains, the less is left of it.
+	float free = 0.0;
+	float compass = atan(to_sun.x, -to_sun.z);
+	float height = asin(clamp(to_sun.y, -1.0, 1.0));
+	for (int i = 0; i < 5; i++) {
+		vec2 at = vec2(compass, height) + around * (0.03 + 0.045 * float(i));
+		float ridge = texture(skyline, vec2(at.x / (2.0 * SKYLINE_HALF) + 0.5, 0.5)).r;
+		free += smoothstep(-0.012, 0.012, at.y - ridge);
+	}
+	rays *= 0.12 + 0.88 * free * 0.2;
+	return rays * exp(-sun_angle * 2.3) * smoothstep(1.3, 0.8, sun_angle) * smoothstep(SUN_SIZE * 0.7, SUN_SIZE * 1.5, sun_angle);
+}
+
+/// Long thin banks of cloud low over the evening, x how solid and y how much of an edge.
+vec2 evening_banks(vec3 dir, float drift) {
+	float compass = atan(dir.x, -dir.z);
+	float height = dir.y + 0.010 * sin(compass * 5.0 + 1.0) + 0.006 * sin(compass * 13.0);
+	float shape = noise(vec2(compass * 3.1 + drift * 0.7, height * 42.0)) * 0.62
+			+ noise(vec2(compass * 9.0 + drift * 1.1, height * 95.0 + 4.0)) * 0.28
+			+ noise(vec2(compass * 31.0 + drift * 1.6, height * 210.0)) * 0.10;
+	shape *= smoothstep(0.02, 0.07, dir.y) * smoothstep(0.42, 0.20, dir.y);
+	float solid = smoothstep(0.55, 0.68, shape);
+	return vec2(solid, solid * (1.0 - smoothstep(0.62, 0.76, shape)));
+}

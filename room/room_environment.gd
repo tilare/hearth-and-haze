@@ -39,6 +39,17 @@ const WHITEOUT: Vector2 = Vector2(95.0, 0.6)
 const CLOUD_METERS: float = 420.0
 ## The light on the highest summits while the sun comes up and goes down.
 const PEAK_GLOW: Color = Color(1.0, 0.36, 0.30)
+const EVENING_PEAK_GLOW: Color = Color(1.9, 0.34, 0.12)
+## While the sun stands between these heights, in degrees, the sky burns: coming down, and after it has set.
+const FIRE_BEGINS: Vector2 = Vector2(27.0, 13.0)
+const FIRE_ENDS: Vector2 = Vector2(-40.0, -22.0)
+const EVENING_CLOUD: Color = Color(1.0, 0.45, 0.28)
+## Between these heights an evening turns from red to night.
+const DUSK: Vector2 = Vector2(-4.0, -24.0)
+## Mornings are gentler than evenings.
+const MORNING_FIRE: float = 0.42
+## How much of the sun hangs in the haze before the mountains, as a rule and while the sky burns.
+const HAZE_LIGHT: Vector2 = Vector2(0.04, 0.11)
 
 @export var village_windows: ShaderMaterial
 
@@ -67,6 +78,7 @@ func _ready() -> void:
 	Events.lightning_flashed.connect(_on_lightning)
 	Events.meteor_passed.connect(_on_meteor)
 	Events.club_changed.connect(func(inside: bool) -> void: _below = inside)
+	sky.set_shader_parameter("skyline", Skyline.texture(_land_shadow.range_tops))
 	_apply_quality()
 	Settings.changed.connect(func(key: StringName) -> void:
 		if key == &"brightness":
@@ -118,8 +130,34 @@ func _shade_land(sun_at: Vector2, moon_at: Vector2) -> void:
 
 ## Long after the valley lies in shade, and before it wakes, the summits glow.
 func _light_peaks(sun_at: Vector2) -> void:
-	var glow: Color = PEAK_GLOW * smoothstep(-6.5, -0.5, sun_at.y) * smoothstep(17.0, 5.0, sun_at.y) * Climate.seen_air.sunlight
+	var glow: Color = (EVENING_PEAK_GLOW if _is_evening() else PEAK_GLOW) * smoothstep(-8.0, -1.0, sun_at.y) * smoothstep(17.0, 5.0, sun_at.y) * Climate.seen_air.sunlight
 	RenderingServer.global_shader_parameter_set(&"peak_glow", Vector4(glow.r, glow.g, glow.b, deg_to_rad(sun_at.x)))
+
+
+static func _is_evening() -> bool:
+	return Climate.clock > 0.3 and Climate.clock < 0.9
+
+
+## How much the sky burns with the sun at this height. Nothing of it under the stars of Star Tincture.
+static func fire(height: float) -> float:
+	var much: float = smoothstep(FIRE_BEGINS.x, FIRE_BEGINS.y, height) * smoothstep(FIRE_ENDS.x, FIRE_ENDS.y, height)
+	return much * (1.0 if _is_evening() else MORNING_FIRE) * smoothstep(0.98, 0.72, Climate.seen_look.stars)
+
+
+## 0 while the sun stands over the land, 1 once it is well below.
+static func afterglow(height: float) -> float:
+	return smoothstep(5.0, -7.0, height)
+
+
+static func dusk(height: float) -> float:
+	return smoothstep(DUSK.x, DUSK.y, height)
+
+
+## What the burning sky makes of the color of a cloud, for clouds that are not part of the sky.
+static func evening(color: Color) -> Color:
+	var at: float = _along(SUN_PATH).y
+	var much: float = fire(at) * Climate.seen_air.sunlight
+	return color.lerp(EVENING_CLOUD, 0.65 * much * (1.0 - 0.8 * dusk(at))) * lerpf(1.0, lerpf(0.55, 0.60, dusk(at)), afterglow(at) * much)
 
 
 ## A thin moon gives less light, but nobody has to stumble about.
@@ -146,6 +184,9 @@ func _update_sky() -> void:
 	var sun_at: Vector2 = _along(SUN_PATH)
 	sky.set_shader_parameter("sun_energy", look.sun_energy * smoothstep(-5.0, 3.0, sun_at.y))
 	sky.set_shader_parameter("sun_direction", _direction(sun_at))
+	sky.set_shader_parameter("fire", fire(sun_at.y))
+	sky.set_shader_parameter("dusk", dusk(sun_at.y))
+	sky.set_shader_parameter("afterglow", afterglow(sun_at.y))
 	sky.set_shader_parameter("moon_direction", _direction(_along(MOON_PATH)))
 	sky.set_shader_parameter("moon", look.stars)
 	sky.set_shader_parameter("moon_age", Climate.moon_age())
@@ -172,6 +213,7 @@ func _update_air() -> void:
 	_environment.ambient_light_energy = look.ambient_energy * air.ambient
 	_environment.fog_light_color = _gloomy(look.fog_color)
 	_environment.fog_density = air.fog_density
+	_environment.fog_sun_scatter = lerpf(HAZE_LIGHT.x, HAZE_LIGHT.y, fire(_along(SUN_PATH).y) * air.sunlight)
 	# In fair weather the haze only sets the mountains back; in fog it begins before the balcony.
 	var thick: float = smoothstep(0.2, 0.6, air.fog_density)
 	_environment.fog_depth_end = lerpf(CLEAR_FOG.x, THICK_FOG.x, thick)

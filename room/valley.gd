@@ -63,8 +63,8 @@ func _process(delta: float) -> void:
 	falls.set_shader_parameter("seconds", _time)
 	falls.set_shader_parameter("rainbow", _rainbow() * air.sunlight)
 	peak_clouds.set_shader_parameter("amount", clampf(0.55 + 0.40 * look.valley_mist + 0.45 * air.overcast + 0.25 * air.clouds, 0.0, 1.0) * (1.0 - air.whiteout))
-	peak_clouds.set_shader_parameter("lit_color", look.cloud_color.lerp(look.sun_color, 0.25 * air.sunlight * (1.0 - look.stars)) * (1.0 - 0.35 * air.overcast))
-	peak_clouds.set_shader_parameter("shade_color", look.cloud_color.lerp(look.horizon_color, 0.55) * (0.78 - 0.25 * air.overcast))
+	peak_clouds.set_shader_parameter("lit_color", RoomEnvironment.evening(look.cloud_color.lerp(look.sun_color, 0.25 * air.sunlight * (1.0 - look.stars))) * (1.0 - 0.35 * air.overcast))
+	peak_clouds.set_shader_parameter("shade_color", RoomEnvironment.evening(look.cloud_color.lerp(look.horizon_color, 0.55)) * (0.78 - 0.25 * air.overcast))
 	peak_clouds.set_shader_parameter("seconds", _time * clampf(air.wind, 0.5, 3.0))
 
 

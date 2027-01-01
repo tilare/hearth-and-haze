@@ -2037,9 +2037,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`room_environment.gd`** RoomEnvironment < Node3D: Sky, sun, moon and fog, following Climate. Also applies the graphics settings.
 - Exports: `village_windows: ShaderMaterial`
-- Methods: `light_direction() -> Vector3`, `sun_compass() -> float`
+- Methods: `fire(height: float) -> float`, `afterglow(height: float) -> float`, `dusk(height: float) -> float`, `evening(color: Color) -> Color`, `light_direction() -> Vector3`, `sun_compass() -> float`
 - State: `moon: Moon`
-- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `LULL = Vector2(520.0, 0.8)`, `WHITEOUT = Vector2(95.0, 0.6)`, `CLOUD_METERS = 420.0`
+- Tuning: `MOON_ENERGY = 0.55`, `LEAST_MOONLIGHT = 0.6`, `WINDOW_GLOW = 11.0`, `BEDTIME = Vector2(0.80, 1.04)`, `CLOUD_SPEED = 0.006`, `GLOOM = 0.42`, `DAY_HOLDS_BACK = Vector2(0.35, 0.85)`, `OUTSIDE = Vector2(4.6, 7.0)`, `LOW_SUN = 0.62`, `CLEAR_FOG = Vector2(1150.0, 0.95)`, `THICK_FOG = Vector2(230.0, 0.55)`, `LULL = Vector2(520.0, 0.8)`, `WHITEOUT = Vector2(95.0, 0.6)`, `CLOUD_METERS = 420.0`, `FIRE_BEGINS = Vector2(27.0, 13.0)`, `FIRE_ENDS = Vector2(-40.0, -22.0)`, `DUSK = Vector2(-4.0, -24.0)`, `MORNING_FIRE = 0.42`, `HAZE_LIGHT = Vector2(0.04, 0.11)`
 
 **`shadow_casters.gd`** ShadowCasters < Node: Decides once, at the start, what throws shadows, and for which lamp. Shadows cost more than anything else in the room, and most of it went into things whose shadow nobody can see: a bud on a tray, a book on a shelf, a chess piece in the light of a sun that never reaches it. New props need nothing: it goes by their size and by whether they can move.
 - Exports: `skylights: Array[Light3D] = []`, `still_lights: Array[Light3D] = []`
@@ -2048,6 +2048,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`shelf_folk.gd`** (no class) < Node3D: Who lives on the high shelf: mice in books, in a hat box, in a teacup and in a drawer. They go about their business, look at the train and at whoever comes close, and hop when it passes. What each of them does is in the meta `mood`. Only for the eyes, so every computer does it alone.
 - Methods: `joy_of(index: int) -> float`
 - Tuning: `SEEN_WITHIN = 6.0`, `TRAIN_WITHIN = 1.1`, `WIZARD_WITHIN = 0.75`, `HOPS_WITHIN = 0.42`, `HOP_HEIGHT = 0.011`, `HOPS_PER_SECOND = 2.6`, `TURN_SPEED = 4.0`
+
+**`skyline.gd`** Skyline < RefCounted: How high the mountains stand along the horizon, seen from the balcony, as a texture for the rays of the sun (climate/sun.gdshaderinc). Measured once at the start from the map of their heights.
+- Methods: `texture(tops: Image) -> ImageTexture`, `height(tops: Image, compass: float) -> float`
+- Tuning: `HALF = 1.2`, `COLUMNS = 256`, `NEAR = 200.0`, `FAR = 1300.0`, `STRIDE = 7.0`, `FLOOR = -70.0`
 
 **`sway.gd`** Sway < Node3D: Something that hangs. The origin is the nail; whatever hangs from it goes below. It swings in the air of the room, and further when pushed.
 - Exports: `length: float = 0.4`, `lightness: float = 1.0`, `damping: float = 0.9`
@@ -2638,4 +2642,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-285 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.
+286 scripts, 170 scenes, 177 shaders, 116 interactables, 361 data files.

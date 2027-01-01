@@ -188,3 +188,10 @@ func t_folk() -> void:
 	F._think(); ok(P.filter(func(v): return not v.place.is_inside).map(func(v): return str(v.data.id)) == ["fisherman"], "rain sends all home but one"); ok(P.filter(func(v): return v.is_walking()).size() > 20, "on foot")
 	await at_time("day"); C.clock = .10; C.snow_cover = 1.0; F.settle(); A.settle(); ok(P.filter(func(v): return str(v.place.id).begins_with("step_")).size() >= 10, "snow is shoveled"); ok(F._snowman.visible, "and there is a snowman"); C.snow_cover = 0.0; F._think(); ok(not F._snowman.visible, "until it thaws"); F.set_process(true); A.set_process(true)
 	var S = F.get_parent().get_node("Shade"); await secs(.3); ok(S.visible and S.multimesh.visible_instance_count > 30, "%d shadows" % S.multimesh.visible_instance_count); tinct(); T._elapsed = .5*T.current.peak_seconds; await secs(.3); ok(not S.visible, "none on drifting islands"); E.sober_requested.emit(); await secs(4)
+# The sun sets the sky alight and lets go of it again, and its rays know where the mountains stand
+func t_sun() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; var R = main.get_node("RoomEnvironment"); var sky: ShaderMaterial = R.sky; var burns := func(clock: float) -> float: C.clock = clock; await secs(.2); return float(sky.get_shader_parameter("fire"))
+	ok(await burns.call(.32) < .01, "a blue noon"); ok(await burns.call(.52) > .9 and float(sky.get_shader_parameter("afterglow")) < .05, "the first sunset burns"); ok(await burns.call(.62) > .9 and float(sky.get_shader_parameter("afterglow")) > .95, "and glows on without the sun"); ok(await burns.call(.8) < .01, "but not all night")
+	var morning: float = await burns.call(.08); ok(morning > .2 and morning < .6, "mornings are gentler: %.2f" % morning)
+	var S = load("res://room/skyline.gd"); var tops: Image = R.get_node("LandShadow").range_tops; var gap: float = rad_to_deg(S.height(tops, deg_to_rad(-31))); var side: float = rad_to_deg(S.height(tops, deg_to_rad(-15))); ok(gap > 2 and gap < 9 and side > gap + 2, "the gap lies lower than the Mountain: %.1f, %.1f" % [gap, side])
+	ok(sky.get_shader_parameter("skyline") is Texture2D, "the rays know the ridges")
