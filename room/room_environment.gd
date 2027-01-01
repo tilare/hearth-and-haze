@@ -72,6 +72,8 @@ var _halo: TripHalo
 var moon: Moon = Moon.new()
 ## And the sun today.
 var sun: Sun = Sun.new()
+## And the northern lights.
+var aurora: Aurora = Aurora.new()
 ## The dark glass of the telescope, from 0 to 1. Set by the telescope.
 var dark_glass: float = 0.0
 var _glass_was: float = 0.0
@@ -95,6 +97,7 @@ var mirrored: Dictionary[StringName, Vector4] = {}
 
 
 func _ready() -> void:
+	add_to_group(&"room_environment")
 	_halo = TripHalo.new(_environment)
 	Settings.quality_changed.connect(_apply_quality)
 	Events.lightning_flashed.connect(_on_lightning)
@@ -112,6 +115,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_seconds += delta
 	_cloud_drift += delta * CLOUD_SPEED * Climate.seen_air.wind
+	aurora.update(delta, Climate.seen_air.aurora * Climate.seen_look.stars, _below)
+	aurora.announce(Climate.phase.id == Climate.NIGHT and Climate.air.aurora > 0.5)
 	_update_lights()
 	_update_sky()
 	_update_air()
@@ -196,7 +201,9 @@ func _light_water(sun_at: Vector2, moon_at: Vector2) -> void:
 	_share_light(&"sun_way", &"sun_shine", sun_at, Sun.SIZE, gold * (1.0 - sun.covered) * clear * _over_ridge(sun_at), 1.0)
 	_share_light(&"moon_way", &"moon_shine", moon_at, moon.size, moon.light * moon.light * moon.light * (1.0 + 1.6 * moon.covered) * clear * look.stars * _over_ridge(moon_at), Climate.moon_age())
 	var gleam: Color = GLEAM * burning * clear * (1.0 - dusk(sun_at.y))
+	gleam += Aurora.light * Aurora.GLEAM
 	_mirror(&"evening_light", Vector4(gleam.r, gleam.g, gleam.b, 0.0))
+	_mirror(&"aurora_glow", Vector4(Aurora.light.r, Aurora.light.g, Aurora.light.b, 0.0))
 
 
 func _share_light(way: StringName, shine: StringName, at: Vector2, half: float, color: Color, extra: float) -> void:
@@ -260,7 +267,6 @@ func _update_sky() -> void:
 	sky.set_shader_parameter("stars", look.stars)
 	sky.set_shader_parameter("overcast", air.overcast)
 	sky.set_shader_parameter("clouds", air.clouds)
-	sky.set_shader_parameter("aurora", air.aurora)
 	sky.set_shader_parameter("meteors", air.meteors)
 	sky.set_shader_parameter("cloud_drift", _cloud_drift)
 	sky.set_shader_parameter("seconds", _seconds)

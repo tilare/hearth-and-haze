@@ -92,6 +92,9 @@ func _build() -> void:
 	_add_button("Eclipse, from the start", _show_night.bind(Moon.Kind.ECLIPSE))
 	_add_button("Blue moon", _show_night.bind(Moon.Kind.BLUE))
 
+	_add_section("Aurora")
+	_add_button("An outburst", _show_aurora)
+
 	_add_section("Sun")
 	_add_button("Solar eclipse, from the start", _show_day.bind(Sun.ECLIPSE_EVERY, Sun.ECLIPSE_DAY, Sun.ECLIPSE_HOURS.x))
 	_add_button("Green flash, a minute before", _show_day.bind(Sun.FLASH_EVERY, Sun.FLASH_DAY, 0.545))
@@ -308,6 +311,12 @@ func _show_night(kind: Moon.Kind) -> void:
 		Climate.nights = Moon.next_night(kind, Climate.nights + 1)
 	Climate.clock = Moon.ECLIPSE_HOURS.x if kind == Moon.Kind.ECLIPSE else Climate.find_time(Climate.NIGHT).center
 	Climate.set_weather(Climate.weathers[0])
+
+
+## Brings the night and the northern lights, and wakes them.
+func _show_aurora() -> void:
+	_set_weather(Climate.find_weather(&"aurora"))
+	(get_tree().get_first_node_in_group(&"room_environment") as RoomEnvironment).aurora.call_up()
 
 
 ## Goes to the next day that has this place in the turn of `every`, at once and under a clear sky.

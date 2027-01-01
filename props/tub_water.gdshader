@@ -4,6 +4,7 @@ render_mode depth_draw_opaque, cull_back;
 // the bent line of sight down to the staves or to the floor. Bubbles rise from three nozzles.
 #include "res://trips/reality.gdshaderinc"
 #include "res://climate/heaven.gdshaderinc"
+#include "res://climate/aurora.gdshaderinc"
 
 const float WIDE = 1.175;
 const float DEEP = 0.62;
@@ -210,6 +211,11 @@ void fragment() {
 		vec3 seen = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
 		vec3 mirror_way = reflect(seen, normalize((MODEL_MATRIX * vec4(-tilt.x, 1.0, -tilt.y, 0.0)).xyz));
 		EMISSION += mirrored_lights(mirror_way) * 0.85 * (1.0 - clamp(froth_seen * 1.1, 0.0, 1.0)) * (1.0 - 0.7 * wet);
+	}
+	if (aurora_state.x > 0.002) {
+		vec3 seen = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
+		vec3 back = reflect(seen, normalize(vec3(-slope.x * 0.30, 1.0, -slope.y * 0.30)));
+		EMISSION += aurora_curtains(back, 9, 0.5) * mix(0.35, 0.85, pow(1.0 - clamp(-seen.y, 0.0, 1.0), 2.0)) * (1.0 - clamp(froth_seen * 1.1, 0.0, 1.0));
 	}
 	if (trip_cosmos > 0.0) {
 		// Still enough of a mirror for a galaxy.

@@ -16,7 +16,6 @@ uniform float moon : hint_range(0.0, 1.0) = 0.0;
 uniform float stars : hint_range(0.0, 1.0) = 0.0;
 uniform float overcast : hint_range(0.0, 1.0) = 0.0;
 uniform float clouds : hint_range(0.0, 1.0) = 0.2;
-uniform float aurora : hint_range(0.0, 1.0) = 0.0;
 uniform float meteors : hint_range(0.0, 1.0) = 0.0;
 /// One large meteor: its head, the end of its tail, and how bright it is.
 uniform vec3 fireball_head = vec3(0.0, 1.0, 0.0);
@@ -36,6 +35,7 @@ uniform float moon_age = 0.5;
 #include "res://climate/clouds.gdshaderinc"
 #include "res://climate/sun.gdshaderinc"
 #include "res://climate/moon.gdshaderinc"
+#include "res://climate/aurora.gdshaderinc"
 
 float hash3(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -148,25 +148,6 @@ vec3 fireball_light(vec3 dir) {
 	return trail + vec3(0.8, 1.0, 0.92) * (exp(-near * 160.0) * 5.0 + exp(-near * 22.0) * 0.12);
 }
 
-vec3 aurora_light(vec3 dir) {
-	if (dir.y < 0.03) {
-		return vec3(0.0);
-	}
-	vec3 sum = vec3(0.0);
-	int layers = AT_CUBEMAP_PASS ? 10 : 36;
-	for (int i = 0; i < layers; i++) {
-		float level = float(i) / float(layers);
-		vec2 p = dir.xz / (dir.y + 0.22) * (1.0 + level * 0.55);
-		p.x += seconds * 0.012;
-		float fold = noise(p * 1.1 + vec2(0.0, seconds * 0.03)) + 0.35 * noise(p * 3.7 - vec2(seconds * 0.05, 0.0));
-		float curtain = pow(clamp(1.0 - abs(fold - 0.68) * 5.5, 0.0, 1.0), 2.0);
-		float rays = 0.55 + 0.45 * noise(vec2(p.x * 11.0, p.y * 4.0) + seconds * 0.15);
-		vec3 color = mix(vec3(0.12, 0.95, 0.55), vec3(0.55, 0.2, 0.95), smoothstep(0.1, 0.9, level));
-		sum += color * curtain * rays * (1.0 - level * 0.75);
-	}
-	return sum * 2.1 / float(layers) * smoothstep(0.03, 0.25, dir.y);
-}
-
 void sky() {
 	vec3 dir = EYEDIR;
 	vec3 color = gradient(dir);
@@ -191,8 +172,10 @@ void sky() {
 			color += fireball_light(dir) * fireball * clear;
 		}
 	}
-	if (aurora > 0.0) {
-		color += aurora_light(dir) * aurora * stars;
+	if (aurora_state.x > 0.0) {
+		vec3 curtains = aurora_curtains(dir, AT_CUBEMAP_PASS ? 6 : 10 + int(8.0 * aurora_state.y), AT_CUBEMAP_PASS ? 0.5 : aurora_lot(FRAGCOORD.xy));
+		// The blue of the night gives way behind it, or its colors would turn pale.
+		color = color / (1.0 + 2.2 * max(curtains.r, curtains.g)) + curtains;
 	}
 
 	if (moon > 0.0) {

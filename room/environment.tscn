@@ -30,7 +30,6 @@ shader_parameter/moon_relief = ExtResource("13_moonr")
 shader_parameter/stars = 0.0
 shader_parameter/overcast = 0.0
 shader_parameter/clouds = 0.2
-shader_parameter/aurora = 0.0
 shader_parameter/flash = 0.0
 shader_parameter/flash_direction = Vector3(0, 0.2, -1)
 shader_parameter/cloud_drift = 0.0

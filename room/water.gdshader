@@ -16,6 +16,7 @@ global uniform float snow_cover;
 #include "res://room/land.gdshaderinc"
 #include "res://climate/rain_rings.gdshaderinc"
 #include "res://climate/heaven.gdshaderinc"
+#include "res://climate/aurora.gdshaderinc"
 global uniform float rain_now;
 
 varying vec3 place;
@@ -94,6 +95,12 @@ void fragment() {
 			float full = 1.0 - abs(moon_shine.a - 0.5) * 2.0;
 			EMISSION += moon_shine.rgb * glitter_path(place, to_eye, moon_way.xyz, mix(0.030, 0.080, full), seconds * 0.8) * open * mix(0.35, 0.80, full);
 		}
+	}
+	if (aurora_state.x > 0.002) {
+		// The curtains stand upside down in it, drawn long by the ripples.
+		vec3 back = reflect(normalize(place - CAMERA_POSITION_WORLD), vec3(0.0, 1.0, 0.0));
+		back = normalize(back + vec3((run - 0.5) * 0.05, (run - 0.5) * 0.34, 0.0));
+		EMISSION += aurora_curtains(back, 7, 0.5) * (0.30 + 0.45 * grazing) * (1.0 - 0.75 * snow_cover);
 	}
 	if (trip_cosmos > 0.0) {
 		// On Star Tincture it is the Milky Way.

@@ -748,186 +748,193 @@ needs = Array[StringName]([&"weather:aurora"])
 [sub_resource type="Resource" id="line_108"]
 script = ExtResource("2_line")
 when = 1
+text = "The whole sky has started to {wobble|dance}. I wrote nothing of the kind. I am writing it now, quickly, so that it was me."
+picture = &"star_tincture"
+needs = Array[StringName]([&"aurora:dancing"])
+
+[sub_resource type="Resource" id="line_109"]
+script = ExtResource("2_line")
+when = 1
 text = "Stars are falling. The Wizard may have one wish and will spend it on a sandwich."
 picture = &"thrown_stars"
 needs = Array[StringName]([&"weather:meteor_shower"])
 
-[sub_resource type="Resource" id="line_109"]
+[sub_resource type="Resource" id="line_110"]
 script = ExtResource("2_line")
 when = 1
 text = "The moon goes out, slowly, like a reader. I have decided {to be brave|that it comes back}."
 picture = &"watcher"
 needs = Array[StringName]([&"moon:eclipse"])
 
-[sub_resource type="Resource" id="line_110"]
+[sub_resource type="Resource" id="line_111"]
 script = ExtResource("2_line")
 when = 1
 text = "The moon has come up enormous and golden. I had described it as {pale|thin}. It read that, I think."
 picture = &"watcher"
 needs = Array[StringName]([&"moon:harvest"])
 
-[sub_resource type="Resource" id="line_111"]
+[sub_resource type="Resource" id="line_112"]
 script = ExtResource("2_line")
 when = 1
 text = "A blue moon. By tradition something unlikely happens now. The Wizard has turned the page. There it is."
 picture = &"watcher"
 needs = Array[StringName]([&"moon:blue"])
 
-[sub_resource type="Resource" id="line_112"]
+[sub_resource type="Resource" id="line_113"]
 script = ExtResource("2_line")
 when = 1
 text = "At noon the sun was {eaten|covered}, and in the village they lit the lamps. I did not plan this. I wish to be asked, next time."
 picture = &"watcher"
 needs = Array[StringName]([&"sun:eclipse"])
 
-[sub_resource type="Resource" id="line_113"]
+[sub_resource type="Resource" id="line_114"]
 script = ExtResource("2_line")
 when = 1
 text = "The sun went down, and its last word was {goodbye|green}."
 picture = &"polite_glass"
 needs = Array[StringName]([&"sun:green"])
 
-[sub_resource type="Resource" id="line_114"]
+[sub_resource type="Resource" id="line_115"]
 script = ExtResource("2_line")
 when = 1
 text = "Three suns stood over the snow. An editor would strike two of them. I have no editor. {Three|THREE} suns."
 picture = &"polite_glass"
 needs = Array[StringName]([&"sun:dogs"])
 
-[sub_resource type="Resource" id="line_115"]
+[sub_resource type="Resource" id="line_116"]
 script = ExtResource("2_line")
 when = 1
 text = "Morning came, and found The Wizard awake. It was as surprised as anybody."
 picture = &"polite_glass"
 needs = Array[StringName]([&"time:morning"])
 
-[sub_resource type="Resource" id="line_116"]
+[sub_resource type="Resource" id="line_117"]
 script = ExtResource("2_line")
 when = 1
 text = "The sun goes down like {an ember|a sun}. I am having a slow evening."
 picture = &"polite_glass"
 needs = Array[StringName]([&"time:sunset"])
 
-[sub_resource type="Resource" id="line_117"]
+[sub_resource type="Resource" id="line_118"]
 script = ExtResource("2_line")
 when = 1
 text = "So many stars tonight. The Wizard could be on the balcony. Instead they are here, with me. I am touched."
 picture = &"watcher"
 needs = Array[StringName]([&"time:night", &"weather:clear"])
 
-[sub_resource type="Resource" id="line_118"]
+[sub_resource type="Resource" id="line_119"]
 script = ExtResource("2_line")
 when = 1
 text = "The Wizard reads this line. The Wizard reads this line. The Wizard reads this line."
 picture = &"beer"
 needs = Array[StringName]([&"buzz:beer"])
 
-[sub_resource type="Resource" id="line_119"]
+[sub_resource type="Resource" id="line_120"]
 script = ExtResource("2_line")
 when = 1
 text = "The Wizard has been looking at this drawing for some time now. It is a very good drawing. It has not moved. Has it?"
 picture = &"jellyfish"
 needs = Array[StringName]([&"buzz:joint"])
 
-[sub_resource type="Resource" id="line_120"]
+[sub_resource type="Resource" id="line_121"]
 script = ExtResource("2_line")
 when = 1
 text = "Whoever is holding the narrator, please put it down gently."
 picture = &"jellyfish"
 needs = Array[StringName]([&"buzz:joint", &"buzz:beer"])
 
-[sub_resource type="Resource" id="line_121"]
+[sub_resource type="Resource" id="line_122"]
 script = ExtResource("2_line")
 when = 1
 text = "I am a book. I am quite sure of this. One of us has to be."
 picture = &"toad_venom"
 needs = Array[StringName]([&"tripping"])
 
-[sub_resource type="Resource" id="line_122"]
+[sub_resource type="Resource" id="line_123"]
 script = ExtResource("2_line")
 when = 1
 text = "A tiny voice asks me to speak up. I am TEXT."
 picture = &"wisecaps"
 needs = Array[StringName]([&"small"])
 
-[sub_resource type="Resource" id="line_123"]
+[sub_resource type="Resource" id="line_124"]
 script = ExtResource("2_line")
 when = 1
 text = "There is moss on this page. {Do not wipe it off.|It is only passing through.}"
 picture = &"wisecaps"
 needs = Array[StringName]([&"tripping:wisecaps"])
 
-[sub_resource type="Resource" id="line_124"]
+[sub_resource type="Resource" id="line_125"]
 script = ExtResource("2_line")
 when = 1
 text = "Yes, the letters are moving. They always have been. You were never this polite about it."
 picture = &"prism_tabs"
 needs = Array[StringName]([&"tripping:prism_tabs"])
 
-[sub_resource type="Resource" id="line_125"]
+[sub_resource type="Resource" id="line_126"]
 script = ExtResource("2_line")
 when = 1
 text = "The raven is here. It is reading over the shoulder of whoever is reading over mine."
 picture = &"ravens_post"
 needs = Array[StringName]([&"raven_here"])
 
-[sub_resource type="Resource" id="line_126"]
+[sub_resource type="Resource" id="line_127"]
 script = ExtResource("2_line")
 when = 1
 text = "The plant is in flower and acting as if it had always been."
 picture = &"in_bloom"
 needs = Array[StringName]([&"plant_in_bloom"])
 
-[sub_resource type="Resource" id="line_127"]
+[sub_resource type="Resource" id="line_128"]
 script = ExtResource("2_line")
 when = 1
 text = "A line hangs out over the balcony, waiting. So do I, but nobody calls that fishing."
 picture = &"water_portal"
 needs = Array[StringName]([&"line_out"])
 
-[sub_resource type="Resource" id="line_128"]
+[sub_resource type="Resource" id="line_129"]
 script = ExtResource("2_line")
 when = 1
 text = "The bedsheet is talking again. Go on, watch it. I will just be here. With all the depth."
 picture = &"moving_pictures"
 needs = Array[StringName]([&"picture"])
 
-[sub_resource type="Resource" id="line_129"]
+[sub_resource type="Resource" id="line_130"]
 script = ExtResource("2_line")
 when = 1
 text = "It is quiet behind the bubble. I can hear myself think. It sounds like scratching."
 picture = &"polite_door"
 needs = Array[StringName]([&"ward"])
 
-[sub_resource type="Resource" id="line_130"]
+[sub_resource type="Resource" id="line_131"]
 script = ExtResource("2_line")
 when = 1
 text = "A very small train is late. I have written it on time. It takes no notice."
 picture = &"train_called"
 needs = Array[StringName]([&"train"])
 
-[sub_resource type="Resource" id="line_131"]
+[sub_resource type="Resource" id="line_132"]
 script = ExtResource("2_line")
 when = 1
 text = "They are still at it over there. The Wizard could look up. I will keep the place."
 picture = &"saw_fireworks"
 needs = Array[StringName]([&"fireworks"])
 
-[sub_resource type="Resource" id="line_132"]
+[sub_resource type="Resource" id="line_133"]
 script = ExtResource("2_line")
 when = 1
 text = "The Wizard stands here in a bathing suit, reading literature. I have decided to look at the ceiling."
 picture = &"hot_tub"
 needs = Array[StringName]([&"swimwear"])
 
-[sub_resource type="Resource" id="line_133"]
+[sub_resource type="Resource" id="line_134"]
 script = ExtResource("2_line")
 when = 1
 text = "The Wizard is reading this too fast. Slow down. There were jokes back there."
 picture = &"tea"
 needs = Array[StringName]([&"tea:thunderleaf"])
 
-[sub_resource type="Resource" id="line_134"]
+[sub_resource type="Resource" id="line_135"]
 script = ExtResource("2_line")
 when = 1
 text = "The candles are low, and so is my handwriting."
@@ -936,4 +943,4 @@ needs = Array[StringName]([&"tea:dusk_chamomile"])
 
 [resource]
 script = ExtResource("1_chronicle")
-lines = Array[ExtResource("2_line")]([SubResource("line_0"), SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18"), SubResource("line_19"), SubResource("line_20"), SubResource("line_21"), SubResource("line_22"), SubResource("line_23"), SubResource("line_24"), SubResource("line_25"), SubResource("line_26"), SubResource("line_27"), SubResource("line_28"), SubResource("line_29"), SubResource("line_30"), SubResource("line_31"), SubResource("line_32"), SubResource("line_33"), SubResource("line_34"), SubResource("line_35"), SubResource("line_36"), SubResource("line_37"), SubResource("line_38"), SubResource("line_39"), SubResource("line_40"), SubResource("line_41"), SubResource("line_42"), SubResource("line_43"), SubResource("line_44"), SubResource("line_45"), SubResource("line_46"), SubResource("line_47"), SubResource("line_48"), SubResource("line_49"), SubResource("line_50"), SubResource("line_51"), SubResource("line_52"), SubResource("line_53"), SubResource("line_54"), SubResource("line_55"), SubResource("line_56"), SubResource("line_57"), SubResource("line_58"), SubResource("line_59"), SubResource("line_60"), SubResource("line_61"), SubResource("line_62"), SubResource("line_63"), SubResource("line_64"), SubResource("line_65"), SubResource("line_66"), SubResource("line_67"), SubResource("line_68"), SubResource("line_69"), SubResource("line_70"), SubResource("line_71"), SubResource("line_72"), SubResource("line_73"), SubResource("line_74"), SubResource("line_75"), SubResource("line_76"), SubResource("line_77"), SubResource("line_78"), SubResource("line_79"), SubResource("line_80"), SubResource("line_81"), SubResource("line_82"), SubResource("line_83"), SubResource("line_84"), SubResource("line_85"), SubResource("line_86"), SubResource("line_87"), SubResource("line_88"), SubResource("line_89"), SubResource("line_90"), SubResource("line_91"), SubResource("line_92"), SubResource("line_93"), SubResource("line_94"), SubResource("line_95"), SubResource("line_96"), SubResource("line_97"), SubResource("line_98"), SubResource("line_99"), SubResource("line_100"), SubResource("line_101"), SubResource("line_102"), SubResource("line_103"), SubResource("line_104"), SubResource("line_105"), SubResource("line_106"), SubResource("line_107"), SubResource("line_108"), SubResource("line_109"), SubResource("line_110"), SubResource("line_111"), SubResource("line_112"), SubResource("line_113"), SubResource("line_114"), SubResource("line_115"), SubResource("line_116"), SubResource("line_117"), SubResource("line_118"), SubResource("line_119"), SubResource("line_120"), SubResource("line_121"), SubResource("line_122"), SubResource("line_123"), SubResource("line_124"), SubResource("line_125"), SubResource("line_126"), SubResource("line_127"), SubResource("line_128"), SubResource("line_129"), SubResource("line_130"), SubResource("line_131"), SubResource("line_132"), SubResource("line_133"), SubResource("line_134")])
+lines = Array[ExtResource("2_line")]([SubResource("line_0"), SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18"), SubResource("line_19"), SubResource("line_20"), SubResource("line_21"), SubResource("line_22"), SubResource("line_23"), SubResource("line_24"), SubResource("line_25"), SubResource("line_26"), SubResource("line_27"), SubResource("line_28"), SubResource("line_29"), SubResource("line_30"), SubResource("line_31"), SubResource("line_32"), SubResource("line_33"), SubResource("line_34"), SubResource("line_35"), SubResource("line_36"), SubResource("line_37"), SubResource("line_38"), SubResource("line_39"), SubResource("line_40"), SubResource("line_41"), SubResource("line_42"), SubResource("line_43"), SubResource("line_44"), SubResource("line_45"), SubResource("line_46"), SubResource("line_47"), SubResource("line_48"), SubResource("line_49"), SubResource("line_50"), SubResource("line_51"), SubResource("line_52"), SubResource("line_53"), SubResource("line_54"), SubResource("line_55"), SubResource("line_56"), SubResource("line_57"), SubResource("line_58"), SubResource("line_59"), SubResource("line_60"), SubResource("line_61"), SubResource("line_62"), SubResource("line_63"), SubResource("line_64"), SubResource("line_65"), SubResource("line_66"), SubResource("line_67"), SubResource("line_68"), SubResource("line_69"), SubResource("line_70"), SubResource("line_71"), SubResource("line_72"), SubResource("line_73"), SubResource("line_74"), SubResource("line_75"), SubResource("line_76"), SubResource("line_77"), SubResource("line_78"), SubResource("line_79"), SubResource("line_80"), SubResource("line_81"), SubResource("line_82"), SubResource("line_83"), SubResource("line_84"), SubResource("line_85"), SubResource("line_86"), SubResource("line_87"), SubResource("line_88"), SubResource("line_89"), SubResource("line_90"), SubResource("line_91"), SubResource("line_92"), SubResource("line_93"), SubResource("line_94"), SubResource("line_95"), SubResource("line_96"), SubResource("line_97"), SubResource("line_98"), SubResource("line_99"), SubResource("line_100"), SubResource("line_101"), SubResource("line_102"), SubResource("line_103"), SubResource("line_104"), SubResource("line_105"), SubResource("line_106"), SubResource("line_107"), SubResource("line_108"), SubResource("line_109"), SubResource("line_110"), SubResource("line_111"), SubResource("line_112"), SubResource("line_113"), SubResource("line_114"), SubResource("line_115"), SubResource("line_116"), SubResource("line_117"), SubResource("line_118"), SubResource("line_119"), SubResource("line_120"), SubResource("line_121"), SubResource("line_122"), SubResource("line_123"), SubResource("line_124"), SubResource("line_125"), SubResource("line_126"), SubResource("line_127"), SubResource("line_128"), SubResource("line_129"), SubResource("line_130"), SubResource("line_131"), SubResource("line_132"), SubResource("line_133"), SubResource("line_134"), SubResource("line_135")])

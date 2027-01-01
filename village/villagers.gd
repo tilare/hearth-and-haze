@@ -3,6 +3,8 @@ extends Node3D
 ## The people of the valley. Where everybody is follows from clock, weather and what lies on the ground, so it is
 ## the same for all who look, without a word being sent. village/plan.tres says who lives where and does what when.
 
+## Where one looks to see the northern lights.
+const NORTHERN_LIGHTS: Vector3 = Vector3(0.0, 1100.0, -1700.0)
 const GROUP: StringName = &"villagers"
 const PLAN: VillagePlan = preload("res://village/plan.tres")
 const ACTIONS: Dictionary = {&"wave": [TYPE_INT]}
@@ -208,6 +210,11 @@ func _think() -> void:
 		for one: Villager in people:
 			if not one.is_walking() and not one.is_inside():
 				one.react(Villager.Pose.STAND, _high_noon(), THINK * 2.0)
+	# Whoever is still out when the northern lights go wild stops for them, too.
+	elif Codex.holds(Aurora.DANCING):
+		for one: Villager in people:
+			if not one.is_walking() and not one.is_inside():
+				one.react(Villager.Pose.STAND, NORTHERN_LIGHTS, THINK * 2.0)
 	_wave_now_and_then()
 	_easel.visible = _is_at(person(&"painter"), &"paints")
 	var heap: float = smoothstep(SNOW, 0.85, Climate.snow_cover)

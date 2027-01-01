@@ -215,6 +215,16 @@ func t_sundays() -> void:
 	t._lean.fov = 4.5; aim.call(.34, -.36); await secs(.3); ok(t._sight_ahead().id == &"sun_cat", "a cat on the sun"); aim.call(-.6, .5); await secs(.2); ok(t._sight_ahead().id == &"sun", "not everywhere")
 	C.nights = 12; C.clock = .4; await secs(2.0); aim.call(0, 0); await secs(1.5); ok(t._dark_glass < .01 and t._sight_ahead().id == &"sun_eclipse", "no glass while it is all dark"); C.nights = 5; C.clock = .30; await secs(1.5); t._lean.leave(); await secs(1.5); ok(t._dark_glass < .01 and absf(e.tonemap_exposure - exposure) < .001, "everything as bright as before")
 # Sun and moon lie on the water, once they have come over the mountains, and brass mirrors the evening
+func t_aurora() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; var X = root.get_node("Codex"); var R = main.get_node("RoomEnvironment"); var A = R.aurora; var L = load("res://climate/aurora.gd")
+	var least := 9.0; var most := 0.0; for i in 420: var w: float = L.wildness(i * 2.0); least = minf(least, w); most = maxf(most, w); ok(absf(w - L.wildness(i * 2.0 + .2)) < .05, "no jump") if absf(w - L.wildness(i * 2.0 + .2)) >= .05 else null
+	ok(least < .1 and most > .7, "quiet and wild by turns: %.2f to %.2f" % [least, most])
+	await at_time("night"); await secs(.3); ok(L.light.g < .001 and R.mirrored[&"aurora_glow"].y < .001, "nothing in a clear night")
+	C.set_weather(C.find_weather(&"aurora")); A.held = .06; await secs(7); var quiet: float = L.light.g; ok(quiet > .03 and not X.holds(&"aurora:dancing"), "a quiet arc: %.3f" % quiet)
+	A.held = 1.0; await secs(.3); ok(L.light.g > quiet * 2.0 and X.holds(&"aurora:dancing"), "an outburst lights the land"); ok(R.mirrored[&"evening_light"].y > .1, "brass mirrors it")
+	A.held = -1.0; A._stirred = 0.0; for i in 14: root.get_node("Events").note_played.emit(i % 8, Vector3.ZERO)
+	await secs(.2); ok(A.wild > .9 and A._ages.w < 1.0, "the lute wakes it: %.2f" % A.wild); ok(absf(A._tones.x - 5.0/7.0) < .01, "every string has its color")
+	C.set_weather(C.weathers[0]); await secs(7); ok(L.light.g < .001 and not X.holds(&"aurora:dancing"), "gone with the weather")
 func t_mirrored() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; C.nights = C.FIRST_NIGHT; var R = main.get_node("RoomEnvironment"); var got := func(clock: float, n: StringName) -> Vector4: C.clock = clock; await secs(.25); return R.mirrored[n]
 	var moon: Vector4 = await got.call(.74, &"moon_shine"); ok(moon.x > .5 and absf(moon.w - .5) < .01, "a full moon on the lake: %s" % moon); ok((await got.call(.64, &"moon_shine")).x < .01, "not before it has risen over the ridge"); ok((await got.call(.74, &"sun_shine")).x < .01, "no sun at night")

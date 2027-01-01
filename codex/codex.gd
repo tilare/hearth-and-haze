@@ -42,6 +42,7 @@ extends Node
 ##   rainbow (one stands over the valley, see 56 in TECHNICAL.md),
 ##   moon:harvest, moon:eclipse, moon:blue, moon:thin (it is up and looks like that, see climate/moon.gd),
 ##   sun:eclipse, sun:green, sun:dogs (it is up and does that, see climate/sun.gd),
+##   aurora:dancing (the northern lights are wild, see climate/aurora.gd),
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, club_song (somebody's, heard in there), found:<progress id>. Props set their own states with set_state().
 
 ## A moment happened, whichever system it came from. Characters react to these.

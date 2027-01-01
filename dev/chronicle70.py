@@ -117,6 +117,7 @@ LINES = [
  (N, ['weather:mist'], 'The valley is gone. I may have {lost|forgotten to write} it.', 'ship'),
  (N, ['weather:autumn_wind'], 'Leaves come in through the arch. Loose pages, all of them, and not one with a proper ending.', 'in_bloom'),
  (N, ['weather:aurora'], 'The sky is green, and nobody has told it to stop. I would not dare to make this up.', 'star_tincture'),
+ (N, ['aurora:dancing'], 'The whole sky has started to {wobble|dance}. I wrote nothing of the kind. I am writing it now, quickly, so that it was me.', 'star_tincture'),
  (N, ['weather:meteor_shower'], 'Stars are falling. The Wizard may have one wish and will spend it on a sandwich.', 'thrown_stars'),
  (N, ['moon:eclipse'], 'The moon goes out, slowly, like a reader. I have decided {to be brave|that it comes back}.', 'watcher'),
  (N, ['moon:harvest'], 'The moon has come up enormous and golden. I had described it as {pale|thin}. It read that, I think.', 'watcher'),

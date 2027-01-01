@@ -51,4 +51,6 @@
 | Dragon, witch, raven, fireworks or a bite about to come | The self-turning book rustles ahead and writes about it, see 50 |
 | Dragon crossing the valley | The egg wiggles and glows, characters remark, see 35 |
 | Fire out for long | The egg cools, stirs less and does not answer |
+| Aurora | Quiet arcs, then an outburst: green light on land, snow, water and in the room, villagers look up, character lines, self-turning book (10) |
+| Lute during an aurora | Each note runs through the curtains in its own color; about a dozen wake an outburst (10) |
 | Meteor shower | Streaks, now and then a large one that lights the valley, character lines, codex |

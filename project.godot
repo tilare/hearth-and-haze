@@ -479,6 +479,22 @@ evening_light={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+aurora_state={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 1)
+}
+aurora_ages={
+"type": "vec4",
+"value": Vector4(99, 99, 99, 99)
+}
+aurora_tones={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+aurora_glow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 land_wind={
 "type": "vec4",
 "value": Vector4(0, 0, 1, 0)

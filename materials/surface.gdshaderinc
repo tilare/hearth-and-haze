@@ -11,6 +11,7 @@ global uniform float snow_cover;
 global uniform float wetness;
 global uniform float rain_now;
 #include "res://climate/evening.gdshaderinc"
+#include "res://climate/aurora.gdshaderinc"
 #include "res://trips/reality.gdshaderinc"
 #include "res://room/land.gdshaderinc"
 #if !defined(MOUNTAIN) && !defined(FOLIAGE) && !defined(WINDOW)
@@ -446,6 +447,12 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, SNOW, snow);
 		ROUGHNESS = mix(ROUGHNESS, 0.95, snow);
 		METALLIC *= 1.0 - snow;
+	}
+	if (aurora_glow.g > 0.001) {
+		// The northern lights fall on everything outdoors, most of all on snow.
+		vec3 open_place = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float roofless = step(TOWER_RADIUS, length(open_place.xz)) * step(0.8, length(VERTEX)) * (1.0 - step(length(open_place.xz), CLUB.x) * step(abs(open_place.y - CLUB.y), CLUB.x));
+		EMISSION += ALBEDO * aurora_on(open_place, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y) * roofless * (1.0 - METALLIC);
 	}
 	if (on_land > 0.5) {
 #ifdef MOUNTAIN
