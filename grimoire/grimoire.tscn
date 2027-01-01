@@ -24,6 +24,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/book_tab_7.res" id="tab_7"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wizard_props/quill.res" id="quill"]
 [ext_resource type="FontFile" path="res://assets/fonts/im_fell_english/IMFellEnglishSC-Regular.ttf" id="fell_sc"]
+[ext_resource type="Resource" path="res://player/wizard/grips/book_r.tres" id="grip_book_r"]
+[ext_resource type="Resource" path="res://player/wizard/grips/book_l.tres" id="grip_book_l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rp2yl"]
 render_priority = 0
@@ -106,6 +108,7 @@ mesh = SubResource("ArrayMesh_8061y")
 [node name="Own" type="Node3D" parent="Book/LeftHalf/Hand"]
 transform = Transform3D(0.8386, -0.4413, -0.3192, 0.0994, 0.7003, -0.7069, 0.5355, 0.5611, 0.6312, -0.199, -0.118, -0.012)
 script = ExtResource("own59")
+grip = ExtResource("grip_book_l")
 side = 0
 index = Vector2(0.1783, -0.05)
 middle = Vector2(0.329, -0.05)
@@ -141,6 +144,7 @@ mesh = SubResource("ArrayMesh_8061y")
 [node name="Own" type="Node3D" parent="Book/RightHalf/Hand"]
 transform = Transform3D(0.8386, 0.4413, 0.3192, -0.0994, 0.7003, -0.7069, -0.5355, 0.5611, 0.6312, 0.199, -0.118, -0.012)
 script = ExtResource("own59")
+grip = ExtResource("grip_book_r")
 side = 1
 index = Vector2(0.1783, -0.05)
 middle = Vector2(0.329, -0.05)

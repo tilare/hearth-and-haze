@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://items/teacup.gd" id="1_ve0ep"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="6_du1uv"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/teacup.tres" id="grip_teacup"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tea37"]
 resource_local_to_scene = true
@@ -102,6 +103,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094, 0.052, -0.002)
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.9608, 0.2329, 0.1503, -0.1834, 0.9407, -0.2853, -0.2078, 0.2466, 0.9466, 0.0075, 0, 0.002)
 script = ExtResource("own59")
+grip = ExtResource("grip_teacup")
 side = 1
 index = Vector2(1.0376, 1.0648)
 middle = Vector2(0.9878, 1.1436)

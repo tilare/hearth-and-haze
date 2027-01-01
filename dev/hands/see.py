@@ -17,9 +17,9 @@ for kind, n in jobs:
     else:
         name, _, seed = n.partition(':'); g = json.load(open(os.path.join(OUT, f'grip_{name}_{seed}.json'))) if seed else json.load(open(os.path.join(HERE, 'grips.json')))[name]; q = np.array(g['closed']).reshape(-1, 4); Rs = np.array([np.eye(3)]*len(Z.names))
         for i, v in zip(order, q): Rs[i] = np.array(Quaternion((v[3], v[0], v[1], v[2])).to_matrix())
-        R = np.array(g['basis']).T; V = Z.pose(h, Rs)*SIZE@R.T+np.array(g['origin']); at = np.array(g['at'])
-        for p in ALL[name]['parts']:
-            if p['v']: obs.append(mesh(p['name'], np.array(p['v']).reshape(-1, 3), np.array(p['f']).reshape(-1, 3), (.35, .20, .11, 1)))
+        thing, flip = {'neck': ('lute', -1), 'strum': ('lute', 1)}.get(name, (name, 1)); R = np.array(g['basis']).T; V = Z.pose(h, Rs)*SIZE@R.T+np.array(g['origin']); at = np.array(g['at'])
+        for p in ALL[thing]['parts']:
+            if p['v'] and p['name'] not in ('Leaf', 'LeftPage', 'RightPage', 'Quill'): obs.append(mesh(p['name'], np.array(p['v']).reshape(-1, 3)*[flip, 1, 1], np.array(p['f']).reshape(-1, 3), (.35, .20, .11, 1)))
     F = h['F']; nail = h['nf'] >= 0; obs += [mesh('h', V, F[~nail], (.86, .58, .42, 1)), mesh('n', V, F[nail], (1, .86, .76, 1))]
     views = [R@np.array(v, float) for v in ((1, .25, 0), (-1, .2, 0), (.15, 1, .25), (-.6, .5, -.8), (.1, .35, 1), (-.3, -1, .1))]; up = [R@np.array(v, float) for v in ((0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 1, 0), (0, 1, 0), (0, 0, -1))]
     for k, (v, u) in enumerate(zip(views, up)): shot(os.path.join(OUT, f'see_{row}_{k}.png'), at, v, u, .55)

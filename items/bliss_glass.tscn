@@ -8,6 +8,7 @@
 [ext_resource type="Shader" path="res://items/bliss.gdshader" id="4_drink"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/tea_sip.wav" id="5_gulp"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/glass.tres" id="grip_glass"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_drink"]
 resource_local_to_scene = true
@@ -56,6 +57,7 @@ bus = &"Effects"
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.9242, 0.2326, -0.3029, -0.2823, 0.9503, -0.1316, 0.2572, 0.2071, 0.9439, 0, 0.058, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_glass")
 side = 1
 index = Vector2(0.3886, 0.2969)
 middle = Vector2(0.4751, 0.4127)

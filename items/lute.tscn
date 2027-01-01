@@ -23,6 +23,8 @@
 [ext_resource type="Shader" path="res://lute/note_mote.gdshader" id="20_drroq"]
 [ext_resource type="Script" path="res://lute/note_motes.gd" id="21_54ry8"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/strum.tres" id="grip_strum"]
+[ext_resource type="Resource" path="res://player/wizard/grips/neck.tres" id="grip_neck"]
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_aqqtc"]
 polyphony = 24
@@ -124,6 +126,7 @@ transform = Transform3D(0.6, 0, -0.8, -0.8, 0, -0.6, 0, 1, 0, -0.012, 0.15, 0.06
 [node name="Own" type="Node3D" parent="Hand/RightHand"]
 transform = Transform3D(-0.0335, -0.78746, -0.61542, 0.9904, -0.1087, 0.0852, -0.134, -0.60672, 0.78356, 0, -0.01, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_strum")
 side = 1
 index = Vector2(-0.087, 0.2582)
 middle = Vector2(-0.0743, 0.261)
@@ -156,6 +159,7 @@ play = 0.1
 [node name="Own" type="Node3D" parent="Hand/LeftHand"]
 transform = Transform3D(-0.9705, 0.148, -0.1902, -0.1647, -0.9835, 0.0751, -0.176, 0.1042, 0.9789, 0.016, 0.04, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_neck")
 side = 0
 index = Vector2(0.5135, 0.9203)
 middle = Vector2(0.5692, 0.9687)

@@ -253,6 +253,12 @@ func t_grips() -> void:
 		ok(a.length() < .035 and b.length() < .035, "%s: index %.0f and thumb %.0f mm from its middle" % [q[0], a.length()*1000, b.length()*1000]); ok(rad_to_deg(absf(a.angle_to(b))) > 50 and absf(i.z-t.z) < .052, "%s: between thumb and index finger, %.0f degrees and %.0f mm apart" % [q[0], rad_to_deg(absf(a.angle_to(b))), absf(i.z-t.z)*1000])
 	var mug: Node3D = main.find_child("TankardHome", true, false).item; var f: Vector3 = tip.call(mug, "Middle_Distal"); var th: Vector3 = tip.call(mug, "Thumb_Distal")
 	ok(f.x > .05 and f.x < .11 and f.y > .04 and f.y < .15, "tankard: the fingers are through the handle %s" % f); ok(th.y > f.y + .02 and th.x < .14, "tankard: the thumb lies on the handle %s" % th)
+	# everything held before the eyes has the whole hand, and none of its bones went astray
+	var whole := 0
+	for arm in get_nodes_in_group("own_arms").filter(func(q): return "forearm" in q):
+		if arm.name == "Below": continue
+		ok(arm.grip != null and arm.grip.closed.size() == arm.DIGITS.size()*4 and arm.grip.place.is_finite(), "%s has a whole hand" % arm.get_parent().get_parent().name); whole += 1
+	ok(whole >= 13, "%d of them" % whole)
 	var d = main.get_node("DebugMenu"); var P: Control = d.get_node("%Panel"); var S: ScrollContainer = d.get_node("%Scroll"); var old := root.content_scale_size
 	for size in [Vector2i(1920,1080), Vector2i(1200,675), Vector2i(1000,560)]:
 		root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS; root.size = size; root.content_scale_size = size; d.set_open(true); await secs(.2); var view: Rect2 = d.get_viewport().get_visible_rect()

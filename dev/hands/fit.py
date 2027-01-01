@@ -31,8 +31,22 @@ G = dict(
     joint=dict(at=(0, 0, -.0030), clear=.014, B=F5.stick((-.55, -.80, -.25))[0], hold=[-.052, .030, -.088], x0=[1.8, .75, .6, .5, 1.8], paths=[PINCH, REST, REST, REST, PINCH], want=(1.5, 0, 0, 0, 1.5, 0), pinch=0, spin=([0, 0, 1], 1.6), alike=.3, place=.014, turn=.35),
     # as one holds a wand: thumb and index finger pinch it below the bead, the thumb lying along it, three fingers curl around the handle
     wand=dict(at=(0, 0, .057), B=F5.rot([0, 0, 1], .45)@F5.stick((-.05, math.sin(.70), -math.cos(.70)))[0], hold=[-.032, -.004, -.064], x0=[1.3, 5.35, 5.4, 5.6, .3], up=.35, paths=[['Pistol', 'Pinch Tight', 'Hold', 'Grip'], WRAP, WRAP, WRAP, ['Pinch Flat', 'Hold', 'Grip']], want=(1.6, 1.5, 1.5, 1.4, 1.6, 1.0), pinch=.002, around=([0, 0, 1], (1, 2, 3), .004), alike=10, place=.016, turn=.13, poses=[tilted(34, 26, .19, -.245, -.43, .054), tilted(24, 21, .15, -.215, -.53, .054)]))
+B_ = F5.basis; FLAT = ['Straight', 'Cup', 'Grip Shaft', 'Grip 1']; BOOK = np.array(F5.BOOK, float).ravel().tolist()
+def tumbler(g): return np.maximum(np.hypot(g[:, 0], g[:, 2])-(.0305+.0085*np.clip(g[:, 1]/.118, 0, 1)**1.4), np.maximum(g[:, 1]-.119, -g[:, 1]))
+G.update(
+    # two fingers through the small handle, the thumb on its shoulder, the other two curled below
+    teacup=dict(at=(.1015, .056, 0), B=F5.rot([0, 1, 0], .55), hold=[-.028, .012, -.072], x0=[5.6, 5.6, 5.8, 5.8, 4.4], up=.4, paths=[WRAP]*5, want=(1.4, 1.4, .3, 0, 1, .8), around=([0, 1, 0], (0, 1), .005), thumb_at=(.094, .104, .002), alike=10, place=.016, turn=.5),
+    glass=dict(shape=dict(parts=['none'], full=tumbler), at=(0, .058, 0), B=B_([.95, 0, .32], [0, 1, 0]), hold=[-.058, .012, -.058], x0=[3.1, 3.1, 3.1, 3.1, 2.2], paths=[WRAP]*5, want=(1, 1, 1, .8, 1, .6), spin=([0, 1, 0], .9), place=.010, turn=.3),
+    can=dict(at=(0, .118, .139), B=B_([1, 0, .1], [0, 1, -.15]), hold=[-.030, .002, -.072], x0=[5.5, 5.5, 5.5, 5.5, 5.0], up=.2, paths=[WRAP]*5, want=(1.4, 1.4, 1.4, 1.4, 1.2, 1.4), around=([0, 1, -.1], (0, 1, 2, 3), .006), alike=30, place=.014, turn=.6),
+    rod=dict(parts=['Rod'], at=(0, .215, 0), B=B_([.95, 0, .30], [-.15, .9, .40]), hold=[-.034, .002, -.072], x0=[5.3, 5.3, 5.3, 5.3, 4.8], up=.3, paths=[WRAP]*5, want=(1.4, 1.4, 1.4, 1.4, 1.2, 1.4), around=([0, 1, 0], (0, 1, 2, 3), .005), alike=30, spin=([0, 1, 0], 1.4), place=.014, turn=.5),
+    # a leaf: thumb before it, four flat fingers behind
+    letter=dict(shape=dict(parts=['none'], paper='Sheet'), at=(.086, -.070, 0), B=B_([.55, .10, -.80], np.cross(F5.unit([.35, -.92, .15]), F5.unit([.55, .10, -.80]))), hold=[-.040, .014, -.098], x0=[1.3, 1.3, 1.3, 1.3, 1.6], up=.1, paths=[FLAT]*5, want=(1, 1, 1, .7, 1.2, 0), clamp=(None, .082, 9), alike=30, place=.025, turn=.5),
+    book=dict(shape=dict(parts=['none'], boxes=[(A(.09, 0, -.0115), A(.099, .134, .0145))]), at=(.184, -.080, -.012), B=B_([.62, .30, -.72], np.cross(F5.unit([.62, -.72, .24]), F5.unit([.62, .30, -.72]))), hold=[-.040, .012, -.080], x0=[1.1, 1.1, 1.1, 1.1, 1.2], up=.1, paths=[FLAT]*5, want=(1, 1, 1, .7, 1.2, .2), clamp=(0, .172, .150), alike=30, place=.025, turn=.45, poses=[BOOK]),
+    # the left hand, worked out as a right one in the mirror: thumb behind the neck, fingertips down on the strings
+    neck=dict(thing='lute', flip=-1, at=(0, .66, .020), B=B_([-.35, 0, -.94], [0, 1, 0]), hold=[-.050, 0, -.072], x0=[3.8, 3.8, 3.8, 3.8, 3.0], up=.3, paths=[WRAP]*5, want=(1.2, 1.2, 1.2, 1, 1, .2), fret=(.045, -.010, .030), alike=12, place=.030, turn=.8),
+    strum=dict(thing='lute', at=(-.012, .15, .056), B=B_([0, 0, 1], [.5, .85, 0]), hold=[-.050, .010, -.140], x0=[.9, .9, .9, .9, .8], up=.1, paths=[['Rounded', 'Grip 4', 'Grip 3', 'Grip 2']]*5, want=(.8, .8, .5, 0, .6, 0), spin=([0, 0, 1], .5), alike=10, place=.030, turn=.5))
 def solve(name, seconds, seed):
-    g = G[name]; at = A(*g['at']); sdf = F5.Shape(name, g['at'], g.get('parts')); rng = np.random.default_rng(seed); E = [np.array(p).reshape(3, 4) for p in g.get('poses') or F5.ALL[name].get('poses', [])]; x0 = np.concatenate([g['x0'], g['hold'], [0, 0, 0], [g.get('up', 0)]]).astype(float); sc = A(*[.5]*5, *[.005]*3, *[.12]*3, .12); top = [len(p)-1 for p in g['paths']]
+    g = G[name]; at = A(*g['at']); thing = g.get('thing', name); flip = g.get('flip', 1); sdf = F5.Shape(thing, g['at'], flip=flip, **(g.get('shape') or dict(parts=g.get('parts')))); mirror = np.diag([flip, 1, 1]); rng = np.random.default_rng(seed); E = [mirror@np.array(p, float).reshape(3, 4)@np.diag([flip, 1, 1, 1]) for p in g.get('poses') or F5.ALL[thing].get('poses', [])]; leaf = (g['clamp'][0] if g['clamp'][0] is not None else sdf.height(g['clamp'][1], g['at'][1])) if 'clamp' in g else 0; x0 = np.concatenate([g['x0'], g['hold'], [0, 0, 0], [g.get('up', 0)]]).astype(float); sc = A(*[.5]*5, *[.005]*3, *[.12]*3, .12); top = [len(p)-1 for p in g['paths']]
     def f(x, out=False):
         P0 = Z.pose(small, matrices(quats(g, x))); R = g['B']@F5.rv(x[8:11]); P = (P0-x[5:8])@R.T*SIZE+at; d = sdf(P); e = (np.minimum(d+.0012, 0)**2).sum()*90+np.minimum(d+.0022, 0).min()**2*500; t = []
         for q, w in zip(PAD, g['want']): n = np.sort(d[q]); k = max(len(n)//4, 2); t.append(n[0]); e += w*(np.maximum(n[:k], 0).mean()**2*16+max(n[0], 0)**2*40)
@@ -41,6 +55,12 @@ def solve(name, seconds, seed):
         if 'around' in g:          # the fingertips come back around it, toward the heel of the hand, and do not just reach past
             ax = A(*g['around'][0])
             for k in g['around'][1]: T = P[TIP[k]].mean(0)-at; T = R.T@(T-ax*(T@ax)); e += 2.5*max(g['around'][2]-T[2], 0)**2
+        if 'clamp' in g:          # thumb flat before it, all fingers flat behind it, none further in than they should be
+            q = P[PAD[4]]; e += 3*max(leaf+.004-q[:, 2].mean(), 0)**2+2*max(q[:, 0].mean()-g['clamp'][1], 0)**2
+            for k in range(4): q = P[PAD[k]]; e += 3*max(q[:, 2].max()-leaf+.002, 0)**2+.8*np.ptp(q[:, 2])**2+2*max(q[:, 0].mean()-g['clamp'][2], 0)**2
+        if 'fret' in g:
+            z_, x_, back = g['fret']; e += 6*max(P[TIP[4]].mean(0)[2]-back, 0)**2
+            for k in range(4): q = P[PAD[k]]; q = q[np.argsort(d[PAD[k]])[:8]].mean(0); e += 3*max(z_-q[2], 0)**2+2*max(abs(q[0]-x_)-.012, 0)**2
         if 'thumb_at' in g: e += 2.5*max(np.linalg.norm(P[TIP[4]].mean(0)-g['thumb_at'])-.008, 0)**2
         for k in (1, 2, 3) if 'clear' in g else (): e += .3*max(g['clear']-d[W0[:, DIG[Z.FN[k]][1:]].sum(1) > .5].min(), 0)**2*40          # it burns down to there
         c = x[:4] if g['paths'][0] is g['paths'][1] else x[1:4]; e += g.get('alike', 4)*6e-6*(np.diff(c)**2).sum()+3e-5*(((x-x0)/A(*[2]*5, *[g['place']]*3, *[g['turn']]*3, .6))**2).sum()+1e-3*(max(-x[11], 0)**2+max(x[11]-1, 0)**2)+1e-3*sum(max(-x[k], 0)**2+max(x[k]-top[k], 0)**2 for k in range(5)); b = []

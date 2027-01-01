@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/catch_land.wav" id="17_8dx7s"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/catch_thrown.wav" id="18_j2wqa"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/rod.tres" id="grip_rod"]
 
 [sub_resource type="ShaderMaterial" id="rod_0"]
 render_priority = 0
@@ -151,6 +152,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, 0)
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.8966, -0.3752, -0.2352, 0.0727, 0.6485, -0.7577, 0.4369, 0.6623, 0.6087, 0, 0, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_rod")
 side = 1
 index = Vector2(0.7853, 0.9117)
 middle = Vector2(0.9243, 0.8744)

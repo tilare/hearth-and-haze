@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://items/watering_can.gd" id="1_v5dku"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/water_pour.wav" id="8_i58ro"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
+[ext_resource type="Resource" path="res://player/wizard/grips/can.tres" id="grip_can"]
 
 [sub_resource type="Gradient" id="Gradient_enw42"]
 colors = PackedColorArray(0.62, 0.82, 1, 0.85, 0.7, 0.88, 1, 0.5)
@@ -49,7 +50,7 @@ script = ExtResource("1_v5dku")
 hint = "[{use_item}]  Hold to pour        [{put_away}]  Put away"
 rest_position = Vector3(0.27, -0.36, -0.52)
 rest_degrees = Vector3(6, 10, 0)
-mouth_position = Vector3(0.15, -0.28, -0.56)
+mouth_position = Vector3(0.14, -0.3, -0.44)
 mouth_degrees = Vector3(-31, 14, 0)
 raise_seconds = 0.4
 
@@ -62,6 +63,7 @@ transform = Transform3D(0.9975641, -0.06975647, 0, 0.06937434, 0.99209934, 0.104
 [node name="Own" type="Node3D" parent="Hand"]
 transform = Transform3D(0.98476, 0.16141, 0.064564, -0.046477, 0.60234, -0.79696, -0.16748, 0.78177, 0.60066, -0.0036032, 0.0058145, 0.0046053)
 script = ExtResource("own59")
+grip = ExtResource("grip_can")
 side = 1
 index = Vector2(1.0847, 0.9588)
 middle = Vector2(1.284, 1.0441)
