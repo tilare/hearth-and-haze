@@ -22,6 +22,10 @@ func skin134(a) -> void:
 	arm.arrange(); var c := Camera3D.new(); root.add_child(c); c.cull_mask = cam.cull_mask; c.near = .01; c.make_current(); var k := 0
 	for v in [[V(.9,.25,0), V(0,0,-.055), 15], [V(-.9,.25,0), V(0,0,-.055), 15], [V(.45,.8,-.1), V(0,.01,-.055), 15], [V(.6,.35,-.5), V(0,.005,-.10), 8]]:
 		arm.global_basis = cam.global_basis * Basis(V(1,0,0), PI/2); var t: Vector3 = arm.global_transform * v[1]; c.global_position = t + cam.global_basis * Basis(V(1,0,0), PI/2) * v[0] * .6; c.look_at(t, cam.global_basis.y if k != 3 else cam.global_basis.y); c.fov = v[2]*1.6; await secs(.15); await snap("skin_%d" % k); k += 1
+	# the bare arm: outside, inside, thumb side, and the inside of the wrist close up
+	arm._model.find_children("Sleeve_*","MeshInstance3D",true,false).map(func(m): m.hide())
+	for v in [[V(1,.15,0), V(0,0,.07), 24], [V(-1,.15,0), V(0,0,.07), 24], [V(.1,1,0), V(0,0,.07), 24], [V(-1,.1,0), V(0,0,.03), 10], [V(-.9,-.45,-.2), V(0,0,-.05), 14]]:
+		arm.global_basis = cam.global_basis * Basis(V(1,0,0), PI/2); var t: Vector3 = arm.global_transform * v[1]; c.global_position = t + cam.global_basis * Basis(V(1,0,0), PI/2) * v[0] * .6; c.look_at(t, cam.global_basis.y); c.fov = v[2]*1.6; await secs(.15); await snap("skin_%d" % k); k += 1
 # trips134: the hand with the pipe as a toad's, and as the night of Star Tincture
 func trips134(_a) -> void:
 	await own59(["LongPipe"]); var m: ShaderMaterial = WizardFigure.own_cloth(); var cam: Camera3D = pl.get_node("Head/Camera"); cam.make_current(); m.set_shader_parameter("toad", 1.0); pl.get_node("Reflection").set_process(false); await secs(.05); m.set_shader_parameter("toad", 1.0); await process_frame; await snap("trip_toad")
