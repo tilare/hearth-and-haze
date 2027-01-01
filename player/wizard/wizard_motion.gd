@@ -20,10 +20,17 @@ const ON_THE_WAY: Array[StringName] = [&"wave", &"nod", &"no", &"shrug", &"point
 const CLAPS: float = 3.8
 ## Where the palms are and where the fingers point when they meet, left and right, fitted on the mesh
 ## (meet68 in dev/shot68.gd measures it); how far each goes away from there; the curl that makes fingers flat.
-const CLAP_AT: Array[Vector3] = [Vector3(-0.052, 1.150, 0.330), Vector3(0.052, 1.170, 0.350)]
+const CLAP_AT: Array[Vector3] = [Vector3(-0.046, 1.150, 0.330), Vector3(0.046, 1.170, 0.350)]
 const CLAP_FINGERS: Array[Vector3] = [Vector3(0.045, 0.72, 0.69), Vector3(-0.045, 0.88, 0.47)]
 const CLAP_AWAY: Array[Vector3] = [Vector3(0.085, -0.012, 0.0), Vector3(-0.125, 0.012, 0.0)]
 const FLAT_HAND: Vector2 = Vector2(-0.39, -0.25)
+## From an open hand (amount 0) to a fist (1), left and right. Curls are turned into that amount: what they begin
+## at and how many make a fist, for fingers and thumb.
+const FREE: Array[HandGrip] = [preload("res://player/wizard/grips/free_l.tres"), preload("res://player/wizard/grips/free_r.tres")]
+const OPEN_AT: float = -0.15
+const FIST: Vector2 = Vector2(1.5, 0.95)
+## From the wrist to the middle of the palm, along the fingers and out of it.
+const PALM: Vector2 = Vector2(0.058, 0.020)
 ## Where the free hand pats the thigh.
 const PAT_AT: Vector3 = Vector3(0.205, 0.845, 0.06)
 ## Share of a clap for which the palms stay together.
@@ -191,9 +198,9 @@ var _swaps: bool = false
 var _trunk: PackedInt32Array
 var _legs: Array[PackedInt32Array] = []
 var _arms: Array[PackedInt32Array] = []
+## The bones of each hand, and which of WizardOwnArm.DIGITS each of them is.
 var _fingers: Array[PackedInt32Array] = []
-var _finger_axis: Array[Vector3] = []
-var _thumb_axis: Array[Vector3] = []
+var _digits: PackedInt32Array = []
 var _palms: Array[Vector3] = []
 ## From the directions of WizardOwnArm to those of the skeleton, for a hand at rest.
 var _hand_frames: Array[Quaternion] = []
@@ -213,14 +220,17 @@ func _ready() -> void:
 	_trunk = [bones.id("hips"), bones.id("spine"), bones.id("chest"), bones.id("neck"), bones.id("head")]
 	for bone: String in ["jaw", "lip_up", "lip_low", "hat"]:
 		_part[bone] = bones.id(bone)
+	for bone: int in WizardOwnArm.DIGITS.size():
+		# The last bone of a digit moves nothing, and he has none.
+		if not WizardOwnArm.DIGITS[bone].ends_with("_Tip"):
+			_digits.append(bone)
 	for side: int in 2:
 		var end: String = ".l" if side == LEFT else ".r"
 		_legs.append(PackedInt32Array([bones.id("upperleg" + end), bones.id("lowerleg" + end), bones.id("foot" + end), bones.id("toes" + end)]))
 		_arms.append(PackedInt32Array([bones.id("shoulder" + end), bones.id("upperarm" + end), bones.id("lowerarm" + end), bones.id("wrist" + end), bones.id("hand" + end)]))
 		var digits: PackedInt32Array = []
-		for digit: String in ["index", "middle", "ring", "thumb"]:
-			for j: int in 3:
-				digits.append(bones.id("%s_%d%s" % [digit, j, end]))
+		for bone: int in _digits:
+			digits.append(bones.id(WizardOwnArm.DIGITS[bone] + end))
 		_fingers.append(digits)
 		for bone: String in ["eye", "lid_up", "lid_low", "brow", "brow_out", "corner", "stache", "ear"]:
 			_part[bone + end] = bones.id(bone + end)
@@ -228,8 +238,6 @@ func _ready() -> void:
 		var palm: Vector3 = Vector3(-1.0 if side == LEFT else 1.0, 0.0, 0.0)
 		palm = (palm - along * palm.dot(along)).normalized()
 		_palms.append(palm)
-		_finger_axis.append(along.cross(palm))
-		_thumb_axis.append(along * (1.0 if side == LEFT else -1.0))
 		var ahead: Vector3 = (Vector3.BACK - along * along.z).normalized()
 		_hand_frames.append(Basis(ahead.cross(-along), ahead, -along).get_rotation_quaternion())
 	drape = WizardDrape.new(bones)
@@ -750,7 +758,7 @@ func _reach_for(reach: Reach, side: int, out: float, hand: Quaternion) -> Quater
 	palm = (palm - fingers * palm.dot(fingers)).normalized()
 	var place: Vector3 = bones.carried(reach.bone, reach.place)
 	# The palm goes there, not the wrist.
-	var wrist: Vector3 = place - fingers * 0.085 - palm * 0.022
+	var wrist: Vector3 = place - fingers * PALM.x - palm * PALM.y
 	var pole: Vector3 = reach.elbow if reach.elbow != Vector3.ZERO else Vector3(out * 0.7, -0.75, -0.35)
 	_two_bones(arm[1], arm[2], arm[4], wrist, bones.turned[_trunk[CHEST]] * pole, Vector3(out * 0.35, 0.0, -1.0), weight)
 	return hand.slerp(WizardBones.between(_finger_rest(side), _palms[side], fingers, palm), weight)
@@ -796,7 +804,6 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 	var arm: PackedInt32Array = _arms[side]
 	var out: float = 1.0 if side == LEFT else -1.0
 	var held_by: Basis = grip_at[side].basis.orthonormalized()
-	var about: Vector3 = how.axis.normalized()
 	var shoulder: Vector3 = bones.at[arm[1]]
 	var upper: float = (bones.rest[arm[2]] - bones.rest[arm[1]]).length()
 	var lower: float = (bones.rest[arm[4]] - bones.rest[arm[2]]).length()
@@ -806,9 +813,10 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 	var best: Vector2 = Vector2.ZERO
 	var least: float = INF
 	for i: int in 9:
-		var swivel: float = how.play * (i - 4) / 4.0
-		var turn: Basis = held_by * Basis(about, swivel)
-		var wrist: Vector3 = grip_at[side].origin + turn * (WizardOwnArm.WRIST - how.held_at())
+		var swivel: float = how.grip.play * (i - 4) / 4.0
+		var at: Transform3D = how.grown(swivel)
+		var turn: Basis = held_by * at.basis
+		var wrist: Vector3 = grip_at[side].origin + held_by * (at * WizardOwnArm.WRIST)
 		var way: Vector3 = wrist - shoulder
 		var far: float = clampf(way.length(), 0.05, (upper + lower) * 0.999)
 		var line: Vector3 = way.normalized()
@@ -830,8 +838,9 @@ func _grasp(side: int, weight: float, delta: float) -> Quaternion:
 				least = cost
 				best = Vector2(swivel, raised)
 	_swivel[side] = best if fresh else _swivel[side].lerp(best, _ease(9.0, delta))
-	var final: Basis = held_by * Basis(about, _swivel[side].x)
-	var goal: Vector3 = grip_at[side].origin + final * (WizardOwnArm.WRIST - how.held_at())
+	var hand: Transform3D = how.grown(_swivel[side].x)
+	var final: Basis = held_by * hand.basis
+	var goal: Vector3 = grip_at[side].origin + held_by * (hand * WizardOwnArm.WRIST)
 	var to: Vector3 = (goal - shoulder).normalized()
 	_two_bones(arm[1], arm[2], arm[4], goal, Quaternion(to, out * _swivel[side].y) * pole.slide(to).normalized(), Vector3(out * 0.35, 0.0, -1.0), weight)
 	strain[side] = (final * Vector3.BACK).angle_to(bones.at[arm[2]] - goal)
@@ -868,19 +877,21 @@ func _rest_hand(side: int, out: float, rests: float) -> void:
 
 
 func _curl_hand(side: int, curl: Vector2, holds: float) -> void:
-	var turns: Array[Quaternion] = []
-	if holds > 0.0:
-		turns = _last_grip[side].finger_turns(1.0)
-	for i: int in 12:
-		var thumb: bool = i >= 9
-		var by: float = curl.y if thumb else curl.x * (1.0 + 0.12 * (i / 3))
-		if i < 3:
-			by *= 1.0 - _points[side]
-		var turn: Quaternion = Quaternion(_thumb_axis[side] if thumb else _finger_axis[side], by)
+	var frame: Quaternion = _hand_frames[side]
+	var back: Quaternion = frame.inverse()
+	for i: int in _digits.size():
+		var bone: int = _digits[i]
+		var digit: int = bone / WizardOwnArm.PER_DIGIT
+		var turn: Quaternion = Quaternion.IDENTITY
+		if holds < 1.0:
+			var is_thumb: bool = digit == 4
+			var by: float = (curl.y - OPEN_AT) / FIST.y if is_thumb else (curl.x * (1.0 + 0.08 * digit) - OPEN_AT) / FIST.x
+			if digit == 0:
+				by *= 1.0 - _points[side]
+			turn = FREE[side].turn(bone, clampf(by, 0.0, 1.0))
 		if holds > 0.0:
-			var frame: Quaternion = _hand_frames[side]
-			turn = turn.slerp(frame * turns[i] * frame.inverse(), holds)
-		bones.bend(_fingers[side][i], turn)
+			turn = turn.slerp(_last_grip[side].grip.turn(bone, 1.0), holds)
+		bones.bend(_fingers[side][i], frame * turn * back)
 
 
 # ---- gestures

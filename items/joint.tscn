@@ -111,14 +111,6 @@ transform = Transform3D(0.0739, -0.9283, -0.3645, 0.2612, 0.3707, -0.8913, 0.962
 script = ExtResource("own59")
 grip = ExtResource("grip_hand")
 side = 1
-index = Vector2(0.6419, 1.0201)
-middle = Vector2(0.5316, 0.7851)
-ring = Vector2(0.4091, 0.6911)
-thumb = Vector3(0.3451, -0.2994, 0.0717)
-hold = Vector3(-0.0564, 0.0491, -0.0926)
-close = 0.0455
-axis = Vector3(0.9625, -0.0293, 0.2698)
-play = 1.6
 
 [node name="DrawSound" type="AudioStreamPlayer3D" parent="." unique_id=542602742]
 unique_name_in_owner = true

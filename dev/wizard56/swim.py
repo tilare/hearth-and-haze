@@ -46,12 +46,7 @@ def run():
     TAGS.pop()
     # ---- skin: neck and collarbones, arms as far as the hands of the body, legs with knees, feet with toes
     TAGS.append('suit'); chest = join(.020, ell((0, .000, .800), (.060, .040, .045)), chain([(0, .004, .82), (0, .002, .90)], [.040, .032], 6), *[chain(P, [.012, .010], 4) for P in both((.012, -.030, .838), (.060, -.012, .826))]); solid(chest, (-.08, -.06, .76), (.08, .06, .90), .0034, 'skin'); TAGS.pop()
-    TAGS.append('barearm')
-    # one skin from the sleeve into the heel of the hand: it lies over the stump of the arm that belongs to the hand and
-    # dives into the palm at a flat angle, so no edge shows
-    d = unit(WR_-EL_); f = join(.010, chain([SH_, (SH_+EL_)/2, EL_, (EL_+WR_)/2, WR_-d*.012, WR_+d*.012, WR_+d*.034], [.0175, .0168, .0150, .0162, .0140, .0129, .0100], 24), ell(EL_+A(.001, .0055, -.003), (.0105, .0105, .0120)))
-    for s in (1, -1): solid(lambda p, s=s: f(p*A(s, 1, 1)), (min(s*.05, s*.175), -.13, .42), (max(s*.05, s*.175), .06, .82), .0028, 'skin')
-    TAGS.pop(); TAGS.append('bareleg')
+    TAGS.append('bareleg')          # the bare arms are made in whole.py, in one piece with the hands
     for s in (1, -1):
         leg_ = chain([(.0465, .000, .470), (.0480, -.006, .380), (.0490, -.012, .310), (.0492, -.014, .285), (.0495, -.008, .255), (.0505, .004, .205), (.0515, .008, .140), (.0520, .008, .085), (.0520, .010, .045)], [.0270, .0245, .0205, .0215, .0190, .0205, .0165, .0125, .0150], 30)
         a = .20; R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); w = lambda p: R@A(*p)+A(.052, 0, 0)

@@ -2,10 +2,13 @@
 # An artist's hand made into a wizard's (wizhand.py), one skin with the forearm, and a sleeve for every robe that bends at a real elbow.
 # In the file: fingers along -Z, thumb +Y, the palm of the right hand to -X, of the left one to +X. WizardOwnArm repeats WRIST, FORE and UPPER.
 import sys, os, math; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'wizard56')]
-import numpy as np, bpy, arms as OLD, wizhand as Z, skin as K
-from arms import kit, surface, lighter, shade, A, ss, curve, noise3, sleeve, surf, cord, mat, colors, SLEEVES, FOLDER, Vector
+import numpy as np, bpy, wizhand as Z, skin as K
+from whole import WRIST, FORE, UPPER, E
+from make import kit, surface, lighter, shade, A, ss, curve, noise3, sleeve, surf, cord, mat, colors, Vector, TOL, IDS, SKIN as BASE
+FOLDER = sys.argv[sys.argv.index('--')+1]; TOL['sleeve'] = .00045
+SLEEVES = dict(Panel=('deep', None), Coat=('robe', 'trim'), Walk=('robe', None), Night=('robe', 'trim'))
 from mathutils.bvhtree import BVHTree
-WRIST, FORE, UPPER = .016, .265, .300; E = WRIST+FORE; END = E+UPPER; CUFF = .056
+END = E+UPPER; CUFF = .056
 SLEEVE_KEEPS = .46   # of its triangles. The hand keeps all: it is never more than one or two that are drawn
 def hand_():
     h = Z.build(); V, W, F, paint = h['V'], h['W'], h['F'], h['paint']; cut = .004; keep = ~((V[F][:, :, 2] > cut).any(1)); F = F[keep]; UV = h['UV'][keep]; nf = h['nf'][keep]; used = np.zeros(len(V), bool); used[F.ravel()] = True; new = np.cumsum(used)-1; V, W, paint, F = V[used], W[used], paint[used], new[F]; S, C, L = h['S'][used], h['C'][used], h['L'][used]
@@ -36,7 +39,8 @@ def hand_():
             x = tree.ray_cast((V[i]+N[i]*.0011).tolist(), r[k].tolist(), .035)
             if x[0] is not None: hit += w[k]*(1-x[3]/.035)
         dark[i] = 1-hit/w.sum()
-    return h, V, N, T, paint*(.55+.45*dark[:, None]), W, K.place(UV), dict(S=S, C=C, L=L, nf=nf)
+    paint = paint*(.55+.45*dark[:, None]); np.savez_compressed(os.path.join(HERE, 'whole_arm.npz'), V=V.astype('f4'), N=N.astype('f4'), T=T.astype('i4'), UV=K.place(UV).astype('f4'), paint=paint.astype('f4'), W=W.astype('f4'))          # for the figure, dev/wizard56/whole.py
+    return h, V, N, T, paint, W, K.place(UV), dict(S=S, C=C, L=L, nf=nf)
 def save(folder, name, A):
     im = bpy.data.images.new(name, A.shape[1], A.shape[0], alpha=False); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(np.concatenate([A[::-1], np.ones(A.shape[:2]+(1,))], -1).astype('f4').ravel()); im.filepath_raw = os.path.join(folder, name); im.file_format = 'PNG'; im.save(); bpy.data.images.remove(im)
 def sleeve_of(m, cuff):
@@ -57,7 +61,7 @@ def thin(P, N, T, C, I, share):
     return (Q, M, D, mix(C), I[K[np.arange(len(Q)), B.argmax(1)]])
 def main_():
     for m in ('tongue', 'bone', 'glass', 'lip'): mat(m)
-    colors(); h, V, N, T, P, W, SKIN, attr = hand_(); assert np.isfinite(V).all() and np.isfinite(P).all(), 'invalid points'; parts = {}; kit.MADE.clear(); OLD.flesh(); old = surface(kit.MADE[0]); skin_id = int(np.bincount(old[4].astype(int)).argmax()); base = np.percentile(old[3], 92, axis=0); print('SKIN', skin_id, base)
+    colors(); h, V, N, T, P, W, SKIN, attr = hand_(); assert np.isfinite(V).all() and np.isfinite(P).all(), 'invalid points'; parts = {}; skin_id = IDS.index('skin'); base = BASE
     for n, (m, c) in SLEEVES.items(): kit.MADE.clear(); sleeve_of(m, c); parts['Sleeve_'+n] = list(kit.MADE)
     G = lighter({k: [surface(e) for e in v] for k, v in parts.items()}); [shade(v, []) for v in G.values()]; K.bake(h, V, SKIN, T, attr, FOLDER, save); out = {'Hand': (V, N, T, P*base, np.full(len(V), skin_id))}; G = {k: [thin(*q[:5], SLEEVE_KEEPS) for q in v] for k, v in G.items()}
     for k, v in G.items(): o = np.cumsum([0]+[len(q[0]) for q in v[:-1]]); out[k] = tuple(np.concatenate(x) for x in ([q[0] for q in v], [q[1] for q in v], [q[2]+j for q, j in zip(v, o)], [q[3] for q in v], [q[4] for q in v]))

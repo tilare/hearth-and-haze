@@ -27,7 +27,7 @@ uniform vec4 folded[12];
 uniform float lap = 0.0;
 /// Sitting with folded legs, the robe doubles back below itself behind the knees. How far that part is let into the floor.
 uniform float tucks = 0.0;
-/// The skin of the hands before the player's eyes, made by dev/hands/skin.py: slope (red, green) and roughness, and
+/// The skin of all hands and bare arms, made by dev/hands/skin.py: slope (red, green) and roughness, and
 /// what the color is multiplied by, 1 at .5. Only for what says with UV2.y that it has one.
 uniform sampler2D skin : hint_default_black, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D skin_tint : hint_default_black, filter_linear_mipmap_anisotropic, repeat_disable;

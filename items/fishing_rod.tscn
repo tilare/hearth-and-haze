@@ -154,14 +154,6 @@ transform = Transform3D(0.8966, -0.3752, -0.2352, 0.0727, 0.6485, -0.7577, 0.436
 script = ExtResource("own59")
 grip = ExtResource("grip_rod")
 side = 1
-index = Vector2(0.7853, 0.9117)
-middle = Vector2(0.9243, 0.8744)
-ring = Vector2(1.0743, 0.849)
-thumb = Vector3(0.5672, -0.4716, 0.1337)
-hold = Vector3(-0.0368, 0.0232, -0.0501)
-close = 0.1098
-axis = Vector3(0.0727, 0.6485, -0.7577)
-play = 1.4
 
 [node name="CastSound" type="AudioStreamPlayer3D" parent="." unique_id=1238003350]
 unique_name_in_owner = true

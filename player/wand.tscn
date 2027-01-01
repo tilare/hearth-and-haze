@@ -181,15 +181,6 @@ script = ExtResource("own59")
 grip = ExtResource("grip_hand")
 sleeve_back = 0.035
 side = 1
-index = Vector2(0.5508, 1.0234)
-middle = Vector2(0.9515, 0.9399)
-ring = Vector2(1.3071, 0.7611)
-thumb = Vector3(0.1303, -0.1187, -0.2)
-hold = Vector3(-0.0346, 0.0181, -0.0507)
-close = 0.1701
-axis = Vector3(-0.046, -0.4839, 0.8739)
-play = 0.15
-elbow = Vector3(0.32, -0.3, 0.04)
 
 [node name="Stick" type="MeshInstance3D" parent="Grip" unique_id=251844164]
 cast_shadow = 0

@@ -105,12 +105,4 @@ transform = Transform3D(0.9608, 0.2329, 0.1503, -0.1834, 0.9407, -0.2853, -0.207
 script = ExtResource("own59")
 grip = ExtResource("grip_teacup")
 side = 1
-index = Vector2(1.0376, 1.0648)
-middle = Vector2(0.9878, 1.1436)
-ring = Vector2(1.0151, 0.933)
-thumb = Vector3(0.363, -0.0469, 0.2633)
-hold = Vector3(-0.0317, 0.0049, -0.046)
-close = 0.1701
-axis = Vector3(-0.1834, 0.9407, -0.2853)
-play = 0.1
 

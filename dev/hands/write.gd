@@ -3,7 +3,8 @@ extends SceneTree
 # file: grip, scene, what the grip is measured from, the node of the arm, whether it is the mirror image: a left hand
 const THINGS := {"tankard":["tankard","res://items/tankard.tscn",".","Hand/Own",false],"joint":["joint","res://items/joint.tscn",".","Hand/Own",false],"pipe":["pipe","res://items/long_pipe.tscn",".","Hand/Own",false],"wand":["wand","res://player/wand.tscn","Grip","Grip/Own",false],"pet":["pet","res://props/petting_hand.tscn","Arm","Arm",false],
 	"teacup":["teacup","res://items/teacup.tscn",".","Hand/Own",false],"glass":["glass","res://items/bliss_glass.tscn",".","Hand/Own",false],"can":["can","res://items/watering_can.tscn",".","Hand/Own",false],"rod":["rod","res://items/fishing_rod.tscn",".","Hand/Own",false],"letter":["letter","res://items/letter.tscn",".","Hand/Own",false],
-	"book_r":["book","res://grimoire/grimoire.tscn","Book","Book/RightHalf/Hand/Own",false],"book_l":["book","res://grimoire/grimoire.tscn","Book","Book/LeftHalf/Hand/Own",true],"strum":["strum","res://items/lute.tscn",".","Hand/RightHand/Own",false],"neck":["neck","res://items/lute.tscn",".","Hand/LeftHand/Own",true]}
+	"book_r":["book","res://grimoire/grimoire.tscn","Book","Book/RightHalf/Hand/Own",false],"book_l":["book","res://grimoire/grimoire.tscn","Book","Book/LeftHalf/Hand/Own",true],"strum":["strum","res://items/lute.tscn",".","Hand/RightHand/Own",false],"neck":["neck","res://items/lute.tscn",".","Hand/LeftHand/Own",true],"below":["below","res://items/lute.tscn",".","Hand/LeftHand/Below",true],
+	"free_r":["free","",".",".",false],"free_l":["free","",".",".",true]}
 func _initialize() -> void:
 	var all: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dev/hands/grips.json"))
 	DirAccess.make_dir_recursive_absolute("res://player/wizard/grips")
@@ -11,7 +12,7 @@ func _initialize() -> void:
 		if all.has(THINGS[n][0]): write(n, THINGS[n], all[THINGS[n][0]])
 	quit()
 func write(n: String, w: Array, g: Dictionary) -> void:
-	var s: Node = load(w[1]).instantiate()
+	var s: Node = load(w[1]).instantiate() if w[1] else Node3D.new()
 	var top: Node3D = s.get_node(w[2]) if w[2] != "." else s
 	var own: Node3D = s.get_node(w[3])
 	var t := Transform3D.IDENTITY

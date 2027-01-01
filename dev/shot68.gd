@@ -43,7 +43,7 @@ func meet68(_a) -> void:
 	var of := {}
 	for i in skin.get_bind_count():
 		var nm: String = skin.get_bind_name(i); if nm == "": nm = sk.get_bone_name(skin.get_bind_bone(i))
-		for q in ["hand","index","middle","ring","thumb"]:
+		for q in ["hand","Index","Middle","Ring","Little","Thumb"]:
 			if nm.begins_with(q): of[i] = 0 if nm.ends_with(".l") else 1
 	for i in ar[Mesh.ARRAY_VERTEX].size():
 		for k in n:

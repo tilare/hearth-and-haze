@@ -842,13 +842,16 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `wine_hat.tres` | title: The wine hat; order: 24 |
 | `wool.tres` | title: Undyed wool; order: 39 |
 
-### `player/wizard/grips/` (14)
+### `player/wizard/grips/` (17)
 
 | File | Contents |
 |---|---|
+| `below.tres` | place: Transform3D(0.99983174, -0.01577262, 0.009064257, 0.017152, 0.98396724, -0.1771802, -0.0061255917, 0.17732775, 0.9841399, -0.06563051, -0.033768624, 0.07039796 |
 | `book_l.tres` | place: Transform3D(0.7971934, -0.3015976, -0.5230933, 0.1685408, 0.94302654, -0.2868652, 0.5797286, 0.14054704, 0.8025927, -0.023169026, -0.009183369, -0.0019014329 |
 | `book_r.tres` | place: Transform3D(0.7971934, 0.3015976, 0.5230933, -0.1685408, 0.94302654, -0.2868652, -0.5797286, 0.14054704, 0.8025927, 0.023169026, -0.009183369, -0.0019014329 |
 | `can.tres` | place: Transform3D(0.71240675, -0.35157695, -0.607369, 0.5274861, 0.8390595, 0.13304925, 0.4628238, -0.41510388, 0.783185, -0.005482735, 0.0052470863, 0.04141189 |
+| `free_l.tres` |  |
+| `free_r.tres` |  |
 | `glass.tres` | place: Transform3D(0.9966213, -0.07774557, -0.026737362, 0.07558255, 0.99427474, -0.07508986, 0.032446086, 0.07284866, 0.9968089, 0.049837545, -0.007826742, 0.041892894 |
 | `joint.tres` | place: Transform3D(0.9927114, 0.09561747, 0.07265949, -0.10150213, 0.99145526, 0.08176284, -0.06415415, -0.08859222, 0.99396175, 0.06321308, -0.03519422, 0.06796226 |
 | `letter.tres` | place: Transform3D(0.9384345, 0.10699041, 0.32843527, -0.16656241, 0.9731707, 0.15873656, -0.30265418, -0.20361492, 0.93103814, 0.055569693, -0.013670992, 0.04851763 |
@@ -1644,13 +1647,13 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `figure: WizardFigure`
 - Methods: `act(what: StringName) -> void`, `advance(delta: float) -> void`, `surface(ahead: float) -> float`, `chest_frame(middle: Vector3) -> Transform3D`, `seated() -> float`, `chest() -> int`, `lips() -> Transform3D`, `settle_grips(delta: float) -> void`, `apart(seconds: float) -> float`
 - State: `velocity: Vector3`, `on_floor: bool`, `crouch: float`, `look: Vector2`, `glance: Vector2`, `posture: Posture`, `seat_height: float`, `outline: PackedFloat32Array`, `outline_begins: float`, `restless: bool`, `tired: float`, `cheer: float`, `anger: float`, `surprise: float`, `tipsy: float`, `talk: float`, `dance: StringName`, `music: Callable`, `hugs_mantle: bool`, `spin: float`, `held: WizardHeld`, `grip: Array[WizardOwnArm]`, `grip_at: Array[Transform3D]`, `purse: float`, `fresh: bool`, `bones: WizardBones`, `drape: WizardDrape`, `gesture: StringName`, `strain: PackedFloat32Array`, `short: PackedFloat32Array`, `hands: Array[Reach]`, `feet: Array[Foot]`, `surprise_left: float`
-- Tuning: `CLAPS = 3.8`, `FLAT_HAND = Vector2(-0.39, -0.25)`, `CLAP_HOLDS = 0.12`, `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
+- Tuning: `CLAPS = 3.8`, `FLAT_HAND = Vector2(-0.39, -0.25)`, `OPEN_AT = -0.15`, `FIST = Vector2(1.5, 0.95)`, `PALM = Vector2(0.058, 0.020)`, `CLAP_HOLDS = 0.12`, `IDLE_GAP = Vector2(9.0, 22.0)`, `STEP_ABOVE = 0.12`, `CYCLE = Vector2(0.92, 0.56)`, `DOWN = Vector2(0.62, 0.40)`, `FASTEST = 4.2`, `FEET_APART = 0.074`, `TOES_OUT = 0.16`, `SMALL_STEP_SECONDS = 0.26`, `DEEPEST = 0.045`, `CROUCHED = 0.34`, `HIPS_ABOVE = 0.06`, `BEARD_ROOM = Vector2(0.18, 0.27)`, `BLINK_SECONDS = 0.17`, `SHUT = Vector2(0.73, -0.56)`
 
-**`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/wizard56/arms.py, the grips worked out by dev/fit59.py and written into the scenes by dev/arms59.py, always for a right hand: a left one is its mirror image. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can.
-- Exports: `side: Which = Which.RIGHT`, `index: Vector2 = Vector2(0.2, 0.1)`, `middle: Vector2 = Vector2(0.2, 0.1)`, `ring: Vector2 = Vector2(0.2, 0.1)`, `thumb: Vector3 = Vector3.ZERO`, `close: float = 0.0`, `hold: Vector3 = Vector3(-0.03, 0.0, -0.075)`, `size: float = 0.78`, `grip: HandGrip`, `sleeve_back: float = 0.0`, `follows: bool = true`, `axis: Vector3 = Vector3.UP`, `play: float = 0.0`, `elbow: Vector3 = Vector3(0.33, -0.50, 0.0)`
-- Methods: `dress() -> void`, `reach_from(eyes: Transform3D, leans: float, share: float = 1.0) -> void`, `arrange() -> void`, `closed() -> float`, `held_at() -> Vector3`, `finger_turns(amount: float) -> Array[Quaternion]`, `is_reaching() -> bool`, `wrist() -> Vector3`, `strain() -> float`
-- State: `forearm: Vector3`, `stretch: float`
-- Tuning: `PER_DIGIT = 5`, `AFTER_ANOTHER = 0.08`, `FOREARM = 0.265`, `UPPER_ARM = 0.300`, `LEANS_IN = 0.27`, `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `LAST_JOINT = 0.75`, `ARM_LENGTH = 0.476`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `MOST_STRETCH = 0.45`, `REACHING_STRETCH = 0.18`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
+**`wizard_own_arm.gd`** WizardOwnArm < Node3D: One of the slim wizard's arms as the player sees it. The origin is the middle of whatever is held; the fingers start out along -Z, the thumb is +Y, and the palm of a right hand faces -X. The models are made by dev/hands/arm.py, the grips worked out by dev/hands/fit.py. Held before a camera, the forearm always comes from an elbow beside the body, and the hand turns around what it holds as far as the grip allows, so that the wrist stays as straight as it can. The whole wizard (WizardMotion) takes hold of things with the same grips.
+- Exports: `side: Which = Which.RIGHT`, `size: float = 0.78`, `grip: HandGrip`, `sleeve_back: float = 0.0`, `follows: bool = true`
+- Methods: `dress() -> void`, `reach_from(eyes: Transform3D, leans: float, share: float = 1.0) -> void`, `arrange() -> void`, `closed() -> float`, `is_reaching() -> bool`, `wrist() -> Vector3`, `strain() -> float`, `grown(swivel: float) -> Transform3D`
+- State: `forearm: Vector3`
+- Tuning: `PER_DIGIT = 5`, `AFTER_ANOTHER = 0.08`, `FOREARM = 0.265`, `UPPER_ARM = 0.300`, `LEANS_IN = 0.27`, `LAYERS = 64`, `NIGHT_LIGHT = 0.45`, `MOST_BEND = 0.75`, `TURN_RATE = 14.0`, `OPEN_FROM = 0.35`, `OPEN_FIST = 0.25`
 
 **`wizard_seats.gd`** WizardSeats: Puts the slim wizard onto the seats of the tower as they really are: where the cushion ends, what is behind the back, how a hammock sags. The table is measured by dev/seats58.gd; run it after changing a seat.
 - Methods: `outline_of(seat: Seat) -> Array`, `height(outline: Array, ahead: float) -> float`, `floor_before(seat: Seat, size: float) -> float`, `place(seat: Seat, figure: Node3D, motion: WizardMotion, floor_y: float) -> void`, `where(seat: Seat, motion: WizardMotion, floor_y: float, size: float = 1.0, lost: bool = false) -> Transform3D`
@@ -2686,4 +2689,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-289 scripts, 170 scenes, 177 shaders, 116 interactables, 383 data files.
+289 scripts, 170 scenes, 177 shaders, 116 interactables, 386 data files.

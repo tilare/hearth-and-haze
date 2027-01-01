@@ -4,7 +4,6 @@ from mathutils import Vector
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'props36')); sys.dont_write_bytecode = True
 from sdf import ell, cap, chain, join, smin, cut, mirror, skin, noise3
 TAU = math.tau
-LONG_ = .97          # how long the fingers of both his and the player's own hands are
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def A(*a): return np.array(a, float)
 def ss(a, b, x): t = np.clip((np.asarray(x, float)-a)/(b-a), 0, 1); return t*t*(3-2*t)
@@ -109,16 +108,3 @@ def lock(path, w, mat_='hair', flat=.55, up=(0, 1, 0), seed=0, grooves=3, root=.
     rf = lambda t: w*(root+(1-root)*ss(0, .3, t))*(1-t**2.6)**.8
     def sh(T, a): return 1-.16*np.abs(np.cos(a*grooves+seed+1.6*T*np.sin(seed*7)))**6
     return tube(path, rf, mat_, 20, steps, flat=flat, up=up, shape=sh, tint=lambda T, a: (.80+.2*np.abs(np.sin(a*grooves+seed+1.6*T*np.sin(seed*7)))**.6)[:, None]*(.93+.07*math.sin(seed*13.7)), name='lock')
-# ---- hand: hangs along -Z, palm toward -X, thumb to the front (-Y)
-@tagged('hand')
-def hand(at, d, s=1.0, side=1, long=1.0, curl=.35, slim=1.0, front=(0, -1, 0), cell=.0028, forearm=((.155, .0246), (.080, .0205))):
-    """forearm: heights above the palm and radii. One skin with the hand: as a tube of its own it tore away from the hand whenever the wrist bent"""
-    q = slim; J = []
-    J.append(chain([(0, 0, z) for z, r in forearm]+[(0, 0, .05), (0, 0, .0), (0, .0, -.03)], [r*q for z, r in forearm]+[.019*q, .017*q, .022*q], 8*(2+len(forearm))))
-    J.append(ell((0, .001, -.045), (.0165, .034*q, .037)))
-    # fingers nearly as thick as they are apart, with a little more at the joints and soft tips, or a fist looks like a bunch of noodles
-    for y, l, r in ((-.021, .072, .0084), (.000, .080, .0088), (.021, .068, .0082)):
-        l *= long; J.append(chain([(0, y, -.056), (-.002*curl*2, y*1.12, -.066-l*.20), (-.006*curl*2, y*1.25, -.066-l*.42), (-.016*curl*2, y*1.31, -.066-l*.60), (-.030*curl*2, y*1.35, -.066-l*.78), (-.060*curl*2, y*1.3, -.066-l)], [r*1.12, r*1.03, r*1.08, r*1.0, r*1.02, r*.93], 14))
-    J.append(chain([(0, -.016, -.022), (-.006, -.040, -.040), (-.011, -.046, -.053), (-.016, -.050, -.066), (-.024, -.050, -.066-.022*long)], [.0120, .0108, .0096, .0098, .0088], 12))
-    f = join(.011, J[0], J[1], J[5]); g = join(.0024, J[2], J[3], J[4]); F = join(.010, f, g); z = -unit(A(*d)); y = A(*front); y = -unit(y-z*(y@z)); x = np.cross(y, z); R = np.stack([x*side, y, z], 1); v = skin(F, (-.10, -.085, -.21), (.045, .06, forearm[0][0]+.03), cell)
-    P = (v.v*s)@R.T+A(*at); T = v.f if np.linalg.det(R) < 0 else v.f[:, ::-1]; nails = ss(-.052, -.02, v.v[:, 2]); t = np.stack([1+0*nails, .86+.14*nails, .80+.20*nails], 1); mesh('hand', P, T, 'skin', None, t); return R

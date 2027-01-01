@@ -60,14 +60,6 @@ transform = Transform3D(0.87721, 0.33272, 0.34622, -0.088011, 0.82024, -0.56527,
 script = ExtResource("own59")
 grip = ExtResource("grip_letter")
 side = 1
-index = Vector2(0.1944, 0.0383)
-middle = Vector2(0.3278, 0.063)
-ring = Vector2(0.4219, -0.0067)
-thumb = Vector3(1.1001, -0.1264, 0.1271)
-hold = Vector3(-0.0559, 0.014, -0.1006)
-close = 0.1178
-axis = Vector3(-0.472, 0.4653, 0.7488)
-play = 0.15
 
 [node name="Rustle" type="AudioStreamPlayer3D" parent="." unique_id=1105753073]
 unique_name_in_owner = true

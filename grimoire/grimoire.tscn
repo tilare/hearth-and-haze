@@ -110,15 +110,6 @@ transform = Transform3D(0.8386, -0.4413, -0.3192, 0.0994, 0.7003, -0.7069, 0.535
 script = ExtResource("own59")
 grip = ExtResource("grip_book_l")
 side = 0
-index = Vector2(0.1783, -0.05)
-middle = Vector2(0.329, -0.05)
-ring = Vector2(0.3695, -0.0501)
-thumb = Vector3(1.1, -0.4414, 0.0925)
-hold = Vector3(-0.0321, 0.0127, -0.079)
-close = 0.1434
-axis = Vector3(0.5355, 0.5611, 0.6312)
-play = 0.15
-elbow = Vector3(-0.33, -0.5, 0)
 
 [node name="RightHalf" type="Node3D" parent="Book" unique_id=430293755]
 
@@ -146,14 +137,6 @@ transform = Transform3D(0.8386, 0.4413, 0.3192, -0.0994, 0.7003, -0.7069, -0.535
 script = ExtResource("own59")
 grip = ExtResource("grip_book_r")
 side = 1
-index = Vector2(0.1783, -0.05)
-middle = Vector2(0.329, -0.05)
-ring = Vector2(0.3695, -0.0501)
-thumb = Vector3(1.1, -0.4414, 0.0925)
-hold = Vector3(-0.0321, 0.0127, -0.079)
-close = 0.1434
-axis = Vector3(-0.5355, 0.5611, 0.6312)
-play = 0.15
 
 [node name="Tabs" type="Node3D" parent="Book/RightHalf"]
 unique_name_in_owner = true

@@ -16,4 +16,4 @@
 
 **Buds** all come from `dev/props36/budkit.py`: `bud()` the one on the rolling tray, coarser with `fine`, and `jarful()` a jar of them, for the four pipeweeds (in the colors of their smoke, `WEEDS` in `make_four.py`) and for the club. By request of the user, who found those on the tray the best.
 
-Homes: `props/pipe_stand.gd` (pipe and four jars), `props/apothecary_table.gd` (keg, tankard, joints, and the trip doses), the plant's can, the letter rack, the lute stand. The arms one sees are the nodes `Own` (`player/wizard/wizard_own_arm.gd`), see 32; their grips are computed by `dev/fits.sh` and written by `python dev/arms59.py`. Poses and hints belong in `items/`, never as overrides in a prop scene.
+Homes: `props/pipe_stand.gd` (pipe and four jars), `props/apothecary_table.gd` (keg, tankard, joints, and the trip doses), the plant's can, the letter rack, the lute stand. The arms one sees are the nodes `Own` (`player/wizard/wizard_own_arm.gd`), see 32; their grips are worked out and tied to the scenes by `dev/hands/fit.sh`. Poses and hints belong in `items/`, never as overrides in a prop scene.

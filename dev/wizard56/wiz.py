@@ -125,9 +125,9 @@ def belt(fn, v, r=.011, tail=(.20, .16), mat_='gold', bow=True, x=0.0, front=Non
         if bow: tube([p, p+A(s*.030, -.010, .026), p+A(s*.062, -.004, .010), p+A(s*.052, -.002, -.018), p+A(s*.018, -.004, -.006), p], r*.62, mat_, 10, 40)
 def solidball2(c, r, m, k=(1, 1, 1)):
     a = np.linspace(0, math.pi, 17); v = [A(*c)+r*A(math.sin(b)*math.cos(t)*k[0], math.sin(b)*math.sin(t)*k[1], math.cos(b)*k[2]) for b in a for t in np.linspace(0, TAU, 28, endpoint=False)]; f = [(j*28+i, (j+1)*28+i, (j+1)*28+(i+1) % 28, j*28+(i+1) % 28) for j in range(16) for i in range(28)]; mesh('ball', v, f, m)
-def bone_arm(side, shoulder, elbow, wrist, long=1.0, s=1.0, curl=.35, slim=.85, beyond=.0, hd=None, front=(0, -1, 0)):
-    """hand and forearm; returns the path for a sleeve"""
-    S, E_, W = A(*shoulder), A(*elbow), A(*wrist); d = unit(W-E_); hd = d if hd is None else unit(A(*hd)); hand(W+hd*.045*s, hd, s, side, long, curl, slim, front)
+def bone_arm(shoulder, elbow, wrist, beyond=.0):
+    """the path for a sleeve"""
+    S, E_, W = A(*shoulder), A(*elbow), A(*wrist); d = unit(W-E_)
     return [S, S*.45+E_*.55, E_, E_*.45+W*.55, W+d*beyond]
 
 def grip(at, s=1.0, side=1, r=.015):

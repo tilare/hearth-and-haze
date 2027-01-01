@@ -247,6 +247,8 @@ static func new_cloth() -> ShaderMaterial:
 	made.set_shader_parameter("colors", colors)
 	made.set_shader_parameter("nature", nature)
 	made.set_shader_parameter("shares", shares)
+	made.set_shader_parameter("skin", SKIN)
+	made.set_shader_parameter("skin_tint", SKIN_TINT)
 	return made
 
 
@@ -254,8 +256,6 @@ static func new_cloth() -> ShaderMaterial:
 static func own_cloth() -> ShaderMaterial:
 	if not _own:
 		_own = new_cloth()
-		_own.set_shader_parameter("skin", SKIN)
-		_own.set_shader_parameter("skin_tint", SKIN_TINT)
 	return _own
 
 

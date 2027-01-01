@@ -17,15 +17,15 @@ const AT: Dictionary[StringName, Array] = {
 	&"LongPipe": [Vector3(0.13, -0.18, -0.21), Vector3(-10.0, -10.0, 0.0)],
 	&"Joint": [Vector3(0.13, -0.16, -0.375), Vector3(-4.0, 74.0, 0.0)],
 	&"Letter": [Vector3(-0.02, -0.16, -0.395), Vector3(-46.0, -7.0, -3.0)],
-	&"WateringCan": [Vector3(0.18, -0.37, -0.39), Vector3(-12.0, -2.0, 4.0)],
+	&"WateringCan": [Vector3(0.21, -0.35, -0.39), Vector3(-11.0, 10.0, 12.0)],
 	&"FishingRod": [Vector3(0.22, -0.53, -0.25), Vector3(-45.0, 8.0, 4.0)],
 	&"Lute": [Vector3(0.09, -0.44, -0.29), Vector3(-12.0, 178.0, -52.0)],
-	&"Grimoire": [Vector3(0.0, -0.18, -0.38), Vector3(-42.0, 0.0, 0.0)],
+	&"Grimoire": [Vector3(0.0, -0.06, -0.34), Vector3(-47.0, -6.0, -1.0)],
 }
 ## What it is used like: what is not at the lips, compared to the chest as above.
 const USED: Dictionary[StringName, Array] = {
 	&"Letter": [Vector3(0.0, -0.02, -0.42), Vector3(-22.0, 0.0, 0.0)],
-	&"WateringCan": [Vector3(0.14, -0.30, -0.44), Vector3(-31.0, 8.0, 0.0)],
+	&"WateringCan": [Vector3(0.19, -0.34, -0.445), Vector3(-31.0, 22.0, 8.0)],
 	&"FishingRod": [Vector3(0.21, -0.38, -0.24), Vector3(-8.0, 6.0, -5.0)],
 }
 ## Degrees at the lips, and the place in the thing that touches them.

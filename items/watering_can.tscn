@@ -65,15 +65,6 @@ transform = Transform3D(0.98476, 0.16141, 0.064564, -0.046477, 0.60234, -0.79696
 script = ExtResource("own59")
 grip = ExtResource("grip_can")
 side = 1
-index = Vector2(1.0847, 0.9588)
-middle = Vector2(1.284, 1.0441)
-ring = Vector2(1.4082, 0.8799)
-thumb = Vector3(0.0025, 0.1433, -0.2)
-hold = Vector3(-0.0368, 0.0368, -0.0701)
-close = 0.1539
-axis = Vector3(0.0047, 0.6905, -0.7234)
-play = 0.1
-elbow = Vector3(0.38, -0.6, 0)
 
 [node name="Water" type="GPUParticles3D" parent="." unique_id=664158559]
 unique_name_in_owner = true

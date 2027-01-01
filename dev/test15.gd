@@ -279,8 +279,9 @@ func t_figure() -> void:
 	var f = load("res://player/wizard/wizard_figure.tscn").instantiate(); main.add_child(f); f.global_position = V3(0,0,1); await secs(.1); var s: Skeleton3D = f.skeleton; var parts: Dictionary = f._parts
 	for n in ["Body","Eyes","Legs_stockings","Legs_trousers","Boots_round","Boots_point"]: ok(parts.has(n), "part "+n)
 	var missing := []; for b in ["hips","spine","chest","neck","head","jaw","lip_up","lip_low","hat","hat_4","trinket","hair_1","beard_3","skirt_11_2","cape_4_2"]: if s.find_bone(b) < 0: missing.append(b)
-	for b in ["shoulder","upperarm","lowerarm","wrist","hand","index_2","middle_2","ring_2","thumb_2","eye","lid_up","lid_low","brow","brow_out","corner","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
-	ok(missing.is_empty(), "every bone %s" % [missing]); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
+	for b in ["shoulder","upperarm","lowerarm","wrist","hand","Index_Distal","Middle_Distal","Ring_Distal","Little_Distal","Thumb_Distal","eye","lid_up","lid_low","brow","brow_out","corner","ear","stache","side","upperleg","lowerleg","foot","toes"]: for d in [".l",".r"]: if s.find_bone(b+d) < 0: missing.append(b+d)
+	ok(missing.is_empty(), "every bone %s" % [missing]); var hands: Mesh = f.find_child("Body", true, false).mesh; var arrays := hands.surface_get_arrays(0); var skinned := 0; for uv in arrays[Mesh.ARRAY_TEX_UV2]: skinned += int(uv.y > 1.5)
+	ok(skinned > 2000 and arrays[Mesh.ARRAY_CUSTOM0] != null and load("res://player/wizard/wizard_own_arm.gd").DIGITS.all(func(d): return d.ends_with("_Tip") or s.find_bone(d+".l") >= 0 and s.find_bone(d+".r") >= 0), "his hands have the very skin and joints of the player's own, %d points" % skinned); ok(absf(s.get_bone_global_rest(s.find_bone("eye.l")).origin.y - f.EYE_HEIGHT) < .005, "eyes at 1.6 m"); ok(s.get_bone_global_rest(s.find_bone("eye.l")).origin.x > 0 and (f.global_transform.affine_inverse()*s.global_transform*s.get_bone_global_rest(s.find_bone("eye.l")).origin).z < 0, "faces -Z")
 	for r in f.LEGS:
 		for t in f.TRINKETS:
 			f.robe = r; f.trinket = t; var worn: Array = parts.values().filter(func(p): return p.visible); if worn.size() != (5 if r == &"Swim" else 6): ok(false, "%s with %s shows %d" % [r,t,worn.size()])
@@ -444,7 +445,7 @@ func t_emotes() -> void:
 	# Applause: the hands meet, with flat fingers side by side, and part widely; every sound comes while they are together.
 	var es = pl.emotes()._sound; mo.fresh = true; mo.dance = &""; mo.advance(.016); mo.act(&"applaud"); var met := 1.0; var parted := 0.0; var heard := 0; var off := 0.0
 	for k in 204:
-		var t := (k+1)/60.0; mo.advance(1.0/60.0); var d: float = at.call("middle_1.l").distance_to(at.call("middle_1.r")); if t > .7 and t < 2.6: met = minf(met, d); parted = maxf(parted, d)
+		var t := (k+1)/60.0; mo.advance(1.0/60.0); var d: float = at.call("Middle_Intermediate.l").distance_to(at.call("Middle_Intermediate.r")); if t > .7 and t < 2.6: met = minf(met, d); parted = maxf(parted, d)
 		es.stop(); es.follow(&"applaud", t); if es.playing: heard += 1; off = maxf(off, d)
 	es.stop(); ok(met < .09 and parted > .2, "hands meet %.3f and part %.3f" % [met, parted]); ok(heard >= 7 and off < met + .04, "%d claps heard, hands at most %.3f apart" % [heard, off])
 	f.queue_free()

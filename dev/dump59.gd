@@ -1,5 +1,5 @@
 extends SceneTree
-# Writes the real shape of everything held, for fit59.py: bash dev/fits.sh. Headless.
+# Writes the real shape of everything held, for dev/hands/fit.py: bash dev/hands/fit.sh. Headless.
 const THINGS := {"tankard":["res://items/tankard.tscn","."],"teacup":["res://items/teacup.tscn","."],"glass":["res://items/bliss_glass.tscn","."],"joint":["res://items/joint.tscn","."],"pipe":["res://items/long_pipe.tscn","."],"can":["res://items/watering_can.tscn","."],
 	"rod":["res://items/fishing_rod.tscn","."],"letter":["res://items/letter.tscn","."],"lute":["res://items/lute.tscn","."],"wand":["res://player/wand.tscn","Grip"],"book":["res://grimoire/grimoire.tscn","Book"]}
 const OUT := ["Arm","Own","Line","Lure","Float","Tip","Beer","BeerTop","Lace","Tea","Drink","Dregs","Motes","TripHum"]

@@ -2,7 +2,7 @@
 # can come out that a hand does not do; where the hand lies and how far each digit closes is searched: pads touch, nothing sinks in, and the
 # wrist stays straight for an arm with a real elbow, at rest and in use. blender --background --python fit.py -- <name> <seconds> <seed>
 import sys, os, math, json, time; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..')]; sys.dont_write_bytecode = True
-import numpy as np, wizhand as Z, fit59 as F5
+import numpy as np, wizhand as Z, things as F5
 from mathutils import Matrix, Quaternion
 SIZE, WRIST, FORE, UPPER = .78, .016, .265, .300; A = lambda *a: np.array(a, float); OUT = os.path.join(HERE, '..', 'isolated'); S0, HANGS = A(.20, -.30, .08), A(.45, -1, .15)
 h = Z.build(); DIG = {f: [Z.I[f'{f}_{q}_R'] for q in ('Metacarpal', 'Proximal', 'Intermediate', 'Distal', 'Tip') if f'{f}_{q}_R' in Z.I] for f in Z.FN}; QU = {n: [Matrix(r.tolist()).to_quaternion() for r in R] for n, R in Z.POSE.items()}
@@ -20,8 +20,8 @@ def quats(g, x):
     return q
 def matrices(q): R = np.array([np.eye(3)]*len(Z.names)); [R.__setitem__(i, np.array(v.to_matrix())) for i, v in q.items()]; return R
 def unit(a): return a/np.linalg.norm(a)
-def elbow(w, s):
-    f, u = FORE*SIZE, UPPER*SIZE; v = s-w; d = np.linalg.norm(v); far = min(max(d, .05), (f+u)*.985); v = v/d; a = (f*f-u*u+far*far)/(2*far); p = HANGS-v*(HANGS@v); return w+v*a+unit(p)*math.sqrt(max(f*f-a*a, 0))
+def elbow(w, s, p_=HANGS, f=FORE*SIZE, u=UPPER*SIZE):
+    v = s-w; d = np.linalg.norm(v); far = min(max(d, .05), (f+u)*.985); v = v/d; a = (f*f-u*u+far*far)/(2*far); p = p_-v*(p_@v); return w+v*a+unit(p)*math.sqrt(max(f*f-a*a, 0))
 def tilted(up, left, x, y, z, on=0): M = F5.rot([0, 1, 0], math.radians(left))@F5.rot([1, 0, 0], math.radians(up)); return np.column_stack([M, A(x, y, z)-M[:, 2]*on]).ravel().tolist()          # on: how far along itself, FORWARD in player/wand.gd
 WRAP = ['Default pose', 'Grip 5', 'Grip 4', 'Grip 3', 'Grip 2', 'Grip 1', 'Grip']; PINCH = ['Pinch Flat', 'Pinch Tight', 'Hold', 'Grip']; REST = ['Pinch Flat', 'Grip 3', 'Grip']
 G = dict(
@@ -44,9 +44,12 @@ G.update(
     book=dict(shape=dict(parts=['none'], boxes=[(A(.09, 0, -.0115), A(.099, .134, .0145))]), at=(.184, -.080, -.012), B=B_([.62, .30, -.72], np.cross(F5.unit([.62, -.72, .24]), F5.unit([.62, .30, -.72]))), hold=[-.040, .012, -.080], x0=[1.1, 1.1, 1.1, 1.1, 1.2], up=.1, paths=[FLAT]*5, want=(1, 1, 1, .7, 1.2, .2), clamp=(0, .172, .150), alike=30, place=.025, turn=.45, poses=[BOOK]),
     # the left hand, worked out as a right one in the mirror: thumb behind the neck, fingertips down on the strings
     neck=dict(thing='lute', flip=-1, at=(0, .66, .020), B=B_([-.35, 0, -.94], [0, 1, 0]), hold=[-.050, 0, -.072], x0=[3.8, 3.8, 3.8, 3.8, 3.0], up=.3, paths=[WRAP]*5, want=(1.2, 1.2, 1.2, 1, 1, .2), fret=(.045, -.010, .030), alike=12, place=.030, turn=.8),
+    # the same hand of the figure, which comes from below the neck. It is larger than one's own compared to the lute (LUTE_SCALE), at the size of the figure, and has the figure's shoulder; the pose is LUTE in things.py and AT in WizardHeld
+    below=dict(thing='lute', flip=-1, size=1., arm=(A(.121, -.046, 0), A(.75, -.80, .25), .272, .278), at=(0, .58, .034), B=B_([-.85, 0, .5], [0, 1, 0]), hold=[-.050, 0, -.072], x0=[3.4, 3.4, 3.4, 3.4, 2.6], up=.3, paths=[WRAP]*5, want=(1.2, 1.2, 1.2, 1, 1, .2), fret=(.047, -.004, .022), alike=12, place=.030, turn=.8, poses=[F5.lute_pose()]),
     strum=dict(thing='lute', at=(-.012, .15, .056), B=B_([0, 0, 1], [.5, .85, 0]), hold=[-.050, .010, -.140], x0=[.9, .9, .9, .9, .8], up=.1, paths=[['Rounded', 'Grip 4', 'Grip 3', 'Grip 2']]*5, want=(.8, .8, .5, 0, .6, 0), spin=([0, 0, 1], .5), alike=10, place=.030, turn=.5))
 def solve(name, seconds, seed):
     g = G[name]; at = A(*g['at']); thing = g.get('thing', name); flip = g.get('flip', 1); sdf = F5.Shape(thing, g['at'], flip=flip, **(g.get('shape') or dict(parts=g.get('parts')))); mirror = np.diag([flip, 1, 1]); rng = np.random.default_rng(seed); E = [mirror@np.array(p, float).reshape(3, 4)@np.diag([flip, 1, 1, 1]) for p in g.get('poses') or F5.ALL[thing].get('poses', [])]; leaf = (g['clamp'][0] if g['clamp'][0] is not None else sdf.height(g['clamp'][1], g['at'][1])) if 'clamp' in g else 0; x0 = np.concatenate([g['x0'], g['hold'], [0, 0, 0], [g.get('up', 0)]]).astype(float); sc = A(*[.5]*5, *[.005]*3, *[.12]*3, .12); top = [len(p)-1 for p in g['paths']]
+    SIZE = g.get('size', .78); S_, *arm = g.get('arm', (S0,))
     def f(x, out=False):
         P0 = Z.pose(small, matrices(quats(g, x))); R = g['B']@F5.rv(x[8:11]); P = (P0-x[5:8])@R.T*SIZE+at; d = sdf(P); e = (np.minimum(d+.0012, 0)**2).sum()*90+np.minimum(d+.0022, 0).min()**2*500; t = []
         for q, w in zip(PAD, g['want']): n = np.sort(d[q]); k = max(len(n)//4, 2); t.append(n[0]); e += w*(np.maximum(n[:k], 0).mean()**2*16+max(n[0], 0)**2*40)
@@ -67,7 +70,7 @@ def solve(name, seconds, seed):
         for m in E:
             best = 9
             for a in ([0] if not g.get('spin') else np.linspace(-g['spin'][1], g['spin'][1], 9)):
-                Q = R if not g.get('spin') else F5.rot(g['spin'][0], a)@R; o = at-0; w = Q@((A(0, 0, WRIST)-x[5:8])*SIZE)+o; w_ = m[:, :3]@w+m[:, 3]; v = unit(elbow(w_, S0)-w_); best = min(best, math.acos(np.clip(v@(m[:, :3]@Q[:, 2]), -1, 1)))
+                Q = R if not g.get('spin') else F5.rot(g['spin'][0], a)@R; o = at-0; w = Q@((A(0, 0, WRIST)-x[5:8])*SIZE)+o; w_ = m[:, :3]@w+m[:, 3]; v = unit(elbow(w_, S_, *arm)-w_); best = min(best, math.acos(np.clip(v@(m[:, :3]@Q[:, 2]), -1, 1)))
             b.append(best); e += .004*max(best-.35, 0)**2
         return (e, d, t, b) if out else e
     n = 12; lam = 14; mu = 6; w_ = np.log(mu+.5)-np.log(np.arange(1, mu+1)); w_ /= w_.sum(); go = np.array(json.load(open(os.path.join(HERE, 'grips.json')))[name]['x']) if os.environ.get('GO_ON') else x0; m = go+(rng.normal(size=n)*sc*.3 if seed > 1 else 0); s = .3 if os.environ.get('GO_ON') else .6; C = np.ones(n); best = (go, f(go)); end = time.time()+seconds
@@ -82,6 +85,11 @@ def pet():
     q = {i: QU['Straight'][i].slerp(QU['Rounded'][i], .42 if 'Thumb' not in Z.names[i] else .55) for f in Z.FN for i in DIG[f]}; o = {i: QU['Straight'][i].slerp(QU['Rounded'][i], .75) for i in q}
     flat = lambda q_: [round(float(c), 5) for f in Z.FN for i in DIG[f] for c in (q_[i].x, -q_[i].y, -q_[i].z, q_[i].w)]
     return dict(cost=0, basis=np.eye(3).tolist(), origin=[-.021*SIZE, 0, .066*SIZE], at=[0, 0, 0], axis=[0, 1, 0], play=0, closed=flat(q), open=flat(o))
+def free():
+    # empty hands of the figure: from open to a fist. Curls in WizardMotion say how much
+    flat = lambda n: [round(float(c), 5) for f in Z.FN for i in DIG[f] for c in (QU[n][i].x, QU[n][i].y, QU[n][i].z, QU[n][i].w)]
+    return dict(cost=0, basis=np.eye(3).tolist(), origin=[0, 0, 0], at=[0, 0, 0], axis=[0, 1, 0], play=0, closed=flat('Grip'), open=flat('Straight'))
 if __name__ == '__main__':
+    if 'free' in sys.argv: json.dump(free(), open(os.path.join(OUT, 'grip_free_1.json'), 'w')); sys.exit()
     if 'pet' in sys.argv: json.dump(pet(), open(os.path.join(OUT, 'grip_pet_1.json'), 'w')); sys.exit()
     a = sys.argv[sys.argv.index('--')+1:]; json.dump(solve(a[0], float(a[1]), int(a[2])), open(os.path.join(OUT, f'grip_{a[0]}_{a[2]}.json'), 'w'))

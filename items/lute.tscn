@@ -25,6 +25,7 @@
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 [ext_resource type="Resource" path="res://player/wizard/grips/strum.tres" id="grip_strum"]
 [ext_resource type="Resource" path="res://player/wizard/grips/neck.tres" id="grip_neck"]
+[ext_resource type="Resource" path="res://player/wizard/grips/below.tres" id="grip_below"]
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_aqqtc"]
 polyphony = 24
@@ -128,14 +129,6 @@ transform = Transform3D(-0.0335, -0.78746, -0.61542, 0.9904, -0.1087, 0.0852, -0
 script = ExtResource("own59")
 grip = ExtResource("grip_strum")
 side = 1
-index = Vector2(-0.087, 0.2582)
-middle = Vector2(-0.0743, 0.261)
-ring = Vector2(0.0168, 0.2962)
-thumb = Vector3(0.5095, -0.2366, 0.3081)
-hold = Vector3(-0.0608, 0.0118, -0.1497)
-close = 0.0328
-axis = Vector3(0.9904, -0.1087, 0.0852)
-play = 0.5
 
 [node name="LeftHand" type="Node3D" parent="Hand" unique_id=1544829815]
 unique_name_in_owner = true
@@ -146,30 +139,15 @@ visible = false
 process_mode = 4
 transform = Transform3D(0.0485, 0.3109, 0.9492, -0.3882, -0.8698, 0.3047, 0.9203, -0.3833, 0.0785, 0.002, 0.12, 0)
 script = ExtResource("own59")
+grip = ExtResource("grip_below")
 side = 0
-index = Vector2(0.3023, 0.5694)
-middle = Vector2(0.3889, 0.6587)
-ring = Vector2(0.4103, 0.6925)
-thumb = Vector3(0.4445, -0.5586, 0.1899)
-hold = Vector3(-0.0745, -0.0104, -0.0547)
-close = 0.0588
-axis = Vector3(0.3882, 0.8698, -0.3047)
-play = 0.1
+size = 1.0
 
 [node name="Own" type="Node3D" parent="Hand/LeftHand"]
 transform = Transform3D(-0.9705, 0.148, -0.1902, -0.1647, -0.9835, 0.0751, -0.176, 0.1042, 0.9789, 0.016, 0.04, 0)
 script = ExtResource("own59")
 grip = ExtResource("grip_neck")
 side = 0
-index = Vector2(0.5135, 0.9203)
-middle = Vector2(0.5692, 0.9687)
-ring = Vector2(0.5473, 0.9849)
-thumb = Vector3(0.275, -0.1863, 0.1976)
-hold = Vector3(-0.0245, 0.0078, -0.0192)
-close = 0.0632
-axis = Vector3(0.1647, 0.9835, -0.0751)
-play = 0.1
-elbow = Vector3(-0.33, -0.5, 0)
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="." unique_id=1710842725]
 unique_name_in_owner = true

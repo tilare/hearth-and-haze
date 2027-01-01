@@ -32,16 +32,14 @@ func robes56(a) -> void:
 var SIT := {"upperleg.*":V3(-88,0,0),"lowerleg.*":V3(82,0,0),"lowerarm.*":V3(-38,0,0),"upperarm.*":V3(-14,0,6),"skirt_0_0":V3(-86,0,0),"skirt_1_0":V3(-86,0,0),"skirt_11_0":V3(-86,0,0),"skirt_2_0":V3(-70,0,12),"skirt_10_0":V3(-70,0,-12),"skirt_3_0":V3(-55,0,15),"skirt_9_0":V3(-55,0,-15),"skirt_4_0":V3(-60,0,0),"skirt_8_0":V3(-60,0,0),"skirt_5_0":V3(-72,0,0),"skirt_6_0":V3(-76,0,0),"skirt_7_0":V3(-72,0,0),"skirt_0_1":V3(8,0,0),"skirt_0_2":V3(70,0,0),"skirt_1_2":V3(70,0,0),"skirt_11_2":V3(70,0,0),"skirt_2_2":V3(60,0,0),"skirt_10_2":V3(60,0,0)}
 static func V3(x, y, z) -> Vector3: return Vector3(x,y,z)
 var POSES := {
-	"up": {"upperarm.*":V3(0,0,145),"lowerarm.*":V3(0,0,18),"shoulder.*":V3(0,0,14)}, "front": {"upperarm.*":V3(-80,0,0),"lowerarm.*":V3(-10,0,0)}, "mouth": {"upperarm.r":V3(-48,0,-12),"lowerarm.r":V3(-92,-20,0),"index_0.r":V3(-20,0,0),"head":V3(0,18,0)},
+	"up": {"upperarm.*":V3(0,0,145),"lowerarm.*":V3(0,0,18),"shoulder.*":V3(0,0,14)}, "front": {"upperarm.*":V3(-80,0,0),"lowerarm.*":V3(-10,0,0)}, "mouth": {"upperarm.r":V3(-48,0,-12),"lowerarm.r":V3(-92,-20,0),"head":V3(0,18,0)},
 	"step": {"upperleg.l":V3(-34,0,0),"lowerleg.l":V3(14,0,0),"upperleg.r":V3(26,0,0),"lowerleg.r":V3(26,0,0),"toes.r":V3(-20,0,0),"upperarm.l":V3(22,0,0),"upperarm.r":V3(-26,0,0),"skirt_0_0":V3(-20,0,0),"skirt_1_0":V3(-24,0,0),"skirt_2_0":V3(-14,0,0),"skirt_6_0":V3(18,0,0),"skirt_7_0":V3(20,0,0),"skirt_8_0":V3(12,0,0)},
 	"turn": {"head":V3(-12,50,8),"neck":V3(0,12,0),"beard_0":V3(6,0,0),"hat_2":V3(0,0,20),"hat_3":V3(0,0,20),"trinket":V3(0,0,-25)}, "sit": SIT,
-	"fist": {"index_0.*":V3(0,0,-50),"index_1.*":V3(0,0,-60),"index_2.*":V3(0,0,-30),"middle_0.*":V3(0,0,-50),"middle_1.*":V3(0,0,-60),"middle_2.*":V3(0,0,-30),"ring_0.*":V3(0,0,-50),"ring_1.*":V3(0,0,-60),"ring_2.*":V3(0,0,-30),"lowerarm.*":V3(-60,0,0)},
 }
 func poses56(a) -> void:
 	await pre(a[0]); var f = fig(V(0,.02,.9), 25, a[1] if a.size() > 1 else "Panel"); var n: String = ("_"+a[1]) if a.size() > 1 else ""
 	for k in POSES: pose(f, POSES[k]); await cam33(V(0,1.3,-2.6), V(0,1.15,.9), 36, "p_"+k+n)
 	pose(f, SIT); f.rotation_degrees.y = 80; await cam33(V(0,1.3,-2.6), V(0,1.05,.9), 42, "p_sit2"+n)
-	pose(f, POSES["fist"]); f.rotation_degrees.y = 25; await cam33(V(-.45,1.3,-.2), V(-.2,1.02,.45), 26, "p_fist2"+n); await cam33(V(.05,1.15,-.35), V(-.2,1.02,.45), 26, "p_fist3"+n); pose(f, {}); await cam33(V(-.9,.95,.3), V(-.24,.72,.75), 26, "p_hand"+n)
 # the mouth: x how far it opens (0 shut), y how much the corners smile, z how round it is
 func mouth(t: Dictionary, m: Dictionary, w: Vector3) -> void:
 	var c := 1-minf(w.x*2.5,1.0); m["lip_low"] = V3(0,.0205*c,0); m["lip_up"] = V3(0,-.0145*c,0); t["jaw"] = V3(-3.8*c+9.7*w.x,0,0); t["beard_0"] = V3(3.0*c,0,0); m["corner.l"] = V3(.013*w.y-.022*w.z,.016*w.y,-.009*maxf(w.y,0.0)); m["corner.r"] = m["corner.l"]*V3(-1,1,1)
@@ -58,21 +56,5 @@ func faces56(a) -> void:
 	await pre(a[0]); var f = fig(V(0,.02,.9), 0)
 	for k in FACES: face(f, FACES[k]); await cam33(V(.12,1.62,-.45), V(0,1.6,.9), 34, "f_"+k)
 	face(f, {}); await cam33(V(-1.0,1.62,.3), V(0,1.58,.85), 34, "f_side")
-
-# hands56: from open to a fist, both sides, near; curl(degrees at each joint, thumb)
-func curl(f, by: float, thumb: float) -> void:
-	var s: Skeleton3D = f.skeleton
-	for side in ["l","r"]:
-		var g := func(n) -> Transform3D: return s.get_bone_global_rest(s.find_bone(n+"."+side))
-		var d: Vector3 = (g.call("hand").origin-g.call("lowerarm").origin).normalized(); var p := V3(-1 if side == "l" else 1,0,0); p = (p-d*p.dot(d)).normalized(); var ax := d.cross(p)
-		for n in ["index","middle","ring","thumb"]:
-			for j in 3:
-				var i := s.find_bone("%s_%d.%s" % [n,j,side]); var r: Basis = s.get_bone_global_rest(i).basis; var a := ax if n != "thumb" else d*(1.0 if side == "l" else -1.0); var q := deg_to_rad(by if n != "thumb" else thumb)
-				s.set_bone_pose_rotation(i, (s.get_bone_rest(i).basis*(r.inverse()*Basis(a,q)*r)).get_rotation_quaternion())
-func hands56(a) -> void:
-	await pre(a[0]); var f = fig(V(0,.02,.9), 0); var k := 0
-	for q in [[-22,0],[15,10],[45,25],[70,40]]:
-		pose(f, {"lowerarm.*":V3(-70,0,0),"upperarm.*":V3(0,0,20)}); curl(f, q[0], q[1]); await process_frame; var s: Skeleton3D = f.skeleton; var h: Vector3 = s.global_transform*s.get_bone_global_pose(s.find_bone("middle_0.r")).origin
-		await cam33(h+V(-.35,.05,-.12), h, 34, "h_a%d" % k); await cam33(h+V(.33,.12,-.12), h, 34, "h_b%d" % k); await cam33(h+V(0,.12,-.35), h, 34, "h_c%d" % k); k += 1
 
 # beside56 <time>: today's wizard and the slim one at the same eye height; and four of each

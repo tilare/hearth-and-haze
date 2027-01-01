@@ -81,12 +81,4 @@ transform = Transform3D(0.7983, 0.1794, 0.5749, -0.1235, 0.9831, -0.1353, -0.589
 script = ExtResource("own59")
 grip = ExtResource("grip_hand")
 side = 1
-index = Vector2(1.097, 1.1531)
-middle = Vector2(1.1965, 1.2639)
-ring = Vector2(1.2806, 1.12)
-thumb = Vector3(0.1839, -0.0893, 0.0281)
-hold = Vector3(-0.0297, -0.0104, -0.0534)
-close = 0.1417
-axis = Vector3(-0.1235, 0.9831, -0.1353)
-play = 0.1
 
