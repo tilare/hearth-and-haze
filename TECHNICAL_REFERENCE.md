@@ -9,12 +9,12 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | Signal | Sent by | Heard by |
 |---|---|---|
 | `interacted(id: StringName)` | interactable.gd | codex.gd |
-| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, storm_near.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, closed_eyes.gd, great_tree.gd, odd_cap.gd, star_whale.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd, villagers.gd |
+| `happened(moment: StringName)` | fireworks.gd, passers_by.gd, keepsake.gd, portal.gd, grimoire.gd, bump.gd, fishing_rod.gd, lute.gd, teacup.gd, closeness.gd, shown.gd, emotes.gd, tea_mood.gd, aquarium.gd, arch_ward.gd, bottle_ship.gd, bottled_storm.gd, cat.gd, chessboard.gd, bouncer.gd, crystals.gd, fireplace.gd, fishing_spot.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, little_land.gd, magic_lantern.gd, mirror.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orb_alcove.gd, railway.gd, raven_perch.gd, record_player.gd, self_turning_book.gd, skull.gd, small_door.gd, smaller_door.gd, specimens.gd, telescope.gd, trinket_shelf.gd, tub_dome.gd, wardrobe.gd, bliss_dose.gd, breakthrough.gd, closed_eyes.gd, great_tree.gd, odd_cap.gd, star_whale.gd, trips.gd | codex.gd, tea_mood.gd, small_door.gd, floating_candle.gd, watcher.gd, villagers.gd |
 | `focus_changed(interactable: Interactable)` | interactor.gd | arch_ward.gd, mirror.gd, tub_dome.gd, hud.gd |
 | `hold_changed(share: float)` | interactor.gd, chessboard.gd | hud.gd |
-| `remarked(text: String)` | talker.gd, storm_near.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orrery.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, odd_cap.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
+| `remarked(text: String)` | talker.gd, debug_menu.gd, lean_in.gd, seat.gd, bliss_glass.gd, fishing_rod.gd, joint.gd, lute.gd, tankard.gd, teacup.gd, watering_can.gd, closeness.gd, shown.gd, trip_circle.gd, player.gd, smoke_tricks.gd, apothecary_table.gd, arch_ward.gd, armchair.gd, bottled_storm.gd, brass_bell.gd, cat.gd, chessboard.gd, fireplace.gd, hammock.gd, hot_tub.gd, hourglass.gd, jar_universe.gd, kitchen.gd, magic_lantern.gd, moody_plant.gd, mouse_club.gd, mysterious_egg.gd, orrery.gd, pipe_stand.gd, placeholder_prop.gd, plain_seat.gd, railway.gd, raven_perch.gd, record_player.gd, rocking_chair.gd, small_door.gd, smaller_door.gd, table_lantern.gd, telescope.gd, toad.gd, trinket_shelf.gd, tub_dome.gd, bliss_dose.gd, breakthrough.gd, dose.gd, odd_cap.gd, tab_dose.gd, trips.gd, nap.gd | hud.gd |
 | `fire_changed(lit: bool)` | fireplace.gd | codex.gd, mysterious_egg.gd, floating_candle.gd, window_frost.gd |
-| `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | storm_near.gd, arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, orrery.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
+| `spell_requested(spell: StringName, target: Node3D, landed: Callable)` | arch_ward.gd, fireplace.gd, hot_tub.gd, kitchen.gd, magic_lantern.gd, orrery.gd, table_lantern.gd, tub_dome.gd | shown.gd, wand.gd |
 | `casting_changed(casting: bool)` | wand.gd | hands.gd, arch_ward.gd, tub_dome.gd |
 | `seat_requested(seat: Seat)` | seat.gd | player.gd |
 | `seated_changed(seat: Seat)` | player.gd | codex.gd, fishing_rod.gd, emotes.gd, interactor.gd, cat.gd, hud.gd |
@@ -64,7 +64,6 @@ Every signal of `Events`, who sends it and who listens. Lambdas and binds are in
 | `time_changed(phase: TimePhase)` | climate.gd | codex.gd |
 | `weather_changed(weather: WeatherData)` | climate.gd | codex.gd, hourglass.gd |
 | `lightning_flashed(direction: Vector3, strength: float)` | weather_effects.gd | winds_around.gd, bottled_storm.gd, room_environment.gd |
-| `tower_struck` | weather_effects.gd | bottled_storm.gd, floating_candle.gd |
 | `meteor_passed(head: Vector3, tail: Vector3, strength: float)` | weather_effects.gd | room_environment.gd |
 | `dragon_puffed(dragon: SmokeShape)` | smoke_shape.gd | codex.gd |
 | `line_cast` | fishing_rod.gd | **nobody** |
@@ -118,7 +117,7 @@ Kept in `user://progress.cfg` through `Progress.recall` and `Progress.remember`.
 
 | Script | Keys |
 |---|---|
-| climate/climate.gd | `clock`, `nights`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter`, `ice`, `autumn`, `storm_age` |
+| climate/climate.gd | `clock`, `nights`, `weather`, `snow_cover`, `wetness`, `leaf_litter`, `indoor_litter`, `ice`, `autumn`, `storm_age`, `weather_spell`, `weather_spell_left`, `weather_left` |
 | codex/codex.gd | `seated_seconds` |
 | items/fishing_rod.gd | `fishless` |
 | props/apothecary_table.gd | `ash`, `tankard_fill`, `joint_left` |
@@ -174,7 +173,6 @@ Discoveries are ids in the list `progress/found`:
 |---|---|---|
 | climate/fireworks.gd | `&"saw:fireworks"` |  |
 | climate/passers_by.gd | `StringName("saw:%s" % who)` |  |
-| climate/storm_near.gd | `&"lightning_called"` |  |
 | fishing/habits/smolders.gd |  | `&"fire_lit"` |
 | fishing/keepsake.gd | `&"keepsake"`, `&"keepsakes_all"` |  |
 | fishing/portal.gd | `&"portal_opened"` |  |
@@ -555,8 +553,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `club_stall.tres` | title: Somebody in there; 10 lines; topics: chat, idle |
 | `raven.tres` | title: Raven; 80 lines; topics: bumped:perch, caught_fish, caught_odd, chat, chess_draw, chess_mate, chess_queen_taken, cloud_released, danced, dinner, dressed, duck_squeezed, emote:finger, empty_bowl, eye_rolled, fed, goodbye, idle, keepsake, kettle_sang, letter_gift, melody:ravens_complaint, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, ship_blown, star_whale, storm, tea:starflower, train_called, trinket_gift, tub_soaked, uncollected, ward_popped, ward_raised, ward_smoke, weather:meteor_shower |
 | `reflection.tres` | title: Reflection; 109 lines; topics: bumped:mirror, came_back, cat_on_lap, caught_fish, caught_odd, chat, cloud_released, danced, dressed, egg_answered, emote:finger, emote:point, emote:wave, globe_full, idle, insult, keepsake, koi_undone, land_statue, portal_opened, saw:dragon, saw:fireworks, skull_impressed, sky_tapped, star_made, tub_soaked, tub_splash, ward_raised |
-| `skull.tres` | title: Skull; 162 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, emote:finger, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, lightning_called, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
-| `toad.tres` | title: Toad; 123 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, emote:finger, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, lightning_called, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
+| `skull.tres` | title: Skull; 161 lines; topics: beer_finished, bumped:hearth, came_back, cat_hunted, cat_petted, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_promoted, chess_queen_taken, cloud_released, crystal_rung, danced, dome_full, dressed, duck_squeezed, egg_answered, egg_wiggled, emote:applaud, emote:bow, emote:finger, every_leaf, fair, fire_out, globe_full, good, great_tree, hourglass_agreed, idle, jam, joint_finished, keepsake, kettle_sang, letter, mandrake_woken, melody:lullaby, melody:ravens_complaint, melody:toads_waltz, melody:unfinished_nap, mirror_insult, moonflower_breathed, nine, odd_cap, picture, plant_bloomed, poor, portal_opened, raven_landed, recital, record, sat:hammock, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, sobered, star_made, star_whale, storm_let_go, swimwear_on, tea:thunderleaf, train_called, train_ridden, trip:prism_tabs, trip:star_tincture, trip:wisecaps, trip_refused, tub_soaked, tub_splash, unseen, used:chessboard, used:lute, used:mirror, ward_popped, ward_raised, ward_smoke, weather:meteor_shower, weather:thunderstorm |
+| `toad.tres` | title: Toad; 123 lines; topics: bumped:toad, came_back, caught_fish, caught_odd, chat, chess_begun, chess_check, chess_draw, chess_given_up, chess_mate, chess_queen_taken, cloud_released, constellation:the_ascending_toad, danced, dome_raised, drain_startled, dressed, duck_squeezed, egg_answered, egg_glowed, emote:bow, emote:finger, globe_full, hourglass_agreed, idle, kettle_sang, land_weather, mandrake_woken, melody:lullaby, melody:toads_waltz, picture, portal_opened, recital, saw:dragon, saw:fireworks, saw:witch, skull_impressed, sky_tapped, star_whale, swimwear_on, tea:dusk_chamomile, tea:hearthroot, train_called, train_ridden, trip:prism_tabs, trip:wisecaps, trip_refused, tub_soaked, tub_splash, used:chessboard, used:lute, used:mirror, vision:toad_professor, visit_1, visit_2, visit_3, ward_crossed, ward_popped, ward_raised, watered, weather:meteor_shower, weather:thunderstorm |
 
 ### `chronicle/` (1)
 
@@ -1164,7 +1162,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `TURN = 210.0`, `WAKES = Vector2(0.34, 0.56)`, `RESTS = Vector2(0.78, 0.98)`, `QUIET = 0.06`, `WEAKEST = 0.72`, `NOTE_STIRS = 0.075`, `STIRRED_SECONDS = 75.0`, `STRINGS = 7.0`, `LONG_AGO = 99.0`, `GLEAM = 0.9`
 
 **`bolt.gd`** Bolt < MeshInstance3D: One bolt of lightning: a channel that breaks up again and again, with branches that break up in turn. Drawn anew for each strike from a seed, so that everybody in the tower sees the same one.
-- Methods: `strike(from: Vector3, to: Vector3, lot: int, finer: int = 0) -> void`, `crawl(middle: Vector3, along: Vector3, lot: int) -> void`, `set_shown(reach: float, bright: float) -> void`
+- Methods: `strike(from: Vector3, to: Vector3, lot: int) -> void`, `crawl(middle: Vector3, along: Vector3, lot: int) -> void`, `set_shown(reach: float, bright: float) -> void`
 - Tuning: `BREAKS = 6`, `SWAY = 0.13`, `MOST_DEPTH = 3`, `WIDTH = 0.016`, `LEAST_WIDTH = 0.42`
 
 **`chimney_smoke.gd`** ChimneySmoke < MultiMeshInstance3D: Smoke that rises out of chimney pots, wherever `pots` says their mouths are. Every household has habits of its own: some always have a fire going, others only when it is cold or evening. Everything moves in climate/chimney_smoke.gdshader; this only tells it about the weather.
@@ -1173,13 +1171,12 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `PUFFS = 26`, `DRIFT = 0.85`
 
 **`climate.gd`** (no class) < Node: Time of day and weather, independent of each other. Everything that shows them reads the blended values here; nothing else decides what time it is.
-- Methods: `gust_at(seconds: float) -> float`, `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `set_weather(target: WeatherData) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
-- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `eclipse_shown: float`, `storm: Storm`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
-- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `ECLIPSE_FADES = 0.8`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `STORM_GAP = 1.5`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
+- Methods: `gust_at(seconds: float) -> float`, `start_over() -> void`, `days(seconds: float) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `moon_age() -> float`, `drift() -> Dictionary`, `follow(state: Dictionary) -> void`, `skip_ahead(part: float) -> void`, `find_time(id: StringName) -> TimePhase`, `find_weather(id: StringName) -> WeatherData`, `is_sweeping() -> bool`, `sweep_to(target: TimePhase) -> void`, `ask_for_weather(target: WeatherData) -> void`, `move_on(wanted: WeatherData = null) -> void`, `set_weather(target: WeatherData, seconds: float = WEATHER_SECONDS) -> void`, `phase_progress() -> float`, `is_clear_night() -> bool`
+- State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `eclipse_shown: float`, `storm: Storm`, `ways: WeatherWays`, `weather_left: float`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
+- Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `DRIFT_SECONDS = 40.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `ECLIPSE_FADES = 0.8`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `STORM_GAP = 1.5`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
 
 **`elmo.gd`** Elmo < MeshInstance3D: One flame of Saint Elmo's fire. It burns while the air is full of a thunderstorm, and only under the open sky.
 - Methods: `make(size: float) -> Elmo`
-- State: `extra: float`
 - Tuning: `FADES = 2.5`, `OUTDOORS_Z = -5.5`, `ROOF = 12.0`
 
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
@@ -1207,10 +1204,10 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `age: float`, `presence: float`
 - Tuning: `GROWN = 46.0`, `BREAKS = 71.0`, `FULL = 86.0`, `LEAVES = 400.0`, `OVER = 500.0`, `BOW = 474.0`, `HANGS = 0.62`, `LIGHT_UNDER = 0.50`, `BEHIND = 3.6`, `OUTFLOW = 2.6`, `COMPASS = 0.30`, `FADES = 6.0`
 
-**`storm_near.gd`** StormNear < Node3D: A thunderstorm within reach of the tower: violet flames on everything that stands out, more of them the longer nothing has struck nearby, and whoever looks up into the clouds can call the lightning down with the wand.
-- Methods: `discharge() -> void`, `perform(_action: StringName, _args: Array, mine: bool) -> void`
+**`storm_near.gd`** StormNear < Node3D: A thunderstorm within reach of the tower: violet flames on everything that stands out, more of them the longer nothing has struck nearby.
+- Methods: `discharge() -> void`
 - State: `charge: float`
-- Tuning: `ON_RAILING = Vector2(0.07, 0.15)`, `FILLS = 24.0`, `EMPTIES = 3.0`, `LEFT = 0.12`, `AHEAD = 12.0`, `LOOKS_UP = deg_to_rad(20.0)`, `ARM = 2.0`, `PLACE_SIZE = 0.16`, `RESTS = 25.0`
+- Tuning: `ON_RAILING = Vector2(0.07, 0.15)`, `FILLS = 24.0`, `EMPTIES = 3.0`, `LEFT = 0.12`, `AHEAD = 12.0`
 
 **`sun.gd`** Sun < RefCounted: What the sun is up to today. Like the moon (climate/moon.gd) everything follows from Climate.nights and the clock, or from the weather, so nothing is remembered and everybody in the tower sees the same.
 - Methods: `update(compass: float, height: float, skyline: Skyline) -> void`, `announce(visible: bool) -> void`, `way_to(place: Vector2, direction: Vector3) -> Vector3`, `turned() -> float`, `has_eclipse(day: int) -> bool`, `moon_before(day: int, clock: float) -> Vector2`, `hidden(moon: Vector2) -> float`, `darkness(hidden_part: float) -> float`, `over_ridge(compass: float, height: float, skyline: Skyline) -> float`, `next_day(every: int, which: int, day: int) -> int`
@@ -1224,8 +1221,8 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `id: StringName`, `title: String`, `order: int`, `remark: String`, `sand_color: Color = Color.WHITE`, `night_only: bool = false`, `overcast: float = 0.0`, `clouds: float = 0.25`, `aurora: float = 0.0`, `meteors: float = 0.0`, `sunlight: float = 1.0`, `ambient: float = 1.0`, `fog_density: float = 0.18`, `fog_on_sky: float = 0.0`, `fog_sea: float = 0.0`, `wind: float = 1.0`, `rain: float = 0.0`, `snow: float = 0.0`, `leaves: float = 0.0`, `whiteout: float = 0.0`, `lightning: float = 0.0`, `cold: float = 0.0`, `rain_sound: float = 0.0`, `storm_sound: float = 0.0`, `wind_sound: float = 0.12`, `wildlife: float = 1.0`
 
 **`weather_effects.gd`** WeatherEffects < Node3D: What falls and blows around the tower: rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
-- Methods: `light_of_air(look: TimePhase, air: WeatherData) -> Color`, `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `glow() -> void`, `strike(nearest: bool = false) -> void`, `strike_tower() -> void`
-- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(120.0, 950.0)`, `GROUND = 0`, `CRAWLER = 1`, `TOWER = 2`, `CRAWLERS = 0.3`, `CLOSE = 270.0`, `NEAR_THUNDER = 240.0`, `FAR_THUNDER = 480.0`, `TOWER_DB = -6.0`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`, `GLOW_GAP = Vector2(3.5, 10.0)`, `GLOW_DB = -12.0`, `GLOW_LIGHT = 0.46`, `GLOW_LEAST = 0.1`, `STRIKE_LEAST = 0.25`
+- Methods: `light_of_air(look: TimePhase, air: WeatherData) -> Color`, `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `glow() -> void`, `strike(nearest: bool = false) -> void`
+- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(120.0, 950.0)`, `GROUND = 0`, `CRAWLER = 1`, `CRAWLERS = 0.3`, `CLOSE = 270.0`, `NEAR_THUNDER = 240.0`, `FAR_THUNDER = 480.0`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`, `GLOW_GAP = Vector2(3.5, 10.0)`, `GLOW_DB = -12.0`, `GLOW_LIGHT = 0.46`, `GLOW_LEAST = 0.1`, `STRIKE_LEAST = 0.25`
 
 **`weather_far.gd`** WeatherFar < Node3D: Weather out over the valley: curtains of rain, white gusts of a blizzard, the sea of fog on a misty day, leaves that the wind takes from the woods, and the rainbow after the rain.
 - Tuning: `VEIL_SPEED = 7.5`, `RAIN_FALLS = 15.0`, `SEA_LEVEL = -48.5`, `SEA_BREATH = 2.2`, `SEA_SECONDS = 75.0`, `BOW_ANGLES = Vector2(-54.0, 56.0)`, `BOW_DISTANCE = 415.0`, `BOW_HEIGHT = -112.0`, `BOW_SIZE = 335.0`, `MOST_TREES = 2048`, `LEAFY_REACH = Vector2(45.0, 330.0)`
@@ -1233,6 +1230,11 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`weather_near.gd`** WeatherNear < Node3D: Weather where one can touch it: drops that burst on stone, snow that piles up on railings and roof, icicles, diamond dust on a cold morning, and a whirl of leaves on the terrace.
 - Methods: `diamond_dust(air: WeatherData) -> float`, `perform(_action: StringName, args: Array, _mine: bool) -> void`, `send_whirl() -> void`
 - Tuning: `CALM = Vector2(1.4, 0.7)`, `WHIRL_GAP = Vector2(35.0, 95.0)`, `WHIRL_SECONDS = 10.0`, `WHIRL_LIES = 5.0`, `WHIRL_LEAVES = 36`, `WHIRL_HIGH = 1.35`, `WHIRL_WAY = 1.72`
+
+**`weather_ways.gd`** WeatherWays < RefCounted: What the weather does when nobody tells it anything: which one comes next and how long it stays. Each goes on for a while and gives way to another. The hourglass only starts one. Snow and autumn wind come in spells of a day or two, so that a blizzard does not stand between two summer showers. Used by Climate, on the host's side only.
+- Methods: `advance(days: float) -> void`, `asked_for(weather: StringName) -> void`, `length(weather: StringName) -> float`, `next(last: StringName, day: int, clock: float) -> Array`, `next_show(now: float) -> Vector2`
+- State: `spell: Spell`, `spell_left: float`
+- Tuning: `MINUTE = 60.0`, `SPELL_DAYS = Vector2(0.9, 2.1)`, `RELIEF = 2.4`, `MIST_HOURS = Vector2(0.90, 0.08)`, `STORM_HOURS = Vector2(0.34, 0.56)`, `AT_ITS_HOUR = 3.0`, `OTHERWISE = 0.16`, `DARK_HOURS = Vector2(0.69, 0.80)`, `NIGHT_ENDS = 0.93`, `NIGHT_TURNS = 0.75`, `AHEAD = 0.03`, `LEAST = 4.0 * MINUTE`, `GREEN_HOURS = Vector2(0.48, 0.60)`
 
 ### `codex/`
 
@@ -1631,7 +1633,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`wand.gd`** Wand < Node3D: The wizard's wand. It comes out of the sleeve for a spell and goes back in; whatever the hand was holding waits out of view. Props ask with Events.spell_requested and are told when the spell arrives. The poses are places in front of the camera: seconds, position, degrees.
 - Methods: `cast(spell: StringName, target: Node3D, landed: Callable) -> void`
 - State: `is_puppet: bool`
-- Tuning: `PUPPET_DB = -5.0`, `FORWARD = 0.054`, `SPARK_LEAVES = 0.71`, `GUST_LEAVES = 1.39`, `TWIRL_FROM = 0.26`, `TWIRL_TO = 1.28`, `TWIRL_TURNS = 2.5`, `TWIRL_SWING = 0.34`, `TWIRL_REACH = 0.022`, `WARD_LEAVES = 1.69`, `TRACE_FROM = 0.38`, `TRACE_TO = 1.42`, `TRACE_SWING = Vector2(0.42, 0.34)`, `TRACE_REACH = Vector2(0.10, 0.09)`, `POKE_LEAVES = 0.56`, `EMBER_LEAVES = 0.49`, `PINCH_LEAVES = 0.43`, `CALL_LEAVES = 1.45`, `TREMBLE = 0.012`, `FLAME_SIZE = 0.16`, `SPARK_SPEED = 5.5`, `GUST_SPEED = 5.0`, `WARD_SPEED = 6.5`, `EMBER_SPEED = 2.6`, `EMBER_LEAST = 0.3`, `EMBER_MOST = 0.75`, `EMBER_ARC = 0.15`, `EMBER_SIZE = 0.55`, `EMBER_BRIGHTNESS = 0.16`, `PINCH_STREAKS = 2`, `PINCH_WIDTH = 0.18`, `LEAST_FLIGHT = 0.22`, `MOST_FLIGHT = 0.5`, `SPARK_ARC = 0.10`, `GUST_WIDTH = Vector2(0.05, 0.34)`, `GUST_WINDS = 1.6`
+- Tuning: `PUPPET_DB = -5.0`, `FORWARD = 0.054`, `SPARK_LEAVES = 0.71`, `GUST_LEAVES = 1.39`, `TWIRL_FROM = 0.26`, `TWIRL_TO = 1.28`, `TWIRL_TURNS = 2.5`, `TWIRL_SWING = 0.34`, `TWIRL_REACH = 0.022`, `WARD_LEAVES = 1.69`, `TRACE_FROM = 0.38`, `TRACE_TO = 1.42`, `TRACE_SWING = Vector2(0.42, 0.34)`, `TRACE_REACH = Vector2(0.10, 0.09)`, `POKE_LEAVES = 0.56`, `EMBER_LEAVES = 0.49`, `PINCH_LEAVES = 0.43`, `FLAME_SIZE = 0.16`, `SPARK_SPEED = 5.5`, `GUST_SPEED = 5.0`, `WARD_SPEED = 6.5`, `EMBER_SPEED = 2.6`, `EMBER_LEAST = 0.3`, `EMBER_MOST = 0.75`, `EMBER_ARC = 0.15`, `EMBER_SIZE = 0.55`, `EMBER_BRIGHTNESS = 0.16`, `PINCH_STREAKS = 2`, `PINCH_WIDTH = 0.18`, `LEAST_FLIGHT = 0.22`, `MOST_FLIGHT = 0.5`, `SPARK_ARC = 0.10`, `GUST_WIDTH = Vector2(0.05, 0.34)`, `GUST_WINDS = 1.6`
 
 ### `player/wizard/`
 
@@ -2725,4 +2727,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-294 scripts, 170 scenes, 179 shaders, 116 interactables, 389 data files.
+295 scripts, 170 scenes, 179 shaders, 116 interactables, 389 data files.

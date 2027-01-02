@@ -45,7 +45,6 @@ var _startled: float = 0.0
 
 func _ready() -> void:
 	Events.note_played.connect(_on_note_played)
-	Events.tower_struck.connect(func() -> void: _startled = 1.0)
 	Events.melody_played.connect(_on_melody_played)
 	Events.fire_changed.connect(func(_lit: bool) -> void: _drowsy_seconds = 0.0)
 	Events.happened.connect(_on_happened)

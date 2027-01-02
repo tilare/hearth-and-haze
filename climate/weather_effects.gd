@@ -6,17 +6,15 @@ const SILENT_DB: float = -60.0
 const FADE_DB: float = 30.0
 const STRIKE_GAP: Vector2 = Vector2(6.0, 17.0)
 const BOLT_DISTANCE: Vector2 = Vector2(120.0, 950.0)
-## To the ground, across the clouds, or into the roof of the tower. Sent to visitors.
+## To the ground, or across the clouds. Sent to visitors.
 const GROUND: int = 0
 const CRAWLER: int = 1
-const TOWER: int = 2
 const CRAWLERS: float = 0.3
 ## A strike this close empties the air (climate/storm_near.gd).
 const CLOSE: float = 270.0
 ## Up to there thunder cracks, and up to there it is more than a rumble.
 const NEAR_THUNDER: float = 240.0
 const FAR_THUNDER: float = 480.0
-const TOWER_DB: float = -6.0
 ## Slower than real sound, because the valley is smaller than it looks.
 const SPEED_OF_SOUND: float = 170.0
 const VALLEY_Y: float = -70.0
@@ -220,20 +218,11 @@ func strike(nearest: bool = false) -> void:
 	Party.room.ask(self, &"strike", [kind, Climate.storm.way_of_strike() * distance, randi() & 0xFFFF])
 
 
-## The roof itself, as somebody asked for.
-func strike_tower() -> void:
-	Party.room.ask(self, &"strike", [TOWER, StormNear.TIP, randi() & 0xFFFF])
-
-
 func _strike_at(kind: int, place: Vector3, lot: int) -> void:
 	var flat: Vector3 = Vector3(place.x, 0.0, place.z)
 	var distance: float = clampf(flat.length(), BOLT_DISTANCE.x, BOLT_DISTANCE.y)
 	var direction: Vector3 = (flat.normalized() + Vector3.UP * 0.16).normalized()
 	match kind:
-		TOWER:
-			distance = 0.0
-			direction = Vector3(0.1, 0.9, -0.5).normalized()
-			_bolt.strike(StormNear.TIP + Vector3(float(lot % 60) - 30.0, 120.0, -90.0), StormNear.TIP, lot, 2)
 		CRAWLER:
 			var middle: Vector3 = flat.normalized() * distance + Vector3.UP * (distance * 0.34 + 40.0)
 			_bolt.crawl(middle, flat.normalized().cross(Vector3.UP) * distance * 0.62, lot)
@@ -241,7 +230,7 @@ func _strike_at(kind: int, place: Vector3, lot: int) -> void:
 		_:
 			var ground: Vector3 = flat.normalized() * distance + Vector3.UP * VALLEY_Y
 			_bolt.strike(flat.normalized().rotated(Vector3.UP, float(lot % 100) * 0.003 - 0.15) * distance + Vector3.UP * (distance * 0.38 + 60.0), ground, lot)
-	var brightness: float = Settings.flashing * (1.0 if kind == TOWER else remap(distance, BOLT_DISTANCE.x, BOLT_DISTANCE.y, 1.0, 0.45))
+	var brightness: float = Settings.flashing * remap(distance, BOLT_DISTANCE.x, BOLT_DISTANCE.y, 1.0, 0.45)
 	if brightness > 0.0:
 		_flash_light.look_at_from_position(direction * 30.0 + Vector3.UP * 14.0, Vector3.ZERO)
 		if _flash:
@@ -253,14 +242,10 @@ func _strike_at(kind: int, place: Vector3, lot: int) -> void:
 		_flash.tween_method(_show_bolt.bind(direction, brightness, 0.25), 0.0, 1.0, grows)
 		for swell: Vector3 in [Vector3(0.25, lights, 0.08), Vector3(lights, lights * 0.5, 0.22), Vector3(lights * 0.5, lights * 0.72, 0.12), Vector3(lights * 0.72, 0.0, 0.75)]:
 			_flash.tween_method(_light_bolt.bind(direction, brightness), swell.x, swell.y, swell.z)
-	if kind == TOWER:
-		Events.tower_struck.emit()
 	if kind != CRAWLER and distance < CLOSE:
 		%StormNear.discharge()
 	await get_tree().create_timer(0.16 + distance / SPEED_OF_SOUND, false).timeout
-	if kind == TOWER:
-		_rumble(_near_thunder, 1.0, TOWER_DB)
-	elif kind != CRAWLER and distance < NEAR_THUNDER:
+	if kind != CRAWLER and distance < NEAR_THUNDER:
 		_rumble(_near_thunder, randf_range(0.8, 0.98), remap(distance, BOLT_DISTANCE.x, NEAR_THUNDER, -8.0, -13.0))
 	elif distance < FAR_THUNDER:
 		_rumble(_thunder, randf_range(0.62, 0.95), remap(distance, BOLT_DISTANCE.x, FAR_THUNDER, 0.0, -7.0))

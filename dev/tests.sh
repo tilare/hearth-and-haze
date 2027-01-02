@@ -15,7 +15,7 @@ each test15 figure motion grasp ways reach ring seats ceiling arrival chimneys f
 each test16 clubway clubbar clubseats clubtour clubwalls housewalls clubrooms clubmusic clubreach clubsmall clubsongs blisstrip blissbar clubcrowd clubcircle clubtoys
 each test18 oddcap living grove greattree eyes walls_hide warmup
 each test19 rainbow ice autumn
-each test17 openings orrery ropes galaxy isles land range village folk forest moon sun sundays mirrored aurora storm whale
+each test17 openings orrery ropes galaxy isles land range village folk forest moon sun sundays mirrored aurora storm ways whale
 each test13 setup page keys texts discord anew undo
 each test12 rod catches keepsakes globe fill habits mirror reflect arms grips wardrobe jar egg passers mug burn flip style taking weed slim tub around portal fungi chess notes tower niche
 each test11 lantern board meteors opening menu venom places wand ward small

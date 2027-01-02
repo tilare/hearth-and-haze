@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_poke.wav" id="10_10uwe"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_ember.wav" id="11_yy8uo"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/wand_pinch.wav" id="12_pgawv"]
-[ext_resource type="AudioStream" path="res://assets/audio/effects/wand_call.wav" id="wand_call"]
 [ext_resource type="Script" path="res://player/wizard/wizard_own_arm.gd" id="own59"]
 [ext_resource type="Resource" path="res://player/wizard/grips/wand.tres" id="grip_hand"]
 
@@ -376,12 +375,6 @@ bus = &"Effects"
 unique_name_in_owner = true
 stream = ExtResource("11_yy8uo")
 volume_db = -4.0
-bus = &"Effects"
-
-[node name="CallSound" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("wand_call")
-volume_db = -3.0
 bus = &"Effects"
 
 [node name="PinchSound" type="AudioStreamPlayer" parent="." unique_id=1503301070]

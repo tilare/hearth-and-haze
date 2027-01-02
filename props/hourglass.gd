@@ -16,6 +16,8 @@ const PILE: float = 0.046
 
 var _time: TimePhase
 var _weather: WeatherData
+## The one outside, until a moment ago.
+var _was: WeatherData
 var _row: int = Row.TIME
 var _flipping: bool = false
 ## How far the sand has run, from 0 (all on top) to 1.
@@ -50,7 +52,8 @@ func _ready() -> void:
 	_lean.row_pressed.connect(_change_row)
 	_lean.side_pressed.connect(func(step: int) -> void: _turn_time(step) if _row == Row.TIME else _turn_weather(step))
 	_lean.confirmed.connect(_flip)
-	Events.weather_changed.connect(func(weather: WeatherData) -> void: _tint_to(weather.sand_color))
+	_was = Climate.weather
+	Events.weather_changed.connect(_on_weather_changed)
 
 
 func _process(delta: float) -> void:
@@ -80,6 +83,7 @@ func _pour_sand() -> void:
 func _on_entered() -> void:
 	_time = Climate.phase
 	_weather = Climate.weather
+	_was = _weather
 	_row = Row.TIME
 	_describe()
 
@@ -140,7 +144,9 @@ func perform(_action: StringName, args: Array, mine: bool) -> void:
 	if not changed and mine:
 		Events.happened.emit(&"hourglass_agreed")
 	Climate.sweep_to(_time)
-	Climate.set_weather(_weather)
+	# It only starts one: after a while the weather goes its own ways again.
+	if _weather != Climate.weather or not changed:
+		Climate.ask_for_weather(_weather)
 	if mine:
 		Events.remarked.emit(_weather.remark if changed else "It is already exactly like that. The hourglass is being polite about it.")
 	_tint_to(_weather.sand_color)
@@ -166,6 +172,19 @@ func _turn_over() -> void:
 	_run = 1.0 - _run
 	_flipping = false
 	_lean.interactable.enabled = true
+
+
+## It may change by itself while somebody leans over the dial: what they have chosen stays, what they left alone follows.
+func _on_weather_changed(weather: WeatherData) -> void:
+	var follows: bool = not _lean.active or _weather == _was
+	_was = weather
+	if not follows:
+		_describe()
+		return
+	_tint_to(weather.sand_color)
+	if _lean.active:
+		_weather = weather
+		_describe()
 
 
 func _tint_to(color: Color) -> void:

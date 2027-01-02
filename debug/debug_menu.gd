@@ -84,6 +84,7 @@ func _build() -> void:
 	_add_section("Weather")
 	for weather: WeatherData in Climate.weathers:
 		_add_button(weather.title, _set_weather.bind(weather))
+	_add_button("It moves on by itself", func() -> void: Climate.move_on())
 	_add_button("Strike lightning", func() -> void: weather_effects.strike())
 
 	_add_section("Moon")
@@ -97,7 +98,6 @@ func _build() -> void:
 	_add_button("Its front", _show_storm.bind(Storm.FRONT.x))
 	_add_button("It rages", _show_storm.bind(Storm.FULL))
 	_add_button("It leaves", _show_storm.bind(Storm.LEAVES))
-	_add_button("Strike the tower", func() -> void: weather_effects.strike_tower())
 	_add_section("Aurora")
 	_add_button("An outburst", _show_aurora)
 
@@ -319,13 +319,13 @@ func _show_night(kind: Moon.Kind) -> void:
 	Climate.set_weather(Climate.weathers[0])
 
 
-## Brings the night and the northern lights, and wakes them.
 ## The thunderstorm from this second of its life.
 func _show_storm(age: float) -> void:
 	_set_weather(Climate.find_weather(Storm.ID))
 	Climate.storm.age = age
 
 
+## Brings the night and the northern lights, and wakes them.
 func _show_aurora() -> void:
 	_set_weather(Climate.find_weather(&"aurora"))
 	(get_tree().get_first_node_in_group(&"room_environment") as RoomEnvironment).aurora.call_up()
@@ -342,7 +342,7 @@ func _show_day(every: int, which: int, clock: float) -> void:
 func _set_weather(weather: WeatherData) -> void:
 	if weather.night_only:
 		Climate.sweep_to(Climate.find_time(Climate.NIGHT))
-	Climate.set_weather(weather)
+	Climate.ask_for_weather(weather)
 
 
 func _screenshot() -> void:

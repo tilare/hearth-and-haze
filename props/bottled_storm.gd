@@ -46,7 +46,6 @@ func _ready() -> void:
 	_lean.confirmed.connect(func() -> void: Party.room.ask(self, &"let_go"))
 	Party.room.share(self, {&"let_go": []})
 	Events.lightning_flashed.connect(_on_lightning)
-	Events.tower_struck.connect(func() -> void: charge = 1.0)
 
 
 func _process(delta: float) -> void:

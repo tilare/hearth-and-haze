@@ -13,10 +13,7 @@ const POKE: StringName = &"poke"
 const EMBER: StringName = &"ember"
 const PINCH: StringName = &"pinch"
 
-## Held up into a thunderstorm.
-const CALL: StringName = &"call"
-
-const SPELLS: Array[StringName] = [SPARK, GUST, WARD, POKE, EMBER, PINCH, CALL]
+const SPELLS: Array[StringName] = [SPARK, GUST, WARD, POKE, EMBER, PINCH]
 ## Other wizards' spells are this much quieter, and more so from afar.
 const PUPPET_DB: float = -5.0
 
@@ -98,22 +95,9 @@ const PINCH_POSES: Array[Array] = [
 	[1.02, HIDDEN[0], HIDDEN[1]],
 ]
 const PINCH_LEAVES: float = 0.43
-## Up into the sky, where it is held, trembling, until the air is full.
-const CALL_POSES: Array[Array] = [
-	[0.50, Vector3(0.19, -0.13, -0.42), Vector3(34.0, 10.0, -6.0)],
-	[0.72, Vector3(0.16, -0.04, -0.46), Vector3(42.0, 8.0, -2.0)],
-	[1.45, Vector3(0.16, -0.01, -0.47), Vector3(45.0, 8.0, 0.0)],
-	[1.62, Vector3(0.18, -0.10, -0.40), Vector3(34.0, 10.0, -6.0)],
-	[2.00, Vector3(0.18, -0.13, -0.42), Vector3(30.0, 11.0, -4.0)],
-	[2.45, HIDDEN[0], HIDDEN[1]],
-]
-const CALL_LEAVES: float = 1.45
-## Radians.
-const TREMBLE: float = 0.012
-const FLAME_SIZE: float = 0.16
 
 const FIRE_LIGHT: Color = Color(1.0, 0.62, 0.28)
-const STORM_LIGHT: Color = Color(0.62, 0.55, 1.0)
+const FLAME_SIZE: float = 0.16
 const WARD_LIGHT: Color = Color(0.35, 1.0, 0.9)
 const AIR_RIBBON: Color = Color(0.30, 0.42, 0.50)
 const WARD_RIBBON: Color = Color(0.22, 0.95, 0.85)
@@ -180,7 +164,6 @@ var _volumes: Dictionary[AudioStreamPlayer, float] = {}
 @onready var _ward_sound: AudioStreamPlayer = %WardSound
 @onready var _poke_sound: AudioStreamPlayer = %PokeSound
 @onready var _ember_sound: AudioStreamPlayer = %EmberSound
-@onready var _call_sound: AudioStreamPlayer = %CallSound
 @onready var _pinch_sound: AudioStreamPlayer = %PinchSound
 @onready var _light_energy: float = _tip_light.light_energy
 
@@ -249,12 +232,8 @@ func cast(spell: StringName, target: Node3D, landed: Callable) -> void:
 			_poses = PINCH_POSES
 			_leaves_at = PINCH_LEAVES
 			_pinch_sound.play()
-		CALL:
-			_poses = CALL_POSES
-			_leaves_at = CALL_LEAVES
-			_call_sound.play()
 	_ribbon.color = WARD_RIBBON if spell == WARD else AIR_RIBBON
-	_tip_light.light_color = FIRE_LIGHT if spell == SPARK or spell == EMBER else STORM_LIGHT if spell == CALL else WARD_LIGHT
+	_tip_light.light_color = FIRE_LIGHT if spell == SPARK or spell == EMBER else WARD_LIGHT
 	_ribbon.clear()
 	_pose()
 	_grip.show()
@@ -274,7 +253,7 @@ func _put_away() -> void:
 ## Its sounds have no place, so the distance is worked out here.
 func _hush() -> void:
 	var away: float = global_position.distance_to(get_viewport().get_camera_3d().global_position)
-	for sound: AudioStreamPlayer in [_spark_sound, _gust_sound, _ward_sound, _poke_sound, _ember_sound, _pinch_sound, _call_sound]:
+	for sound: AudioStreamPlayer in [_spark_sound, _gust_sound, _ward_sound, _poke_sound, _ember_sound, _pinch_sound]:
 		if not _volumes.has(sound):
 			_volumes[sound] = sound.volume_db
 		sound.volume_db = _volumes[sound] + PUPPET_DB - linear_to_db(maxf(away * 0.5, 1.0))
@@ -306,9 +285,6 @@ func _pose() -> void:
 		var over: Vector2 = Vector2(cos(angle), sin(angle)) * drawn
 		turn += Vector3(over.y * TRACE_SWING.y, -over.x * TRACE_SWING.x, 0.0)
 		place += Vector3(over.x * TRACE_REACH.x, over.y * TRACE_REACH.y, 0.0)
-	elif _spell == CALL:
-		var trembles: float = smoothstep(0.6, CALL_LEAVES, _time) * (1.0 - smoothstep(CALL_LEAVES, CALL_LEAVES + 0.1, _time)) * TREMBLE
-		turn += Vector3(sin(_time * 61.0), sin(_time * 47.0), 0.0) * trembles
 	var turned := Basis.from_euler(turn + TILT * (PI / 180.0))
 	_grip.transform = Transform3D(turned, place + LOWERED - turned.z * FORWARD)
 
@@ -330,14 +306,10 @@ func _update_tip() -> void:
 	var ward: float = 0.0
 	if _spell == WARD or _spell == POKE:
 		ward = smoothstep(0.1, 0.34, _time) * (1.0 - smoothstep(_leaves_at, _leaves_at + 0.12, _time))
-	var storm: float = 0.0
-	if _spell == CALL:
-		storm = smoothstep(0.45, CALL_LEAVES, _time) * (1.0 - smoothstep(CALL_LEAVES + 0.05, CALL_LEAVES + 0.5, _time))
-	_flame.extra = storm
 	_ward_glow.visible = ward > 0.02
 	_ward_glow.scale = Vector3.ONE * maxf(ward * (0.92 + 0.1 * sin(_time * 21.0)), 0.01)
 	_tip_glow.scale = Vector3.ONE * maxf(glow * (0.85 + 0.25 * sin(_time * 60.0)), 0.01)
-	_tip_light.light_energy = _light_energy * maxf(maxf(glow, ward * 0.7), storm * 0.8) * (EMBER_BRIGHTNESS if _spell == EMBER else 1.0)
+	_tip_light.light_energy = _light_energy * maxf(glow, ward * 0.7) * (EMBER_BRIGHTNESS if _spell == EMBER else 1.0)
 	_tip_sparks.emitting = _spell == SPARK and _time > 0.25 and _time < SPARK_LEAVES + 0.05
 	var draws: bool = _spell == GUST and _time > TWIRL_FROM + 0.05 or _spell == WARD and _time > TRACE_FROM - 0.04
 	_ribbon.emitting = draws and _time < _leaves_at + 0.03
@@ -345,10 +317,6 @@ func _update_tip() -> void:
 
 func _release() -> void:
 	_released = true
-	if _spell == CALL:
-		# The answer comes from above.
-		_landed.call()
-		return
 	_flight = 0.0
 	_flying = _spell
 	_origin = _tip.global_position

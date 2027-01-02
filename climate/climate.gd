@@ -8,6 +8,8 @@ const WEATHERS_DIR: String = "res://climate/weathers"
 const DAY_SECONDS: float = 3000.0
 const SWEEP_SECONDS: float = 5.0
 const WEATHER_SECONDS: float = 6.0
+## By itself it changes more slowly.
+const DRIFT_SECONDS: float = 40.0
 const SETTLE_SECONDS: float = 80.0
 const MELT_SECONDS: float = 50.0
 ## Snow goes slowly enough to see it drip.
@@ -72,6 +74,9 @@ var rainbow_left: float = 0.0
 var eclipse_shown: float = 1.0
 ## Where the thunderstorm is in its life.
 var storm: Storm = Storm.new()
+## What the weather does by itself, and for how many seconds it will still stay as it is.
+var ways: WeatherWays = WeatherWays.new()
+var weather_left: float = 0.0
 ## The breath of the weather, from 0 to 1: rain comes in waves, a blizzard opens and closes. The same for everybody here.
 var gust: float = 0.5
 ## The same for the leaves that found their way into the room.
@@ -90,6 +95,7 @@ var _sweep: Tween
 var _sweeps_to: TimePhase
 var _air_from: WeatherData = WeatherData.new()
 var _air_mix: float = 1.0
+var _air_seconds: float = WEATHER_SECONDS
 var _storm_air: WeatherData = WeatherData.new()
 var _phase_fields: Array[StringName] = _blendable(TimePhase.new())
 var _air_fields: Array[StringName] = _blendable(WeatherData.new())
@@ -120,6 +126,12 @@ func _process(delta: float) -> void:
 	_update_phase()
 	if weather.night_only and phase.id != NIGHT and not is_sweeping() and not Party.is_visiting():
 		set_weather(weathers[0])
+	if not Party.is_visiting():
+		ways.advance(days(delta))
+		weather_left -= delta * _pace()
+		# The hourglass has its say first.
+		if weather_left <= 0.0 and not is_sweeping():
+			move_on()
 	_update_air(delta)
 	_see_stars(Trips.opened())
 	Wind.strength = seen_air.wind
@@ -137,11 +149,11 @@ func _update_air(delta: float) -> void:
 		rainbow_left = RAINBOW_SECONDS
 	RenderingServer.global_shader_parameter_set(&"storm_sky", storm.shown() * Vector4(1.0, 1.0, 1.0, 1.0 - Trips.opened()))
 	if is_storm and storm.is_over() and not Party.is_visiting():
-		set_weather(weathers[0])
+		move_on(weathers[0])
 		is_storm = false
 	if _air_mix >= 1.0 and not is_storm:
 		return
-	_air_mix = minf(_air_mix + delta / WEATHER_SECONDS, 1.0)
+	_air_mix = minf(_air_mix + delta / _air_seconds, 1.0)
 	var target: WeatherData = weather
 	if is_storm:
 		var between: Array = storm.air(weather, weathers[0])
@@ -218,7 +230,7 @@ func moon_age() -> float:
 func drift() -> Dictionary:
 	return {"clock": clock, "nights": nights, "sweeps_to": String(_sweeps_to.id) if is_sweeping() else "", "weather": String(weather.id),
 			"pace": _pace(), "snow": snow_cover, "wet": wetness, "leaves": leaf_litter, "indoors": indoor_litter,
-			"ice": ice, "autumn": autumn, "rainbow": rainbow_left, "storm": storm.age}
+			"ice": ice, "autumn": autumn, "rainbow": rainbow_left, "storm": storm.age, "blends": _air_seconds}
 
 
 func follow(state: Dictionary) -> void:
@@ -233,7 +245,7 @@ func follow(state: Dictionary) -> void:
 	rainbow_left = state.get("rainbow", rainbow_left)
 	for entry: WeatherData in weathers:
 		if entry.id == state["weather"]:
-			set_weather(entry)
+			set_weather(entry, clampf(float(state.get("blends", WEATHER_SECONDS)), 1.0, DRIFT_SECONDS))
 	# Small differences do not matter, and a jump could be seen.
 	if absf(float(state.get("storm", storm.age)) - storm.age) > STORM_GAP:
 		storm.age = float(state["storm"])
@@ -265,6 +277,12 @@ func _recall() -> void:
 	rainbow = 0.0
 	# One from before storms came and went is in the middle of it.
 	storm.age = float(Progress.recall("storm_age", Storm.FULL))
+	# Until 2027 a weather stayed for good; one from then stays for its usual time.
+	ways.spell = clampi(int(Progress.recall("weather_spell", 0)), 0, WeatherWays.Spell.size() - 1) as WeatherWays.Spell
+	ways.spell_left = float(Progress.recall("weather_spell_left", 1.0))
+	weather_left = float(Progress.recall("weather_left", 0.0))
+	if weather_left <= 0.0 or weather.id == Storm.ID:
+		weather_left = ways.length(weather.id)
 	storm.presence = 1.0 if weather.id == Storm.ID else 0.0
 
 
@@ -279,6 +297,9 @@ func _remember() -> void:
 	Progress.remember("ice", ice)
 	Progress.remember("autumn", autumn)
 	Progress.remember("storm_age", storm.age)
+	Progress.remember("weather_left", weather_left if is_finite(weather_left) else 0.0)
+	Progress.remember("weather_spell", int(ways.spell))
+	Progress.remember("weather_spell_left", ways.spell_left)
 
 
 ## Lets part of a day slip by at once.
@@ -316,15 +337,32 @@ func sweep_to(target: TimePhase) -> void:
 		clock = fposmod(value, 1.0), clock, end, SWEEP_SECONDS)
 
 
-func set_weather(target: WeatherData) -> void:
+## Somebody wants this weather. It stays for a while, and then goes its own ways again.
+func ask_for_weather(target: WeatherData) -> void:
+	ways.asked_for(target.id)
+	set_weather(target)
+	weather_left = ways.length(target.id)
+
+
+## One weather has lasted long enough. Another follows, or `wanted`.
+func move_on(wanted: WeatherData = null) -> void:
+	var what: Array = [wanted.id, ways.length(wanted.id)] if wanted else ways.next(weather.id, nights, clock)
+	set_weather(find_weather(what[0]), DRIFT_SECONDS)
+	weather_left = what[1]
+
+
+## Blends into it in so many seconds.
+func set_weather(target: WeatherData, seconds: float = WEATHER_SECONDS) -> void:
 	if target == weather:
 		return
+	_air_seconds = seconds
+	weather_left = ways.length(target.id)
 	_blend(air, air, _air_from, _air_fields, 1.0)
 	_air_mix = 0.0
 	if target.id == Storm.ID:
 		storm.begin()
 	if weather.rain > 0.2 and target.rain < 0.1 and wetness > 0.4 and not Party.is_visiting() and randf() < RAINBOW_CHANCE:
-		rainbow_left = RAINBOW_SECONDS
+		rainbow_left = RAINBOW_SECONDS + seconds
 	weather = target
 	Events.weather_changed.emit(weather)
 

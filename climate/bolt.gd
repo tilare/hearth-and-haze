@@ -15,8 +15,6 @@ var _tool: SurfaceTool
 var _dice: RandomNumberGenerator = RandomNumberGenerator.new()
 var _vertices: int = 0
 var _width: float = 1.0
-## Breaks up more often, for one seen from close by.
-var _finer: int = 0
 
 @onready var _material: ShaderMaterial = material_override as ShaderMaterial
 
@@ -28,8 +26,7 @@ func _ready() -> void:
 
 
 ## From the clouds to a place on the ground.
-func strike(from: Vector3, to: Vector3, lot: int, finer: int = 0) -> void:
-	_finer = finer
+func strike(from: Vector3, to: Vector3, lot: int) -> void:
 	_begin(from.lerp(to, 0.6).length(), lot)
 	_grow(from, to, 0, 0.0, 1.0, 1.0)
 	_finish()
@@ -37,7 +34,6 @@ func strike(from: Vector3, to: Vector3, lot: int, finer: int = 0) -> void:
 
 ## Across the clouds, both ways from `middle`, without touching the ground.
 func crawl(middle: Vector3, along: Vector3, lot: int) -> void:
-	_finer = 0
 	_begin(middle.length(), lot)
 	for way: float in [-1.0, 1.0]:
 		_grow(middle, middle + along * way * _dice.randf_range(0.8, 1.15), 0, 0.0, 1.0, 1.15)
@@ -67,7 +63,7 @@ func _finish() -> void:
 
 ## `starts` and `ends` say when the strike gets there, as a share of its time.
 func _grow(from: Vector3, to: Vector3, depth: int, starts: float, ends: float, light: float) -> void:
-	var points: PackedVector3Array = _broken(from, to, BREAKS + _finer - depth)
+	var points: PackedVector3Array = _broken(from, to, BREAKS - depth)
 	var count: int = points.size()
 	_ribbon(points, depth, starts, ends, light)
 	if depth >= MOST_DEPTH - 1:

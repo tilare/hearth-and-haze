@@ -11,9 +11,6 @@ const OUTDOORS_Z: float = -5.5
 ## Above it there is only the roof of the tower.
 const ROOF: float = 12.0
 
-## By how much more it burns than the others, like the tip of a wand that calls.
-var extra: float = 0.0
-
 var _shown: float = 0.0
 
 ## How much there is everywhere, set by climate/storm_near.gd.
@@ -40,7 +37,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var target: float = maxf(strength, extra) if global_position.z < OUTDOORS_Z or global_position.y > ROOF else 0.0
+	var target: float = strength if global_position.z < OUTDOORS_Z or global_position.y > ROOF else 0.0
 	_shown = move_toward(_shown, target, delta * FADES)
 	visible = _shown > 0.02
 	if visible:
