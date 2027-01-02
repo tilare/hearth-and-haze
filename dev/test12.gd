@@ -223,7 +223,7 @@ func t_egg() -> void:
 func t_passers() -> void:
 	var seen := moments(); var p = main.get_node("PassersBy"); var near := []; E.passer_near.connect(func(k): near.append(str(k))); ok(p.who == &"" and p._next > 60, "nobody at first"); C.sweep_to(C.find_time(&"day")); C.set_weather(C.find_weather(&"clear")); await secs(7); ok(p._willing() == &"dragon", "a dragon by day")
 	var cases := [["night","clear","witch"],["day","mist","dragon"],["day","thunderstorm",""],["day","blizzard",""],["night","rain","witch"]]
-	for c in cases: C.sweep_to(C.find_time(StringName(c[0]))); C.set_weather(C.find_weather(StringName(c[1]))); await secs(8); ok(str(p._willing()) == c[2], "%s, %s: %s" % [c[0], c[1], p._willing()])
+	for c in cases: C.sweep_to(C.find_time(StringName(c[0]))); C.set_weather(C.find_weather(StringName(c[1]))); C.storm.age = 200.0; await secs(8); ok(str(p._willing()) == c[2], "%s, %s: %s" % [c[0], c[1], p._willing()])
 	C.sweep_to(C.find_time(&"day")); C.set_weather(C.find_weather(&"clear")); await secs(8)
 	for kind in ["dragon","witch"]:
 		for round in 6:

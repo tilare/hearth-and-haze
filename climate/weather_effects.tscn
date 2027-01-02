@@ -27,6 +27,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/birds.ogg" id="11_vwaf2"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/crickets.mp3" id="12_wjsra"]
 [ext_resource type="AudioStream" path="res://assets/audio/effects/meteor.wav" id="meteor_snd"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/thunder_near.wav" id="thunder_near"]
+[ext_resource type="AudioStream" path="res://assets/audio/effects/thunder_far.wav" id="thunder_far"]
+[ext_resource type="Shader" path="res://climate/lightning.gdshader" id="lightning_shader"]
+[ext_resource type="Script" path="res://climate/bolt.gd" id="bolt_script"]
+[ext_resource type="Script" path="res://climate/storm_near.gd" id="storm_near"]
 
 [sub_resource type="Curve" id="Curve_a70em"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -236,14 +241,10 @@ render_priority = 0
 shader = ExtResource("2_sa6xr")
 shader_parameter/tint = Color(0.12, 0.1, 0.16, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5jkd"]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-disable_fog = true
-albedo_color = Color(3.2, 3.4, 5, 0.99)
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_y5jkd"]
+shader = ExtResource("lightning_shader")
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_rr8sj"]
+[sub_resource type="QuadMesh" id="bolt_mesh"]
 
 [sub_resource type="Image" id="Image_es3gk"]
 data = {
@@ -651,13 +652,30 @@ unique_name_in_owner = true
 material_override = SubResource("StandardMaterial3D_y5jkd")
 cast_shadow = 0
 extra_cull_margin = 16000.0
-mesh = SubResource("ImmediateMesh_rr8sj")
+mesh = SubResource("bolt_mesh")
+script = ExtResource("bolt_script")
 
 [node name="Thunder" type="AudioStreamPlayer" parent="." unique_id=2044210917]
 unique_name_in_owner = true
 stream = ExtResource("7_u14g1")
 max_polyphony = 3
 bus = &"Thunder"
+
+[node name="ThunderNear" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("thunder_near")
+max_polyphony = 3
+bus = &"Thunder"
+
+[node name="ThunderFar" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("thunder_far")
+max_polyphony = 4
+bus = &"Thunder"
+
+[node name="StormNear" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("storm_near")
 
 [node name="RainSound" type="AudioStreamPlayer3D" parent="." unique_id=1966676628]
 unique_name_in_owner = true

@@ -45,6 +45,8 @@
 | Time, rain, snow, darkness, dragon | What the villagers and their animals do, see 55 |
 | Looking at a villager through the telescope | Sometimes they wave, see 55 |
 | Lightning outside | The flask on the shelf fills up, see 43 |
+| Looking up into a thunderstorm, outdoors | The wand can call a bolt to the roof: flask full, candles startled, flames on railings and tips go out, see 56 |
+| A thunderstorm overhead | Violet flames on everything that stands out, more the longer nothing struck nearby, see 56 |
 | Lute | Crystals of the same tones ring along, see 43 |
 | A touch on a crystal | Counts as a note: candles, jar, egg and fish answer |
 | Wind and rain outside | Waves and rain in the bottle with the ship |

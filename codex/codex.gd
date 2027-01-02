@@ -27,7 +27,7 @@ extends Node
 ##   odd_cap (it made somebody small), great_tree, eyes_closed (all three: Wisecaps),
 ##   saw:dragon, saw:witch, saw:fireworks (over the valley, in plain view),
 ##   crystal_rung, ship_blown, bottle_whale, land_waved, land_weather, land_statue, eye_rolled,
-##   drain_startled, mandrake_woken, koi_undone, moonflower_breathed, moonflower_sulked, storm_let_go, storm_fed
+##   drain_startled, mandrake_woken, koi_undone, moonflower_breathed, moonflower_sulked, storm_let_go, storm_fed, lightning_called
 ##   (the curiosities on the shelves), train_called, train_boarded, train_ridden (a whole lap),
 ##   emote:<id> (a gesture), danced (for a while), every_dance, foretold (read in the self-turning book before it happened),
 ##   chess_begun, chess_queen_taken, chess_promoted, chess_check, chess_mate, chess_given_up,
@@ -43,6 +43,7 @@ extends Node
 ##   moon:harvest, moon:eclipse, moon:blue, moon:thin (it is up and looks like that, see climate/moon.gd),
 ##   sun:eclipse, sun:green, sun:dogs (it is up and does that, see climate/sun.gd),
 ##   aurora:dancing (the northern lights are wild, see climate/aurora.gd),
+##   storm:coming, storm:leaving (the thunderstorm, see climate/storm.gd),
 ##   line_out, bite (something is on it), fish (in the aquarium), passer:dragon, passer:witch (crossing now), fireworks (over the village), train (on its way), dancing, chess (a match is on), in_club, club_song (somebody's, heard in there), found:<progress id>. Props set their own states with set_state().
 
 ## A moment happened, whichever system it came from. Characters react to these.

@@ -13,6 +13,8 @@ enum Stage { IDLE, SWINGING, CASTING, WAITING, BITE, REELING, SHOWING }
 const GROUP: StringName = &"fishing_rod"
 const FISHLESS_KEY: String = "fishless"
 const LENGTH: float = 1.9
+## Saint Elmo's fire at its tip in a thunderstorm.
+const FLAME_SIZE: float = 0.14
 const CAST_SECONDS: float = 4.2
 const REEL_SECONDS: float = 6.5
 ## Seconds until something bites, and how much sooner for somebody who sits.
@@ -74,6 +76,7 @@ var out: float = 0.0
 
 ## Being told what somebody else did with it.
 var _follows: bool = false
+var _flame: Elmo
 var _imitated: String = ""
 ## Frames since the wizard who holds this one put it in its place.
 var _unplaced: int = 0
@@ -109,6 +112,8 @@ func _ready() -> void:
 	_line.global_transform = Transform3D.IDENTITY
 	_lure.top_level = true
 	_hook = _tip()
+	_flame = Elmo.make(FLAME_SIZE)
+	add_child(_flame)
 	if is_puppet:
 		portal = get_tree().get_first_node_in_group(FishingPortal.GROUP) as FishingPortal
 		return
@@ -477,6 +482,7 @@ func _bend_rod(delta: float) -> void:
 	_bend = (_bend + _bend_speed * step).limit_length(MOST_BEND)
 	for surface: int in _rod.mesh.get_surface_count():
 		(_rod.get_surface_override_material(surface) as ShaderMaterial).set_shader_parameter("bend", _bend)
+	_flame.position = Vector3(0.0, LENGTH, 0.0) + _bend
 
 
 func _tip() -> Vector3:

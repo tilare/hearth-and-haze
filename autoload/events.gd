@@ -111,6 +111,8 @@ signal time_changed(phase: TimePhase)
 signal weather_changed(weather: WeatherData)
 ## Sent every frame of a lightning flash, ending with strength 0.
 signal lightning_flashed(direction: Vector3, strength: float)
+## Lightning struck the roof of the tower.
+signal tower_struck
 ## Sent every frame of a large meteor: where its head and the end of its tail are, ending with strength 0.
 signal meteor_passed(head: Vector3, tail: Vector3, strength: float)
 

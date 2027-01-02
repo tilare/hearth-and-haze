@@ -16,10 +16,14 @@ float unveiled(vec3 dir) {
 	if (dir.y <= 0.0) {
 		return 0.0;
 	}
-	float edge = cloud_edge(clouds, overcast);
+	float covered = storm_cover(dir, cloud_drift, overcast);
+	float edge = cloud_edge(clouds, covered);
 	float cover = smoothstep(edge, edge + 0.09, cloud_shape(dir, cloud_drift)) * smoothstep(0.0, 0.14, dir.y);
 	float behind_moon = smoothstep(moon_size * 0.97, moon_size * 1.08, acos(clamp(dot(dir, moon_direction), -1.0, 1.0)));
 	// In an eclipse neither the moon nor the brightest of the crown lets any through.
 	behind_moon *= mix(1.0, smoothstep(0.045, 0.075, acos(clamp(dot(dir, sun_direction), -1.0, 1.0))), sun_moon.z);
-	return stars * (1.0 - overcast) * (1.0 - cover * 0.92) * smoothstep(0.0, 0.2, dir.y) * behind_moon;
+	if (storm_sky.z * storm_sky.w > 0.0) {
+		cover = max(cover, storm_tower(dir, seconds, vec2(0.0, 1.0)).a * storm_sky.w * 1.08);
+	}
+	return stars * (1.0 - covered) * (1.0 - cover * 0.92) * smoothstep(0.0, 0.2, dir.y) * behind_moon;
 }

@@ -15,6 +15,8 @@ uniform vec3 moon_direction = vec3(0.0, -1.0, 0.0);
 uniform float moon : hint_range(0.0, 1.0) = 0.0;
 uniform float stars : hint_range(0.0, 1.0) = 0.0;
 uniform float overcast : hint_range(0.0, 1.0) = 0.0;
+/// What a thunderstorm's clouds are made of.
+uniform vec3 storm_color : source_color = vec3(0.2);
 uniform float clouds : hint_range(0.0, 1.0) = 0.2;
 uniform float meteors : hint_range(0.0, 1.0) = 0.0;
 /// One large meteor: its head, the end of its tail, and how bright it is.
@@ -151,7 +153,10 @@ vec3 fireball_light(vec3 dir) {
 void sky() {
 	vec3 dir = EYEDIR;
 	vec3 color = gradient(dir);
-	float clear = 1.0 - overcast;
+	float covered_here = storm_cover(dir, cloud_drift, overcast);
+	float clear = 1.0 - covered_here;
+	// How much of the clouds here belongs to a thunderstorm.
+	float stormy = storm_sky.w * covered_here;
 	float above = step(-0.01, dir.y);
 	float sun_angle = acos(clamp(dot(dir, sun_direction), -1.0, 1.0));
 	float burning = fire * clear;
@@ -215,7 +220,7 @@ void sky() {
 	if (!AT_CUBEMAP_PASS && (sun_energy > 0.01 || burning > 0.0) && sun_angle < 1.3) {
 		vec3 beside = normalize(cross(sun_direction, vec3(0.0, 1.0, 0.0)));
 		vec2 around = normalize(vec2(dot(dir, beside), dot(dir, cross(beside, sun_direction))) + 0.00001);
-		float shafts = sun_rays(dir, sun_direction, sun_angle, around, seconds, cloud_drift, cloud_edge(clouds, overcast));
+		float shafts = sun_rays(dir, sun_direction, sun_angle, around, seconds, cloud_drift, cloud_edge(clouds, covered_here));
 		rays = mix(sunlight * 0.032, mix(vec3(1.0, 0.36, 0.06), vec3(0.70, 0.10, 0.04), afterglow) * 0.42, max(fire, low * 0.35)) * (1.0 - dusk) * unhidden * shafts * clear * above;
 		color += rays;
 		if (sun_dogs > 0.0 && sun_angle > 0.3 && sun_angle < 0.7) {
@@ -223,30 +228,53 @@ void sky() {
 		}
 	}
 
-	if (dir.y > 0.0 && clouds + overcast > 0.0) {
+	if (storm_sky.z * storm_sky.w > 0.0 && !AT_CUBEMAP_PASS) {
+		vec3 toward = sun_energy > 0.05 ? sun_direction : moon_direction;
+		float from_left = clamp((atan(toward.x, -toward.z) - STORM_COMPASS) * 1.3, -0.9, 0.9);
+		vec4 tower = storm_tower(dir, seconds, normalize(vec2(from_left, 0.45 + max(toward.y, 0.0))));
+		if (tower.a > 0.0) {
+			float facing = smoothstep(-0.75, 0.80, tower.x);
+			vec3 lit = cloud_color * 1.02 + sunlight * 0.07;
+			vec3 shade = mix(storm_color * 0.95, horizon_color, 0.20);
+			lit = mix(lit, fire_here * mix(1.55, 0.95, afterglow) + 0.02 * (1.0 - dusk), burning * 0.85);
+			vec3 cloud = mix(shade, lit, facing * mix(0.45, 1.0, tower.y));
+			// Lightning shows its heads from within.
+			float near_flash = acos(clamp(dot(dir, normalize(flash_direction)), -1.0, 1.0));
+			cloud += vec3(0.62, 0.66, 1.0) * flash * exp(-near_flash * near_flash * 22.0) * (0.55 + 0.8 * facing);
+			vec3 feet = mix(horizon_color, color, 0.5);
+			color = mix(color, mix(feet, cloud, smoothstep(0.02, 0.24, dir.y)), tower.a * storm_sky.w * smoothstep(0.0, 0.05, dir.y));
+		}
+	}
+
+	if (dir.y > 0.0 && clouds + covered_here > 0.0) {
 		vec2 p = cloud_place(dir, cloud_drift);
 		float shape = cloud_at(p);
-		float edge = cloud_edge(clouds, overcast);
+		float edge = cloud_edge(clouds, covered_here);
 		float amount = smoothstep(edge, edge + 0.09, shape);
 		if (amount > 0.0) {
 			// Painted light: whichever side of a head turns to the sun, or by night to the moon.
 			vec3 toward = sun_energy > 0.05 ? sun_direction : moon_direction;
 			vec2 light_at = p + normalize(cloud_place(normalize(vec3(toward.x, max(toward.y, 0.05), toward.z)), cloud_drift) - p + 0.0001) * 0.10;
 			float turned = AT_CUBEMAP_PASS ? 0.0 : (shape - cloud_at(light_at)) * 6.0;
-			float thick = smoothstep(edge, edge + mix(0.32, 0.75, overcast), shape);
+			float thick = smoothstep(edge, edge + mix(0.32, 0.75, covered_here), shape);
 			float near_sun = exp(-sun_angle * 2.2) * clear;
 			vec3 lit = cloud_color * 0.94 + sunlight * (0.03 * clear + 0.10 * near_sun);
-			vec3 shade = cloud_color * mix(vec3(0.52, 0.55, 0.68), vec3(0.66), overcast);
+			vec3 shade = cloud_color * mix(vec3(0.52, 0.55, 0.68), vec3(0.66), covered_here);
 			// In the evening they burn from below: gold near the sun, coral and rose further off, dusk in their folds.
 			lit = mix(lit, fire_here * mix(1.35, 0.95, afterglow) + 0.02 * (1.0 - dusk), burning * 0.90);
 			shade = mix(shade, mix(vec3(0.085, 0.032, 0.105), fire_here, 0.28) * mix(1.0, 0.7, afterglow) * mix(1.0, 0.35, dusk), burning * 0.85);
+			if (stormy > 0.0) {
+				// Heavy and dark, with a shimmer of green where light still gets through.
+				lit = mix(lit, storm_color * 1.35, stormy * (1.0 - 0.45 * burning));
+				shade = mix(shade, storm_color * vec3(0.60, 0.68, 0.70), stormy);
+			}
 			vec3 cloud = mix(lit, shade, clamp(thick * 0.62 - turned * 0.55 + 0.10, 0.0, 1.0));
 			// The rim shines where the sun or moon is behind it.
 			cloud += (sunlight * near_sun * 0.22 + vec3(0.95, 0.27, 0.02) * burning * (1.0 - dusk) * exp(-sun_angle * 4.5) + (vec3(0.105, 0.126, 0.193) * exp(-moon_angle * 5.0) + (AT_CUBEMAP_PASS ? vec3(0.0) : moon_corona(moon_angle) * 0.75)) * moon_light * moon * clear) * (1.0 - thick) * (1.0 - thick);
-			color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.86, 0.96, overcast));
+			color = mix(color, cloud, amount * smoothstep(0.0, 0.14, dir.y) * mix(0.86, 0.96, covered_here));
 		}
 	}
-	if (dir.y > -0.02 && dir.y < 0.60 && clouds > 0.0 && overcast < 0.65 && !AT_CUBEMAP_PASS) {
+	if (dir.y > -0.02 && dir.y < 0.60 && clouds > 0.0 && covered_here < 0.65 && !AT_CUBEMAP_PASS) {
 		vec4 heap = cloud_heaps(dir, cloud_drift, clouds * clear);
 		if (heap.a > 0.0) {
 			// Light falls from above and from the side of the sun.
@@ -260,12 +288,12 @@ void sky() {
 			vec3 cloud = mix(shade, lit, clamp(facing * 0.85 + heap.z * 0.20, 0.0, 1.0));
 			// Their feet stand in the haze.
 			vec3 feet = mix(horizon_color, color, burning);
-			color = mix(color, mix(feet, cloud, smoothstep(0.02, 0.20, dir.y) * 0.80 + 0.18), heap.a * smoothstep(0.65, 0.15, overcast) * smoothstep(0.0, 0.16, clouds));
+			color = mix(color, mix(feet, cloud, smoothstep(0.02, 0.20, dir.y) * 0.80 + 0.18), heap.a * smoothstep(0.65, 0.15, covered_here) * smoothstep(0.0, 0.16, clouds));
 		}
 	}
 	if (!AT_CUBEMAP_PASS && sun_energy > 0.01) {
 		// Before thin clouds, behind thick ones.
-		float covered = smoothstep(cloud_edge(clouds, overcast), cloud_edge(clouds, overcast) + 0.16, cloud_shape(dir, cloud_drift)) * step(0.001, clouds);
+		float covered = smoothstep(cloud_edge(clouds, covered_here), cloud_edge(clouds, covered_here) + 0.16, cloud_shape(dir, cloud_drift)) * step(0.001, clouds);
 		if (sun_angle < SUN_SIZE * 14.0) {
 			if (sun_hidden > 0.0) {
 				float seen = clear * above * (1.0 - 0.75 * covered) * (1.0 - dark_glass);
@@ -295,8 +323,29 @@ void sky() {
 		body += vec3(2.4, 0.72, 0.07) * (1.0 - dusk) * bank.y * beside_sun;
 		color = mix(color, body, bank.x * burning * 0.72);
 	}
+	if (storm_sky.w > 0.0 && dir.y > 0.0 && !AT_CUBEMAP_PASS) {
+		float along = storm_along(dir, cloud_drift);
+		float behind = storm_sky.x - along;
+		if (storm_sky.x > 0.02 && behind > -0.10 && behind < 0.90) {
+			// Dark, lit along its edges by the sky it has not covered yet; under it hangs the rain.
+			vec3 shelf = storm_shelf(behind, dir, cloud_drift);
+			vec3 pale = mix(storm_color * 1.25 + horizon_color * 0.16, fire_color(fire_reach(dir, sun_angle)) * 0.55, fire * 0.6 * (1.0 - dusk));
+			vec3 dark = mix(storm_color * vec3(0.28, 0.33, 0.39), storm_color * vec3(0.66, 0.78, 0.78), smoothstep(0.5, 1.9, shelf.x));
+			color = mix(color, mix(dark, pale, shelf.y * 0.85), shelf.z * smoothstep(2.3, 1.3, shelf.x) * storm_sky.w * smoothstep(0.0, 0.05, dir.y));
+		}
+		float ahead = along - storm_sky.y;
+		if (storm_sky.y > 0.02 && ahead > -0.10 && ahead < 1.5) {
+			// Its back: pouches hang from it, and the light comes in from below.
+			vec2 p = cloud_place(dir, cloud_drift * 0.3);
+			float pouch = puffs(p * 2.3) * 0.75 + puffs(p * 5.1 + 7.0) * 0.25;
+			float shown = smoothstep(0.02, 0.30, ahead) * smoothstep(1.5, 0.5, ahead);
+			vec3 gold = mix(cloud_color * 0.85 + sunlight * 0.10, fire_color(fire_reach(dir, sun_angle)) * mix(1.3, 0.8, afterglow), fire * (1.0 - dusk));
+			vec3 under = mix(storm_color * 0.75, gold, smoothstep(0.30, 0.85, pouch) * exp(-max(ahead, 0.0) * 1.5) * 0.80);
+			color = mix(color, under, shown * storm_sky.w * 0.85 * smoothstep(0.04, 0.16, dir.y));
+		}
+	}
 	// Far haze joins the clouds to the horizon.
-	color = mix(color, cloud_color * 0.86, overcast * 0.85 * exp(-max(dir.y, 0.0) * 7.0));
+	color = mix(color, cloud_color * 0.86, covered_here * 0.85 * exp(-max(dir.y, 0.0) * 7.0));
 
 	if (flash > 0.0) {
 		// From inside the clouds: thin places light up, thick ones stay dark before it.

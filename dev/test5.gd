@@ -24,7 +24,7 @@ func run() -> void:
 	if part == "weathers":
 		for w in C.weathers:
 			if w.night_only: continue
-			C.set_weather(w); await secs(6.5)
+			C.set_weather(w); C.storm.age = 200.0; await secs(6.5)
 			var bad := []
 			for f in ["rain","snow","leaves","wind","fog_density","overcast"]:
 				if absf(C.air.get(f) - w.get(f)) > .001: bad.append(f)

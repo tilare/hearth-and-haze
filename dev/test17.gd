@@ -225,6 +225,25 @@ func t_aurora() -> void:
 	A.held = -1.0; A._stirred = 0.0; for i in 14: root.get_node("Events").note_played.emit(i % 8, Vector3.ZERO)
 	await secs(.2); ok(A.wild > .9 and A._ages.w < 1.0, "the lute wakes it: %.2f" % A.wild); ok(absf(A._tones.x - 5.0/7.0) < .01, "every string has its color")
 	C.set_weather(C.weathers[0]); await secs(7); ok(L.light.g < .001 and not X.holds(&"aurora:dancing"), "gone with the weather")
+func t_storm() -> void:
+	var C = root.get_node("Climate"); C.speed = 0; var X = root.get_node("Codex"); var S = C.storm; var W = main.get_node("WeatherEffects"); var M = W.get_node("StormNear"); var heard: Array = []; X.moment_passed.connect(func(m): heard.append(m)); var El = load("res://climate/elmo.gd"); var b = N("BottledStorm")
+	await at_time("day"); ok(S.presence == 0.0 and not M._use.enabled and M._use.collision_layer == 0, "no storm, and nothing in front of the eyes"); C.set_weather(C.find_weather(&"thunderstorm")); ok(S.age == 0.0, "it begins at the beginning"); await secs(6.5); ok(S.presence == 1.0 and C.air.rain < .01 and C.air.sunlight > .8, "it gathers in the sun")
+	var got := func(age: float): S.age = age; await secs(.15)
+	var from := 9.0; var wind := 0.0; var wet := -1.0; var at: float = -1.0
+	for i in 101:
+		var a := i * 5.0; if a >= S.OVER: break
+		await got.call(a); if a > 0: ok(absf(C.air.rain - wet) < .45, "no jump in the rain at %d" % a) if absf(C.air.rain - wet) >= .45 else null
+		wet = C.air.rain; wind = maxf(wind, C.air.wind); if a < S.BREAKS - 4: from = minf(from, 1.0 - wet); ok(S.front() >= at, "the front only comes on") if S.front() < at else null
+		at = S.front()
+	ok(from > .99, "dry until it breaks"); ok(wind > 3.4, "a gust before the rain: %.1f" % wind); await got.call(56.0); ok(C.air.wind < 1.0 and X.holds(&"storm:coming") and S.front() > .55, "a hush while the shelf hangs there"); ok(S.distance().x > 250.0, "far lightning first")
+	var bolts := [0]; W._bolt.visibility_changed.connect(func(): bolts[0] += 1 if W._bolt.visible else 0); S.age = S.BREAKS - .1; C.speed = 1; W._strike_in = 99.0; await secs(.8); C.speed = 0; ok(bolts[0] > 0, "it breaks with a bolt")
+	S.age = 200.0; M.charge = 1.0; await secs(1.0); ok(C.air.rain > .95 and El.strength > .95 and M.get_child(0)._shown > .9, "violet flames"); ok(S.rages(), "right over the tower")
+	await look(Vector3(-.3,0,-8.6), Vector3(-2,9,-20)); await secs(.5); var I = pl.get_node("Head/Camera/Interactor"); ok(I.focused == M._use and M._use.prompt == "Call the lightning", "one can call it: %s" % [I.focused.get_path() if I.focused else null]); b.charge = .3; bolts[0] = 0; var struck := [0]; E.tower_struck.connect(func(): struck[0] += 1)
+	M._use.interact(); await secs(1.2); ok(struck[0] == 0, "the air has to fill first"); await secs(.6); ok(struck[0] == 1 and bolts[0] > 0 and b.charge > .99, "it strikes the roof and fills the flask"); ok(M.charge < .3, "the flames are spent"); await secs(.3); ok(not M._use.enabled, "once at a time"); ok(&"lightning_called" in heard, "noted")
+	M._rests = 0.0; await look(Vector3(1.6,0,-8.5), Vector3(4,1,-20)); await secs(.3); ok(not M._use.enabled, "only looking up"); await look(Vector3(0,0,0), Vector3(0,9,-4)); await secs(.3); ok(not M._use.enabled, "only outdoors")
+	root.get_node("Progress").saving.emit(); ok(absf(root.get_node("Progress").recall("storm_age", 0.0) - 200.0) < 1.0, "remembered"); await got.call(450.0); ok(X.holds(&"storm:leaving") and S.back() > .4 and not S.rages() and not M._use.enabled, "it leaves")
+	await got.call(499.0); S.age = S.OVER + 1.0; await secs(.3); ok(C.weather.id == &"clear" and C.air.rain < .05, "and is over by itself"); await secs(6.5); ok(S.presence == 0.0 and not X.holds(&"storm:leaving") and El.strength < .01, "nothing left of it")
+	C.set_weather(C.find_weather(&"thunderstorm")); await secs(.2); E.slow_changes_skipped.emit(); await secs(6.5); ok(C.air.rain > .95 and S.age >= S.FULL, "skipped to the middle of it")
 func t_mirrored() -> void:
 	var C = root.get_node("Climate"); C.speed = 0; C.nights = C.FIRST_NIGHT; var R = main.get_node("RoomEnvironment"); var got := func(clock: float, n: StringName) -> Vector4: C.clock = clock; await secs(.25); return R.mirrored[n]
 	var moon: Vector4 = await got.call(.74, &"moon_shine"); ok(moon.x > .5 and absf(moon.w - .5) < .01, "a full moon on the lake: %s" % moon); ok((await got.call(.64, &"moon_shine")).x < .01, "not before it has risen over the ridge"); ok((await got.call(.74, &"sun_shine")).x < .01, "no sun at night")

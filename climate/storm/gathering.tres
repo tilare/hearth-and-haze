@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Script" path="res://climate/weather_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"thunderstorm"
+title = "Thunderstorm, gathering"
+overcast = 0.0
+clouds = 0.34
+sunlight = 0.95
+ambient = 0.98
+fog_density = 0.2
+wind = 0.4
+lightning = 0.15
+wind_sound = 0.04
+wildlife = 0.35

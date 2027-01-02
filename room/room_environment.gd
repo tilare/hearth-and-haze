@@ -18,6 +18,8 @@ const WINDOW_GLOW: float = 11.0
 ## Windows and lanterns of the valley. They go dark one by one between these times of the clock (past 1 is after midnight).
 const HOMES: ShaderMaterial = preload("res://materials/village_window.tres")
 const BEDTIME: Vector2 = Vector2(0.80, 1.04)
+## What is left of the light in the clouds of a thunderstorm.
+const STORM_CLOUD: Color = Color(0.40, 0.45, 0.52)
 const CLOUD_SPEED: float = 0.006
 ## How much a fully overcast sky darkens its clouds and the fog.
 const GLOOM: float = 0.42
@@ -243,6 +245,9 @@ func _update_sky() -> void:
 	_tint("ground_color", look.ground_color, cloud, gray * 0.4)
 	_tint("ground_horizon_color", look.ground_horizon_color, cloud, gray)
 	sky.set_shader_parameter("cloud_color", cloud)
+	# The same whether much or little of the sky is under it, which is what dims `cloud`.
+	var heavy: Color = look.cloud_color * STORM_CLOUD
+	sky.set_shader_parameter("storm_color", Color(heavy.r, heavy.g, heavy.b))
 	sky.set_shader_parameter("sun_color", look.sun_color)
 	var sun_at: Vector2 = _along(SUN_PATH)
 	sky.set_shader_parameter("sun_energy", look.sun_energy * smoothstep(-5.0, 3.0, sun_at.y))

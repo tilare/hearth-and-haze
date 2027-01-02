@@ -5,7 +5,18 @@ extends Node3D
 const SILENT_DB: float = -60.0
 const FADE_DB: float = 30.0
 const STRIKE_GAP: Vector2 = Vector2(6.0, 17.0)
-const BOLT_DISTANCE: Vector2 = Vector2(150.0, 420.0)
+const BOLT_DISTANCE: Vector2 = Vector2(120.0, 950.0)
+## To the ground, across the clouds, or into the roof of the tower. Sent to visitors.
+const GROUND: int = 0
+const CRAWLER: int = 1
+const TOWER: int = 2
+const CRAWLERS: float = 0.3
+## A strike this close empties the air (climate/storm_near.gd).
+const CLOSE: float = 270.0
+## Up to there thunder cracks, and up to there it is more than a rumble.
+const NEAR_THUNDER: float = 240.0
+const FAR_THUNDER: float = 480.0
+const TOWER_DB: float = -6.0
 ## Slower than real sound, because the valley is smaller than it looks.
 const SPEED_OF_SOUND: float = 170.0
 const VALLEY_Y: float = -70.0
@@ -18,11 +29,18 @@ const METEOR_TAIL: float = 0.34
 const METEOR_COLOR: Color = Color(0.72, 1.0, 0.88)
 ## Lightning that stays inside the clouds: seconds between two, and how loud its thunder is.
 const GLOW_GAP: Vector2 = Vector2(3.5, 10.0)
-const GLOW_DB: float = -11.0
+const GLOW_DB: float = -12.0
+## How bright they are beside a bolt.
+const GLOW_LIGHT: float = 0.46
+## How much lightning there has to be for them, and for bolts.
+const GLOW_LEAST: float = 0.1
+const STRIKE_LEAST: float = 0.25
 
 var _strike_in: float = 5.0
 var _glow_in: float = 3.0
 var _meteor_in: float = 4.0
+## How old the thunderstorm was a moment ago.
+var _storm_age: float = 0.0
 ## How bright the present lightning is, which lights up the rain, too.
 var _lightning: float = 0.0
 var _flash: Tween
@@ -39,7 +57,9 @@ var _meteor: Tween
 @onready var _flock: Node3D = %Flock
 @onready var _litter: Node3D = %Litter
 @onready var _flash_light: DirectionalLight3D = %FlashLight
-@onready var _bolt: MeshInstance3D = %Bolt
+@onready var _bolt: Bolt = %Bolt
+@onready var _near_thunder: AudioStreamPlayer = %ThunderNear
+@onready var _far_thunder: AudioStreamPlayer = %ThunderFar
 @onready var _thunder: AudioStreamPlayer = %Thunder
 @onready var _lightning_color: Color = _flash_light.light_color
 @onready var _meteor_sound: AudioStreamPlayer = %MeteorSound
@@ -51,10 +71,9 @@ var _meteor: Tween
 
 
 func _ready() -> void:
-	_bolt.hide()
 	_flash_light.hide()
 	var lights: Array[StringName] = [&"strike", &"glow", &"meteor"]
-	Party.room.share(self, {&"strike": [TYPE_FLOAT, TYPE_VECTOR3], &"glow": [TYPE_FLOAT, TYPE_VECTOR3], &"meteor": [TYPE_VECTOR3, TYPE_VECTOR3]}, lights)
+	Party.room.share(self, {&"strike": [TYPE_INT, TYPE_VECTOR3, TYPE_INT], &"glow": [TYPE_FLOAT, TYPE_VECTOR3], &"meteor": [TYPE_VECTOR3, TYPE_VECTOR3]}, lights)
 
 
 func _process(delta: float) -> void:
@@ -94,12 +113,18 @@ func _process(delta: float) -> void:
 	# For everybody, so by the sky as it is.
 	air = Climate.air
 	look = Climate.look
+	var storm_age: float = Climate.storm.age
+	if Climate.storm.rages() and _storm_age <= Storm.BREAKS and storm_age < Storm.FULL:
+		# It breaks with a bolt close by.
+		_strike_in = randf_range(STRIKE_GAP.x, STRIKE_GAP.y)
+		strike(true)
+	_storm_age = storm_age
 	_strike_in -= delta * air.lightning
-	if _strike_in <= 0.0 and air.lightning > 0.5:
+	if _strike_in <= 0.0 and air.lightning > STRIKE_LEAST:
 		_strike_in = randf_range(STRIKE_GAP.x, STRIKE_GAP.y)
 		strike()
-	_glow_in -= delta * air.lightning
-	if _glow_in <= 0.0 and air.lightning > 0.5:
+	_glow_in -= delta * minf(air.lightning * 3.0, 1.0)
+	if _glow_in <= 0.0 and air.lightning > GLOW_LEAST:
 		_glow_in = randf_range(GLOW_GAP.x, GLOW_GAP.y)
 		glow()
 	_meteor_in -= delta * air.meteors * look.stars
@@ -142,7 +167,7 @@ func perform(action: StringName, args: Array, _mine: bool) -> void:
 	elif action == &"glow":
 		_glow_at(clampf(args[0], 0.0, 1.0), args[1])
 	else:
-		_strike_at(clampf(args[0], BOLT_DISTANCE.x, BOLT_DISTANCE.y), args[1])
+		_strike_at(args[0], args[1], args[2])
 
 
 func _send_meteor(from: Vector3, to: Vector3) -> void:
@@ -169,6 +194,8 @@ func _move_meteor(along: float, from: Vector3, to: Vector3) -> void:
 ## Lightning inside the clouds: no bolt, two or three soft swells, and a far rumble.
 func glow() -> void:
 	var direction: Vector3 = Vector3(randf_range(-0.9, 0.9), randf_range(0.18, 0.55), -1.0).normalized()
+	if Climate.storm.presence > 0.5:
+		direction = (Climate.storm.way_of_strike() + Vector3.UP * randf_range(0.22, 0.55)).normalized()
 	Party.room.ask(self, &"glow", [randf_range(0.35, 0.8), direction])
 
 
@@ -179,81 +206,89 @@ func _glow_at(strength: float, direction: Vector3) -> void:
 		_flash = create_tween()
 		var last: float = 0.0
 		for swell: Vector2 in [Vector2(0.55, 0.16), Vector2(0.22, 0.20), Vector2(1.0, 0.18), Vector2(0.0, 0.9)]:
-			_flash.tween_method(_set_flash.bind(direction, false), last * bright, swell.x * bright, swell.y)
+			_flash.tween_method(_set_flash.bind(direction), last * bright * GLOW_LIGHT, swell.x * bright * GLOW_LIGHT, swell.y)
 			last = swell.x
 	await get_tree().create_timer(randf_range(1.8, 3.2), false).timeout
-	_thunder.pitch_scale = randf_range(0.5, 0.68)
-	_thunder.volume_db = GLOW_DB
-	_thunder.play()
+	_rumble(_far_thunder, randf_range(0.85, 1.1), GLOW_DB)
 
 
-## One lightning bolt, then thunder.
-func strike() -> void:
-	var distance: float = randf_range(BOLT_DISTANCE.x, BOLT_DISTANCE.y)
-	var direction: Vector3 = Vector3(randf_range(-0.55, 0.55), 0.16, -1.0).normalized()
-	Party.room.ask(self, &"strike", [distance, direction])
+## One bolt as far away as the storm is, to the ground or across the clouds. Thunder follows.
+func strike(nearest: bool = false) -> void:
+	var range_of: Vector2 = Climate.storm.distance()
+	var distance: float = range_of.x if nearest else randf_range(range_of.x, range_of.y)
+	var kind: int = CRAWLER if not nearest and randf() < CRAWLERS else GROUND
+	Party.room.ask(self, &"strike", [kind, Climate.storm.way_of_strike() * distance, randi() & 0xFFFF])
 
 
-func _strike_at(distance: float, direction: Vector3) -> void:
-	var brightness: float = Settings.flashing
+## The roof itself, as somebody asked for.
+func strike_tower() -> void:
+	Party.room.ask(self, &"strike", [TOWER, StormNear.TIP, randi() & 0xFFFF])
+
+
+func _strike_at(kind: int, place: Vector3, lot: int) -> void:
+	var flat: Vector3 = Vector3(place.x, 0.0, place.z)
+	var distance: float = clampf(flat.length(), BOLT_DISTANCE.x, BOLT_DISTANCE.y)
+	var direction: Vector3 = (flat.normalized() + Vector3.UP * 0.16).normalized()
+	match kind:
+		TOWER:
+			distance = 0.0
+			direction = Vector3(0.1, 0.9, -0.5).normalized()
+			_bolt.strike(StormNear.TIP + Vector3(float(lot % 60) - 30.0, 120.0, -90.0), StormNear.TIP, lot, 2)
+		CRAWLER:
+			var middle: Vector3 = flat.normalized() * distance + Vector3.UP * (distance * 0.34 + 40.0)
+			_bolt.crawl(middle, flat.normalized().cross(Vector3.UP) * distance * 0.62, lot)
+			direction = middle.normalized()
+		_:
+			var ground: Vector3 = flat.normalized() * distance + Vector3.UP * VALLEY_Y
+			_bolt.strike(flat.normalized().rotated(Vector3.UP, float(lot % 100) * 0.003 - 0.15) * distance + Vector3.UP * (distance * 0.38 + 60.0), ground, lot)
+	var brightness: float = Settings.flashing * (1.0 if kind == TOWER else remap(distance, BOLT_DISTANCE.x, BOLT_DISTANCE.y, 1.0, 0.45))
 	if brightness > 0.0:
-		_draw_bolt(direction * distance, distance)
 		_flash_light.look_at_from_position(direction * 30.0 + Vector3.UP * 14.0, Vector3.ZERO)
 		if _flash:
 			_flash.kill()
 		_flash = create_tween()
-		# A soft swell rather than a strobe.
-		_flash.tween_method(_set_flash.bind(direction), 0.0, brightness, 0.07)
-		_flash.tween_method(_set_flash.bind(direction), brightness, 0.0, 0.75) \
-				.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	await get_tree().create_timer(distance / SPEED_OF_SOUND, false).timeout
-	_thunder.pitch_scale = randf_range(0.62, 0.95)
-	_thunder.volume_db = remap(distance, BOLT_DISTANCE.x, BOLT_DISTANCE.y, 0.0, -7.0)
-	_thunder.play()
+		# A soft swell rather than a strobe: it reaches the ground, swells once more, and fades.
+		var grows: float = 0.75 if kind == CRAWLER else 0.13
+		var lights: float = 0.65 if kind == CRAWLER else 1.0
+		_flash.tween_method(_show_bolt.bind(direction, brightness, 0.25), 0.0, 1.0, grows)
+		for swell: Vector3 in [Vector3(0.25, lights, 0.08), Vector3(lights, lights * 0.5, 0.22), Vector3(lights * 0.5, lights * 0.72, 0.12), Vector3(lights * 0.72, 0.0, 0.75)]:
+			_flash.tween_method(_light_bolt.bind(direction, brightness), swell.x, swell.y, swell.z)
+	if kind == TOWER:
+		Events.tower_struck.emit()
+	if kind != CRAWLER and distance < CLOSE:
+		%StormNear.discharge()
+	await get_tree().create_timer(0.16 + distance / SPEED_OF_SOUND, false).timeout
+	if kind == TOWER:
+		_rumble(_near_thunder, 1.0, TOWER_DB)
+	elif kind != CRAWLER and distance < NEAR_THUNDER:
+		_rumble(_near_thunder, randf_range(0.8, 0.98), remap(distance, BOLT_DISTANCE.x, NEAR_THUNDER, -8.0, -13.0))
+	elif distance < FAR_THUNDER:
+		_rumble(_thunder, randf_range(0.62, 0.95), remap(distance, BOLT_DISTANCE.x, FAR_THUNDER, 0.0, -7.0))
+	else:
+		_rumble(_far_thunder, randf_range(0.8, 1.05), remap(distance, FAR_THUNDER, BOLT_DISTANCE.y, -3.0, -10.0))
 
 
-func _set_flash(amount: float, direction: Vector3, has_bolt: bool = true) -> void:
+func _rumble(thunder: AudioStreamPlayer, pitch: float, db: float) -> void:
+	thunder.pitch_scale = pitch
+	thunder.volume_db = db
+	thunder.play()
+
+
+func _show_bolt(reach: float, direction: Vector3, brightness: float, light: float) -> void:
+	_bolt.set_shown(reach, brightness * 0.8)
+	_set_flash(light * reach * brightness, direction)
+
+
+func _light_bolt(amount: float, direction: Vector3, brightness: float) -> void:
+	_bolt.set_shown(1.0, brightness * amount * smoothstep(0.0, 0.25, amount))
+	_set_flash(amount * brightness, direction)
+
+
+func _set_flash(amount: float, direction: Vector3) -> void:
 	_lightning = amount
 	_flash_light.visible = amount > 0.01
-	_flash_light.light_energy = amount * (2.4 if has_bolt else 1.1)
-	_bolt.visible = has_bolt and amount > 0.12
-	_bolt.transparency = 1.0 - clampf(amount * 1.6, 0.0, 1.0)
+	_flash_light.light_energy = amount * 2.4
 	Events.lightning_flashed.emit(direction, amount)
-
-
-## A jagged ribbon from the clouds to the valley, with two branches.
-func _draw_bolt(at: Vector3, distance: float) -> void:
-	var mesh: ImmediateMesh = _bolt.mesh as ImmediateMesh
-	mesh.clear_surfaces()
-	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	var side: Vector3 = at.cross(Vector3.UP).normalized()
-	var top: Vector3 = Vector3(at.x, distance * 0.42, at.z)
-	var width: float = distance * 0.0045
-	var points: Array[Vector3] = _jagged(top, Vector3(at.x, VALLEY_Y, at.z), side, distance * 0.045, 11)
-	_ribbon(mesh, points, side, width)
-	for index: int in [3, 6]:
-		var end: Vector3 = points[index] + (side * randf_range(-1.0, 1.0) + Vector3.DOWN) * distance * 0.14
-		_ribbon(mesh, _jagged(points[index], end, side, distance * 0.02, 5), side, width * 0.5)
-	mesh.surface_end()
-
-
-func _jagged(from: Vector3, to: Vector3, side: Vector3, spread: float, count: int) -> Array[Vector3]:
-	var points: Array[Vector3] = []
-	for index: int in count + 1:
-		var sway: float = randf_range(-spread, spread) if index > 0 and index < count else 0.0
-		points.append(from.lerp(to, float(index) / count) + side * sway)
-	return points
-
-
-func _ribbon(mesh: ImmediateMesh, points: Array[Vector3], side: Vector3, width: float) -> void:
-	for index: int in points.size() - 1:
-		var near: Vector3 = side * width * (1.0 - float(index) / points.size() * 0.7)
-		var far: Vector3 = side * width * (1.0 - float(index + 1) / points.size() * 0.7)
-		var quad: Array[Vector3] = [
-			points[index] - near, points[index] + near, points[index + 1] + far, points[index + 1] - far,
-		]
-		for corner: int in [0, 1, 2, 0, 2, 3]:
-			mesh.surface_add_vertex(quad[corner])
 
 
 func _fall(particles: GPUParticles3D, amount: float, velocity: Vector3) -> void:

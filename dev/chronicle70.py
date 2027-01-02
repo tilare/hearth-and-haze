@@ -112,6 +112,8 @@ LINES = [
  (N, ['kettle_on'], 'The Wizard has put the kettle on and forgotten about it. We both know this. Only one of us has legs.', 'tea'),
  (N, ['weather:rain'], 'It rains. All the great novels begin like this. This one is at page several hundred, but still.', 'polite_door'),
  (N, ['weather:thunderstorm'], 'Lightning! I had nothing to do with that. I did have it planned for tomorrow.', 'storm_fed'),
+ (N, ['storm:coming'], 'Something large and grey is coming over the mountains. I have put a bookmark in, to be safe.', 'storm_fed'),
+ (N, ['storm:leaving'], 'The storm takes its hat and goes. It was {loud|brief}, it was vain, and it will want to be remembered. I liked it.', 'storm_fed'),
  (N, ['weather:snowfall'], 'Snow falls on the valley and makes everything blank again. I find it threatening.', 'the_other_wizard'),
  (N, ['weather:blizzard'], 'Nobody can leave the tower. Nobody has noticed.', 'hot_tub'),
  (N, ['weather:mist'], 'The valley is gone. I may have {lost|forgotten to write} it.', 'ship'),

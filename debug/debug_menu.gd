@@ -92,6 +92,12 @@ func _build() -> void:
 	_add_button("Eclipse, from the start", _show_night.bind(Moon.Kind.ECLIPSE))
 	_add_button("Blue moon", _show_night.bind(Moon.Kind.BLUE))
 
+	_add_section("Thunderstorm")
+	_add_button("It gathers", _show_storm.bind(0.0))
+	_add_button("Its front", _show_storm.bind(Storm.FRONT.x))
+	_add_button("It rages", _show_storm.bind(Storm.FULL))
+	_add_button("It leaves", _show_storm.bind(Storm.LEAVES))
+	_add_button("Strike the tower", func() -> void: weather_effects.strike_tower())
 	_add_section("Aurora")
 	_add_button("An outburst", _show_aurora)
 
@@ -314,6 +320,12 @@ func _show_night(kind: Moon.Kind) -> void:
 
 
 ## Brings the night and the northern lights, and wakes them.
+## The thunderstorm from this second of its life.
+func _show_storm(age: float) -> void:
+	_set_weather(Climate.find_weather(Storm.ID))
+	Climate.storm.age = age
+
+
 func _show_aurora() -> void:
 	_set_weather(Climate.find_weather(&"aurora"))
 	(get_tree().get_first_node_in_group(&"room_environment") as RoomEnvironment).aurora.call_up()

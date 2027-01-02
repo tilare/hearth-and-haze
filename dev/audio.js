@@ -831,4 +831,27 @@ jobs.grove = () => {
     mix(b, air(13, t => hump(t, 0, 6, 13), t => 1700 + 900 * hump(t, 0, 7, 13), .8), 1, .12);
   }, .5, 1.6);
 };
+// A thunderstorm close by and behind the mountains, and the wand that calls it.
+jobs.thunder = () => {
+  const { hump, air, out } = kit27();
+  // A tear that runs down the sky, the blow, and then it rolls off over the valley. No hard first instant: it swells in 30 ms.
+  out('thunder_near', 9, .80, b => {
+    for (let i = 0; i < 46; i++) { const t = .05 + .42 * rnd() ** .8; mix(b, noiseHit(.03 + .05 * rnd(), 55 + 60 * rnd(), 300, 2600 + 2200 * rnd()), t, .10 + .34 * rnd() * (t / .47), rnd() * 1.4 - .7); }
+    mix(b, lp(mono(1.6, t => nz() * Math.min(1, t / .03) * Math.exp(-t * 3.4)), 900), .40, 3.0);
+    mix(b, mono(2.2, t => Math.sin(TAU * (44 * t + 2.2 * (1 - Math.exp(-t * 7)))) * Math.min(1, t / .03) * Math.exp(-t * 2.1)), .42, 1.1);
+    for (const [t, g, f, d] of [[.9, 1.6, 420, 2.2], [1.7, 1.5, 300, 2.6], [2.9, 1.2, 230, 3.0], [4.2, .8, 180, 3.6]]) for (const pan of [-.7, .7]) mix(b, lp(lp(mono(d, u => nz() * hump(u, 0, .25, d) ** 1.4), f), f * 1.5), t + rnd() * .2, g * 3.4 * (.7 + .5 * rnd()), pan);
+  }, .5, 1.7);
+  // Only the low part gets this far, in slow waves.
+  out('thunder_far', 12, .55, b => {
+    for (let k = 0; k < 13; k++) { const t = .1 + k * .62 + rnd() * .5, d = 1.8 + 2 * rnd(), g = Math.exp(-k * .14) * (.5 + .8 * rnd()); mix(b, lp(lp(mono(d, u => nz() * hump(u, 0, .5, d) ** 1.3), 120 + 90 * rnd()), 260), t, g * 4, rnd() * 1.6 - .8); }
+    mix(b, mono(9, t => Math.sin(TAU * 38 * t + 3 * Math.sin(TAU * .7 * t)) * (.6 + .4 * Math.sin(TAU * .9 * t)) * hump(t, 0, 1.2, 9) ** 1.5), .2, .22);
+  }, .6, 1.8);
+  // Times match CALL_POSES in player/wand.gd: up by .5, the air gathers at the tip until 1.45.
+  out('wand_call', 2.4, .42, b => {
+    mix(b, air(.5, t => .4 * hump(t, 0, .25, .5), t => 420 + 500 * t), 0, 1, .3);
+    mix(b, hp(lp(mono(1.2, t => { const q = TAU * 100 * t; return (Math.sin(q) + .5 * Math.sin(2 * q) + .3 * Math.sin(3 * q)) * (t / 1.1) ** 2 * (t < 1.05 ? 1 : 0); }), 900), 60), .4, .32);
+    for (let i = 0; i < 60; i++) { const u = rnd() ** .55; mix(b, noiseHit(.003, 600, 1500, 8000), .45 + u * 1.0, .28 * rnd() * (.3 + u), rnd() - .5); }
+    mix(b, air(1.1, t => 1.0 * (t / 1.1) ** 2, t => 500 + 2300 * (t / 1.1) ** 2, 1.5), .4, .6); mix(b, air(.4, t => hump(t, 0, .05, .4), t => 2400 - 4000 * t, 1.2), 1.45, .7);
+  }, .2, .8);
+};
 jobs[job]();
