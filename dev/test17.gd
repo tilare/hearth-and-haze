@@ -226,7 +226,7 @@ func t_aurora() -> void:
 	await secs(.2); ok(A.wild > .9 and A._ages.w < 1.0, "the lute wakes it: %.2f" % A.wild); ok(absf(A._tones.x - 5.0/7.0) < .01, "every string has its color")
 	C.set_weather(C.weathers[0]); await secs(7); ok(L.light.g < .001 and not X.holds(&"aurora:dancing"), "gone with the weather")
 func t_storm() -> void:
-	var C = root.get_node("Climate"); C.speed = 0; var X = root.get_node("Codex"); var S = C.storm; var W = main.get_node("WeatherEffects"); var M = W.get_node("StormNear"); var El = load("res://climate/elmo.gd")
+	var C = root.get_node("Climate"); C.speed = 0; var X = root.get_node("Codex"); var S = C.storm; var W = main.get_node("WeatherEffects");
 	await at_time("day"); ok(S.presence == 0.0, "no storm"); C.set_weather(C.find_weather(&"thunderstorm")); ok(S.age == 0.0, "it begins at the beginning"); await secs(6.5); ok(S.presence == 1.0 and C.air.rain < .01 and C.air.sunlight > .8, "it gathers in the sun")
 	var got := func(age: float): S.age = age; await secs(.15)
 	var from := 9.0; var wind := 0.0; var wet := -1.0; var at: float = -1.0
@@ -237,10 +237,9 @@ func t_storm() -> void:
 		at = S.front()
 	ok(from > .99, "dry until it breaks"); ok(wind > 3.4, "a gust before the rain: %.1f" % wind); await got.call(56.0); ok(C.air.wind < 1.0 and X.holds(&"storm:coming") and S.front() > .55, "a hush while the shelf hangs there"); ok(S.distance().x > 250.0, "far lightning first")
 	var bolts := [0]; W._bolt.visibility_changed.connect(func(): bolts[0] += 1 if W._bolt.visible else 0); S.age = S.BREAKS - .1; C.speed = 1; W._strike_in = 99.0; await secs(.8); C.speed = 0; ok(bolts[0] > 0, "it breaks with a bolt")
-	S.age = 200.0; M.charge = 1.0; await secs(1.0); ok(C.air.rain > .95 and El.strength > .95 and M.get_child(0)._shown > .9, "violet flames"); ok(S.rages(), "right over the tower")
-	M.discharge(); await secs(.6); ok(M.charge < .3, "a near strike spends the flames")
+	S.age = 200.0; await secs(1.0); ok(C.air.rain > .95, "pouring"); ok(S.rages(), "right over the tower")
 	root.get_node("Progress").saving.emit(); ok(absf(root.get_node("Progress").recall("storm_age", 0.0) - 200.0) < 1.0, "remembered"); await got.call(450.0); ok(X.holds(&"storm:leaving") and S.back() > .4 and not S.rages(), "it leaves")
-	await got.call(499.0); S.age = S.OVER + 1.0; await secs(.3); ok(C.weather.id == &"clear" and C.air.rain < .05, "and is over by itself"); await secs(6.5); ok(S.presence == 0.0 and not X.holds(&"storm:leaving") and El.strength < .01, "nothing left of it")
+	await got.call(499.0); S.age = S.OVER + 1.0; await secs(.3); ok(C.weather.id == &"clear" and C.air.rain < .05, "and is over by itself"); await secs(6.5); ok(S.presence == 0.0 and not X.holds(&"storm:leaving"), "nothing left of it")
 	C.set_weather(C.find_weather(&"thunderstorm")); await secs(.2); E.slow_changes_skipped.emit(); await secs(6.5); ok(C.air.rain > .95 and S.age >= S.FULL, "skipped to the middle of it")
 func t_ways() -> void:
 	var C = root.get_node("Climate"); var S = load("res://climate/storm.gd"); var w = load("res://climate/weather_ways.gd").new(); var pr = root.get_node("Progress"); C.speed = 0; seed(7)

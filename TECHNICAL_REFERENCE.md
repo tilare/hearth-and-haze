@@ -1175,10 +1175,6 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - State: `clock: float`, `nights: int`, `phase: TimePhase`, `weather: WeatherData`, `look: TimePhase`, `air: WeatherData`, `seen_look: TimePhase`, `seen_air: WeatherData`, `snow_cover: float`, `wetness: float`, `leaf_litter: float`, `ice: float`, `autumn: float`, `rainbow: float`, `rainbow_left: float`, `eclipse_shown: float`, `storm: Storm`, `ways: WeatherWays`, `weather_left: float`, `gust: float`, `indoor_litter: float`, `speed: float`, `times: Array[TimePhase]`, `weathers: Array[WeatherData]`
 - Tuning: `DAY_SECONDS = 3000.0`, `SWEEP_SECONDS = 5.0`, `WEATHER_SECONDS = 6.0`, `DRIFT_SECONDS = 40.0`, `SETTLE_SECONDS = 80.0`, `MELT_SECONDS = 50.0`, `THAW_SECONDS = 100.0`, `ICE_SECONDS = 60.0`, `DRIP_SECONDS = 150.0`, `TURN_SECONDS = 40.0`, `GREEN_SECONDS = 90.0`, `RAINBOW_CHANCE = 0.6`, `RAINBOW_SECONDS = 110.0`, `RAINBOW_FADES = 14.0`, `ECLIPSE_FADES = 0.8`, `MOST_SKIPPED = 0.1`, `CLOCK_GAP = 0.004`, `STORM_GAP = 1.5`, `MOON_NIGHTS = 12`, `FIRST_NIGHT = 6`, `THINNEST = 0.10`
 
-**`elmo.gd`** Elmo < MeshInstance3D: One flame of Saint Elmo's fire. It burns while the air is full of a thunderstorm, and only under the open sky.
-- Methods: `make(size: float) -> Elmo`
-- Tuning: `FADES = 2.5`, `OUTDOORS_Z = -5.5`, `ROOF = 12.0`
-
 **`firework.gd`** Firework < MeshInstance3D: One firework, from the ground to its last spark. Fireworks keeps a few of these and uses them again and again. Its light lies on the village for a moment, rising and fading softly.
 - Methods: `is_free() -> bool`, `launch(shape: Shape, first: Color, second: Color, from: Vector3, scale_: float, late: float) -> void`, `advance(delta: float, wind: Vector3) -> bool`, `put_out() -> void`, `throws(shape: Shape) -> PackedVector3Array`
 - State: `seconds: float`, `climb: float`
@@ -1200,14 +1196,9 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Tuning: `GAP = Vector2(200.0, 480.0)`, `RETRY = 45.0`, `SEEN_SECONDS = 0.8`, `MOON_HEIGHT = Vector2(0.08, 0.5)`, `BEATS = 2.7`
 
 **`storm.gd`** Storm < RefCounted: The life of a thunderstorm, in seconds since it was called: a cloud grows over the mountains, a dark shelf comes across the valley, it breaks, rages, and leaves over the roof. Climate asks it for the air of each moment. Everything follows from `age`, which is saved with the room and shared with visitors.
-- Methods: `begin() -> void`, `advance(delta: float, passed: float, is_on: bool) -> void`, `skip() -> void`, `is_over() -> bool`, `rages() -> bool`, `is_leaving() -> bool`, `air(full: WeatherData, calm: WeatherData) -> Array`, `outflow() -> float`, `front() -> float`, `back() -> float`, `grown() -> float`, `distance() -> Vector2`, `way_of_strike() -> Vector3`, `shown() -> Vector4`
+- Methods: `begin() -> void`, `advance(delta: float, passed: float, is_on: bool) -> void`, `skip() -> void`, `is_over() -> bool`, `announce() -> void`, `rages() -> bool`, `is_leaving() -> bool`, `air(full: WeatherData, calm: WeatherData) -> Array`, `outflow() -> float`, `front() -> float`, `back() -> float`, `grown() -> float`, `distance() -> Vector2`, `way_of_strike() -> Vector3`, `shown() -> Vector4`
 - State: `age: float`, `presence: float`
 - Tuning: `GROWN = 46.0`, `BREAKS = 71.0`, `FULL = 86.0`, `LEAVES = 400.0`, `OVER = 500.0`, `BOW = 474.0`, `HANGS = 0.62`, `LIGHT_UNDER = 0.50`, `BEHIND = 3.6`, `OUTFLOW = 2.6`, `COMPASS = 0.30`, `FADES = 6.0`
-
-**`storm_near.gd`** StormNear < Node3D: A thunderstorm within reach of the tower: violet flames on everything that stands out, more of them the longer nothing has struck nearby.
-- Methods: `discharge() -> void`
-- State: `charge: float`
-- Tuning: `ON_RAILING = Vector2(0.07, 0.15)`, `FILLS = 24.0`, `EMPTIES = 3.0`, `LEFT = 0.12`, `AHEAD = 12.0`
 
 **`sun.gd`** Sun < RefCounted: What the sun is up to today. Like the moon (climate/moon.gd) everything follows from Climate.nights and the clock, or from the weather, so nothing is remembered and everybody in the tower sees the same.
 - Methods: `update(compass: float, height: float, skyline: Skyline) -> void`, `announce(visible: bool) -> void`, `way_to(place: Vector2, direction: Vector3) -> Vector3`, `turned() -> float`, `has_eclipse(day: int) -> bool`, `moon_before(day: int, clock: float) -> Vector2`, `hidden(moon: Vector2) -> float`, `darkness(hidden_part: float) -> float`, `over_ridge(compass: float, height: float, skyline: Skyline) -> float`, `next_day(every: int, which: int, day: int) -> int`
@@ -1222,7 +1213,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 
 **`weather_effects.gd`** WeatherEffects < Node3D: What falls and blows around the tower: rain, snow, leaves, fireflies, birds, lightning and weather sound, following Climate.
 - Methods: `light_of_air(look: TimePhase, air: WeatherData) -> Color`, `send_meteor() -> void`, `perform(action: StringName, args: Array, _mine: bool) -> void`, `glow() -> void`, `strike(nearest: bool = false) -> void`
-- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(120.0, 950.0)`, `GROUND = 0`, `CRAWLER = 1`, `CRAWLERS = 0.3`, `CLOSE = 270.0`, `NEAR_THUNDER = 240.0`, `FAR_THUNDER = 480.0`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`, `GLOW_GAP = Vector2(3.5, 10.0)`, `GLOW_DB = -12.0`, `GLOW_LIGHT = 0.46`, `GLOW_LEAST = 0.1`, `STRIKE_LEAST = 0.25`
+- Tuning: `SILENT_DB = -60.0`, `FADE_DB = 30.0`, `STRIKE_GAP = Vector2(6.0, 17.0)`, `BOLT_DISTANCE = Vector2(120.0, 950.0)`, `GROUND = 0`, `CRAWLER = 1`, `CRAWLERS = 0.3`, `NEAR_THUNDER = 240.0`, `FAR_THUNDER = 480.0`, `SPEED_OF_SOUND = 170.0`, `VALLEY_Y = -70.0`, `ARCH_Z = -5.75`, `METEOR_GAP = Vector2(11.0, 26.0)`, `METEOR_SECONDS = 1.7`, `METEOR_TAIL = 0.34`, `GLOW_GAP = Vector2(3.5, 10.0)`, `GLOW_DB = -12.0`, `GLOW_LIGHT = 0.46`, `GLOW_LEAST = 0.1`, `STRIKE_LEAST = 0.25`
 
 **`weather_far.gd`** WeatherFar < Node3D: Weather out over the valley: curtains of rain, white gusts of a blizzard, the sea of fog on a misty day, leaves that the wind takes from the woods, and the rainbow after the rain.
 - Tuning: `VEIL_SPEED = 7.5`, `RAIN_FALLS = 15.0`, `SEA_LEVEL = -48.5`, `SEA_BREATH = 2.2`, `SEA_SECONDS = 75.0`, `BOW_ANGLES = Vector2(-54.0, 56.0)`, `BOW_DISTANCE = 415.0`, `BOW_HEIGHT = -112.0`, `BOW_SIZE = 335.0`, `MOST_TREES = 2048`, `LEAFY_REACH = Vector2(45.0, 330.0)`
@@ -1412,7 +1403,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 - Exports: `show_position: Vector3 = Vector3(0.2, -0.38, -0.42)`, `show_degrees: Vector3 = Vector3(-42.0, 0.0, 0.0)`
 - Methods: `set_held(value: bool) -> void`, `use() -> void`, `stop_using() -> void`, `pose() -> Transform3D`, `bite() -> void`, `make_next_a_fish() -> void`, `follow(now: int, line: float, id: String) -> void`, `amount() -> float`, `variety() -> String`, `imitate(line: float, what: String) -> void`, `placed() -> void`, `throw_back(data: CatchData, from: Vector3) -> void`, `count_catch(data: CatchData) -> void`
 - State: `portal: FishingPortal`, `stage: Stage`, `caught: CatchData`, `out: float`
-- Tuning: `LENGTH = 1.9`, `FLAME_SIZE = 0.14`, `CAST_SECONDS = 4.2`, `REEL_SECONDS = 6.5`, `BITE_GAP = Vector2(25.0, 80.0)`, `CALM_HASTE = 1.6`, `BALCONY_Z = -5.9`, `INDOORS_Z = -5.2`, `LEAST_SWING = 0.45`, `SURFACES_AT = 0.42`, `HANG = 0.42`, `THROW_SECONDS = 1.0`, `ARC = 1.2`, `STIFFNESS = 170.0`, `DAMPING = 8.0`, `MOST_BEND = 0.55`
+- Tuning: `LENGTH = 1.9`, `CAST_SECONDS = 4.2`, `REEL_SECONDS = 6.5`, `BITE_GAP = Vector2(25.0, 80.0)`, `CALM_HASTE = 1.6`, `BALCONY_Z = -5.9`, `INDOORS_Z = -5.2`, `LEAST_SWING = 0.45`, `SURFACES_AT = 0.42`, `HANG = 0.42`, `THROW_SECONDS = 1.0`, `ARC = 1.2`, `STIFFNESS = 170.0`, `DAMPING = 8.0`, `MOST_BEND = 0.55`
 
 **`held_item.gd`** HeldItem < Node3D: Something the player can hold. Subclasses decide what using it does and set `raised` to bring it to the mouth.
 - Exports: `hint: String`, `rest_position: Vector3 = Vector3(0.25, -0.25, -0.45)`, `rest_degrees: Vector3`, `mouth_position: Vector3 = Vector3(0.0, -0.08, -0.2)`, `mouth_degrees: Vector3`, `raise_seconds: float = 0.35`
@@ -1633,7 +1624,7 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 **`wand.gd`** Wand < Node3D: The wizard's wand. It comes out of the sleeve for a spell and goes back in; whatever the hand was holding waits out of view. Props ask with Events.spell_requested and are told when the spell arrives. The poses are places in front of the camera: seconds, position, degrees.
 - Methods: `cast(spell: StringName, target: Node3D, landed: Callable) -> void`
 - State: `is_puppet: bool`
-- Tuning: `PUPPET_DB = -5.0`, `FORWARD = 0.054`, `SPARK_LEAVES = 0.71`, `GUST_LEAVES = 1.39`, `TWIRL_FROM = 0.26`, `TWIRL_TO = 1.28`, `TWIRL_TURNS = 2.5`, `TWIRL_SWING = 0.34`, `TWIRL_REACH = 0.022`, `WARD_LEAVES = 1.69`, `TRACE_FROM = 0.38`, `TRACE_TO = 1.42`, `TRACE_SWING = Vector2(0.42, 0.34)`, `TRACE_REACH = Vector2(0.10, 0.09)`, `POKE_LEAVES = 0.56`, `EMBER_LEAVES = 0.49`, `PINCH_LEAVES = 0.43`, `FLAME_SIZE = 0.16`, `SPARK_SPEED = 5.5`, `GUST_SPEED = 5.0`, `WARD_SPEED = 6.5`, `EMBER_SPEED = 2.6`, `EMBER_LEAST = 0.3`, `EMBER_MOST = 0.75`, `EMBER_ARC = 0.15`, `EMBER_SIZE = 0.55`, `EMBER_BRIGHTNESS = 0.16`, `PINCH_STREAKS = 2`, `PINCH_WIDTH = 0.18`, `LEAST_FLIGHT = 0.22`, `MOST_FLIGHT = 0.5`, `SPARK_ARC = 0.10`, `GUST_WIDTH = Vector2(0.05, 0.34)`, `GUST_WINDS = 1.6`
+- Tuning: `PUPPET_DB = -5.0`, `FORWARD = 0.054`, `SPARK_LEAVES = 0.71`, `GUST_LEAVES = 1.39`, `TWIRL_FROM = 0.26`, `TWIRL_TO = 1.28`, `TWIRL_TURNS = 2.5`, `TWIRL_SWING = 0.34`, `TWIRL_REACH = 0.022`, `WARD_LEAVES = 1.69`, `TRACE_FROM = 0.38`, `TRACE_TO = 1.42`, `TRACE_SWING = Vector2(0.42, 0.34)`, `TRACE_REACH = Vector2(0.10, 0.09)`, `POKE_LEAVES = 0.56`, `EMBER_LEAVES = 0.49`, `PINCH_LEAVES = 0.43`, `SPARK_SPEED = 5.5`, `GUST_SPEED = 5.0`, `WARD_SPEED = 6.5`, `EMBER_SPEED = 2.6`, `EMBER_LEAST = 0.3`, `EMBER_MOST = 0.75`, `EMBER_ARC = 0.15`, `EMBER_SIZE = 0.55`, `EMBER_BRIGHTNESS = 0.16`, `PINCH_STREAKS = 2`, `PINCH_WIDTH = 0.18`, `LEAST_FLIGHT = 0.22`, `MOST_FLIGHT = 0.5`, `SPARK_ARC = 0.10`, `GUST_WIDTH = Vector2(0.05, 0.34)`, `GUST_WINDS = 1.6`
 
 ### `player/wizard/`
 
@@ -2452,7 +2443,6 @@ Adding one of these needs no code unless section 20 of `TECHNICAL.md` says so.
 | `climate/bird.gdshader` | Flaps a feathered bird: the further out along X, the higher the wing goes, and its tip comes last. The colors are painted into the mesh (dev/props36/make_valley.py), where .5 leaves the tint as it is. | tint |
 | `climate/chimney_smoke.gdshader` | Smoke out of chimneys. Every puff is a square that faces the eyes and finds its own way: out of the pot as thick as the pot is wide, up while it is warm, then along with the wind, wider and thinner. One MultiMesh for all chimneys: its color holds chance values, custom data the rest. | seconds, wind, bright, dark, light_from, busy, thickness, life, mouth, widest, rise |
 | `climate/drifting.gdshader` | Leaves on the wind and fireflies: as far as one can see, on every side of the tower. | tint, shine |
-| `climate/elmo.gdshader` | Saint Elmo's fire: a brush of violet threads that stands on whatever reaches into a thunderstorm. Always upright. |  |
 | `climate/firework.gdshader` | One firework: every spark is a ribbon that follows its own way through the air, head first. UV.x runs across a ribbon (-1 to 1), UV.y along it, from its head to where it was a moment ago. CUSTOM0: where the spark is thrown, and what it is (0 a spark, 1 the rocket on its way up). | seconds, climb, ground, spread, life, tail, drag, fall, wind, first, second, last, glitter, energy, thick |
 | `climate/flyer.gdshader` | Something large in the distance. It flies along -Z. Wings are whatever reaches out along X, a tail or cloth whatever trails along +Z. | tint, emission, own_light, flap, beat, shoulder, trail, trail_from, trail_length, see_through |
 | `climate/fog_sea.gdshader` | On a misty day fog fills the valley like a sea: long swells and round billows, lit from the side of the sun, out of which hills, towers and treetops rise. | depth_texture, noise, amount, lit, shade, far_color, toward_light, seconds, swell |
@@ -2727,4 +2717,4 @@ Shared materials in `materials/`: `amber`, `ash`, `balloon_cream`, `balloon_glow
 
 ## Sizes
 
-295 scripts, 170 scenes, 179 shaders, 116 interactables, 389 data files.
+293 scripts, 170 scenes, 178 shaders, 116 interactables, 389 data files.

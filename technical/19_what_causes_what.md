@@ -47,7 +47,6 @@
 | Lightning outside | The flask on the shelf fills up, see 43 |
 | Time passing | The weather changes by itself, see 10 |
 | Snow, leaves or rain from the hourglass | That weather for a while, and its spell for a day or two, see 10 |
-| A thunderstorm overhead | Violet flames on everything that stands out, more the longer nothing struck nearby, see 56 |
 | Lute | Crystals of the same tones ring along, see 43 |
 | A touch on a crystal | Counts as a note: candles, jar, egg and fish answer |
 | Wind and rain outside | Waves and rain in the bottle with the ship |

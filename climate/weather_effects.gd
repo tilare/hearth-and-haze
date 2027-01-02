@@ -10,8 +10,6 @@ const BOLT_DISTANCE: Vector2 = Vector2(120.0, 950.0)
 const GROUND: int = 0
 const CRAWLER: int = 1
 const CRAWLERS: float = 0.3
-## A strike this close empties the air (climate/storm_near.gd).
-const CLOSE: float = 270.0
 ## Up to there thunder cracks, and up to there it is more than a rumble.
 const NEAR_THUNDER: float = 240.0
 const FAR_THUNDER: float = 480.0
@@ -242,8 +240,6 @@ func _strike_at(kind: int, place: Vector3, lot: int) -> void:
 		_flash.tween_method(_show_bolt.bind(direction, brightness, 0.25), 0.0, 1.0, grows)
 		for swell: Vector3 in [Vector3(0.25, lights, 0.08), Vector3(lights, lights * 0.5, 0.22), Vector3(lights * 0.5, lights * 0.72, 0.12), Vector3(lights * 0.72, 0.0, 0.75)]:
 			_flash.tween_method(_light_bolt.bind(direction, brightness), swell.x, swell.y, swell.z)
-	if kind != CRAWLER and distance < CLOSE:
-		%StormNear.discharge()
 	await get_tree().create_timer(0.16 + distance / SPEED_OF_SOUND, false).timeout
 	if kind != CRAWLER and distance < NEAR_THUNDER:
 		_rumble(_near_thunder, randf_range(0.8, 0.98), remap(distance, BOLT_DISTANCE.x, NEAR_THUNDER, -8.0, -13.0))

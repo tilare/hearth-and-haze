@@ -97,7 +97,6 @@ const PINCH_POSES: Array[Array] = [
 const PINCH_LEAVES: float = 0.43
 
 const FIRE_LIGHT: Color = Color(1.0, 0.62, 0.28)
-const FLAME_SIZE: float = 0.16
 const WARD_LIGHT: Color = Color(0.35, 1.0, 0.9)
 const AIR_RIBBON: Color = Color(0.30, 0.42, 0.50)
 const WARD_RIBBON: Color = Color(0.22, 0.95, 0.85)
@@ -139,8 +138,6 @@ var _flight: float = -1.0
 var _flying: StringName = &""
 var _flight_seconds: float = 1.0
 var _origin: Vector3
-## Saint Elmo's fire at its tip, in any spell cast in a thunderstorm.
-var _flame: Elmo
 var _volumes: Dictionary[AudioStreamPlayer, float] = {}
 
 @onready var _grip: Node3D = %Grip
@@ -177,8 +174,6 @@ func _ready() -> void:
 	_gust.top_level = true
 	_set_streaks(false)
 	_ribbon.emitting = false
-	_flame = Elmo.make(FLAME_SIZE)
-	_tip.add_child(_flame)
 	if not is_puppet:
 		Events.spell_requested.connect(cast)
 

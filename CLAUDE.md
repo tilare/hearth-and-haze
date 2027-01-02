@@ -40,7 +40,7 @@ The original roadmap of nine stages is complete, and so is everything asked for 
 - *Settings:* invert look, crosshair switch, a "calmer picture" switch
 - *Launcher:* sharing changes from it, a desktop shortcut
 - *Room:* trapdoor, chandelier, signpost, bat, rings of beer on the apothecary table, footprints in the rug, brass moths on the sheet, snow on the balcony floor, plaster opening onto stones, paneling, all stone or dark painted walls, cracks and anything run down, faces on furniture, checkered robes
-- *Play:* turning the telescope's face around, chess alone, draws by agreement, faster time while sitting, leaving Toad Venom early, calling lightning with the wand, clothes that have to be found
+- *Play:* turning the telescope's face around, chess alone, draws by agreement, faster time while sitting, leaving Toad Venom early, calling lightning with the wand, St. Elmo's fire (violet flames in a storm), clothes that have to be found
 - *Club:* photo booth, light desk, guest book, closing time, lost-and-found box, theme nights, the teapot, a perfume atomizer or an old pipe with bellows as fog machine, a second nozzle, signs that forbid; more in 9 for Bliss Bombs
 - *Outside:* richer night sky (Milky Way, comet, planets), sounds of the valley, more life on water and roads, the painter painting the tower, kites, fields that change with the harvest
 - *Website:* smoke that follows the mouse, a lute, a picture book

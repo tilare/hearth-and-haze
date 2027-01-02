@@ -145,6 +145,7 @@ func _update_air(delta: float) -> void:
 	var is_storm: bool = weather.id == Storm.ID
 	var before: float = storm.age
 	storm.advance(delta, delta * _pace(), is_storm)
+	storm.announce()
 	if is_storm and before < Storm.BOW and storm.age >= Storm.BOW and not Party.is_visiting() and randf() < RAINBOW_CHANCE:
 		rainbow_left = RAINBOW_SECONDS
 	RenderingServer.global_shader_parameter_set(&"storm_sky", storm.shown() * Vector4(1.0, 1.0, 1.0, 1.0 - Trips.opened()))

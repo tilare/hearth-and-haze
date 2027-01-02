@@ -5,6 +5,9 @@ extends RefCounted
 ## Everything follows from `age`, which is saved with the room and shared with visitors.
 
 const ID: StringName = &"thunderstorm"
+## States for the Codex: its front is in sight, and its back.
+const IN_SIGHT: StringName = &"storm:coming"
+const PARTING: StringName = &"storm:leaving"
 ## The cloud over the mountains has its full height.
 const GROWN: float = 46.0
 ## The shelf comes up over the ridge, hangs over the valley, and passes overhead.
@@ -58,6 +61,12 @@ func skip() -> void:
 
 func is_over() -> bool:
 	return age >= OVER
+
+
+## Tells the Codex, and with it everybody who has something to say about it.
+func announce() -> void:
+	Codex.set_state(IN_SIGHT, presence > 0.5 and age > FRONT.x and age < BREAKS)
+	Codex.set_state(PARTING, presence > 0.5 and age > CLEARS.x)
 
 
 ## Right over the tower.
